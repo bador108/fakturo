@@ -104,25 +104,27 @@ const DEFAULT_WIDGETS = ['stat-revenue', 'stat-expenses', 'stat-profit', 'stat-v
 
 const DEFAULT_LAYOUT: ResponsiveLayouts = {
   lg: [
-    { i: 'stat-revenue', x: 0, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
-    { i: 'stat-expenses', x: 2, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
-    { i: 'stat-profit', x: 4, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
-    { i: 'stat-vat', x: 6, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
-    { i: 'stat-pending', x: 8, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
+    // Příjmy jsou hlavní číslo — širší karta, zbytek menší a tišší.
+    { i: 'stat-revenue', x: 0, y: 0, w: 4, h: 4, minW: 2, minH: 3 },
+    { i: 'stat-expenses', x: 4, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
+    { i: 'stat-profit', x: 6, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
+    { i: 'stat-vat', x: 8, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
+    { i: 'stat-pending', x: 10, y: 0, w: 2, h: 4, minW: 2, minH: 3 },
     { i: 'chart-revenue', x: 0, y: 4, w: 6, h: 7, minW: 4, minH: 6 },
     { i: 'chart-category', x: 6, y: 4, w: 6, h: 6, minW: 4, minH: 5 },
     { i: 'table-monthly', x: 0, y: 11, w: 12, h: 7, minW: 6, minH: 4 },
   ],
 }
 
+// Jeden akcent (zelená = peníze přišly), červená jen pro to, co čeká na zaplacení, zbytek neutrální.
 const DEFAULT_COLORS: Record<string, string> = {
   'stat-revenue': '#16a34a',
-  'stat-expenses': '#f43f5e',
-  'stat-vat': '#d97706',
-  'stat-pending': '#ef4444',
-  'stat-clients': '#0ea5e9',
-  'stat-avg-invoice': '#8b5cf6',
-  'stat-margin': '#10b981',
+  'stat-expenses': '#64748b',
+  'stat-vat': '#64748b',
+  'stat-pending': '#dc2626',
+  'stat-clients': '#64748b',
+  'stat-avg-invoice': '#64748b',
+  'stat-margin': '#64748b',
   'chart-revenue': '#16a34a',
   'chart-weekly': '#16a34a',
   'widget-goal': '#16a34a',
@@ -325,7 +327,7 @@ export function FinanceDashboardGrid(props: Props) {
                       >
                         <input
                           type="color"
-                          value={colors[w.id] ?? '#6366f1'}
+                          value={colors[w.id] ?? '#16a34a'}
                           onChange={e => handleColorChange(w.id, e.target.value)}
                           className="absolute inset-0 opacity-0 cursor-pointer"
                         />
@@ -390,18 +392,22 @@ function WidgetHeader({ id, editing, onRemove }: { id: string; editing: boolean;
   )
 }
 
-function StatBody({ value, icon, tint }: { value: string; icon: React.ReactNode; tint?: string }) {
+// Číslo roste se šířkou karty (container query) — širší karta = hlavní číslo, úzké zůstanou tiché.
+function StatBody({ value, icon, tint, valueClass = 'text-slate-900' }: { value: string; icon: React.ReactNode; tint?: string; valueClass?: string }) {
   return (
-    <div className="h-full flex flex-col justify-center">
-      <div className="h-8 w-8 rounded-full flex items-center justify-center mb-2" style={{ backgroundColor: tint ?? '#94a3b8' }}>
-        {icon}
-      </div>
-      <p className="text-lg font-bold text-slate-900 tabular-nums truncate">{value}</p>
+    <div className="h-full flex flex-col justify-center [container-type:inline-size]">
+      <div className="mb-1.5" style={{ color: tint ?? '#94a3b8' }}>{icon}</div>
+      <p
+        className={`text-lg font-semibold leading-tight tracking-[-0.02em] tabular-nums truncate ${valueClass}`}
+        style={{ fontSize: 'clamp(1.125rem, 10.5cqi, 2.75rem)' }}
+      >
+        {value}
+      </p>
     </div>
   )
 }
 
-function WeeklyBarChart({ data, color = '#4F46E5' }: { data: { label: string; revenue: number }[]; color?: string }) {
+function WeeklyBarChart({ data, color = '#16a34a' }: { data: { label: string; revenue: number }[]; color?: string }) {
   const max = Math.max(...data.map(d => d.revenue), 1)
   const H = 100
   const TOP_PAD = 24
@@ -471,32 +477,30 @@ function WidgetBody(p: WidgetBodyProps) {
 
   switch (id) {
     case 'stat-revenue':
-      return <StatBody value={formatCurrency(stats.totalRevenue, 'CZK')} tint={color} icon={<TrendingUp className="h-4 w-4 text-white" />} />
+      return <StatBody value={formatCurrency(stats.totalRevenue, 'CZK')} tint={color} icon={<TrendingUp className="h-4 w-4" />} />
     case 'stat-expenses':
-      return <StatBody value={formatCurrency(stats.totalExpenses, 'CZK')} tint={color} icon={<TrendingDown className="h-4 w-4 text-white" />} />
+      return <StatBody value={formatCurrency(stats.totalExpenses, 'CZK')} tint={color} icon={<TrendingDown className="h-4 w-4" />} />
     case 'stat-profit': {
       const positive = stats.netProfit >= 0
       return (
-        <div className="h-full flex flex-col justify-center">
-          <div className={`h-8 w-8 rounded-full flex items-center justify-center mb-2 ${positive ? 'bg-emerald-600' : 'bg-red-500'}`}>
-            <Wallet className="h-4 w-4 text-white" />
-          </div>
-          <p className={`text-lg font-bold tabular-nums truncate ${positive ? 'text-emerald-700' : 'text-red-600'}`}>
-            {positive ? '+' : ''}{formatCurrency(stats.netProfit, 'CZK')}
-          </p>
-        </div>
+        <StatBody
+          value={`${positive ? '+' : ''}${formatCurrency(stats.netProfit, 'CZK')}`}
+          tint={positive ? '#16a34a' : '#dc2626'}
+          valueClass={positive ? 'text-emerald-700' : 'text-red-600'}
+          icon={<Wallet className="h-4 w-4" />}
+        />
       )
     }
     case 'stat-vat':
-      return <StatBody value={formatCurrency(stats.totalVat, 'CZK')} tint={color} icon={<Receipt className="h-4 w-4 text-white" />} />
+      return <StatBody value={formatCurrency(stats.totalVat, 'CZK')} tint={color} icon={<Receipt className="h-4 w-4" />} />
     case 'stat-pending':
-      return <StatBody value={formatCurrency(stats.totalPendingAndOverdue, 'CZK')} tint={color} icon={<AlertCircle className="h-4 w-4 text-white" />} />
+      return <StatBody value={formatCurrency(stats.totalPendingAndOverdue, 'CZK')} tint={color} icon={<AlertCircle className="h-4 w-4" />} />
     case 'stat-clients':
-      return <StatBody value={String(stats.clientCount)} tint={color} icon={<Users className="h-4 w-4 text-white" />} />
+      return <StatBody value={String(stats.clientCount)} tint={color} icon={<Users className="h-4 w-4" />} />
     case 'stat-avg-invoice':
-      return <StatBody value={formatCurrency(stats.avgInvoiceValue, 'CZK')} tint={color} icon={<Calculator className="h-4 w-4 text-white" />} />
+      return <StatBody value={formatCurrency(stats.avgInvoiceValue, 'CZK')} tint={color} icon={<Calculator className="h-4 w-4" />} />
     case 'stat-margin':
-      return <StatBody value={`${stats.marginPct.toFixed(1)} %`} tint={color} icon={<Percent className="h-4 w-4 text-white" />} />
+      return <StatBody value={`${stats.marginPct.toFixed(1)} %`} tint={color} icon={<Percent className="h-4 w-4" />} />
 
     case 'chart-revenue':
       return <RevenueExpensesChart months={chartMonths} color={color} />
@@ -510,7 +514,7 @@ function WidgetBody(p: WidgetBodyProps) {
       return <WeeklyBarChart data={weeklyRevenue} color={color} />
 
     case 'list-overdue':
-      return overdueList.length === 0 ? <EmptyState text="Nic po splatnosti 🎉" /> : (
+      return overdueList.length === 0 ? <EmptyState text="Nic po splatnosti" /> : (
         <div>{overdueList.map(i => (
           <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={formatCurrency(i.total, i.currency)} rightSub={`${i.daysOverdue} dní`} />
         ))}</div>
@@ -544,7 +548,7 @@ function WidgetBody(p: WidgetBodyProps) {
             <span className="text-slate-400">cíl {formatCurrency(goal, 'CZK')}</span>
           </div>
           <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-            <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: color ?? '#4F46E5' }} />
+            <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: color ?? '#16a34a' }} />
           </div>
           <div className="flex items-center justify-between">
             <span className="text-lg font-bold text-slate-900">{pct}%</span>

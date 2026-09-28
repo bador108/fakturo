@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Code2, Palette, PenLine, Camera } from 'lucide-react'
+import { Check, Code2, Palette, PenLine, Camera } from 'lucide-react'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/pravidelne-fakturace' },
@@ -53,7 +53,7 @@ export default function PravidelneFacturacePage() {
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 80px', textAlign: 'center' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 12px', borderRadius: 999, background: C.greenSoft, border: `1px solid ${C.green}33`, fontSize: 12, fontWeight: 600, color: C.green, marginBottom: 24 }}>
-          ✓ Součást Start a Pro plánu
+          <Check size={14} strokeWidth={2.5} aria-hidden />Součást Start a Pro plánu
         </div>
         <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 24px', maxWidth: 860 }}>
           Vystav fakturu jednou<br />Posílej ji každý měsíc automaticky

@@ -7,6 +7,8 @@ import { Plus, Trash2, Save, Send, FileDown, Search, Mail, X, Copy, FileText, Us
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
+import { DatePicker } from '@/components/ui/date-picker'
+import { addDays, todayIso } from '@/components/ui/calendar-utils'
 import { ItemTemplatesPicker } from '@/components/ItemTemplatesPicker'
 import { ClientPicker } from '@/components/ClientPicker'
 import { useToast } from '@/components/Toast'
@@ -437,9 +439,12 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           <option value="EUR" disabled={!isPaidPlan}>EUR – Euro{!isPaidPlan ? ' (Start)' : ''}</option>
           <option value="USD" disabled={!isPaidPlan}>USD – US Dollar{!isPaidPlan ? ' (Start)' : ''}</option>
         </Select>
-        <Input label="Datum vystavení" type="date" value={form.issue_date} onChange={e => set('issue_date', e.target.value)} />
-        <Input label="Datum splatnosti" type="date" value={form.due_date} onChange={e => set('due_date', e.target.value)} />
-        <Input label="DUZP" type="date" value={form.duzp} onChange={e => set('duzp', e.target.value)} />
+        <DatePicker label="Datum vystavení" value={form.issue_date} onChange={v => set('issue_date', v)}
+          shortcuts={[{ label: 'Dnes', value: todayIso() }, { label: 'Včera', value: addDays(todayIso(), -1) }]} />
+        <DatePicker label="Datum splatnosti" value={form.due_date} onChange={v => set('due_date', v)}
+          shortcuts={[7, 14, 30].map(n => ({ label: `${n} dní`, value: addDays(form.issue_date, n) }))} />
+        <DatePicker label="DUZP" value={form.duzp} onChange={v => set('duzp', v)}
+          shortcuts={[{ label: 'Jako vystavení', value: form.issue_date }, { label: 'Dnes', value: todayIso() }]} />
         <Input label="Variabilní symbol" placeholder={form.invoice_number.replace(/\D/g, '')} value={form.variable_symbol} onChange={e => set('variable_symbol', e.target.value)} />
         <Select label="Způsob úhrady" value={form.payment_method} onChange={e => set('payment_method', e.target.value as InvoiceFormData['payment_method'])}>
           <option value="bank_transfer">Bankovní převod</option>

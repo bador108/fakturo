@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { RefreshCw, Plus, Trash2, ToggleLeft, ToggleRight } from 'lucide-react'
 import { formatDate } from '@/lib/utils'
 import { RecurringInvoiceForm } from '@/components/RecurringInvoiceForm'
 import { ProUpsell } from '@/components/ProUpsell'
+import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import type { RecurringInvoice } from '@/types'
 
 const recurrenceLabel: Record<string, string> = {
@@ -21,15 +22,21 @@ interface Props {
 export function RecurringPageClient({ isProPlan }: Props) {
   const [items, setItems] = useState<RecurringInvoice[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [showForm, setShowForm] = useState(false)
 
-  useEffect(() => {
+  const load = useCallback(() => {
     if (!isProPlan) { setLoading(false); return }
+    setLoading(true)
+    setFailed(false)
     fetch('/api/recurring')
-      .then(r => r.json())
-      .then(d => { setItems(d ?? []); setLoading(false) })
-      .catch(() => setLoading(false))
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(d => setItems(Array.isArray(d) ? d : []))
+      .catch(() => setFailed(true))
+      .finally(() => setLoading(false))
   }, [isProPlan])
+
+  useEffect(() => { load() }, [load])
 
   async function toggleActive(id: string, current: boolean) {
     await fetch(`/api/recurring/${id}`, {
@@ -88,7 +95,9 @@ export function RecurringPageClient({ isProPlan }: Props) {
 
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-sm text-slate-400">Načítám…</div>
+          <ListSkeleton rows={3} />
+        ) : failed ? (
+          <ErrorState title="Šablony se nepodařilo načíst" onRetry={load} />
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center py-20">
             <div className="h-16 w-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
@@ -100,11 +109,11 @@ export function RecurringPageClient({ isProPlan }: Props) {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-50">
+          <div className="stagger divide-y divide-slate-50">
             {items.map(r => (
               <div key={r.id} className="flex items-center gap-3 px-4 md:px-6 py-4">
                 <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${r.is_active ? 'bg-brand-soft' : 'bg-slate-100'}`}>
-                  <RefreshCw className={`h-4 w-4 ${r.is_active ? 'text-indigo-400' : 'text-slate-400'}`} />
+                  <RefreshCw className={`h-4 w-4 ${r.is_active ? 'text-slate-600' : 'text-slate-300'}`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className={`font-medium text-sm ${r.is_active ? 'text-slate-800' : 'text-slate-400'} truncate`}>

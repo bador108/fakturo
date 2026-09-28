@@ -6,6 +6,7 @@ import { formatCurrency, formatDate } from '@/lib/utils'
 import { readReceiptFile } from '@/lib/receiptOcr'
 import { CopyButton } from '@/components/CopyButton'
 import { ProUpsell } from '@/components/ProUpsell'
+import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import type { Expense, ExpenseCategory, Currency } from '@/types'
 
 const categories: { key: ExpenseCategory; label: string }[] = [
@@ -17,14 +18,8 @@ const categories: { key: ExpenseCategory; label: string }[] = [
   { key: 'ostatni', label: 'Ostatní' },
 ]
 
-const catColors: Record<ExpenseCategory, string> = {
-  kancelar: 'bg-blue-50 text-blue-600',
-  cestovne: 'bg-amber-50 text-amber-600',
-  software: 'bg-purple-50 text-purple-600',
-  hardware: 'bg-slate-100 text-slate-600',
-  marketing: 'bg-pink-50 text-pink-600',
-  ostatni: 'bg-slate-100 text-slate-500',
-}
+// Kategorie jsou jen štítek — jedna neutrální barva, barevný akcent patří hlavní akci.
+const CATEGORY_CHIP = 'bg-slate-100 text-slate-600'
 
 const today = new Date().toISOString().slice(0, 10)
 
@@ -58,6 +53,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   const [ocr, setOcr] = useState<{ state: 'idle' | 'reading' | 'done' | 'failed'; progress: number }>({ state: 'idle', progress: 0 })
   const ocrRun = useRef(0)
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState(emptyForm)
   const [saving, setSaving] = useState(false)
@@ -67,11 +63,17 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [inboxAddress, setInboxAddress] = useState<string | null>(null)
 
+  // Chyba se ukáže jen při prvním načtení — obnovování na pozadí potichu zkusí příště znovu.
   const loadExpenses = useCallback(async (initial = false) => {
+    if (initial) { setLoading(true); setFailed(false) }
     try {
-      const d = await fetch('/api/expenses').then(r => r.json())
+      const res = await fetch('/api/expenses')
+      if (!res.ok) throw new Error(String(res.status))
+      const d = await res.json()
       if (Array.isArray(d)) setExpenses(d)
-    } catch {}
+    } catch {
+      if (initial) setFailed(true)
+    }
     if (initial) setLoading(false)
   }, [])
 
@@ -530,7 +532,9 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       {/* List */}
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-sm text-slate-400">Načítám…</div>
+          <ListSkeleton rows={5} />
+        ) : failed ? (
+          <ErrorState title="Výdaje se nepodařilo načíst" onRetry={() => loadExpenses(true)} />
         ) : expenses.length === 0 ? (
           <div className="flex flex-col items-center py-20">
             <div className="h-16 w-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
@@ -540,7 +544,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
             <p className="text-xs text-slate-400 mt-1">Evidujte náklady pro přehled a daně</p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-50">
+          <div className="stagger divide-y divide-slate-50">
             {expenses.map(e => (
               <div key={e.id} className="flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50/50 group">
                 <div className="h-9 w-9 bg-slate-50 rounded-xl flex items-center justify-center shrink-0">
@@ -552,7 +556,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
                     {formatDate(e.date)}{e.description ? ` · ${e.description}` : ''}
                   </p>
                 </div>
-                <span className={`hidden sm:inline text-xs px-2.5 py-1 rounded-full font-medium ${catColors[e.category]}`}>
+                <span className={`hidden sm:inline text-xs px-2.5 py-1 rounded-full font-medium ${CATEGORY_CHIP}`}>
                   {categories.find(c => c.key === e.category)?.label}
                 </span>
                 {e.vat_claimable && (

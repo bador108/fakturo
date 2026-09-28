@@ -22,11 +22,11 @@ export function CashflowChart({ months }: CashflowChartProps) {
     <div className="w-full overflow-x-auto">
       <div className="flex gap-4 mb-3 text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand" />
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-green-600" />
           Zaplaceno
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-brand-soft" />
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-gray-300" />
           Fakturováno
         </span>
       </div>
@@ -44,7 +44,7 @@ export function CashflowChart({ months }: CashflowChartProps) {
                 width={barWidth}
                 height={revenueH || 2}
                 rx={3}
-                fill="#6366f1"
+                fill="#16a34a"
                 opacity={0.9}
               />
               <rect
@@ -53,7 +53,7 @@ export function CashflowChart({ months }: CashflowChartProps) {
                 width={barWidth}
                 height={invoicedH || 2}
                 rx={3}
-                fill="#c7d2fe"
+                fill="#d1d5db"
               />
               <text
                 x={x + barWidth}

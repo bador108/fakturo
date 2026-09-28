@@ -3,10 +3,10 @@ import { cn } from '@/lib/utils'
 import { T, seg, easeOut, typed, czk } from './timeline'
 
 const ROWS = [
-  { vendor: 'WeWork', meta: '1. 9. 2026 · Sdílená kancelář, září', cat: ['Kancelář', 'bg-blue-50 text-blue-600'], vat: true, amount: '4 500,00 Kč' },
-  { vendor: 'Meta Ads', meta: '12. 9. 2026 · Kampaň na Instagramu', cat: ['Marketing', 'bg-pink-50 text-pink-600'], vat: false, amount: '2 500,00 Kč' },
+  { vendor: 'WeWork', meta: '1. 9. 2026 · Sdílená kancelář, září', cat: ['Kancelář', 'bg-slate-100 text-slate-600'], vat: true, amount: '4 500,00 Kč' },
+  { vendor: 'Meta Ads', meta: '12. 9. 2026 · Kampaň na Instagramu', cat: ['Marketing', 'bg-slate-100 text-slate-600'], vat: false, amount: '2 500,00 Kč' },
 ] as const
-const ADOBE = { vendor: 'Adobe', meta: '23. 9. 2026 · Předplatné Creative Cloud', cat: ['Software', 'bg-violet-50 text-violet-600'], vat: false, amount: '899,00 Kč' } as const
+const ADOBE = { vendor: 'Adobe', meta: '23. 9. 2026 · Předplatné Creative Cloud', cat: ['Software', 'bg-slate-100 text-slate-600'], vat: false, amount: '899,00 Kč' } as const
 
 function Row({ r }: { r: { vendor: string; meta: string; cat: readonly [string, string]; vat: boolean; amount: string } }) {
   return (

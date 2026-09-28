@@ -165,7 +165,7 @@ function ProfileForm({
                 </div>
               ) : (
                 <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                  <Crown className="h-3.5 w-3.5 text-violet-400" />
+                  <Crown className="h-3.5 w-3.5 text-slate-400" />
                   Logo na faktuře je součástí Pro plánu. <Link href="/cenik" className="text-brand hover:underline">Upgradovat</Link>
                 </p>
               )}
@@ -277,7 +277,7 @@ export function SenderProfilesManager({ userId, profiles: initial, canBrand, isP
         </button>
       ) : (
         <p className="text-xs text-slate-400 flex items-center gap-1.5 px-1">
-          <Crown className="h-3.5 w-3.5 text-violet-400" />
+          <Crown className="h-3.5 w-3.5 text-slate-400" />
           Víc profilů dodavatele je součástí Pro plánu. <Link href="/cenik" className="text-brand hover:underline">Upgradovat</Link>
         </p>
       )}

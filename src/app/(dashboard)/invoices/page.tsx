@@ -1,9 +1,10 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import { FileText, Plus, Search } from 'lucide-react'
 import { StatusBadge } from '@/components/ui/badge'
+import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import type { Invoice, InvoiceFilter } from '@/types'
 
@@ -21,20 +22,27 @@ const filters: { key: ExtendedFilter; label: string }[] = [
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([])
   const [loading, setLoading] = useState(true)
+  const [failed, setFailed] = useState(false)
   const [filter, setFilter] = useState<ExtendedFilter>('all')
   const [search, setSearch] = useState('')
+
+  const load = useCallback(() => {
+    setLoading(true)
+    setFailed(false)
+    fetch('/api/invoices')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => setInvoices(Array.isArray(d) ? d : []))
+      .catch(() => setFailed(true))
+      .finally(() => setLoading(false))
+  }, [])
 
   useEffect(() => {
     // Read filter from URL
     const params = new URLSearchParams(window.location.search)
     const f = params.get('filter') as ExtendedFilter | null
     if (f && filters.some(x => x.key === f)) setFilter(f)
-
-    fetch('/api/invoices')
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(d => { setInvoices(Array.isArray(d) ? d : []); setLoading(false) })
-      .catch(() => setLoading(false))
-  }, [])
+    load()
+  }, [load])
 
   const today = new Date().toISOString().slice(0, 10)
 
@@ -69,7 +77,7 @@ export default function InvoicesPage() {
         <h1 className="text-2xl font-semibold text-slate-900">Faktury</h1>
         <Link
           href="/invoices/new"
-          className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft"
+          className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition active:scale-[0.98] shadow-sm shadow-brand-soft"
         >
           <Plus className="h-4 w-4" />
           Nová faktura
@@ -116,7 +124,9 @@ export default function InvoicesPage() {
 
         {/* List */}
         {loading ? (
-          <div className="py-16 text-center text-sm text-slate-400">Načítám…</div>
+          <ListSkeleton rows={6} />
+        ) : failed ? (
+          <ErrorState title="Faktury se nepodařilo načíst" onRetry={load} />
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center py-16">
             <FileText className="h-10 w-10 text-slate-200 mb-3" />
@@ -128,7 +138,7 @@ export default function InvoicesPage() {
             )}
           </div>
         ) : (
-          <div className="divide-y divide-slate-50">
+          <div className="stagger divide-y divide-slate-50">
             {filtered.map(inv => (
               <Link
                 key={inv.id}
@@ -136,7 +146,7 @@ export default function InvoicesPage() {
                 className="flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50 transition group"
               >
                 <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0">
-                  <FileText className="h-4 w-4 text-indigo-400" />
+                  <FileText className="h-4 w-4 text-slate-500" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-slate-800 text-sm group-hover:text-brand transition truncate">

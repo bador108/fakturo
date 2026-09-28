@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { formatCurrency } from '@/lib/utils'
 import type { ItemTemplate } from '@/types'
+import { Skeleton } from '@/components/ui/states'
 
 export function ItemTemplatesManager() {
   const [templates, setTemplates] = useState<ItemTemplate[]>([])
@@ -55,7 +56,7 @@ export function ItemTemplatesManager() {
     setTemplates(t => t.filter(x => x.id !== id))
   }
 
-  if (loading) return <div className="text-sm text-slate-400 py-4">Načítám…</div>
+  if (loading) return <div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-10 w-full rounded-lg" />)}<span className="sr-only">Načítám…</span></div>
 
   return (
     <div className="space-y-3">

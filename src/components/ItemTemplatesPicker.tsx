@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Bookmark, Plus, Trash2, X, Check } from 'lucide-react'
 import type { ItemTemplate, InvoiceItemDraft } from '@/types'
+import { Skeleton } from '@/components/ui/states'
 
 interface Props {
   onAdd: (item: InvoiceItemDraft) => void
@@ -79,7 +80,7 @@ export function ItemTemplatesPicker({ onAdd, currentItems }: Props) {
 
             <div className="flex-1 overflow-y-auto">
               {loading ? (
-                <div className="py-10 text-center text-sm text-slate-400">Načítám…</div>
+                <div className="px-4"><div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-12 w-full rounded-lg" />)}<span className="sr-only">Načítám…</span></div></div>
               ) : templates.length === 0 ? (
                 <div className="py-10 text-center text-sm text-slate-400">
                   <Bookmark className="h-8 w-8 text-slate-200 mx-auto mb-2" />

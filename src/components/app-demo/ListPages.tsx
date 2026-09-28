@@ -48,7 +48,7 @@ export function InvoicesPage({ t }: { t: number }) {
             const [label, cls] = BADGE[inv.status]
             return (
               <div key={inv.name} className="flex items-center gap-3 px-6 overflow-hidden" style={{ height: 66 * (1 - out), opacity: 1 - out }}>
-                <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-indigo-400" /></div>
+                <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-slate-500" /></div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-slate-800 text-sm truncate">{inv.name}</p>
                   <p className="text-xs text-slate-400 mt-0.5 truncate">{inv.meta}</p>

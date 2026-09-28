@@ -77,7 +77,7 @@ export default async function ClientDetailPage({ params }: { params: { name: str
             + Nová faktura
           </Link>
         </div>
-        <div className="divide-y divide-slate-50">
+        <div className="stagger divide-y divide-slate-50">
           {invoices.map(inv => (
             <Link
               key={inv.id}
@@ -85,7 +85,7 @@ export default async function ClientDetailPage({ params }: { params: { name: str
               className="flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50 transition group"
             >
               <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0">
-                <FileText className="h-4 w-4 text-indigo-400" />
+                <FileText className="h-4 w-4 text-slate-500" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-slate-800 text-sm group-hover:text-brand transition">

@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronDown, Search, UserCheck } from 'lucide-react'
 import type { Client } from '@/types'
+import { Skeleton } from '@/components/ui/states'
 
 interface Props {
   onSelect: (c: Client) => void
@@ -71,7 +72,7 @@ export function ClientPicker({ onSelect }: Props) {
           </div>
           <div className="max-h-52 overflow-y-auto">
             {!loaded ? (
-              <p className="text-xs text-slate-400 px-3 py-4 text-center">Načítám…</p>
+              <div className="px-3"><div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-8 w-full rounded-lg" />)}<span className="sr-only">Načítám…</span></div></div>
             ) : filtered.length === 0 ? (
               <p className="text-xs text-slate-400 px-3 py-4 text-center">
                 {clients.length === 0 ? 'Žádní uložení klienti' : 'Nenalezen'}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Check } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import type { SenderProfile } from '@/types'
@@ -66,7 +67,7 @@ export function SenderProfileForm({ userId, profile }: Props) {
       </div>
       <div className="flex items-center gap-3">
         <Button onClick={save} loading={saving}>Uložit</Button>
-        {saved && <span className="text-sm text-green-600">Uloženo ✓</span>}
+        {saved && <span className="flex items-center gap-1 text-sm text-emerald-700"><Check className="h-4 w-4" strokeWidth={2.25} />Uloženo</span>}
       </div>
     </div>
   )

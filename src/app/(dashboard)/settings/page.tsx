@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { Check } from 'lucide-react'
 import { createServiceClient } from '@/lib/supabase'
 import { SenderProfilesManager } from '@/components/SenderProfilesManager'
 import { ItemTemplatesManager } from '@/components/ItemTemplatesManager'
@@ -50,12 +51,12 @@ export default async function SettingsPage() {
           <SubscriptionSettings planName={plan === 'pro' ? 'Pro' : 'Start'} initial={subscription} />
         ) : plan === 'pro' ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-green-600 font-medium">✓ Pro plán aktivní – neomezené faktury + všechny funkce</p>
+            <p className="flex items-center gap-1.5 text-sm text-emerald-700 font-medium"><Check className="h-4 w-4" strokeWidth={2.25} />Pro plán aktivní – neomezené faktury + všechny funkce</p>
             <ManageSubscriptionButton />
           </div>
         ) : plan === 'start' ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-brand font-medium">✓ Start plán aktivní – neomezené faktury</p>
+            <p className="flex items-center gap-1.5 text-sm text-emerald-700 font-medium"><Check className="h-4 w-4" strokeWidth={2.25} />Start plán aktivní – neomezené faktury</p>
             <ManageSubscriptionButton />
           </div>
         ) : (

@@ -9,11 +9,11 @@ interface Props {
 
 const STYLES = {
   start: { bg: 'bg-brand-soft/60', iconBg: 'bg-brand-soft', icon: 'text-brand', btn: 'bg-brand hover:bg-brand-dark', cta: 'Upgradovat na Start' },
-  pro: { bg: 'bg-violet-50/50', iconBg: 'bg-violet-100', icon: 'text-violet-600', btn: 'bg-violet-600 hover:bg-violet-700', cta: 'Upgradovat na Pro' },
+  pro: { bg: 'bg-brand-soft/60', iconBg: 'bg-brand-soft', icon: 'text-brand', btn: 'bg-brand hover:bg-brand-dark', cta: 'Upgradovat na Pro' },
 }
 
 // Zámek na placené funkce — konzistentní vzhled napříč appkou (Nastavení, /recurring,
-// /expenses, dashboard, atd). minPlan řídí jen barvu a text tlačítka, odkaz je vždy na ceník.
+// /expenses, dashboard, atd). minPlan řídí jen text tlačítka, odkaz je vždy na ceník. Jedna akcentní barva pro oba plány.
 export function ProUpsell({ title, description, minPlan = 'pro' }: Props) {
   const s = STYLES[minPlan]
   return (

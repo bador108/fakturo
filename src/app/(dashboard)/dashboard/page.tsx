@@ -4,7 +4,7 @@ import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid } from '@/lib/plan'
 import { formatCurrency, formatDate } from '@/lib/utils'
-import { Plus, AlertCircle, FileText, TrendingUp, CheckCircle, Clock } from 'lucide-react'
+import { Plus, AlertCircle, FileText } from 'lucide-react'
 import type { Invoice, Expense } from '@/types'
 import { FinanceDashboardGrid } from '@/components/FinanceDashboardGrid'
 import { ProUpsell } from '@/components/ProUpsell'
@@ -40,12 +40,13 @@ function buildMonthRows(invoices: Invoice[]): MonthRow[] {
 }
 
 const CAT_COLORS: Record<string, string> = {
-  software:  '#6366f1',
-  hardware:  '#8b5cf6',
-  marketing: '#ec4899',
-  kancelar:  '#3b82f6',
-  cestovne:  '#f59e0b',
-  ostatni:   '#94a3b8',
+  // Klidná škála od černé po světle šedou, zelená jen pro jednu kategorii — žádná duha.
+  software:  '#0c0c0e',
+  hardware:  '#475569',
+  marketing: '#16a34a',
+  kancelar:  '#94a3b8',
+  cestovne:  '#cbd5e1',
+  ostatni:   '#e2e8f0',
 }
 const CAT_LABELS: Record<string, string> = {
   software: 'Software', hardware: 'Hardware', marketing: 'Marketing',
@@ -93,29 +94,31 @@ export default async function DashboardPage() {
       revenue: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + Number(i.total), 0),
       pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + Number(i.total), 0),
     }
-    const statCards = [
-      { label: 'Celkový příjem', value: formatCurrency(stats.revenue, 'CZK'), icon: TrendingUp, bg: 'bg-brand' },
-      { label: 'Zaplaceno', value: stats.paid, icon: CheckCircle, bg: 'bg-emerald-600' },
-      { label: 'Čeká na platbu', value: formatCurrency(stats.pending, 'CZK'), icon: Clock, bg: 'bg-amber-600' },
-      { label: 'Po splatnosti', value: overdueCount, icon: AlertCircle, bg: 'bg-red-500' },
-    ]
     const recent = invoices.slice(0, 8)
+    const paidLabel = stats.paid === 1 ? 'zaplacená faktura' : stats.paid >= 2 && stats.paid <= 4 ? 'zaplacené faktury' : 'zaplacených faktur'
 
     return (
       <div className="space-y-8 max-w-5xl">
         {header}
         {overdueAlert}
 
+        {/* Jedno velké číslo (příjem), zbytek tichý. */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {statCards.map(({ label, value, icon: Icon, bg }) => (
-            <div key={label} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-3 md:p-5">
-              <div className={`inline-flex items-center justify-center h-8 w-8 md:h-9 md:w-9 rounded-full ${bg} mb-2 md:mb-3`}>
-                <Icon className="h-4 w-4 text-white" />
-              </div>
-              <p className="text-lg md:text-2xl font-bold text-slate-900 leading-tight break-all">{value}</p>
-              <p className="text-xs text-slate-400 mt-0.5">{label}</p>
-            </div>
-          ))}
+          <div className="col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm p-5 md:p-6">
+            <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Celkový příjem</p>
+            <p className="mt-2 text-4xl md:text-5xl font-semibold tracking-[-0.035em] text-slate-900 tabular-nums leading-none break-words">
+              {formatCurrency(stats.revenue, 'CZK')}
+            </p>
+            <p className="mt-3 text-sm text-slate-500">{stats.paid} {paidLabel}</p>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 flex flex-col justify-end">
+            <p className="text-xs text-slate-400">Čeká na platbu</p>
+            <p className="mt-1 text-lg font-semibold text-slate-700 tabular-nums leading-tight break-words">{formatCurrency(stats.pending, 'CZK')}</p>
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 flex flex-col justify-end">
+            <p className="text-xs text-slate-400">Po splatnosti</p>
+            <p className={`mt-1 text-lg font-semibold tabular-nums leading-tight ${overdueCount > 0 ? 'text-red-600' : 'text-slate-700'}`}>{overdueCount}</p>
+          </div>
         </div>
 
         <ProUpsell
@@ -142,11 +145,11 @@ export default async function DashboardPage() {
               </Link>
             </div>
           ) : (
-            <div className="divide-y divide-slate-50">
+            <div className="stagger divide-y divide-slate-50">
               {recent.map(inv => (
                 <Link key={inv.id} href={`/invoices/${inv.id}`} className="flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50 transition group">
                   <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0">
-                    <FileText className="h-4 w-4 text-indigo-400" />
+                    <FileText className="h-4 w-4 text-slate-500" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-slate-800 text-sm group-hover:text-brand transition truncate">{inv.client_name}</p>

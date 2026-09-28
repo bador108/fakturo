@@ -23,7 +23,7 @@ export function ValueBubble({ x, y, text }: { x: number; y: number; text: string
 }
 
 // ── Revenue vs Expenses bar chart ─────────────────────────────────
-export function RevenueExpensesChart({ months, color = '#6366f1' }: { months: MonthBar[]; color?: string }) {
+export function RevenueExpensesChart({ months, color = '#16a34a' }: { months: MonthBar[]; color?: string }) {
   const maxVal = Math.max(...months.flatMap(m => [m.revenue, m.expenses]), 1)
   const H = 140
   const TOP_PAD = 26

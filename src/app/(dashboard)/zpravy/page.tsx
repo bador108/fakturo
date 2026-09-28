@@ -60,7 +60,7 @@ export default async function ZpravyPage() {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className={cn(
                   'text-xs font-medium px-2 py-0.5 rounded-full',
-                  m.source === 'contact' ? 'bg-indigo-50 text-indigo-600' : 'bg-emerald-50 text-emerald-600'
+                  m.source === 'contact' ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-600'
                 )}>
                   {sourceLabel[m.source] ?? m.source}
                 </span>

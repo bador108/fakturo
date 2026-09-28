@@ -4,10 +4,17 @@ import { useState, useEffect } from 'react'
 import { Plus, Trash2, X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
+import { DatePicker } from '@/components/ui/date-picker'
+import { parseIso, toIso, todayIso } from '@/components/ui/calendar-utils'
 import { Button } from '@/components/ui/button'
 import { ClientPicker } from '@/components/ClientPicker'
 import { calcTotals, formatCurrency } from '@/lib/utils'
 import type { RecurringInvoice, InvoiceItemDraft, Client, SenderProfile, VatRate, Currency } from '@/types'
+
+function firstOfNextMonth(): string {
+  const t = parseIso(todayIso())!
+  return toIso(t.y, t.m + 1, 1)
+}
 
 interface Props {
   onCreated: (r: RecurringInvoice) => void
@@ -152,7 +159,8 @@ export function RecurringInvoiceForm({ onCreated, onCancel }: Props) {
           <option value="quarterly">Čtvrtletně</option>
           <option value="yearly">Ročně</option>
         </Select>
-        <Input label="První vystavení" type="date" value={nextDate} onChange={e => setNextDate(e.target.value)} />
+        <DatePicker label="První vystavení" value={nextDate} onChange={setNextDate}
+          shortcuts={[{ label: 'Dnes', value: todayIso() }, { label: '1. příštího měsíce', value: firstOfNextMonth() }]} />
         <Input label="Splatnost (dní)" type="number" min={1} value={dueDays} onChange={e => setDueDays(Number(e.target.value))} />
         <Select label="Měna" value={currency} onChange={e => setCurrency(e.target.value as Currency)}>
           <option value="CZK">CZK</option>

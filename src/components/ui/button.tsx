@@ -15,7 +15,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || loading}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed',
+          'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition duration-150 enabled:active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed',
           {
             'bg-brand text-white hover:bg-brand-dark focus:ring-brand': variant === 'primary',
             'bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 focus:ring-zinc-400': variant === 'secondary',

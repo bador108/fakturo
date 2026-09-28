@@ -25,7 +25,7 @@ export function RecurringPage({ t }: { t: number }) {
           const on = !r.paused || t >= T.toggleOn
           return (
             <div key={r.name} className="flex items-center gap-3 px-6 py-4">
-              <div className={cn('h-9 w-9 rounded-xl flex items-center justify-center', on ? 'bg-brand-soft' : 'bg-slate-100')}><RefreshCw className={cn('h-4 w-4', on ? 'text-indigo-400' : 'text-slate-400')} /></div>
+              <div className={cn('h-9 w-9 rounded-xl flex items-center justify-center', on ? 'bg-brand-soft' : 'bg-slate-100')}><RefreshCw className={cn('h-4 w-4', on ? 'text-slate-600' : 'text-slate-300')} /></div>
               <div className="flex-1 min-w-0">
                 <p className={cn('font-medium text-sm', on ? 'text-slate-800' : 'text-slate-400')}>{r.name}</p>
                 <p className="text-xs text-slate-400 mt-0.5">{r.meta}</p>

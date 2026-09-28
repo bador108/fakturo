@@ -19,7 +19,7 @@ function Row({ name, meta, status, total, pop }: { name: string; meta: string; s
   const [label, cls] = BADGE[status]
   return (
     <div className="flex items-center gap-3 px-4 py-4">
-      <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-indigo-400" /></div>
+      <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-slate-500" /></div>
       <div className="flex-1 min-w-0">
         <p className="font-medium text-slate-800 text-sm truncate">{name}</p>
         <p className="text-[11px] text-slate-400 mt-0.5 truncate">{meta}</p>

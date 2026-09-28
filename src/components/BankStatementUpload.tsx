@@ -100,7 +100,7 @@ export function BankStatementUpload() {
           onDrop={onDrop}
           onClick={() => inputRef.current?.click()}
           className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition ${
-            dragging ? 'border-indigo-400 bg-brand-soft' : 'border-slate-200 hover:border-brand-soft hover:bg-slate-50'
+            dragging ? 'border-brand bg-brand-soft' : 'border-slate-200 hover:border-brand-soft hover:bg-slate-50'
           }`}
         >
           <input

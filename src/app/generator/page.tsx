@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { Plus, Trash2, FileDown, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
+import { DatePicker } from '@/components/ui/date-picker'
+import { addDays, todayIso } from '@/components/ui/calendar-utils'
 import { useToast } from '@/components/Toast'
 import { calcTotals, formatCurrency } from '@/lib/utils'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate } from '@/types'
@@ -140,8 +142,10 @@ export default function GeneratorPage() {
             <option value="EUR">EUR – Euro</option>
             <option value="USD">USD – US Dollar</option>
           </Select>
-          <Input label="Datum vystavení" type="date" value={form.issue_date} onChange={e => set('issue_date', e.target.value)} />
-          <Input label="Datum splatnosti" type="date" value={form.due_date} onChange={e => set('due_date', e.target.value)} />
+          <DatePicker label="Datum vystavení" value={form.issue_date} onChange={v => set('issue_date', v)}
+            shortcuts={[{ label: 'Dnes', value: todayIso() }, { label: 'Včera', value: addDays(todayIso(), -1) }]} />
+          <DatePicker label="Datum splatnosti" value={form.due_date} onChange={v => set('due_date', v)}
+            shortcuts={[7, 14, 30].map(n => ({ label: `${n} dní`, value: addDays(form.issue_date, n) }))} />
         </div>
 
         {/* Sender + Client */}
@@ -244,7 +248,7 @@ export default function GeneratorPage() {
         {/* CTA */}
         <div className="bg-brand-soft border border-brand-soft rounded-2xl p-6 flex items-center justify-between">
           <div>
-            <p className="font-semibold text-indigo-900">Chcete ukládat faktury a sledovat platby?</p>
+            <p className="font-semibold text-slate-900">Chcete ukládat faktury a sledovat platby?</p>
             <p className="text-sm text-brand mt-1">Registrace zdarma · 5 faktur měsíčně bez poplatku</p>
           </div>
           <Link href="/sign-up" className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm">

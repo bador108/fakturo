@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PricingSection } from '@/components/PricingSection'
 import { AuthLink } from '@/components/home/HomeAuthLinks'
@@ -151,7 +152,7 @@ function BankMock() {
             <div><div style={{ fontSize: 13, fontWeight: 600 }}>{tx.from}</div><div style={{ fontSize: 11, color: C.muted }}>VS {tx.vs}</div></div>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: 14, fontWeight: 700, color: tx.amount.startsWith('+') ? C.green : C.fg2 }}>{tx.amount} Kč</div>
-              {tx.match ? <div style={{ fontSize: 10, color: C.primary, fontWeight: 600 }}>✓ Spárováno → {tx.match}</div> : <div style={{ fontSize: 10, color: C.muted }}>—</div>}
+              {tx.match ? <div style={{ fontSize: 10, color: C.primary, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}><Check size={11} strokeWidth={2.75} aria-hidden />Spárováno → {tx.match}</div> : <div style={{ fontSize: 10, color: C.muted }}>—</div>}
             </div>
           </div>
         ))}

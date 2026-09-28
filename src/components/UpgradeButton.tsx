@@ -92,27 +92,18 @@ export function UpgradeButton() {
                     onClick={() => setSelected(plan.id)}
                     className={cn(
                       'rounded-xl border-2 p-4 text-left transition-all',
-                      isSelected
-                        ? plan.color === 'indigo'
-                          ? 'border-brand bg-brand-soft'
-                          : 'border-violet-500 bg-violet-50'
-                        : 'border-slate-200 bg-white hover:border-slate-300',
+                      isSelected ? 'border-brand bg-brand-soft' : 'border-slate-200 bg-white hover:border-slate-300',
                     )}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className={cn(
                         'text-xs font-bold uppercase tracking-wide',
-                        isSelected
-                          ? plan.color === 'indigo' ? 'text-brand' : 'text-violet-600'
-                          : 'text-slate-500',
+                        isSelected ? 'text-brand' : 'text-slate-500',
                       )}>
                         {plan.name}
                       </span>
                       {isSelected && (
-                        <span className={cn(
-                          'h-4 w-4 rounded-full flex items-center justify-center',
-                          plan.color === 'indigo' ? 'bg-brand' : 'bg-violet-500',
-                        )}>
+                        <span className="h-4 w-4 rounded-full flex items-center justify-center bg-brand">
                           <CheckCircle2 className="h-3 w-3 text-white" />
                         </span>
                       )}
@@ -127,7 +118,7 @@ export function UpgradeButton() {
                     <ul className="mt-3 space-y-1">
                       {plan.features.slice(0, 3).map(f => (
                         <li key={f} className="text-[11px] text-slate-500 flex items-center gap-1">
-                          <CheckCircle2 className={cn('h-3 w-3 shrink-0', plan.color === 'indigo' ? 'text-indigo-400' : 'text-violet-400')} />
+                          <CheckCircle2 className="h-3 w-3 shrink-0 text-slate-400" />
                           {f}
                         </li>
                       ))}
@@ -157,10 +148,7 @@ export function UpgradeButton() {
             <button
               onClick={go}
               className={cn(
-                'w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium text-white transition',
-                selected === 'start'
-                  ? 'bg-brand hover:bg-brand-dark'
-                  : 'bg-violet-600 hover:bg-violet-700',
+                'w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium text-white transition bg-brand hover:bg-brand-dark active:scale-[0.99]',
               )}
             >
               Pokračovat k platbě <ArrowRight className="h-4 w-4" />
