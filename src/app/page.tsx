@@ -11,6 +11,7 @@ import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
 import { Reveal } from '@/components/Reveal'
 import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
+import { FEATURES, PRICES } from '@/lib/pricing'
 
 export const metadata: Metadata = {
   title: 'Fakturo – faktura za 30 vteřin | appka pro OSVČ',
@@ -453,19 +454,31 @@ function Footer() {
   )
 }
 
+// Ceny a funkce z lib/pricing — strukturovaná data se tak nerozejdou s ceníkem.
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Fakturo',
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
+  applicationSubCategory: 'Fakturace',
+  operatingSystem: 'Web, Android, iOS, Windows, macOS',
   url: 'https://fakturo.online',
-  description: 'Online fakturace pro OSVČ a freelancery v Česku. Faktura za 30 vteřin, automatické párování plateb, QR platby, opakující se faktury.',
-  offers: [
-    { '@type': 'Offer', name: 'Zdarma', price: '0', priceCurrency: 'CZK' },
-    { '@type': 'Offer', name: 'Start', price: '99', priceCurrency: 'CZK' },
-    { '@type': 'Offer', name: 'Pro', price: '249', priceCurrency: 'CZK' },
-  ],
+  inLanguage: 'cs-CZ',
+  image: 'https://fakturo.online/opengraph-image.png',
+  screenshot: 'https://fakturo.online/screenshots/dashboard.png',
+  description: 'Online fakturace pro OSVČ, freelancery a malé firmy v Česku. Faktura za 30 vteřin, QR platby, párování plateb z výpisu, automatické upomínky, výdaje a opakující se faktury.',
+  featureList: FEATURES.map(f => f.text),
+  provider: { '@id': 'https://fakturo.online/#organization' },
+  offers: (['free', 'start', 'pro'] as const).map(tier => ({
+    '@type': 'Offer',
+    name: PRICES[tier].name,
+    price: String(PRICES[tier].monthly),
+    priceCurrency: 'CZK',
+    url: 'https://fakturo.online/cenik',
+    ...(PRICES[tier].monthly > 0 && {
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICES[tier].monthly, priceCurrency: 'CZK', unitText: 'MONTH', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
+    }),
+  })),
 }
 
 const faqJsonLd = {
@@ -481,9 +494,13 @@ const faqJsonLd = {
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': 'https://fakturo.online/#organization',
   name: 'Fakturo',
   url: 'https://fakturo.online',
-  logo: 'https://fakturo.online/icon.png',
+  logo: 'https://fakturo.online/icons/icon-512.png',
+  email: 'support@fakturo.online',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs'] },
+  areaServed: 'CZ',
 }
 
 const websiteJsonLd = {

@@ -1,0 +1,92 @@
+import { posts } from '@/lib/blog'
+import type { Block } from '@/lib/blog/types'
+import { PRICES, addedIn } from '@/lib/pricing'
+
+// Podklady pro AI vyhledávače (ChatGPT, Perplexity, Claude, Gemini) podle návrhu llmstxt.org:
+// krátký souhrn s odkazy (llms.txt) a plný text průvodců (llms-full.txt). Fakta berou z ceníku
+// a blogu, takže se nerozejdou s webem.
+
+const BASE = 'https://fakturo.online'
+
+// Uprostřed výčtu malým písmenem, zkratky (PDF, EUR) nechá být.
+const lowerFirst = (s: string) => (/^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
+
+const plan = (tier: 'free' | 'start' | 'pro') => {
+  const p = PRICES[tier]
+  const price = p.monthly === 0 ? '0 Kč' : `${p.monthly} Kč měsíčně (${p.annual} Kč měsíčně při roční platbě)`
+  return `- **${p.name}** – ${price}: ${addedIn(tier).map((t, i) => (i === 0 ? t : lowerFirst(t))).join(', ')}`
+}
+
+export function llmsSummary(): string {
+  return [
+    '# Fakturo',
+    '',
+    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Fakturu vystavíš za 30 vteřin, klient ji zaplatí přes QR kód, Fakturo hlídá platby, posílá upomínky a eviduje výdaje.',
+    '',
+    '## Klíčová fakta',
+    '',
+    '- Pro koho: OSVČ, živnostníci, freelanceři a malé firmy v Česku, plátci i neplátci DPH',
+    '- Faktury v CZK, EUR a USD (kurz ČNB), sazby DPH 0 %, 12 % a 21 %, reverse charge',
+    '- QR platba (formát SPAYD), PDF, odeslání e-mailem a veřejný odkaz na fakturu pro klienta',
+    '- Doplnění odběratele z ARESu podle IČO, párování plateb z výpisu banky',
+    '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
+    '- Funguje v prohlížeči na počítači i v mobilu, jde nainstalovat jako aplikace',
+    '- Databáze v EU (Frankfurt), šifrovaný přenos, data každého uživatele oddělená',
+    '',
+    '## Ceník',
+    '',
+    plan('free'),
+    `${plan('start')} (a vše z plánu Zdarma bez limitů)`,
+    `${plan('pro')} (a vše ze Startu)`,
+    '',
+    '## Hlavní stránky',
+    '',
+    `- [Funkce](${BASE}/funkce): přehled všeho, co Fakturo umí`,
+    `- [Ceník](${BASE}/cenik): plány Zdarma, Start a Pro a časté otázky`,
+    `- [Pravidelné fakturace](${BASE}/pravidelne-fakturace): opakující se faktury, které se vystaví a odešlou samy`,
+    `- [Generátor faktur zdarma](${BASE}/generator): vytvoření faktury v PDF bez registrace`,
+    `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
+    `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,
+    '',
+    '## Průvodci',
+    '',
+    ...posts.map(p => `- [${p.title}](${BASE}/blog/${p.slug}): ${p.description}`),
+    '',
+    '## Právní',
+    '',
+    `- [Obchodní podmínky](${BASE}/obchodni-podminky)`,
+    `- [Zásady ochrany osobních údajů](${BASE}/gdpr)`,
+    '',
+    '## Optional',
+    '',
+    `- [Plný text průvodců](${BASE}/llms-full.txt)`,
+    '',
+  ].join('\n')
+}
+
+function blockToMarkdown(b: Block): string {
+  switch (b.t) {
+    case 'h2': return `### ${b.text}`
+    case 'p': return b.text
+    case 'ul': return b.items.map(i => `- ${i}`).join('\n')
+    case 'ol': return b.items.map((i, n) => `${n + 1}. ${i}`).join('\n')
+    case 'quote': return `> ${b.text}`
+    case 'tip': return `**${b.title}:** ${b.text}`
+  }
+}
+
+// Interní odkazy v článcích jsou relativní (/funkce) — pro AI je doplníme na plné URL.
+const absolutize = (md: string) => md.replace(/\]\((\/[^)]*)\)/g, `](${BASE}$1)`)
+
+export function llmsFull(): string {
+  const articles = posts.map(p => [
+    `## ${p.title}`,
+    '',
+    `Zdroj: ${BASE}/blog/${p.slug} · publikováno ${p.published}${p.updated ? ` · aktualizováno ${p.updated}` : ''}`,
+    '',
+    p.description,
+    '',
+    ...p.blocks.map(blockToMarkdown).map(absolutize).flatMap(t => [t, '']),
+  ].join('\n'))
+  return [llmsSummary(), '---', '', ...articles].join('\n')
+}

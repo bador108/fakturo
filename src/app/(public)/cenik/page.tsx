@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { PricingSection } from '@/components/PricingSection'
+import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/cenik' },
@@ -25,12 +26,14 @@ const faqItems: [string, string][] = [
   ['Přijímáte platební kartu?', 'Platíš kartou přes zabezpečenou platební bránu Stripe.'],
   ['Mohu přejít mezi plány kdykoliv?', 'Ano, upgrade nebo downgrade kdykoliv v Nastavení.'],
   ['Co když na Free dojdou faktury?', 'Free plán má 5 faktur měsíčně a až 5 klientů. Další měsíc se limit faktur obnoví, nebo přejdeš na Start s neomezenými fakturami.'],
-  ['Mám faktury v bezpečí?', 'Data jsou šifrovaná (TLS), databáze má row-level security a servery jsou v EU.'],
+  ['Mám faktury v bezpečí?', 'Přenos dat je šifrovaný (TLS), data každého uživatele jsou v databázi oddělená a databáze běží v EU (Frankfurt).'],
 ]
 
 export default function CenikPage() {
   return (
     <div style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={faqPage(faqItems)} />
+      <JsonLd data={breadcrumbs([{ name: 'Ceník', path: '/cenik' }])} />
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 72px', textAlign: 'center' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>Ceník</div>

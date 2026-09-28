@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
 import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator, Import } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { InstallAppButton } from '@/components/pwa/InstallAppButton'
 
 // Stejné tokeny jako plovoucí pilulka na marketingu (SiteNav) — sidebar je
 // druhé "chrome" místo appky, má vypadat jako ze stejné rodiny, ne jako
@@ -101,6 +102,7 @@ function SidebarFooter({ planLabel }: { planLabel?: string }) {
       {planLabel && (
         <div className="px-3 mb-1 text-xs font-medium" style={{ color: C.muted }}>{planLabel}</div>
       )}
+      <InstallAppButton color={C.muted} hover={C.pill} />
       <button
         onClick={() => signOut({ redirectUrl: '/sign-in' })}
         className="flex items-center gap-3 w-full px-3 rounded-xl text-sm font-medium transition-colors duration-150"

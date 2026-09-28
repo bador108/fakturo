@@ -4,6 +4,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { ToastProvider } from '@/components/Toast'
 import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
 import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
+import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'] })
@@ -38,7 +39,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   interactiveWidget: 'resizes-content',
-  themeColor: '#16a34a',
+  // Stejná barva jako horní lišta appky — nainstalovaná appka a prohlížeč na mobilu splynou s obsahem.
+  themeColor: '#fffcf6',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CursorPreferenceLoader />
           <ToastProvider>{children}</ToastProvider>
           <SiteAnalytics />
+          <ServiceWorkerRegister />
         </body>
       </html>
     </ClerkProvider>

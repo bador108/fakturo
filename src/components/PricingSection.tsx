@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { CheckCircle2, ArrowRight, Zap, Minus, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { PRICES, featuresFor } from '@/lib/pricing'
 
 interface Plan {
   id: string
@@ -22,41 +23,13 @@ interface Plan {
   features: Array<{ text: string; included: boolean }>
 }
 
-type Tier = 'free' | 'start' | 'pro'
-const RANK: Record<Tier, number> = { free: 0, start: 1, pro: 2 }
-
-// Jeden seznam řádků pro všechny plány, ať jde ceník porovnat řádek po řádku. Musí sedět
-// s tím, co appka opravdu hlídá v kódu (FREE_TIER_LIMIT, FREE_CLIENT_LIMIT, isPaid / isPro).
-const FEATURES: { text: string; free?: string; from: Tier }[] = [
-  { text: 'Neomezené faktury', free: '5 faktur měsíčně', from: 'free' },
-  { text: 'Neomezení klienti', free: 'Až 5 klientů', from: 'free' },
-  { text: 'PDF, odeslání e-mailem a QR platba', from: 'free' },
-  { text: 'Odkaz na fakturu pro klienta', from: 'free' },
-  { text: 'Doplnění firmy z ARESu', from: 'free' },
-  { text: 'Párování plateb z výpisu banky', from: 'free' },
-  { text: 'EUR a USD s kurzem ČNB', from: 'start' },
-  { text: 'Cenové nabídky', from: 'start' },
-  { text: 'Výdaje a účtenky', from: 'start' },
-  { text: 'Cashflow, grafy a odhad daní', from: 'start' },
-  { text: 'Vlastní barva faktury', from: 'start' },
-  { text: 'Pravidelné faktury', from: 'pro' },
-  { text: 'Automatické upomínky klientům', from: 'pro' },
-  { text: 'Export do Pohody pro účetní', from: 'pro' },
-  { text: 'Logo na faktuře', from: 'pro' },
-  { text: 'Šablony položek a víc profilů dodavatele', from: 'pro' },
-]
-
-function featuresFor(tier: Tier) {
-  return FEATURES.map(f => ({ text: tier === 'free' && f.free ? f.free : f.text, included: RANK[tier] >= RANK[f.from] }))
-}
-
 const plans: Plan[] = [
   {
     id: 'free',
     name: 'Zdarma',
-    monthly: 0,
-    annual: 0,
-    annualTotal: 0,
+    monthly: PRICES.free.monthly,
+    annual: PRICES.free.annual,
+    annualTotal: PRICES.free.annual * 12,
     subtitle: 'Pro vyzkoušení bez závazků',
     description: '5 faktur měsíčně a až 5 klientů. Stačí na pár zakázek nebo na vyzkoušení, jestli ti Fakturo sedne. Žádný časový limit.',
     accentColor: 'text-slate-900',
@@ -70,9 +43,9 @@ const plans: Plan[] = [
     name: 'Start',
     badge: 'NEJOBLÍBENĚJŠÍ',
     badgeColor: 'bg-green-600',
-    monthly: 99,
-    annual: 79,
-    annualTotal: 79 * 12,
+    monthly: PRICES.start.monthly,
+    annual: PRICES.start.annual,
+    annualTotal: PRICES.start.annual * 12,
     subtitle: 'Pro aktivní freelancery',
     description: 'Pro každýho, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi.',
     accentColor: 'text-green-600',
@@ -86,9 +59,9 @@ const plans: Plan[] = [
     name: 'Pro',
     badge: 'VŠE V JEDNOM',
     badgeColor: 'bg-yellow-500',
-    monthly: 249,
-    annual: 199,
-    annualTotal: 199 * 12,
+    monthly: PRICES.pro.monthly,
+    annual: PRICES.pro.annual,
+    annualTotal: PRICES.pro.annual * 12,
     subtitle: 'Pro profesionály a firmy',
     description: 'Fakturace na autopilota. Pravidelné faktury se vystaví samy, upomínky klientům odejdou samy a účetní dostane export do Pohody — appka pracuje, ty fakturuješ.',
     accentColor: 'text-yellow-600',
