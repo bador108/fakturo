@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -139,7 +139,7 @@ function NewInvoiceCta({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-export function Sidebar({ isOwner, planLabel }: { isOwner?: boolean; planLabel?: string }) {
+export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boolean; planLabel?: string; mobileActions?: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -155,12 +155,14 @@ export function Sidebar({ isOwner, planLabel }: { isOwner?: boolean; planLabel?:
         <SidebarFooter planLabel={planLabel} />
       </aside>
 
-      {/* Mobile top bar — jen logo + hamburger, zvonek je teď v topbaru obsahu */}
+      {/* Mobilní horní lišta: logo, vpravo zvonek s avatarem a menu (ať nezabírají vlastní řádek nad obsahem) */}
       <div
         className="md:hidden fixed top-0 left-0 right-0 z-40 h-14 flex items-center justify-between px-4"
         style={{ background: C.surface, borderBottom: `1px solid ${C.border}` }}
       >
         <SidebarLogo />
+        <div className="flex items-center gap-1">
+        {mobileActions}
         <button
           onClick={() => setMobileOpen(true)}
           aria-expanded={mobileOpen}
@@ -172,6 +174,7 @@ export function Sidebar({ isOwner, planLabel }: { isOwner?: boolean; planLabel?:
         >
           <Menu className="h-5 w-5" />
         </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}

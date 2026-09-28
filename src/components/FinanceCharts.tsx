@@ -103,7 +103,8 @@ export function CategoryDonut({ slices }: { slices: CategorySlice[] }) {
   })
 
   return (
-    <div className="flex items-center gap-5">
+    // flex-wrap: v úzké kartě (mobil) spadne legenda pod graf místo lámání částek
+    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
       <svg width={192} height={192} className="shrink-0">
         {paths.map((p, i) => (
           <path key={i} d={p.d} fill={p.color} opacity={0.9}>
@@ -115,12 +116,12 @@ export function CategoryDonut({ slices }: { slices: CategorySlice[] }) {
         <text x={cx} y={cy - 6} textAnchor="middle" style={{ fontSize: 11, fill: '#64748b', fontFamily: 'inherit' }}>Výdaje</text>
         <text x={cx} y={cy + 10} textAnchor="middle" style={{ fontSize: 10, fill: '#94a3b8', fontFamily: 'inherit' }}>celkem</text>
       </svg>
-      <div className="space-y-1.5 text-xs">
+      <div className="min-w-[10rem] space-y-1.5 text-xs">
         {slices.map((s, i) => (
           <div key={i} className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: s.color }} />
             <span className="text-slate-600 flex-1">{s.label}</span>
-            <span className="text-slate-800 font-semibold tabular-nums ml-2">
+            <span className="text-slate-800 font-semibold tabular-nums ml-2 whitespace-nowrap">
               {s.amount.toLocaleString('cs-CZ')} Kč
             </span>
           </div>

@@ -12,6 +12,8 @@ import { formatCurrency } from '@/lib/utils'
 import { RevenueExpensesChart, CategoryDonut, ValueBubble } from '@/components/FinanceCharts'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
+import { MobileWidgetList } from '@/components/dashboard/MobileWidgetList'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 
 const ResponsiveGridLayout = WidthProvider(Responsive)
 
@@ -230,6 +232,39 @@ export function FinanceDashboardGrid(props: Props) {
   }
 
   const availableToAdd = useMemo(() => WIDGET_CATALOG.filter(w => !activeWidgets.includes(w.id)), [activeWidgets])
+  // Mobil: bez přetahovací mřížky (na úzkém displeji si sama přepočítá rozložení a rozhází karty).
+  const isDesktop = useMediaQuery('(min-width: 768px)')
+  // Pořadí widgetů pro mobil = pořadí na počítači (shora dolů, zleva doprava).
+  const orderedIds = useMemo(() => {
+    const pos = new Map((layouts.lg ?? []).map(item => [item.i, item]))
+    return [...activeWidgets].sort((a, b) => {
+      const pa = pos.get(a), pb = pos.get(b)
+      if (!pa || !pb) return pa ? -1 : pb ? 1 : 0
+      return pa.y - pb.y || pa.x - pb.x
+    })
+  }, [layouts, activeWidgets])
+  const renderBody = (id: string) => (
+    <WidgetBody
+      id={id}
+      stats={stats}
+      chartMonths={chartMonths}
+      catSlices={catSlices}
+      statusSlices={statusSlices}
+      currencySlices={currencySlices}
+      weeklyRevenue={weeklyRevenue}
+      topClients={topClients}
+      overdueList={overdueList}
+      recentList={recentList}
+      dueSoonList={dueSoonList}
+      monthRows={monthRows}
+      invoiceCount={invoiceCount}
+      color={colors[id]}
+      goal={goal}
+      onGoalChange={handleGoalChange}
+      note={note}
+      onNoteChange={handleNoteChange}
+    />
+  )
   const colorizableActive = useMemo(() => WIDGET_CATALOG.filter(w => w.colorizable && activeWidgets.includes(w.id)), [activeWidgets])
 
   return (
@@ -252,7 +287,14 @@ export function FinanceDashboardGrid(props: Props) {
         }
       `}</style>
 
-      <div className="flex justify-end mb-3">
+      {isDesktop !== true && (
+        <div className="md:hidden">
+          <MobileWidgetList ids={orderedIds} titleOf={id => CATALOG_MAP.get(id)?.title ?? id} renderBody={renderBody} />
+        </div>
+      )}
+
+      {/* Rozložení se upravuje jen na počítači — přetahování na telefonu nedává smysl. */}
+      <div className="hidden md:flex justify-end mb-3">
         <button
           onClick={() => setEditing(e => !e)}
           className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition ${
@@ -264,8 +306,14 @@ export function FinanceDashboardGrid(props: Props) {
         </button>
       </div>
 
-      <div className="flex gap-5 items-start">
+      {isDesktop !== false && (
+      <div className="hidden md:flex gap-5 items-start">
         <div className="flex-1 min-w-0">
+          {isDesktop === null ? (
+            <div className="grid grid-cols-4 gap-4" aria-hidden>
+              {[0, 1, 2, 3].map(i => <div key={i} className="skeleton h-36 rounded-2xl" />)}
+            </div>
+          ) : (
           <ResponsiveGridLayout
             className="layout"
             layouts={layouts}
@@ -286,30 +334,12 @@ export function FinanceDashboardGrid(props: Props) {
                   onRemove={() => removeWidget(id)}
                 />
                 <div className="flex-1 overflow-auto px-4 pb-4">
-                  <WidgetBody
-                    id={id}
-                    stats={stats}
-                    chartMonths={chartMonths}
-                    catSlices={catSlices}
-                    statusSlices={statusSlices}
-                    currencySlices={currencySlices}
-                    weeklyRevenue={weeklyRevenue}
-                    topClients={topClients}
-                    overdueList={overdueList}
-                    recentList={recentList}
-                    dueSoonList={dueSoonList}
-                    monthRows={monthRows}
-                    invoiceCount={invoiceCount}
-                    color={colors[id]}
-                    goal={goal}
-                    onGoalChange={handleGoalChange}
-                    note={note}
-                    onNoteChange={handleNoteChange}
-                  />
+                  {renderBody(id)}
                 </div>
               </div>
             ))}
           </ResponsiveGridLayout>
+          )}
         </div>
 
         {editing && (
@@ -371,6 +401,7 @@ export function FinanceDashboardGrid(props: Props) {
           </div>
         )}
       </div>
+      )}
     </div>
   )
 }

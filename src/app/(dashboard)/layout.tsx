@@ -31,9 +31,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <AppClerkProvider>
     <div className="flex h-dvh md:overflow-hidden bg-paper">
-      <Sidebar isOwner={isAdmin(email)} planLabel={planLabel} />
-      <main className="flex-1 pt-14 px-4 pb-6 md:pt-10 md:px-10 md:pb-10 overflow-auto">
-        <div className="flex justify-end mb-4 md:mb-6">
+      <Sidebar isOwner={isAdmin(email)} planLabel={planLabel} mobileActions={<TopbarAccount planLabel={planLabel} compact />} />
+      <main className="flex-1 pt-20 px-4 pb-6 md:pt-10 md:px-10 md:pb-10 overflow-auto">
+        <div className="hidden md:flex justify-end mb-6">
           <TopbarAccount planLabel={planLabel} />
         </div>
         {children}

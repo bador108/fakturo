@@ -3,8 +3,18 @@
 import { UserButton, useUser } from '@clerk/nextjs'
 import { NotificationBell } from '@/components/NotificationBell'
 
-export function TopbarAccount({ planLabel }: { planLabel: string }) {
+// compact = do horní lišty na mobilu: jen zvonek a avatar, bez jména a oddělovače.
+export function TopbarAccount({ planLabel, compact = false }: { planLabel: string; compact?: boolean }) {
   const { user } = useUser()
+
+  if (compact) {
+    return (
+      <div className="flex items-center gap-1">
+        <NotificationBell />
+        <UserButton appearance={{ elements: { avatarBox: 'h-7 w-7' } }} />
+      </div>
+    )
+  }
 
   return (
     <div className="flex items-center gap-3">
