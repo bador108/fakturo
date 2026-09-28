@@ -143,6 +143,9 @@ export default async function DashboardPage() {
                 <Plus className="h-4 w-4" />
                 Vytvořit fakturu
               </Link>
+              <Link href="/import" className="mt-3 text-xs text-slate-500 underline underline-offset-2 hover:text-slate-900">
+                Přecházíš z jiné aplikace? Převeď si data
+              </Link>
             </div>
           ) : (
             <div className="stagger divide-y divide-slate-50">

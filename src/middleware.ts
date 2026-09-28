@@ -35,6 +35,7 @@ const isProtected = createRouteMatcher([
   '/recurring(.*)',
   '/settings(.*)',
   '/zpravy(.*)',
+  '/import(.*)',
   '/checkout(.*)',
   '/api(.*)',
   '/trpc(.*)',

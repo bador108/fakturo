@@ -248,7 +248,7 @@ const faqItems: [string, string][] = [
   ['Funguje to s českou legislativou?','Plátce i neplátce DPH a reverse charge. Vše, co OSVČ v ČR potřebuje.'],
   ['Umí Fakturo počítat DPH?','Jasně. U každé položky vybereš sazbu (0 %, 12 % nebo 21 %), Fakturo si samo spočítá základ i DPH a rozpad na faktuře. Sazbu ti dokonce umí i navrhnout podle toho, co fakturuješ.'],
   ['Jak funguje platba přes QR kód?','Každá faktura má vygenerovaný QR kód se všemi platebními údaji (formát SPAYD). Klient ho naskenuje bankovní appkou v mobilu a částka i variabilní symbol se vyplní samy — nic nepřepisuje.'],
-  ['Co když už používám něco jiného?','Pošli nám export (Fakturoid, iDoklad, Money) a data převedeme zdarma.'],
+  ['Co když už používám něco jiného?','Nahraj export z Fakturoidu, iDokladu nebo Money S3 (ISDOC nebo CSV) a faktury i klienty se převedou samy. Když by export nešel přečíst, pošli nám ho a převedeme ho za tebe zdarma.'],
   ['Co když mám účetní?','Stáhne si měsíční podklady jedním kliknutím — XML pro Pohodu i jiné programy.'],
   ['Funguje to v EU?','Cizí měny (CZK, EUR, USD) a reverse charge pro faktury do zemí EU.'],
   ['Jsou moje data v bezpečí?','Šifrování v klidu i přenosu, GDPR a ověření přihlášení kódem z e-mailu. Data jsou uložená v Evropě.'],
@@ -397,7 +397,7 @@ function TrustBlock() {
           <TrustBadge text="GDPR" icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z" stroke={C.primaryDark} strokeWidth="1.8" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" stroke={C.primaryDark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>} />
         </div>
         <p style={{ fontSize: 14, color: C.muted, margin: 0 }}>
-          Přecházíš z Fakturoidu, iDokladu nebo Money S3? Pošli nám export a data ti <strong style={{ color: C.fg2 }}>převedeme zdarma</strong>.
+          Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a faktury i klienty se <strong style={{ color: C.fg2 }}>převedou samy</strong>. Když něco nepůjde, převedeme je za tebe zdarma.
         </p>
       </div>
     </section>

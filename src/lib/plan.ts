@@ -20,4 +20,4 @@ export async function getUserPlan(userId: string): Promise<string> {
   return getEffectivePlan(data?.plan ?? 'free', data?.email)
 }
 
-export const FREE_CLIENT_LIMIT = 5
+export { FREE_CLIENT_LIMIT } from './plan-limits'

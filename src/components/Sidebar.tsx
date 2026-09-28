@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useClerk } from '@clerk/nextjs'
-import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator } from 'lucide-react'
+import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator, Import } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Stejné tokeny jako plovoucí pilulka na marketingu (SiteNav) — sidebar je
@@ -39,6 +39,7 @@ const groups: Group[] = [
     items: [
       { href: '/dane', label: 'Odhad daní', icon: Calculator },
       { href: '/recurring', label: 'Opakující se', icon: RefreshCw },
+      { href: '/import', label: 'Převod dat', icon: Import },
     ],
   },
   {
