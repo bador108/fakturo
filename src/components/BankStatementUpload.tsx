@@ -83,7 +83,7 @@ export function BankStatementUpload() {
     <div className="space-y-4">
       <p className="text-sm text-slate-500">
         Exportujte výpis z vašeho internetového bankovnictví (CSV nebo ABO) a nahrajte ho zde.
-        Faktury se automaticky označí jako zaplacené.
+        Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.
       </p>
 
       <div className="text-xs text-slate-400 flex flex-wrap gap-2">

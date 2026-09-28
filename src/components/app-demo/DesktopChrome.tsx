@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Plus, LayoutDashboard, FileText, Users, Receipt, Calculator, RefreshCw, Settings, Bell, LogOut, Lock } from 'lucide-react'
+import { Plus, LayoutDashboard, FileText, Users, Receipt, Calculator, RefreshCw, Settings, Bell, LogOut, Lock, Import, Download } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Desktopové rozvržení appky podle Sidebar.tsx + (dashboard)/layout.tsx
@@ -19,7 +19,7 @@ export function BrowserBar({ path }: { path: string }) {
 
 const NAV = [
   { title: 'Hlavní', items: [['dashboard', 'Přehled', LayoutDashboard], ['invoices', 'Faktury', FileText], ['clients', 'Klienti', Users], ['expenses', 'Výdaje', Receipt]] },
-  { title: 'Nástroje', items: [['dane', 'Odhad daní', Calculator], ['recurring', 'Opakující se', RefreshCw]] },
+  { title: 'Nástroje', items: [['dane', 'Odhad daní', Calculator], ['recurring', 'Opakující se', RefreshCw], ['import', 'Převod dat', Import]] },
   { title: 'Systém', items: [['settings', 'Nastavení', Settings]] },
 ] as const
 
@@ -56,6 +56,7 @@ export function DesktopSidebar({ active, hover }: { active: string; hover?: stri
       </nav>
       <div className="pt-3 mx-1 space-y-2" style={{ borderTop: `1px solid ${BORDER}` }}>
         <div className="px-2 text-xs text-slate-500">Pro plán</div>
+        <div className="flex items-center gap-3 px-2 text-sm text-slate-500"><Download className="h-4 w-4" />Nainstalovat appku</div>
         <div className="flex items-center gap-3 px-2 text-sm text-slate-500"><LogOut className="h-4 w-4" />Odhlásit se</div>
       </div>
     </aside>

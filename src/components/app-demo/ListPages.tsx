@@ -2,14 +2,16 @@ import { Plus, Search, FileText, Building2, Mail, Pencil, Trash2 } from 'lucide-
 import { cn } from '@/lib/utils'
 import { T, seg, typed } from './timeline'
 
+// Stejná tabulka jako v appce (invoices/page.tsx): odběratel, číslo, vystaveno, splatnost, stav, částka.
 const INVOICES = [
-  { name: 'Café Novus s.r.o.', meta: '#2026/044 · 24. 9. 2026 · 8. 10. 2026', status: 'draft', total: '10 890,00 Kč' },
-  { name: 'Zelený ateliér', meta: '#2026/043 · 24. 9. 2026 · 8. 10. 2026', status: 'sent', total: '15 730,00 Kč' },
-  { name: 'Studio Pixel s.r.o.', meta: '#2026/042 · 24. 9. 2026 · 4. 10. 2026', status: 'paid', total: '24 850,00 Kč' },
-  { name: 'Atelier Holub', meta: '#2026/041 · 10. 9. 2026 · 24. 9. 2026', status: 'paid', total: '18 200,00 Kč' },
-  { name: 'Káva & Kód', meta: '#2026/040 · 2. 9. 2026 · 16. 9. 2026', status: 'paid', total: '12 000,00 Kč' },
-  { name: 'Pekárna U Mlýna s.r.o.', meta: '#2026/039 · 28. 8. 2026 · 11. 9. 2026', status: 'overdue', total: '12 400,00 Kč' },
+  { name: 'Café Novus s.r.o.', num: '2026/044', issued: '24. 9. 2026', due: '8. 10. 2026', status: 'draft', total: '10 890,00 Kč' },
+  { name: 'Zelený ateliér', num: '2026/043', issued: '24. 9. 2026', due: '8. 10. 2026', status: 'sent', total: '15 730,00 Kč' },
+  { name: 'Studio Pixel s.r.o.', num: '2026/042', issued: '24. 9. 2026', due: '4. 10. 2026', status: 'paid', total: '24 850,00 Kč' },
+  { name: 'Atelier Holub', num: '2026/041', issued: '10. 9. 2026', due: '24. 9. 2026', status: 'paid', total: '18 200,00 Kč' },
+  { name: 'Káva & Kód', num: '2026/040', issued: '2. 9. 2026', due: '16. 9. 2026', status: 'paid', total: '12 000,00 Kč' },
+  { name: 'Pekárna U Mlýna s.r.o.', num: '2026/039', issued: '28. 8. 2026', due: '11. 9. 2026', status: 'overdue', total: '12 400,00 Kč' },
 ] as const
+const COLS = 'grid grid-cols-[minmax(0,1fr)_5.5rem_5.75rem_5.75rem_7rem_6.5rem] items-center gap-3'
 
 const BADGE = {
   draft: ['Koncept', 'bg-slate-100 text-slate-500'],
@@ -41,20 +43,25 @@ export function InvoicesPage({ t }: { t: number }) {
         <div className="px-4 py-3 border-b border-slate-50">
           <div className="flex items-center gap-2 px-3 py-2 bg-slate-50 border border-slate-100 rounded-lg text-sm text-slate-400"><Search className="h-4 w-4" />Hledat klienta nebo číslo faktury…</div>
         </div>
+        <div className={cn(COLS, 'px-5 py-2.5 border-b border-slate-100 text-[11px] font-medium uppercase tracking-wider text-slate-400')}>
+          <span className="pl-12">Odběratel</span><span>Číslo</span><span>Vystaveno</span><span>Splatnost</span><span>Stav</span><span className="text-right">Částka</span>
+        </div>
         <div className="divide-y divide-slate-50">
           {INVOICES.map(inv => {
             const out = inv.status !== 'overdue' ? hide : 0
             if (out >= 1) return null
             const [label, cls] = BADGE[inv.status]
             return (
-              <div key={inv.name} className="flex items-center gap-3 px-6 overflow-hidden" style={{ height: 66 * (1 - out), opacity: 1 - out }}>
-                <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-slate-500" /></div>
-                <div className="flex-1 min-w-0">
+              <div key={inv.name} className={cn(COLS, 'px-5 overflow-hidden')} style={{ height: 58 * (1 - out), opacity: 1 - out }}>
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0"><FileText className="h-4 w-4 text-slate-500" /></div>
                   <p className="font-medium text-slate-800 text-sm truncate">{inv.name}</p>
-                  <p className="text-xs text-slate-400 mt-0.5 truncate">{inv.meta}</p>
                 </div>
-                <span className={cn('inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium', cls)}>{label}</span>
-                <span className="w-[104px] text-right font-semibold text-slate-800 text-sm tabular-nums">{inv.total}</span>
+                <span className="text-sm tabular-nums text-slate-600">{inv.num}</span>
+                <span className="text-sm tabular-nums text-slate-500">{inv.issued}</span>
+                <span className={cn('text-sm tabular-nums', inv.status === 'overdue' ? 'text-red-600' : 'text-slate-500')}>{inv.due}</span>
+                <span><span className={cn('inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium', cls)}>{label}</span></span>
+                <span className="text-right font-semibold text-slate-800 text-sm tabular-nums">{inv.total}</span>
               </div>
             )
           })}

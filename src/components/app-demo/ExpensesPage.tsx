@@ -1,4 +1,4 @@
-import { Plus, Sparkles, Receipt, X, Loader2 } from 'lucide-react'
+import { Plus, Sparkles, Receipt, X, Loader2, Mail, Copy } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { T, seg, easeOut, typed, czk } from './timeline'
 
@@ -40,17 +40,28 @@ export function ExpensesPage({ t }: { t: number }) {
         <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Přidat výdaj</span>
       </div>
 
+      {/* Jako v appce: e-mailová schránka na účtenky a rychlé zadání vedle sebe */}
+      <div className="grid grid-cols-2 gap-4 items-start">
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 space-y-2">
+        <p className="flex items-center gap-2 text-sm font-medium text-slate-700"><Mail className="h-4 w-4" />Výdaje e‑mailem</p>
+        <p className="text-xs text-slate-400">Přepošli sem účtenku nebo fakturu od dodavatele a výdaj se objeví v seznamu.</p>
+        <div className="flex items-center gap-2">
+          <code className="rounded-lg bg-slate-50 border border-slate-100 px-2.5 h-10 flex items-center text-[13px] text-slate-800">jana7f2c@uctenky.fakturo.online</code>
+          <Copy className="h-4 w-4 text-slate-400" />
+        </div>
+      </div>
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 space-y-2">
         <p className="flex items-center gap-2 text-sm font-medium text-slate-700"><Sparkles className="h-4 w-4" />Rychlé zadání</p>
-        <p className="text-xs text-slate-400">Vložte text z účtenky nebo e‑mailu (např. „Adobe předplatné 599 Kč včera“) a doplníme pole za vás.</p>
+        <p className="text-xs text-slate-400">Napiš větu z účtenky a doplníme pole za tebe.</p>
         <div className="flex gap-2">
-          <div className={cn('flex-1 flex items-center rounded-lg border px-3 h-10 text-sm', t >= T.quickType[0] - 0.2 && !cleared ? 'border-transparent ring-2 ring-brand' : 'border-slate-200')}>
+          <div className={cn('flex-1 min-w-0 overflow-hidden whitespace-nowrap flex items-center rounded-lg border px-3 h-10 text-sm', t >= T.quickType[0] - 0.2 && !cleared ? 'border-transparent ring-2 ring-brand' : 'border-slate-200')}>
             {!cleared && text ? <span className="text-slate-900">{text}</span> : <span className="text-slate-300">Adobe předplatné 599 Kč včera…</span>}
           </div>
           <span className={cn('inline-flex items-center gap-2 px-4 h-10 rounded-lg text-sm font-medium text-white', text && !cleared ? 'bg-brand' : 'bg-slate-400')}>
             {parsing && <Loader2 className="h-4 w-4 animate-spin" />}Rozpoznat
           </span>
         </div>
+      </div>
       </div>
 
       <div className="inline-block bg-white rounded-xl border border-slate-100 shadow-sm px-4 py-3">

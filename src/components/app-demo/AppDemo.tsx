@@ -9,14 +9,16 @@ import { DashboardPage } from './DashboardPage'
 import { InvoicesPage, ClientsPage } from './ListPages'
 import { ExpensesPage, ExpenseModal } from './ExpensesPage'
 import { RecurringPage, RemindersPage } from './SettingsPages'
+import { ImportPage } from './ImportPage'
 import { Cursor, cursorAt, type Key } from './Cursor'
 import { LOOP, PAGES, T, pageAt, seg } from './timeline'
 
 // místa, kam kurzor jezdí (okno appky 1120×700, px)
 const P = {
-  rest: [760, 470], navInvoices: [88, 218], navClients: [86, 256], navExpenses: [86, 294], navRecurring: [100, 410], navSettings: [92, 488],
-  tabOverdue: [659, 172], clientSearch: [340, 171], clientCard: [396, 291], quickInput: [402, 239], parse: [1021, 239],
-  save: [712, 534], toggle: [1025, 328], toneFormal: [813, 130], day30: [300, 575], saveReminders: [353, 631],
+  rest: [760, 470], navInvoices: [88, 218], navClients: [86, 256], navExpenses: [86, 294], navRecurring: [100, 410], navSettings: [92, 526],
+  tabOverdue: [659, 172], clientSearch: [340, 171], clientCard: [396, 291], quickInput: [822, 239], parse: [1021, 239],
+  save: [712, 534], toggle: [1025, 328], toneFormal: [979, 77], day30: [542, 538], saveReminders: [593, 594],
+  navImport: [100, 448], pick: [548, 303], convert: [353, 631],
 } as const
 const KEYS: Key[] = [
   [0, P.rest], [3.9, P.rest], [4.8, P.navInvoices, true], [5.9, P.navInvoices, true], [7.2, P.tabOverdue, true], [8.8, P.tabOverdue, true],
@@ -24,12 +26,13 @@ const KEYS: Key[] = [
   [14.6, P.navExpenses, true], [15.3, P.navExpenses], [15.8, P.quickInput], [17.45, P.quickInput], [17.75, P.parse, true], [18.6, P.parse],
   [19.55, P.save, true], [20.1, P.save], [20.9, P.navRecurring, true], [21.8, P.navRecurring], [22.8, P.toggle, true], [24.1, P.toggle],
   [25.1, P.navSettings, true], [26.3, P.navSettings], [26.8, P.toneFormal, true], [27.4, P.toneFormal], [27.9, P.day30, true], [28.4, P.day30],
-  [28.9, P.saveReminders, true], [29.6, P.saveReminders], [30.4, P.rest],
+  [28.9, P.saveReminders, true], [29.6, P.saveReminders], [29.95, P.navImport, true], [30.6, P.navImport],
+  [31.2, P.pick, true], [31.9, P.pick], [33.05, P.convert, true], [33.9, P.convert], [34.9, P.rest],
 ]
-const CLICKS = [4.95, T.filterOverdue, 10.15, 11.7, 14.75, 15.85, 17.8, T.save, 21.0, T.toggleOn, 25.35, T.toneFormal, T.checkDay, T.saveReminders]
-const NAV_AT: Record<string, string> = { navInvoices: 'invoices', navClients: 'clients', navExpenses: 'expenses', navRecurring: 'recurring', navSettings: 'settings' }
+const CLICKS = [4.95, T.filterOverdue, 10.15, 11.7, 14.75, 15.85, 17.8, T.save, 21.0, T.toggleOn, 25.35, T.toneFormal, T.checkDay, T.saveReminders, 30.05, T.importPick, T.importConvert]
+const NAV_AT: Record<string, string> = { navInvoices: 'invoices', navClients: 'clients', navExpenses: 'expenses', navRecurring: 'recurring', navSettings: 'settings', navImport: 'import' }
 // s omezeným pohybem: klidový stav každé stránky
-const STILL = [2, 6.2, 11.2, 21.1, 24.5, 29.6]
+const STILL = [2, 6.2, 11.2, 21.1, 24.5, 29.6, 35]
 
 function Page({ id, t }: { id: string; t: number }) {
   if (id === 'invoices') return <InvoicesPage t={t} />
@@ -37,6 +40,7 @@ function Page({ id, t }: { id: string; t: number }) {
   if (id === 'expenses') return <ExpensesPage t={t} />
   if (id === 'recurring') return <RecurringPage t={t} />
   if (id === 'reminders') return <RemindersPage t={t} />
+  if (id === 'import') return <ImportPage t={t} />
   return <DashboardPage t={t} />
 }
 

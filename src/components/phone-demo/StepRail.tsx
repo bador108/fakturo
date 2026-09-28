@@ -54,7 +54,7 @@ export function InvoicePaper({ t, still }: { t: number; still: boolean }) {
         'absolute -top-3 left-5 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition-colors duration-300',
         paid ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white',
       )}>
-        {paid ? <><Check className="h-3.5 w-3.5" />Zaplaceno · spárováno s VS 2026042</> : <><Send className="h-3.5 w-3.5" />PDF odesláno klientovi</>}
+        {paid ? <><Check className="h-3.5 w-3.5" />Zaplaceno · spárováno z výpisu</> : <><Send className="h-3.5 w-3.5" />PDF odesláno klientovi</>}
       </span>
     </div>
   )

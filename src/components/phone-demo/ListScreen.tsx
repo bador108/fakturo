@@ -24,8 +24,10 @@ function Row({ name, meta, status, total, pop }: { name: string; meta: string; s
         <p className="font-medium text-slate-800 text-sm truncate">{name}</p>
         <p className="text-[11px] text-slate-400 mt-0.5 truncate">{meta}</p>
       </div>
-      <span className={cn('inline-flex items-center px-2 py-1 rounded-full text-[11px] font-medium shrink-0', cls)} style={{ transform: `scale(${1 + 0.18 * (pop ?? 0)})` }}>{label}</span>
-      <span className="font-semibold text-slate-800 text-[13px] shrink-0 tabular-nums">{total}</span>
+      <div className="flex shrink-0 flex-col items-end gap-1">
+        <span className="font-semibold text-slate-800 text-[13px] tabular-nums">{total}</span>
+        <span className={cn('inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium', cls)} style={{ transform: `scale(${1 + 0.18 * (pop ?? 0)})`, transformOrigin: 'right center' }}>{label}</span>
+      </div>
     </div>
   )
 }

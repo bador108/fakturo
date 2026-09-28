@@ -44,7 +44,7 @@ export const STEPS = [
   { from: 0, title: 'Přehled', text: 'Na jedné obrazovce vidíš, co je zaplacené a co ještě čeká.' },
   { from: T.toForm, title: 'Nová faktura', text: 'Zadáš IČO, zbytek doplní ARES. Pak jen položka a cena.' },
   { from: T.toList, title: 'Odesláno', text: 'Faktura s QR platbou odchází klientovi rovnou e‑mailem.' },
-  { from: T.paid, title: 'Zaplaceno', text: 'Platba se spáruje sama a přehled se hned přepočítá.' },
+  { from: T.paid, title: 'Zaplaceno', text: 'Nahraješ výpis z banky a Fakturo platby spáruje s fakturami. Přehled se hned přepočítá.' },
 ] as const
 
 export function stepAt(t: number): number {

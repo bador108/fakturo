@@ -15,11 +15,11 @@ import { FEATURES, PRICES } from '@/lib/pricing'
 
 export const metadata: Metadata = {
   title: 'Fakturo – faktura za 30 vteřin | appka pro OSVČ',
-  description: 'Vystav fakturu za 30 vteřin, ne za 30 minut. Fakturo hlídá platby a posílá upomínky za tebe. 5 faktur měsíčně zdarma, bez karty.',
+  description: 'Vystav fakturu za 30 vteřin, ne za 30 minut. Fakturo hlídá splatnost a posílá upomínky za tebe. 5 faktur měsíčně zdarma, bez karty.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Fakturo – faktura za 30 vteřin',
-    description: 'Vystav fakturu za 30 vteřin, ne za 30 minut. Fakturo hlídá platby a posílá upomínky za tebe. 5 faktur měsíčně zdarma, bez karty.',
+    description: 'Vystav fakturu za 30 vteřin, ne za 30 minut. Fakturo hlídá splatnost a posílá upomínky za tebe. 5 faktur měsíčně zdarma, bez karty.',
     url: '/',
   },
 }
@@ -84,7 +84,7 @@ function Hero() {
           Faktura za <span style={{ color: C.primary }}>30 vteřin</span><br />Ne za 30 minut
         </h1>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, margin: '0 auto 36px', maxWidth: 580 }}>
-          Vystavíš fakturu za půl minutu. Systém sám hlídá platby a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.
+          Vystavíš fakturu za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
           <AuthLink style={heroPrimaryStyle} signedOutLabel="Zkus to teď, bez karty →" signedInLabel="Přejít do dashboardu →" />
@@ -215,7 +215,7 @@ function Features() {
         <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>Vše, co OSVČ potřebuje k profesionální fakturaci. Nic, co nepotřebuje.</p>
       </div>
       <FeatureRow tag="Rychlost" title="Vystav fakturu za 30 vteřin" text="Šablony, automatické vyplnění z IČO, autocomplete klientů a sazeb. Pamatuje si tvoje pracovní zvyky a nabízí to, co skutečně používáš." reverse><InvoiceMock /></FeatureRow>
-      <FeatureRow tag="Banka" title="Platby se párují automaticky" text="Nahraješ výpis z banky a Fakturo samo pozná, která platba patří ke které faktuře. Faktura se pak sama označí jako zaplacená."><BankMock /></FeatureRow>
+      <FeatureRow tag="Banka" title="Platby se párují automaticky" text="Nahraješ výpis z banky a Fakturo samo pozná, která platba patří ke které faktuře. Jedním kliknutím je pak označíš jako zaplacené."><BankMock /></FeatureRow>
       <FeatureRow tag="Automatizace" title="Pravidelné fakturace bez práce" text="Měsíční retainer s klientem? Nastav opakování — Fakturo vystaví a pošle fakturu samo." reverse><AutoMock /></FeatureRow>
     </section>
   )

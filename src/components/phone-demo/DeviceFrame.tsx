@@ -1,5 +1,5 @@
-import Image from 'next/image'
 import type { ReactNode } from 'react'
+import { FileCheck2 } from 'lucide-react'
 import { T, seg, easeOut } from './timeline'
 
 // Telefon kreslený v plné velikosti obrazovky 390×844 (jako skutečný mobil),
@@ -19,7 +19,8 @@ function StatusBar() {
   )
 }
 
-/** iOS notifikace o přijaté platbě */
+/** Potvrzení v appce po nahrání výpisu z banky — faktura se spárovala s platbou.
+ *  (Záměrně ne systémová notifikace: Fakturo s bankou živě propojené není, platby páruje z výpisu.) */
 function PaymentBanner({ t }: { t: number }) {
   const inP = easeOut(seg(t, [T.push[0], T.push[0] + 0.45]))
   const outP = seg(t, [T.tapPush + 0.05, T.toDash])
@@ -29,11 +30,10 @@ function PaymentBanner({ t }: { t: number }) {
       className="absolute left-2 right-2 top-[54px] z-40 rounded-[22px] bg-white/85 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.18)] px-3.5 py-3 flex gap-3"
       style={{ transform: `translateY(${(inP - 1) * 130}%) scale(${1 - outP * 0.08})`, opacity: 1 - outP }}
     >
-      <Image src="/checkout-icon.png" alt="" width={38} height={38} className="rounded-[9px] border border-slate-100 shrink-0" />
+      <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] bg-emerald-50"><FileCheck2 className="h-5 w-5 text-emerald-700" /></span>
       <div className="flex-1 min-w-0 leading-tight">
-        <div className="flex justify-between text-[13px]"><span className="font-semibold text-slate-900">Fakturo</span><span className="text-slate-400">teď</span></div>
-        <p className="text-[13px] font-semibold text-slate-900 mt-0.5">Platba přijata · +24 850,00 Kč</p>
-        <p className="text-[13px] text-slate-600">Studio Pixel s.r.o. zaplatil fakturu 2026/042</p>
+        <p className="text-[13px] font-semibold text-slate-900">Výpis spárován · +24 850,00 Kč</p>
+        <p className="text-[13px] text-slate-600 mt-0.5 truncate">Studio Pixel s.r.o. zaplatil 2026/042</p>
       </div>
     </div>
   )

@@ -1,10 +1,10 @@
 // Scénář prohlídky desktopové appky (sekundy). Stejně jako v telefonu je všechno
 // čistá funkce času `t`, takže kurzor, obrazovky i menu vlevo jsou vždy v souladu.
-import { LayoutDashboard, FileText, Users, Receipt, RefreshCw, Bell } from 'lucide-react'
+import { LayoutDashboard, FileText, Users, Receipt, RefreshCw, Bell, Import } from 'lucide-react'
 
 export { seg, easeOut, easeInOut, typed, czk } from '../phone-demo/timeline'
 
-export const LOOP = 31
+export const LOOP = 36.5
 
 export const PAGES = [
   { id: 'dashboard', from: 0, path: 'dashboard', icon: LayoutDashboard, title: 'Přehled na první pohled', desc: 'Příjmy, výdaje, zisk i to, co čeká na platbu. Graf za rok a výdaje podle kategorií.' },
@@ -13,6 +13,7 @@ export const PAGES = [
   { id: 'expenses', from: 15.0, path: 'expenses', icon: Receipt, title: 'Výdaje bez přepisování', desc: 'Napíšeš jednu větu z účtenky a Fakturo doplní dodavatele, částku i kategorii.' },
   { id: 'recurring', from: 21.2, path: 'recurring', icon: RefreshCw, title: 'Opakující se faktury', desc: 'Měsíční paušál nebo roční licence se vystaví a odešlou samy podle plánu.' },
   { id: 'reminders', from: 25.6, path: 'settings', icon: Bell, title: 'Upomínky', desc: 'Vybereš tón a dny. Klient dostane slušnou upomínku e‑mailem, ty nepíšeš nic.' },
+  { id: 'import', from: 30.1, path: 'import', icon: Import, title: 'Převod dat', desc: 'Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraješ export a faktury i klienti se převedou samy.' },
 ] as const
 
 export type PageId = (typeof PAGES)[number]['id']
@@ -38,7 +39,12 @@ export const T = {
   toneFormal: 26.9,
   checkDay: 28.0,
   saveReminders: 29.0,
-  fadeOut: [30.4, LOOP],
+  importPick: 31.4,
+  importRead: [31.5, 31.95],
+  importConvert: 33.3,
+  importProgress: [33.35, 34.1],
+  importDone: 34.2,
+  fadeOut: [35.9, LOOP],
 } as const
 
 // Kurzor: body (souřadnice v okně appky 1120×700), mezi nimi plynulý přesun.

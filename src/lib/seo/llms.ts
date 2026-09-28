@@ -21,7 +21,7 @@ export function llmsSummary(): string {
   return [
     '# Fakturo',
     '',
-    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Fakturu vystavíš za 30 vteřin, klient ji zaplatí přes QR kód, Fakturo hlídá platby, posílá upomínky a eviduje výdaje.',
+    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Fakturu vystavíš za 30 vteřin, klient ji zaplatí přes QR kód, Fakturo hlídá splatnost, posílá upomínky, páruje platby z výpisu banky a eviduje výdaje.',
     '',
     '## Klíčová fakta',
     '',

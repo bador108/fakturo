@@ -5,7 +5,7 @@ import { Zap, Users, Building2, BarChart2, Smartphone, Plug } from 'lucide-react
 export const metadata: Metadata = {
   alternates: { canonical: '/funkce' },
   title: 'Funkce – Fakturo',
-  description: 'Vše, co potřebuješ pro profesionální fakturaci. Faktury za 30 sekund, automatické párování plateb, opakované fakturace a export pro účetní.',
+  description: 'Vše, co potřebuješ pro profesionální fakturaci. Faktury za 30 sekund, párování plateb z výpisu banky, opakované fakturace a export pro účetní.',
 }
 
 const C = {
@@ -71,7 +71,7 @@ const features = [
     desc: 'Víš, co je zaplacené a co čeká — bez Excelu.',
     items: [
       'Napojení na Fio, ČSOB, KB a Air Bank',
-      'Automatické párování plateb s fakturami přes VS',
+      'Párování plateb z výpisu banky (CSV i ABO)',
       'Upomínky — první, druhá, třetí. Tón si nastavíš.',
       'Přehledný dashboard — zaplaceno, čeká, po splatnosti',
       'Export faktur a výdajů v CSV, faktur také v PDF',
