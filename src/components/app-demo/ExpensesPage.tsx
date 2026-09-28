@@ -34,7 +34,7 @@ export function ExpensesPage({ t }: { t: number }) {
     <div className="space-y-5 max-w-[824px]">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Výdaje</h1>
+          <p className="text-2xl font-semibold text-slate-900">Výdaje</p>
           <p className="text-sm text-slate-400 mt-0.5">Evidence nákladů pro daňové účely</p>
         </div>
         <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Přidat výdaj</span>

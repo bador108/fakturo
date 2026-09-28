@@ -17,9 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/obchodni-podminky', priority: 0.2, changeFrequency: 'yearly' as const },
   ]
 
+  // Datum poslední změny uvádíme jen tam, kde ho známe přesně (články). „Změněno dnes“ u každé stránky
+  // při každém nasazení by Google brzy přestal brát vážně.
   const pages = routes.map(({ path, priority, changeFrequency }) => ({
     url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
     changeFrequency,
     priority,
   }))

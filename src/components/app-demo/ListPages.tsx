@@ -27,7 +27,7 @@ export function InvoicesPage({ t }: { t: number }) {
   return (
     <div className="space-y-5 max-w-[824px]">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-900">Faktury</h1>
+        <p className="text-2xl font-semibold text-slate-900">Faktury</p>
         <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Nová faktura</span>
       </div>
       <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
@@ -82,7 +82,7 @@ export function ClientsPage({ t }: { t: number }) {
     <div className="space-y-5 max-w-[824px]">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Klienti</h1>
+          <p className="text-2xl font-semibold text-slate-900">Klienti</p>
           <p className="text-sm text-slate-400 mt-0.5">6 klientů celkem</p>
         </div>
         <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Nový klient</span>

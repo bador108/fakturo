@@ -1,6 +1,7 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import { Sidebar } from '@/components/Sidebar'
+import { AppClerkProvider } from '@/components/auth/AppClerkProvider'
 import { SupportButton } from '@/components/SupportButton'
 import { TopbarAccount } from '@/components/TopbarAccount'
 import { createServiceClient } from '@/lib/supabase'
@@ -28,6 +29,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const planLabel = plan === 'pro' ? 'Pro plán' : plan === 'start' ? 'Start plán' : 'Free plán'
 
   return (
+    <AppClerkProvider>
     <div className="flex h-dvh md:overflow-hidden bg-paper">
       <Sidebar isOwner={isProOverride(email)} planLabel={planLabel} />
       <main className="flex-1 pt-14 px-4 pb-6 md:pt-10 md:px-10 md:pb-10 overflow-auto">
@@ -38,5 +40,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </main>
       <SupportButton />
     </div>
+    </AppClerkProvider>
   )
 }

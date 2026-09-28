@@ -48,7 +48,7 @@ export function FormScreen({ t }: { t: number }) {
         <div className="px-4 pt-4 space-y-6" style={{ transform: `translateY(${-formScroll(t)}px)` }}>
           <div>
             <AccountRow />
-            <h1 className="text-2xl font-semibold text-slate-900 leading-8">Nová faktura</h1>
+            <p className="text-2xl font-semibold text-slate-900 leading-8">Nová faktura</p>
             <p className="text-sm text-slate-400 mt-0.5 leading-5">Vyplňte údaje níže</p>
             <div className="flex gap-2 mt-3">
               <span className="inline-flex items-center gap-2 h-8 px-3 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700"><Save className="h-4 w-4" />Uložit koncept</span>

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { useUser } from '@clerk/nextjs'
+import { useSignedIn } from '@/lib/useSignedIn'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -30,7 +30,7 @@ const NAV_LINKS = [
 
 export function SiteNav() {
   const pathname = usePathname()
-  const { isSignedIn } = useUser()
+  const isSignedIn = useSignedIn()
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState<string | null>(null)
   const [open, setOpen] = useState(false)

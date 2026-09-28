@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, DM_Sans } from 'next/font/google'
-import { ClerkProvider } from '@clerk/nextjs'
+import { DM_Sans } from 'next/font/google'
 import { ToastProvider } from '@/components/Toast'
 import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
 import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin', 'latin-ext'] })
 const dmSans = DM_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-dm-sans', display: 'swap' })
 
 export const metadata: Metadata = {
@@ -15,6 +13,11 @@ export const metadata: Metadata = {
   title: 'Fakturo – Online fakturace',
   description: 'Profesionální fakturace pro freelancery a malé firmy.',
   manifest: '/manifest.webmanifest',
+  // Ověření vlastnictví v Google Search Console a Bing Webmaster Tools — kód se vloží do proměnné ve Vercelu.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+  },
   appleWebApp: {
     capable: true,
     title: 'Fakturo',
@@ -45,28 +48,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider
-      appearance={{
-        variables: {
-          colorPrimary: '#16a34a',
-          colorText: '#0f172a',
-          colorTextSecondary: '#64748b',
-          colorBackground: '#ffffff',
-          colorInputBackground: '#ffffff',
-          colorInputText: '#0f172a',
-          fontFamily: 'var(--font-dm-sans), sans-serif',
-          borderRadius: '0.75rem',
-        },
-      }}
-    >
-      <html lang="cs">
-        <body className={`${inter.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
-          <CursorPreferenceLoader />
-          <ToastProvider>{children}</ToastProvider>
-          <SiteAnalytics />
-          <ServiceWorkerRegister />
-        </body>
-      </html>
-    </ClerkProvider>
+    // Clerk je jen v layoutech appky a přihlášení (AppClerkProvider) — veřejný web ho nenačítá.
+    <html lang="cs">
+      <body className={`${dmSans.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
+        <CursorPreferenceLoader />
+        <ToastProvider>{children}</ToastProvider>
+        <SiteAnalytics />
+        <ServiceWorkerRegister />
+      </body>
+    </html>
   )
 }

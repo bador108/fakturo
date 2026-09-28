@@ -45,7 +45,7 @@ export function ListScreen({ t }: { t: number }) {
         <div>
           <AccountRow />
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-semibold text-slate-900">Faktury</h1>
+            <p className="text-2xl font-semibold text-slate-900">Faktury</p>
             <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Nová faktura</span>
           </div>
         </div>

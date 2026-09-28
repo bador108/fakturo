@@ -25,7 +25,7 @@ export function DashboardScreen({ t, paid }: { t: number; paid: boolean }) {
       <AppTopBar />
       <div className="px-4 pt-4">
         <AccountRow />
-        <h1 className="text-2xl font-semibold text-slate-900">Přehled</h1>
+        <p className="text-2xl font-semibold text-slate-900">Přehled</p>
         <p className="text-sm text-slate-400 mt-0.5">Pro plán · neomezené faktury</p>
 
         <div className="grid grid-cols-2 gap-3 mt-6">

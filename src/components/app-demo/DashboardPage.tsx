@@ -26,7 +26,7 @@ export function DashboardPage({ t }: { t: number }) {
     <div className="space-y-5">
       <div className="flex items-end justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Přehled</h1>
+          <p className="text-2xl font-semibold text-slate-900">Přehled</p>
           <p className="text-sm text-slate-400 mt-0.5">Pro plán · neomezené faktury</p>
         </div>
         <span className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600"><Pencil className="h-3 w-3" />Upravit rozložení</span>

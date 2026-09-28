@@ -2,15 +2,15 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import Link from 'next/link'
-import { useAuth } from '@clerk/nextjs'
+import { useSignedIn } from '@/lib/useSignedIn'
 
 // Úvodní stránka je statická (na serveru se neví, kdo se dívá), takže se stav přihlášení řeší až
-// v prohlížeči. Než se Clerk načte, návštěvník vidí variantu pro nepřihlášené.
+// v prohlížeči podle cookie Clerku (viz useSignedIn). Do té doby vidí návštěvník variantu pro nepřihlášené.
 
 const LIFT = 'transition-transform duration-150 ease-out hover:-translate-y-0.5'
 
 export function NavActions({ primaryStyle, linkStyle }: { primaryStyle: CSSProperties; linkStyle: CSSProperties }) {
-  const { isSignedIn } = useAuth()
+  const isSignedIn = useSignedIn()
 
   if (isSignedIn) {
     return <Link href="/dashboard" className={LIFT} style={primaryStyle}>Dashboard →</Link>
@@ -24,7 +24,7 @@ export function NavActions({ primaryStyle, linkStyle }: { primaryStyle: CSSPrope
 }
 
 export function AuthLink({ style, signedOutLabel, signedInLabel }: { style: CSSProperties; signedOutLabel: ReactNode; signedInLabel: ReactNode }) {
-  const { isSignedIn } = useAuth()
+  const isSignedIn = useSignedIn()
 
   return (
     <Link href={isSignedIn ? '/dashboard' : '/sign-up'} className={LIFT} style={style}>

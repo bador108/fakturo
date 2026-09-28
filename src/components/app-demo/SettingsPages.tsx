@@ -15,7 +15,7 @@ export function RecurringPage({ t }: { t: number }) {
     <div className="space-y-5 max-w-[824px]">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Opakující se faktury</h1>
+          <p className="text-2xl font-semibold text-slate-900">Opakující se faktury</p>
           <p className="text-sm text-slate-400 mt-0.5">Automaticky generované faktury podle plánu</p>
         </div>
         <span className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium"><Plus className="h-4 w-4" />Nová šablona</span>
@@ -51,7 +51,7 @@ export function RemindersPage({ t }: { t: number }) {
   const saved = t >= T.saveReminders + 0.3
   return (
     <div className="max-w-2xl space-y-6" style={{ transform: `translateY(${-scroll}px)` }}>
-      <h1 className="text-2xl font-bold text-zinc-900">Nastavení</h1>
+      <p className="text-2xl font-bold text-zinc-900">Nastavení</p>
       <div className="p-5 bg-white rounded-xl border border-zinc-200 space-y-3">
         <h2 className="font-semibold">Plán a předplatné</h2>
         <p className="text-sm text-slate-600"><span className="font-medium text-slate-900">Pro plán</span> · měsíční předplatné</p>
