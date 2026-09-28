@@ -3,6 +3,7 @@ import { Inter, DM_Sans } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
 import { ToastProvider } from '@/components/Toast'
 import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
+import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'] })
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body className={`${inter.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
           <CursorPreferenceLoader />
           <ToastProvider>{children}</ToastProvider>
+          <SiteAnalytics />
         </body>
       </html>
     </ClerkProvider>

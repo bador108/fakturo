@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
 
 const C = {
   bg: '#ffffff',
@@ -72,6 +73,7 @@ export function PublicFooter() {
         <div style={{ display: 'flex', gap: 24 }}>
           <Link href="/gdpr" style={{ color: 'inherit', textDecoration: 'none' }}>GDPR</Link>
           <Link href="/obchodni-podminky" style={{ color: 'inherit', textDecoration: 'none' }}>Obchodní podmínky</Link>
+          <CookieSettingsLink />
         </div>
       </div>
     </footer>

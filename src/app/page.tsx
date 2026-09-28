@@ -9,6 +9,7 @@ import { BotcraftWidget } from '@/components/BotcraftWidget'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
 import { Reveal } from '@/components/Reveal'
+import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
 
 export const metadata: Metadata = {
   title: 'Fakturo – faktura za 30 vteřin | appka pro OSVČ',
@@ -444,6 +445,7 @@ function Footer() {
         <div style={{ display: 'flex', gap: 24 }}>
           <Link href="/gdpr" style={{ color: 'inherit', textDecoration: 'none' }}>GDPR</Link>
           <Link href="/obchodni-podminky" style={{ color: 'inherit', textDecoration: 'none' }}>Obchodní podmínky</Link>
+          <CookieSettingsLink />
         </div>
       </div>
     </footer>

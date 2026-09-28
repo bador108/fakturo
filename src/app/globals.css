@@ -75,6 +75,11 @@
   .text-balance { text-wrap: balance; }
 }
 
+@keyframes cookie-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }

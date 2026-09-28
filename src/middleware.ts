@@ -55,5 +55,6 @@ export default clerkMiddleware(async (auth, req) => {
 })
 
 export const config = {
-  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
+  // _vercel = Vercel Web Analytics (/_vercel/insights/view), nemá co dělat v Clerku.
+  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)'],
 }

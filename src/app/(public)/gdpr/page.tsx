@@ -16,9 +16,9 @@ const C = {
 const cont = { maxWidth: 800, margin: '0 auto', padding: '0 32px' }
 const disp = { letterSpacing: -2, fontWeight: 600 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section style={{ marginBottom: 48 }}>
+    <section id={id} style={{ marginBottom: 48, scrollMarginTop: 96 }}>
       <h2 style={{ fontSize: 22, fontWeight: 700, margin: '0 0 16px', letterSpacing: -0.5 }}>{title}</h2>
       <div style={{ fontSize: 15, color: C.fg2, lineHeight: 1.75 }}>{children}</div>
     </section>
@@ -97,6 +97,8 @@ export default function GdprPage() {
             'Supabase Inc. — databáze a úložiště (EU region — Frankfurt)',
             'Stripe Inc. — zpracování plateb (USA, standardní smluvní doložky EU)',
             'Vercel Inc. — hosting webové aplikace (USA, standardní smluvní doložky EU)',
+            'Resend Inc. — odesílání e-mailů a příjem účtenek zaslaných e-mailem (USA, standardní smluvní doložky EU)',
+            'Google Ireland Ltd. (Google Analytics) — měření návštěvnosti webu, pouze s vaším souhlasem (EU, předávání do USA na základě standardních smluvních doložek EU)',
           ]} />
           <p style={{ marginTop: 12 }}>Data neprodáváme třetím stranám ani je nepoužíváme k reklamním účelům.</p>
         </Section>
@@ -115,9 +117,13 @@ export default function GdprPage() {
           <p style={{ marginTop: 12 }}>Žádost o uplatnění práv zasílejte na: <strong>support@fakturo.online</strong>. Odpovídáme do 30 dnů.</p>
         </Section>
 
-        <Section title="7. Soubory cookies">
-          <p>Fakturo používá pouze technicky nezbytné cookies pro fungování aplikace (session cookies) a analytické cookies pro zlepšení služby (Google Analytics, Vercel Analytics). Analytické cookies jsou anonymizovány.</p>
-          <p style={{ marginTop: 12 }}>Cookies můžete spravovat v nastavení vašeho prohlížeče.</p>
+        <Section title="7. Soubory cookies" id="cookies">
+          <BulletList items={[
+            'Nezbytné cookies — přihlášení (Clerk) a uložení vaší volby ohledně cookies. Bez nich aplikace nefunguje, souhlas nevyžadují.',
+            'Měření návštěvnosti Vercel Web Analytics — nepoužívá cookies ani neukládá nic do vašeho zařízení, pracuje jen s anonymními souhrnnými údaji.',
+            'Analytické cookies Google Analytics (Google Ireland Ltd.) — spustí se pouze s vaším souhlasem. Pomáhají nám zjistit, kolik lidí web navštěvuje a odkud přicházejí. Souhlas platí 6 měsíců.',
+          ]} />
+          <p style={{ marginTop: 12 }}>Souhlas můžete kdykoli změnit nebo odvolat přes odkaz „Nastavení cookies“ v patičce webu. Cookies lze také spravovat v nastavení vašeho prohlížeče.</p>
         </Section>
 
         <Section title="8. Zabezpečení dat">
