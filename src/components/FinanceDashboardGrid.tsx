@@ -67,7 +67,12 @@ interface DashboardLayout {
   note: string
   // Vlastní pořadí na telefonu (null = stejné jako na počítači, shora dolů).
   mobileOrder?: string[] | null
+  // 2 = užší rozložení (md/sm) se ukládají jen po ruční úpravě; starší záznamy mají uložené
+  // automaticky vygenerované "schody" z react-grid-layout, ty se při načtení zahodí.
+  v?: number
 }
+
+const LAYOUT_VERSION = 2
 
 interface WidgetDef {
   id: string
@@ -147,11 +152,46 @@ function findNextY(layout: readonly LayoutItem[]): number {
   return layout.reduce((max, item) => Math.max(max, item.y + item.h), 0)
 }
 
+// Šířka widgetu na užší mřížce ve čtvrtinách (8 sloupců) / polovinách (4 sloupce) místo prostého
+// přepočtu: statistiky nezůstanou úzké a grafy se na tabletu nemačkají vedle sebe.
+function scaleWidth(w: number, cols: number): number {
+  if (cols >= 12) return w
+  const f = w / 12
+  if (cols >= 8) return f <= 0.25 ? 2 : f <= 0.5 ? 4 : f <= 0.75 ? 6 : 8
+  return f <= 0.25 ? 2 : 4
+}
+
+// Užší rozložení odvozené z desktopového: stejné pořadí, každý widget jde na nejvyšší volné místo.
+// Díry pod grafy a seznamy se dorovnají protažením; u statistik ne, ty by vysoké vypadaly divně.
+function packLayout(lg: readonly LayoutItem[], cols: number): LayoutItem[] {
+  const heights = new Array<number>(cols).fill(0)
+  const placed = [...lg].sort((a, b) => a.y - b.y || a.x - b.x).map(item => {
+    const w = Math.min(cols, scaleWidth(item.w, cols))
+    let best = { x: 0, y: Infinity }
+    for (let x = 0; x + w <= cols; x++) {
+      const y = Math.max(...heights.slice(x, x + w))
+      if (y < best.y) best = { x, y }
+    }
+    for (let x = best.x; x < best.x + w; x++) heights[x] = best.y + item.h
+    return { ...item, x: best.x, y: best.y, w, minW: Math.min(w, scaleWidth(item.minW ?? 1, cols)) }
+  })
+  return placed.map(item => {
+    if (item.i.startsWith('stat-')) return item
+    const below = placed.filter(o => o.y >= item.y + item.h && o.x < item.x + item.w && o.x + o.w > item.x)
+    return below.length === 0 ? item : { ...item, h: Math.min(...below.map(o => o.y)) - item.y }
+  })
+}
+
+function initialLayouts(saved: DashboardLayout | null): ResponsiveLayouts {
+  if (!saved?.layouts?.lg) return saved?.layouts ?? DEFAULT_LAYOUT
+  return saved.v === LAYOUT_VERSION ? saved.layouts : { lg: saved.layouts.lg }
+}
+
 export function FinanceDashboardGrid(props: Props) {
   const { stats, chartMonths, catSlices, statusSlices, currencySlices, weeklyRevenue, topClients, overdueList, recentList, dueSoonList, monthRows, invoiceCount, initialLayout } = props
 
   const [editing, setEditing] = useState(false)
-  const [layouts, setLayouts] = useState<ResponsiveLayouts>(initialLayout?.layouts ?? DEFAULT_LAYOUT)
+  const [layouts, setLayouts] = useState<ResponsiveLayouts>(() => initialLayouts(initialLayout))
   const [colors, setColors] = useState<Record<string, string>>({ ...DEFAULT_COLORS, ...initialLayout?.colors })
   const [activeWidgets, setActiveWidgets] = useState<string[]>(initialLayout?.widgets ?? DEFAULT_WIDGETS)
   const [goal, setGoal] = useState<number>(initialLayout?.goal ?? 100000)
@@ -159,14 +199,10 @@ export function FinanceDashboardGrid(props: Props) {
   const [mobileOrder, setMobileOrder] = useState<string[] | null>(initialLayout?.mobileOrder ?? null)
   const mobileTop = useRef<HTMLDivElement>(null)
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
-  // react-grid-layout fires onLayoutChange once on mount just from computing the
-  // responsive breakpoint — ignore that first call so it can't silently overwrite
-  // a fresh dashboard_layout row with whatever DEFAULT_LAYOUT happened to be.
-  const firstLayoutChange = useRef(true)
 
   const persist = useCallback((next: Partial<DashboardLayout>) => {
     if (saveTimeout.current) clearTimeout(saveTimeout.current)
-    const payload = { layouts, colors, widgets: activeWidgets, goal, note, mobileOrder, ...next }
+    const payload = { v: LAYOUT_VERSION, layouts, colors, widgets: activeWidgets, goal, note, mobileOrder, ...next }
     saveTimeout.current = setTimeout(() => {
       fetch('/api/dashboard-layout', {
         method: 'PUT',
@@ -179,13 +215,13 @@ export function FinanceDashboardGrid(props: Props) {
 
   useEffect(() => () => { if (saveTimeout.current) clearTimeout(saveTimeout.current) }, [])
 
-  function handleLayoutChange(_current: Layout, allLayouts: ResponsiveLayouts) {
-    setLayouts(allLayouts)
-    if (firstLayoutChange.current) {
-      firstLayoutChange.current = false
-      return
-    }
-    persist({ layouts: allLayouts })
+  // Ukládá se jen ruční úprava a jen rozložení, které uživatel právě vidí. Změny, které react-grid-layout
+  // dělá sám (načtení, přepnutí šířky), by jinak uložily vygenerované rozložení a zamrazily ho.
+  function handleLayoutChange(current: Layout) {
+    if (!editing || !gridBreakpoint) return
+    const next = { ...layouts, [gridBreakpoint]: [...current] }
+    setLayouts(next)
+    persist({ layouts: next })
   }
 
   function handleColorChange(widgetId: string, color: string) {
@@ -201,7 +237,14 @@ export function FinanceDashboardGrid(props: Props) {
     const lgLayout = layouts.lg ?? []
     const y = findNextY(lgLayout)
     const newItem: LayoutItem = { i: id, x: 0, y, w: def.size.w, h: def.size.h, minW: def.size.minW, minH: def.size.minH }
-    const nextLayouts = { ...layouts, lg: [...lgLayout, newItem] }
+    const nextLayouts: ResponsiveLayouts = { ...layouts, lg: [...lgLayout, newItem] }
+    // Ručně upravená užší rozložení dostanou widget na konec v přepočtené šířce.
+    for (const [bp, cols] of [['md', 8], ['sm', 4]] as const) {
+      const bpLayout = layouts[bp]
+      if (!bpLayout) continue
+      const w = scaleWidth(def.size.w, cols)
+      nextLayouts[bp] = [...bpLayout, { ...newItem, x: 0, y: findNextY(bpLayout), w, minW: Math.min(w, scaleWidth(def.size.minW, cols)) }]
+    }
     const nextWidgets = [...activeWidgets, id]
     setLayouts(nextLayouts)
     setActiveWidgets(nextWidgets)
@@ -299,6 +342,11 @@ export function FinanceDashboardGrid(props: Props) {
     return () => ro.disconnect()
   }, [isDesktop])
   const gridBreakpoint = rowWidth === null ? null : rowWidth >= 1024 ? 'lg' : rowWidth >= 768 ? 'md' : 'sm'
+  // Užší mřížky, které si uživatel neupravil ručně, se vždy skládají z aktuálního desktopového rozložení.
+  const gridLayouts = useMemo<ResponsiveLayouts>(() => {
+    const lg = layouts.lg ?? []
+    return { ...layouts, md: layouts.md ?? packLayout(lg, 8), sm: layouts.sm ?? packLayout(lg, 4) }
+  }, [layouts])
 
   const colorizableActive = useMemo(() => WIDGET_CATALOG.filter(w => w.colorizable && activeWidgets.includes(w.id)), [activeWidgets])
 
@@ -366,7 +414,7 @@ export function FinanceDashboardGrid(props: Props) {
           ) : (
           <ResponsiveGridLayout
             className="layout"
-            layouts={layouts}
+            layouts={gridLayouts}
             breakpoints={{ lg: 1024, md: 768, sm: 480 }}
             breakpoint={gridBreakpoint}
             cols={{ lg: 12, md: 8, sm: 4 }}
