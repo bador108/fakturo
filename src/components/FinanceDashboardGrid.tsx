@@ -8,11 +8,12 @@ import {
   Users, Calculator, Percent, AlertTriangle, Crown, Clock3, CalendarClock, PieChart, Coins,
   BarChart3, Target, StickyNote, Sparkles,
 } from 'lucide-react'
-import { formatCurrency } from '@/lib/utils'
+import { cn, formatCurrency } from '@/lib/utils'
 import { RevenueExpensesChart, CategoryDonut, ValueBubble } from '@/components/FinanceCharts'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
 import { MobileWidgetList } from '@/components/dashboard/MobileWidgetList'
+import { MobileLayoutEditor } from '@/components/dashboard/MobileLayoutEditor'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 
 const ResponsiveGridLayout = WidthProvider(Responsive)
@@ -64,6 +65,8 @@ interface DashboardLayout {
   widgets: string[]
   goal: number
   note: string
+  // Vlastní pořadí na telefonu (null = stejné jako na počítači, shora dolů).
+  mobileOrder?: string[] | null
 }
 
 interface WidgetDef {
@@ -153,6 +156,8 @@ export function FinanceDashboardGrid(props: Props) {
   const [activeWidgets, setActiveWidgets] = useState<string[]>(initialLayout?.widgets ?? DEFAULT_WIDGETS)
   const [goal, setGoal] = useState<number>(initialLayout?.goal ?? 100000)
   const [note, setNote] = useState<string>(initialLayout?.note ?? '')
+  const [mobileOrder, setMobileOrder] = useState<string[] | null>(initialLayout?.mobileOrder ?? null)
+  const mobileTop = useRef<HTMLDivElement>(null)
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   // react-grid-layout fires onLayoutChange once on mount just from computing the
   // responsive breakpoint — ignore that first call so it can't silently overwrite
@@ -161,7 +166,7 @@ export function FinanceDashboardGrid(props: Props) {
 
   const persist = useCallback((next: Partial<DashboardLayout>) => {
     if (saveTimeout.current) clearTimeout(saveTimeout.current)
-    const payload = { layouts, colors, widgets: activeWidgets, goal, note, ...next }
+    const payload = { layouts, colors, widgets: activeWidgets, goal, note, mobileOrder, ...next }
     saveTimeout.current = setTimeout(() => {
       fetch('/api/dashboard-layout', {
         method: 'PUT',
@@ -170,7 +175,7 @@ export function FinanceDashboardGrid(props: Props) {
       }).catch(() => {})
     }, 500)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layouts, colors, activeWidgets, goal, note])
+  }, [layouts, colors, activeWidgets, goal, note, mobileOrder])
 
   useEffect(() => () => { if (saveTimeout.current) clearTimeout(saveTimeout.current) }, [])
 
@@ -209,9 +214,21 @@ export function FinanceDashboardGrid(props: Props) {
     for (const bp of Object.keys(layouts)) {
       nextLayouts[bp] = (layouts[bp] ?? []).filter(item => item.i !== id)
     }
+    const nextOrder = mobileOrder?.filter(w => w !== id) ?? null
     setLayouts(nextLayouts)
     setActiveWidgets(nextWidgets)
-    persist({ layouts: nextLayouts, widgets: nextWidgets })
+    setMobileOrder(nextOrder)
+    persist({ layouts: nextLayouts, widgets: nextWidgets, mobileOrder: nextOrder })
+  }
+
+  function handleMobileReorder(ids: string[]) {
+    setMobileOrder(ids)
+    persist({ mobileOrder: ids })
+  }
+
+  function finishMobileEditing() {
+    setEditing(false)
+    requestAnimationFrame(() => mobileTop.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }))
   }
 
   function handleGoalChange(value: number) {
@@ -228,21 +245,26 @@ export function FinanceDashboardGrid(props: Props) {
     setLayouts(DEFAULT_LAYOUT)
     setColors(DEFAULT_COLORS)
     setActiveWidgets(DEFAULT_WIDGETS)
-    persist({ layouts: DEFAULT_LAYOUT, colors: DEFAULT_COLORS, widgets: DEFAULT_WIDGETS })
+    setMobileOrder(null)
+    persist({ layouts: DEFAULT_LAYOUT, colors: DEFAULT_COLORS, widgets: DEFAULT_WIDGETS, mobileOrder: null })
   }
 
   const availableToAdd = useMemo(() => WIDGET_CATALOG.filter(w => !activeWidgets.includes(w.id)), [activeWidgets])
   // Mobil: bez přetahovací mřížky (na úzkém displeji si sama přepočítá rozložení a rozhází karty).
   const isDesktop = useMediaQuery('(min-width: 768px)')
-  // Pořadí widgetů pro mobil = pořadí na počítači (shora dolů, zleva doprava).
+  // Pořadí widgetů pro mobil: vlastní pořadí z telefonu, jinak pořadí na počítači (shora dolů, zleva doprava).
+  // Nově přidané widgety, které ve vlastním pořadí ještě nejsou, jdou na konec.
   const orderedIds = useMemo(() => {
     const pos = new Map((layouts.lg ?? []).map(item => [item.i, item]))
-    return [...activeWidgets].sort((a, b) => {
+    const byDesktop = [...activeWidgets].sort((a, b) => {
       const pa = pos.get(a), pb = pos.get(b)
       if (!pa || !pb) return pa ? -1 : pb ? 1 : 0
       return pa.y - pb.y || pa.x - pb.x
     })
-  }, [layouts, activeWidgets])
+    if (!mobileOrder) return byDesktop
+    const known = mobileOrder.filter(id => activeWidgets.includes(id))
+    return [...known, ...byDesktop.filter(id => !known.includes(id))]
+  }, [layouts, activeWidgets, mobileOrder])
   const renderBody = (id: string) => (
     <WidgetBody
       id={id}
@@ -265,6 +287,19 @@ export function FinanceDashboardGrid(props: Props) {
       onNoteChange={handleNoteChange}
     />
   )
+  // Breakpoint mřížky podle šířky celého řádku (mřížka + panel úprav), ne jen mřížky: jinak ji panel
+  // v úpravách zúží, přepne na jiný počet sloupců a přesuny by se uložily do rozložení, které po Hotovo není vidět.
+  const rowRef = useRef<HTMLDivElement>(null)
+  const [rowWidth, setRowWidth] = useState<number | null>(null)
+  useEffect(() => {
+    const el = rowRef.current
+    if (!el) return
+    const ro = new ResizeObserver(([entry]) => setRowWidth(entry.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [isDesktop])
+  const gridBreakpoint = rowWidth === null ? null : rowWidth >= 1024 ? 'lg' : rowWidth >= 768 ? 'md' : 'sm'
+
   const colorizableActive = useMemo(() => WIDGET_CATALOG.filter(w => w.colorizable && activeWidgets.includes(w.id)), [activeWidgets])
 
   return (
@@ -287,29 +322,44 @@ export function FinanceDashboardGrid(props: Props) {
         }
       `}</style>
 
-      {isDesktop !== true && (
-        <div className="md:hidden">
-          <MobileWidgetList ids={orderedIds} titleOf={id => CATALOG_MAP.get(id)?.title ?? id} renderBody={renderBody} />
-        </div>
-      )}
-
-      {/* Rozložení se upravuje jen na počítači — přetahování na telefonu nedává smysl. */}
-      <div className="hidden md:flex justify-end mb-3">
+      {/* Na telefonu v úpravách tlačítko nahoře schované, Hotovo je dole na dosah palce. */}
+      <div ref={mobileTop} className={cn('mb-3 flex scroll-mt-24 justify-end', editing && 'hidden md:flex')}>
         <button
           onClick={() => setEditing(e => !e)}
-          className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition ${
-            editing ? 'bg-brand text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-          }`}
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition md:px-3 md:py-1.5',
+            editing ? 'bg-brand text-white' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+          )}
         >
           {editing ? <Check className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
           {editing ? 'Hotovo' : 'Upravit rozložení'}
         </button>
       </div>
 
+      {isDesktop !== true && (
+        <div className="md:hidden">
+          {editing ? (
+            <MobileLayoutEditor
+              active={orderedIds.flatMap(id => CATALOG_MAP.get(id) ?? [])}
+              available={availableToAdd}
+              colors={colors}
+              onReorder={handleMobileReorder}
+              onAdd={addWidget}
+              onRemove={removeWidget}
+              onColorChange={handleColorChange}
+              onReset={resetLayout}
+              onDone={finishMobileEditing}
+            />
+          ) : (
+            <MobileWidgetList ids={orderedIds} titleOf={id => CATALOG_MAP.get(id)?.title ?? id} renderBody={renderBody} />
+          )}
+        </div>
+      )}
+
       {isDesktop !== false && (
-      <div className="hidden md:flex gap-5 items-start">
+      <div ref={rowRef} className="hidden md:flex gap-5 items-start">
         <div className="flex-1 min-w-0">
-          {isDesktop === null ? (
+          {!isDesktop || !gridBreakpoint ? (
             <div className="grid grid-cols-4 gap-4" aria-hidden>
               {[0, 1, 2, 3].map(i => <div key={i} className="skeleton h-36 rounded-2xl" />)}
             </div>
@@ -318,6 +368,7 @@ export function FinanceDashboardGrid(props: Props) {
             className="layout"
             layouts={layouts}
             breakpoints={{ lg: 1024, md: 768, sm: 480 }}
+            breakpoint={gridBreakpoint}
             cols={{ lg: 12, md: 8, sm: 4 }}
             rowHeight={32}
             margin={[16, 16]}
