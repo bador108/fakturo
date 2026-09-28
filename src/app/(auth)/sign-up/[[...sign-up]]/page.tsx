@@ -195,6 +195,13 @@ export default function SignUpPage() {
                   Zaregistrovat se
                 </button>
               </form>
+              {/* Platí pro registraci e-mailem i přes Google. */}
+              <p className="mt-4 text-center text-xs leading-relaxed text-slate-400">
+                Registrací souhlasíte s{' '}
+                <Link href="/obchodni-podminky" className="text-slate-600 underline underline-offset-2 hover:text-slate-900">obchodními podmínkami</Link>
+                {' '}a berete na vědomí{' '}
+                <Link href="/gdpr" className="text-slate-600 underline underline-offset-2 hover:text-slate-900">zásady ochrany osobních údajů</Link>.
+              </p>
               <p className="text-center text-sm text-slate-400 mt-6">
                 Již máte účet?{' '}
                 <Link href="/sign-in" className="text-slate-900 hover:underline font-medium">

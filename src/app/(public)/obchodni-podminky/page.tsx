@@ -48,7 +48,7 @@ export default function ObchodniPodminkyPage() {
           Obchodní podmínky
         </h1>
         <div style={{ fontSize: 14, color: C.muted, padding: '12px 16px', background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 8, display: 'inline-block' }}>
-          Platné od 1. 1. 2026
+          Platné od 1. 1. 2026 · Naposledy aktualizováno: 28. 9. 2026
         </div>
       </section>
 
@@ -112,20 +112,37 @@ export default function ObchodniPodminkyPage() {
           <p>Zpracování osobních údajů v souvislosti s užíváním služby se řídí samostatnými <a href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásadami ochrany osobních údajů</a>.</p>
         </Section>
 
-        <Section title="9. Duševní vlastnictví">
+        <Section title="9. Zpracování osobních údajů klientů Uživatele">
+          <p>Údaje o odběratelích, dodavatelích a dalších osobách, které Uživatel do služby vloží, zpracovává Poskytovatel pro Uživatele. Uživatel je jejich správcem a Poskytovatel zpracovatelem ve smyslu čl. 28 nařízení (EU) 2016/679 (GDPR). Tento článek je smlouvou o zpracování osobních údajů mezi Uživatelem a Poskytovatelem a uzavírá se v elektronické podobě spolu s těmito podmínkami.</p>
+          <BulletList items={[
+            'Předmět, účel a doba: zpracování probíhá jen za účelem poskytování služby (tvorba, ukládání, odesílání a evidence faktur, upomínek, klientů a výdajů) a jen po dobu, kdy Uživatel službu užívá.',
+            'Kategorie subjektů a údajů: odběratelé a dodavatelé Uživatele a jejich kontaktní osoby; identifikační a kontaktní údaje (jméno nebo název, adresa, IČO, DIČ, e-mail, telefon) a fakturační a platební údaje (položky, částky, bankovní spojení, stav úhrady).',
+            'Pokyny: Poskytovatel zpracovává údaje jen podle pokynů Uživatele, které Uživatel dává nastavením a používáním služby, a podle těchto podmínek. Pokud by pokyn podle Poskytovatele porušoval předpisy o ochraně osobních údajů, Uživatele na to bez odkladu upozorní.',
+            'Mlčenlivost: osoby, které mají k údajům přístup, jsou vázány mlčenlivostí.',
+            'Zabezpečení: Poskytovatel přijímá opatření podle čl. 32 GDPR, zejména šifrovaný přenos dat, oddělení dat jednotlivých uživatelů v databázi, přístup jen pro nezbytné osoby a pravidelné šifrované zálohy.',
+            'Další zpracovatelé: Uživatel uděluje obecný souhlas se zapojením dalších zpracovatelů uvedených v Zásadách ochrany osobních údajů (hosting, databáze, odesílání e-mailů). Poskytovatel je zavazuje ke stejné úrovni ochrany údajů. O zamýšlené změně informuje Uživatele nejméně 14 dní předem; Uživatel může se změnou nesouhlasit a smlouvu vypovědět.',
+            'Předávání mimo EU: probíhá jen na základě rozhodnutí Evropské komise o odpovídající ochraně nebo standardních smluvních doložek EU.',
+            'Součinnost: Poskytovatel pomáhá Uživateli vyřizovat žádosti subjektů údajů (přístup, oprava, výmaz) a plnit povinnosti podle čl. 32 až 36 GDPR. Porušení zabezpečení, které se těchto údajů týká, Uživateli oznámí bez zbytečného odkladu.',
+            'Ukončení: po zrušení účtu Poskytovatel údaje do 30 dnů smaže, pokud jejich uchování nevyžaduje právní předpis. Uživatel si je před zrušením může kdykoli vyexportovat.',
+            'Kontrola: Poskytovatel na požádání poskytne informace potřebné k doložení plnění těchto povinností a umožní audit v přiměřeném rozsahu po předchozí dohodě.',
+            'Povinnosti Uživatele: Uživatel odpovídá za to, že má k vložení údajů svých klientů právní důvod a že je o jejich zpracování informuje.',
+          ]} />
+        </Section>
+
+        <Section title="10. Duševní vlastnictví">
           <p>Software, design a obsah služby Fakturo jsou chráněny autorským právem a náleží Poskytovateli. Uživateli nevzniká užíváním služby žádné vlastnické právo k software, pouze licence k jeho užívání v rozsahu daném těmito podmínkami.</p>
           <p style={{ marginTop: 12 }}>Data a dokumenty, které Uživatel do služby vloží nebo vytvoří (faktury, klientská data apod.), zůstávají jeho vlastnictvím a lze je kdykoliv exportovat.</p>
         </Section>
 
-        <Section title="10. Mimosoudní řešení sporů">
-          <p>V případě sporu, který se nepodaří vyřešit přímo, může spotřebitel podat návrh na mimosoudní řešení České obchodní inspekci (<a href="https://www.coi.cz" target="_blank" rel="noopener noreferrer" style={{ color: C.primary, textDecoration: 'none' }}>coi.cz</a>) nebo využít evropskou platformu pro řešení sporů online (<a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" style={{ color: C.primary, textDecoration: 'none' }}>ec.europa.eu/consumers/odr</a>).</p>
+        <Section title="11. Mimosoudní řešení sporů">
+          <p>V případě sporu, který se nepodaří vyřešit přímo, může spotřebitel podat návrh na mimosoudní řešení České obchodní inspekci (<a href="https://coi.gov.cz/informace-o-adr/" target="_blank" rel="noopener noreferrer" style={{ color: C.primary, textDecoration: 'none' }}>coi.gov.cz</a>).</p>
         </Section>
 
-        <Section title="11. Změny obchodních podmínek">
+        <Section title="12. Změny obchodních podmínek">
           <p>Poskytovatel může tyto podmínky přiměřeně měnit, zejména v souvislosti se změnou rozsahu služby nebo právních předpisů. O podstatných změnách bude Uživatel informován emailem nebo oznámením v aplikaci, a to nejméně 14 dní předem. Aktuální znění je vždy dostupné na této stránce.</p>
         </Section>
 
-        <Section title="12. Závěrečná ustanovení">
+        <Section title="13. Závěrečná ustanovení">
           <p>Tyto obchodní podmínky se řídí právním řádem České republiky. Nedílnou součástí smluvního vztahu jsou i <a href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásady ochrany osobních údajů</a>.</p>
         </Section>
 

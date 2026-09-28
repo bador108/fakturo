@@ -48,7 +48,7 @@ export default function GdprPage() {
           Ochrana osobních údajů
         </h1>
         <div style={{ fontSize: 14, color: C.muted, padding: '12px 16px', background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 8, display: 'inline-block' }}>
-          Platné od 1. 1. 2026 · Naposledy aktualizováno: 3. 5. 2026
+          Platné od 1. 1. 2026 · Naposledy aktualizováno: 28. 9. 2026
         </div>
       </section>
 
@@ -69,6 +69,7 @@ export default function GdprPage() {
             'Transakční data: faktury, platby, historické záznamy',
             'Technické údaje: IP adresa, typ prohlížeče, cookies, logy',
           ]} />
+          <p style={{ marginTop: 12 }}>Údaje o vašich klientech a dodavatelích, které do aplikace zadáte, zpracováváme jen pro vás. Jejich správcem jste vy, my jsme zpracovatel. Podmínky tohoto zpracování upravuje článek 9 <a href="/obchodni-podminky" style={{ color: C.primary, textDecoration: 'none' }}>obchodních podmínek</a>.</p>
         </Section>
 
         <Section title="3. Účel a právní základ zpracování">
@@ -77,15 +78,17 @@ export default function GdprPage() {
             'Plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR) — provoz uživatelského účtu a poskytování služby',
             'Oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR) — bezpečnost, prevence podvodů, technický provoz',
             'Plnění právní povinnosti (čl. 6 odst. 1 písm. c) GDPR) — daňové a účetní předpisy',
-            'Souhlas (čl. 6 odst. 1 písm. a) GDPR) — marketingová komunikace, newsletter',
+            'Souhlas (čl. 6 odst. 1 písm. a) GDPR) — analytické cookies Google Analytics, marketingová komunikace',
           ]} />
         </Section>
 
         <Section title="4. Doba uchovávání dat">
           <BulletList items={[
-            'Uživatelský účet: po dobu trvání smluvního vztahu + 1 rok po zrušení účtu',
-            'Faktury a fakturační záznamy: 10 let (zákonná povinnost dle zákona o účetnictví)',
+            'Uživatelský účet (e-mail, jméno, fakturační údaje): po dobu trvání účtu a 1 rok po jeho zrušení kvůli případným nárokům',
+            'Data, která v aplikaci vytváříte (faktury, klienti, výdaje, účtenky): po dobu trvání účtu. Po zrušení účtu je do 30 dnů smažeme. Uchovávat vystavené faktury po dobu stanovenou zákonem je povinnost vás jako jejich vystavitele, před zrušením účtu si je proto vyexportujte.',
+            'Doklady o platbách za předplatné: po dobu stanovenou daňovými a účetními předpisy',
             'Technické logy: 90 dní',
+            'Souhlas s analytickými cookies: 6 měsíců, pak se zeptáme znovu',
             'Marketingové souhlasy: do odvolání souhlasu',
           ]} />
         </Section>
@@ -100,6 +103,7 @@ export default function GdprPage() {
             'Resend Inc. — odesílání e-mailů a příjem účtenek zaslaných e-mailem (USA, standardní smluvní doložky EU)',
             'Google Ireland Ltd. (Google Analytics) — měření návštěvnosti webu, pouze s vaším souhlasem (EU, předávání do USA na základě standardních smluvních doložek EU)',
           ]} />
+          <p style={{ marginTop: 12 }}>S údaji vašich klientů pracují jen Supabase, Vercel a Resend (odesílání faktur a upomínek). O plánované změně zpracovatelů vás informujeme nejméně 14 dní předem.</p>
           <p style={{ marginTop: 12 }}>Data neprodáváme třetím stranám ani je nepoužíváme k reklamním účelům.</p>
         </Section>
 
@@ -129,10 +133,11 @@ export default function GdprPage() {
         <Section title="8. Zabezpečení dat">
           <p>Implementujeme technická a organizační opatření k ochraně vašich dat:</p>
           <BulletList items={[
-            'Šifrování přenosu dat (TLS 1.3)',
+            'Šifrování přenosu dat (HTTPS/TLS)',
             'Šifrování dat v databázi (AES-256)',
-            'Dvoufaktorová autentizace',
-            'Pravidelné bezpečnostní audity',
+            'Oddělení dat jednotlivých uživatelů přímo v databázi',
+            'Ověření přihlášení kódem z e-mailu',
+            'Pravidelné šifrované zálohy databáze',
             'Přístup na principu nejnižších oprávnění',
           ]} />
         </Section>
