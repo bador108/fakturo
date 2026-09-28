@@ -1,7 +1,7 @@
 import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase'
-import { isAppOwner, isProOverride } from '@/lib/stripe'
+import { isAppOwner, isAdmin } from '@/lib/stripe'
 import { cn } from '@/lib/utils'
 import { SendRemindersButton } from '@/components/SendRemindersButton'
 import { CouponsPanel } from '@/components/CouponsPanel'
@@ -26,7 +26,7 @@ export default async function ZpravyPage() {
 
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('email').eq('id', userId).single()
-  if (!isProOverride(user?.email)) redirect('/dashboard')
+  if (!isAdmin(user?.email)) redirect('/dashboard')
 
   const { data } = await db
     .from('inbox_messages')

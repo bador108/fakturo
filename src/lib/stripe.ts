@@ -4,14 +4,23 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
 export const OWNER_EMAIL = 'vaclav.urbanec2@gmail.com'
 
-// Emaily s natvrdo přiděleným Pro plánem bez ohledu na Stripe (vlastník appky +
-// ručně přidělené účty). Funguje i pro email, co se ještě nikdy nezaregistroval —
-// jakmile se přihlásí, ensureUser() mu založí řádek v `users`, ale getEffectivePlan()
-// stejně vrátí 'pro', protože kontrola jede přes email, ne přes uloženou hodnotu plan.
-const PRO_OVERRIDE_EMAILS = [OWNER_EMAIL, 'jirizahradka95@gmail.com', 'vaclav.urbanec3@gmail.com']
+const normEmail = (email?: string | null) => (email ?? '').trim().toLowerCase()
+
+// Adminská práva — stránka Zprávy (zprávy od všech uživatelů) a ruční spuštění upomínek.
+// Jen vlastník a provozovatel appky.
+const ADMIN_EMAILS = [OWNER_EMAIL, 'vaclav.urbanec3@gmail.com', 'jirizahradka95@gmail.com']
+
+// Emaily s natvrdo přiděleným Pro plánem navždy bez ohledu na Stripe: admini + ručně darované
+// účty. Dává jen plán, žádná adminská práva. Funguje i pro email, co se ještě nezaregistroval —
+// getEffectivePlan() kontroluje email, ne uloženou hodnotu plan.
+const PRO_OVERRIDE_EMAILS = [...ADMIN_EMAILS, 'jasminaanaagrehova@gmail.com']
 
 export function isProOverride(email?: string | null): boolean {
-  return !!email && PRO_OVERRIDE_EMAILS.includes(email)
+  return !!email && PRO_OVERRIDE_EMAILS.includes(normEmail(email))
+}
+
+export function isAdmin(email?: string | null): boolean {
+  return !!email && ADMIN_EMAILS.includes(normEmail(email))
 }
 
 /** Vlastník a ručně přidělené účty mají vždy pro plán bez ohledu na Stripe */

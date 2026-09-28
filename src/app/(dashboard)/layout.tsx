@@ -5,7 +5,7 @@ import { AppClerkProvider } from '@/components/auth/AppClerkProvider'
 import { SupportButton } from '@/components/SupportButton'
 import { TopbarAccount } from '@/components/TopbarAccount'
 import { createServiceClient } from '@/lib/supabase'
-import { isProOverride, getEffectivePlan } from '@/lib/stripe'
+import { isAdmin, getEffectivePlan } from '@/lib/stripe'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { userId } = await auth()
@@ -31,7 +31,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <AppClerkProvider>
     <div className="flex h-dvh md:overflow-hidden bg-paper">
-      <Sidebar isOwner={isProOverride(email)} planLabel={planLabel} />
+      <Sidebar isOwner={isAdmin(email)} planLabel={planLabel} />
       <main className="flex-1 pt-14 px-4 pb-6 md:pt-10 md:px-10 md:pb-10 overflow-auto">
         <div className="flex justify-end mb-4 md:mb-6">
           <TopbarAccount planLabel={planLabel} />
