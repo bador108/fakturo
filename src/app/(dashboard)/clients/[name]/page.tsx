@@ -33,7 +33,7 @@ export default async function ClientDetailPage({ params }: { params: { name: str
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-page">
       <div className="flex items-center gap-3">
         <Link href="/clients" className="text-slate-400 hover:text-slate-700 transition">
           <ArrowLeft className="h-4 w-4" />

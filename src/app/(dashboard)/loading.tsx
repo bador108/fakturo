@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="space-y-8 max-w-5xl animate-pulse">
+    <div className="space-y-8 max-w-page animate-pulse">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="space-y-2">

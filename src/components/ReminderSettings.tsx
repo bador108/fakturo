@@ -43,8 +43,6 @@ export function ReminderSettings({ initialDays, initialTone, senderName }: Props
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-slate-500">Fakturo automaticky odesílá upomínky na e-mail klienta.</p>
-
       <div>
         <p className="text-sm font-medium text-slate-700 mb-2">Tón upomínek</p>
         <ReminderTonePicker value={tone} onChange={t => { setTone(t); setStatus(null) }} senderName={senderName} />

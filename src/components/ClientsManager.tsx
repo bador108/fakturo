@@ -115,7 +115,7 @@ export function ClientsManager({ initialClients }: { initialClients: Client[] })
   }
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-page">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Klienti</h1>
@@ -159,7 +159,7 @@ export function ClientsManager({ initialClients }: { initialClients: Client[] })
           )}
         </div>
       ) : (
-        <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
           {filtered.map(c => (
             <div key={c.id} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 hover:shadow-md transition group">
               <div className="flex items-start justify-between mb-3">

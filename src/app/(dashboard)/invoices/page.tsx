@@ -71,7 +71,7 @@ export default function InvoicesPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-page">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold text-slate-900">Faktury</h1>
@@ -138,31 +138,50 @@ export default function InvoicesPage() {
             )}
           </div>
         ) : (
+          <>
+          {/* Na desktopu tabulka se sloupci, na mobilu kompaktní řádky s údaji pod jménem. */}
+          <div className={`hidden lg:grid lg:grid-cols-[minmax(0,1fr)_9rem_7rem_7rem_8.5rem_9rem] gap-4 px-6 py-2.5 border-b border-slate-100 text-[11px] font-medium uppercase tracking-wider text-slate-400`}>
+            <span className="pl-12">Odběratel</span>
+            <span>Číslo</span>
+            <span>Vystaveno</span>
+            <span>Splatnost</span>
+            <span>Stav</span>
+            <span className="text-right">Částka</span>
+          </div>
           <div className="stagger divide-y divide-slate-50">
             {filtered.map(inv => (
               <Link
                 key={inv.id}
                 href={`/invoices/${inv.id}`}
-                className="flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50 transition group"
+                className={`flex items-center gap-3 px-4 md:px-6 py-4 hover:bg-slate-50 transition group lg:grid lg:grid-cols-[minmax(0,1fr)_9rem_7rem_7rem_8.5rem_9rem] lg:gap-4 lg:py-3`}
               >
-                <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0">
-                  <FileText className="h-4 w-4 text-slate-500" />
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="h-9 w-9 bg-brand-soft rounded-xl flex items-center justify-center shrink-0">
+                    <FileText className="h-4 w-4 text-slate-500" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-medium text-slate-800 text-sm group-hover:text-brand transition truncate">
+                      {inv.client_name}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-0.5 truncate lg:hidden">
+                      #{inv.invoice_number} · {formatDate(inv.issue_date)} · {formatDate(inv.due_date)}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-slate-800 text-sm group-hover:text-brand transition truncate">
-                    {inv.client_name}
-                  </p>
-                  <p className="text-xs text-slate-400 mt-0.5 truncate">
-                    #{inv.invoice_number} · {formatDate(inv.issue_date)} · {formatDate(inv.due_date)}
-                  </p>
+                <span className="hidden lg:block truncate text-sm tabular-nums text-slate-600">{inv.invoice_number}</span>
+                <span className="hidden lg:block text-sm tabular-nums text-slate-500">{formatDate(inv.issue_date)}</span>
+                <span className={`hidden lg:block text-sm tabular-nums ${inv.status === 'sent' && inv.due_date < today ? 'text-red-600' : 'text-slate-500'}`}>{formatDate(inv.due_date)}</span>
+                {/* Na mobilu částka nad stavem (víc místa pro jméno), na desktopu dva sloupce tabulky. */}
+                <div className="flex shrink-0 flex-col items-end gap-1 lg:contents">
+                  <span className="lg:order-none"><StatusBadge status={inv.status} dueDate={inv.due_date} /></span>
+                  <span className="order-first font-semibold text-slate-800 text-sm text-right tabular-nums lg:order-none">
+                    {formatCurrency(inv.total, inv.currency)}
+                  </span>
                 </div>
-                <StatusBadge status={inv.status} dueDate={inv.due_date} />
-                <span className="font-semibold text-slate-800 text-sm shrink-0 text-right tabular-nums">
-                  {formatCurrency(inv.total, inv.currency)}
-                </span>
               </Link>
             ))}
           </div>
+          </>
         )}
       </div>
     </div>

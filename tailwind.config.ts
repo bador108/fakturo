@@ -19,6 +19,11 @@ const config: Config = {
         ink:    '#0c0c0e',
         paper:  '#fafafa',
       },
+      // Šířka obsahu stránek v appce: na širokém monitoru využije prostor vedle sidebaru,
+      // ale na 4K se řádky neroztáhnou do nečitelné délky.
+      maxWidth: {
+        page: '1440px',
+      },
     },
   },
   plugins: [],

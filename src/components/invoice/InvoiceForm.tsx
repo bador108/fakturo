@@ -369,8 +369,63 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
     }
   }
 
+  // Součty a QR platba — pod položkami na mobilu, v připnutém pravém panelu na širokém monitoru.
+  const summary = (
+    <>
+    {/* Totals */}
+    <div className="mt-4 flex flex-col items-end gap-1 text-sm">
+      {form.vat_payer && (
+        <>
+          <div className="flex gap-4 text-slate-400">
+            <span>Základ DPH</span>
+            <span className="min-w-[7rem] text-right font-mono">{formatCurrency(subtotal, form.currency)}</span>
+          </div>
+          {form.reverse_charge ? (
+            <div className="flex gap-4 text-amber-600 text-xs">
+              <span>Přenesená daňová povinnost</span>
+              <span className="min-w-[7rem] text-right">§ 92a ZDPH</span>
+            </div>
+          ) : (
+            vatBreakdown.map(b => (
+              <div key={b.rate} className="flex gap-4 text-slate-400">
+                <span>DPH ({b.rate} %)</span>
+                <span className="min-w-[7rem] text-right font-mono">{formatCurrency(b.vat, form.currency)}</span>
+              </div>
+            ))
+          )}
+        </>
+      )}
+      <div className="flex gap-4 font-bold text-slate-900 text-base border-t border-slate-100 pt-2 mt-1">
+        <span>Celkem</span>
+        <span className="min-w-[7rem] text-right font-mono">{formatCurrency(form.vat_payer && !form.reverse_charge ? total : subtotal, form.currency)}</span>
+      </div>
+      {form.currency !== 'CZK' && cnbRates[form.currency] && (
+        <div className="flex gap-4 text-xs text-slate-400 mt-1">
+          <span>≈ v CZK (kurz ČNB {cnbRates[form.currency].toFixed(3)})</span>
+          <span className="min-w-[7rem] text-right font-mono">
+            {formatCurrency(total * cnbRates[form.currency], 'CZK')}
+          </span>
+        </div>
+      )}
+    </div>
+
+    {/* QR platba */}
+    {qrDataUrl && (
+      <div className="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={qrDataUrl} alt="QR platba" width={100} height={100} className="rounded-lg border border-slate-100" />
+        <div>
+          <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">QR platba</p>
+          <p className="text-xs text-slate-400">Naskenujte kód v mobilní bance</p>
+          {form.sender_iban && <p className="text-xs text-slate-500 mt-1 font-mono">{form.sender_iban}</p>}
+        </div>
+      </div>
+    )}
+    </>
+  )
+
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-page space-y-6">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -423,10 +478,13 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         </div>
       </div>
 
-      {aside}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
+      {/* flex + gap místo space-y: skrytý blok pro mobil pak nenechá nad formulářem mezeru. */}
+      <div className="min-w-0 flex flex-col gap-6">
+      {aside && <div className="xl:hidden">{aside}</div>}
 
       {/* Meta row */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+      <div className="grid grid-cols-2 md:grid-cols-4 min-[1800px]:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
         <Select label="Typ dokladu" value={form.invoice_type} onChange={e => set('invoice_type', e.target.value as InvoiceType)}>
           <option value="faktura">Faktura</option>
           <option value="zalohova">Zálohová faktura</option>
@@ -678,55 +736,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           Přidat položku
         </Button>
 
-        {/* Totals */}
-        <div className="mt-4 flex flex-col items-end gap-1 text-sm">
-          {form.vat_payer && (
-            <>
-              <div className="flex gap-4 text-slate-400">
-                <span>Základ DPH</span>
-                <span className="min-w-[7rem] text-right font-mono">{formatCurrency(subtotal, form.currency)}</span>
-              </div>
-              {form.reverse_charge ? (
-                <div className="flex gap-4 text-amber-600 text-xs">
-                  <span>Přenesená daňová povinnost</span>
-                  <span className="min-w-[7rem] text-right">§ 92a ZDPH</span>
-                </div>
-              ) : (
-                vatBreakdown.map(b => (
-                  <div key={b.rate} className="flex gap-4 text-slate-400">
-                    <span>DPH ({b.rate} %)</span>
-                    <span className="min-w-[7rem] text-right font-mono">{formatCurrency(b.vat, form.currency)}</span>
-                  </div>
-                ))
-              )}
-            </>
-          )}
-          <div className="flex gap-4 font-bold text-slate-900 text-base border-t border-slate-100 pt-2 mt-1">
-            <span>Celkem</span>
-            <span className="min-w-[7rem] text-right font-mono">{formatCurrency(form.vat_payer && !form.reverse_charge ? total : subtotal, form.currency)}</span>
-          </div>
-          {form.currency !== 'CZK' && cnbRates[form.currency] && (
-            <div className="flex gap-4 text-xs text-slate-400 mt-1">
-              <span>≈ v CZK (kurz ČNB {cnbRates[form.currency].toFixed(3)})</span>
-              <span className="min-w-[7rem] text-right font-mono">
-                {formatCurrency(total * cnbRates[form.currency], 'CZK')}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {/* QR platba */}
-        {qrDataUrl && (
-          <div className="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qrDataUrl} alt="QR platba" width={100} height={100} className="rounded-lg border border-slate-100" />
-            <div>
-              <p className="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1">QR platba</p>
-              <p className="text-xs text-slate-400">Naskenujte kód v mobilní bance</p>
-              {form.sender_iban && <p className="text-xs text-slate-500 mt-1 font-mono">{form.sender_iban}</p>}
-            </div>
-          </div>
-        )}
+        {/* Na užších obrazovkách souhrn pod položkami, na širokých v pravém panelu. */}
+        <div className="xl:hidden">{summary}</div>
       </section>
 
       {/* Notes + flags */}
@@ -753,6 +764,16 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           </label>
         )}
       </section>
+      </div>
+
+      <aside className="hidden space-y-6 xl:sticky xl:top-6 xl:block">
+        <section className="p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Souhrn</p>
+          {summary}
+        </section>
+        {aside}
+      </aside>
+      </div>
 
       {/* Email modal */}
       {sendModal && (

@@ -55,7 +55,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
 
   if (!isProPlan) {
     return (
-      <div className="space-y-6 max-w-4xl">
+      <div className="space-y-6 max-w-page">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Opakující se faktury</h1>
           <p className="text-sm text-slate-400 mt-0.5">Automaticky generované faktury podle plánu</p>
@@ -69,7 +69,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-page">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Opakující se faktury</h1>

@@ -315,7 +315,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
 
   if (!isPaidPlan) {
     return (
-      <div className="space-y-6 max-w-4xl">
+      <div className="space-y-6 max-w-page">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Výdaje</h1>
           <p className="text-sm text-slate-400 mt-0.5">Evidence nákladů pro daňové účely</p>
@@ -330,7 +330,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   }
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-page">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Výdaje</h1>
@@ -345,6 +345,8 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         </button>
       </div>
 
+      {/* Na širokém monitoru e-mailová schránka a rychlé zadání vedle sebe. */}
+      <div className={`grid grid-cols-1 gap-4 ${inboxAddress ? 'lg:grid-cols-2 lg:items-start' : ''}`}>
       {/* E-mailem */}
       {inboxAddress && (
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 space-y-2">
@@ -392,6 +394,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
             {parsing ? 'Zpracovávám…' : 'Rozpoznat'}
           </button>
         </div>
+      </div>
       </div>
 
       {/* Totals */}

@@ -67,7 +67,7 @@ export function ImportPageClient() {
   const nothing = read && !read.invoices.length && !read.tables.length
 
   return (
-    <div className="max-w-5xl space-y-8">
+    <div className="max-w-page space-y-8">
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Převod dat</h1>
         <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-500">

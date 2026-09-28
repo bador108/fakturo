@@ -98,7 +98,7 @@ export default async function DashboardPage() {
     const paidLabel = stats.paid === 1 ? 'zaplacená faktura' : stats.paid >= 2 && stats.paid <= 4 ? 'zaplacené faktury' : 'zaplacených faktur'
 
     return (
-      <div className="space-y-8 max-w-5xl">
+      <div className="space-y-8 max-w-page">
         {header}
         {overdueAlert}
 
@@ -121,13 +121,17 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        <ProUpsell
-          title="Finanční přehledy a grafy"
-          description="Výdaje, cashflow, marže a přizpůsobitelný dashboard s widgety — součást Start a Pro plánu."
-          minPlan="start"
-        />
+        {/* Na širokém monitoru poslední faktury vlevo a nabídka Startu vedle, ať stránka nepůsobí prázdně. */}
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-3 xl:items-start">
+        <div className="xl:order-2">
+          <ProUpsell
+            title="Finanční přehledy a grafy"
+            description="Výdaje, cashflow, marže a přizpůsobitelný dashboard s widgety — součást Start a Pro plánu."
+            minPlan="start"
+          />
+        </div>
 
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden xl:order-1 xl:col-span-2">
           <div className="px-6 py-4 border-b border-slate-50 flex items-center justify-between">
             <h2 className="font-semibold text-slate-800">Poslední faktury</h2>
             <Link href="/invoices" className="text-xs text-brand hover:underline">Zobrazit vše →</Link>
@@ -164,6 +168,7 @@ export default async function DashboardPage() {
               ))}
             </div>
           )}
+        </div>
         </div>
       </div>
     )
@@ -278,7 +283,7 @@ export default async function DashboardPage() {
     .map(i => ({ id: i.id, clientName: i.client_name, invoiceNumber: i.invoice_number, total: Number(i.total), currency: i.currency, dueDate: i.due_date }))
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 max-w-page">
       {header}
       {overdueAlert}
 

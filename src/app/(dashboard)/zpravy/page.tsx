@@ -37,7 +37,7 @@ export default async function ZpravyPage() {
   const messages = (data ?? []) as InboxMessage[]
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-page">
       <h1 className="text-xl font-bold text-slate-900 mb-1">Zprávy</h1>
       <p className="text-sm text-slate-500 mb-4">Kontaktní formulář a in-app zpětná vazba. {messages.length} zpráv.</p>
       <div className="mb-6">
