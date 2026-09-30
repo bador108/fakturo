@@ -1,0 +1,2163 @@
+{
+  "meta": {
+    "title": "Fakturo – Online invoicing",
+    "description": "Professional invoicing for freelancers and small businesses."
+  },
+  "common": {
+    "close": "Close",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "loading": "Loading…",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeAria": "Fakturo — home",
+    "error": "Something went wrong, please try again.",
+    "upgradeStart": "Upgrade to Start",
+    "upgradePro": "Upgrade to Pro",
+    "copy": "Copy",
+    "copied": "Copied",
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "retry": "Try again",
+    "checkConnection": "Check your internet connection and try again.",
+    "pickDate": "Pick a date",
+    "datePicker": "Date picker",
+    "datePickerFor": "{label} — date picker",
+    "today": "Today",
+    "pickMonth": "Pick a month",
+    "backToDays": "Back to days",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "account": "Account",
+    "preparingPayment": "Preparing your payment…",
+    "redirectingStripe": "You’ll be redirected to Stripe in a moment"
+  },
+  "country": {
+    "switcherLabel": "Country and language",
+    "switcherHint": "Your country sets the language, currency and taxes on your invoices.",
+    "eInvoicingRequired": "E-invoicing through {system} is mandatory in this country. Fakturo doesn’t support it yet, so a PDF invoice alone isn’t enough there.",
+    "eInvoicingUpcoming": "From {date}, e-invoicing ({system}) becomes mandatory in this country. Fakturo will add it before then."
+  },
+  "consent": {
+    "title": "Cookies",
+    "settings": "Cookie settings",
+    "text": "We measure site traffic with Google Analytics. It only runs with your consent — everything works the same without it.",
+    "more": "Learn more",
+    "deny": "Decline",
+    "allow": "Allow"
+  },
+  "nav": {
+    "features": "Features",
+    "compare": "Compare",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "dashboard": "Dashboard",
+    "signIn": "Sign in",
+    "signUp": "Start free"
+  },
+  "footer": {
+    "tagline": "Invoicing for freelancers and the self-employed.",
+    "product": "Product",
+    "company": "Company",
+    "help": "Help",
+    "features": "Features",
+    "pricing": "Pricing",
+    "recurring": "Recurring invoices",
+    "about": "About",
+    "blog": "Blog",
+    "contact": "Contact",
+    "gdpr": "Privacy policy",
+    "terms": "Terms of service",
+    "rights": "© {year} Fakturo. All rights reserved."
+  },
+  "sidebar": {
+    "groupMain": "Main",
+    "groupTools": "Tools",
+    "groupSystem": "System",
+    "dashboard": "Overview",
+    "invoices": "Invoices",
+    "clients": "Clients",
+    "expenses": "Expenses",
+    "taxes": "Tax estimate",
+    "recurring": "Recurring",
+    "import": "Import data",
+    "settings": "Settings",
+    "messages": "Messages",
+    "newInvoice": "New invoice",
+    "signOut": "Sign out",
+    "planPro": "Pro plan",
+    "planStart": "Start plan",
+    "planFree": "Free plan"
+  },
+  "notFound": {
+    "metaTitle": "Page not found – Fakturo",
+    "features": "Features",
+    "pricing": "Pricing",
+    "recurring": "Recurring invoices",
+    "contact": "Contact",
+    "kicker": "Error 404",
+    "title": "There’s no invoice here",
+    "text": "The page you’re looking for doesn’t exist or has moved. Check the address, or head back somewhere familiar.",
+    "home": "Back to the homepage",
+    "app": "Open the app",
+    "maybe": "Maybe you’re looking for"
+  },
+  "auth": {
+    "title": "Sign in",
+    "signUpTitle": "Sign up free",
+    "genericError": "Something went wrong. Please try again.",
+    "unsupportedStep": "Signing in needs another step ({status}) that we don’t support yet. Please contact support.",
+    "verifyFailed": "Verification couldn’t be completed. Please try again.",
+    "resetFailed": "We couldn’t finish resetting your password. Please try again.",
+    "welcomeBack": "Welcome back",
+    "signInSubtitle": "Sign in to your account",
+    "google": "Continue with Google",
+    "or": "or",
+    "identifier": "Email or username",
+    "emailPlaceholder": "you@company.com",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgot": "Forgot password?",
+    "signIn": "Sign in",
+    "noAccount": "Don’t have an account?",
+    "signUpFree": "Sign up free",
+    "resetTitle": "Reset password",
+    "resetSubtitle": "We’ll email you a verification code",
+    "email": "Email",
+    "sendCode": "Send code",
+    "backToSignIn": "Back to sign in",
+    "newPasswordTitle": "New password",
+    "codeSent": "We sent a code to {email}",
+    "code": "Verification code",
+    "newPassword": "New password",
+    "setPassword": "Set password and sign in",
+    "twoFactor": "Two-step verification",
+    "verifyAndSignIn": "Verify and sign in",
+    "twoFactorUnsupported": "This account uses a type of two-step verification our sign-in page doesn’t support yet. Please contact support.",
+    "signUpHeading": "Create your account",
+    "signUpSubtitle": "Free plan · 5 invoices a month",
+    "passwordPlaceholder": "At least 8 characters",
+    "signUp": "Sign up",
+    "consent": "By signing up you agree to the <terms>terms of service</terms> and acknowledge the <privacy>privacy policy</privacy>.",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "verifyEmail": "Verify your email",
+    "confirm": "Confirm and continue",
+    "back": "Back",
+    "finishing": "Hang on, we’re finishing your sign-up…",
+    "verifyCheckCode": "Verification couldn’t be completed. Check the code."
+  },
+  "compare": {
+    "kicker": "Compare",
+    "title": "Fakturo vs. Fakturoid vs. iDoklad",
+    "text": "An honest comparison — we’re ahead in some places and not in others. Competitor prices are indicative as of September 2026; check them on their websites.",
+    "note": "Fakturoid and iDoklad are established apps with more features than us (a tax return, for example). We focus on speed, simpler pricing and a modern interface.",
+    "rows": [
+      {
+        "label": "Price from (monthly)",
+        "fakturo": "CZK 99",
+        "fakturoid": "CZK 199",
+        "idoklad": "~CZK 290"
+      },
+      {
+        "label": "Free plan",
+        "fakturo": "5 invoices/month, 5 clients",
+        "fakturoid": "up to 5 clients",
+        "idoklad": "limited documents"
+      },
+      {
+        "label": "Payment matching",
+        "fakturo": "upload a statement, matches retroactively",
+        "fakturoid": "real-time bank email only",
+        "idoklad": "bank connection"
+      },
+      {
+        "label": "QR payment on invoices",
+        "fakturo": "yes",
+        "fakturoid": "yes",
+        "idoklad": "yes"
+      },
+      {
+        "label": "Export to Pohoda",
+        "fakturo": "in the Pro plan",
+        "fakturoid": "yes",
+        "idoklad": "yes"
+      },
+      {
+        "label": "Creating an invoice",
+        "fakturo": "~30 seconds, mobile and desktop",
+        "fakturoid": "form, more steps",
+        "idoklad": "form, more steps"
+      }
+    ]
+  },
+  "demo": {
+    "invoice": "Invoice",
+    "supplier": "From",
+    "customer": "Bill to",
+    "supplierName": "Jane Cooper",
+    "customerName": "Pixel Studio LLC",
+    "companyId": "Company no. {id}",
+    "item1": "Web design — April",
+    "item2": "UX consulting (4h)",
+    "item3": "Small fixes",
+    "total": "Total",
+    "bankUploaded": "Statement uploaded · today 14:32",
+    "payer2": "Holub Atelier",
+    "payer3": "Coffee & Code",
+    "payer4": "Phone bill",
+    "reference": "Ref {ref}",
+    "matched": "Matched → {number}",
+    "retainer": "Monthly retainer · Pixel Studio",
+    "retainerTerms": "{amount} · on the 28th of every month",
+    "active": "Active",
+    "paid": "Paid",
+    "scheduled": "Scheduled",
+    "dates": [
+      "Apr 28, 2026",
+      "Mar 28, 2026",
+      "Feb 28, 2026",
+      "May 28, 2026"
+    ]
+  },
+  "plans": {
+    "monthly": "Monthly",
+    "annually": "Yearly",
+    "annualSave": "save up to 20%",
+    "currency": "CZK",
+    "perMonth": "/mo",
+    "foreverFree": "Free forever",
+    "perYear": "CZK {amount}/year",
+    "youSave": "you save CZK {amount}",
+    "startFree": "Start free",
+    "loading": "Loading…",
+    "choose": "Choose {plan}",
+    "badgeStart": "MOST POPULAR",
+    "badgePro": "ALL IN ONE",
+    "footnote": "Have a discount code? Enter it at checkout for a monthly subscription. Turn off renewal with one switch in Settings — your plan runs until the end of the paid period.",
+    "currencyNote": "Subscriptions are charged in Czech koruna (CZK); your bank converts it to your currency.",
+    "free": {
+      "name": "Free",
+      "subtitle": "Try it with no commitment",
+      "description": "5 invoices a month and up to 5 clients. Enough for a few jobs or to find out whether Fakturo suits you. No time limit."
+    },
+    "start": {
+      "name": "Start",
+      "subtitle": "For active freelancers",
+      "description": "For anyone who invoices regularly. Unlimited invoices and clients, foreign currencies, quotes and expenses with a cash-flow overview — you always know where you stand."
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "For professionals and businesses",
+      "description": "Invoicing on autopilot. Recurring invoices issue themselves, payment reminders go out on their own and your accountant gets the exports — the app does the work, you do the invoicing."
+    },
+    "features": {
+      "invoices": "Unlimited invoices",
+      "invoicesFree": "5 invoices a month",
+      "clients": "Unlimited clients",
+      "clientsFree": "Up to 5 clients",
+      "pdfEmailQr": "PDF, email sending and QR payment",
+      "clientLink": "Invoice link for your client",
+      "ares": "Company lookup in ARES",
+      "bankMatching": "Payment matching from bank statements",
+      "currencies": "Foreign currencies with live exchange rates",
+      "quotes": "Quotes",
+      "expenses": "Expenses and receipts",
+      "cashflow": "Cash flow, charts and tax estimate",
+      "invoiceColor": "Custom invoice colour",
+      "recurring": "Recurring invoices",
+      "reminders": "Automatic payment reminders",
+      "pohoda": "Pohoda export for accountants",
+      "logo": "Logo on invoices",
+      "templates": "Item templates and multiple sender profiles"
+    }
+  },
+  "home": {
+    "metaTitle": "Fakturo – an invoice in 30 seconds | invoicing for freelancers",
+    "metaDescription": "Create an invoice in 30 seconds, not 30 minutes. Fakturo tracks due dates and sends payment reminders for you. 5 invoices a month free.",
+    "ogTitle": "Fakturo – an invoice in 30 seconds",
+    "heroTitleA": "An invoice in ",
+    "heroTitleAccent": "30 seconds",
+    "heroTitleB": "Not 30 minutes",
+    "heroText": "Create an invoice in half a minute. Fakturo tracks due dates and chases late payments on its own. For freelancers and the self-employed who’d rather not live in accounting software.",
+    "heroCta": "Try it now, free →",
+    "toDashboard": "Go to dashboard →",
+    "heroSecondary": "See how it works →",
+    "heroBadges": [
+      "5 invoices a month free",
+      "Cancel anytime",
+      "Data stored in the EU"
+    ],
+    "howKicker": "How it works",
+    "howTitle": "An invoice in 30 seconds",
+    "howText": "From dashboard to payment. See how the whole thing works.",
+    "learnMore": "Learn more",
+    "highlights": [
+      {
+        "title": "From hours to minutes",
+        "text": "Create and send an invoice in 30 seconds. What used to take an evening with a spreadsheet now fits between two meetings."
+      },
+      {
+        "title": "Payments match themselves",
+        "text": "Upload a bank statement and Fakturo works out which payment belongs to which invoice. No manual checking."
+      },
+      {
+        "title": "No busywork",
+        "text": "Recurring invoices and reminders go out on their own, exactly on the schedule you set once."
+      }
+    ],
+    "featuresKicker": "Features",
+    "featuresTitle": "Less clicking more of your own work",
+    "featuresText": "Everything a freelancer needs for professional invoicing. Nothing they don’t.",
+    "rowSpeedTag": "Speed",
+    "rowSpeedTitle": "Create an invoice in 30 seconds",
+    "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
+    "rowBankTag": "Bank",
+    "rowBankTitle": "Payments match automatically",
+    "rowBankText": "Upload a bank statement and Fakturo recognises which payment belongs to which invoice. Mark them paid with a single click.",
+    "rowAutoTag": "Automation",
+    "rowAutoTitle": "Recurring invoices without the work",
+    "rowAutoText": "A monthly retainer with a client? Set up a schedule — Fakturo issues and sends the invoice by itself.",
+    "grid": [
+      {
+        "title": "Polite reminders",
+        "text": "Friendly but clear. Three levels of politeness, you choose."
+      },
+      {
+        "title": "Multi-currency invoices",
+        "text": "EUR, USD, GBP, PLN and CZK with live exchange rates."
+      },
+      {
+        "title": "Cross-border invoices",
+        "text": "Reverse charge for EU clients and the right VAT notes for your country."
+      },
+      {
+        "title": "For your accountant",
+        "text": "Monthly records in one click. CSV and PDF."
+      },
+      {
+        "title": "QR payments",
+        "text": "A payment QR code on every invoice where local banks read it (SEPA in the eurozone)."
+      },
+      {
+        "title": "Security",
+        "text": "Encryption in transit and at rest, GDPR and sign-in codes by email."
+      }
+    ],
+    "faqKicker": "FAQ",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes. No notice period. One click in Settings and you’re done. You can download your data as PDF and CSV."
+      },
+      {
+        "q": "Fakturo is new — why should I trust it?",
+        "a": "We’re building it from scratch for today’s rules, without old code dragging years of compromises along. You don’t have to take our word for it: start on the free plan and take your data with you as PDF or CSV anytime. If it doesn’t suit you, nothing holds you back."
+      },
+      {
+        "q": "Does it follow my country’s tax rules?",
+        "a": "Pick your country and Fakturo uses its VAT rates, ID labels and required invoice notes, including reverse charge. Italy, Poland and Portugal require e-invoicing through a state system, which Fakturo doesn’t support yet — we tell you straight away in the app."
+      },
+      {
+        "q": "Does Fakturo calculate VAT?",
+        "a": "Of course. Choose a rate for each item from your country’s rates and Fakturo works out the net amount, the VAT and the breakdown on the invoice. In the US, where services usually carry no sales tax, invoices go out without tax."
+      },
+      {
+        "q": "How do QR payments work?",
+        "a": "Invoices in euros from eurozone countries get an EPC (SEPA) QR code, Czech invoices the local QR Platba. Your client scans it in their banking app and the amount and reference fill in by themselves."
+      },
+      {
+        "q": "What if I already use something else?",
+        "a": "Upload a CSV export of your clients or invoices and match the columns — or send us the export and we’ll move the data for you, free of charge."
+      },
+      {
+        "q": "What if I have an accountant?",
+        "a": "They get the monthly records in one click — CSV and PDF of every invoice."
+      },
+      {
+        "q": "Does it work across the EU?",
+        "a": "Yes. Foreign currencies, reverse charge for invoices to other EU countries and invoices in ten languages."
+      },
+      {
+        "q": "Is my data safe?",
+        "a": "Encryption in transit and at rest, GDPR and sign-in codes by email. Data is stored in the EU."
+      },
+      {
+        "q": "What happens to my data if I stop using the app?",
+        "a": "Nothing — it’s still yours. Exporting every invoice to PDF or CSV is included even in the free plan, so the app never holds you hostage."
+      }
+    ],
+    "showcaseKicker": "Inside the app",
+    "showcaseTitle": "This is what Fakturo looks like inside",
+    "showcaseText": "Walk through the app page by page. Click on the left and the preview jumps where you want.",
+    "useCasesKicker": "Fakturo in practice",
+    "useCasesTitle": "Who it’s for",
+    "useCasesText": "Freelancers, sole traders and small businesses use Fakturo — each a little differently. A few examples people recognise themselves in.",
+    "useCases": [
+      {
+        "title": "Developers",
+        "text": "You bill clients by the hour or by delivery. Item templates and a recurring invoice for your monthly retainer save you filling it in every time."
+      },
+      {
+        "title": "Designers",
+        "text": "A deposit invoice when the project starts, the balance at the end. Your own logo on the invoice and several sender profiles if you invoice under more than one name."
+      },
+      {
+        "title": "Tradespeople",
+        "text": "Create the invoice on your phone right on site, and your client pays by scanning the QR code. No paperwork in the evening."
+      },
+      {
+        "title": "Consultants",
+        "text": "Your monthly retainer issues and sends itself. Reminders for unpaid invoices go out automatically too — you don’t have to chase anyone."
+      }
+    ],
+    "accountantTitle": "Have an accountant?",
+    "accountantText": "Monthly records in one click — CSV exports and plain PDFs. They import them without retyping anything.",
+    "trustA": "No commitment. Try it free and see for yourself whether it suits you — no need to take anyone’s word for it.",
+    "trustB": "And if it doesn’t: your data is yours. Export to PDF and CSV anytime, in one click. Nothing holds you back.",
+    "trustEu": "Data in the EU",
+    "trustEncrypted": "Encrypted in transit and at rest",
+    "trustGdpr": "GDPR",
+    "trustImport": "Switching from another app? Upload a CSV export and your clients and invoices <strong>move over by themselves</strong>. If something doesn’t work, we’ll move it for you free of charge.",
+    "pricingKicker": "Pricing",
+    "pricingTitle": "Pricing without the catch",
+    "pricingText": "Start free, pay only once the app really earns its keep.",
+    "ctaTitle": "Send your first invoice in 30 seconds",
+    "ctaText": "5 invoices a month free. No commitment. No surprises.",
+    "ctaButton": "Create an invoice free →",
+    "ldDescription": "Online invoicing for freelancers and small businesses across Europe and the US. An invoice in 30 seconds, QR payments, payment matching from bank statements, automatic reminders, expenses and recurring invoices.",
+    "ldSubCategory": "Invoicing"
+  },
+  "phoneDemo": {
+    "steps": [
+      {
+        "title": "Overview",
+        "text": "One screen shows what’s paid and what’s still outstanding."
+      },
+      {
+        "title": "New invoice",
+        "text": "Pick a client and add an item and a price. That’s it."
+      },
+      {
+        "title": "Sent",
+        "text": "The invoice goes straight to your client by email, with a payment QR code."
+      },
+      {
+        "title": "Paid",
+        "text": "Upload a bank statement and Fakturo matches payments to invoices. The overview updates straight away."
+      }
+    ],
+    "paperAlt": "Invoice 2026/042 for Pixel Studio LLC created in Fakturo, with a payment QR code",
+    "paperPaid": "Paid · matched from statement",
+    "paperSent": "PDF sent to client",
+    "bannerTitle": "Statement matched · +{amount}",
+    "bannerText": "{client} paid 2026/042",
+    "accountName": "Jane",
+    "plan": "Pro plan",
+    "overview": "Overview",
+    "overviewSub": "Pro plan · unlimited invoices",
+    "statRevenue": "Total income",
+    "statExpenses": "Total expenses",
+    "statProfit": "Net profit",
+    "statPending": "Awaiting payment",
+    "today": "+{amount} today",
+    "chartTitle": "Income vs. expenses",
+    "chartIncome": "Income",
+    "chartExpenses": "Expenses",
+    "newInvoice": "New invoice",
+    "fillBelow": "Fill in the details below",
+    "saveDraft": "Save draft",
+    "send": "Send",
+    "docType": "Document type",
+    "docTypeValue": "Invoice",
+    "invoiceNumber": "Invoice number",
+    "supplier": "From",
+    "customer": "Bill to",
+    "name": "Name / company",
+    "address": "Address",
+    "city": "City",
+    "zip": "Postcode",
+    "companyId": "Company no.",
+    "vatId": "Tax ID",
+    "clientEmail": "Client email",
+    "pickClient": "Pick a client",
+    "lookup": "Look up company",
+    "lookingUp": "Searching…",
+    "supplierAddress": "120 Market Street",
+    "supplierCity": "San Francisco, CA",
+    "supplierZip": "94105",
+    "customerAddress": "48 Harbor Drive",
+    "customerCity": "Oakland, CA",
+    "customerZip": "94607",
+    "customerVatId": "94-3141592",
+    "customerEmail": "billing@pixelstudio.com",
+    "items": "Items",
+    "itemDescription": "Item description",
+    "itemValue": "Website redesign",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "unitValue": "pcs",
+    "unitPrice": "Unit price",
+    "addItem": "Add item",
+    "total": "Total",
+    "invoices": "Invoices",
+    "tabAll": "All",
+    "tabSent": "Sent",
+    "tabPaid": "Paid",
+    "tabOverdue": "Overdue",
+    "search": "Search by client or invoice number…",
+    "bakery": "Mill Lane Bakery LLC",
+    "sentToast": "Invoice sent to {email}",
+    "navMain": "Main",
+    "navTools": "Tools",
+    "navSystem": "System",
+    "navOverview": "Overview",
+    "navInvoices": "Invoices",
+    "navClients": "Clients",
+    "navExpenses": "Expenses",
+    "navTaxes": "Tax estimate",
+    "navRecurring": "Recurring",
+    "navSettings": "Settings"
+  },
+  "appDemo": {
+    "pages": [
+      {
+        "title": "Everything at a glance",
+        "desc": "Income, expenses, profit and what’s awaiting payment. A chart for the year and expenses by category."
+      },
+      {
+        "title": "All your invoices",
+        "desc": "One click shows what’s paid, sent or overdue."
+      },
+      {
+        "title": "Client directory",
+        "desc": "Find a company by name, company number or email."
+      },
+      {
+        "title": "Expenses without retyping",
+        "desc": "Type one sentence from a receipt and Fakturo fills in the vendor, amount and category."
+      },
+      {
+        "title": "Recurring invoices",
+        "desc": "A monthly retainer or a yearly licence is issued and sent on schedule, by itself."
+      },
+      {
+        "title": "Reminders",
+        "desc": "Choose the tone and the days. Your client gets a polite email reminder and you don’t write a thing."
+      },
+      {
+        "title": "Import data",
+        "desc": "Switching from another app? Upload an export and your invoices and clients move over by themselves."
+      }
+    ],
+    "newInvoice": "New invoice",
+    "navMain": "Main",
+    "navTools": "Tools",
+    "navSystem": "System",
+    "navDashboard": "Overview",
+    "navInvoices": "Invoices",
+    "navClients": "Clients",
+    "navExpenses": "Expenses",
+    "navTaxes": "Tax estimate",
+    "navRecurring": "Recurring",
+    "navImport": "Import data",
+    "navSettings": "Settings",
+    "plan": "Pro plan",
+    "install": "Install the app",
+    "signOut": "Sign out",
+    "account": "Jane",
+    "overview": "Overview",
+    "overviewSub": "Pro plan · unlimited invoices",
+    "editLayout": "Edit layout",
+    "statRevenue": "Total income",
+    "statExpenses": "Total expenses",
+    "statProfit": "Net profit",
+    "statVat": "VAT due",
+    "statPending": "Awaiting payment",
+    "chartTitle": "Income vs. expenses",
+    "income": "Income",
+    "expenses": "Expenses",
+    "categories": "Expenses by category",
+    "catOffice": "Office",
+    "catMarketing": "Marketing",
+    "catSoftware": "Software",
+    "monthly": "Monthly overview",
+    "colMonth": "Month",
+    "colInvoices": "Invoices",
+    "colInvoiced": "Invoiced",
+    "colPaid": "Paid",
+    "colOverdue": "Overdue",
+    "invoices": "Invoices",
+    "tabAll": "All",
+    "tabSent": "Sent",
+    "tabPaid": "Paid",
+    "tabOverdue": "Overdue",
+    "tabDrafts": "Drafts",
+    "tabQuotes": "Quotes",
+    "statusDraft": "Draft",
+    "search": "Search by client or invoice number…",
+    "colCustomer": "Client",
+    "colNumber": "Number",
+    "colIssued": "Issued",
+    "colDue": "Due",
+    "colStatus": "Status",
+    "colAmount": "Amount",
+    "clients": "Clients",
+    "clientsCount": "6 clients in total",
+    "newClient": "New client",
+    "clientSearch": "Search by client, company no., email…",
+    "companyId": "Company no. {id}",
+    "clientInvoices": "Invoices →",
+    "clientNames": [
+      "Café Novus LLC",
+      "Green Atelier",
+      "Mill Lane Bakery LLC",
+      "Riverside Coffee",
+      "Oak & Grain Joinery"
+    ],
+    "clientCities": [
+      "San Francisco",
+      "Oakland",
+      "Austin",
+      "Denver",
+      "Portland",
+      "Seattle"
+    ],
+    "clientEmails": [
+      "billing@pixelstudio.com",
+      "hello@greenatelier.com",
+      "hi@holubatelier.com",
+      "invoices@coffeeandcode.com",
+      "accounts@milllanebakery.com",
+      "info@cafenovus.com"
+    ],
+    "expensesTitle": "Expenses",
+    "expensesSub": "Keep track of your costs for tax purposes",
+    "addExpense": "Add expense",
+    "byEmail": "Expenses by email",
+    "byEmailText": "Forward a receipt or a supplier invoice here and the expense shows up in your list.",
+    "quickEntry": "Quick entry",
+    "quickEntryText": "Type a sentence from the receipt and we fill in the fields for you.",
+    "quickTyped": "Adobe subscription {amount} yesterday",
+    "quickPlaceholder": "Adobe subscription {amount} yesterday…",
+    "recognize": "Recognise",
+    "expensesTotal": "Total expenses ({currency})",
+    "vat": "VAT",
+    "wework": "Coworking desk, September",
+    "metaAds": "Instagram campaign",
+    "adobe": "Creative Cloud subscription",
+    "date": "Date",
+    "category": "Category",
+    "vendor": "Vendor / name",
+    "note": "Description (optional)",
+    "amount": "Amount",
+    "currency": "Currency",
+    "vatDeductible": "Reclaimable VAT",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "recurringTitle": "Recurring invoices",
+    "recurringSub": "Invoices generated automatically on schedule",
+    "newTemplate": "New template",
+    "tplWeb": "Website management",
+    "tplHosting": "Hosting and maintenance",
+    "tplLicense": "E-shop licence",
+    "monthlyFreq": "Monthly",
+    "quarterly": "Quarterly",
+    "yearly": "Yearly",
+    "next": "next {date}",
+    "active": "Active",
+    "paused": "Paused",
+    "settings": "Settings",
+    "settingsSub": "Subscription, invoice details and automation",
+    "planSection": "Plan and subscription",
+    "planSectionText": "Your plan, subscription renewal and invoices for Fakturo.",
+    "planMonthly": "monthly subscription",
+    "autoRenew": "Renew automatically",
+    "autoRenewText": "Your next payment is on {date}. You can turn this off anytime.",
+    "remindersSection": "Reminders",
+    "remindersText": "Fakturo emails your client when an invoice is nearly due or overdue. Choose when and in what tone.",
+    "tone": "Reminder tone",
+    "when": "When to send reminders",
+    "afterDue": "after the due date",
+    "saveSettings": "Save settings",
+    "saved": "Saved",
+    "importTitle": "Import data",
+    "importSub": "Bring your invoices and clients over from another app or a spreadsheet.",
+    "reading": "Reading files…",
+    "dropHere": "Drop your export files here",
+    "dropHint": "ZIP, ISDOC, ISDOCX or CSV · we’ll work out what’s inside",
+    "pickFiles": "Choose files",
+    "foundInvoices": "42 invoices from ISDOC",
+    "foundDetail": "17 clients · including items and VAT",
+    "converting": "Importing… {count} of 42",
+    "convert": "Import 42 invoices",
+    "converted": "Imported 42 invoices · 17 new clients",
+    "convertedNote": "Old invoices are marked as paid, so no reminders will go out for them.",
+    "whereFrom": "Where are you coming from",
+    "importSteps": [
+      "Invoices → Export → ISDOC format. You get a ZIP with every invoice.",
+      "We create the clients straight from the invoices.",
+      "Upload the ZIP here, no need to unpack it."
+    ]
+  },
+  "reminders": {
+    "tones": {
+      "pratelsky": {
+        "label": "Friendly",
+        "description": "Warm, like between people who know each other."
+      },
+      "vecny": {
+        "label": "Matter-of-fact",
+        "description": "Short and clear, no fluff."
+      },
+      "formalni": {
+        "label": "Formal",
+        "description": "An official tone for companies and institutions."
+      }
+    },
+    "days": "{n, plural, one {# day} other {# days}}",
+    "beforeDue": "{days} before the due date",
+    "afterDue": "{days} after the due date",
+    "labelBefore": "Reminder before the due date",
+    "labelOrdinal": "Reminder {ordinal} — {level}",
+    "level1": "gentle",
+    "level2": "clearer",
+    "level3": "firm",
+    "invoiceRef": "invoice no. {number} from {sender}",
+    "greeting": "Hello,",
+    "greetingFormal": "Dear Sir or Madam,",
+    "subjectBefore": "Reminder: invoice no. {number} is due in {days}",
+    "subjectFirst": "Reminder: invoice no. {number} is {days} overdue",
+    "subjectNth": "Reminder {ordinal}: invoice no. {number} is {days} overdue",
+    "texts": {
+      "pratelsky": {
+        "before": "just a quick note that {f} is due in {d}. Thank you!",
+        "o1": "just a small heads-up — {f} is {d} overdue. It may simply have slipped through your inbox. If the payment is already on its way, thank you and please ignore this message.",
+        "o2": "we’re getting in touch again — {f} is still unpaid, now {d} overdue. We’d be grateful if you could settle it in the next few days.",
+        "o3": "{f} is now {d} overdue and we haven’t received the payment yet. Please pay within 5 working days. If something isn’t right, just reply to this email and we’ll sort it out."
+      },
+      "vecny": {
+        "before": "this is a reminder that {f} is due in {d}.",
+        "o1": "please note that {f} is {d} overdue. Kindly arrange payment.",
+        "o2": "{f} remains unpaid and is {d} overdue. Please pay in the next few days.",
+        "o3": "{f} is {d} overdue and still unpaid. We ask you to pay within 5 working days of receiving this email at the latest. If you have already paid, please let us know."
+      },
+      "formalni": {
+        "before": "we would like to remind you that {f} is due in {d}.",
+        "o1": "we would like to inform you that {f} is {d} overdue. We hereby request its payment.",
+        "o2": "we are writing again to inform you that {f} is {d} overdue and has not yet been paid. We request payment without undue delay.",
+        "o3": "{f} is {d} overdue and has not been paid despite previous reminders. We request payment within 5 working days of receipt of this reminder at the latest. If payment has already been sent, please disregard this message."
+      }
+    },
+    "preview": "Preview — {label}",
+    "escalates": "Each reminder after the due date gets a little firmer, but stays polite.",
+    "toneGroup": "Reminder tone",
+    "emailBadge": "Reminder {ordinal}",
+    "emailInvoiceNumber": "Invoice number",
+    "emailDueDate": "Due date",
+    "emailAmount": "Amount due",
+    "emailCta": "View invoice and pay",
+    "emailCtaHint": "QR payment and bank details"
+  },
+  "invoiceDetail": {
+    "autoReminders": "Automatic reminders",
+    "editInSettings": "Edit in Settings",
+    "remindersOff": "You have reminders turned off.",
+    "due": "Due",
+    "overdue": "Overdue",
+    "noClientEmail": "This invoice has no client email, so reminders won’t be sent.",
+    "rowSent": "Sent",
+    "rowPlanned": "Scheduled",
+    "rowSkipped": "Not sent"
+  },
+  "settings": {
+    "remindersWhen": "When to send reminders",
+    "remindersAfterDue": "after the due date",
+    "remindersNote": "Reminders only go out for invoices marked “Sent” that have a client email. Once the invoice is paid, they stop.",
+    "saveSettings": "Save settings",
+    "saved": "Saved",
+    "saveFailed": "Couldn’t save."
+  },
+  "featuresPage": {
+    "metaTitle": "Features – Fakturo",
+    "metaDescription": "Everything you need for professional invoicing. Invoices in 30 seconds, payment matching from bank statements, recurring invoices and exports for your accountant.",
+    "kicker": "Features",
+    "titleA": "Everything you need to invoice",
+    "titleB": "Nothing extra",
+    "text": "Fakturo is built so you can create an invoice in 30 seconds — not 30 minutes.",
+    "cta": "Try it free →",
+    "groups": [
+      {
+        "title": "Creating invoices",
+        "desc": "An invoice in 30 seconds — no needless clicking.",
+        "items": [
+          "Client and item autocomplete from your directory",
+          "Templates for invoices you send again and again",
+          "VAT calculated automatically with your country’s rates",
+          "Multi-currency invoices — EUR, USD, GBP, PLN and CZK",
+          "PDF to download or send straight from the app",
+          "Payment QR code on the invoice where local banks read it",
+          "Invoices in ten languages"
+        ]
+      },
+      {
+        "title": "Clients and directory",
+        "desc": "Everything about a client in one place.",
+        "items": [
+          "A central client directory",
+          "The right company and VAT ID labels for each country",
+          "Invoice history per client",
+          "Client country for reverse charge",
+          "Client export to CSV"
+        ]
+      },
+      {
+        "title": "Payment tracking",
+        "desc": "Know what’s paid and what’s outstanding — without a spreadsheet.",
+        "items": [
+          "Payment matching from uploaded bank statements (CSV)",
+          "Reminders — first, second, third. You set the tone.",
+          "A clear dashboard — paid, pending, overdue",
+          "A link to the invoice your client can open and pay",
+          "Invoice and expense export to CSV, invoices also as PDF"
+        ]
+      },
+      {
+        "title": "For your accountant",
+        "desc": "Hand over your records in one click.",
+        "items": [
+          "Monthly invoices as PDF",
+          "CSV exports of invoices, clients and expenses",
+          "Monthly income overview",
+          "VAT-registered or not",
+          "Reverse charge and foreign currencies"
+        ]
+      },
+      {
+        "title": "Mobile access",
+        "desc": "Invoice from anywhere — even your phone.",
+        "items": [
+          "A responsive web app, nothing to install",
+          "Create an invoice on your phone in under a minute",
+          "Add it to your home screen like an app",
+          "Works on iOS and Android"
+        ]
+      }
+    ],
+    "ctaTitle": "Start free",
+    "ctaText": "Sign up in a minute, with 5 invoices a month free."
+  },
+  "pricingPage": {
+    "metaTitle": "Pricing – Fakturo",
+    "metaDescription": "Simple pricing with no surprises. Free plan (5 invoices a month), Start for CZK 99 a month, Pro for CZK 249 a month.",
+    "kicker": "Pricing",
+    "titleA": "Simple pricing",
+    "titleB": "No surprises",
+    "text": "Pay monthly, cancel anytime. No commitment. Start free.",
+    "faqKicker": "FAQ",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes, with no notice period. Turn off automatic renewal in Settings and your subscription runs until the end of the paid period. Then you move to Free and keep your invoices and data."
+      },
+      {
+        "q": "I have a discount code. Where do I use it?",
+        "a": "At checkout when you order a monthly Start or Pro subscription, in the discount code field."
+      },
+      {
+        "q": "Do you accept cards?",
+        "a": "You pay by card through Stripe’s secure checkout."
+      },
+      {
+        "q": "Can I switch plans anytime?",
+        "a": "Yes, upgrade or downgrade anytime in Settings."
+      },
+      {
+        "q": "What if I run out of invoices on Free?",
+        "a": "The Free plan includes 5 invoices a month and up to 5 clients. The invoice limit resets next month, or you can move to Start for unlimited invoices."
+      },
+      {
+        "q": "Are my invoices safe?",
+        "a": "Data is encrypted in transit (TLS), each user’s data is kept separate in the database and the database runs in the EU (Frankfurt)."
+      }
+    ],
+    "ctaTitle": "Start today",
+    "ctaText": "5 invoices a month free. Cancel anytime.",
+    "cta": "Try it free →"
+  },
+  "recurringPage": {
+    "metaTitle": "Recurring invoices – Fakturo",
+    "metaDescription": "Create an invoice once. Send it every month automatically. Ideal for retainers, subscriptions and repeat work.",
+    "badge": "Part of the Pro plan",
+    "titleA": "Create an invoice once",
+    "titleB": "Send it every month automatically",
+    "text": "Ideal for retainers, subscriptions and repeat work. Set it up once, then look after your work — not the paperwork.",
+    "cta": "Try it free →",
+    "whoKicker": "Who it’s for",
+    "whoTitle": "Who gets the most out of it?",
+    "who": [
+      {
+        "label": "Developers",
+        "desc": "Monthly retainers and maintenance"
+      },
+      {
+        "label": "Designers",
+        "desc": "Repeat projects and brand contracts"
+      },
+      {
+        "label": "Copywriters",
+        "desc": "Regular content work"
+      },
+      {
+        "label": "Photographers",
+        "desc": "Yearly contracts and subscriptions"
+      }
+    ],
+    "howKicker": "How it works",
+    "howTitle": "Three steps then peace of mind",
+    "step": "Step {n}",
+    "steps": [
+      {
+        "title": "Set up an invoice template",
+        "text": "Pick a client, fill in the items and set the amount. Just once."
+      },
+      {
+        "title": "Choose how often and when",
+        "text": "Monthly, quarterly or yearly. The invoice goes out on exactly the day you pick."
+      },
+      {
+        "title": "Fakturo takes care of the rest",
+        "text": "The invoice is issued, sent to your client and waits to be paid. You just check the overview."
+      }
+    ],
+    "canKicker": "What it does",
+    "canTitle": "Recurring invoices in Fakturo",
+    "capabilities": [
+      "Repeat monthly, quarterly or yearly",
+      "Invoices sent by email automatically",
+      "Payment matching with bank statements",
+      "Reminders when an invoice isn’t paid",
+      "EUR, USD, GBP, PLN and CZK",
+      "EU invoices with reverse charge",
+      "Pause or cancel anytime in one click"
+    ],
+    "example": "Example",
+    "exampleTitle": "Monthly retainer · Pixel Studio",
+    "exampleTerms": "{amount} · on the 28th of every month",
+    "exampleDates": [
+      "Apr 28, 2026",
+      "Mar 28, 2026",
+      "May 28, 2026"
+    ],
+    "paid": "Paid",
+    "scheduled": "Scheduled",
+    "ctaTitle": "Set it up today",
+    "ctaText": "5 invoices a month free. You’ll find recurring invoices in the app menu."
+  },
+  "aboutPage": {
+    "metaTitle": "About – Fakturo",
+    "metaDescription": "Fakturo is a modern invoicing tool for freelancers. We build invoicing for people who do real work.",
+    "kicker": "About",
+    "title": "Invoicing as it should look in 2026",
+    "textA": "Fakturo was born out of frustration. Existing invoicing tools are too complicated, too expensive or too ugly. We believe it can be done better.",
+    "textB": "We started in Czechia and now build for freelancers, sole traders and small businesses across Europe and the US — people who want to spend as little time as possible on paperwork and as much as possible on work they enjoy.",
+    "valuesKicker": "Our values",
+    "valuesTitle": "Four principles we follow",
+    "principles": [
+      {
+        "title": "Speed above all",
+        "text": "Every extra second spent in the app is a second away from your real work. That’s why we aim for an invoice in 30 seconds."
+      },
+      {
+        "title": "Less is more",
+        "text": "We don’t add features just to have something to show. We add them because they solve real problems for real people."
+      },
+      {
+        "title": "Local rules",
+        "text": "VAT rates, company IDs and the notes your invoices need — set by your country, not copied from somewhere else."
+      },
+      {
+        "title": "Your data belongs to you",
+        "text": "No vendor lock-in. Export anytime, in open formats. You’re always in control of your data."
+      }
+    ],
+    "contactTitle": "Want to get in touch?",
+    "contactText": "Have an idea, feedback or want to work with us? We’d love to hear from you.",
+    "contactCta": "Write to us →"
+  },
+  "contactPage": {
+    "metaTitle": "Contact – Fakturo",
+    "metaDescription": "Write to us. We’re happy to answer questions, feedback or technical issues.",
+    "kicker": "Contact",
+    "title": "Get in touch",
+    "text": "Have a question, feedback or ran into a problem? We’ll get back to you as soon as we can.",
+    "email": "Email",
+    "responseTime": "Usual response",
+    "responseTimeValue": "Within 24 hours on working days.",
+    "seat": "Based in",
+    "seatValue": "Czech Republic",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@email.com",
+    "subject": "Subject",
+    "subjectPick": "Choose a subject…",
+    "subjectProduct": "Product question",
+    "subjectSupport": "Technical support",
+    "subjectBilling": "Billing and payment",
+    "subjectPartnership": "Partnership",
+    "subjectOther": "Other",
+    "message": "Message",
+    "messagePlaceholder": "Write us anything…",
+    "consent": "I agree to the processing of my personal data under the <link>privacy policy</link>.",
+    "sending": "Sending…",
+    "send": "Send message →",
+    "sendFailed": "Your message couldn’t be sent. Please try again.",
+    "sentTitle": "Message sent",
+    "sentText": "We’ll reply to <strong>{email}</strong> as soon as we can. Usually within 24 hours."
+  },
+  "api": {
+    "invalidData": "Invalid data.",
+    "contactTooMany": "Too many messages, please try again in a moment.",
+    "contactMissing": "Please fill in all fields.",
+    "contactTooLong": "The text is too long.",
+    "contactFailed": "Your message couldn’t be sent",
+    "tooManyRequests": "Too many requests, please try again in a moment.",
+    "tooManyDownloads": "Too many downloads, please try again in a moment.",
+    "badRequest": "Invalid request",
+    "invoiceIncomplete": "The supplier, client or invoice items are missing",
+    "tooManyItems": "Too many items",
+    "pdfFailed": "The PDF couldn’t be generated",
+    "emailMissing": "Email is missing",
+    "sendFailed": "The invoice couldn’t be sent",
+    "recurringMailFailedTitle": "An invoice couldn’t be sent by email",
+    "recurringMailFailed": "Recurring invoice no. {number} ({client}) was issued, but sending it by email failed. Please send it manually.",
+    "userCreateFailed": "Your account couldn’t be created.",
+    "limitReached": "You’ve reached the limit of {limit} invoices a month (Free plan). Upgrade to Start or Pro.",
+    "quotesPaid": "Quotes are part of the Start and Pro plans.",
+    "foreignCurrencyPaid": "Invoicing in a foreign currency is part of the Start and Pro plans.",
+    "duplicateNumber": "You already use this invoice number.",
+    "saveFailed": "The invoice couldn’t be saved.",
+    "invalidCompanyId": "Invalid company ID",
+    "missingInvoiceIds": "Invoice IDs are missing",
+    "missingFile": "File is missing",
+    "noTransactions": "No transactions could be read. Check the file format.",
+    "expensesPaid": "Expense tracking is part of the Start and Pro plans.",
+    "inboxCreateFailed": "The address couldn’t be created",
+    "inboxChangeFailed": "The address couldn’t be changed",
+    "emptyText": "The text is empty",
+    "parseFailed": "The text couldn’t be processed",
+    "receiptFormats": "Supported formats: JPG, PNG, WEBP, HEIC, PDF",
+    "receiptTooLarge": "A receipt can be at most 8 MB",
+    "receiptUploadFailed": "The receipt couldn’t be uploaded",
+    "invalidReceipt": "Invalid receipt",
+    "invalidVendor": "Invalid vendor",
+    "invalidDescription": "Invalid description",
+    "invalidAmount": "Invalid amount",
+    "invalidCurrency": "Invalid currency",
+    "invalidCategory": "Invalid category",
+    "invalidDate": "Invalid date",
+    "nothingToChange": "Nothing to change",
+    "expenseNotFound": "Expense not found",
+    "unknownExport": "Unknown export type",
+    "pohodaPro": "Pohoda XML export is part of the Pro plan.",
+    "attachFile": "Attach at least one file",
+    "filesTooLarge": "The files add up to more than 4 MB — please email them to support@fakturo.online",
+    "fileUploadFailed": "The file couldn’t be uploaded",
+    "importMissing": "No data to import",
+    "unknownImport": "Unknown import type",
+    "importFailed": "The import couldn’t be saved",
+    "templatesPro": "Item templates are part of the Pro plan.",
+    "logoPro": "An invoice logo is part of the Pro plan.",
+    "logoFormats": "Supported formats: PNG, JPG, SVG, WEBP",
+    "logoTooLarge": "A logo can be at most 2 MB",
+    "logoUploadFailed": "The logo couldn’t be uploaded",
+    "recurringPro": "Recurring invoices are part of the Pro plan.",
+    "profilesPro": "Multiple sender profiles are part of the Pro plan.",
+    "remindersPro": "Automatic reminders are part of the Pro plan.",
+    "noSubscription": "You don’t have an active subscription.",
+    "subscriptionChangeFailed": "The subscription couldn’t be changed.",
+    "supportMissing": "The subject or message is missing",
+    "vatDefault": "Default rate",
+    "vatBooks": "Books are subject to the 0% VAT rate.",
+    "vatReduced": "Accommodation, catering and selected basic services are subject to the reduced 12% rate.",
+    "vatStandard": "The standard 21% rate for services, IT, consulting and most goods.",
+    "vatError": "Evaluation error",
+    "clientLimit": "The Free plan is limited to {limit} clients. Upgrade to Start or Pro.",
+    "tooManyFiles": "You can send at most {max} files at once",
+    "tooManyRecords": "You can send at most {max} records at once",
+    "csvInvoices": [
+      "Number",
+      "Type",
+      "Status",
+      "Issue date",
+      "Date of supply",
+      "Due date",
+      "Client",
+      "Client company ID",
+      "Client VAT ID",
+      "Client email",
+      "Currency",
+      "Net",
+      "VAT",
+      "Total",
+      "Payment reference"
+    ],
+    "csvClients": [
+      "Name",
+      "Company ID",
+      "VAT ID",
+      "Email",
+      "Phone",
+      "Address",
+      "City",
+      "Postcode",
+      "Country"
+    ],
+    "csvExpenses": [
+      "Date",
+      "Vendor",
+      "Description",
+      "Category",
+      "Amount",
+      "Currency",
+      "Reclaimable VAT"
+    ],
+    "yes": "yes",
+    "no": "no"
+  },
+  "invoiceDoc": {
+    "titles": {
+      "faktura": "Tax invoice",
+      "zalohova": "Deposit invoice",
+      "opravny": "Credit note",
+      "nabidka": "Quote"
+    },
+    "titlesNonPayer": {
+      "faktura": "Invoice",
+      "opravny": "Credit note"
+    },
+    "payment": {
+      "bank_transfer": "Bank transfer",
+      "cash": "Cash",
+      "card": "Card"
+    },
+    "vat": "VAT",
+    "vatRow": "{vat} ({rate}%)",
+    "vatBase": "{vat} base",
+    "recapRate": "{vat} rate",
+    "recapBase": "Net",
+    "recapVat": "{vat} amount",
+    "recapTotal": "Total",
+    "bankAccount": "Bank account",
+    "reference": "Payment reference",
+    "paymentMethod": "Payment method",
+    "amountDue": "Amount due",
+    "qr": "QR payment",
+    "paymentTerms": "The due date is shown above. Payment is considered made on the day the amount is credited to the supplier’s account.",
+    "vatExempt": "The supplier is not registered for VAT.",
+    "reverseCharge": "Reverse charge: VAT to be accounted for by the customer.",
+    "numberPrefix": "No. {number}",
+    "issued": "Issue date",
+    "supplyDate": "Date of supply",
+    "due": "Due date",
+    "supplier": "From",
+    "customer": "Bill to",
+    "companyId": "Company ID",
+    "vatId": "VAT ID",
+    "colDescription": "Description",
+    "colQty": "Qty",
+    "colUnit": "Unit",
+    "colPrice": "Unit price",
+    "notes": "Notes",
+    "thanks": "Thank you for your business",
+    "footerNumber": "Invoice no. {number}",
+    "footerIssued": "Issued with Fakturo · {date}",
+    "fileName": "invoice-{number}",
+    "emailSubject": "Invoice no. {number} from {sender}",
+    "emailTitle": "Invoice no. {number}",
+    "emailGreeting": "Hello,",
+    "emailIntro": "please find attached an invoice from {sender}.",
+    "emailIntroRecurring": "please find attached your recurring invoice from {sender}.",
+    "emailInvoiceNumber": "Invoice number",
+    "emailDueDate": "Due date",
+    "emailCta": "View invoice and pay",
+    "emailCtaHint": "Payment details",
+    "emailAttached": "The invoice is attached as a PDF.",
+    "pageTitle": "Invoice – Fakturo",
+    "downloadPdf": "Download PDF",
+    "howToPay": "How to pay",
+    "scanInApp": "Scan it in your banking app",
+    "accountNumber": "Account number",
+    "amount": "Amount",
+    "validUntil": "Valid until",
+    "colItem": "Item",
+    "colQtyFull": "Quantity",
+    "colAmount": "Price",
+    "baseRow": "Net at {rate}%",
+    "issuedVia": "Issued with",
+    "copy": "Copy",
+    "copied": "Copied",
+    "status": {
+      "draft": "Draft",
+      "sent": "Awaiting payment",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    }
+  },
+  "invoiceForm": {
+    "vat": "VAT",
+    "titleNew": "New invoice",
+    "titleEdit": "Invoice {number}",
+    "subtitle": "Fill in the details below",
+    "copy": "Duplicate",
+    "pdf": "PDF",
+    "json": "JSON",
+    "clientLink": "Client link",
+    "linkCopied": "Link copied",
+    "copyLinkPrompt": "Copy the invoice link:",
+    "email": "Email",
+    "convert": "Convert to invoice",
+    "saveDraft": "Save draft",
+    "send": "Send",
+    "saveAndSend": "Save and send",
+    "docType": "Document type",
+    "types": {
+      "faktura": "Invoice",
+      "zalohova": "Deposit invoice",
+      "nabidka": "Quote",
+      "opravny": "Credit note"
+    },
+    "paidSuffix": "{label} (Start)",
+    "invoiceNumber": "Invoice number",
+    "currency": "Currency",
+    "issueDate": "Issue date",
+    "dueDate": "Due date",
+    "supplyDate": "Date of supply",
+    "reference": "Payment reference",
+    "paymentMethod": "Payment method",
+    "payment": {
+      "bank_transfer": "Bank transfer",
+      "cash": "Cash",
+      "card": "Card"
+    },
+    "language": "Invoice language",
+    "languageDefault": "From settings ({language})",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "inDays": "{n} days",
+    "sameAsIssue": "Same as issue date",
+    "supplier": "From",
+    "customer": "Bill to",
+    "loadProfile": "Load profile…",
+    "myDetails": "My details…",
+    "name": "Name / company",
+    "address": "Address",
+    "city": "City",
+    "zip": "Postcode",
+    "country": "Country",
+    "companyId": "Company ID",
+    "vatId": "VAT ID",
+    "aresLookup": "Fill in from ARES",
+    "aresLoading": "Searching…",
+    "aresNotFound": "Company not found",
+    "registry": "Company registration",
+    "registryPlaceholder": "e.g. registered in England and Wales, no. 01234567",
+    "iban": "Account number / IBAN",
+    "ibanPlaceholder": "DE89 3704 0044 0532 0130 00",
+    "senderEmail": "Email",
+    "phone": "Phone",
+    "web": "Website",
+    "webPlaceholder": "www.company.com",
+    "clientEmail": "Client email",
+    "items": "Items",
+    "vatPayer": "{vat} registered",
+    "vatAllAria": "{vat} rate for all items",
+    "vatOption": "{vat} {rate}%",
+    "rateOption": "{rate}%",
+    "noVat": "No tax — sales tax usually doesn’t apply to services in the US",
+    "colDescription": "Description",
+    "colQty": "Quantity",
+    "colUnit": "Unit",
+    "colPrice": "Unit price",
+    "itemPlaceholder": "Item description",
+    "unitLabel": "Unit",
+    "priceLabel": "Unit price",
+    "priceAria": "Price per unit",
+    "itemVatAria": "{vat} rate for this item",
+    "removeItem": "Remove item {n}",
+    "vatSuggested": "{vat} suggested automatically: {reason}",
+    "addItem": "Add item",
+    "defaultUnit": "pcs",
+    "notes": "Notes",
+    "notesPlaceholder": "Payment terms, bank details, a thank-you…",
+    "reverseCharge": "Reverse charge",
+    "reverseChargeHint": "The invoice will say: {note}",
+    "summary": "Summary",
+    "vatBase": "{vat} base",
+    "vatRow": "{vat} ({rate}%)",
+    "total": "Total",
+    "approxHome": "≈ in {currency} (CNB rate {rate})",
+    "qr": "QR payment",
+    "qrHint": "Scan the code in your banking app",
+    "sendTitle": "Send invoice by email",
+    "sent": "Invoice sent",
+    "sentTo": "Email sent to {email}",
+    "sendIntro": "The invoice will be sent as a PDF attachment.",
+    "recipient": "Recipient email",
+    "recipientPlaceholder": "client@company.com",
+    "resendTestMode": "Email sending is still in test mode and can only go to the account owner’s address. The domain needs to be verified in Resend.",
+    "sendFailed": "Sending failed. Please try again.",
+    "duplicateNumber": "You already use this invoice number. Please try again.",
+    "saveFailed": "The invoice couldn’t be saved. Please try again."
+  },
+  "recurringForm": {
+    "title": "New recurring invoice",
+    "noProfile": "You don’t have a sender profile yet — create one in Settings so the invoice has your details.",
+    "templateName": "Template name",
+    "templatePlaceholder": "e.g. Monthly support",
+    "defaultName": "Invoice for {client}",
+    "email": "Email",
+    "recurrence": "Repeats",
+    "recurrences": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "firstIssue": "First issue",
+    "firstNextMonth": "1st of next month",
+    "dueDays": "Payment terms (days)",
+    "noVat": "No {vat}",
+    "pricePlaceholder": "Price",
+    "total": "Total per invoice:",
+    "note": "Note (optional)",
+    "create": "Create template",
+    "errNoProfile": "Create a sender profile in Settings first.",
+    "errNoClient": "Fill in the client.",
+    "errNoItems": "Add at least one item.",
+    "errSave": "Couldn’t save."
+  },
+  "taxEstimate": {
+    "title": "Tax estimate",
+    "subtitle": "An indicative calculation of tax and contributions for {year}",
+    "subtitleFree": "Roughly how much you’ll pay in tax and contributions",
+    "upsellTitle": "Tax and contributions estimate",
+    "upsellText": "From your invoices and expenses we estimate income tax and contributions under your country’s rules. Part of the Start and Pro plans.",
+    "disclaimer": "This is an estimate, not a tax return. It assumes a single person with this as their main activity, no children and no other allowances. For your specific situation, talk to a tax adviser.",
+    "rulesFor": "Rules: {country}, {year}",
+    "olderRules": "We don’t have the rates for {year} yet, so we use the rates for {rulesYear}.",
+    "inputs": "Inputs",
+    "actual": "So far",
+    "projection": "Full-year projection",
+    "income": "Income for the year (excl. VAT)",
+    "incomeHint": "Paid invoices for {year} ({count}) add up to {paid} so far. {pending} is still awaiting payment and isn’t counted.",
+    "expenses": "Expenses for the year",
+    "expensesHint": "Recorded expenses for {year} ({count}) add up to {amount} so far.",
+    "expensesIgnored": "In this regime tax is based on turnover, so actual expenses aren’t taken into account.",
+    "skippedForeign": "Items in a currency other than {currency} weren’t counted ({count} in total).",
+    "resultLabel": "Estimated tax and contributions",
+    "perIncome": "about {share}% of income",
+    "setAside": "set aside about {amount} a month",
+    "profit": "Profit / taxable base",
+    "total": "Total for the year",
+    "sources": "Sources",
+    "lines": {
+      "incomeTax": "Income tax",
+      "selfEmployment": "Self-employment tax (Social Security and Medicare)",
+      "nationalInsurance": "National Insurance (Class 4)",
+      "usc": "USC (Universal Social Charge)",
+      "prsi": "PRSI (Class S)",
+      "social": "Social insurance",
+      "health": "Health insurance",
+      "care": "Long-term care insurance",
+      "solidarity": "Solidarity surcharge",
+      "pension": "Pension insurance",
+      "otherSocial": "Accident insurance and Selbständigenvorsorge",
+      "substituteTax": "Substitute tax (imposta sostitutiva)"
+    },
+    "options": {
+      "SK": {
+        "expenses": {
+          "label": "Expenses",
+          "values": {
+            "real": "Actual expenses",
+            "flat": "Flat-rate expenses 60% (max. €20,000)"
+          }
+        }
+      },
+      "PL": {
+        "form": {
+          "label": "Taxation",
+          "values": {
+            "scale": "Tax scale (12 / 32%)",
+            "linear": "Flat tax 19%",
+            "lumpSum": "Ryczałt 12% (IT services)"
+          }
+        }
+      },
+      "FR": {
+        "activity": {
+          "label": "Activity",
+          "values": {
+            "bnc": "Liberal profession (BNC)",
+            "services": "Services (BIC)",
+            "goods": "Selling goods"
+          }
+        },
+        "mode": {
+          "label": "Income tax",
+          "values": {
+            "scale": "Progressive scale",
+            "liberatory": "Versement libératoire"
+          }
+        }
+      },
+      "IT": {
+        "activity": {
+          "label": "Activity",
+          "values": {
+            "professional": "Professions (coefficient 78%)",
+            "services": "Other services (coefficient 67%)",
+            "commerce": "Trade (coefficient 40%)"
+          }
+        },
+        "startup": {
+          "label": "New business",
+          "values": {
+            "no": "No, 15% rate",
+            "yes": "First 5 years, 5% rate"
+          }
+        }
+      }
+    },
+    "notes": {
+      "usState": "State and city income tax isn’t included — it varies by state (from 0 to around 13%).",
+      "usQbi": "Includes the 20% QBI deduction; above $197,300 of taxable income it’s left out because of the limits for service businesses.",
+      "usEstimated": "Tax is paid in quarterly estimated payments.",
+      "gbScotland": "Scotland has different income tax rates.",
+      "gbPayments": "Tax is paid through Self Assessment, usually with two payments on account.",
+      "iePreliminary": "PRSI uses the average 2026 rate (4.2% until September, 4.35% from October). Tax is paid as preliminary tax.",
+      "skSocialFirstYear": "Social insurance isn’t paid in the first year of business, and later only above a statutory income threshold — the estimate assumes you pay it.",
+      "skAdvances": "The 15% rate applies to the self-employed with income up to €100,000; above that it’s progressive, 19–35%.",
+      "dePension": "Most freelancers don’t have to pay into the state pension (exceptions include teachers and artists via the KSK).",
+      "deTrade": "Traders (Gewerbetreibende) also pay trade tax (Gewerbesteuer) on profit above €24,500 — not included here; liberal professions don’t pay it.",
+      "deChurch": "Excludes church tax. Long-term care at the childless rate (4.2%), health insurance with the average Zusatzbeitrag of 2.9%.",
+      "atSvsBase": "SVS sets provisional contributions from your income three years earlier and settles up later — actual payments may differ.",
+      "atNewcomer": "New businesses have a lower contribution base in their first years.",
+      "plPreferential": "Uses standard ZUS. Newcomers get a 6-month start-up relief and then 2 years of much lower preferential ZUS.",
+      "plLinearHealth": "Under the flat tax, health insurance is partly deductible — not included here, so the tax comes out slightly higher.",
+      "frCfp": "Excludes the training contribution (CFP, 0.1–0.3%) and the local CFE tax paid once a year.",
+      "frLiberatory": "The versement libératoire is only available below a household income threshold.",
+      "frCeiling": "Turnover is above the micro-enterprise limit — you move to the standard regime and this calculation no longer applies.",
+      "esRegional": "The regional part of IRPF varies by autonomous community; the general scale is used.",
+      "esFlatRate": "New autónomos pay the €80 a month tarifa plana in their first year.",
+      "itInpsReduction": "Traders and artisans under the forfettario can reduce their INPS contributions by 35%.",
+      "itAdvances": "Tax and contributions are paid in advances (acconti) in June and November.",
+      "itCeiling": "Turnover above €85,000 — the forfettario regime no longer applies and this is only a rough figure.",
+      "ptFirstYear": "No social security is paid in the first 12 months of activity.",
+      "ptSolidarity": "Uses the 0.75 coefficient for listed professional services, without the minimum subsistence allowance or other deductions.",
+      "nlHours": "The zelfstandigenaftrek assumes you meet the hours criterion (1,225 hours a year).",
+      "nlStartersaftrek": "New entrepreneurs also get the startersaftrek — not included here."
+    },
+    "cz": {
+      "actualLabel": "Actual expenses",
+      "flatExpLabel": "Flat-rate expenses {pct}%",
+      "flatTaxLabel": "Flat tax (band {band})",
+      "disclaimer": "This is an estimate, not a tax return. It assumes this is your main activity and includes the basic taxpayer credit, with no other credits or deductions. For your specific situation, talk to an accountant.",
+      "lowest": "Lowest estimated tax and contributions",
+      "share": "about {share}% of income",
+      "setAside": "set aside about <b>{amount}</b> a month",
+      "income": "Income for the year (excl. VAT)",
+      "incomeHint": "Paid invoices for {year} ({count}) add up to {paid} so far. {pending} is still awaiting payment and isn’t counted.",
+      "expenses": "Actual expenses for the year",
+      "expensesHint": "Recorded expenses for {year} ({count}) add up to {amount} so far.",
+      "flatExpenses": "Flat-rate expenses",
+      "vatPayer": "I’m VAT registered",
+      "skippedForeign": "Items in foreign currencies weren’t counted ({count} in total); the estimate only uses CZK.",
+      "colActual": "Actual expenses",
+      "colFlat": "Flat rate {pct}%",
+      "colFlatTax": "Flat tax",
+      "rowExpenses": "Expenses",
+      "rowProfit": "Profit",
+      "rowIncomeTax": "Income tax",
+      "rowSocial": "Social insurance",
+      "rowHealth": "Health insurance",
+      "rowTotal": "Total for the year",
+      "notEligible": "n/a",
+      "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
+      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Contributions are calculated from half the profit: social 29.2% (minimum {socialMin} a month), health 13.5% (minimum {healthMin} a month).",
+      "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
+      "flatOptions": {
+        "30": "30% (rental income)",
+        "40": "40% (liberal professions, author royalties)",
+        "60": "60% (other trades)",
+        "80": "80% (agriculture, crafts)"
+      },
+      "reasons": {
+        "vatPayer": "VAT payers can’t join the flat-tax regime.",
+        "band2": "Above CZK 1 million, the flat-tax regime requires most of your income to fall under the 80% or 60% flat rate.",
+        "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Overview",
+    "planPro": "Pro plan · unlimited invoices",
+    "planStart": "Start plan · unlimited invoices",
+    "planFree": "{count, plural, one {# invoice} other {# invoices}} this month · Free plan",
+    "overdueAlert": "{count, plural, one {# invoice is} other {# invoices are}} overdue",
+    "show": "View →",
+    "showAll": "View all →",
+    "totalIncome": "Total income",
+    "paidCount": "{count, plural, one {# paid invoice} other {# paid invoices}}",
+    "pending": "Awaiting payment",
+    "overdue": "Overdue",
+    "upsellTitle": "Financial overviews and charts",
+    "upsellText": "Expenses, cash flow, margin and a customisable dashboard with widgets — part of the Start and Pro plans.",
+    "recent": "Recent invoices",
+    "emptyTitle": "No invoices yet",
+    "emptyText": "Create your first invoice",
+    "createInvoice": "Create invoice",
+    "importHint": "Coming from another app? Import your data",
+    "dueOn": "due {date}",
+    "done": "Done",
+    "editLayout": "Edit layout",
+    "colors": "Colours",
+    "addWidget": "Add widget",
+    "reset": "Reset",
+    "allAdded": "All widgets are already on the dashboard.",
+    "removeWidget": "Remove widget",
+    "income": "Income",
+    "expenses": "Expenses",
+    "total": "total",
+    "noExpenses": "No expenses",
+    "noInvoices": "No invoices",
+    "nothingOverdue": "Nothing overdue",
+    "noData": "No data yet",
+    "nothingDueSoon": "Nothing due this week",
+    "daysOverdue": "{count, plural, one {# day} other {# days}}",
+    "goal": "goal {amount}",
+    "notePlaceholder": "Write yourself a note…",
+    "month": "Month",
+    "invoicesCol": "Invoices",
+    "vatBase": "VAT base",
+    "vat": "VAT",
+    "invoiced": "Invoiced",
+    "paid": "Paid",
+    "sum": "Total",
+    "quotes": [
+      "Small steps every day lead to big results.",
+      "An invoice sent on time is an invoice paid on time.",
+      "The best time to start was yesterday. The second best is now.",
+      "Tidy books, tidy mind.",
+      "Clients remember how easy it was to pay you."
+    ],
+    "mobileHint": "Drag the handle on the right to change the order. Your desktop layout stays as it is.",
+    "onDashboard": "On the dashboard",
+    "emptyDashboard": "The dashboard is empty — add something below",
+    "addToDashboard": "Add to the dashboard",
+    "removeNamed": "Remove {name}",
+    "colorNamed": "Colour of {name}",
+    "moveNamed": "Move {name}, use the up and down arrows",
+    "resetArmed": "Tap again — this also resets desktop",
+    "resetLayout": "Reset to the default layout",
+    "widgets": {
+      "stat-revenue": {
+        "title": "Total income",
+        "desc": "Sum of paid invoices"
+      },
+      "stat-expenses": {
+        "title": "Total expenses",
+        "desc": "Sum of recorded expenses"
+      },
+      "stat-profit": {
+        "title": "Net profit",
+        "desc": "Income minus expenses"
+      },
+      "stat-vat": {
+        "title": "VAT due",
+        "desc": "VAT from paid invoices"
+      },
+      "stat-pending": {
+        "title": "Awaiting payment",
+        "desc": "Sent and overdue"
+      },
+      "stat-clients": {
+        "title": "Clients",
+        "desc": "How many clients you have on file"
+      },
+      "stat-avg-invoice": {
+        "title": "Average invoice",
+        "desc": "Average invoice value"
+      },
+      "stat-margin": {
+        "title": "Profit margin",
+        "desc": "Margin as % of income"
+      },
+      "chart-revenue": {
+        "title": "Income vs. expenses",
+        "desc": "Bar chart of recent months"
+      },
+      "chart-category": {
+        "title": "Expenses by category",
+        "desc": "Donut chart of expense categories"
+      },
+      "chart-status": {
+        "title": "Invoice status",
+        "desc": "Breakdown by status"
+      },
+      "chart-currency": {
+        "title": "Currencies",
+        "desc": "Invoiced by currency"
+      },
+      "chart-weekly": {
+        "title": "Weekly income",
+        "desc": "Last 8 weeks"
+      },
+      "list-overdue": {
+        "title": "Overdue",
+        "desc": "Invoices awaiting payment"
+      },
+      "list-top-clients": {
+        "title": "Top clients",
+        "desc": "5 clients with the highest turnover"
+      },
+      "list-recent": {
+        "title": "Recent invoices",
+        "desc": "5 newest invoices"
+      },
+      "list-due-soon": {
+        "title": "Due soon",
+        "desc": "Invoices due within 7 days"
+      },
+      "widget-goal": {
+        "title": "Monthly goal",
+        "desc": "Set a target turnover"
+      },
+      "widget-note": {
+        "title": "Note",
+        "desc": "A free note / to-do"
+      },
+      "widget-clock": {
+        "title": "Date and time",
+        "desc": "A decorative widget"
+      },
+      "widget-quote": {
+        "title": "Motivation",
+        "desc": "A quote for a good morning"
+      },
+      "table-monthly": {
+        "title": "Monthly overview",
+        "desc": "Invoicing by month"
+      }
+    }
+  },
+  "expenseCategories": {
+    "software": "Software",
+    "hardware": "Hardware",
+    "marketing": "Marketing",
+    "kancelar": "Office",
+    "cestovne": "Travel",
+    "sluzby": "Services",
+    "ostatni": "Other"
+  },
+  "invoiceList": {
+    "title": "Invoices",
+    "new": "New invoice",
+    "filters": {
+      "all": "All",
+      "sent": "Sent",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "draft": "Drafts",
+      "nabidka": "Quotes"
+    },
+    "search": "Search by client or invoice number…",
+    "loadFailed": "Invoices couldn’t be loaded",
+    "empty": "No invoices",
+    "showAll": "Show all",
+    "colClient": "Client",
+    "colNumber": "Number",
+    "colIssued": "Issued",
+    "colDue": "Due",
+    "colStatus": "Status",
+    "colAmount": "Amount"
+  },
+  "clientDetail": {
+    "back": "Back to clients",
+    "paidTotal": "Paid in total",
+    "pending": "Awaiting payment",
+    "invoiceCount": "Invoices in total",
+    "invoices": "Invoices",
+    "newInvoice": "+ New invoice",
+    "issuedDue": "Issued {issued} · due {due}"
+  },
+  "clientPicker": {
+    "noClients": "No saved clients",
+    "notFound": "Not found",
+    "companyId": "Company ID {id}",
+    "addToDirectory": "+ Add a client to your directory →"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications"
+  },
+  "subscription": {
+    "manage": "Manage subscription",
+    "portalFailed": "The billing portal couldn’t be opened. Check the Stripe configuration.",
+    "stripeError": "Couldn’t connect to Stripe.",
+    "remindersSent": "Sent: {count}",
+    "remindersFailed": "Sending failed.",
+    "remindersSending": "Sending…",
+    "remindersNow": "Send reminders now"
+  },
+  "clients": {
+    "title": "Clients",
+    "count": "{count, plural, one {# client in total} other {# clients in total}}",
+    "new": "New client",
+    "search": "Search by client, company ID, email…",
+    "notFound": "No client found",
+    "empty": "No clients yet",
+    "addFirst": "+ Add your first client",
+    "edit": "Edit",
+    "delete": "Delete",
+    "invoices": "Invoices →",
+    "editTitle": "Edit client",
+    "name": "Name / company *",
+    "namePlaceholder": "Company Ltd",
+    "aresLookup": "Fill in from ARES",
+    "aresLoading": "Searching…",
+    "vatIdPlaceholder": "e.g. DE123456789",
+    "address": "Address",
+    "addressPlaceholder": "123 Main Street",
+    "city": "City",
+    "cityPlaceholder": "London",
+    "zip": "Postcode",
+    "zipPlaceholder": "SW1A 1AA",
+    "country": "Country",
+    "email": "Email",
+    "emailPlaceholder": "info@company.com",
+    "phone": "Phone",
+    "phonePlaceholder": "+44 20 7946 0000",
+    "notes": "Note",
+    "notesPlaceholder": "Internal notes about this client…",
+    "saveFailed": "Saving failed.",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "add": "Add client",
+    "deleteTitle": "Delete client?",
+    "deleteText": "This can’t be undone. The client’s invoices will be kept.",
+    "vatIdGeneric": "VAT ID"
+  },
+  "recurringList": {
+    "title": "Recurring invoices",
+    "subtitle": "Invoices generated automatically on schedule",
+    "upsellText": "Set up a template once and Fakturo issues and sends it to your client on schedule — part of the Pro plan.",
+    "newTemplate": "New template",
+    "confirmDelete": "Really delete this recurring template?",
+    "loadFailed": "Templates couldn’t be loaded",
+    "empty": "No recurring invoices",
+    "emptyText": "Create a template — Fakturo will issue and send the invoice from it automatically.",
+    "next": "next {date}",
+    "active": "Active",
+    "paused": "Paused",
+    "pause": "Pause",
+    "activate": "Activate",
+    "delete": "Delete"
+  },
+  "senderProfiles": {
+    "uploadFailed": "Upload failed.",
+    "confirmDelete": "Really delete this profile?",
+    "newProfile": "New profile",
+    "default": "Default",
+    "logo": "Logo",
+    "changeLogo": "Change logo",
+    "uploadLogo": "Upload logo",
+    "removeLogo": "Remove logo",
+    "logoPro": "An invoice logo is part of the Pro plan.",
+    "upgrade": "Upgrade",
+    "countryHint": "The country sets the VAT, QR payment and legal notes on invoices from this profile.",
+    "color": "Invoice colour",
+    "colorPaid": "A custom invoice colour is part of the Start and Pro plans.",
+    "save": "Save",
+    "saved": "Saved",
+    "delete": "Delete",
+    "add": "Add sender profile",
+    "morePro": "Multiple sender profiles are part of the Pro plan."
+  },
+  "itemTemplates": {
+    "empty": "No templates. Save your favourite items to fill in invoices faster.",
+    "emptyShort": "No templates. Save your favourite items.",
+    "perUnit": "{price}/{unit}",
+    "newTemplate": "New template",
+    "name": "Template name",
+    "namePlaceholder": "e.g. Web development",
+    "description": "Item description",
+    "descriptionPlaceholder": "The description that appears on the invoice",
+    "unit": "Unit",
+    "unitPlaceholder": "pcs, hrs, days…",
+    "price": "Unit price",
+    "addTemplate": "Add template",
+    "addItemTemplate": "Add item template",
+    "remove": "Remove template",
+    "insert": "Add to invoice",
+    "button": "Templates",
+    "title": "Item templates",
+    "saveFirst": "+ Save the first item as a template",
+    "saveAs": "Save as template",
+    "saving": "Saving…",
+    "save": "Save"
+  },
+  "billing": {
+    "yearly": "yearly",
+    "monthly": "monthly",
+    "changeFailed": "The subscription couldn’t be changed.",
+    "planLine": "<b>{plan} plan</b> · {period} subscription",
+    "autoRenew": "Renew automatically",
+    "autoRenewAria": "Renew subscription automatically",
+    "nextPayment": "Your next payment is on {date}. You can turn this off anytime.",
+    "nextPaymentUnknown": "Your next payment is at the end of the period. You can turn this off anytime.",
+    "endsOn": "Your subscription ends on {date}. Until then you have every feature, then you move to Free. Your invoices and data stay.",
+    "endsUnknown": "Your subscription ends at the end of the paid period. Until then you have every feature, then you move to Free. Your invoices and data stay.",
+    "confirmOff": "Turn off renewal? No further payment will be taken and you’ll move to the Free plan from {date}.",
+    "confirmOffUnknown": "Turn off renewal? No further payment will be taken and you’ll move to the Free plan at the end of the period.",
+    "turningOff": "Turning off…",
+    "turnOff": "Turn off renewal",
+    "keepOn": "Keep it on",
+    "portalHint": "Payment card, subscription invoices, plan changes"
+  },
+  "password": {
+    "failed": "The password couldn’t be set.",
+    "title": "Sign-in password",
+    "text": "Your account only uses Google so far. Set a password so you can sign in without your Google account too.",
+    "done": "Password set. From now on you can also sign in with your email and password.",
+    "placeholder": "New password",
+    "submit": "Set password"
+  },
+  "cursor": {
+    "hint": "The cursor changes straight away — move your mouse around the page to see it.",
+    "color": "Colour",
+    "dark": "Black",
+    "light": "White",
+    "size": "Size"
+  },
+  "upgrade": {
+    "button": "Upgrade",
+    "title": "Choose a subscription",
+    "subtitle": "Pick a plan and a billing period",
+    "monthly": "Monthly",
+    "annual": "Yearly",
+    "perMonth": "/mo",
+    "perYear": "{amount}/year",
+    "featuresStart": [
+      "Unlimited invoices",
+      "Expense tracking",
+      "Cash-flow overview",
+      "Foreign-currency invoices"
+    ],
+    "featuresPro": [
+      "Everything in Start",
+      "Recurring invoices",
+      "Automatic reminders",
+      "Financial charts",
+      "Pohoda XML export",
+      "Online payment link"
+    ],
+    "summary": "Fakturo {plan} · {period}",
+    "periodAnnual": "yearly",
+    "periodMonthly": "monthly",
+    "billedYearly": "Billed {amount} a year · you save {saving}",
+    "continue": "Continue to payment"
+  },
+  "bankUpload": {
+    "processingFailed": "Processing failed",
+    "uploadFailed": "The file couldn’t be uploaded.",
+    "done": "Done",
+    "markedPaid": "{count, plural, one {# invoice marked} other {# invoices marked}} as paid.",
+    "uploadAnother": "Upload another statement",
+    "intro": "Export a statement from your online banking (CSV) and upload it here. Fakturo finds the payments for your invoices and marks them as paid once you confirm.",
+    "processing": "Processing statement…",
+    "drop": "Drop a statement here or click to choose",
+    "loaded": "Loaded <b>{count}</b> transactions",
+    "matches": " · found a match for {count, plural, one {# invoice} other {# invoices}}",
+    "noMatches": " · no match with open invoices",
+    "markPaid": "Mark {count, plural, one {# invoice} other {# invoices}} as paid",
+    "uploadOther": "Upload a different statement"
+  },
+  "countrySettings": {
+    "country": "Country of business",
+    "language": "App language",
+    "summary": "Currency {currency} · {vatName} rates {vat}. Your country sets the VAT on invoices, the QR payment, the legal notes and the tax estimate.",
+    "save": "Save and reload",
+    "hint": "Existing invoices won’t change."
+  },
+  "settingsPage": {
+    "yourName": "Your name",
+    "navSubscription": "Subscription",
+    "navCountry": "Country and language",
+    "navProfiles": "Sender profiles",
+    "navTemplates": "Item templates",
+    "navReminders": "Reminders",
+    "navMatching": "Payment matching",
+    "navExport": "Data export",
+    "navCursor": "Cursor",
+    "navAria": "Settings sections",
+    "title": "Settings",
+    "subtitle": "Subscription, invoice details and automation",
+    "planTitle": "Plan and subscription",
+    "planText": "Your plan, subscription renewal and invoices for Fakturo.",
+    "proActive": "Pro plan active – unlimited invoices + every feature",
+    "startActive": "Start plan active – unlimited invoices",
+    "freeUsage": "Free plan · {used} / {limit} invoices this month",
+    "countryTitle": "Country and language",
+    "countryText": "We calculate taxes and VAT on invoices by your country. The language changes the app’s text.",
+    "profilesTitle": "Sender profiles",
+    "profilesText": "Details for different companies or businesses. The selected profile loads into every new invoice.",
+    "templatesTitle": "Item templates",
+    "templatesText": "Favourite items you add to an invoice in one click.",
+    "templatesUpsell": "Save your favourite items to fill in invoices faster — part of the Pro plan.",
+    "remindersTitle": "Reminders",
+    "remindersText": "Fakturo emails your client when an invoice is nearly due or overdue. Choose when and in what tone.",
+    "remindersUpsellTitle": "Automatic reminders",
+    "remindersUpsell": "Fakturo sends your client a reminder before and after the due date — part of the Pro plan.",
+    "matchingTitle": "Manual payment matching",
+    "matchingText": "Upload a bank statement and your invoices are marked as paid automatically.",
+    "exportTitle": "Data export",
+    "exportText": "Your data is yours. Open the CSV in Excel; download PDFs from each invoice.",
+    "exportInvoices": "Invoices (CSV)",
+    "exportClients": "Clients (CSV)",
+    "exportExpenses": "Expenses (CSV)",
+    "accountant": "Records for your accountant",
+    "pohodaTitle": "Pohoda XML export",
+    "pohodaUpsell": "Monthly records for your accountant in Pohoda XML — part of the Pro plan.",
+    "pohodaYear": "Export year",
+    "cursorTitle": "Cursor",
+    "cursorText": "How the cursor looks in the app. Applies to this browser and device only."
+  },
+  "support": {
+    "types": {
+      "support": {
+        "label": "Contact support",
+        "subject": "",
+        "placeholder": "Describe your problem in as much detail as you can…"
+      },
+      "idea": {
+        "label": "Suggest an improvement",
+        "subject": "An idea for Fakturo",
+        "placeholder": "Describe your idea…",
+        "sub": "Your ideas move us forward"
+      },
+      "feedback": {
+        "label": "Feedback",
+        "subject": "Feedback",
+        "placeholder": "Tell us what you think…",
+        "sub": "Tell us what you think"
+      }
+    },
+    "fillBoth": "Fill in the subject and the message.",
+    "sendFailed": "Your message couldn’t be sent.",
+    "back": "Back",
+    "title": "Support",
+    "replyTime": "We reply within 24 hours",
+    "subject": "Subject",
+    "subjectPlaceholder": "Message subject",
+    "message": "Message",
+    "sending": "Sending…",
+    "send": "Send",
+    "sent": "Message sent",
+    "replyTimeDot": "We reply within 24 hours.",
+    "backToMenu": "Back to menu"
+  },
+  "install": {
+    "button": "Install the app",
+    "howTo": "How to add Fakturo to your home screen",
+    "title": "Add to home screen",
+    "step1": "1. Tap <share></share> at the bottom of Safari",
+    "share": "Share",
+    "step2": "2. Choose “Add to Home Screen”"
+  },
+  "importPage": {
+    "metaTitle": "Import data",
+    "title": "Import data",
+    "intro": "Bring your invoices and clients over from another app or a spreadsheet. Nothing gets overwritten — anything already in Fakturo is skipped.",
+    "nothing": "We didn’t find any invoices or tables in these files. Check the export against the guide, or send it to us below.",
+    "excel": "Save the Excel files ({files}) as CSV and upload them again.",
+    "unread": "We couldn’t read: {files}",
+    "duplicates": "{count, plural, one {# record was already in Fakturo, so we skipped it.} other {# records were already in Fakturo, so we skipped them.}}",
+    "invalid": "{count, plural, one {# record couldn’t be read} other {# records couldn’t be read}} (missing number, date or name).",
+    "clientLimit": "The Free plan fits {limit} clients, so we didn’t add another {count} to your directory.",
+    "importedInvoices": "Imported {count, plural, one {# invoice} other {# invoices}}",
+    "newClients": " · {count, plural, one {# new client} other {# new clients}}",
+    "importedClients": "{count, plural, one {# client added} other {# clients added}} to your directory",
+    "invoices": "Invoices",
+    "clients": "Clients",
+    "pricing": "Pricing",
+    "failed": "The import couldn’t be completed",
+    "readingFiles": "Reading files…",
+    "dropHere": "Drop your export files here",
+    "dropFormats": "ZIP, ISDOC, ISDOCX or CSV · we’ll work out what’s inside",
+    "chooseFiles": "Choose files",
+    "rowsCols": "{rows} rows · {cols} columns",
+    "required": " · required",
+    "unused": "— don’t use —",
+    "column": "Column {n}",
+    "noRows": "We didn’t find any rows with this mapping. Check the columns above.",
+    "csvNoItems": "An invoice list in CSV has no line items, so each invoice gets one summary item.",
+    "assignMissing": "Still to map: {fields}",
+    "converting": "Importing… {done} of {total}",
+    "convertClients": "Import {count, plural, one {# client} other {# clients}}",
+    "convertInvoices": "Import {count, plural, one {# invoice} other {# invoices}}",
+    "isdocTitle": "{count, plural, one {# invoice} other {# invoices}} from ISDOC",
+    "isdocText": "{count, plural, one {# client} other {# clients}} · including items and VAT · missing clients are added to your directory",
+    "typeZalohova": "deposit",
+    "typeOpravny": "credit note",
+    "andMore": "and {count} more",
+    "statusLegend": "For {count, plural, one {# invoice} other {# invoices}} the export doesn’t say whether they’re paid. Import them:",
+    "statusPaid": "As paid",
+    "statusPaidText": "They won’t show as overdue and no reminders will go out for them.",
+    "statusSent": "As unpaid",
+    "statusSentText": "Once overdue they show up in your overview, and on the Pro plan reminders can go out for them.",
+    "requestFailed": "Sending failed",
+    "requestSentTitle": "We’ve got your export",
+    "requestSentText": "We’ll move your data for you free of charge and email you once it’s in Fakturo.",
+    "requestTitle": "We couldn’t read your export?",
+    "requestText": "Send it to us — we’ll move your data for you free of charge and get back to you by email.",
+    "sourcePlaceholder": "Which app are you switching from",
+    "attach": "Attach files (max 4 MB)",
+    "notePlaceholder": "Note (optional)",
+    "sending": "Sending…",
+    "sendExport": "Send export",
+    "fromWhere": "Where are you coming from",
+    "other": "Another app",
+    "guide": {
+      "fakturoid": [
+        "Invoices → Export → choose the period and the ISDOC format. You get a ZIP with every invoice.",
+        "We create the clients straight from the invoices. For clients without an invoice, export your contacts to CSV.",
+        "Upload the ZIP (and the CSV if you have one) here — no need to unpack it."
+      ],
+      "idoklad": [
+        "Directory → Contacts → Export → CSV. That moves all your clients.",
+        "Export your list of issued invoices to CSV. They come over with one summary item each.",
+        "Want invoices with their items? If iDoklad offers an ISDOC download for an invoice, upload it here."
+      ],
+      "money": [
+        "Issued invoices → select invoices → ISDOC export. You get .isdoc or .isdocx files.",
+        "We create the clients from the invoices automatically.",
+        "Upload all the files here at once, zipped if you like."
+      ],
+      "other": [
+        "Export your clients or invoices from your current app or spreadsheet as CSV and we’ll match the columns together.",
+        "Many Czech and Slovak apps can export invoices to ISDOC — we import those in full, including items.",
+        "If none of that works, send us your export below and we’ll move it for you."
+      ]
+    },
+    "fields": {
+      "name": "Name",
+      "ico": "Company ID",
+      "dic": "VAT ID",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Street",
+      "city": "City",
+      "zip": "Postcode",
+      "country": "Country",
+      "number": "Invoice number",
+      "client": "Client",
+      "client_ico": "Client company ID",
+      "client_dic": "Client VAT ID",
+      "issue_date": "Issue date",
+      "due_date": "Due date",
+      "duzp": "Date of supply",
+      "subtotal": "Net (excl. VAT)",
+      "total": "Total",
+      "currency": "Currency",
+      "variable_symbol": "Payment reference",
+      "paid": "Paid / status",
+      "description": "Description"
+    }
+  },
+  "expenses": {
+    "confirmRegenerate": "Your old address will stop working. Generate a new one?",
+    "saveFailed": "The expense couldn’t be saved.",
+    "uploadFailed": "The receipt couldn’t be uploaded.",
+    "parseFailed": "We couldn’t recognise it — please fill it in manually.",
+    "amountMissing": "We couldn’t find the amount — please fill it in manually.",
+    "title": "Expenses",
+    "subtitle": "Keep track of your costs for tax purposes",
+    "upsellTitle": "Expense tracking",
+    "upsellText": "Record your costs so you know what everything costs you, for taxes and for yourself — part of the Start and Pro plans.",
+    "add": "Add expense",
+    "byEmail": "Expenses by email",
+    "byEmailText": "Forward a receipt or supplier invoice here. We read the PDF and the expense appears in your list for you to confirm. You can also use this address as the billing email for services you pay for.",
+    "regenerate": "Generate a new one",
+    "quick": "Quick entry",
+    "quickText": "Paste text from a receipt or email (e.g. “Adobe subscription 29 EUR yesterday”) and we fill in the fields for you.",
+    "quickPlaceholder": "Adobe subscription 29 EUR yesterday…",
+    "parsing": "Processing…",
+    "parse": "Recognise",
+    "totalIn": "Total expenses ({currency})",
+    "edit": "Edit expense",
+    "date": "Date",
+    "category": "Category",
+    "vendor": "Vendor / name",
+    "vendorPlaceholder": "e.g. Adobe, Uber, Amazon…",
+    "description": "Description (optional)",
+    "descriptionPlaceholder": "Subscription, flight to Berlin…",
+    "amount": "Amount",
+    "currency": "Currency",
+    "vatClaimable": "Reclaimable VAT",
+    "receipt": "Receipt (optional)",
+    "receiptPreview": "Receipt preview",
+    "removeReceipt": "Remove receipt",
+    "pickReceipt": "Take a photo or upload a receipt",
+    "ocrReading": "Reading the receipt…",
+    "ocrDone": "We’ve pre-filled the details from the receipt — please check them.",
+    "ocrFailed": "We couldn’t read anything from the receipt — please fill in the details manually.",
+    "saving": "Saving…",
+    "save": "Save",
+    "loadFailed": "Expenses couldn’t be loaded",
+    "empty": "No expenses",
+    "emptyText": "Track your costs for your overview and taxes",
+    "vatBadge": "VAT",
+    "fromEmailTitle": "From email — check the details and confirm",
+    "fromEmail": "From email · confirm",
+    "showReceipt": "View receipt",
+    "delete": "Delete expense"
+  },
+  "generator": {
+    "metaTitle": "Free invoice generator, no sign-up – Fakturo",
+    "metaDescription": "Create an invoice online in minutes and download it as a PDF. No sign-up, with the right VAT for your country and a payment QR code.",
+    "appName": "Free invoice generator",
+    "breadcrumb": "Invoice generator",
+    "badge": "Free generator · no sign-up",
+    "signUp": "Sign up free",
+    "title": "Free invoice generator",
+    "subtitle": "Create an invoice without signing up · free PDF download",
+    "generating": "Generating…",
+    "download": "Download PDF",
+    "pdfFailed": "The PDF couldn’t be generated",
+    "supplier": "From (you)",
+    "customer": "Bill to (client)",
+    "ctaTitle": "Want to save invoices and track payments?",
+    "ctaText": "Free sign-up · 5 invoices a month at no cost",
+    "generatingPdf": "Generating PDF…",
+    "downloadFree": "Download PDF free"
+  }
+}

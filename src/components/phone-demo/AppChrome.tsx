@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { Menu, X, Plus, LayoutDashboard, FileText, Users, Receipt, Calculator, RefreshCw, Settings } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -16,11 +17,12 @@ export function AppTopBar() {
 }
 
 export function AccountRow() {
+  const t = useTranslations('phoneDemo')
   return (
     <div className="flex justify-end items-center gap-2 mb-4">
       <div className="text-right leading-tight">
-        <p className="text-xs font-semibold text-slate-800">Jana</p>
-        <p className="text-[11px] text-slate-400">Pro plán</p>
+        <p className="text-xs font-semibold text-slate-800">{t('accountName')}</p>
+        <p className="text-[11px] text-slate-400">{t('plan')}</p>
       </div>
       <span className="h-8 w-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-700" />
     </div>
@@ -28,13 +30,14 @@ export function AccountRow() {
 }
 
 const NAV = [
-  { title: 'Hlavní', items: [['Přehled', LayoutDashboard], ['Faktury', FileText], ['Klienti', Users], ['Výdaje', Receipt]] },
-  { title: 'Nástroje', items: [['Odhad daní', Calculator], ['Opakující se', RefreshCw]] },
-  { title: 'Systém', items: [['Nastavení', Settings]] },
+  { title: 'navMain', items: [['navOverview', LayoutDashboard], ['navInvoices', FileText], ['navClients', Users], ['navExpenses', Receipt]] },
+  { title: 'navTools', items: [['navTaxes', Calculator], ['navRecurring', RefreshCw]] },
+  { title: 'navSystem', items: [['navSettings', Settings]] },
 ] as const
 
 /** Mobilní menu (p = 0 zavřené → 1 otevřené), `pressCta` = prst drží „Nová faktura“ */
 export function AppDrawer({ p, pressCta }: { p: number; pressCta: boolean }) {
+  const t = useTranslations('phoneDemo')
   if (p <= 0) return null
   return (
     <div className="absolute inset-0 z-20">
@@ -52,18 +55,18 @@ export function AppDrawer({ p, pressCta }: { p: number; pressCta: boolean }) {
             className={cn('flex items-center justify-center gap-2 rounded-full text-sm font-semibold text-white transition-transform', pressCta && 'scale-[0.97]')}
             style={{ height: 44, background: '#15803d', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px rgba(21,128,61,0.25)' }}
           >
-            <Plus className="h-4 w-4" /> Nová faktura
+            <Plus className="h-4 w-4" /> {t('newInvoice')}
           </div>
         </div>
         <nav>
           {NAV.map((g, gi) => (
             <div key={g.title} className={cn(gi > 0 && 'mt-5')}>
-              <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{g.title}</div>
+              <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{t(g.title)}</div>
               {g.items.map(([label, Icon]) => {
-                const active = label === 'Přehled'
+                const active = label === 'navOverview'
                 return (
                   <div key={label} className="flex items-center gap-3 px-3 rounded-xl text-sm font-medium" style={{ height: 42, color: active ? '#15803d' : '#6b7280', background: active ? '#dcfce7' : 'transparent' }}>
-                    <Icon className="h-4 w-4" /> {label}
+                    <Icon className="h-4 w-4" /> {t(label)}
                   </div>
                 )
               })}

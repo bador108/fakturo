@@ -4,8 +4,10 @@ import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
 import { REMINDER_DAY_OPTIONS, isReminderTone, sortReminderDays } from '@/lib/reminderConfig'
+import { apiT } from '@/lib/apiLocale'
 
 export async function PUT(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -20,7 +22,7 @@ export async function PUT(req: Request) {
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single()
   if (!isPro(getEffectivePlan(user?.plan ?? 'free', user?.email))) {
-    return NextResponse.json({ error: 'Automatické upomínky jsou součástí Pro plánu.', code: 'PRO_REQUIRED' }, { status: 403 })
+    return NextResponse.json({ error: t('remindersPro'), code: 'PRO_REQUIRED' }, { status: 403 })
   }
   const { error } = await db
     .from('users')

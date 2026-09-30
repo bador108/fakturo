@@ -1,0 +1,42 @@
+import type { Metadata } from 'next'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
+import { IntlScope } from '@/components/i18n/IntlScope'
+import { alternates } from '@/i18n/seo'
+import { isLocale, type Locale } from '@/lib/countries'
+
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const locale: Locale = isLocale(params.locale) ? params.locale : 'cs'
+  const t = await getTranslations({ locale, namespace: 'generator' })
+  return {
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    alternates: alternates(locale, '/generator'),
+  }
+}
+
+export default async function GeneratorLayout({ children, params }: { children: React.ReactNode; params: { locale: string } }) {
+  const locale: Locale = isLocale(params.locale) ? params.locale : 'cs'
+  setRequestLocale(locale)
+  const t = await getTranslations({ locale, namespace: 'generator' })
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t('appName'),
+    url: `https://fakturo.online${locale === 'cs' ? '' : `/${locale}`}/generator`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: locale,
+    isAccessibleForFree: true,
+    description: t('metaDescription'),
+    offers: { '@type': 'Offer', price: '0' },
+    provider: { '@id': 'https://fakturo.online/#organization' },
+  }
+  return (
+    <IntlScope namespaces={['generator', 'invoiceForm']}>
+      <JsonLd data={jsonLd} />
+      <JsonLd data={breadcrumbs([{ name: t('breadcrumb'), path: '/generator' }])} />
+      {children}
+    </IntlScope>
+  )
+}

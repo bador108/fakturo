@@ -1,10 +1,11 @@
 import { guessCategory } from './expenseCategory'
+import type { Currency } from '@/types'
 
 export interface ParsedReceipt {
   vendor: string | null
   date: string | null
   amount: number | null
-  currency: 'CZK' | 'EUR' | 'USD'
+  currency: Currency
   category: string
 }
 

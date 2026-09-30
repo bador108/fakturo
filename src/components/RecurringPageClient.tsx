@@ -1,25 +1,22 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { RefreshCw, Plus, Trash2, ToggleLeft, ToggleRight } from 'lucide-react'
-import { formatDate } from '@/lib/utils'
+import { useFormat } from '@/components/i18n/AppCountry'
 import { RecurringInvoiceForm } from '@/components/RecurringInvoiceForm'
 import { ProUpsell } from '@/components/ProUpsell'
 import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import type { RecurringInvoice } from '@/types'
-
-const recurrenceLabel: Record<string, string> = {
-  weekly: 'Týdně',
-  monthly: 'Měsíčně',
-  quarterly: 'Čtvrtletně',
-  yearly: 'Ročně',
-}
 
 interface Props {
   isProPlan: boolean
 }
 
 export function RecurringPageClient({ isProPlan }: Props) {
+  const t = useTranslations('recurringList')
+  const tr = useTranslations('recurringForm')
+  const { date } = useFormat()
   const [items, setItems] = useState<RecurringInvoice[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
@@ -48,7 +45,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
   }
 
   async function deleteRecurring(id: string) {
-    if (!confirm('Opravdu smazat tuto opakující se šablonu?')) return
+    if (!confirm(t('confirmDelete'))) return
     await fetch(`/api/recurring/${id}`, { method: 'DELETE' })
     setItems(prev => prev.filter(r => r.id !== id))
   }
@@ -57,12 +54,12 @@ export function RecurringPageClient({ isProPlan }: Props) {
     return (
       <div className="space-y-6 max-w-page">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Opakující se faktury</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Automaticky generované faktury podle plánu</p>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
+          <p className="text-sm text-slate-400 mt-0.5">{t('subtitle')}</p>
         </div>
         <ProUpsell
-          title="Opakující se faktury"
-          description="Nastav šablonu jednou a Fakturo ji sám podle plánu vystaví a odešle klientovi — součást Pro plánu."
+          title={t('title')}
+          description={t('upsellText')}
         />
       </div>
     )
@@ -72,8 +69,8 @@ export function RecurringPageClient({ isProPlan }: Props) {
     <div className="space-y-6 max-w-page">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Opakující se faktury</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Automaticky generované faktury podle plánu</p>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
+          <p className="text-sm text-slate-400 mt-0.5">{t('subtitle')}</p>
         </div>
         {!showForm && (
           <button
@@ -81,7 +78,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
             className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition"
           >
             <Plus className="h-4 w-4" />
-            Nová šablona
+            {t('newTemplate')}
           </button>
         )}
       </div>
@@ -97,15 +94,15 @@ export function RecurringPageClient({ isProPlan }: Props) {
         {loading ? (
           <ListSkeleton rows={3} />
         ) : failed ? (
-          <ErrorState title="Šablony se nepodařilo načíst" onRetry={load} />
+          <ErrorState title={t('loadFailed')} onRetry={load} />
         ) : items.length === 0 ? (
           <div className="flex flex-col items-center py-20">
             <div className="h-16 w-16 bg-slate-50 rounded-2xl flex items-center justify-center mb-4">
               <RefreshCw className="h-8 w-8 text-slate-300" />
             </div>
-            <p className="text-sm font-medium text-slate-500">Žádné opakující se faktury</p>
+            <p className="text-sm font-medium text-slate-500">{t('empty')}</p>
             <p className="text-xs text-slate-400 mt-1 text-center max-w-xs">
-              Vytvořte šablonu — Fakturo podle ní automaticky vystaví a odešle fakturu.
+              {t('emptyText')}
             </p>
           </div>
         ) : (
@@ -120,23 +117,25 @@ export function RecurringPageClient({ isProPlan }: Props) {
                     {r.name}
                   </p>
                   <p className="text-xs text-slate-400 mt-0.5 truncate">
-                    {r.client_name} · {recurrenceLabel[r.recurrence]} · příští {formatDate(r.next_date)}
+                    {r.client_name} · {tr(`recurrences.${r.recurrence}`)} · {t('next', { date: date(r.next_date) })}
                   </p>
                 </div>
                 <span className={`hidden sm:inline text-xs px-2.5 py-1 rounded-full font-medium ${r.is_active ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}`}>
-                  {r.is_active ? 'Aktivní' : 'Pozastaveno'}
+                  {r.is_active ? t('active') : t('paused')}
                 </span>
                 <button
                   onClick={() => toggleActive(r.id, r.is_active)}
                   className="text-slate-400 hover:text-brand transition"
-                  title={r.is_active ? 'Pozastavit' : 'Aktivovat'}
+                  title={r.is_active ? t('pause') : t('activate')}
+                  aria-label={r.is_active ? t('pause') : t('activate')}
                 >
                   {r.is_active ? <ToggleRight className="h-5 w-5 text-brand" /> : <ToggleLeft className="h-5 w-5" />}
                 </button>
                 <button
                   onClick={() => deleteRecurring(r.id)}
                   className="text-slate-300 hover:text-red-500 transition"
-                  title="Smazat"
+                  title={t('delete')}
+                  aria-label={t('delete')}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

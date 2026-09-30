@@ -2,11 +2,13 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Bell } from 'lucide-react'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import type { Notification } from '@/types'
 
 export function NotificationBell() {
+  const t = useTranslations('notifications')
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0 })
@@ -93,10 +95,10 @@ export function NotificationBell() {
           className="w-[calc(100vw-16px)] max-w-[320px] bg-white rounded-xl border border-slate-100 shadow-2xl overflow-hidden"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-slate-50">
-            <span className="text-sm font-semibold text-slate-800">Oznámení</span>
+            <span className="text-sm font-semibold text-slate-800">{t('title')}</span>
             {unread > 0 && (
               <button onClick={markAllRead} className="text-xs text-brand hover:underline">
-                Označit vše jako přečtené
+                {t('markAllRead')}
               </button>
             )}
           </div>
@@ -104,7 +106,7 @@ export function NotificationBell() {
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-50">
             {notifications.length === 0 ? (
               <div className="px-4 py-8 text-center text-sm text-slate-400">
-                Žádná oznámení
+                {t('empty')}
               </div>
             ) : (
               notifications.slice(0, 15).map(n => (

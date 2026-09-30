@@ -1,35 +1,29 @@
 'use client'
 
 import { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { CheckCircle2, X, Zap, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useFormat } from '@/components/i18n/AppCountry'
 
+// Ceny jsou v korunách — tak je účtuje Stripe; formát čísla podle země uživatele.
 const PLANS = [
-  {
-    id: 'start',
-    name: 'Start',
-    monthly: 99,
-    annual: 79,
-    color: 'indigo',
-    features: ['Neomezené faktury', 'Evidence výdajů', 'Cashflow přehled', 'CZK / EUR / USD'],
-  },
-  {
-    id: 'pro',
-    name: 'Pro',
-    monthly: 249,
-    annual: 199,
-    color: 'violet',
-    features: ['Vše ze Start', 'Opakující se faktury', 'Automatické upomínky', 'Finanční grafy', 'Export Pohoda XML', 'Online platební odkaz'],
-  },
+  { id: 'start', name: 'Start', monthly: 99, annual: 79, features: 'featuresStart' },
+  { id: 'pro', name: 'Pro', monthly: 249, annual: 199, features: 'featuresPro' },
 ] as const
 
 export function UpgradeButton() {
+  const t = useTranslations('upgrade')
+  const tc = useTranslations('common')
+  const locale = useLocale()
+  const { money0 } = useFormat()
+  const czk = (n: number) => money0(n, 'CZK')
   const [open, setOpen] = useState(false)
   const [billing, setBilling] = useState<'annual' | 'monthly'>('monthly')
   const [selected, setSelected] = useState<'start' | 'pro'>('start')
 
   function go() {
-    window.location.href = `/checkout?plan=${selected}&billing=${billing}`
+    window.location.href = `${locale === 'cs' ? '' : `/${locale}`}/checkout?plan=${selected}&billing=${billing}`
   }
 
   return (
@@ -39,7 +33,7 @@ export function UpgradeButton() {
         className="text-sm bg-brand text-white px-4 py-2 rounded-lg hover:bg-brand-dark transition font-medium flex items-center gap-1.5"
       >
         <Zap className="h-3.5 w-3.5" />
-        Upgradovat
+        {t('button')}
       </button>
 
       {open && (
@@ -52,10 +46,10 @@ export function UpgradeButton() {
             {/* Header */}
             <div className="flex items-center justify-between mb-5">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Vybrat předplatné</h2>
-                <p className="text-sm text-slate-400">Zvolte plán a způsob platby</p>
+                <h2 className="text-lg font-bold text-slate-900">{t('title')}</h2>
+                <p className="text-sm text-slate-400">{t('subtitle')}</p>
               </div>
-              <button onClick={() => setOpen(false)} className="text-slate-400 hover:text-slate-600 transition">
+              <button onClick={() => setOpen(false)} aria-label={tc('close')} className="text-slate-400 hover:text-slate-600 transition">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -71,9 +65,9 @@ export function UpgradeButton() {
                     billing === b ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500',
                   )}
                 >
-                  {b === 'monthly' ? 'Měsíčně' : (
+                  {b === 'monthly' ? t('monthly') : (
                     <span className="flex items-center justify-center gap-1.5">
-                      Ročně
+                      {t('annual')}
                       <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">−20 %</span>
                     </span>
                   )}
@@ -109,14 +103,14 @@ export function UpgradeButton() {
                       )}
                     </div>
                     <div className="flex items-end gap-0.5">
-                      <span className="text-2xl font-bold text-slate-900">{price}</span>
-                      <span className="text-sm text-slate-400 mb-0.5"> Kč/měs.</span>
+                      <span className="text-2xl font-bold text-slate-900">{czk(price)}</span>
+                      <span className="text-sm text-slate-400 mb-0.5">{t('perMonth')}</span>
                     </div>
                     {billing === 'annual' && (
-                      <p className="text-[10px] text-slate-400 mt-1">{price * 12} Kč/rok</p>
+                      <p className="text-[10px] text-slate-400 mt-1">{t('perYear', { amount: czk(price * 12) })}</p>
                     )}
                     <ul className="mt-3 space-y-1">
-                      {plan.features.slice(0, 3).map(f => (
+                      {(t.raw(plan.features) as string[]).slice(0, 3).map(f => (
                         <li key={f} className="text-[11px] text-slate-500 flex items-center gap-1">
                           <CheckCircle2 className="h-3 w-3 shrink-0 text-slate-400" />
                           {f}
@@ -131,16 +125,14 @@ export function UpgradeButton() {
             {/* Summary + CTA */}
             <div className="bg-slate-50 rounded-xl p-4 mb-4 text-sm">
               <div className="flex justify-between text-slate-600">
-                <span>Fakturo {selected === 'start' ? 'Start' : 'Pro'} · {billing === 'annual' ? 'ročně' : 'měsíčně'}</span>
+                <span>{t('summary', { plan: selected === 'start' ? 'Start' : 'Pro', period: billing === 'annual' ? t('periodAnnual') : t('periodMonthly') })}</span>
                 <span className="font-semibold text-slate-900">
-                  {billing === 'annual'
-                    ? `${selected === 'start' ? 79 : 199} Kč/měs.`
-                    : `${selected === 'start' ? 99 : 249} Kč/měs.`}
+                  {czk(billing === 'annual' ? (selected === 'start' ? 79 : 199) : (selected === 'start' ? 99 : 249))}{t('perMonth')}
                 </span>
               </div>
               {billing === 'annual' && (
                 <p className="text-xs text-emerald-600 mt-1">
-                  Fakturováno {selected === 'start' ? 79 * 12 : 199 * 12} Kč ročně · ušetříš {selected === 'start' ? (99 - 79) * 12 : (249 - 199) * 12} Kč
+                  {t('billedYearly', { amount: czk(selected === 'start' ? 79 * 12 : 199 * 12), saving: czk(selected === 'start' ? (99 - 79) * 12 : (249 - 199) * 12) })}
                 </p>
               )}
             </div>
@@ -151,7 +143,7 @@ export function UpgradeButton() {
                 'w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium text-white transition bg-brand hover:bg-brand-dark active:scale-[0.99]',
               )}
             >
-              Pokračovat k platbě <ArrowRight className="h-4 w-4" />
+              {t('continue')} <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>

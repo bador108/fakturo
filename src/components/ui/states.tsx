@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import { AlertTriangle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -26,24 +27,29 @@ export function ListSkeleton({ rows = 5, className }: { rows?: number; className
           </div>
         )
       })}
-      <span className="sr-only">Načítám…</span>
+      <span className="sr-only"><LoadingText /></span>
     </div>
   )
 }
 
+function LoadingText() {
+  return <>{useTranslations('common')('loading')}</>
+}
+
 export function ErrorState({ title, onRetry }: { title: string; onRetry?: () => void }) {
+  const t = useTranslations('common')
   return (
     <div role="alert" className="flex flex-col items-center px-6 py-16 text-center">
       <AlertTriangle className="mb-3 h-8 w-8 text-slate-300" strokeWidth={1.75} />
       <p className="text-sm font-medium text-slate-700">{title}</p>
-      <p className="mt-1 text-xs text-slate-400">Zkontroluj připojení k internetu a zkus to znovu.</p>
+      <p className="mt-1 text-xs text-slate-400">{t('checkConnection')}</p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
           className="mt-4 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 active:scale-[0.98]"
         >
-          Zkusit znovu
+          {t('retry')}
         </button>
       )}
     </div>

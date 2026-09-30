@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { cn, formatDate } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { useFormat } from '@/components/i18n/AppCountry'
 import { ManageSubscriptionButton } from '@/components/ManageSubscriptionButton'
 import type { SubscriptionSummary } from '@/lib/subscription'
 
@@ -11,12 +13,14 @@ interface Props {
 }
 
 export function SubscriptionSettings({ planName, initial }: Props) {
+  const t = useTranslations('billing')
+  const { date } = useFormat()
   const [summary, setSummary] = useState(initial)
   const [confirmOff, setConfirmOff] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const period = summary.interval === 'year' ? 'roční' : 'měsíční'
-  const end = summary.periodEnd ? formatDate(summary.periodEnd) : null
+  const period = summary.interval === 'year' ? t('yearly') : t('monthly')
+  const end = summary.periodEnd ? date(summary.periodEnd) : null
 
   async function update(autoRenew: boolean) {
     setSaving(true)
@@ -28,11 +32,11 @@ export function SubscriptionSettings({ planName, initial }: Props) {
         body: JSON.stringify({ autoRenew }),
       })
       const data = await res.json().catch(() => null)
-      if (!res.ok || !data) throw new Error(data?.error ?? 'Předplatné se nepodařilo změnit.')
+      if (!res.ok || !data) throw new Error(data?.error ?? t('changeFailed'))
       setSummary(data)
       setConfirmOff(false)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Předplatné se nepodařilo změnit.')
+      setError(e instanceof Error ? e.message : t('changeFailed'))
     } finally {
       setSaving(false)
     }
@@ -41,23 +45,23 @@ export function SubscriptionSettings({ planName, initial }: Props) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-slate-600">
-        <span className="font-medium text-slate-900">{planName} plán</span> · {period} předplatné
+        {t.rich('planLine', { plan: planName, period, b: chunks => <span className="font-medium text-slate-900">{chunks}</span> })}
       </p>
 
       <div className="flex items-start justify-between gap-4 rounded-lg border border-slate-100 bg-slate-50 p-4">
         <div>
-          <p className="text-sm font-medium text-slate-900">Automaticky obnovovat</p>
+          <p className="text-sm font-medium text-slate-900">{t('autoRenew')}</p>
           <p className="text-xs text-slate-500 mt-1 leading-relaxed">
             {summary.autoRenew
-              ? `Další platba proběhne ${end ?? 'na konci období'}. Vypnout můžeš kdykoliv.`
-              : `Předplatné skončí ${end ?? 'na konci zaplaceného období'}. Do té doby máš všechny funkce, pak přejdeš na Free. Faktury a data ti zůstanou.`}
+              ? (end ? t('nextPayment', { date: end }) : t('nextPaymentUnknown'))
+              : (end ? t('endsOn', { date: end }) : t('endsUnknown'))}
           </p>
         </div>
         <button
           type="button"
           role="switch"
           aria-checked={summary.autoRenew}
-          aria-label="Automaticky obnovovat předplatné"
+          aria-label={t('autoRenewAria')}
           disabled={saving}
           onClick={() => (summary.autoRenew ? setConfirmOff(true) : update(true))}
           className={cn(
@@ -72,14 +76,14 @@ export function SubscriptionSettings({ planName, initial }: Props) {
       {confirmOff && (
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 space-y-3">
           <p className="text-sm text-amber-900">
-            Vypnout obnovení? Žádná další platba se nestrhne a {end ? `od ${end}` : 'po konci období'} přejdeš na Free plán.
+            {end ? t('confirmOff', { date: end }) : t('confirmOffUnknown')}
           </p>
           <div className="flex gap-2">
             <button type="button" onClick={() => update(false)} disabled={saving} className="text-sm font-medium px-3.5 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-50">
-              {saving ? 'Vypínám…' : 'Vypnout obnovení'}
+              {saving ? t('turningOff') : t('turnOff')}
             </button>
             <button type="button" onClick={() => setConfirmOff(false)} className="text-sm font-medium px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
-              Nechat zapnuté
+              {t('keepOn')}
             </button>
           </div>
         </div>
@@ -89,7 +93,7 @@ export function SubscriptionSettings({ planName, initial }: Props) {
 
       <div className="flex flex-wrap items-center gap-3">
         <ManageSubscriptionButton />
-        <span className="text-xs text-slate-400">Platební karta, faktury za předplatné, změna plánu</span>
+        <span className="text-xs text-slate-400">{t('portalHint')}</span>
       </div>
     </div>
   )

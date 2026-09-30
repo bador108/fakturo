@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { ensureUser } from '@/lib/ensureUser'
 import { getUserPlan, isPaid, FREE_CLIENT_LIMIT } from '@/lib/plan'
+import { apiT } from '@/lib/apiLocale'
 
 export async function GET() {
   const { userId } = await auth()
@@ -19,6 +20,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   await ensureUser(userId)
@@ -27,7 +29,7 @@ export async function POST(req: Request) {
   if (!isPaid(await getUserPlan(userId))) {
     const { count } = await db.from('clients').select('*', { count: 'exact', head: true }).eq('user_id', userId)
     if ((count ?? 0) >= FREE_CLIENT_LIMIT) {
-      return NextResponse.json({ error: `Free plán má limit ${FREE_CLIENT_LIMIT} klientů. Upgradujte na Start nebo Pro.`, code: 'START_REQUIRED' }, { status: 403 })
+      return NextResponse.json({ error: t('clientLimit', { limit: FREE_CLIENT_LIMIT }), code: 'START_REQUIRED' }, { status: 403 })
     }
   }
 

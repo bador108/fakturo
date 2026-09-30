@@ -1,5 +1,6 @@
-import Link from 'next/link'
 import Image from 'next/image'
+import { useLocale, useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
 
 const C = {
@@ -11,31 +12,34 @@ const C = {
 
 const cols = [
   {
-    title: 'Produkt',
+    title: 'product',
     items: [
-      { label: 'Funkce', href: '/funkce' },
-      { label: 'Ceník', href: '/cenik' },
-      { label: 'Pravidelné fakturace', href: '/pravidelne-fakturace' },
+      { label: 'features', href: '/funkce' },
+      { label: 'pricing', href: '/cenik' },
+      { label: 'recurring', href: '/pravidelne-fakturace' },
     ],
   },
   {
-    title: 'Společnost',
+    title: 'company',
     items: [
-      { label: 'O nás', href: '/o-nas' },
-      { label: 'Blog', href: '/blog' },
-      { label: 'Kontakt', href: '/kontakt' },
+      { label: 'about', href: '/o-nas' },
+      { label: 'blog', href: '/blog' },
+      { label: 'contact', href: '/kontakt' },
     ],
   },
   {
-    title: 'Pomoc',
+    title: 'help',
     items: [
-      { label: 'GDPR', href: '/gdpr' },
-      { label: 'Obchodní podmínky', href: '/obchodni-podminky' },
+      { label: 'gdpr', href: '/gdpr' },
+      { label: 'terms', href: '/obchodni-podminky' },
     ],
   },
-]
+] as const
 
 export function PublicFooter() {
+  const t = useTranslations('footer')
+  // Blog je o českých předpisech, v jiných jazycích ho nenabízíme.
+  const locale = useLocale()
   return (
     <footer style={{ borderTop: `1px solid ${C.border}`, padding: '64px 32px 32px', maxWidth: 1280, margin: '0 auto' }}>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-8 md:gap-12" style={{ marginBottom: 48 }}>
@@ -44,20 +48,20 @@ export function PublicFooter() {
             <Image src="/logo.png" alt="Fakturo" width={144} height={29} />
           </div>
           <div style={{ fontSize: 14, color: C.muted, lineHeight: 1.6, maxWidth: 280 }}>
-            Fakturace pro OSVČ a freelancery.
+            {t('tagline')}
           </div>
         </div>
         {cols.map(col => (
           <div key={col.title}>
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{col.title}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(col.title)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {col.items.map(it => (
+              {col.items.filter(it => it.href !== '/blog' || locale === 'cs').map(it => (
                 <Link
                   key={it.href}
                   href={it.href}
                   style={{ fontSize: 14, color: C.muted, textDecoration: 'none' }}
                 >
-                  {it.label}
+                  {t(it.label)}
                 </Link>
               ))}
             </div>
@@ -69,10 +73,10 @@ export function PublicFooter() {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         fontSize: 13, color: C.muted, flexWrap: 'wrap', gap: 12,
       }}>
-        <span>© 2026 Fakturo. Všechna práva vyhrazena.</span>
+        <span>{t('rights', { year: 2026 })}</span>
         <div style={{ display: 'flex', gap: 24 }}>
-          <Link href="/gdpr" style={{ color: 'inherit', textDecoration: 'none' }}>GDPR</Link>
-          <Link href="/obchodni-podminky" style={{ color: 'inherit', textDecoration: 'none' }}>Obchodní podmínky</Link>
+          <Link href="/gdpr" style={{ color: 'inherit', textDecoration: 'none' }}>{t('gdpr')}</Link>
+          <Link href="/obchodni-podminky" style={{ color: 'inherit', textDecoration: 'none' }}>{t('terms')}</Link>
           <CookieSettingsLink />
         </div>
       </div>

@@ -2,11 +2,14 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
-import { generateInvoiceNumber, calcTotals, escapeHtml as esc } from '@/lib/utils'
-import { renderInvoiceHtml } from '@/lib/invoiceHtml'
+import { generateInvoiceNumber, calcTotals } from '@/lib/utils'
 import { renderPdfFromHtml } from '@/lib/pdfBrowser'
+import { renderBrandedEmail } from '@/lib/emailTemplate'
+import { invoiceEmail, prepareInvoiceDocument } from '@/lib/invoiceRender'
+import { getUserRegion } from '@/lib/userCountry'
+import { getCountry } from '@/lib/countries'
+import { getTranslations } from 'next-intl/server'
 import { Resend } from 'resend'
-import QRCode from 'qrcode'
 import type { RecurringInvoice } from '@/types'
 
 export const maxDuration = 60 // víc šablon může znamenat víc PDF renderů v jednom běhu
@@ -105,6 +108,8 @@ export async function GET(req: Request) {
           vat_payer: template.vat_rate > 0,
           reverse_charge: false,
           notes: template.notes,
+          // Sloupec language přidává migrace 13 — bez vybraného jazyka ho neposíláme vůbec
+          ...(template.language ? { language: template.language } : {}),
         })
         .select('*')
         .single()
@@ -118,44 +123,40 @@ export async function GET(req: Request) {
         quantity: item.quantity,
         unit: item.unit,
         unit_price: item.unit_price,
-        vat_rate: item.vat_rate ?? template.vat_rate ?? 21,
+        vat_rate: item.vat_rate ?? template.vat_rate ?? getCountry(template.sender_country).vatRates[0],
       }))
       await db.from('invoice_items').insert(items)
 
       generated++
+      const { locale } = await getUserRegion(template.user_id)
 
       // E-mail je best-effort — Resend sandbox bez ověřené domény umí poslat jen na
       // vlastníka účtu, takže reálným klientům to teď typicky selže. Selhání proto
       // nesmí zablokovat generování faktury, jen se o něm uživatel dozví v appce.
       if (template.client_email) {
         try {
-          let qrCode: string | undefined
-          if (template.sender_iban) {
-            const iban = template.sender_iban.replace(/\s/g, '')
-            const qrPayload = `SPD*1.0*ACC:${iban}*AM:${Number(total).toFixed(2)}*CC:${template.currency}*X-VS:${invoiceNumber.replace(/\D/g, '')}*MSG:Faktura ${invoiceNumber}`
-            qrCode = await QRCode.toDataURL(qrPayload, { width: 150, margin: 1 })
-          }
-          const html = renderInvoiceHtml({ invoice, items: items as never, qrCode })
+          const { html, ctx, fileName } = await prepareInvoiceDocument(invoice, items as never, locale)
           const pdfBuffer = await renderPdfFromHtml(html)
+          const { subject, bodyHtml } = invoiceEmail(invoice, ctx, true)
           const resend = new Resend(process.env.RESEND_API_KEY)
           const { error: mailErr } = await resend.emails.send({
             from: 'Fakturo <info@fakturo.online>',
             to: template.client_email,
-            subject: `Faktura č. ${invoiceNumber} od ${template.sender_name}`,
-            html: `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#1e293b">
-              <h2 style="font-size:20px;font-weight:700;margin-bottom:8px">Faktura č. ${esc(invoiceNumber)}</h2>
-              <p style="color:#64748b;font-size:14px">Dobrý den, zasíláme vám pravidelnou fakturu od <strong>${esc(template.sender_name)}</strong>. Faktura je přiložena jako PDF.</p>
-            </div>`,
-            attachments: [{ filename: `faktura-${invoiceNumber}.pdf`, content: Buffer.from(pdfBuffer) }],
+            replyTo: template.sender_email || undefined,
+            subject,
+            html: renderBrandedEmail({ senderName: template.sender_name, bodyHtml, locale: ctx.locale }),
+            attachments: [{ filename: fileName, content: Buffer.from(pdfBuffer) }],
           })
           if (mailErr) throw mailErr
         } catch (mailErr) {
           console.error(`/api/cron/recurring: email selhal pro ${invoice.id}:`, mailErr)
+          // Upozornění v appce v jazyce uživatele (ne klienta)
+          const t = await getTranslations({ locale, namespace: 'api' })
           await db.from('notifications').insert({
             user_id: template.user_id,
             type: 'system',
-            title: 'Fakturu se nepodařilo odeslat emailem',
-            message: `Opakující se faktura č. ${invoiceNumber} (${template.client_name}) byla vystavena, ale automatické odeslání emailem selhalo. Odešlete ji prosím ručně.`,
+            title: t('recurringMailFailedTitle'),
+            message: t('recurringMailFailed', { number: invoiceNumber, client: template.client_name }),
             invoice_id: invoice.id,
           })
         }

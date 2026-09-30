@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import {
   applyCursorPreference,
   loadCursorPreference,
@@ -11,6 +12,7 @@ import {
 } from '@/lib/cursor'
 
 export function CursorSettings() {
+  const t = useTranslations('cursor')
   const [color, setColor] = useState<CursorColor>('dark')
   const [size, setSize] = useState(32)
   const [ready, setReady] = useState(false)
@@ -30,15 +32,12 @@ export function CursorSettings() {
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-slate-500">Kurzor se mění rovnou — přejeďte myší po stránce a uvidíte.</p>
+      <p className="text-sm text-slate-500">{t('hint')}</p>
 
       <div>
-        <p className="text-xs font-medium text-slate-600 mb-2">Barva</p>
+        <p className="text-xs font-medium text-slate-600 mb-2">{t('color')}</p>
         <div className="flex gap-2">
-          {([
-            ['dark', 'Černý'],
-            ['light', 'Bílý'],
-          ] as const).map(([value, label]) => (
+          {(['dark', 'light'] as const).map(value => (
             <button
               key={value}
               type="button"
@@ -49,7 +48,7 @@ export function CursorSettings() {
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
               }`}
             >
-              {label}
+              {t(value)}
             </button>
           ))}
         </div>
@@ -57,7 +56,7 @@ export function CursorSettings() {
 
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs font-medium text-slate-600">Velikost</p>
+          <p className="text-xs font-medium text-slate-600">{t('size')}</p>
           <span className="text-xs text-slate-400">{size}px</span>
         </div>
         <input

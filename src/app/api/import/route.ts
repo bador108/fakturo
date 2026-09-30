@@ -8,6 +8,7 @@ import { nameKey } from '@/lib/import/parse-utils'
 import { sanitizeInvoice, sanitizeParty } from '@/lib/import/sanitize'
 import type { ImportInvoice, ImportParty, ImportResult, ImportSender } from '@/lib/import/types'
 import type { VatRate } from '@/types'
+import { apiT } from '@/lib/apiLocale'
 
 export const maxDuration = 60
 
@@ -144,13 +145,14 @@ async function importInvoices(db: Db, userId: string, raw: unknown[], defaultSta
 // Převod dat z jiné fakturační aplikace. Importované faktury se nepočítají do měsíčního limitu Free plánu
 // (jde o historii), klienti ano.
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   await ensureUser(userId)
 
   const body = await req.json().catch(() => null) as { kind?: string; items?: unknown; status?: string } | null
-  if (!body || !Array.isArray(body.items)) return NextResponse.json({ error: 'Chybí data k importu' }, { status: 400 })
-  if (body.items.length > MAX_BATCH) return NextResponse.json({ error: `Najednou jde poslat nejvýš ${MAX_BATCH} záznamů` }, { status: 400 })
+  if (!body || !Array.isArray(body.items)) return NextResponse.json({ error: t('importMissing') }, { status: 400 })
+  if (body.items.length > MAX_BATCH) return NextResponse.json({ error: t('tooManyRecords', { max: MAX_BATCH }) }, { status: 400 })
 
   const db = createServiceClient()
   const paidPlan = isPaid(await getUserPlan(userId))
@@ -169,9 +171,9 @@ export async function POST(req: Request) {
       }
       return NextResponse.json(result)
     }
-    return NextResponse.json({ error: 'Neznámý typ importu' }, { status: 400 })
+    return NextResponse.json({ error: t('unknownImport') }, { status: 400 })
   } catch (e) {
     console.error('/api/import:', e)
-    return NextResponse.json({ error: 'Import se nepodařilo uložit' }, { status: 500 })
+    return NextResponse.json({ error: t('importFailed') }, { status: 500 })
   }
 }

@@ -1,0 +1,88 @@
+import type { Metadata } from 'next'
+import { useTranslations } from 'next-intl'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { Zap, Scissors, Globe2, Lock } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
+import { alternates } from '@/i18n/seo'
+import type { Locale } from '@/lib/countries'
+
+export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'aboutPage' })
+  return { alternates: alternates(locale, '/o-nas'), title: t('metaTitle'), description: t('metaDescription') }
+}
+
+const C = {
+  bg: '#ffffff', bgSoft: '#fafafa',
+  fg: '#0c0c0e', fg2: '#1f1f23',
+  muted: '#6b7280',
+  border: '#ececef',
+  primary: '#15803d', primarySoft: '#dcfce7',
+  green: '#16a34a', greenSoft: '#dcfce7',
+}
+const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
+const disp = { letterSpacing: -2, fontWeight: 600 }
+
+const ICONS = [Zap, Scissors, Globe2, Lock]
+
+export default function ONasPage({ params: { locale } }: { params: { locale: Locale } }) {
+  setRequestLocale(locale)
+  return <Content />
+}
+
+function Content() {
+  const t = useTranslations('aboutPage')
+  const principles = t.raw('principles') as { title: string; text: string }[]
+  return (
+    <div style={{ background: C.bg, color: C.fg }}>
+      {/* Hero */}
+      <section style={{ ...cont, padding: '96px 32px 80px' }}>
+        <div style={{ maxWidth: 760 }}>
+          <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>{t('kicker')}</div>
+          <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 0 28px' }}>
+            {t('title')}
+          </h1>
+          <p style={{ fontSize: 19, lineHeight: 1.65, color: C.muted, margin: '0 0 20px', maxWidth: 620 }}>
+            {t('textA')}
+          </p>
+          <p style={{ fontSize: 17, lineHeight: 1.65, color: C.muted, margin: 0, maxWidth: 620 }}>
+            {t('textB')}
+          </p>
+        </div>
+      </section>
+
+      {/* Principles */}
+      <section style={{ ...cont, padding: '96px 32px' }}>
+        <div style={{ textAlign: 'center', marginBottom: 56 }}>
+          <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('valuesKicker')}</div>
+          <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', margin: 0, letterSpacing: -1.5 }}>{t('valuesTitle')}</h2>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
+          {principles.map((p, i) => {
+            const Icon = ICONS[i % ICONS.length]
+            return (
+              <div key={p.title} style={{ padding: 32, borderRadius: 16, border: `1px solid ${C.border}`, background: C.bg }}>
+                <div style={{ marginBottom: 16 }}><Icon size={24} color={C.fg} /></div>
+                <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px', letterSpacing: -0.3 }}>{p.title}</h3>
+                <p style={{ fontSize: 15, color: C.muted, margin: 0, lineHeight: 1.65 }}>{p.text}</p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section style={{ ...cont, padding: '96px 32px', textAlign: 'center' }}>
+        <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('contactTitle')}</h2>
+        <p style={{ fontSize: 16, color: C.muted, margin: '0 0 32px', lineHeight: 1.6 }}>
+          {t('contactText')}
+        </p>
+        <Link href="/kontakt" className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{
+          background: C.primary, color: C.bg, padding: '13px 26px', borderRadius: 10,
+          fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-block',
+        }}>
+          {t('contactCta')}
+        </Link>
+      </section>
+    </div>
+  )
+}

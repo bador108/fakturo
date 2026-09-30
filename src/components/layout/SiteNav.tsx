@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
+import { Link, usePathname } from '@/i18n/navigation'
 import { useSignedIn } from '@/lib/useSignedIn'
+import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -22,13 +23,18 @@ const C = {
 }
 
 const NAV_LINKS = [
-  { id: 'funkce', href: '/#funkce', label: 'Funkce' },
-  { id: 'srovnani', href: '/#srovnani', label: 'Srovnání' },
-  { id: 'cenik', href: '/#cenik', label: 'Ceník' },
-  { id: 'faq', href: '/#faq', label: 'FAQ' },
-]
+  { id: 'funkce', href: '/#funkce', label: 'features' },
+  { id: 'srovnani', href: '/#srovnani', label: 'compare' },
+  { id: 'cenik', href: '/#cenik', label: 'pricing' },
+  { id: 'faq', href: '/#faq', label: 'faq' },
+] as const
 
 export function SiteNav() {
+  const t = useTranslations('nav')
+  const tc = useTranslations('common')
+  const locale = useLocale()
+  // Srovnání s českými konkurenty je jen v české verzi webu.
+  const links = NAV_LINKS.filter(l => l.id !== 'srovnani' || locale === 'cs')
   const pathname = usePathname()
   const isSignedIn = useSignedIn()
   const [scrolled, setScrolled] = useState(false)
@@ -46,7 +52,7 @@ export function SiteNav() {
   // observer nenajde nic a active zůstane null, což je v pořádku.
   useEffect(() => {
     if (pathname !== '/') { setActive(null); return }
-    const els = NAV_LINKS.map(l => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el)
+    const els = links.map(l => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el)
     if (!els.length) return
     const observer = new IntersectionObserver(
       entries => {
@@ -57,6 +63,7 @@ export function SiteNav() {
     )
     els.forEach(el => observer.observe(el))
     return () => observer.disconnect()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
   useEffect(() => { setOpen(false) }, [pathname])
@@ -72,13 +79,13 @@ export function SiteNav() {
           padding: '6px 6px 6px 16px',
         }}
       >
-        <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label="Fakturo — domů">
+        <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label={tc('homeAria')}>
           <Image src="/logo.png" alt="Fakturo" width={130} height={26} className="hidden h-6 w-auto min-[420px]:block" />
           <Image src="/icon.png" alt="Fakturo" width={28} height={28} className="h-7 w-7 min-[420px]:hidden" />
         </Link>
 
         <div className="hidden items-center gap-0.5 rounded-full p-1 lg:flex" style={{ background: C.pill }}>
-          {NAV_LINKS.map(l => {
+          {links.map(l => {
             const isActive = active === l.id
             return (
               <Link
@@ -87,32 +94,33 @@ export function SiteNav() {
                 className="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150"
                 style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
               >
-                {l.label}
+                {t(l.label)}
               </Link>
             )
           })}
         </div>
 
         <div className="flex items-center gap-1.5">
+          <CountrySwitcher className="hidden sm:block" />
           {isSignedIn ? (
             <Link
               href="/dashboard"
               className="hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
               style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
             >
-              Dashboard →
+              {t('dashboard')} →
             </Link>
           ) : (
             <>
               <Link href="/sign-in" className="hidden px-3 py-2 text-sm font-medium transition-colors duration-150 lg:inline-block" style={{ color: C.muted }}>
-                Přihlásit se
+                {t('signIn')}
               </Link>
               <Link
                 href="/sign-up"
                 className="hidden items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
                 style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
               >
-                Začít zdarma <span aria-hidden>→</span>
+                {t('signUp')} <span aria-hidden>→</span>
               </Link>
             </>
           )}
@@ -120,7 +128,7 @@ export function SiteNav() {
             type="button"
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
-            aria-label={open ? 'Zavřít menu' : 'Otevřít menu'}
+            aria-label={open ? tc('closeMenu') : tc('openMenu')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-150 md:hidden"
             style={{ background: C.pill, color: C.ink }}
           >
@@ -131,7 +139,7 @@ export function SiteNav() {
 
       {open && (
         <div className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-2xl border md:hidden" style={{ background: C.chip, borderColor: C.border }}>
-          {NAV_LINKS.map(l => (
+          {links.map(l => (
             <Link
               key={l.id}
               href={l.href}
@@ -139,21 +147,24 @@ export function SiteNav() {
               className="flex h-11 items-center px-5 text-sm font-medium"
               style={{ color: C.ink, borderBottom: `1px solid ${C.border}` }}
             >
-              {l.label}
+              {t(l.label)}
             </Link>
           ))}
+          <div className="flex items-center justify-between px-3 pt-2 sm:hidden" style={{ borderBottom: `1px solid ${C.border}` }}>
+            <CountrySwitcher />
+          </div>
           <div className="flex flex-col gap-2 p-3">
             {isSignedIn ? (
               <Link href="/dashboard" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                Dashboard →
+                {t('dashboard')} →
               </Link>
             ) : (
               <>
                 <Link href="/sign-in" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-medium" style={{ color: C.muted, background: C.pill }}>
-                  Přihlásit se
+                  {t('signIn')}
                 </Link>
                 <Link href="/sign-up" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                  Začít zdarma →
+                  {t('signUp')} →
                 </Link>
               </>
             )}

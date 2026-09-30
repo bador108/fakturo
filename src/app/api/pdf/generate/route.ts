@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
 import { calcTotals } from '@/lib/utils'
+import { renderPdfFromHtml } from '@/lib/pdfBrowser'
+import { prepareInvoiceDocument } from '@/lib/invoiceRender'
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { apiT, requestLocale } from '@/lib/apiLocale'
+import { getCountry } from '@/lib/countries'
+import type { InvoiceFormData } from '@/types'
 
 // Puppeteer/Chromium potřebuje víc než výchozích 10s, hlavně na cold startu
 export const maxDuration = 30
-import { renderInvoiceHtml } from '@/lib/invoiceHtml'
-import { renderPdfFromHtml } from '@/lib/pdfBrowser'
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
-import QRCode from 'qrcode'
-import type { InvoiceFormData } from '@/types'
 
 const RATE_LIMIT_MAX = 10
 const RATE_LIMIT_WINDOW_MIN = 60
@@ -16,24 +17,25 @@ const RATE_LIMIT_WINDOW_MIN = 60
 // limitem (PDF render přes Puppeteer je drahá operace — bez limitu snadný DoS vektor)
 // a základní validací vstupu, ať vadný request nespadne jako holý 500.
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const ip = getClientIp(req)
   const allowed = await checkRateLimit('pdf_generate_requests', ip, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MIN)
   if (!allowed) {
-    return NextResponse.json({ error: 'Příliš mnoho požadavků, zkuste to prosím za chvíli.' }, { status: 429 })
+    return NextResponse.json({ error: t('tooManyRequests') }, { status: 429 })
   }
 
   let form: InvoiceFormData
   try {
     form = await req.json() as InvoiceFormData
   } catch {
-    return NextResponse.json({ error: 'Neplatný požadavek' }, { status: 400 })
+    return NextResponse.json({ error: t('badRequest') }, { status: 400 })
   }
 
   if (!form?.sender_name || !form?.client_name || !Array.isArray(form.items) || form.items.length === 0) {
-    return NextResponse.json({ error: 'Chybí dodavatel, odběratel nebo položky faktury' }, { status: 400 })
+    return NextResponse.json({ error: t('invoiceIncomplete') }, { status: 400 })
   }
   if (form.items.length > 100) {
-    return NextResponse.json({ error: 'Příliš mnoho položek' }, { status: 400 })
+    return NextResponse.json({ error: t('tooManyItems') }, { status: 400 })
   }
 
   try {
@@ -77,6 +79,7 @@ export async function POST(req: Request) {
       total,
       notes: form.notes || null,
       accent_color: form.accent_color || null,
+      language: form.language ?? null,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -90,28 +93,21 @@ export async function POST(req: Request) {
       quantity: item.quantity,
       unit: item.unit,
       unit_price: item.unit_price,
-      vat_rate: item.vat_rate ?? 21,
+      vat_rate: item.vat_rate ?? getCountry(form.sender_country).vatRates[0],
       total: item.quantity * item.unit_price,
     }))
 
-    let qrCode: string | undefined
-    if (form.sender_iban) {
-      const iban = form.sender_iban.replace(/\s/g, '')
-      const qrPayload = `SPD*1.0*ACC:${iban}*AM:${total.toFixed(2)}*CC:${form.currency}*X-VS:${invoice.variable_symbol ?? ''}*MSG:Faktura ${form.invoice_number}`
-      qrCode = await QRCode.toDataURL(qrPayload, { width: 150, margin: 1 })
-    }
-
-    const html = renderInvoiceHtml({ invoice, items, qrCode })
+    const { html, fileName } = await prepareInvoiceDocument(invoice, items, requestLocale(req))
     const pdfBuffer = await renderPdfFromHtml(html)
 
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="faktura-${form.invoice_number}.pdf"`,
+        'Content-Disposition': `attachment; filename="${fileName}"`,
       },
     })
   } catch (e) {
     console.error('[POST /api/pdf/generate] Error:', e)
-    return NextResponse.json({ error: 'Nepodařilo se vygenerovat PDF' }, { status: 500 })
+    return NextResponse.json({ error: t('pdfFailed') }, { status: 500 })
   }
 }

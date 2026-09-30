@@ -29,7 +29,8 @@ export async function sendInBatches(
       body: JSON.stringify({ kind, items: items.slice(i, i + BATCH), status }),
     })
     const data = await res.json().catch(() => null)
-    if (!res.ok) throw new Error(data?.error ?? 'Import se nepodařilo dokončit')
+    // Bez hlášky z API ukáže volající obecnou chybu v jazyce stránky
+    if (!res.ok) throw new Error(data?.error ?? '')
     total = addResults(total, data as ImportResult)
     onProgress(Math.min(items.length, i + BATCH))
   }

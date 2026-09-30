@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
 import { Reorder, useDragControls } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { GripVertical, Minus, Plus, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -28,6 +29,7 @@ interface Props {
 // Úprava přehledu na telefonu po vzoru Apple Health / iOS widgetů: místo přetahování karet
 // v mřížce jeden seznam, pořadí se mění úchytem, přidává a odebírá se klepnutím.
 export function MobileLayoutEditor({ active, available, colors, onReorder, onAdd, onRemove, onColorChange, onReset, onDone }: Props) {
+  const t = useTranslations('dashboard')
   const ids = active.map(w => w.id)
 
   function move(id: string, dir: -1 | 1) {
@@ -42,13 +44,13 @@ export function MobileLayoutEditor({ active, available, colors, onReorder, onAdd
   return (
     <div className="pb-28">
       <p className="mb-5 px-1 text-sm leading-relaxed text-slate-500">
-        Pořadí změníš přetažením za úchyt vpravo. Rozložení na počítači zůstane, jak je.
+        {t('mobileHint')}
       </p>
 
-      <SectionLabel count={active.length}>Na přehledu</SectionLabel>
+      <SectionLabel count={active.length}>{t('onDashboard')}</SectionLabel>
       {active.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-400">
-          Přehled je prázdný, přidej si něco níže
+          {t('emptyDashboard')}
         </p>
       ) : (
         <Reorder.Group axis="y" values={ids} onReorder={onReorder} className="divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-white shadow-sm">
@@ -67,7 +69,7 @@ export function MobileLayoutEditor({ active, available, colors, onReorder, onAdd
 
       {available.length > 0 && (
         <div className="mt-8">
-          <SectionLabel>Přidat na přehled</SectionLabel>
+          <SectionLabel>{t('addToDashboard')}</SectionLabel>
           <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
             {available.map(w => {
               const Icon = w.icon
@@ -90,7 +92,7 @@ export function MobileLayoutEditor({ active, available, colors, onReorder, onAdd
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-100 bg-white/95 px-4 pt-3 backdrop-blur pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <button type="button" onClick={onDone} className="h-12 w-full rounded-2xl bg-brand text-[15px] font-semibold text-white transition-transform active:scale-[0.98]">
-          Hotovo
+          {t('done')}
         </button>
       </div>
     </div>
@@ -104,6 +106,7 @@ function ActiveRow({ widget, color, onMove, onRemove, onColorChange }: {
   onRemove: () => void
   onColorChange: (color: string) => void
 }) {
+  const t = useTranslations('dashboard')
   const controls = useDragControls()
   const handle = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
@@ -130,14 +133,14 @@ function ActiveRow({ widget, color, onMove, onRemove, onColorChange }: {
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className={cn('relative flex items-center gap-1 bg-white py-1.5 pl-2 pr-1 first:rounded-t-2xl last:rounded-b-2xl', dragging && 'rounded-2xl')}
     >
-      <button type="button" onClick={onRemove} aria-label={`Odebrat ${widget.title}`} className="group grid h-11 w-11 shrink-0 place-items-center">
+      <button type="button" onClick={onRemove} aria-label={t('removeNamed', { name: widget.title })} className="group grid h-11 w-11 shrink-0 place-items-center">
         <span className="grid h-6 w-6 place-items-center rounded-full border border-slate-200 text-slate-500 transition group-active:scale-90 group-active:border-red-200 group-active:bg-red-50 group-active:text-red-600">
           <Minus className="h-3.5 w-3.5" strokeWidth={2.5} />
         </span>
       </button>
       <WidgetLabel icon={<Icon className="h-4 w-4" />} tint={widget.colorizable ? color : undefined} title={widget.title} desc={widget.desc} />
       {widget.colorizable && (
-        <label className="relative grid h-11 w-10 shrink-0 cursor-pointer place-items-center" aria-label={`Barva widgetu ${widget.title}`}>
+        <label className="relative grid h-11 w-10 shrink-0 cursor-pointer place-items-center" aria-label={t('colorNamed', { name: widget.title })}>
           <span className="h-5 w-5 rounded-full ring-1 ring-black/10 ring-offset-2" style={{ backgroundColor: color ?? '#16a34a' }} />
           <input type="color" value={color ?? '#16a34a'} onChange={e => onColorChange(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
         </label>
@@ -145,7 +148,7 @@ function ActiveRow({ widget, color, onMove, onRemove, onColorChange }: {
       <button
         ref={handle}
         type="button"
-        aria-label={`Přesunout ${widget.title}, šipkami nahoru a dolů`}
+        aria-label={t('moveNamed', { name: widget.title })}
         onPointerDown={e => controls.start(e)}
         onKeyDown={onKeyDown}
         className="grid h-11 w-11 shrink-0 cursor-grab touch-none place-items-center text-slate-300 transition-colors active:cursor-grabbing active:text-slate-600"
@@ -179,6 +182,7 @@ function SectionLabel({ children, count }: { children: ReactNode; count?: number
 
 // Výchozí rozložení přepíše i počítač, proto dvě klepnutí.
 function ResetButton({ onReset }: { onReset: () => void }) {
+  const t = useTranslations('dashboard')
   const [armed, setArmed] = useState(false)
   useEffect(() => {
     if (!armed) return
@@ -193,7 +197,7 @@ function ResetButton({ onReset }: { onReset: () => void }) {
       className={cn('mx-auto mt-6 flex h-11 items-center gap-2 px-4 text-sm transition-colors', armed ? 'font-medium text-red-600' : 'text-slate-400')}
     >
       <RotateCcw className="h-3.5 w-3.5" />
-      {armed ? 'Klepni znovu, obnoví se i počítač' : 'Obnovit výchozí rozložení'}
+      {armed ? t('resetArmed') : t('resetLayout')}
     </button>
   )
 }

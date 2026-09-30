@@ -2,6 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getUserPlan, isPaid } from '@/lib/plan'
+import { apiT } from '@/lib/apiLocale'
 
 type Row = (string | number | boolean | null | undefined)[]
 
@@ -23,6 +24,7 @@ const num = (n: unknown) => (n === null || n === undefined ? '' : String(Number(
 // Export vlastních dat uživatele (právo na přenositelnost). Faktury a klienti jsou v každém plánu,
 // výdaje jsou součástí placených plánů stejně jako jejich evidence.
 export async function GET(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -34,26 +36,26 @@ export async function GET(req: Request) {
   if (type === 'invoices') {
     const { data } = await db.from('invoices').select('*').eq('user_id', userId).order('issue_date', { ascending: false })
     body = toCsv(
-      ['Číslo', 'Typ', 'Stav', 'Datum vystavení', 'DUZP', 'Splatnost', 'Odběratel', 'IČO odběratele', 'DIČ odběratele', 'E-mail odběratele', 'Měna', 'Základ', 'DPH', 'Celkem', 'Variabilní symbol'],
+      t.raw('csvInvoices') as string[],
       (data ?? []).map(i => [i.invoice_number, i.invoice_type, i.status, i.issue_date, i.duzp, i.due_date, i.client_name, i.client_ico, i.client_dic, i.client_email, i.currency, num(i.subtotal), num(i.vat_amount), num(i.total), i.variable_symbol]),
     )
   } else if (type === 'clients') {
     const { data } = await db.from('clients').select('*').eq('user_id', userId).order('name')
     body = toCsv(
-      ['Název', 'IČO', 'DIČ', 'E-mail', 'Telefon', 'Adresa', 'Město', 'PSČ', 'Země'],
+      t.raw('csvClients') as string[],
       (data ?? []).map(c => [c.name, c.ico, c.dic, c.email, c.phone, c.address, c.city, c.zip, c.country]),
     )
   } else if (type === 'expenses') {
     if (!isPaid(await getUserPlan(userId))) {
-      return NextResponse.json({ error: 'Evidence výdajů je součástí Start a Pro plánu.', code: 'START_REQUIRED' }, { status: 403 })
+      return NextResponse.json({ error: t('expensesPaid'), code: 'START_REQUIRED' }, { status: 403 })
     }
     const { data } = await db.from('expenses').select('*').eq('user_id', userId).order('date', { ascending: false })
     body = toCsv(
-      ['Datum', 'Dodavatel', 'Popis', 'Kategorie', 'Částka', 'Měna', 'Uplatnitelné DPH'],
-      (data ?? []).map(e => [e.date, e.vendor, e.description, e.category, num(e.amount), e.currency, e.vat_claimable ? 'ano' : 'ne']),
+      t.raw('csvExpenses') as string[],
+      (data ?? []).map(e => [e.date, e.vendor, e.description, e.category, num(e.amount), e.currency, e.vat_claimable ? t('yes') : t('no')]),
     )
   } else {
-    return NextResponse.json({ error: 'Neznámý typ exportu' }, { status: 400 })
+    return NextResponse.json({ error: t('unknownExport') }, { status: 400 })
   }
 
   return new NextResponse(body, {

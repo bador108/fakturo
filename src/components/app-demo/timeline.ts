@@ -1,19 +1,20 @@
+// Názvy a popisy stránek jsou v překladech appDemo.pages (ve stejném pořadí).
 // Scénář prohlídky desktopové appky (sekundy). Stejně jako v telefonu je všechno
 // čistá funkce času `t`, takže kurzor, obrazovky i menu vlevo jsou vždy v souladu.
 import { LayoutDashboard, FileText, Users, Receipt, RefreshCw, Bell, Import } from 'lucide-react'
 
-export { seg, easeOut, easeInOut, typed, czk } from '../phone-demo/timeline'
+export { seg, easeOut, easeInOut, typed } from '../phone-demo/timeline'
 
 export const LOOP = 36.5
 
 export const PAGES = [
-  { id: 'dashboard', from: 0, path: 'dashboard', icon: LayoutDashboard, title: 'Přehled na první pohled', desc: 'Příjmy, výdaje, zisk i to, co čeká na platbu. Graf za rok a výdaje podle kategorií.' },
-  { id: 'invoices', from: 5.2, path: 'invoices', icon: FileText, title: 'Všechny faktury', desc: 'Jedním klikem vidíš, co je zaplacené, odeslané nebo po splatnosti.' },
-  { id: 'clients', from: 10.4, path: 'clients', icon: Users, title: 'Adresář klientů', desc: 'Firmu najdeš podle názvu, IČO i e‑mailu. Údaje doplní ARES.' },
-  { id: 'expenses', from: 15.0, path: 'expenses', icon: Receipt, title: 'Výdaje bez přepisování', desc: 'Napíšeš jednu větu z účtenky a Fakturo doplní dodavatele, částku i kategorii.' },
-  { id: 'recurring', from: 21.2, path: 'recurring', icon: RefreshCw, title: 'Opakující se faktury', desc: 'Měsíční paušál nebo roční licence se vystaví a odešlou samy podle plánu.' },
-  { id: 'reminders', from: 25.6, path: 'settings', icon: Bell, title: 'Upomínky', desc: 'Vybereš tón a dny. Klient dostane slušnou upomínku e‑mailem, ty nepíšeš nic.' },
-  { id: 'import', from: 30.1, path: 'import', icon: Import, title: 'Převod dat', desc: 'Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraješ export a faktury i klienti se převedou samy.' },
+  { id: 'dashboard', from: 0, path: 'dashboard', icon: LayoutDashboard },
+  { id: 'invoices', from: 5.2, path: 'invoices', icon: FileText },
+  { id: 'clients', from: 10.4, path: 'clients', icon: Users },
+  { id: 'expenses', from: 15.0, path: 'expenses', icon: Receipt },
+  { id: 'recurring', from: 21.2, path: 'recurring', icon: RefreshCw },
+  { id: 'reminders', from: 25.6, path: 'settings', icon: Bell },
+  { id: 'import', from: 30.1, path: 'import', icon: Import },
 ] as const
 
 export type PageId = (typeof PAGES)[number]['id']

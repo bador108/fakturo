@@ -1,86 +1,73 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
 import { CheckCircle2, ArrowRight, Zap, Minus, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { PRICES, featuresFor } from '@/lib/pricing'
+import { Link, getPathname } from '@/i18n/navigation'
+import { PRICES, featureKeysFor, type Tier } from '@/lib/pricing'
+import { COUNTRIES, LOCALE_DEFAULT_COUNTRY, type Locale } from '@/lib/countries'
 
 interface Plan {
-  id: string
-  name: string
-  badge?: string
+  id: Tier
+  badge?: 'badgeStart' | 'badgePro'
   badgeColor?: string
   monthly: number
   annual: number
-  annualTotal: number
-  subtitle: string
-  description: string
   accentColor: string
   cardClass: string
   btnClass: string
   checkColor: string
-  features: Array<{ text: string; included: boolean }>
 }
 
 const plans: Plan[] = [
   {
     id: 'free',
-    name: 'Zdarma',
     monthly: PRICES.free.monthly,
     annual: PRICES.free.annual,
-    annualTotal: PRICES.free.annual * 12,
-    subtitle: 'Pro vyzkoušení bez závazků',
-    description: '5 faktur měsíčně a až 5 klientů. Stačí na pár zakázek nebo na vyzkoušení, jestli ti Fakturo sedne. Žádný časový limit.',
     accentColor: 'text-slate-900',
     cardClass: 'border border-slate-200 bg-white shadow-sm',
     btnClass: 'border-2 border-slate-200 text-slate-700 hover:border-brand-soft hover:text-brand',
     checkColor: 'text-slate-400',
-    features: featuresFor('free'),
   },
   {
     id: 'start',
-    name: 'Start',
-    badge: 'NEJOBLÍBENĚJŠÍ',
+    badge: 'badgeStart',
     badgeColor: 'bg-green-600',
     monthly: PRICES.start.monthly,
     annual: PRICES.start.annual,
-    annualTotal: PRICES.start.annual * 12,
-    subtitle: 'Pro aktivní freelancery',
-    description: 'Pro každýho, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi.',
     accentColor: 'text-green-600',
     cardClass: 'border-2 border-green-500 bg-gradient-to-b from-green-50 to-white shadow-xl shadow-green-100',
     btnClass: 'bg-green-600 text-white hover:bg-green-700 shadow-lg shadow-green-200',
     checkColor: 'text-green-600',
-    features: featuresFor('start'),
   },
   {
     id: 'pro',
-    name: 'Pro',
-    badge: 'VŠE V JEDNOM',
+    badge: 'badgePro',
     badgeColor: 'bg-yellow-500',
     monthly: PRICES.pro.monthly,
     annual: PRICES.pro.annual,
-    annualTotal: PRICES.pro.annual * 12,
-    subtitle: 'Pro profesionály a firmy',
-    description: 'Fakturace na autopilota. Pravidelné faktury se vystaví samy, upomínky klientům odejdou samy a účetní dostane export do Pohody — appka pracuje, ty fakturuješ.',
     accentColor: 'text-yellow-600',
     cardClass: 'border-2 border-yellow-400 bg-gradient-to-b from-yellow-50 to-white shadow-xl shadow-yellow-100',
     btnClass: 'bg-yellow-500 text-slate-900 hover:bg-yellow-400 shadow-lg shadow-yellow-200',
     checkColor: 'text-yellow-600',
-    features: featuresFor('pro'),
   },
 ]
 
 // anchorId: na hlavní stránce už má id="pricing" obalující sekce, takže se tady nesmí opakovat.
 export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | null } = {}) {
+  const t = useTranslations('plans')
+  const locale = useLocale() as Locale
+  const formatLocale = COUNTRIES[LOCALE_DEFAULT_COUNTRY[locale]].formatLocale
+  // Předplatné se platí v Kč; mimo češtinu to říkáme rovnou u ceny.
+  const czk = (n: number) => locale === 'cs' ? `${n.toLocaleString('cs-CZ')}` : new Intl.NumberFormat(formatLocale).format(n)
   const [annual, setAnnual] = useState(false)
   const [loading, setLoading] = useState<string | null>(null)
   function handleUpgrade(plan: 'start' | 'pro') {
     const billing = annual ? 'annual' : 'monthly'
     setLoading(plan)
     // Always go through /checkout — it handles auth + Stripe redirect
-    window.location.href = `/checkout?plan=${plan}&billing=${billing}`
+    window.location.href = `${getPathname({ href: '/checkout', locale })}?plan=${plan}&billing=${billing}`
   }
 
   return (
@@ -97,7 +84,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 !annual ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
               )}
             >
-              Měsíčně
+              {t('monthly')}
             </button>
             <button
               onClick={() => setAnnual(true)}
@@ -106,9 +93,9 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 annual ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
               )}
             >
-              Ročně
+              {t('annually')}
               <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">
-                ušetři až 20 %
+                {t('annualSave')}
               </span>
             </button>
           </div>
@@ -119,6 +106,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
           {plans.map(plan => {
             const price = annual ? plan.annual : plan.monthly
             const saving = plan.monthly > 0 ? (plan.monthly - plan.annual) * 12 : 0
+            const name = t(`${plan.id}.name`)
 
             return (
               <div
@@ -131,45 +119,45 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     plan.badgeColor,
                   )}>
                     <Zap className="h-2.5 w-2.5" />
-                    {plan.badge}
+                    {t(plan.badge)}
                   </div>
                 )}
 
                 {/* Price */}
                 <div className="mb-5">
                   <p className={cn('text-xs font-bold uppercase tracking-widest mb-3', plan.accentColor)}>
-                    {plan.name}
+                    {name}
                   </p>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-bold text-slate-900 tabular-nums">{price}</span>
-                    <span className="text-lg font-bold text-slate-900 mb-0.5">Kč</span>
-                    <span className="text-slate-400 mb-0.5 text-sm">/měs.</span>
+                    <span className="text-4xl font-bold text-slate-900 tabular-nums">{czk(price)}</span>
+                    <span className="text-lg font-bold text-slate-900 mb-0.5">{t('currency')}</span>
+                    <span className="text-slate-400 mb-0.5 text-sm">{t('perMonth')}</span>
                   </div>
                   {plan.id === 'free' ? (
-                    <p className="text-sm text-slate-400 mt-1.5">Navždy zdarma</p>
+                    <p className="text-sm text-slate-400 mt-1.5">{t('foreverFree')}</p>
                   ) : annual && saving > 0 ? (
                     <p className="text-sm text-slate-400 mt-1.5">
-                      {(price * 12).toLocaleString('cs-CZ')} Kč/rok ·{' '}
-                      <span className="text-emerald-600 font-medium">ušetříš {saving} Kč</span>
+                      {t('perYear', { amount: czk(price * 12) })} ·{' '}
+                      <span className="text-emerald-600 font-medium">{t('youSave', { amount: czk(saving) })}</span>
                     </p>
                   ) : (
                     <p className="text-sm text-slate-400 mt-1.5">
-                      {plan.subtitle}
+                      {t(`${plan.id}.subtitle`)}
                     </p>
                   )}
                 </div>
 
-                <p className="text-sm text-slate-500 leading-relaxed mb-6">{plan.description}</p>
+                <p className="text-sm text-slate-500 leading-relaxed mb-6">{t(`${plan.id}.description`)}</p>
 
                 {/* Features */}
                 <ul className="space-y-2 text-sm mb-7 flex-1">
-                  {plan.features.map(f => (
-                    <li key={f.text} className={cn('flex items-center gap-2', f.included ? 'text-slate-600' : 'text-slate-300')}>
+                  {featureKeysFor(plan.id, locale).map(f => (
+                    <li key={f.key} className={cn('flex items-center gap-2', f.included ? 'text-slate-600' : 'text-slate-300')}>
                       {f.included
                         ? <CheckCircle2 className={cn('h-4 w-4 shrink-0', plan.checkColor)} />
                         : <Minus className="h-4 w-4 shrink-0 text-slate-200" />
                       }
-                      {f.text}
+                      {t(`features.${f.key}` as 'features.invoices')}
                     </li>
                   ))}
                 </ul>
@@ -180,7 +168,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     href="/sign-up"
                     className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm', plan.btnClass)}
                   >
-                    Začít zdarma
+                    {t('startFree')}
                   </Link>
                 ) : (
                   <button
@@ -189,8 +177,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm w-full disabled:opacity-70', plan.btnClass)}
                   >
                     {loading === plan.id
-                      ? <><Loader2 className="h-4 w-4 animate-spin" /> Načítám...</>
-                      : <>{`Vybrat ${plan.name}`} <ArrowRight className="h-4 w-4" /></>
+                      ? <><Loader2 className="h-4 w-4 animate-spin" /> {t('loading')}</>
+                      : <>{t('choose', { plan: name })} <ArrowRight className="h-4 w-4" /></>
                     }
                   </button>
                 )}
@@ -200,9 +188,11 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
         </div>
 
         <p className="text-center text-sm text-slate-400 mt-8 max-w-xl mx-auto leading-relaxed">
-          Máš slevový kupon? Zadáš ho v platební bráně u měsíčního předplatného.
-          Předplatné vypneš jedním přepínačem v Nastavení, doběhne do konce zaplaceného období.
+          {t('footnote')}
         </p>
+        {locale !== 'cs' && (
+          <p className="text-center text-sm text-slate-400 mt-2 max-w-xl mx-auto leading-relaxed">{t('currencyNote')}</p>
+        )}
 
       </div>
     </section>

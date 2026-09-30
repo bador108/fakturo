@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
 import type { RecurringInvoice } from '@/types'
+import { apiT } from '@/lib/apiLocale'
 
 export async function GET() {
   const { userId } = await auth()
@@ -21,6 +22,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -29,7 +31,7 @@ export async function POST(req: Request) {
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single()
   if (!isPro(getEffectivePlan(user?.plan ?? 'free', user?.email))) {
-    return NextResponse.json({ error: 'Opakující se faktury jsou součástí Pro plánu.', code: 'PRO_REQUIRED' }, { status: 403 })
+    return NextResponse.json({ error: t('recurringPro'), code: 'PRO_REQUIRED' }, { status: 403 })
   }
 
   const { data, error } = await db

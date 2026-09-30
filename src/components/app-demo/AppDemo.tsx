@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { useLoopClock, usePageVisible } from '../demo/useLoopClock'
 import { APP, BrowserBar, DesktopSidebar, AccountBar } from './DesktopChrome'
@@ -45,6 +46,8 @@ function Page({ id, t }: { id: string; t: number }) {
 }
 
 export function AppDemo() {
+  const tr = useTranslations('appDemo')
+  const texts = tr.raw('pages') as { title: string; desc: string }[]
   const ref = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.7)
@@ -82,8 +85,8 @@ export function AppDemo() {
             <button key={p.id} onClick={() => select(i)} className={cn('relative w-full text-left flex items-start gap-3 px-4 py-3.5 rounded-xl transition-colors overflow-hidden', on ? 'bg-white ring-1 ring-slate-200 shadow-sm' : 'hover:bg-white/60')}>
               <span className={cn('h-8 w-8 rounded-lg flex items-center justify-center shrink-0', on ? 'bg-slate-900' : 'bg-slate-100')}><Icon className={cn('h-4 w-4', on ? 'text-white' : 'text-slate-400')} /></span>
               <span className="min-w-0">
-                <span className={cn('block text-sm font-semibold leading-tight mt-1.5', on ? 'text-slate-900' : 'text-slate-500')}>{p.title}</span>
-                {on && <span className="block text-xs text-slate-500 mt-1 leading-relaxed">{p.desc}</span>}
+                <span className={cn('block text-sm font-semibold leading-tight mt-1.5', on ? 'text-slate-900' : 'text-slate-500')}>{texts[i].title}</span>
+                {on && <span className="block text-xs text-slate-500 mt-1 leading-relaxed">{texts[i].desc}</span>}
               </span>
               {on && !reduced && <span className="absolute left-0 bottom-0 h-[2px] bg-slate-900" style={{ width: `${seg(t, [p.from, next]) * 100}%` }} />}
             </button>

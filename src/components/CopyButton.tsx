@@ -1,10 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Check, Copy } from 'lucide-react'
 
-export function CopyButton({ value, label = 'Kopírovat' }: { value: string; label?: string }) {
+// label / copiedLabel přepíšou texty (veřejná faktura je v jazyce dokladu)
+export function CopyButton({ value, label, copiedLabel }: { value: string; label?: string; copiedLabel?: string }) {
+  const t = useTranslations('common')
   const [copied, setCopied] = useState(false)
+  const text = label ?? t('copy')
 
   async function copy() {
     try {
@@ -20,11 +24,11 @@ export function CopyButton({ value, label = 'Kopírovat' }: { value: string; lab
     <button
       type="button"
       onClick={copy}
-      aria-label={`${label}: ${value}`}
+      aria-label={`${text}: ${value}`}
       className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? 'Zkopírováno' : label}
+      {copied ? copiedLabel ?? t('copied') : text}
     </button>
   )
 }

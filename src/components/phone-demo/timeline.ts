@@ -39,17 +39,12 @@ export function sceneAt(t: number): Scene {
   return 'dash-paid'
 }
 
-// kroky v popisku vedle telefonu
-export const STEPS = [
-  { from: 0, title: 'Přehled', text: 'Na jedné obrazovce vidíš, co je zaplacené a co ještě čeká.' },
-  { from: T.toForm, title: 'Nová faktura', text: 'Zadáš IČO, zbytek doplní ARES. Pak jen položka a cena.' },
-  { from: T.toList, title: 'Odesláno', text: 'Faktura s QR platbou odchází klientovi rovnou e‑mailem.' },
-  { from: T.paid, title: 'Zaplaceno', text: 'Nahraješ výpis z banky a Fakturo platby spáruje s fakturami. Přehled se hned přepočítá.' },
-] as const
+// začátky kroků v popisku vedle telefonu (texty jsou v překladech phoneDemo.steps)
+export const STEP_FROM = [0, T.toForm, T.toList, T.paid] as const
 
 export function stepAt(t: number): number {
   let i = 0
-  STEPS.forEach((s, j) => { if (t >= s.from) i = j })
+  STEP_FROM.forEach((from, j) => { if (t >= from) i = j })
   return i
 }
 
@@ -66,5 +61,3 @@ export function typed(text: string, t: number, range: readonly [number, number])
   return text.slice(0, Math.round(text.length * seg(t, range)))
 }
 
-const czkFmt = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', minimumFractionDigits: 2 })
-export const czk = (n: number) => czkFmt.format(n)

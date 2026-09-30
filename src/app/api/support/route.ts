@@ -2,17 +2,19 @@ import { auth, currentUser } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { notifyOwner } from '@/lib/notifyOwner'
+import { apiT } from '@/lib/apiLocale'
 
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { subject, message, type } = await req.json()
   if (!subject || !message || typeof subject !== 'string' || typeof message !== 'string') {
-    return NextResponse.json({ error: 'Chybí předmět nebo zpráva' }, { status: 400 })
+    return NextResponse.json({ error: t('supportMissing') }, { status: 400 })
   }
   if (subject.length > 200 || message.length > 5000) {
-    return NextResponse.json({ error: 'Text je příliš dlouhý.' }, { status: 400 })
+    return NextResponse.json({ error: t('contactTooLong') }, { status: 400 })
   }
 
   const user = await currentUser()
@@ -36,7 +38,7 @@ export async function POST(req: Request) {
 
   if (error) {
     console.error('/api/support: insert error:', error)
-    return NextResponse.json({ error: 'Nepodařilo se odeslat zprávu' }, { status: 500 })
+    return NextResponse.json({ error: t('contactFailed') }, { status: 500 })
   }
 
   await notifyOwner(`${typeLabel}: ${subject}`, userEmail ?? userId, message)

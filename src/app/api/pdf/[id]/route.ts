@@ -1,15 +1,15 @@
 import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
-import { renderInvoiceHtml } from '@/lib/invoiceHtml'
 import { renderPdfFromHtml } from '@/lib/pdfBrowser'
-import { buildQrPayload } from '@/lib/invoiceQr'
-import QRCode from 'qrcode'
+import { prepareInvoiceDocument } from '@/lib/invoiceRender'
+import { getUserRegion } from '@/lib/userCountry'
+import { apiT } from '@/lib/apiLocale'
 
 // Puppeteer/Chromium potřebuje víc času než výchozích 10s, hlavně na cold startu
 export const maxDuration = 30
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, { params }: { params: { id: string } }) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -23,26 +23,20 @@ export async function GET(_req: Request, { params }: { params: { id: string } })
 
   if (error || !invoice) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-  const items = invoice.invoice_items ?? []
-
-  let qrCode: string | undefined
-  const qrPayload = buildQrPayload(invoice)
-  if (qrPayload) {
-    qrCode = await QRCode.toDataURL(qrPayload, { width: 150, margin: 1 })
-  }
-
   try {
-    const html = renderInvoiceHtml({ invoice, items, qrCode })
+    const { locale } = await getUserRegion(userId)
+    const { html, fileName } = await prepareInvoiceDocument(invoice, invoice.invoice_items ?? [], locale)
     const pdfBuffer = await renderPdfFromHtml(html)
 
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="faktura-${invoice.invoice_number}.pdf"`,
+        'Content-Disposition': `attachment; filename="${fileName}"`,
       },
     })
   } catch (e) {
     console.error('[GET /api/pdf/[id]] Error:', e)
-    return NextResponse.json({ error: 'Nepodařilo se vygenerovat PDF' }, { status: 500 })
+    const t = await apiT(req)
+    return NextResponse.json({ error: t('pdfFailed') }, { status: 500 })
   }
 }

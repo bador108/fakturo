@@ -4,6 +4,9 @@ import { createServiceClient } from '@/lib/supabase'
 import { FREE_TIER_LIMIT, getEffectivePlan } from '@/lib/stripe'
 import { isPaid } from '@/lib/plan'
 import { generateInvoiceNumber } from '@/lib/utils'
+import { regionForNewUser } from '@/lib/ensureUser'
+import { getUserRegion } from '@/lib/userCountry'
+import { apiT } from '@/lib/apiLocale'
 import type { InvoiceFormData } from '@/types'
 
 async function ensureUser(userId: string, db: ReturnType<typeof createServiceClient>) {
@@ -12,11 +15,14 @@ async function ensureUser(userId: string, db: ReturnType<typeof createServiceCli
 
   // Auto-create user if missing
   const clerkUser = await currentUser()
-  const { data: created, error: createErr } = await db.from('users').insert({
+  const row = {
     id: userId,
     email: clerkUser?.emailAddresses[0]?.emailAddress ?? '',
     full_name: [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(' ') || null,
-  }).select().single()
+  }
+  let { data: created, error: createErr } = await db.from('users').insert({ ...row, ...regionForNewUser() }).select().single()
+  // Databáze bez sloupců country/locale (před migrací 13)
+  if (createErr && /country|locale/.test(createErr.message)) ({ data: created, error: createErr } = await db.from('users').insert(row).select().single())
 
   if (createErr) console.error('User create error:', createErr.message, createErr.code)
   return created
@@ -49,10 +55,11 @@ export async function POST(req: Request) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
+  const t = await apiT(req)
   const db = createServiceClient()
   const user = await ensureUser(userId, db)
 
-  if (!user) return NextResponse.json({ error: 'Nepodařilo se vytvořit uživatele. Zkontroluj SUPABASE_SERVICE_ROLE_KEY ve Vercelu.' }, { status: 500 })
+  if (!user) return NextResponse.json({ error: t('userCreateFailed') }, { status: 500 })
 
   // Reset counter if new month
   const lastReset = new Date(user.invoice_count_reset_at)
@@ -65,7 +72,7 @@ export async function POST(req: Request) {
 
   if (getEffectivePlan(user.plan, user.email) === 'free' && count >= FREE_TIER_LIMIT) {
     return NextResponse.json(
-      { error: `Dosáhli jste limitu ${FREE_TIER_LIMIT} faktur/měsíc (Free plán). Upgradujte na Start nebo Pro.`, code: 'LIMIT_REACHED' },
+      { error: t('limitReached', { limit: FREE_TIER_LIMIT }), code: 'LIMIT_REACHED' },
       { status: 403 }
     )
   }
@@ -77,14 +84,18 @@ export async function POST(req: Request) {
   const effectivePlan = getEffectivePlan(user.plan, user.email)
 
   if (body.invoice_type === 'nabidka' && !isPaid(effectivePlan)) {
-    return NextResponse.json({ error: 'Cenové nabídky jsou součástí Start a Pro plánu.', code: 'START_REQUIRED' }, { status: 403 })
+    return NextResponse.json({ error: t('quotesPaid'), code: 'START_REQUIRED' }, { status: 403 })
   }
 
-  if (body.currency && body.currency !== 'CZK' && !isPaid(effectivePlan)) {
-    return NextResponse.json({ error: 'Fakturace v cizí měně je součástí Start a Pro plánu.', code: 'START_REQUIRED' }, { status: 403 })
+  // Cizí měna = jiná než domácí měna země uživatele (CZK v Česku, USD v USA…)
+  const { country } = await getUserRegion(userId)
+  if (body.currency && body.currency !== country.currency && !isPaid(effectivePlan)) {
+    return NextResponse.json({ error: t('foreignCurrencyPaid'), code: 'START_REQUIRED' }, { status: 403 })
   }
 
   const { items, ...invoiceData } = body
+  // Jazyk dokladu jen když je vybraný (sloupec přidává migrace 13)
+  if (!invoiceData.language) delete invoiceData.language
 
   // invoice_number přišel z čísla spočítaného při načtení stránky — pokud mezitím
   // vznikla jiná faktura se stejným číslem (dvojklik, dvě otevřené záložky, souběh
@@ -118,12 +129,12 @@ export async function POST(req: Request) {
   if (invErr) {
     const isDuplicate = invErr.code === '23505'
     return NextResponse.json(
-      { error: isDuplicate ? 'Toto číslo faktury už používáte.' : invErr.message, code: isDuplicate ? 'DUPLICATE_NUMBER' : undefined },
+      { error: isDuplicate ? t('duplicateNumber') : invErr.message, code: isDuplicate ? 'DUPLICATE_NUMBER' : undefined },
       { status: isDuplicate ? 409 : 500 }
     )
   }
 
-  if (!invoice) return NextResponse.json({ error: 'Fakturu se nepodařilo uložit.' }, { status: 500 })
+  if (!invoice) return NextResponse.json({ error: t('saveFailed') }, { status: 500 })
 
   if (items?.length) {
     const rows = items.map((item, i) => ({
@@ -133,7 +144,7 @@ export async function POST(req: Request) {
       quantity: item.quantity,
       unit: item.unit,
       unit_price: item.unit_price,
-      vat_rate: item.vat_rate ?? 21,
+      vat_rate: item.vat_rate ?? country.vatRates[0],
     }))
     const { error: itemsErr } = await db.from('invoice_items').insert(rows)
     if (itemsErr) return NextResponse.json({ error: itemsErr.message }, { status: 500 })

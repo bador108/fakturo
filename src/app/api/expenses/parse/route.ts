@@ -2,6 +2,7 @@ import { auth } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
 import type { Currency } from '@/types';
 import { guessCategory } from '@/lib/expenseCategory';
+import { apiT } from '@/lib/apiLocale'
 
 const MONTHS_CZ: Record<string, number> = {
   leden: 1, ledna: 1, únor: 2, února: 2, unor: 2, unora: 2,
@@ -93,13 +94,14 @@ function guessVendor(text: string, amountRaw: string | null): string {
 }
 
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   try {
     const { text } = await req.json();
     if (!text || typeof text !== 'string' || !text.trim()) {
-      return NextResponse.json({ error: 'Prázdný text' }, { status: 400 });
+      return NextResponse.json({ error: t('emptyText') }, { status: 400 });
     }
 
     const trimmed = text.trim();
@@ -111,6 +113,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ amount: amountMatch?.value ?? null, currency, date, category, vendor, description: trimmed });
   } catch {
-    return NextResponse.json({ error: 'Nepodařilo se zpracovat text' }, { status: 400 });
+    return NextResponse.json({ error: t('parseFailed') }, { status: 400 });
   }
 }

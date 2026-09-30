@@ -1,21 +1,23 @@
 import { NextResponse } from 'next/server'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
+import { apiT } from '@/lib/apiLocale'
 
 const RATE_LIMIT_MAX = 30
 const RATE_LIMIT_WINDOW_MIN = 60
 
 export async function GET(req: Request) {
+  const t = await apiT(req)
   const ip = getClientIp(req)
   const allowed = await checkRateLimit('ares_lookup_requests', ip, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MIN)
   if (!allowed) {
-    return NextResponse.json({ error: 'Příliš mnoho požadavků, zkuste to prosím za chvíli.' }, { status: 429 })
+    return NextResponse.json({ error: t('tooManyRequests') }, { status: 429 })
   }
 
   const { searchParams } = new URL(req.url)
   const ico = searchParams.get('ico')?.replace(/\s/g, '')
 
   if (!ico || !/^\d{6,8}$/.test(ico)) {
-    return NextResponse.json({ error: 'Neplatné IČO' }, { status: 400 })
+    return NextResponse.json({ error: t('invalidCompanyId') }, { status: 400 })
   }
 
   const res = await fetch(

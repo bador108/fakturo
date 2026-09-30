@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 // Boční navigace po sekcích nastavení na širokých monitorech. Zvýrazní sekci, která je právě vidět.
-export function SettingsNav({ items }: { items: { id: string; label: string }[] }) {
+export function SettingsNav({ items, ariaLabel }: { items: { id: string; label: string }[]; ariaLabel: string }) {
   const [active, setActive] = useState(items[0]?.id)
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export function SettingsNav({ items }: { items: { id: string; label: string }[] 
   }, [items])
 
   return (
-    <nav aria-label="Sekce nastavení" className="sticky top-6 hidden self-start 2xl:block">
+    <nav aria-label={ariaLabel} className="sticky top-6 hidden self-start 2xl:block">
       <ul className="space-y-0.5 border-l border-slate-200">
         {items.map(item => (
           <li key={item.id}>

@@ -1,3 +1,15 @@
+import path from 'node:path'
+
+// Totéž, co dělá plugin next-intl pro webpack (alias na src/i18n/request.ts). Plugin sám nepoužíváme:
+// natahuje @swc/core kvůli extrakci zpráv, kterou nepotřebujeme, a zbytečně prodlužuje build.
+const withNextIntl = config => ({
+  ...config,
+  webpack(webpackConfig, options) {
+    webpackConfig.resolve.alias['next-intl/config'] = path.resolve('./src/i18n/request.ts')
+    return typeof config.webpack === 'function' ? config.webpack(webpackConfig, options) : webpackConfig
+  },
+})
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -43,4 +55,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

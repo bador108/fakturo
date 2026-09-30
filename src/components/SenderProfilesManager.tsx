@@ -1,9 +1,14 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useMemo } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, Check, ChevronDown, ChevronUp, Upload, Loader2, X, Crown } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { useAppCountry } from '@/components/i18n/AppCountry'
+import { useInvoiceCountry } from '@/components/invoice/useInvoiceCountry'
+import { COUNTRY_CODES } from '@/lib/countries'
 import { Button } from '@/components/ui/button'
 import type { SenderProfile } from '@/types'
 
@@ -31,6 +36,10 @@ function ProfileForm({
   canBrand: boolean
   isPro: boolean
 }) {
+  const t = useTranslations('senderProfiles')
+  const tf = useTranslations('invoiceForm')
+  const locale = useLocale()
+  const home = useAppCountry()
   const [open, setOpen] = useState(defaultOpen)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -42,7 +51,7 @@ function ProfileForm({
     address: profile?.address ?? '',
     city: profile?.city ?? '',
     zip: profile?.zip ?? '',
-    country: profile?.country ?? 'CZ',
+    country: profile?.country ?? home.code,
     ico: profile?.ico ?? '',
     dic: profile?.dic ?? '',
     bank_account: profile?.bank_account ?? '',
@@ -59,6 +68,13 @@ function ProfileForm({
     setForm(f => ({ ...f, [key]: val }))
   }
 
+  // Označení IČO/DIČ podle země profilu
+  const { senderIds, regionName } = useInvoiceCountry(form.country, form.country)
+  const countries = useMemo(
+    () => [...COUNTRY_CODES].sort((a, b) => regionName(a).localeCompare(regionName(b), locale)),
+    [regionName, locale],
+  )
+
   async function uploadLogo(file: File) {
     setUploadingLogo(true)
     setLogoError('')
@@ -67,10 +83,10 @@ function ProfileForm({
       fd.append('file', file)
       const res = await fetch('/api/logo/upload', { method: 'POST', body: fd })
       const data = await res.json()
-      if (!res.ok) { setLogoError(data.error ?? 'Nahrání se nezdařilo'); return }
+      if (!res.ok) { setLogoError(data.error ?? t('uploadFailed')); return }
       set('logo_url', data.url)
     } catch {
-      setLogoError('Nahrání se nezdařilo.')
+      setLogoError(t('uploadFailed'))
     } finally {
       setUploadingLogo(false)
     }
@@ -102,7 +118,7 @@ function ProfileForm({
 
   async function remove() {
     if (!profile || !onDelete) return
-    if (!confirm('Opravdu smazat tento profil?')) return
+    if (!confirm(t('confirmDelete'))) return
     await fetch(`/api/sender-profiles/${profile.id}`, { method: 'DELETE' })
     onDelete()
   }
@@ -115,12 +131,12 @@ function ProfileForm({
         className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 transition text-left"
       >
         <div>
-          <p className="text-sm font-medium text-slate-800">{form.name || 'Nový profil'}</p>
-          {form.ico && <p className="text-xs text-slate-400">IČO: {form.ico}</p>}
+          <p className="text-sm font-medium text-slate-800">{form.name || t('newProfile')}</p>
+          {form.ico && <p className="text-xs text-slate-400">{senderIds.company}: {form.ico}</p>}
         </div>
         <div className="flex items-center gap-2">
           {profile?.is_default && (
-            <span className="text-xs bg-brand-soft text-brand px-2 py-0.5 rounded-full">Výchozí</span>
+            <span className="text-xs bg-brand-soft text-brand px-2 py-0.5 rounded-full">{t('default')}</span>
           )}
           {open ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
         </div>
@@ -130,7 +146,7 @@ function ProfileForm({
         <div className="p-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="text-sm font-medium text-slate-600 mb-1 block">Logo</label>
+              <label className="text-sm font-medium text-slate-600 mb-1 block">{t('logo')}</label>
               {isPro ? (
                 <div className="flex items-center gap-3">
                   {form.logo_url ? (
@@ -155,10 +171,10 @@ function ProfileForm({
                     className="flex items-center gap-1.5 text-xs text-brand hover:underline disabled:opacity-40"
                   >
                     {uploadingLogo ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-                    {form.logo_url ? 'Změnit logo' : 'Nahrát logo'}
+                    {form.logo_url ? t('changeLogo') : t('uploadLogo')}
                   </button>
                   {form.logo_url && (
-                    <button type="button" onClick={() => set('logo_url', '')} className="text-slate-300 hover:text-red-400">
+                    <button type="button" onClick={() => set('logo_url', '')} aria-label={t('removeLogo')} className="text-slate-300 hover:text-red-400">
                       <X className="h-3.5 w-3.5" />
                     </button>
                   )}
@@ -166,39 +182,46 @@ function ProfileForm({
               ) : (
                 <p className="text-xs text-slate-400 flex items-center gap-1.5">
                   <Crown className="h-3.5 w-3.5 text-slate-400" />
-                  Logo na faktuře je součástí Pro plánu. <Link href="/cenik" className="text-brand hover:underline">Upgradovat</Link>
+                  {t('logoPro')} <Link href="/cenik" className="text-brand hover:underline">{t('upgrade')}</Link>
                 </p>
               )}
               {logoError && <p className="text-xs text-red-500 mt-1">{logoError}</p>}
             </div>
             <div className="col-span-2">
-              <Input label="Jméno / firma" value={form.name} onChange={e => set('name', e.target.value)} />
+              <Input label={tf('name')} value={form.name} onChange={e => set('name', e.target.value)} />
             </div>
             <div className="col-span-2">
-              <Input label="Adresa" value={form.address} onChange={e => set('address', e.target.value)} />
+              <Input label={tf('address')} value={form.address} onChange={e => set('address', e.target.value)} />
             </div>
-            <Input label="Město" value={form.city} onChange={e => set('city', e.target.value)} />
-            <Input label="PSČ" value={form.zip} onChange={e => set('zip', e.target.value)} />
-            <Input label="IČO" value={form.ico} onChange={e => set('ico', e.target.value)} />
-            <Input label="DIČ" value={form.dic} onChange={e => set('dic', e.target.value)} />
+            <Input label={tf('city')} value={form.city} onChange={e => set('city', e.target.value)} />
+            <Input label={tf('zip')} value={form.zip} onChange={e => set('zip', e.target.value)} />
+            <div className="col-span-2">
+              <Select label={tf('country')} value={form.country} onChange={e => set('country', e.target.value)}>
+                {!(COUNTRY_CODES as readonly string[]).includes(form.country) && <option value={form.country}>{regionName(form.country)}</option>}
+                {countries.map(c => <option key={c} value={c}>{regionName(c)}</option>)}
+              </Select>
+              <p className="mt-1 text-xs text-slate-400">{t('countryHint')}</p>
+            </div>
+            <Input label={senderIds.company} value={form.ico} onChange={e => set('ico', e.target.value)} />
+            <Input label={senderIds.vat ?? tf('vatId')} value={form.dic} onChange={e => set('dic', e.target.value)} />
             <div className="col-span-2">
               <Input
-                label="Zápis v obchodním rejstříku"
-                placeholder="zapsaná v OR vedeném Městským soudem v Praze, sp. zn. B 12345"
+                label={tf('registry')}
+                placeholder={tf('registryPlaceholder')}
                 value={form.business_registry}
                 onChange={e => set('business_registry', e.target.value)}
               />
             </div>
             <div className="col-span-2">
-              <Input label="Číslo účtu / IBAN" value={form.bank_account} onChange={e => set('bank_account', e.target.value)} />
+              <Input label={tf('iban')} placeholder={tf('ibanPlaceholder')} value={form.bank_account} onChange={e => set('bank_account', e.target.value)} />
             </div>
-            <Input label="E-mail" type="email" value={form.email} onChange={e => set('email', e.target.value)} />
-            <Input label="Telefon" value={form.phone} onChange={e => set('phone', e.target.value)} />
+            <Input label={tf('senderEmail')} type="email" value={form.email} onChange={e => set('email', e.target.value)} />
+            <Input label={tf('phone')} value={form.phone} onChange={e => set('phone', e.target.value)} />
             <div className="col-span-2">
-              <Input label="Web" placeholder="www.firma.cz" value={form.web} onChange={e => set('web', e.target.value)} />
+              <Input label={tf('web')} placeholder={tf('webPlaceholder')} value={form.web} onChange={e => set('web', e.target.value)} />
             </div>
             <div className="col-span-2">
-              <label className="text-sm font-medium text-slate-600 mb-1 block">Barva faktury</label>
+              <label className="text-sm font-medium text-slate-600 mb-1 block">{t('color')}</label>
               {canBrand ? (
                 <div className="flex items-center gap-2">
                   <input
@@ -216,19 +239,19 @@ function ProfileForm({
                   />
                 </div>
               ) : (
-                <p className="text-xs text-slate-400">Vlastní barva faktury je součástí Start a Pro plánu. <a href="/cenik" className="text-brand hover:underline">Upgradovat</a></p>
+                <p className="text-xs text-slate-400">{t('colorPaid')} <Link href="/cenik" className="text-brand hover:underline">{t('upgrade')}</Link></p>
               )}
             </div>
           </div>
           <div className="flex items-center justify-between pt-1">
             <div className="flex items-center gap-3">
-              <Button onClick={save} loading={saving}>Uložit</Button>
-              {saved && <span className="text-sm text-emerald-600 flex items-center gap-1"><Check className="h-3.5 w-3.5" />Uloženo</span>}
+              <Button onClick={save} loading={saving}>{t('save')}</Button>
+              {saved && <span className="text-sm text-emerald-600 flex items-center gap-1"><Check className="h-3.5 w-3.5" />{t('saved')}</span>}
             </div>
             {profile && onDelete && !profile.is_default && (
               <button onClick={remove} className="text-xs text-red-400 hover:text-red-600 flex items-center gap-1">
                 <Trash2 className="h-3.5 w-3.5" />
-                Smazat
+                {t('delete')}
               </button>
             )}
           </div>
@@ -240,6 +263,7 @@ function ProfileForm({
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function SenderProfilesManager({ userId, profiles: initial, canBrand, isPro }: Props) {
+  const t = useTranslations('senderProfiles')
   const [profiles, setProfiles] = useState<SenderProfile[]>(initial)
   const [showNew, setShowNew] = useState(false)
   const canAddMore = isPro || profiles.length === 0
@@ -273,12 +297,12 @@ export function SenderProfilesManager({ userId, profiles: initial, canBrand, isP
           className="flex items-center gap-2 text-sm text-brand hover:text-brand-dark border-2 border-dashed border-brand-soft hover:border-brand-soft rounded-xl px-4 py-3 w-full transition"
         >
           <Plus className="h-4 w-4" />
-          Přidat profil dodavatele
+          {t('add')}
         </button>
       ) : (
         <p className="text-xs text-slate-400 flex items-center gap-1.5 px-1">
           <Crown className="h-3.5 w-3.5 text-slate-400" />
-          Víc profilů dodavatele je součástí Pro plánu. <Link href="/cenik" className="text-brand hover:underline">Upgradovat</Link>
+          {t('morePro')} <Link href="/cenik" className="text-brand hover:underline">{t('upgrade')}</Link>
         </p>
       )}
     </div>

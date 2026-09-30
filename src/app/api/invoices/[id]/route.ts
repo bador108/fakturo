@@ -4,6 +4,8 @@ import { createServiceClient } from '@/lib/supabase';
 import { getEffectivePlan } from '@/lib/stripe';
 import { isPaid } from '@/lib/plan';
 import { generateInvoiceNumber } from '@/lib/utils';
+import { getUserRegion } from '@/lib/userCountry';
+import { apiT } from '@/lib/apiLocale';
 import type { InvoiceItemDraft } from '@/types';
 
 // GET /api/invoices/[id] - Načtení detailu faktury
@@ -43,10 +45,14 @@ export async function PUT(
   }
 
   try {
+    const t = await apiT(req);
     const body = await req.json();
     const { items, ...invoiceData } = body;
+    // Jazyk dokladu jen když je vybraný (sloupec přidává migrace 13)
+    if (!invoiceData.language) delete invoiceData.language;
 
     const db = createServiceClient();
+    const { country } = await getUserRegion(userId);
 
     // Ověření, že faktura patří přihlášenému uživateli
     const { data: existing } = await db
@@ -60,14 +66,16 @@ export async function PUT(
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
     }
 
-    if (invoiceData.invoice_type === 'nabidka' || (invoiceData.currency && invoiceData.currency !== 'CZK')) {
+    // Cizí měna = jiná než domácí měna země uživatele
+    const foreignCurrency = invoiceData.currency && invoiceData.currency !== country.currency;
+    if (invoiceData.invoice_type === 'nabidka' || foreignCurrency) {
       const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single();
       const effectivePlan = getEffectivePlan(user?.plan ?? 'free', user?.email);
       if (invoiceData.invoice_type === 'nabidka' && !isPaid(effectivePlan)) {
-        return NextResponse.json({ error: 'Cenové nabídky jsou součástí Start a Pro plánu.', code: 'START_REQUIRED' }, { status: 403 });
+        return NextResponse.json({ error: t('quotesPaid'), code: 'START_REQUIRED' }, { status: 403 });
       }
-      if (invoiceData.currency && invoiceData.currency !== 'CZK' && !isPaid(effectivePlan)) {
-        return NextResponse.json({ error: 'Fakturace v cizí měně je součástí Start a Pro plánu.', code: 'START_REQUIRED' }, { status: 403 });
+      if (foreignCurrency && !isPaid(effectivePlan)) {
+        return NextResponse.json({ error: t('foreignCurrencyPaid'), code: 'START_REQUIRED' }, { status: 403 });
       }
     }
 
@@ -104,7 +112,7 @@ export async function PUT(
     if (updateError) {
       const isDuplicate = updateError.code === '23505';
       return NextResponse.json(
-        { error: isDuplicate ? 'Toto číslo faktury už používáte.' : updateError.message, code: isDuplicate ? 'DUPLICATE_NUMBER' : undefined },
+        { error: isDuplicate ? t('duplicateNumber') : updateError.message, code: isDuplicate ? 'DUPLICATE_NUMBER' : undefined },
         { status: isDuplicate ? 409 : 500 }
       );
     }
@@ -121,7 +129,7 @@ export async function PUT(
           quantity: Number(item.quantity) || 0,
           unit: item.unit || 'ks',
           unit_price: Number(item.unit_price) || 0,
-          vat_rate: item.vat_rate ?? 21,
+          vat_rate: item.vat_rate ?? country.vatRates[0],
         }));
 
         const { error: itemsError } = await db

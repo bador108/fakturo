@@ -1,7 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { Calculator, Info } from 'lucide-react'
+import { useFormat } from '@/components/i18n/AppCountry'
 import { ProUpsell } from '@/components/ProUpsell'
 import {
   FLAT_EXPENSE_OPTIONS, calcBreakdown, calcFlatTax, flatExpenses, rulesFor, type Breakdown,
@@ -23,9 +25,6 @@ interface Props {
   yearFraction: number
   data: TaxData | null
 }
-
-const money = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 })
-const fmt = (n: number) => money.format(n)
 
 function parseAmount(v: string): number {
   const n = Number(v.replace(/\s/g, '').replace(',', '.'))
@@ -51,6 +50,9 @@ function NumberField({ label, value, onChange, hint }: { label: string; value: s
 }
 
 export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Props) {
+  const t = useTranslations('taxEstimate')
+  const { money0 } = useFormat()
+  const fmt = (n: number) => money0(n, 'CZK')
   const { rules, exact } = rulesFor(year)
 
   const initialProjected = yearFraction >= 0.25
@@ -67,24 +69,24 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
     const flatExp = calcBreakdown(inc, flatExpenses(inc, flatPct), rules)
     const flatTax = calcFlatTax(inc, vatPayer, flatPct, rules)
     const options: { key: string; label: string; total: number }[] = [
-      { key: 'actual', label: 'Skutečné výdaje', total: actual.total },
-      { key: 'flatExp', label: `Výdajový paušál ${flatPct} %`, total: flatExp.total },
+      { key: 'actual', label: t('cz.actualLabel'), total: actual.total },
+      { key: 'flatExp', label: t('cz.flatExpLabel', { pct: flatPct }), total: flatExp.total },
     ]
-    if (flatTax.eligible) options.push({ key: 'flatTax', label: `Paušální daň (${flatTax.band}. pásmo)`, total: flatTax.yearly })
+    if (flatTax.eligible) options.push({ key: 'flatTax', label: t('cz.flatTaxLabel', { band: flatTax.band ?? 1 }), total: flatTax.yearly })
     const best = options.reduce((a, b) => (b.total < a.total ? b : a))
     return { inc, actual, flatExp, flatTax, options, best }
-  }, [income, expenses, flatPct, vatPayer, rules])
+  }, [income, expenses, flatPct, vatPayer, rules, t])
 
   if (!isPaidPlan || !data) {
     return (
       <div className="space-y-6 max-w-page">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900">Odhad daní</h1>
-          <p className="text-sm text-slate-400 mt-0.5">Kolik zhruba zaplatíš na daních a pojištění</p>
+          <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
+          <p className="text-sm text-slate-400 mt-0.5">{t('subtitleFree')}</p>
         </div>
         <ProUpsell
-          title="Odhad daní a odvodů"
-          description="Z tvých faktur a výdajů spočítáme daň z příjmů, sociální a zdravotní pojištění a porovnáme režimy. Součást Start a Pro plánu."
+          title={t('upsellTitle')}
+          description={t('upsellText')}
           minPlan="start"
         />
       </div>
@@ -96,33 +98,30 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
   const monthly = Math.round(result.best.total / 12)
   const share = result.inc > 0 ? Math.round((result.best.total / result.inc) * 100) : 0
 
-  const rows: { label: string; pick: (b: Breakdown) => number }[] = [
-    { label: 'Výdaje', pick: b => b.expenses },
-    { label: 'Zisk', pick: b => b.profit },
-    { label: 'Daň z příjmů', pick: b => b.incomeTax },
-    { label: 'Sociální pojištění', pick: b => b.social },
-    { label: 'Zdravotní pojištění', pick: b => b.health },
-    { label: 'Celkem za rok', pick: b => b.total },
+  const rows: { label: string; pick: (b: Breakdown) => number; total?: boolean }[] = [
+    { label: t('cz.rowExpenses'), pick: b => b.expenses },
+    { label: t('cz.rowProfit'), pick: b => b.profit },
+    { label: t('cz.rowIncomeTax'), pick: b => b.incomeTax },
+    { label: t('cz.rowSocial'), pick: b => b.social },
+    { label: t('cz.rowHealth'), pick: b => b.health },
+    { label: t('cz.rowTotal'), pick: b => b.total, total: true },
   ]
 
   return (
     <div className="space-y-6 max-w-page">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Odhad daní</h1>
-        <p className="text-sm text-slate-400 mt-0.5">Orientační výpočet daně a pojištění za rok {year}</p>
+        <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
+        <p className="text-sm text-slate-400 mt-0.5">{t('subtitle', { year })}</p>
       </div>
 
       <div className="flex gap-3 rounded-xl border border-amber-100 bg-amber-50/60 px-4 py-3 text-sm text-amber-800">
         <Info className="h-4 w-4 mt-0.5 shrink-0" />
-        <p>
-          Je to odhad, ne daňové přiznání. Počítá s hlavní činností, sleva na poplatníka je zahrnutá, žádné další slevy ani odpočty ne.
-          U konkrétní situace se poraď s účetní.
-        </p>
+        <p>{t('cz.disclaimer')}</p>
       </div>
 
       {!exact && (
         <p className="text-sm text-amber-700 bg-amber-50 rounded-lg px-3 py-2">
-          Sazby pro rok {year} zatím nemáme. Počítáme se sazbami pro rok {rules.year}.
+          {t('olderRules', { year, rulesYear: rules.year })}
         </p>
       )}
 
@@ -132,57 +131,57 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
             <Calculator className="h-4 w-4" />
-            Nejnižší odhad odvodů
+            {t('cz.lowest')}
           </div>
           <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">{fmt(result.best.total)}</p>
           <p className="mt-1 text-sm text-slate-500">
             {result.best.label}
-            {result.inc > 0 && <> · zhruba {share} % příjmů · odkládej asi <strong className="text-slate-800">{fmt(monthly)}</strong> měsíčně</>}
+            {result.inc > 0 && <> · {t('cz.share', { share })} · {t.rich('cz.setAside', { amount: fmt(monthly), b: chunks => <strong className="text-slate-800">{chunks}</strong> })}</>}
           </p>
         </div>
         </div>
         <div className="min-w-0 space-y-6 xl:order-1">
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-800">Vstupy</h2>
+            <h2 className="text-sm font-semibold text-slate-800">{t('inputs')}</h2>
             <div className="flex gap-2 text-xs">
-              <button onClick={setActual} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">Dosavadní stav</button>
-              <button onClick={setProjection} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">Odhad na celý rok</button>
+              <button onClick={setActual} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">{t('actual')}</button>
+              <button onClick={setProjection} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">{t('projection')}</button>
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <NumberField
-              label="Příjmy za rok (bez DPH)"
+              label={t('cz.income')}
               value={income}
               onChange={setIncome}
-              hint={`Zaplacené faktury za ${year} (${data.paidCount}) dosud dělají ${fmt(data.incomePaid)}. Čeká na zaplacení ${fmt(data.incomePending)}, to se nepočítá.`}
+              hint={t('cz.incomeHint', { year, count: data.paidCount, paid: fmt(data.incomePaid), pending: fmt(data.incomePending) })}
             />
             <NumberField
-              label="Skutečné výdaje za rok"
+              label={t('cz.expenses')}
               value={expenses}
               onChange={setExpenses}
-              hint={`Evidované výdaje za ${year} (${data.expenseCount}) dosud dělají ${fmt(data.expenses)}.`}
+              hint={t('cz.expensesHint', { year, count: data.expenseCount, amount: fmt(data.expenses) })}
             />
             <div>
-              <label className="block text-xs font-medium text-slate-600 mb-1">Výdajový paušál</label>
+              <label className="block text-xs font-medium text-slate-600 mb-1">{t('cz.flatExpenses')}</label>
               <select
                 value={flatPct}
                 onChange={e => setFlatPct(Number(e.target.value))}
                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
               >
-                {FLAT_EXPENSE_OPTIONS.map(o => <option key={o.pct} value={o.pct}>{o.label}</option>)}
+                {FLAT_EXPENSE_OPTIONS.map(o => <option key={o.pct} value={o.pct}>{t(`cz.flatOptions.${o.pct}`)}</option>)}
               </select>
             </div>
             <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer self-end pb-2">
               <input type="checkbox" checked={vatPayer} onChange={e => setVatPayer(e.target.checked)} className="rounded border-slate-300 text-brand" />
-              Jsem plátce DPH
+              {t('cz.vatPayer')}
             </label>
           </div>
 
           {data.skippedForeign > 0 && (
             <p className="text-xs text-slate-400">
-              Položky v cizí měně se nezapočítaly (celkem {data.skippedForeign}), odhad počítá jen s korunami.
+              {t('cz.skippedForeign', { count: data.skippedForeign })}
             </p>
           )}
         </div>
@@ -192,21 +191,21 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
             <thead>
               <tr className="text-left text-xs text-slate-500 border-b border-slate-100">
                 <th className="px-5 py-3 font-medium" />
-                <th className="px-3 py-3 font-medium text-right">Skutečné výdaje</th>
-                <th className="px-3 py-3 font-medium text-right">Paušál {flatPct} %</th>
-                <th className="px-5 py-3 font-medium text-right">Paušální daň</th>
+                <th className="px-3 py-3 font-medium text-right">{t('cz.colActual')}</th>
+                <th className="px-3 py-3 font-medium text-right">{t('cz.colFlat', { pct: flatPct })}</th>
+                <th className="px-5 py-3 font-medium text-right">{t('cz.colFlatTax')}</th>
               </tr>
             </thead>
             <tbody>
               {rows.map(row => {
-                const isTotal = row.label.startsWith('Celkem')
+                const isTotal = Boolean(row.total)
                 return (
                   <tr key={row.label} className={isTotal ? 'font-semibold text-slate-900 border-t border-slate-100' : 'text-slate-600'}>
                     <td className="px-5 py-2.5">{row.label}</td>
                     <td className="px-3 py-2.5 text-right tabular-nums">{fmt(row.pick(result.actual))}</td>
                     <td className="px-3 py-2.5 text-right tabular-nums">{fmt(row.pick(result.flatExp))}</td>
                     <td className="px-5 py-2.5 text-right tabular-nums">
-                      {isTotal ? (result.flatTax.eligible ? fmt(result.flatTax.yearly) : 'nelze') : ''}
+                      {isTotal ? (result.flatTax.eligible ? fmt(result.flatTax.yearly) : t('cz.notEligible')) : ''}
                     </td>
                   </tr>
                 )
@@ -214,21 +213,18 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
             </tbody>
           </table>
           {!result.flatTax.eligible && result.flatTax.reason && (
-            <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">{result.flatTax.reason}</p>
+            <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">{t(`cz.reasons.${result.flatTax.reason}`)}</p>
           )}
           {result.flatTax.eligible && (
             <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">
-              Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({fmt(result.flatTax.yearly / 12)}). Vstup do režimu se oznamuje finančnímu úřadu.
+              {t('cz.flatTaxNote', { amount: fmt(result.flatTax.yearly / 12) })}
             </p>
           )}
         </div>
 
         <div className="text-xs text-slate-400 leading-relaxed space-y-1 pb-6">
-          <p>
-            Sazby {rules.year}: daň z příjmů 15 % do {fmt(rules.higherTaxThreshold)} základu a 23 % nad ním, sleva na poplatníka {fmt(rules.taxpayerCredit)}.
-            Pojistné se počítá z poloviny zisku: sociální 29,2 % (minimum {fmt(rules.social.minMonthly)} měsíčně), zdravotní 13,5 % (minimum {fmt(rules.health.minMonthly)} měsíčně).
-          </p>
-          <p>Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.</p>
+          <p>{t('cz.rates', { year: rules.year, threshold: fmt(rules.higherTaxThreshold), credit: fmt(rules.taxpayerCredit), socialMin: fmt(rules.social.minMonthly), healthMin: fmt(rules.health.minMonthly) })}</p>
+          <p>{t('cz.basis')}</p>
         </div>
         </div>
       </div>

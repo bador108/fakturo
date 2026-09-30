@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { CalendarDays } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
+import { useAppCountry } from '@/components/i18n/AppCountry'
 import { Calendar, type CalendarShortcut } from './calendar'
 import { formatShort, todayIso } from './calendar-utils'
 
@@ -19,6 +21,8 @@ const POPOVER_HEIGHT = 420
 
 // Výběr data místo systémového kalendáře prohlížeče. Hodnota je pořád YYYY-MM-DD, jako u <input type="date">.
 export function DatePicker({ label, value, onChange, shortcuts, className }: DatePickerProps) {
+  const t = useTranslations('common')
+  const { formatLocale } = useAppCountry()
   const id = useId()
   const [open, setOpen] = useState(false)
   const [place, setPlace] = useState({ right: false, up: false })
@@ -77,14 +81,14 @@ export function DatePicker({ label, value, onChange, shortcuts, className }: Dat
           open ? 'border-transparent ring-2 ring-brand' : 'border-slate-200 hover:border-slate-300',
         )}
       >
-        <span className={cn('truncate', !value && 'text-slate-300')}>{value ? formatShort(value) : 'Vyberte datum'}</span>
+        <span className={cn('truncate', !value && 'text-slate-300')}>{value ? formatShort(value, formatLocale) : t('pickDate')}</span>
         <CalendarDays className={cn('h-4 w-4 shrink-0 transition-colors', open ? 'text-slate-900' : 'text-slate-400')} />
       </button>
 
       {open && (
         <div
           role="dialog"
-          aria-label={label ? `${label} — výběr data` : 'Výběr data'}
+          aria-label={label ? t('datePickerFor', { label }) : t('datePicker')}
           className={cn(
             'absolute z-50 rounded-2xl border border-slate-200 bg-white p-3',
             'shadow-[0_4px_12px_rgba(15,23,42,0.05),0_24px_48px_-12px_rgba(15,23,42,0.18)]',
@@ -93,7 +97,7 @@ export function DatePicker({ label, value, onChange, shortcuts, className }: Dat
             place.up ? 'bottom-full mb-2 origin-bottom' : 'top-full mt-2 origin-top',
           )}
         >
-          <Calendar value={value} onSelect={select} shortcuts={shortcuts ?? [{ label: 'Dnes', value: todayIso() }]} />
+          <Calendar value={value} onSelect={select} shortcuts={shortcuts ?? [{ label: t('today'), value: todayIso() }]} />
         </div>
       )}
     </div>

@@ -1,23 +1,22 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
+import createIntlMiddleware from 'next-intl/middleware'
+import { routing } from '@/i18n/routing'
+import { COUNTRIES, COUNTRY_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode } from '@/lib/countries'
 
-const isPublic = createRouteMatcher([
-  '/',
-  '/sign-in(.*)',
-  '/sign-up(.*)',
-  '/generator(.*)',
-  '/funkce(.*)',
-  '/cenik(.*)',
-  '/pravidelne-fakturace(.*)',
-  '/o-nas(.*)',
-  '/kontakt(.*)',
-  '/blog(.*)',
-  '/f/(.*)',
+const intl = createIntlMiddleware(routing)
+
+// Stránky appky jsou pod jazykem (/dashboard, /en/dashboard) — matcher musí brát obojí.
+const L = `/:locale(${LOCALES.join('|')})`
+const appPaths = ['/dashboard', '/invoices', '/clients', '/expenses', '/dane', '/finance', '/recurring', '/settings', '/zpravy', '/import', '/checkout']
+const authPaths = ['/sign-in', '/sign-up']
+const isProtectedPage = createRouteMatcher(appPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
+const isAuthPage = createRouteMatcher(authPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
+
+const isPublicApi = createRouteMatcher([
   '/api/pdf/public/(.*)',
   '/api/inbound/(.*)',
   '/api/cron/(.*)',
-  '/gdpr(.*)',
-  '/obchodni-podminky(.*)',
   '/api/contact(.*)',
   '/api/clerk(.*)',
   '/api/stripe/webhook(.*)',
@@ -25,35 +24,61 @@ const isPublic = createRouteMatcher([
   '/api/pdf/generate(.*)',
 ])
 
-const isProtected = createRouteMatcher([
-  '/dashboard(.*)',
-  '/invoices(.*)',
-  '/clients(.*)',
-  '/expenses(.*)',
-  '/dane(.*)',
-  '/finance(.*)',
-  '/recurring(.*)',
-  '/settings(.*)',
-  '/zpravy(.*)',
-  '/import(.*)',
-  '/checkout(.*)',
-  '/api(.*)',
-  '/trpc(.*)',
-])
+function localeOf(pathname: string): string | null {
+  const seg = pathname.split('/')[1]
+  return (LOCALES as readonly string[]).includes(seg) ? seg : null
+}
 
-export default clerkMiddleware(async (auth, req) => {
-  const { userId } = await auth()
+// Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
+function localize(req: NextRequest): NextResponse {
+  const { pathname } = req.nextUrl
+  // Adresa bez jazyka + vybraná země s jiným jazykem → přesměrovat do jejího jazyka.
+  // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
+  const country = req.cookies.get(COUNTRY_COOKIE)?.value
+  if (!localeOf(pathname) && isCountryCode(country) && !pathname.startsWith('/f/')) {
+    const wanted = COUNTRIES[country].locale
+    if (wanted !== DEFAULT_LOCALE) {
+      const url = req.nextUrl.clone()
+      url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
+      return NextResponse.redirect(url)
+    }
+  }
+
+  const res = intl(req)
+  // Země podle IP (Vercel) — výběr země ji při první návštěvě nabídne jako první.
+  const geo = req.headers.get('x-vercel-ip-country')
+  if (geo && !country) res.cookies.set('fakturo_geo', geo, { path: '/', maxAge: 60 * 60 * 24, sameSite: 'lax' })
+  return res
+}
+
+// Clerk jen tam, kde je potřeba (appka, přihlášení, API) — veřejný web se tak načítá bez jeho handshaku.
+const withClerk = clerkMiddleware(async (auth, req) => {
+  const { pathname } = req.nextUrl
+
+  if (pathname.startsWith('/api') || pathname.startsWith('/trpc')) {
+    if (!isPublicApi(req)) await auth.protect()
+    return
+  }
 
   // Logged-in user visiting sign-in/sign-up → redirect to dashboard
-  if (userId && (req.nextUrl.pathname.startsWith('/sign-in') || req.nextUrl.pathname.startsWith('/sign-up'))) {
-    return NextResponse.redirect(new URL('/dashboard', req.url))
+  if (isAuthPage(req)) {
+    const { userId } = await auth()
+    if (userId) {
+      const pathLocale = localeOf(pathname)
+      return NextResponse.redirect(new URL(pathLocale ? `/${pathLocale}/dashboard` : '/dashboard', req.url))
+    }
   }
 
-  // Neznámé adresy se nechrání — ať se ukáže skutečná 404 stránka, ne přesměrování na přihlášení.
-  if (!isPublic(req) && isProtected(req)) {
-    await auth.protect()
-  }
+  if (isProtectedPage(req)) await auth.protect()
+  return localize(req)
 })
+
+export default function middleware(req: NextRequest, ev: NextFetchEvent) {
+  const { pathname } = req.nextUrl
+  const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req)
+  // Neznámé adresy se nechrání — ať se ukáže skutečná 404 stránka, ne přesměrování na přihlášení.
+  return needsClerk ? withClerk(req, ev) : localize(req)
+}
 
 export const config = {
   // _vercel = Vercel Web Analytics (/_vercel/insights/view), nemá co dělat v Clerku.

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { MONTHS, WEEKDAYS, addDays, addMonths, formatLong, monthGrid, parseIso, toIso, todayIso } from './calendar-utils'
+import { useLocale, useTranslations } from 'next-intl'
+import { addDays, addMonths, formatLong, monthGrid, monthNames, parseIso, toIso, todayIso, weekdayNames } from './calendar-utils'
 
 export interface CalendarShortcut {
   label: string
@@ -21,6 +22,10 @@ const navBtn = 'grid h-8 w-8 place-items-center rounded-lg text-slate-500 transi
 // Kalendář v popoveru: dny v měsíci, po kliknutí na název měsíce přehled měsíců v roce.
 // Klávesnice: šipky po dnech a týdnech, PageUp/PageDown po měsících (se Shiftem po letech), Home/End začátek a konec týdne.
 export function Calendar({ value, onSelect, shortcuts }: CalendarProps) {
+  const locale = useLocale()
+  const t = useTranslations('common')
+  const MONTHS = monthNames(locale)
+  const WEEKDAYS = weekdayNames(locale)
   const today = todayIso()
   const start = parseIso(value) ?? parseIso(today)!
   const [view, setView] = useState({ y: start.y, m: start.m })
@@ -74,16 +79,16 @@ export function Calendar({ value, onSelect, shortcuts }: CalendarProps) {
           type="button"
           onClick={() => setMode(mode === 'days' ? 'months' : 'days')}
           className="flex items-center gap-1 rounded-lg px-2 py-1 text-[15px] font-semibold tracking-[-0.01em] text-slate-900 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-          aria-label={mode === 'days' ? 'Vybrat měsíc' : 'Zpět na dny'}
+          aria-label={mode === 'days' ? t('pickMonth') : t('backToDays')}
         >
           {mode === 'days' ? `${MONTHS[view.m]} ${view.y}` : view.y}
           <ChevronDown className={cn('h-4 w-4 text-slate-400 transition-transform', mode === 'months' && 'rotate-180')} />
         </button>
         <div className="flex gap-0.5">
-          <button type="button" className={navBtn} onClick={() => shiftView(mode === 'days' ? -1 : -12)} aria-label={mode === 'days' ? 'Předchozí měsíc' : 'Předchozí rok'}>
+          <button type="button" className={navBtn} onClick={() => shiftView(mode === 'days' ? -1 : -12)} aria-label={mode === 'days' ? t('prevMonth') : t('prevYear')}>
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button type="button" className={navBtn} onClick={() => shiftView(mode === 'days' ? 1 : 12)} aria-label={mode === 'days' ? 'Další měsíc' : 'Další rok'}>
+          <button type="button" className={navBtn} onClick={() => shiftView(mode === 'days' ? 1 : 12)} aria-label={mode === 'days' ? t('nextMonth') : t('nextYear')}>
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
@@ -106,7 +111,7 @@ export function Calendar({ value, onSelect, shortcuts }: CalendarProps) {
                   type="button"
                   data-iso={cell.iso}
                   tabIndex={cell.iso === tabIso ? 0 : -1}
-                  aria-label={formatLong(cell.iso)}
+                  aria-label={formatLong(cell.iso, locale)}
                   aria-pressed={selected}
                   onClick={() => onSelect(cell.iso)}
                   className={cn(

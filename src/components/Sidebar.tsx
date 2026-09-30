@@ -1,10 +1,11 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
 import { useClerk } from '@clerk/nextjs'
+import { Link, usePathname, getPathname } from '@/i18n/navigation'
+import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator, Import } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { InstallAppButton } from '@/components/pwa/InstallAppButton'
@@ -22,41 +23,43 @@ const C = {
   border: 'rgba(220,215,200,0.7)',
 }
 
-type NavItem = { href: string; label: string; icon: typeof LayoutDashboard }
-type Group = { title: string; items: NavItem[] }
+type Label = 'dashboard' | 'invoices' | 'clients' | 'expenses' | 'taxes' | 'recurring' | 'import' | 'settings' | 'messages'
+type NavItem = { href: string; label: Label; icon: typeof LayoutDashboard }
+type Group = { title: 'groupMain' | 'groupTools' | 'groupSystem'; items: NavItem[] }
 
 const groups: Group[] = [
   {
-    title: 'Hlavní',
+    title: 'groupMain',
     items: [
-      { href: '/dashboard', label: 'Přehled', icon: LayoutDashboard },
-      { href: '/invoices', label: 'Faktury', icon: FileText },
-      { href: '/clients', label: 'Klienti', icon: Users },
-      { href: '/expenses', label: 'Výdaje', icon: Receipt },
+      { href: '/dashboard', label: 'dashboard', icon: LayoutDashboard },
+      { href: '/invoices', label: 'invoices', icon: FileText },
+      { href: '/clients', label: 'clients', icon: Users },
+      { href: '/expenses', label: 'expenses', icon: Receipt },
     ],
   },
   {
-    title: 'Nástroje',
+    title: 'groupTools',
     items: [
-      { href: '/dane', label: 'Odhad daní', icon: Calculator },
-      { href: '/recurring', label: 'Opakující se', icon: RefreshCw },
-      { href: '/import', label: 'Převod dat', icon: Import },
+      { href: '/dane', label: 'taxes', icon: Calculator },
+      { href: '/recurring', label: 'recurring', icon: RefreshCw },
+      { href: '/import', label: 'import', icon: Import },
     ],
   },
   {
-    title: 'Systém',
+    title: 'groupSystem',
     items: [
-      { href: '/settings', label: 'Nastavení', icon: Settings },
+      { href: '/settings', label: 'settings', icon: Settings },
     ],
   },
 ]
 
 function NavLinks({ onNavigate, isOwner }: { onNavigate?: () => void; isOwner?: boolean }) {
+  const t = useTranslations('sidebar')
   const path = usePathname()
   const isActive = (href: string) => (href === '/dashboard' ? path === href : path.startsWith(href))
 
   const withOwner: Group[] = isOwner
-    ? groups.map(g => (g.title === 'Systém' ? { ...g, items: [...g.items, { href: '/zpravy', label: 'Zprávy', icon: Mail }] } : g))
+    ? groups.map(g => (g.title === 'groupSystem' ? { ...g, items: [...g.items, { href: '/zpravy', label: 'messages' as const, icon: Mail }] } : g))
     : groups
 
   return (
@@ -64,7 +67,7 @@ function NavLinks({ onNavigate, isOwner }: { onNavigate?: () => void; isOwner?: 
       {withOwner.map((group, gi) => (
         <div key={group.title} className={cn(gi > 0 && 'mt-5')}>
           <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: C.muted }}>
-            {group.title}
+            {t(group.title)}
           </div>
           <div className="space-y-0.5">
             {group.items.map(({ href, label, icon: Icon }) => {
@@ -84,7 +87,7 @@ function NavLinks({ onNavigate, isOwner }: { onNavigate?: () => void; isOwner?: 
                   onMouseLeave={e => { if (!active) e.currentTarget.style.background = 'transparent' }}
                 >
                   <Icon className="h-4 w-4 shrink-0" style={{ color: active ? C.primary : C.muted }} />
-                  {label}
+                  {t(label)}
                 </Link>
               )
             })}
@@ -96,22 +99,25 @@ function NavLinks({ onNavigate, isOwner }: { onNavigate?: () => void; isOwner?: 
 }
 
 function SidebarFooter({ planLabel }: { planLabel?: string }) {
+  const t = useTranslations('sidebar')
+  const locale = useLocale()
   const { signOut } = useClerk()
   return (
     <div className="pt-3 mt-3" style={{ borderTop: `1px solid ${C.border}` }}>
-      {planLabel && (
-        <div className="px-3 mb-1 text-xs font-medium" style={{ color: C.muted }}>{planLabel}</div>
-      )}
+      <div className="flex items-center justify-between gap-2 pl-3">
+        {planLabel && <div className="text-xs font-medium" style={{ color: C.muted }}>{planLabel}</div>}
+        <CountrySwitcher className="-mr-1" placement="top-start" />
+      </div>
       <InstallAppButton color={C.muted} hover={C.pill} />
       <button
-        onClick={() => signOut({ redirectUrl: '/sign-in' })}
+        onClick={() => signOut({ redirectUrl: getPathname({ href: '/sign-in', locale }) })}
         className="flex items-center gap-3 w-full px-3 rounded-xl text-sm font-medium transition-colors duration-150"
         style={{ height: 40, color: C.muted }}
         onMouseEnter={e => { e.currentTarget.style.background = C.pill }}
         onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
       >
         <LogOut className="h-4 w-4 shrink-0" />
-        Odhlásit se
+        {t('signOut')}
       </button>
     </div>
   )
@@ -126,6 +132,7 @@ function SidebarLogo() {
 }
 
 function NewInvoiceCta({ onNavigate }: { onNavigate?: () => void }) {
+  const t = useTranslations('sidebar')
   return (
     <Link
       href="/invoices/new"
@@ -134,12 +141,13 @@ function NewInvoiceCta({ onNavigate }: { onNavigate?: () => void }) {
       style={{ height: 44, background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px rgba(21,128,61,0.25)' }}
     >
       <Plus className="h-4 w-4" />
-      Nová faktura
+      {t('newInvoice')}
     </Link>
   )
 }
 
 export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boolean; planLabel?: string; mobileActions?: ReactNode }) {
+  const tc = useTranslations('common')
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -166,7 +174,7 @@ export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boole
         <button
           onClick={() => setMobileOpen(true)}
           aria-expanded={mobileOpen}
-          aria-label="Otevřít menu"
+          aria-label={tc('openMenu')}
           className="h-10 w-10 flex items-center justify-center rounded-full transition-colors duration-150"
           style={{ color: C.ink }}
           onMouseEnter={e => { e.currentTarget.style.background = C.pill }}
@@ -192,7 +200,7 @@ export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boole
               <SidebarLogo />
               <button
                 onClick={() => setMobileOpen(false)}
-                aria-label="Zavřít menu"
+                aria-label={tc('closeMenu')}
                 className="h-9 w-9 flex items-center justify-center rounded-full transition-colors duration-150"
                 style={{ color: C.muted }}
                 onMouseEnter={e => { e.currentTarget.style.background = C.pill }}

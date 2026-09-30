@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import type { Invoice, InvoiceItem } from '@/types'
 import { formatDate, formatCurrency, calcTotals } from '@/lib/utils'
+import type { InvoiceDocContext } from '@/lib/invoiceDoc'
 
 // @react-pdf/renderer (fontkit 2.0.4) mělo neopravitelný bug v subsettingu — určité
 // české znaky (ř,ž,ě,ů,í) se vykreslily poškozené i s korektním fontem. Puppeteer
@@ -34,34 +35,32 @@ function esc(v: unknown): string {
     .replace(/>/g, '&gt;')
 }
 
-const invoiceTypeLabel: Record<string, string> = {
-  faktura: 'Faktura – daňový doklad',
-  zalohova: 'Zálohová faktura',
-  opravny: 'Opravný daňový doklad',
-  nabidka: 'Cenová nabídka',
-}
-
-// Neplátce DPH nevystavuje daňový doklad, takže se to v nadpisu nesmí objevit.
-const nonPayerTypeLabel: Record<string, string> = {
-  faktura: 'Faktura',
-  opravny: 'Opravný doklad',
-}
-
-const paymentMethodLabel: Record<string, string> = {
-  bank_transfer: 'Bankovní převod',
-  cash: 'Hotovost',
-  card: 'Platební karta',
-}
+const INVOICE_TYPES = ['faktura', 'zalohova', 'opravny', 'nabidka']
+const PAYMENT_METHODS = ['bank_transfer', 'cash', 'card']
 
 interface RenderOptions {
   invoice: Invoice
   items: InvoiceItem[]
   qrCode?: string
+  // Jazyk, formát a popisky dokladu (lib/invoiceDoc) — texty jsou v překladech invoiceDoc.
+  ctx: InvoiceDocContext
 }
 
-export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): string {
+export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions): string {
   const { regular, bold } = getFontDataUris()
+  const { t, formatLocale } = ctx
   const currency = invoice.currency
+  const money = (n: number) => formatCurrency(n, currency, formatLocale)
+  const date = (iso: string) => formatDate(iso, formatLocale)
+  const vat = t('vat')
+  const type = INVOICE_TYPES.includes(invoice.invoice_type) ? invoice.invoice_type : 'faktura'
+  // Neplátce DPH nevystavuje daňový doklad, takže se to v nadpisu nesmí objevit.
+  const title = !invoice.vat_payer && (type === 'faktura' || type === 'opravny') ? t(`titlesNonPayer.${type}`) : t(`titles.${type}`)
+  const paymentMethod = t(`payment.${PAYMENT_METHODS.includes(invoice.payment_method ?? '') ? invoice.payment_method : 'bank_transfer'}`)
+  const senderIds = ctx.idLabels('sender')
+  const clientIds = ctx.idLabels('client')
+  // DUZP / datum plnění má smysl u plátců DPH a v Česku (tam se uvádí vždy)
+  const showSupplyDate = invoice.vat_payer || ctx.sender.code === 'CZ'
   const accent = sanitizeColor(invoice.accent_color)
   const { vatBreakdown } = calcTotals(
     items.map(i => ({ description: i.description, quantity: i.quantity, unit: i.unit, unit_price: i.unit_price, vat_rate: i.vat_rate })),
@@ -80,7 +79,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
       <td class="col-desc">${esc(item.description)}</td>
       <td class="col-qty">${esc(item.quantity)}</td>
       <td class="col-unit">${esc(item.unit)}</td>
-      <td class="col-price">${esc(formatCurrency(item.unit_price, currency))}</td>
+      <td class="col-price">${esc(money(item.unit_price))}</td>
       ${invoice.vat_payer ? `<td class="col-vat">${esc(item.vat_rate)} %</td>` : ''}
     </tr>
   `).join('')
@@ -89,8 +88,8 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
     ? ''
     : vatBreakdown.map(b => `
       <div class="summary-total-row">
-        <span>DPH (${b.rate} %)</span>
-        <span>${esc(formatCurrency(b.vat, currency))}</span>
+        <span>${esc(t('vatRow', { vat, rate: b.rate }))}</span>
+        <span>${esc(money(b.vat))}</span>
       </div>
     `).join('')
 
@@ -99,15 +98,15 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
   const recapTable = (invoice.vat_payer && !invoice.reverse_charge && vatBreakdown.length > 1) ? `
   <table class="recap-table">
     <thead>
-      <tr><th>Sazba DPH</th><th>Základ</th><th>Výše DPH</th><th>Celkem</th></tr>
+      <tr><th>${esc(t('recapRate', { vat }))}</th><th>${esc(t('recapBase'))}</th><th>${esc(t('recapVat', { vat }))}</th><th>${esc(t('recapTotal'))}</th></tr>
     </thead>
     <tbody>
       ${vatBreakdown.map(b => `
       <tr>
         <td>${b.rate} %</td>
-        <td>${esc(formatCurrency(b.base, currency))}</td>
-        <td>${esc(formatCurrency(b.vat, currency))}</td>
-        <td>${esc(formatCurrency(b.total, currency))}</td>
+        <td>${esc(money(b.base))}</td>
+        <td>${esc(money(b.vat))}</td>
+        <td>${esc(money(b.total))}</td>
       </tr>`).join('')}
     </tbody>
   </table>` : ''
@@ -118,28 +117,29 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
   const summaryCard = `
   <div class="summary-card">
     <div class="summary-col summary-payment">
-      ${bankAccount ? `<div class="summary-item"><span class="summary-label">Bankovní účet</span><span class="summary-value">${esc(bankAccount)}</span></div>` : ''}
-      ${invoice.variable_symbol ? `<div class="summary-item"><span class="summary-label">Variabilní symbol</span><span class="summary-value">${esc(invoice.variable_symbol)}</span></div>` : ''}
-      <div class="summary-item"><span class="summary-label">Způsob platby</span><span class="summary-value">${esc(paymentMethodLabel[invoice.payment_method ?? 'bank_transfer'])}</span></div>
+      ${bankAccount ? `<div class="summary-item"><span class="summary-label">${esc(t('bankAccount'))}</span><span class="summary-value">${esc(bankAccount)}</span></div>` : ''}
+      ${invoice.variable_symbol ? `<div class="summary-item"><span class="summary-label">${esc(t('reference'))}</span><span class="summary-value">${esc(invoice.variable_symbol)}</span></div>` : ''}
+      <div class="summary-item"><span class="summary-label">${esc(t('paymentMethod'))}</span><span class="summary-value">${esc(paymentMethod)}</span></div>
     </div>
     <div class="summary-col summary-totals">
-      ${invoice.vat_payer ? `<div class="summary-total-row"><span>Základ DPH</span><span>${esc(formatCurrency(invoice.subtotal, currency))}</span></div>` : ''}
+      ${invoice.vat_payer ? `<div class="summary-total-row"><span>${esc(t('vatBase', { vat }))}</span><span>${esc(money(invoice.subtotal))}</span></div>` : ''}
       ${vatRows}
-      <div class="summary-grand"><span class="summary-grand-label">K úhradě</span><span class="summary-grand-value">${esc(formatCurrency(invoice.total, currency))}</span></div>
+      <div class="summary-grand"><span class="summary-grand-label">${esc(t('amountDue'))}</span><span class="summary-grand-value">${esc(money(invoice.total))}</span></div>
     </div>
     ${qrCode ? `
     <div class="summary-col summary-qr">
-      <img src="${qrCode}" alt="QR platba" />
-      <span class="summary-qr-caption">QR platba</span>
+      <img src="${qrCode}" alt="${esc(t('qr'))}" />
+      <span class="summary-qr-caption">${esc(t('qr'))}</span>
     </div>` : ''}
   </div>`
 
-  const paymentTerms = `<p class="payment-terms">Splatnost je uvedena výše. Úhrada se považuje za provedenou dnem připsání částky na účet dodavatele.</p>`
+  const paymentTerms = `<p class="payment-terms">${esc(t('paymentTerms'))}</p>`
 
+  // V USA DPH neexistuje, poznámku o neplátcovství tam nepíšeme.
   const legalNotice = !invoice.vat_payer
-    ? '<p class="legal-notice">Dodavatel není plátcem DPH.</p>'
+    ? (ctx.sender.code === 'US' ? '' : `<p class="legal-notice">${esc(ctx.vatExemptNote)}</p>`)
     : (invoice.reverse_charge
-      ? '<p class="legal-notice">Daň odvede zákazník (přenesená daňová povinnost, § 92a zákona o DPH).</p>'
+      ? `<p class="legal-notice">${esc(ctx.reverseChargeNote)}</p>`
       : '')
 
   const logoBlock = invoice.sender_logo_url
@@ -147,7 +147,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
     : ''
 
   return `<!doctype html>
-<html lang="cs">
+<html lang="${ctx.locale}">
 <head>
 <meta charset="utf-8" />
 <meta name="format-detection" content="telephone=no, email=no, address=no" />
@@ -234,40 +234,40 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
       ${logoBlock}
       <div>
         <p class="sender-name">${esc(invoice.sender_name)}</p>
-        <div class="invoice-label">${esc((!invoice.vat_payer && nonPayerTypeLabel[invoice.invoice_type]) || invoiceTypeLabel[invoice.invoice_type] || 'Faktura')}</div>
-        <div class="invoice-number">č. ${esc(invoice.invoice_number)}</div>
+        <div class="invoice-label">${esc(title)}</div>
+        <div class="invoice-number">${esc(t('numberPrefix', { number: invoice.invoice_number }))}</div>
       </div>
     </div>
     <div class="meta-block">
       <div class="meta-row">
-        <div class="meta-item"><span class="meta-label">Vystaveno</span><span class="meta-value">${esc(formatDate(invoice.issue_date))}</span></div>
-        <div class="meta-item"><span class="meta-label">DUZP</span><span class="meta-value">${esc(formatDate(invoice.duzp || invoice.issue_date))}</span></div>
-        <div class="meta-item"><span class="meta-label">Splatnost</span><span class="meta-value accent">${esc(formatDate(invoice.due_date))}</span></div>
+        <div class="meta-item"><span class="meta-label">${esc(t('issued'))}</span><span class="meta-value">${esc(date(invoice.issue_date))}</span></div>
+        ${showSupplyDate ? `<div class="meta-item"><span class="meta-label">${esc(t('supplyDate'))}</span><span class="meta-value">${esc(date(invoice.duzp || invoice.issue_date))}</span></div>` : ''}
+        <div class="meta-item"><span class="meta-label">${esc(t('due'))}</span><span class="meta-value accent">${esc(date(invoice.due_date))}</span></div>
       </div>
     </div>
   </div>
 
   <div class="parties">
     <div class="party-box">
-      <div class="party-title">Dodavatel</div>
+      <div class="party-title">${esc(t('supplier'))}</div>
       <div class="party-name">${esc(invoice.sender_name)}</div>
-      ${partyLines([invoice.sender_address, senderCityLine || null, invoice.sender_ico ? `IČO: ${invoice.sender_ico}` : null, invoice.sender_dic ? `DIČ: ${invoice.sender_dic}` : null, invoice.sender_email, invoice.sender_web, invoice.sender_phone])}
+      ${partyLines([invoice.sender_address, senderCityLine || null, invoice.sender_ico ? `${senderIds.company}: ${invoice.sender_ico}` : null, invoice.sender_dic ? `${senderIds.vat ?? t('vatId')}: ${invoice.sender_dic}` : null, invoice.sender_email, invoice.sender_web, invoice.sender_phone])}
     </div>
     <div class="party-box">
-      <div class="party-title">Odběratel</div>
+      <div class="party-title">${esc(t('customer'))}</div>
       <div class="party-name">${esc(invoice.client_name)}</div>
-      ${partyLines([invoice.client_address, clientCityLine || null, invoice.client_ico ? `IČO: ${invoice.client_ico}` : null, invoice.client_dic ? `DIČ: ${invoice.client_dic}` : null])}
+      ${partyLines([invoice.client_address, clientCityLine || null, invoice.client_ico ? `${clientIds.company}: ${invoice.client_ico}` : null, invoice.client_dic ? `${clientIds.vat ?? t('vatId')}: ${invoice.client_dic}` : null])}
     </div>
   </div>
 
   <table>
     <thead>
       <tr>
-        <th class="col-desc">Popis</th>
-        <th class="col-qty">Množ.</th>
-        <th class="col-unit">Jedn.</th>
-        <th class="col-price">Cena/jedn.</th>
-        ${invoice.vat_payer ? '<th class="col-vat">DPH</th>' : ''}
+        <th class="col-desc">${esc(t('colDescription'))}</th>
+        <th class="col-qty">${esc(t('colQty'))}</th>
+        <th class="col-unit">${esc(t('colUnit'))}</th>
+        <th class="col-price">${esc(t('colPrice'))}</th>
+        ${invoice.vat_payer ? `<th class="col-vat">${esc(vat)}</th>` : ''}
       </tr>
     </thead>
     <tbody>
@@ -285,15 +285,15 @@ export function renderInvoiceHtml({ invoice, items, qrCode }: RenderOptions): st
 
   ${invoice.notes ? `
   <div class="notes-box">
-    <div class="notes-label">Poznámky</div>
+    <div class="notes-label">${esc(t('notes'))}</div>
     <div class="notes-text">${esc(invoice.notes)}</div>
   </div>` : ''}
 
   <div class="footer">
-    <p class="footer-thanks">Děkujeme za spolupráci</p>
+    <p class="footer-thanks">${esc(t('thanks'))}</p>
     <div class="footer-meta">
-      <span>Faktura č. ${esc(invoice.invoice_number)}</span>
-      <span>Vystaveno přes Fakturo · ${esc(formatDate(invoice.issue_date))}</span>
+      <span>${esc(t('footerNumber', { number: invoice.invoice_number }))}</span>
+      <span>${esc(t('footerIssued', { date: date(invoice.issue_date) }))}</span>
     </div>
     ${invoice.sender_business_registry ? `<p class="footer-registry">${esc(invoice.sender_name)}, ${esc(invoice.sender_business_registry)}</p>` : ''}
   </div>

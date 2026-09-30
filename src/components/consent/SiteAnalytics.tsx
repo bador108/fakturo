@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
 import Script from 'next/script'
-import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { Link, usePathname } from '@/i18n/navigation'
+import { COUNTRY_CHOSEN_EVENT, readCookie } from '@/components/i18n/useCountry'
+import { COUNTRY_COOKIE } from '@/lib/countries'
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/next'
 import {
   OPEN_COOKIE_SETTINGS, clearAnalyticsCookies, isPrivatePath, readConsent, writeConsent, type Consent,
@@ -20,6 +22,7 @@ function redact(event: BeforeSendEvent): BeforeSendEvent {
 // Měření návštěvnosti: Vercel Web Analytics (bez cookies) běží vždy, Google Analytics jen se souhlasem.
 // Lišta se ukáže jen tehdy, když je GA nastavené — bez něj není k čemu dávat souhlas.
 export function SiteAnalytics() {
+  const t = useTranslations('consent')
   const pathname = usePathname() ?? '/'
   const [consent, setConsent] = useState<Consent | null>(null)
   const [open, setOpen] = useState(false)
@@ -27,10 +30,16 @@ export function SiteAnalytics() {
   useEffect(() => {
     const saved = readConsent()
     setConsent(saved)
-    if (GA_ID && !saved) setOpen(true)
     const reopen = () => setOpen(true)
+    // Při první návštěvě nejdřív výběr země — podle ní je i jazyk téhle lišty.
+    const offerWhenReady = () => { if (GA_ID && !readConsent() && readCookie(COUNTRY_COOKIE)) setOpen(true) }
+    offerWhenReady()
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen)
-    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen)
+    window.addEventListener(COUNTRY_CHOSEN_EVENT, offerWhenReady)
+    return () => {
+      window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen)
+      window.removeEventListener(COUNTRY_CHOSEN_EVENT, offerWhenReady)
+    }
   }, [])
 
   function choose(value: Consent) {
@@ -63,13 +72,13 @@ export function SiteAnalytics() {
       {GA_ID && open && !privatePage && (
         <div
           role="dialog"
-          aria-label="Nastavení cookies"
+          aria-label={t('settings')}
           className="fixed inset-x-4 bottom-4 z-[60] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[380px] rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_16px_40px_rgba(0,0,0,0.10)] animate-[cookie-in_0.5s_cubic-bezier(0.16,1,0.3,1)_both]"
         >
-          <p className="text-[15px] font-semibold tracking-[-0.01em] text-slate-900">Cookies</p>
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-slate-900">{t('title')}</p>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Návštěvnost webu měříme přes Google Analytics. Spustíme ho jen s tvým souhlasem, bez něj všechno funguje stejně.{' '}
-            <Link href="/gdpr#cookies" className="text-slate-900 underline underline-offset-2 hover:opacity-70">Víc informací</Link>
+            {t('text')}{' '}
+            <Link href="/gdpr#cookies" className="text-slate-900 underline underline-offset-2 hover:opacity-70">{t('more')}</Link>
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button
@@ -77,14 +86,14 @@ export function SiteAnalytics() {
               onClick={() => choose('denied')}
               className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition hover:bg-slate-50"
             >
-              Odmítnout
+              {t('deny')}
             </button>
             <button
               type="button"
               onClick={() => choose('granted')}
               className="rounded-xl bg-brand px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark"
             >
-              Povolit
+              {t('allow')}
             </button>
           </div>
         </div>
@@ -95,6 +104,7 @@ export function SiteAnalytics() {
 
 // Odkaz do patičky — souhlas musí jít odvolat stejně snadno, jako se dává.
 export function CookieSettingsLink({ style, className }: { style?: React.CSSProperties; className?: string }) {
+  const t = useTranslations('consent')
   if (!GA_ID) return null
   return (
     <button
@@ -103,7 +113,7 @@ export function CookieSettingsLink({ style, className }: { style?: React.CSSProp
       style={{ background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer', ...style }}
       className={className}
     >
-      Nastavení cookies
+      {t('settings')}
     </button>
   )
 }

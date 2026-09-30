@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import { ChevronDown, Search, UserCheck } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
 import type { Client } from '@/types'
 import { Skeleton } from '@/components/ui/states'
 
@@ -10,6 +12,8 @@ interface Props {
 }
 
 export function ClientPicker({ onSelect }: Props) {
+  const t = useTranslations('clientPicker')
+  const tc = useTranslations('common')
   const [open, setOpen] = useState(false)
   const [clients, setClients] = useState<Client[]>([])
   const [search, setSearch] = useState('')
@@ -72,10 +76,10 @@ export function ClientPicker({ onSelect }: Props) {
           </div>
           <div className="max-h-52 overflow-y-auto">
             {!loaded ? (
-              <div className="px-3"><div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-8 w-full rounded-lg" />)}<span className="sr-only">Načítám…</span></div></div>
+              <div className="px-3"><div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-8 w-full rounded-lg" />)}<span className="sr-only">{tc('loading')}</span></div></div>
             ) : filtered.length === 0 ? (
               <p className="text-xs text-slate-400 px-3 py-4 text-center">
-                {clients.length === 0 ? 'Žádní uložení klienti' : 'Nenalezen'}
+                {clients.length === 0 ? t('noClients') : t('notFound')}
               </p>
             ) : (
               filtered.map(c => (
@@ -87,7 +91,7 @@ export function ClientPicker({ onSelect }: Props) {
                 >
                   <p className="text-sm font-medium text-slate-800">{c.name}</p>
                   <p className="text-xs text-slate-400">
-                    {[c.ico && `IČO ${c.ico}`, c.city].filter(Boolean).join(' · ')}
+                    {[c.ico && t('companyId', { id: c.ico }), c.city].filter(Boolean).join(' · ')}
                   </p>
                 </button>
               ))
@@ -95,7 +99,7 @@ export function ClientPicker({ onSelect }: Props) {
           </div>
           {clients.length === 0 && loaded && (
             <div className="px-3 py-2 border-t border-slate-100">
-              <a href="/clients" className="text-xs text-brand hover:underline">+ Přidat klienta do adresáře →</a>
+              <Link href="/clients" className="text-xs text-brand hover:underline">{t('addToDirectory')}</Link>
             </div>
           )}
         </div>

@@ -1,7 +1,9 @@
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { Clock, Mail } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { reminderLabel, sortReminderDays } from '@/lib/reminderConfig'
+import { Link } from '@/i18n/navigation'
+import { useFormat } from '@/components/i18n/AppCountry'
+import { reminderLabel, sortReminderDays, type ReminderT } from '@/lib/reminderConfig'
 
 interface Props {
   dueDate: string
@@ -14,10 +16,10 @@ interface Props {
 
 type RowStatus = 'sent' | 'planned' | 'skipped'
 
-const STATUS: Record<RowStatus, { label: string; className: string }> = {
-  sent: { label: 'Odesláno', className: 'bg-emerald-50 text-emerald-700' },
-  planned: { label: 'Naplánováno', className: 'bg-emerald-50 text-emerald-600' },
-  skipped: { label: 'Neodesláno', className: 'bg-slate-100 text-slate-400' },
+const STATUS: Record<RowStatus, { label: 'rowSent' | 'rowPlanned' | 'rowSkipped'; className: string }> = {
+  sent: { label: 'rowSent', className: 'bg-emerald-50 text-emerald-700' },
+  planned: { label: 'rowPlanned', className: 'bg-emerald-50 text-emerald-600' },
+  skipped: { label: 'rowSkipped', className: 'bg-slate-100 text-slate-400' },
 }
 
 // datum splatnosti ± dny, počítané v UTC stejně jako cron (bez posunu časovou zónou)
@@ -27,10 +29,18 @@ function shiftDate(iso: string, days: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-const short = (iso: string) => `${Number(iso.slice(8, 10))}. ${Number(iso.slice(5, 7))}.`
+// krátké datum bez roku podle země uživatele (24. 9. / 9/24)
+function useShortDate() {
+  const { country } = useFormat()
+  const fmt = new Intl.DateTimeFormat(country.formatLocale, { day: 'numeric', month: 'numeric', timeZone: 'UTC' })
+  return (iso: string) => fmt.format(new Date(`${iso}T00:00:00Z`))
+}
 
 /** Časová osa automatických upomínek u odeslané faktury: splatnost + naplánované / odeslané upomínky. */
 export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClientEmail }: Props) {
+  const t = useTranslations('invoiceDetail')
+  const tr = useTranslations('reminders') as unknown as ReminderT
+  const short = useShortDate()
   const today = new Date().toISOString().slice(0, 10)
   const overdue = dueDate < today
   let ordinal = 0
@@ -38,7 +48,7 @@ export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClient
   const rows = sortReminderDays(reminderDays).map(d => {
     const date = shiftDate(dueDate, -d)
     const status: RowStatus = sentOffsets.includes(-d) ? 'sent' : date >= today && hasClientEmail ? 'planned' : 'skipped'
-    return { offset: d, date, label: reminderLabel(d < 0 ? ++ordinal : 0), status }
+    return { offset: d, date, label: reminderLabel(tr, d < 0 ? ++ordinal : 0), status }
   })
   const before = rows.filter(r => r.offset > 0)
   const after = rows.filter(r => r.offset < 0)
@@ -46,12 +56,12 @@ export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClient
   return (
     <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-        <h2 className="font-semibold text-slate-900">Automatické upomínky</h2>
-        <Link href="/settings" className="text-xs text-slate-400 hover:text-slate-600">Upravit v Nastavení</Link>
+        <h2 className="font-semibold text-slate-900">{t('autoReminders')}</h2>
+        <Link href="/settings" className="text-xs text-slate-400 hover:text-slate-600">{t('editInSettings')}</Link>
       </div>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-slate-500">Upomínky máš vypnuté.</p>
+        <p className="text-sm text-slate-500">{t('remindersOff')}</p>
       ) : (
         <ol className="relative space-y-3 before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-px before:bg-slate-100">
           {before.map(r => <Row key={r.offset} {...r} />)}
@@ -60,8 +70,8 @@ export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClient
               <Clock className="h-3.5 w-3.5" />
             </span>
             <span className="w-12 text-sm font-semibold text-slate-900">{short(dueDate)}</span>
-            <span className="text-sm text-slate-600">Splatnost</span>
-            {overdue && <span className="ml-auto text-xs rounded-full px-2 py-0.5 bg-red-50 text-red-600">Po splatnosti</span>}
+            <span className="text-sm text-slate-600">{t('due')}</span>
+            {overdue && <span className="ml-auto text-xs rounded-full px-2 py-0.5 bg-red-50 text-red-600">{t('overdue')}</span>}
           </li>
           {after.map(r => <Row key={r.offset} {...r} />)}
         </ol>
@@ -69,7 +79,7 @@ export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClient
 
       {!hasClientEmail && rows.length > 0 && (
         <p className="mt-4 text-xs text-amber-700 bg-amber-50 rounded-lg px-3 py-2">
-          Faktura nemá vyplněný e-mail klienta, takže upomínky neodejdou.
+          {t('noClientEmail')}
         </p>
       )}
     </div>
@@ -77,6 +87,8 @@ export function ReminderTimeline({ dueDate, reminderDays, sentOffsets, hasClient
 }
 
 function Row({ date, label, status }: { date: string; label: string; status: RowStatus }) {
+  const t = useTranslations('invoiceDetail')
+  const short = useShortDate()
   const muted = status === 'skipped'
   return (
     <li className={cn('relative flex items-center gap-3', muted && 'opacity-60')}>
@@ -85,7 +97,7 @@ function Row({ date, label, status }: { date: string; label: string; status: Row
       </span>
       <span className="w-12 text-sm font-semibold text-slate-900">{short(date)}</span>
       <span className="text-sm text-slate-600">{label}</span>
-      <span className={cn('ml-auto text-xs rounded-full px-2 py-0.5', STATUS[status].className)}>{STATUS[status].label}</span>
+      <span className={cn('ml-auto text-xs rounded-full px-2 py-0.5', STATUS[status].className)}>{t(STATUS[status].label)}</span>
     </li>
   )
 }

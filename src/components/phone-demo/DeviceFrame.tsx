@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
 import { FileCheck2 } from 'lucide-react'
+import { useDemoLocale } from '../demo/useDemoLocale'
 import { T, seg, easeOut } from './timeline'
 
 // Telefon kreslený v plné velikosti obrazovky 390×844 (jako skutečný mobil),
@@ -22,6 +24,9 @@ function StatusBar() {
 /** Potvrzení v appce po nahrání výpisu z banky — faktura se spárovala s platbou.
  *  (Záměrně ne systémová notifikace: Fakturo s bankou živě propojené není, platby páruje z výpisu.) */
 function PaymentBanner({ t }: { t: number }) {
+  const tr = useTranslations('phoneDemo')
+  const td = useTranslations('demo')
+  const { money } = useDemoLocale()
   const inP = easeOut(seg(t, [T.push[0], T.push[0] + 0.45]))
   const outP = seg(t, [T.tapPush + 0.05, T.toDash])
   if (inP <= 0 || outP >= 1) return null
@@ -32,8 +37,8 @@ function PaymentBanner({ t }: { t: number }) {
     >
       <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[11px] bg-emerald-50"><FileCheck2 className="h-5 w-5 text-emerald-700" /></span>
       <div className="flex-1 min-w-0 leading-tight">
-        <p className="text-[13px] font-semibold text-slate-900">Výpis spárován · +24 850,00 Kč</p>
-        <p className="text-[13px] text-slate-600 mt-0.5 truncate">Studio Pixel s.r.o. zaplatil 2026/042</p>
+        <p className="text-[13px] font-semibold text-slate-900">{tr('bannerTitle', { amount: money(24850) })}</p>
+        <p className="text-[13px] text-slate-600 mt-0.5 truncate">{tr('bannerText', { client: td('customerName') })}</p>
       </div>
     </div>
   )

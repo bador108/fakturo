@@ -33,8 +33,9 @@ export function generateInvoiceNumber(lastNumber?: string): string {
 /**
  * Formátuje číslo na měnu (výchozí CZK v českém formátu "1 000,00 Kč")
  */
-export function formatCurrency(amount: number, currency: string = 'CZK'): string {
-  return new Intl.NumberFormat('cs-CZ', {
+// formatLocale = BCP 47 podle země uživatele (cs-CZ, en-US, de-DE…), viz lib/countries.
+export function formatCurrency(amount: number, currency: string = 'CZK', formatLocale: string = 'cs-CZ'): string {
+  return new Intl.NumberFormat(formatLocale, {
     style: 'currency',
     currency: currency || 'CZK',
     minimumFractionDigits: 2,
@@ -45,10 +46,10 @@ export function formatCurrency(amount: number, currency: string = 'CZK'): string
 /**
  * Formátuje datum do českého tvaru (např. "14. 9. 2026")
  */
-export function formatDate(dateString: string): string {
+export function formatDate(dateString: string, formatLocale: string = 'cs-CZ'): string {
   if (!dateString) return '';
   const date = new Date(dateString);
-  return new Intl.DateTimeFormat('cs-CZ').format(date);
+  return new Intl.DateTimeFormat(formatLocale).format(date);
 }
 
 /**
@@ -129,11 +130,8 @@ export function calcTotals(
 ) {
   let subtotal = 0;
   let totalVat = 0;
-  const breakdownMap: Record<number, { base: number; vat: number; total: number }> = {
-    0: { base: 0, vat: 0, total: 0 },
-    12: { base: 0, vat: 0, total: 0 },
-    21: { base: 0, vat: 0, total: 0 },
-  };
+  // Sazby podle země dodavatele (21/12/0 v Česku, 23/13,5/9/0 v Irsku…) — mapa se plní podle položek
+  const breakdownMap: Record<number, { base: number; vat: number; total: number }> = {};
 
   items.forEach((item) => {
     const itemSubtotal = (Number(item.quantity) || 0) * (Number(item.unit_price) || 0);
@@ -161,7 +159,8 @@ export function calcTotals(
       base: data.base,
       vat: data.vat,
       total: data.total,
-    }));
+    }))
+    .sort((a, b) => a.rate - b.rate);
 
   return {
     subtotal,

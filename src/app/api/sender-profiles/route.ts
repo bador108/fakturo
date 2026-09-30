@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
+import { apiT } from '@/lib/apiLocale'
 
 export async function GET() {
   const { userId } = await auth()
@@ -20,6 +21,7 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -31,7 +33,7 @@ export async function POST(req: Request) {
     db.from('sender_profiles').select('*', { count: 'exact', head: true }).eq('user_id', userId),
   ])
   if (!isPro(getEffectivePlan(user?.plan ?? 'free', user?.email)) && (count ?? 0) >= 1) {
-    return NextResponse.json({ error: 'Víc profilů dodavatele je součástí Pro plánu.', code: 'PRO_REQUIRED' }, { status: 403 })
+    return NextResponse.json({ error: t('profilesPro'), code: 'PRO_REQUIRED' }, { status: 403 })
   }
 
   const { data, error } = await db

@@ -1,9 +1,9 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import { Upload, CheckCircle2, FileText, Loader2, AlertCircle, Check } from 'lucide-react'
-import { formatCurrency } from '@/lib/utils'
-import type { Currency } from '@/types'
+import { useFormat } from '@/components/i18n/AppCountry'
 
 interface Match {
   invoiceId: string
@@ -15,6 +15,9 @@ interface Match {
 }
 
 export function BankStatementUpload() {
+  const t = useTranslations('bankUpload')
+  const tc = useTranslations('common')
+  const { money, country } = useFormat()
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
   const [uploading, setUploading] = useState(false)
@@ -33,10 +36,10 @@ export function BankStatementUpload() {
       fd.append('file', file)
       const res = await fetch('/api/bank/upload', { method: 'POST', body: fd })
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? 'Chyba při zpracování'); return }
+      if (!res.ok) { setError(data.error ?? t('processingFailed')); return }
       setResult(data)
     } catch {
-      setError('Nepodařilo se nahrát soubor.')
+      setError(t('uploadFailed'))
     } finally {
       setUploading(false)
     }
@@ -70,10 +73,10 @@ export function BankStatementUpload() {
         <div className="h-12 w-12 bg-emerald-50 rounded-full flex items-center justify-center">
           <CheckCircle2 className="h-6 w-6 text-emerald-600" />
         </div>
-        <p className="font-semibold text-slate-800">Hotovo!</p>
-        <p className="text-sm text-slate-400">{result?.matches.length} faktur označeno jako zaplaceno.</p>
+        <p className="font-semibold text-slate-800">{t('done')}</p>
+        <p className="text-sm text-slate-400">{t('markedPaid', { count: result?.matches.length ?? 0 })}</p>
         <button onClick={() => { setResult(null); setConfirmed(false) }} className="text-xs text-brand hover:underline mt-1">
-          Nahrát další výpis
+          {t('uploadAnother')}
         </button>
       </div>
     )
@@ -82,15 +85,15 @@ export function BankStatementUpload() {
   return (
     <div className="space-y-4">
       <p className="text-sm text-slate-500">
-        Exportujte výpis z vašeho internetového bankovnictví (CSV nebo ABO) a nahrajte ho zde.
-        Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.
+        {t('intro')}
       </p>
 
-      <div className="text-xs text-slate-400 flex flex-wrap gap-2">
+      {/* Otestované formáty českých bank; jinde funguje obecný CSV výpis */}
+      {country.code === 'CZ' && <div className="text-xs text-slate-400 flex flex-wrap gap-2">
         {['Fio Banka', 'ČSOB', 'Komerční banka', 'Česká spořitelna', 'Raiffeisenbank', 'Air Bank', 'mBank', 'UniCredit', 'Moneta'].map(b => (
           <span key={b} className="bg-slate-50 border border-slate-100 rounded-full px-2 py-0.5">{b}</span>
         ))}
-      </div>
+      </div>}
 
       {/* Drop zone */}
       {!result && (
@@ -113,12 +116,12 @@ export function BankStatementUpload() {
           {uploading ? (
             <div className="flex flex-col items-center gap-2 text-slate-400">
               <Loader2 className="h-8 w-8 animate-spin text-brand" />
-              <p className="text-sm">Zpracovávám výpis...</p>
+              <p className="text-sm">{t('processing')}</p>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2 text-slate-400">
               <Upload className="h-8 w-8" />
-              <p className="text-sm font-medium text-slate-600">Přetáhněte výpis nebo klikněte pro výběr</p>
+              <p className="text-sm font-medium text-slate-600">{t('drop')}</p>
               <p className="text-xs">CSV, ABO, GPC, TXT</p>
             </div>
           )}
@@ -136,10 +139,8 @@ export function BankStatementUpload() {
       {result && (
         <div className="space-y-3">
           <p className="text-sm text-slate-500">
-            Načteno <strong>{result.transactions}</strong> transakcí
-            {result.matches.length > 0
-              ? ` · nalezena shoda pro ${result.matches.length} faktur`
-              : ' · žádná shoda s otevřenými fakturami'}
+            {t.rich('loaded', { count: result.transactions, b: chunks => <strong>{chunks}</strong> })}
+            {result.matches.length > 0 ? t('matches', { count: result.matches.length }) : t('noMatches')}
           </p>
 
           {result.matches.length > 0 ? (
@@ -155,7 +156,7 @@ export function BankStatementUpload() {
                       <p className="text-xs text-slate-400">#{m.invoiceNumber} · {m.txDate}</p>
                     </div>
                     <span className="text-sm font-semibold text-emerald-600">
-                      {formatCurrency(m.amount, m.currency as Currency)}
+                      {money(m.amount, m.currency)}
                     </span>
                     <Check className="h-4 w-4 text-emerald-500 shrink-0" />
                   </div>
@@ -169,16 +170,16 @@ export function BankStatementUpload() {
                   className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
                 >
                   {confirming ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                  Označit {result.matches.length} faktur jako zaplaceno
+                  {t('markPaid', { count: result.matches.length })}
                 </button>
                 <button onClick={() => setResult(null)} className="text-sm text-slate-400 hover:text-slate-600 px-3 py-2 rounded-lg">
-                  Zrušit
+                  {tc('cancel')}
                 </button>
               </div>
             </>
           ) : (
             <button onClick={() => setResult(null)} className="text-sm text-brand hover:underline">
-              Nahrát jiný výpis
+              {t('uploadOther')}
             </button>
           )}
         </div>

@@ -1,4 +1,5 @@
-export type VatRate = 0 | 12 | 21;
+// Sazba DPH v % — podle země dodavatele (lib/countries), např. 21, 12, 0 v Česku nebo 13.5 v Irsku.
+export type VatRate = number;
 
 export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled';
 
@@ -8,7 +9,7 @@ export type InvoiceFilter = 'all' | 'sent' | 'paid' | 'overdue' | 'draft';
 
 export type PaymentMethod = 'bank_transfer' | 'cash' | 'card';
 
-export type Currency = 'CZK' | 'EUR' | 'USD';
+export type Currency = 'CZK' | 'EUR' | 'USD' | 'GBP' | 'PLN';
 
 export type ReminderTone = 'pratelsky' | 'vecny' | 'formalni';
 
@@ -111,6 +112,8 @@ export interface Invoice {
   payment_method?: PaymentMethod;
   notes?: string;
   accent_color?: string;
+  // Jazyk dokladu (PDF, veřejný odkaz, e-mail); null = jazyk uživatele
+  language?: string | null;
 
   created_at?: string;
   updated_at?: string;
@@ -155,6 +158,7 @@ export interface InvoiceFormData {
   notes: string;
   items: InvoiceItemDraft[];
   accent_color?: string;
+  language?: string | null;
 }
 
 export interface SenderProfile {
@@ -208,6 +212,7 @@ export interface RecurringInvoice {
   currency: string;
   vat_rate: VatRate;
   notes?: string;
+  language?: string | null;
   due_days: number;
   items: InvoiceItemDraft[];
   created_at?: string;

@@ -1,7 +1,19 @@
 // Práce s daty ve tvaru YYYY-MM-DD bez časových pásem — Date se používá jen s místním časem v poledne.
 
-export const MONTHS = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec']
-export const WEEKDAYS = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne']
+// Názvy měsíců a dnů (od pondělí) v jazyce rozhraní
+export function monthNames(locale: string): string[] {
+  const f = new Intl.DateTimeFormat(locale, { month: 'long' })
+  return Array.from({ length: 12 }, (_, m) => {
+    const name = f.format(new Date(2026, m, 1, 12))
+    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1)
+  })
+}
+
+export function weekdayNames(locale: string): string[] {
+  const f = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+  // 5. 1. 2026 je pondělí
+  return Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 0, 5 + i, 12)))
+}
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -41,14 +53,15 @@ export function monthGrid(y: number, m: number): { iso: string; day: number; inM
   })
 }
 
-export function formatShort(iso: string): string {
+// formatLocale = formát země uživatele (30. 9. 2026 / 9/30/2026 / 30/09/2026)
+export function formatShort(iso: string, formatLocale = 'cs-CZ'): string {
   const p = parseIso(iso)
-  return p ? `${p.d}. ${p.m + 1}. ${p.y}` : ''
+  return p ? new Intl.DateTimeFormat(formatLocale).format(new Date(p.y, p.m, p.d, 12)) : ''
 }
 
-export function formatLong(iso: string): string {
+export function formatLong(iso: string, locale = 'cs-CZ'): string {
   const p = parseIso(iso)
   if (!p) return ''
-  return new Intl.DateTimeFormat('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
     .format(new Date(p.y, p.m, p.d, 12))
 }

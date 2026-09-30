@@ -41,12 +41,12 @@ export function rulesFor(year: number): { rules: TaxRules; exact: boolean } {
   return { rules: exact ? RULES[year] : RULES[LATEST_RULES_YEAR], exact }
 }
 
-// Výdajový paušál: procento z příjmů a strop příjmů, ze kterého se počítá.
+// Výdajový paušál: procento z příjmů a strop příjmů, ze kterého se počítá (popisky v překladech taxEstimate.cz.flatOptions).
 export const FLAT_EXPENSE_OPTIONS = [
-  { pct: 80, cap: 1_600_000, label: '80 % (zemědělství, řemeslné živnosti)' },
-  { pct: 60, cap: 1_200_000, label: '60 % (ostatní živnosti)' },
-  { pct: 40, cap: 800_000, label: '40 % (svobodná povolání, autorské honoráře)' },
-  { pct: 30, cap: 600_000, label: '30 % (příjmy z nájmu)' },
+  { pct: 80, cap: 1_600_000 },
+  { pct: 60, cap: 1_200_000 },
+  { pct: 40, cap: 800_000 },
+  { pct: 30, cap: 600_000 },
 ] as const
 
 export interface Breakdown {
@@ -87,19 +87,20 @@ export interface FlatTaxResult {
   eligible: boolean
   band: 1 | 2 | 3 | null
   yearly: number
-  reason?: string
+  // Klíč důvodu v překladech taxEstimate.cz.reasons
+  reason?: 'vatPayer' | 'band2' | 'over'
 }
 
 // Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou. Pásma podle příjmů;
 // druhé pásmo navíc vyžaduje, aby aspoň 75 % příjmů měly výdajový paušál 80 nebo 60 %.
 export function calcFlatTax(income: number, vatPayer: boolean, flatPct: number, rules: TaxRules): FlatTaxResult {
-  if (vatPayer) return { eligible: false, band: null, yearly: 0, reason: 'Plátce DPH nemůže do paušálního režimu.' }
+  if (vatPayer) return { eligible: false, band: null, yearly: 0, reason: 'vatPayer' }
   const [l1, l2, l3] = rules.flatTaxLimits
   if (income <= l1) return { eligible: true, band: 1, yearly: rules.flatTaxMonthly[0] * 12 }
   if (income <= l2) {
     if (flatPct >= 60) return { eligible: true, band: 2, yearly: rules.flatTaxMonthly[1] * 12 }
-    return { eligible: false, band: null, yearly: 0, reason: 'Nad 1 mil. Kč jsou pro paušální režim potřeba příjmy převážně s paušálem 80 nebo 60 %.' }
+    return { eligible: false, band: null, yearly: 0, reason: 'band2' }
   }
   if (income <= l3) return { eligible: true, band: 3, yearly: rules.flatTaxMonthly[2] * 12 }
-  return { eligible: false, band: null, yearly: 0, reason: 'Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou.' }
+  return { eligible: false, band: null, yearly: 0, reason: 'over' }
 }

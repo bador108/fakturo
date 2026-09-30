@@ -1,22 +1,26 @@
+import { useTranslations } from 'next-intl'
 import { TrendingUp, TrendingDown, Wallet, AlertCircle } from 'lucide-react'
 import { AppTopBar, AccountRow, AppDrawer } from './AppChrome'
-import { T, seg, easeOut, czk } from './timeline'
+import { T, seg, easeOut } from './timeline'
+import { useDemoLocale } from '../demo/useDemoLocale'
 
-const MONTHS = ['říj', 'lis', 'pro', 'led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář']
 const REVENUE = [22, 31, 18, 26, 34, 29, 38, 27, 33, 41, 45, 51]
 const EXPENSES = [6, 8, 5, 7, 9, 6, 10, 7, 8, 9, 11, 8]
 const PAYMENT = 24850
 
 /** Přehled z (dashboard)/dashboard — `paid` = verze po přijetí platby 2026/042 */
 export function DashboardScreen({ t, paid }: { t: number; paid: boolean }) {
+  const tr = useTranslations('phoneDemo')
+  const { amount, moneyRaw, money } = useDemoLocale()
   const inP = paid ? 1 : easeOut(seg(t, T.statsIn))
   const payP = paid ? easeOut(seg(t, T.revenueUp)) : 0
-  const revenue = 51300 * inP + PAYMENT * payP
+  const pay = amount(PAYMENT)
+  const revenue = amount(51300) * inP + pay * payP
   const stats = [
-    { title: 'Celkové příjmy', value: czk(revenue), color: '#16a34a', Icon: TrendingUp },
-    { title: 'Celkové výdaje', value: czk(7899 * inP), color: '#f43f5e', Icon: TrendingDown },
-    { title: 'Čistý zisk', value: `+${czk(43401 * inP + PAYMENT * payP)}`, color: '#059669', Icon: Wallet, green: true },
-    { title: 'Čeká na platbu', value: czk(24200 * inP), color: '#ef4444', Icon: AlertCircle },
+    { title: tr('statRevenue'), value: moneyRaw(revenue), color: '#16a34a', Icon: TrendingUp },
+    { title: tr('statExpenses'), value: moneyRaw(amount(7899) * inP), color: '#f43f5e', Icon: TrendingDown },
+    { title: tr('statProfit'), value: `+${moneyRaw(amount(43401) * inP + pay * payP)}`, color: '#059669', Icon: Wallet, green: true },
+    { title: tr('statPending'), value: moneyRaw(amount(24200) * inP), color: '#ef4444', Icon: AlertCircle },
   ]
   const drawerP = paid ? 0 : easeOut(seg(t, T.drawer))
 
@@ -25,8 +29,8 @@ export function DashboardScreen({ t, paid }: { t: number; paid: boolean }) {
       <AppTopBar />
       <div className="px-4 pt-4">
         <AccountRow />
-        <p className="text-2xl font-semibold text-slate-900">Přehled</p>
-        <p className="text-sm text-slate-400 mt-0.5">Pro plán · neomezené faktury</p>
+        <p className="text-2xl font-semibold text-slate-900">{tr('overview')}</p>
+        <p className="text-sm text-slate-400 mt-0.5">{tr('overviewSub')}</p>
 
         <div className="grid grid-cols-2 gap-3 mt-6">
           {stats.map(({ title, value, color, Icon, green }, i) => (
@@ -38,7 +42,7 @@ export function DashboardScreen({ t, paid }: { t: number; paid: boolean }) {
               <p className={`text-[15px] font-bold tabular-nums ${green ? 'text-emerald-600' : 'text-slate-900'}`}>{value}</p>
               {paid && i === 0 && payP > 0 && (
                 <span className="inline-block mt-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5" style={{ opacity: seg(t, [T.revenueUp[0], T.revenueUp[0] + 0.3]) }}>
-                  +24 850 Kč dnes
+                  {tr('today', { amount: money(PAYMENT, 0) })}
                 </span>
               )}
             </div>
@@ -53,14 +57,16 @@ export function DashboardScreen({ t, paid }: { t: number; paid: boolean }) {
 }
 
 function RevenueChart({ t, paid, payP }: { t: number; paid: boolean; payP: number }) {
+  const tr = useTranslations('phoneDemo')
+  const { months: MONTHS } = useDemoLocale()
   const grow = paid ? 1 : easeOut(seg(t, T.chartIn))
   const max = 80
   return (
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 mt-3">
-      <p className="text-[13px] font-semibold text-slate-800">Příjmy vs. výdaje</p>
+      <p className="text-[13px] font-semibold text-slate-800">{tr('chartTitle')}</p>
       <div className="flex gap-3 mt-1 text-[11px] text-slate-500">
-        <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#16a34a]" />Příjmy</span>
-        <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#fb7185]" />Výdaje</span>
+        <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#16a34a]" />{tr('chartIncome')}</span>
+        <span className="flex items-center gap-1"><i className="h-2 w-2 rounded-sm bg-[#fb7185]" />{tr('chartExpenses')}</span>
       </div>
       <div className="flex items-end justify-between h-[128px] mt-3 border-b border-slate-100">
         {MONTHS.map((m, i) => {

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { ReminderTone } from '@/types'
 import { cn } from '@/lib/utils'
 import { REMINDER_TONES, buildReminder, reminderLabel } from '@/lib/reminderConfig'
+import { useReminderLabels } from '@/components/reminders/useReminderLabels'
 
 interface Props {
   value: ReminderTone
@@ -15,33 +16,34 @@ interface Props {
 const PREVIEW_DAYS = [3, 7, 14]
 
 export function ReminderTonePicker({ value, onChange, senderName }: Props) {
+  const { t } = useReminderLabels()
   const [ordinal, setOrdinal] = useState(1)
-  const copy = buildReminder({ tone: value, ordinal, days: PREVIEW_DAYS[ordinal - 1], invoiceNumber: '2026/042', senderName })
+  const copy = buildReminder(t, { tone: value, ordinal, days: PREVIEW_DAYS[ordinal - 1], invoiceNumber: '2026/042', senderName })
 
   return (
     <div className="space-y-3">
-      <div role="radiogroup" aria-label="Tón upomínek" className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        {REMINDER_TONES.map(t => (
+      <div role="radiogroup" aria-label={t('toneGroup')} className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {REMINDER_TONES.map(tone => (
           <button
-            key={t.value}
+            key={tone}
             type="button"
             role="radio"
-            aria-checked={value === t.value}
-            onClick={() => onChange(t.value)}
+            aria-checked={value === tone}
+            onClick={() => onChange(tone)}
             className={cn(
               'text-left rounded-lg border p-3 transition-colors',
-              value === t.value ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white hover:bg-slate-50'
+              value === tone ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white hover:bg-slate-50'
             )}
           >
-            <span className="block text-sm font-semibold text-slate-900">{t.label}</span>
-            <span className="block text-xs text-slate-500 mt-0.5">{t.description}</span>
+            <span className="block text-sm font-semibold text-slate-900">{t(`tones.${tone}.label`)}</span>
+            <span className="block text-xs text-slate-500 mt-0.5">{t(`tones.${tone}.description`)}</span>
           </button>
         ))}
       </div>
 
       <div className="rounded-lg bg-slate-50 border border-slate-100 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <p className="text-xs text-slate-400">Náhled — {reminderLabel(ordinal)}</p>
+          <p className="text-xs text-slate-400">{t('preview', { label: reminderLabel(t, ordinal) })}</p>
           <div className="flex gap-1">
             {[1, 2, 3].map(o => (
               <button
@@ -62,7 +64,7 @@ export function ReminderTonePicker({ value, onChange, senderName }: Props) {
         <p className="text-sm font-semibold text-slate-900">{copy.subject}</p>
         <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{copy.greeting}<br />{copy.text}</p>
       </div>
-      <p className="text-xs text-slate-400">Každá další upomínka po splatnosti trochu přitvrdí, ale zůstane slušná.</p>
+      <p className="text-xs text-slate-400">{t('escalates')}</p>
     </div>
   )
 }

@@ -1,5 +1,8 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { useFormat } from '@/components/i18n/AppCountry'
+
 interface MonthBar {
   label: string
   revenue: number
@@ -24,6 +27,8 @@ export function ValueBubble({ x, y, text }: { x: number; y: number; text: string
 
 // ── Revenue vs Expenses bar chart ─────────────────────────────────
 export function RevenueExpensesChart({ months, color = '#16a34a' }: { months: MonthBar[]; color?: string }) {
+  const t = useTranslations('dashboard')
+  const { money0 } = useFormat()
   const maxVal = Math.max(...months.flatMap(m => [m.revenue, m.expenses]), 1)
   const H = 140
   const TOP_PAD = 26
@@ -37,11 +42,11 @@ export function RevenueExpensesChart({ months, color = '#16a34a' }: { months: Mo
       <div className="flex gap-4 mb-3 text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm inline-block" style={{ background: color }} />
-          Příjmy
+          {t('income')}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-rose-400 inline-block" />
-          Výdaje
+          {t('expenses')}
         </span>
       </div>
       <div>
@@ -55,8 +60,8 @@ export function RevenueExpensesChart({ months, color = '#16a34a' }: { months: Mo
             const x = i * groupW + 8
             const rH = Math.max(Math.round((m.revenue / maxVal) * H), m.revenue > 0 ? 3 : 0)
             const eH = Math.max(Math.round((m.expenses / maxVal) * H), m.expenses > 0 ? 3 : 0)
-            const revLabel = `${m.revenue.toLocaleString('cs-CZ')} Kč`
-            const expLabel = `${m.expenses.toLocaleString('cs-CZ')} Kč`
+            const revLabel = money0(m.revenue)
+            const expLabel = money0(m.expenses)
             return (
               <g key={m.label}>
                 <g className="group cursor-default">
@@ -80,10 +85,18 @@ export function RevenueExpensesChart({ months, color = '#16a34a' }: { months: Mo
   )
 }
 
-// ── Donut chart for expense categories ───────────────────────────
-export function CategoryDonut({ slices }: { slices: CategorySlice[] }) {
+// ── Donut chart (kategorie výdajů, stavy faktur, měny) ────────────
+// format: jak vypsat hodnotu — výchozí částka v domácí měně, u počtů faktur jen číslo.
+export function CategoryDonut({ slices, format, centerLabel }: {
+  slices: CategorySlice[]
+  format?: (amount: number, slice: CategorySlice) => string
+  centerLabel?: string
+}) {
+  const t = useTranslations('dashboard')
+  const { money0 } = useFormat()
+  const show = format ?? ((n: number) => money0(n))
   const total = slices.reduce((s, x) => s + x.amount, 0)
-  if (total === 0) return <p className="text-sm text-slate-400 py-6 text-center">Žádné výdaje</p>
+  if (total === 0) return <p className="text-sm text-slate-400 py-6 text-center">{t('noExpenses')}</p>
 
   const R = 76
   const cx = 96
@@ -108,13 +121,13 @@ export function CategoryDonut({ slices }: { slices: CategorySlice[] }) {
       <svg width={192} height={192} className="shrink-0">
         {paths.map((p, i) => (
           <path key={i} d={p.d} fill={p.color} opacity={0.9}>
-            <title>{`${p.label}: ${p.amount.toLocaleString('cs-CZ')} Kč (${Math.round(p.pct * 100)} %)`}</title>
+            <title>{`${p.label}: ${show(p.amount, p)} (${Math.round(p.pct * 100)} %)`}</title>
           </path>
         ))}
         {/* Center hole */}
         <circle cx={cx} cy={cy} r={44} fill="white" />
-        <text x={cx} y={cy - 6} textAnchor="middle" style={{ fontSize: 11, fill: '#64748b', fontFamily: 'inherit' }}>Výdaje</text>
-        <text x={cx} y={cy + 10} textAnchor="middle" style={{ fontSize: 10, fill: '#94a3b8', fontFamily: 'inherit' }}>celkem</text>
+        <text x={cx} y={cy - 6} textAnchor="middle" style={{ fontSize: 11, fill: '#64748b', fontFamily: 'inherit' }}>{centerLabel ?? t('expenses')}</text>
+        <text x={cx} y={cy + 10} textAnchor="middle" style={{ fontSize: 10, fill: '#94a3b8', fontFamily: 'inherit' }}>{t('total')}</text>
       </svg>
       <div className="min-w-[10rem] space-y-1.5 text-xs">
         {slices.map((s, i) => (
@@ -122,7 +135,7 @@ export function CategoryDonut({ slices }: { slices: CategorySlice[] }) {
             <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ background: s.color }} />
             <span className="text-slate-600 flex-1">{s.label}</span>
             <span className="text-slate-800 font-semibold tabular-nums ml-2 whitespace-nowrap">
-              {s.amount.toLocaleString('cs-CZ')} Kč
+              {show(s.amount, s)}
             </span>
           </div>
         ))}

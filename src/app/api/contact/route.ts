@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit'
 import { createServiceClient } from '@/lib/supabase'
 import { notifyOwner } from '@/lib/notifyOwner'
+import { apiT, requestLocale } from '@/lib/apiLocale'
 
 const RATE_LIMIT_MAX = 5
 const RATE_LIMIT_WINDOW_MIN = 60
@@ -9,21 +10,22 @@ const RATE_LIMIT_WINDOW_MIN = 60
 // Veřejný endpoint (kontaktní formulář, bez přihlášení) — rate-limitovaný podle IP,
 // ať to nejde zneužít na spam přes support@fakturo.online.
 export async function POST(req: Request) {
+  const t = await apiT(req)
   const ip = getClientIp(req)
   const allowed = await checkRateLimit('contact_form_requests', ip, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MIN)
   if (!allowed) {
-    return NextResponse.json({ error: 'Příliš mnoho zpráv, zkuste to prosím za chvíli.' }, { status: 429 })
+    return NextResponse.json({ error: t('contactTooMany') }, { status: 429 })
   }
 
   const { jmeno, email, predmet, zprava } = await req.json().catch(() => ({}))
   if (!jmeno || !email || !predmet || !zprava) {
-    return NextResponse.json({ error: 'Vyplňte prosím všechna pole.' }, { status: 400 })
+    return NextResponse.json({ error: t('contactMissing') }, { status: 400 })
   }
   if ([jmeno, email, predmet, zprava].some(v => typeof v !== 'string') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: 'Neplatné údaje.' }, { status: 400 })
+    return NextResponse.json({ error: t('invalidData') }, { status: 400 })
   }
   if (jmeno.length > 200 || zprava.length > 5000) {
-    return NextResponse.json({ error: 'Text je příliš dlouhý.' }, { status: 400 })
+    return NextResponse.json({ error: t('contactTooLong') }, { status: 400 })
   }
 
   const predmetLabel: Record<string, string> = {
@@ -34,6 +36,9 @@ export async function POST(req: Request) {
     jine: 'Jiné',
   }
 
+  // Zprávy z cizojazyčné verze webu mají v předmětu jazyk, ať je jasné, v jakém odpovědět.
+  const locale = requestLocale(req)
+  const subject = `${locale === 'cs' ? '' : `[${locale.toUpperCase()}] `}${predmetLabel[predmet] ?? predmet}`
   const db = createServiceClient()
 
   const { error } = await db.from('inbox_messages').insert({
@@ -41,16 +46,16 @@ export async function POST(req: Request) {
     category: predmet,
     name: jmeno,
     email,
-    subject: predmetLabel[predmet] ?? predmet,
+    subject,
     message: zprava,
   })
 
   if (error) {
     console.error('/api/contact: insert error:', error)
-    return NextResponse.json({ error: 'Nepodařilo se odeslat zprávu' }, { status: 500 })
+    return NextResponse.json({ error: t('contactFailed') }, { status: 500 })
   }
 
-  await notifyOwner(predmetLabel[predmet] ?? predmet, `${jmeno} (${email})`, zprava)
+  await notifyOwner(subject, `${jmeno} (${email})`, zprava)
 
   return NextResponse.json({ success: true })
 }

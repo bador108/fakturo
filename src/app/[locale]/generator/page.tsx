@@ -1,0 +1,294 @@
+'use client'
+
+import { useState, useCallback, useEffect } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { Plus, Trash2, FileDown, Search } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { DatePicker } from '@/components/ui/date-picker'
+import { addDays, todayIso } from '@/components/ui/calendar-utils'
+import { useToast } from '@/components/Toast'
+import { useCountry } from '@/components/i18n/useCountry'
+import { useInvoiceCountry } from '@/components/invoice/useInvoiceCountry'
+import { calcTotals, formatCurrency } from '@/lib/utils'
+import { COUNTRIES, type CountryCode } from '@/lib/countries'
+import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate } from '@/types'
+
+const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
+
+// Prázdná faktura pro zemi návštěvníka: měna, základní sazba DPH, jednotka v jazyce stránky.
+function emptyForm(code: CountryCode, unit: string): InvoiceFormData {
+  const c = COUNTRIES[code]
+  const today = todayIso()
+  return {
+    invoice_type: 'faktura',
+    sender_name: '', sender_address: '', sender_city: '', sender_zip: '', sender_country: code,
+    sender_ico: '', sender_dic: '', sender_bank: '', sender_iban: '', sender_email: '', sender_phone: '',
+    sender_logo_url: '', sender_business_registry: '', sender_web: '',
+    client_name: '', client_address: '', client_city: '', client_zip: '', client_country: code, client_ico: '',
+    client_dic: '', client_email: '',
+    invoice_number: `${new Date().getFullYear()}0001`, issue_date: today, duzp: today, due_date: addDays(today, 14),
+    variable_symbol: '', payment_method: 'bank_transfer',
+    currency: c.currency, vat_payer: c.vatIdLabel !== null, reverse_charge: false, notes: '',
+    items: [{ description: '', quantity: 1, unit, unit_price: 0, vat_rate: c.vatRates[0] }],
+  }
+}
+
+export default function GeneratorPage() {
+  const t = useTranslations('generator')
+  const tf = useTranslations('invoiceForm')
+  const locale = useLocale()
+  const { country, ready } = useCountry()
+  const [form, setForm] = useState<InvoiceFormData>(() => emptyForm(country, tf('defaultUnit')))
+  const [currentVatRate, setCurrentVatRate] = useState<VatRate>(COUNTRIES[country].vatRates[0])
+  const [loading, setLoading] = useState(false)
+  const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
+  const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
+  const { showError } = useToast()
+  const { sender, hasVat, vatName, vatRates, senderIds, clientIds } = useInvoiceCountry(form.sender_country, form.client_country)
+  const money = (n: number) => formatCurrency(n, form.currency, sender.formatLocale)
+
+  // Země z cookie je známá až v prohlížeči — prázdný formulář přizpůsobit jí
+  useEffect(() => {
+    if (!ready) return
+    setForm(emptyForm(country, tf('defaultUnit')))
+    setCurrentVatRate(COUNTRIES[country].vatRates[0])
+  }, [ready, country, tf])
+
+  const set = useCallback(<K extends keyof InvoiceFormData>(key: K, value: InvoiceFormData[K]) => {
+    setForm(f => ({ ...f, [key]: value }))
+  }, [])
+
+  const setItem = useCallback((index: number, field: keyof InvoiceItemDraft, value: string | number) => {
+    setForm(f => {
+      const items = f.items.map((item, i) =>
+        i === index ? { ...item, [field]: field === 'description' || field === 'unit' ? value : Number(value) } : item
+      )
+      return { ...f, items }
+    })
+  }, [])
+
+  function applyVatRateToAllItems(rate: VatRate) {
+    setCurrentVatRate(rate)
+    setForm(f => ({ ...f, items: f.items.map(item => ({ ...item, vat_rate: rate })) }))
+  }
+
+  const addItem = () => setForm(f => ({ ...f, items: [...f.items, { description: '', quantity: 1, unit: tf('defaultUnit'), unit_price: 0, vat_rate: currentVatRate }] }))
+  const removeItem = (i: number) => setForm(f => ({ ...f, items: f.items.filter((_, idx) => idx !== i) }))
+
+  const { subtotal, total, vatBreakdown } = calcTotals(form.items, form.vat_payer, form.reverse_charge)
+
+  async function lookupAres(type: 'sender' | 'client') {
+    const ico = type === 'sender' ? form.sender_ico : form.client_ico
+    if (!ico) return
+    setAresLoading(type)
+    setAresError(null)
+    try {
+      const res = await fetch(`/api/ares?ico=${encodeURIComponent(ico)}`)
+      if (!res.ok) { setAresError(type); return }
+      const data = await res.json()
+      if (type === 'sender') {
+        setForm(f => ({ ...f, sender_name: data.name || f.sender_name, sender_address: data.address || f.sender_address, sender_city: data.city || f.sender_city, sender_zip: data.zip || f.sender_zip, sender_dic: data.dic || f.sender_dic }))
+      } else {
+        setForm(f => ({ ...f, client_name: data.name || f.client_name, client_address: data.address || f.client_address, client_city: data.city || f.client_city, client_zip: data.zip || f.client_zip }))
+      }
+    } catch { setAresError(type) }
+    finally { setAresLoading(null) }
+  }
+
+  async function downloadPdf() {
+    setLoading(true)
+    try {
+      // Jazyk PDF = jazyk stránky
+      const res = await fetch('/api/pdf/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, language: locale }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => null)
+        showError(data?.error ?? t('pdfFailed'))
+        return
+      }
+      const blob = await res.blob()
+      const fileName = res.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] ?? `${form.invoice_number}.pdf`
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = fileName
+      a.click()
+      URL.revokeObjectURL(url)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const aresButton = (type: 'sender' | 'client', ico: string) => (
+    <>
+      <button type="button" onClick={() => lookupAres(type)} disabled={!ico || aresLoading === type} className="flex items-center gap-1 text-xs text-brand hover:underline disabled:opacity-40">
+        <Search className="h-3 w-3" />{aresLoading === type ? tf('aresLoading') : tf('aresLookup')}
+      </button>
+      {aresError === type && <p className="text-xs text-red-500">{tf('aresNotFound')}</p>}
+    </>
+  )
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-white border-b border-slate-100 sticky top-0 z-10">
+        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+          <Link href="/" className="text-lg font-bold text-brand tracking-tight">Fakturo</Link>
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-sm text-slate-500">{t('badge')}</span>
+            <Link href="/sign-up" className="text-sm bg-brand text-white px-3 py-1.5 rounded-lg hover:bg-brand-dark transition font-medium">
+              {t('signUp')}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
+            <p className="text-sm text-slate-400 mt-0.5">{t('subtitle')}</p>
+          </div>
+          <button
+            onClick={downloadPdf}
+            disabled={loading || !form.sender_name || !form.client_name}
+            className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
+          >
+            <FileDown className="h-4 w-4" />
+            {loading ? t('generating') : t('download')}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+          <Input label={tf('invoiceNumber')} value={form.invoice_number} onChange={e => set('invoice_number', e.target.value)} />
+          <Select label={tf('currency')} value={form.currency} onChange={e => set('currency', e.target.value as Currency)}>
+            {[sender.currency, ...CURRENCIES.filter(c => c !== sender.currency)].map(c => <option key={c} value={c}>{c}</option>)}
+          </Select>
+          <DatePicker label={tf('issueDate')} value={form.issue_date} onChange={v => set('issue_date', v)}
+            shortcuts={[{ label: tf('today'), value: todayIso() }, { label: tf('yesterday'), value: addDays(todayIso(), -1) }]} />
+          <DatePicker label={tf('dueDate')} value={form.due_date} onChange={v => set('due_date', v)}
+            shortcuts={[7, 14, 30].map(n => ({ label: tf('inDays', { n }), value: addDays(form.issue_date, n) }))} />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-5">
+          <section className="p-5 bg-white rounded-xl border border-slate-100 shadow-sm space-y-4">
+            <h2 className="font-semibold text-slate-800">{t('supplier')}</h2>
+            <div className="space-y-1">
+              <Input label={senderIds.company} value={form.sender_ico} onChange={e => set('sender_ico', e.target.value)} />
+              {sender.registry === 'ares' && aresButton('sender', form.sender_ico)}
+            </div>
+            <Input label={tf('name')} value={form.sender_name} onChange={e => set('sender_name', e.target.value)} />
+            <Input label={tf('address')} value={form.sender_address} onChange={e => set('sender_address', e.target.value)} />
+            <div className="grid grid-cols-2 gap-3">
+              <Input label={tf('city')} value={form.sender_city} onChange={e => set('sender_city', e.target.value)} />
+              <Input label={tf('zip')} value={form.sender_zip} onChange={e => set('sender_zip', e.target.value)} />
+            </div>
+            {senderIds.vat && <Input label={senderIds.vat} value={form.sender_dic} onChange={e => set('sender_dic', e.target.value)} />}
+            <Input label={tf('iban')} placeholder={tf('ibanPlaceholder')} value={form.sender_iban} onChange={e => set('sender_iban', e.target.value)} />
+            <div className="grid grid-cols-2 gap-3">
+              <Input label={tf('senderEmail')} type="email" value={form.sender_email} onChange={e => set('sender_email', e.target.value)} />
+              <Input label={tf('phone')} value={form.sender_phone} onChange={e => set('sender_phone', e.target.value)} />
+            </div>
+          </section>
+
+          <section className="p-5 bg-white rounded-xl border border-slate-100 shadow-sm space-y-4">
+            <h2 className="font-semibold text-slate-800">{t('customer')}</h2>
+            <div className="space-y-1">
+              <Input label={clientIds.company} value={form.client_ico} onChange={e => set('client_ico', e.target.value)} />
+              {sender.registry === 'ares' && aresButton('client', form.client_ico)}
+            </div>
+            <Input label={tf('name')} value={form.client_name} onChange={e => set('client_name', e.target.value)} />
+            <Input label={tf('address')} value={form.client_address} onChange={e => set('client_address', e.target.value)} />
+            <div className="grid grid-cols-2 gap-3">
+              <Input label={tf('city')} value={form.client_city} onChange={e => set('client_city', e.target.value)} />
+              <Input label={tf('zip')} value={form.client_zip} onChange={e => set('client_zip', e.target.value)} />
+            </div>
+          </section>
+        </div>
+
+        <section className="p-5 bg-white rounded-xl border border-slate-100 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold text-slate-800">{tf('items')}</h2>
+            {hasVat ? (
+              <Select label="" aria-label={tf('vatAllAria', { vat: vatName })} className="w-40" value={currentVatRate} onChange={e => applyVatRateToAllItems(Number(e.target.value))}>
+                {vatRates.map(r => <option key={r} value={r}>{tf('vatOption', { vat: vatName, rate: r })}</option>)}
+              </Select>
+            ) : (
+              <p className="text-xs text-slate-400">{tf('noVat')}</p>
+            )}
+          </div>
+          <div className="hidden md:grid grid-cols-[1fr_80px_90px_110px_40px] gap-3 text-xs font-medium text-slate-400 uppercase tracking-wider pb-1 border-b border-slate-100">
+            <span>{tf('colDescription')}</span><span>{tf('colQty')}</span><span>{tf('colUnit')}</span><span className="text-right">{tf('colPrice')}</span><span />
+          </div>
+          {form.items.map((item, i) => (
+            <div key={i} className="grid md:grid-cols-[1fr_80px_90px_110px_40px] gap-3 items-end">
+              <Input placeholder={tf('itemPlaceholder')} aria-label={tf('itemPlaceholder')} value={item.description} onChange={e => setItem(i, 'description', e.target.value)} />
+              <Input type="number" min={0} step="0.001" aria-label={tf('colQty')} value={item.quantity} onChange={e => setItem(i, 'quantity', e.target.value)} />
+              <Input placeholder={tf('defaultUnit')} aria-label={tf('unitLabel')} value={item.unit} onChange={e => setItem(i, 'unit', e.target.value)} />
+              <Input type="number" min={0} step="0.01" aria-label={tf('priceAria')} className="text-right" value={item.unit_price} onChange={e => setItem(i, 'unit_price', e.target.value)} />
+              <button type="button" onClick={() => removeItem(i)} disabled={form.items.length === 1} aria-label={tf('removeItem', { n: i + 1 })} className="p-2 text-slate-300 hover:text-red-400 transition disabled:opacity-30">
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
+          ))}
+          <button type="button" onClick={addItem} className="flex items-center gap-1.5 text-sm text-brand hover:underline">
+            <Plus className="h-4 w-4" />{tf('addItem')}
+          </button>
+          <div className="mt-4 flex flex-col items-end gap-1 text-sm">
+            {form.vat_payer && (
+              <>
+                <div className="flex gap-8 text-slate-400">
+                  <span>{tf('vatBase', { vat: vatName })}</span>
+                  <span className="w-32 text-right font-mono">{money(subtotal)}</span>
+                </div>
+                {vatBreakdown.map(b => (
+                  <div key={b.rate} className="flex gap-8 text-slate-400">
+                    <span>{tf('vatRow', { vat: vatName, rate: b.rate })}</span>
+                    <span className="w-32 text-right font-mono">{money(b.vat)}</span>
+                  </div>
+                ))}
+              </>
+            )}
+            <div className="flex gap-8 font-bold text-slate-900 text-base border-t border-slate-100 pt-2 mt-1">
+              <span>{tf('total')}</span>
+              <span className="w-32 text-right font-mono">{money(total)}</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+          <label className="block text-sm font-medium text-slate-600 mb-2">{tf('notes')}</label>
+          <textarea rows={3} value={form.notes} onChange={e => set('notes', e.target.value)}
+            placeholder={tf('notesPlaceholder')}
+            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-brand resize-none"
+          />
+        </section>
+
+        <div className="bg-brand-soft border border-brand-soft rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="font-semibold text-slate-900">{t('ctaTitle')}</p>
+            <p className="text-sm text-brand mt-1">{t('ctaText')}</p>
+          </div>
+          <Link href="/sign-up" className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm">
+            {t('signUp')}
+          </Link>
+        </div>
+
+        <div className="pb-8 flex justify-center">
+          <button
+            onClick={downloadPdf}
+            disabled={loading || !form.sender_name || !form.client_name}
+            className="inline-flex items-center gap-2 bg-brand text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
+          >
+            <FileDown className="h-4 w-4" />
+            {loading ? t('generatingPdf') : t('downloadFree')}
+          </button>
+        </div>
+      </main>
+    </div>
+  )
+}

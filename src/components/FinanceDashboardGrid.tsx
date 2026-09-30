@@ -8,7 +8,9 @@ import {
   Users, Calculator, Percent, AlertTriangle, Crown, Clock3, CalendarClock, PieChart, Coins,
   BarChart3, Target, StickyNote, Sparkles,
 } from 'lucide-react'
-import { cn, formatCurrency } from '@/lib/utils'
+import { useLocale, useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { useFormat } from '@/components/i18n/AppCountry'
 import { RevenueExpensesChart, CategoryDonut, ValueBubble } from '@/components/FinanceCharts'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
@@ -83,32 +85,39 @@ interface WidgetDef {
   size: { w: number; h: number; minW: number; minH: number }
 }
 
-const WIDGET_CATALOG: WidgetDef[] = [
-  { id: 'stat-revenue', title: 'Celkové příjmy', desc: 'Součet zaplacených faktur', icon: TrendingUp, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-expenses', title: 'Celkové výdaje', desc: 'Součet evidovaných výdajů', icon: TrendingDown, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-profit', title: 'Čistý zisk', desc: 'Příjmy minus výdaje', icon: Wallet, colorizable: false, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-vat', title: 'DPH k odvodu', desc: 'DPH ze zaplacených faktur', icon: Receipt, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-pending', title: 'Čeká na platbu', desc: 'Odeslané a po splatnosti', icon: AlertCircle, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-clients', title: 'Počet klientů', desc: 'Kolik klientů máš v evidenci', icon: Users, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-avg-invoice', title: 'Průměrná faktura', desc: 'Průměrná hodnota faktury', icon: Calculator, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'stat-margin', title: 'Zisková marže', desc: 'Marže v % z příjmů', icon: Percent, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'chart-revenue', title: 'Příjmy vs. výdaje', desc: 'Sloupcový graf posledních měsíců', icon: BarChart3, colorizable: true, size: { w: 6, h: 7, minW: 4, minH: 6 } },
-  { id: 'chart-category', title: 'Výdaje podle kategorií', desc: 'Donut graf kategorií výdajů', icon: PieChart, colorizable: false, size: { w: 6, h: 6, minW: 4, minH: 5 } },
-  { id: 'chart-status', title: 'Stav faktur', desc: 'Rozložení podle stavu', icon: PieChart, colorizable: false, size: { w: 6, h: 8, minW: 4, minH: 5 } },
-  { id: 'chart-currency', title: 'Rozložení měn', desc: 'Fakturováno v CZK/EUR/USD', icon: Coins, colorizable: false, size: { w: 6, h: 8, minW: 4, minH: 5 } },
-  { id: 'chart-weekly', title: 'Týdenní příjmy', desc: 'Posledních 8 týdnů', icon: BarChart3, colorizable: true, size: { w: 6, h: 6, minW: 4, minH: 4 } },
-  { id: 'list-overdue', title: 'Po splatnosti', desc: 'Faktury čekající na úhradu', icon: AlertTriangle, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
-  { id: 'list-top-clients', title: 'Top klienti', desc: '5 klientů s nejvyšším obratem', icon: Crown, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
-  { id: 'list-recent', title: 'Poslední faktury', desc: '5 nejnovějších faktur', icon: Clock3, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
-  { id: 'list-due-soon', title: 'Splatnost brzy', desc: 'Faktury splatné do 7 dní', icon: CalendarClock, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
-  { id: 'widget-goal', title: 'Měsíční cíl', desc: 'Nastav si cílový obrat', icon: Target, colorizable: true, size: { w: 4, h: 4, minW: 3, minH: 3 } },
-  { id: 'widget-note', title: 'Poznámka', desc: 'Volná poznámka / to-do', icon: StickyNote, colorizable: false, size: { w: 4, h: 5, minW: 3, minH: 3 } },
-  { id: 'widget-clock', title: 'Datum a čas', desc: 'Dekorativní widget', icon: Clock3, colorizable: false, size: { w: 2, h: 4, minW: 2, minH: 3 } },
-  { id: 'widget-quote', title: 'Motivace', desc: 'Citát na dobré ráno', icon: Sparkles, colorizable: false, size: { w: 4, h: 4, minW: 3, minH: 3 } },
-  { id: 'table-monthly', title: 'Měsíční přehled', desc: 'Tabulka fakturace po měsících', icon: BarChart3, colorizable: false, size: { w: 12, h: 7, minW: 6, minH: 4 } },
+const WIDGET_DEFS: Omit<WidgetDef, 'title' | 'desc'>[] = [
+  { id: 'stat-revenue', icon: TrendingUp, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-expenses', icon: TrendingDown, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-profit', icon: Wallet, colorizable: false, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-vat', icon: Receipt, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-pending', icon: AlertCircle, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-clients', icon: Users, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-avg-invoice', icon: Calculator, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'stat-margin', icon: Percent, colorizable: true, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'chart-revenue', icon: BarChart3, colorizable: true, size: { w: 6, h: 7, minW: 4, minH: 6 } },
+  { id: 'chart-category', icon: PieChart, colorizable: false, size: { w: 6, h: 6, minW: 4, minH: 5 } },
+  { id: 'chart-status', icon: PieChart, colorizable: false, size: { w: 6, h: 8, minW: 4, minH: 5 } },
+  { id: 'chart-currency', icon: Coins, colorizable: false, size: { w: 6, h: 8, minW: 4, minH: 5 } },
+  { id: 'chart-weekly', icon: BarChart3, colorizable: true, size: { w: 6, h: 6, minW: 4, minH: 4 } },
+  { id: 'list-overdue', icon: AlertTriangle, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
+  { id: 'list-top-clients', icon: Crown, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
+  { id: 'list-recent', icon: Clock3, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
+  { id: 'list-due-soon', icon: CalendarClock, colorizable: false, size: { w: 4, h: 6, minW: 3, minH: 4 } },
+  { id: 'widget-goal', icon: Target, colorizable: true, size: { w: 4, h: 4, minW: 3, minH: 3 } },
+  { id: 'widget-note', icon: StickyNote, colorizable: false, size: { w: 4, h: 5, minW: 3, minH: 3 } },
+  { id: 'widget-clock', icon: Clock3, colorizable: false, size: { w: 2, h: 4, minW: 2, minH: 3 } },
+  { id: 'widget-quote', icon: Sparkles, colorizable: false, size: { w: 4, h: 4, minW: 3, minH: 3 } },
+  { id: 'table-monthly', icon: BarChart3, colorizable: false, size: { w: 12, h: 7, minW: 6, minH: 4 } },
 ]
 
-const CATALOG_MAP = new Map(WIDGET_CATALOG.map(w => [w.id, w]))
+// Názvy a popisy widgetů v jazyce rozhraní
+function useWidgetCatalog() {
+  const t = useTranslations('dashboard') as unknown as (key: string) => string
+  return useMemo(() => {
+    const catalog: WidgetDef[] = WIDGET_DEFS.map(w => ({ ...w, title: t(`widgets.${w.id}.title`), desc: t(`widgets.${w.id}.desc`) }))
+    return { catalog, map: new Map(catalog.map(w => [w.id, w])) }
+  }, [t])
+}
 
 const DEFAULT_WIDGETS = ['stat-revenue', 'stat-expenses', 'stat-profit', 'stat-vat', 'stat-pending', 'chart-revenue', 'chart-category', 'table-monthly']
 
@@ -139,14 +148,6 @@ const DEFAULT_COLORS: Record<string, string> = {
   'chart-weekly': '#16a34a',
   'widget-goal': '#16a34a',
 }
-
-const QUOTES = [
-  'Malé kroky každý den vedou k velkým výsledkům.',
-  'Faktura vystavená včas je faktura zaplacená včas.',
-  'Nejlepší čas začít byl včera. Druhý nejlepší je teď.',
-  'Kázeň v účetnictví = klid v hlavě.',
-  'Klienti si pamatují, jak snadné bylo s tebou platit.',
-]
 
 function findNextY(layout: readonly LayoutItem[]): number {
   return layout.reduce((max, item) => Math.max(max, item.y + item.h), 0)
@@ -189,6 +190,8 @@ function initialLayouts(saved: DashboardLayout | null): ResponsiveLayouts {
 
 export function FinanceDashboardGrid(props: Props) {
   const { stats, chartMonths, catSlices, statusSlices, currencySlices, weeklyRevenue, topClients, overdueList, recentList, dueSoonList, monthRows, invoiceCount, initialLayout } = props
+  const t = useTranslations('dashboard')
+  const { catalog, map: catalogMap } = useWidgetCatalog()
 
   const [editing, setEditing] = useState(false)
   const [layouts, setLayouts] = useState<ResponsiveLayouts>(() => initialLayouts(initialLayout))
@@ -232,7 +235,7 @@ export function FinanceDashboardGrid(props: Props) {
 
   function addWidget(id: string) {
     if (activeWidgets.includes(id)) return
-    const def = CATALOG_MAP.get(id)
+    const def = catalogMap.get(id)
     if (!def) return
     const lgLayout = layouts.lg ?? []
     const y = findNextY(lgLayout)
@@ -292,7 +295,7 @@ export function FinanceDashboardGrid(props: Props) {
     persist({ layouts: DEFAULT_LAYOUT, colors: DEFAULT_COLORS, widgets: DEFAULT_WIDGETS, mobileOrder: null })
   }
 
-  const availableToAdd = useMemo(() => WIDGET_CATALOG.filter(w => !activeWidgets.includes(w.id)), [activeWidgets])
+  const availableToAdd = useMemo(() => catalog.filter(w => !activeWidgets.includes(w.id)), [catalog, activeWidgets])
   // Mobil: bez přetahovací mřížky (na úzkém displeji si sama přepočítá rozložení a rozhází karty).
   const isDesktop = useMediaQuery('(min-width: 768px)')
   // Pořadí widgetů pro mobil: vlastní pořadí z telefonu, jinak pořadí na počítači (shora dolů, zleva doprava).
@@ -348,7 +351,7 @@ export function FinanceDashboardGrid(props: Props) {
     return { ...layouts, md: layouts.md ?? packLayout(lg, 8), sm: layouts.sm ?? packLayout(lg, 4) }
   }, [layouts])
 
-  const colorizableActive = useMemo(() => WIDGET_CATALOG.filter(w => w.colorizable && activeWidgets.includes(w.id)), [activeWidgets])
+  const colorizableActive = useMemo(() => catalog.filter(w => w.colorizable && activeWidgets.includes(w.id)), [catalog, activeWidgets])
 
   return (
     <div>
@@ -380,7 +383,7 @@ export function FinanceDashboardGrid(props: Props) {
           )}
         >
           {editing ? <Check className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
-          {editing ? 'Hotovo' : 'Upravit rozložení'}
+          {editing ? t('done') : t('editLayout')}
         </button>
       </div>
 
@@ -388,7 +391,7 @@ export function FinanceDashboardGrid(props: Props) {
         <div className="md:hidden">
           {editing ? (
             <MobileLayoutEditor
-              active={orderedIds.flatMap(id => CATALOG_MAP.get(id) ?? [])}
+              active={orderedIds.flatMap(id => catalogMap.get(id) ?? [])}
               available={availableToAdd}
               colors={colors}
               onReorder={handleMobileReorder}
@@ -399,7 +402,7 @@ export function FinanceDashboardGrid(props: Props) {
               onDone={finishMobileEditing}
             />
           ) : (
-            <MobileWidgetList ids={orderedIds} titleOf={id => CATALOG_MAP.get(id)?.title ?? id} renderBody={renderBody} />
+            <MobileWidgetList ids={orderedIds} titleOf={id => catalogMap.get(id)?.title ?? id} renderBody={renderBody} />
           )}
         </div>
       )}
@@ -428,7 +431,7 @@ export function FinanceDashboardGrid(props: Props) {
             {activeWidgets.map(id => (
               <div key={id} className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden flex flex-col">
                 <WidgetHeader
-                  id={id}
+                  title={catalogMap.get(id)?.title ?? id}
                   editing={editing}
                   onRemove={() => removeWidget(id)}
                 />
@@ -445,7 +448,7 @@ export function FinanceDashboardGrid(props: Props) {
           <div className="w-72 shrink-0 space-y-4 sticky top-4">
             {colorizableActive.length > 0 && (
               <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
-                <h3 className="text-sm font-semibold text-slate-800 mb-3">Barvy</h3>
+                <h3 className="text-sm font-semibold text-slate-800 mb-3">{t('colors')}</h3>
                 <div className="space-y-2.5">
                   {colorizableActive.map(w => (
                     <div key={w.id} className="flex items-center justify-between gap-2">
@@ -469,11 +472,11 @@ export function FinanceDashboardGrid(props: Props) {
 
             <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-slate-800">Přidat widget</h3>
-                <button onClick={resetLayout} className="text-[11px] text-slate-400 hover:text-slate-600">Výchozí</button>
+                <h3 className="text-sm font-semibold text-slate-800">{t('addWidget')}</h3>
+                <button onClick={resetLayout} className="text-[11px] text-slate-400 hover:text-slate-600">{t('reset')}</button>
               </div>
               {availableToAdd.length === 0 ? (
-                <p className="text-xs text-slate-400">Všechny widgety jsou už na nástěnce.</p>
+                <p className="text-xs text-slate-400">{t('allAdded')}</p>
               ) : (
                 <div className="space-y-2 max-h-[70vh] overflow-y-auto pr-1">
                   {availableToAdd.map(w => {
@@ -505,16 +508,16 @@ export function FinanceDashboardGrid(props: Props) {
   )
 }
 
-function WidgetHeader({ id, editing, onRemove }: { id: string; editing: boolean; onRemove: () => void }) {
-  const def = CATALOG_MAP.get(id)
+function WidgetHeader({ title, editing, onRemove }: { title: string; editing: boolean; onRemove: () => void }) {
+  const t = useTranslations('dashboard')
   return (
     <div className="flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
       <div className="flex items-center gap-2 min-w-0">
         {editing && <GripVertical className="widget-drag-handle h-4 w-4 text-slate-300 cursor-move shrink-0" />}
-        <h3 className="font-semibold text-slate-800 text-sm truncate">{def?.title ?? id}</h3>
+        <h3 className="font-semibold text-slate-800 text-sm truncate">{title}</h3>
       </div>
       {editing && (
-        <button onClick={onRemove} className="text-slate-300 hover:text-red-500 transition shrink-0" title="Odebrat widget">
+        <button onClick={onRemove} className="text-slate-300 hover:text-red-500 transition shrink-0" title={t('removeWidget')} aria-label={t('removeWidget')}>
           <X className="h-3.5 w-3.5" />
         </button>
       )}
@@ -538,6 +541,7 @@ function StatBody({ value, icon, tint, valueClass = 'text-slate-900' }: { value:
 }
 
 function WeeklyBarChart({ data, color = '#16a34a' }: { data: { label: string; revenue: number }[]; color?: string }) {
+  const { money0 } = useFormat()
   const max = Math.max(...data.map(d => d.revenue), 1)
   const H = 100
   const TOP_PAD = 24
@@ -549,7 +553,7 @@ function WeeklyBarChart({ data, color = '#16a34a' }: { data: { label: string; re
       {data.map((d, i) => {
         const h = Math.max(Math.round((d.revenue / max) * H), d.revenue > 0 ? 3 : 0)
         const x = i * (barW + gap)
-        const label = `${d.revenue.toLocaleString('cs-CZ')} Kč`
+        const label = money0(d.revenue)
         return (
           <g key={i} className="group cursor-default">
             <rect x={x} y={TOP_PAD + H - h} width={barW} height={h} rx={4} fill={color} opacity={0.85} />
@@ -604,17 +608,21 @@ interface WidgetBodyProps {
 
 function WidgetBody(p: WidgetBodyProps) {
   const { id, stats, chartMonths, catSlices, statusSlices, currencySlices, weeklyRevenue, topClients, overdueList, recentList, dueSoonList, monthRows, invoiceCount, color, goal, onGoalChange, note, onNoteChange } = p
+  const t = useTranslations('dashboard')
+  const tStatus = useTranslations('common.status') as unknown as (key: string) => string
+  const { money } = useFormat()
+  const count = (n: number) => String(n)
 
   switch (id) {
     case 'stat-revenue':
-      return <StatBody value={formatCurrency(stats.totalRevenue, 'CZK')} tint={color} icon={<TrendingUp className="h-4 w-4" />} />
+      return <StatBody value={money(stats.totalRevenue)} tint={color} icon={<TrendingUp className="h-4 w-4" />} />
     case 'stat-expenses':
-      return <StatBody value={formatCurrency(stats.totalExpenses, 'CZK')} tint={color} icon={<TrendingDown className="h-4 w-4" />} />
+      return <StatBody value={money(stats.totalExpenses)} tint={color} icon={<TrendingDown className="h-4 w-4" />} />
     case 'stat-profit': {
       const positive = stats.netProfit >= 0
       return (
         <StatBody
-          value={`${positive ? '+' : ''}${formatCurrency(stats.netProfit, 'CZK')}`}
+          value={`${positive ? '+' : ''}${money(stats.netProfit)}`}
           tint={positive ? '#16a34a' : '#dc2626'}
           valueClass={positive ? 'text-emerald-700' : 'text-red-600'}
           icon={<Wallet className="h-4 w-4" />}
@@ -622,50 +630,50 @@ function WidgetBody(p: WidgetBodyProps) {
       )
     }
     case 'stat-vat':
-      return <StatBody value={formatCurrency(stats.totalVat, 'CZK')} tint={color} icon={<Receipt className="h-4 w-4" />} />
+      return <StatBody value={money(stats.totalVat)} tint={color} icon={<Receipt className="h-4 w-4" />} />
     case 'stat-pending':
-      return <StatBody value={formatCurrency(stats.totalPendingAndOverdue, 'CZK')} tint={color} icon={<AlertCircle className="h-4 w-4" />} />
+      return <StatBody value={money(stats.totalPendingAndOverdue)} tint={color} icon={<AlertCircle className="h-4 w-4" />} />
     case 'stat-clients':
       return <StatBody value={String(stats.clientCount)} tint={color} icon={<Users className="h-4 w-4" />} />
     case 'stat-avg-invoice':
-      return <StatBody value={formatCurrency(stats.avgInvoiceValue, 'CZK')} tint={color} icon={<Calculator className="h-4 w-4" />} />
+      return <StatBody value={money(stats.avgInvoiceValue)} tint={color} icon={<Calculator className="h-4 w-4" />} />
     case 'stat-margin':
       return <StatBody value={`${stats.marginPct.toFixed(1)} %`} tint={color} icon={<Percent className="h-4 w-4" />} />
 
     case 'chart-revenue':
       return <RevenueExpensesChart months={chartMonths} color={color} />
     case 'chart-category':
-      return catSlices.length === 0 ? <EmptyState text="Žádné výdaje" /> : <CategoryDonut slices={catSlices} />
+      return catSlices.length === 0 ? <EmptyState text={t('noExpenses')} /> : <CategoryDonut slices={catSlices} centerLabel={t('expenses')} />
     case 'chart-status':
-      return statusSlices.length === 0 ? <EmptyState text="Žádné faktury" /> : <CategoryDonut slices={statusSlices} />
+      return statusSlices.length === 0 ? <EmptyState text={t('noInvoices')} /> : <CategoryDonut slices={statusSlices.map(s => ({ ...s, label: tStatus(s.label) }))} format={count} centerLabel={t('invoicesCol')} />
     case 'chart-currency':
-      return currencySlices.length === 0 ? <EmptyState text="Žádné faktury" /> : <CategoryDonut slices={currencySlices} />
+      return currencySlices.length === 0 ? <EmptyState text={t('noInvoices')} /> : <CategoryDonut slices={currencySlices} format={(n, s) => money(n, s.label)} centerLabel={t('invoiced')} />
     case 'chart-weekly':
       return <WeeklyBarChart data={weeklyRevenue} color={color} />
 
     case 'list-overdue':
-      return overdueList.length === 0 ? <EmptyState text="Nic po splatnosti" /> : (
+      return overdueList.length === 0 ? <EmptyState text={t('nothingOverdue')} /> : (
         <div>{overdueList.map(i => (
-          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={formatCurrency(i.total, i.currency)} rightSub={`${i.daysOverdue} dní`} />
+          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={money(i.total, i.currency)} rightSub={t('daysOverdue', { count: i.daysOverdue })} />
         ))}</div>
       )
     case 'list-top-clients':
-      return topClients.length === 0 ? <EmptyState text="Zatím žádná data" /> : (
+      return topClients.length === 0 ? <EmptyState text={t('noData')} /> : (
         <div>{topClients.map((c, i) => (
-          <ListRow key={c.name} primary={`${i + 1}. ${c.name}`} right={formatCurrency(c.amount, 'CZK')} />
+          <ListRow key={c.name} primary={`${i + 1}. ${c.name}`} right={money(c.amount)} />
         ))}</div>
       )
     case 'list-recent':
-      return recentList.length === 0 ? <EmptyState text="Zatím žádné faktury" /> : (
+      return recentList.length === 0 ? <EmptyState text={t('noInvoices')} /> : (
         <div>{recentList.map(i => (
-          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={formatCurrency(i.total, i.currency)}
-            rightSub={i.status === 'paid' ? 'Zaplaceno' : i.status === 'sent' ? 'Odesláno' : i.status === 'draft' ? 'Koncept' : 'Storno'} />
+          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={money(i.total, i.currency)}
+            rightSub={tStatus(i.status)} />
         ))}</div>
       )
     case 'list-due-soon':
-      return dueSoonList.length === 0 ? <EmptyState text="Nic splatného tento týden" /> : (
+      return dueSoonList.length === 0 ? <EmptyState text={t('nothingDueSoon')} /> : (
         <div>{dueSoonList.map(i => (
-          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={formatCurrency(i.total, i.currency)} rightSub={i.dueDate} />
+          <ListRow key={i.id} primary={i.clientName} secondary={`#${i.invoiceNumber}`} right={money(i.total, i.currency)} rightSub={i.dueDate} />
         ))}</div>
       )
 
@@ -674,8 +682,8 @@ function WidgetBody(p: WidgetBodyProps) {
       return (
         <div className="h-full flex flex-col justify-center gap-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-500">{formatCurrency(stats.totalRevenue, 'CZK')}</span>
-            <span className="text-slate-400">cíl {formatCurrency(goal, 'CZK')}</span>
+            <span className="text-slate-500">{money(stats.totalRevenue)}</span>
+            <span className="text-slate-400">{t('goal', { amount: money(goal) })}</span>
           </div>
           <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
             <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: color ?? '#16a34a' }} />
@@ -697,14 +705,15 @@ function WidgetBody(p: WidgetBodyProps) {
         <textarea
           defaultValue={note}
           onBlur={e => onNoteChange(e.target.value)}
-          placeholder="Napiš si poznámku…"
+          placeholder={t('notePlaceholder')}
           className="w-full h-full min-h-[80px] resize-none rounded-lg border-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none"
         />
       )
     case 'widget-clock':
       return <ClockWidget />
     case 'widget-quote': {
-      const quote = QUOTES[new Date().getDate() % QUOTES.length]
+      const quotes = t.raw('quotes') as string[]
+      const quote = quotes[new Date().getDate() % quotes.length]
       return (
         <div className="h-full flex items-center">
           <p className="text-sm text-slate-600 italic leading-relaxed">&ldquo;{quote}&rdquo;</p>
@@ -714,18 +723,18 @@ function WidgetBody(p: WidgetBodyProps) {
 
     case 'table-monthly':
       return monthRows.length === 0 ? (
-        <EmptyState text="Žádná data" />
+        <EmptyState text={t('noData')} />
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-50">
-                <th className="py-2 text-left text-xs font-medium text-slate-400">Měsíc</th>
-                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">Faktur</th>
-                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">Základ DPH</th>
-                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">DPH</th>
-                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">Fakturováno</th>
-                <th className="py-2 text-right text-xs font-medium text-slate-400">Zaplaceno</th>
+                <th className="py-2 text-left text-xs font-medium text-slate-400">{t('month')}</th>
+                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">{t('invoicesCol')}</th>
+                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">{t('vatBase')}</th>
+                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">{t('vat')}</th>
+                <th className="px-3 py-2 text-right text-xs font-medium text-slate-400">{t('invoiced')}</th>
+                <th className="py-2 text-right text-xs font-medium text-slate-400">{t('paid')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
@@ -733,28 +742,28 @@ function WidgetBody(p: WidgetBodyProps) {
                 <tr key={row.month} className="hover:bg-slate-50/50">
                   <td className="py-3 font-medium text-slate-800 capitalize">{row.label}</td>
                   <td className="px-3 py-3 text-right text-slate-500">{row.invoiceCount}</td>
-                  <td className="px-3 py-3 text-right text-slate-600 tabular-nums">{formatCurrency(row.subtotal, 'CZK')}</td>
-                  <td className="px-3 py-3 text-right text-amber-600 tabular-nums">{formatCurrency(row.vatAmount, 'CZK')}</td>
-                  <td className="px-3 py-3 text-right text-slate-700 font-medium tabular-nums">{formatCurrency(row.total, 'CZK')}</td>
-                  <td className="py-3 text-right text-emerald-600 font-semibold tabular-nums">{formatCurrency(row.paidTotal, 'CZK')}</td>
+                  <td className="px-3 py-3 text-right text-slate-600 tabular-nums">{money(row.subtotal)}</td>
+                  <td className="px-3 py-3 text-right text-amber-600 tabular-nums">{money(row.vatAmount)}</td>
+                  <td className="px-3 py-3 text-right text-slate-700 font-medium tabular-nums">{money(row.total)}</td>
+                  <td className="py-3 text-right text-emerald-600 font-semibold tabular-nums">{money(row.paidTotal)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot className="border-t border-slate-100 bg-slate-50/50">
               <tr>
-                <td className="py-3 font-semibold text-slate-700">Celkem</td>
+                <td className="py-3 font-semibold text-slate-700">{t('sum')}</td>
                 <td className="px-3 py-3 text-right text-slate-600">{invoiceCount}</td>
                 <td className="px-3 py-3 text-right font-semibold text-slate-700 tabular-nums">
-                  {formatCurrency(monthRows.reduce((s, r) => s + r.subtotal, 0), 'CZK')}
+                  {money(monthRows.reduce((s, r) => s + r.subtotal, 0))}
                 </td>
                 <td className="px-3 py-3 text-right font-semibold text-amber-700 tabular-nums">
-                  {formatCurrency(monthRows.reduce((s, r) => s + r.vatAmount, 0), 'CZK')}
+                  {money(monthRows.reduce((s, r) => s + r.vatAmount, 0))}
                 </td>
                 <td className="px-3 py-3 text-right font-semibold text-slate-700 tabular-nums">
-                  {formatCurrency(monthRows.reduce((s, r) => s + r.total, 0), 'CZK')}
+                  {money(monthRows.reduce((s, r) => s + r.total, 0))}
                 </td>
                 <td className="py-3 text-right font-bold text-emerald-700 tabular-nums">
-                  {formatCurrency(stats.totalRevenue, 'CZK')}
+                  {money(stats.totalRevenue)}
                 </td>
               </tr>
             </tfoot>
@@ -767,6 +776,7 @@ function WidgetBody(p: WidgetBodyProps) {
 }
 
 function ClockWidget() {
+  const locale = useLocale()
   const [now, setNow] = useState<Date | null>(null)
   useEffect(() => {
     setNow(new Date())
@@ -776,8 +786,8 @@ function ClockWidget() {
   if (!now) return null
   return (
     <div className="h-full flex flex-col justify-center">
-      <p className="text-2xl font-bold text-slate-900 tabular-nums">{now.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' })}</p>
-      <p className="text-xs text-slate-400 mt-0.5 capitalize">{now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      <p className="text-2xl font-bold text-slate-900 tabular-nums">{now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</p>
+      <p className="text-xs text-slate-400 mt-0.5 capitalize">{now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
     </div>
   )
 }
