@@ -101,6 +101,8 @@ export function SiteNav() {
         </div>
 
         <div className="flex items-center gap-1.5">
+          {/* Jazyk a země vždy nahoře — na mobilu jen vlajka */}
+          <CountrySwitcher className="sm:hidden" compact />
           <CountrySwitcher className="hidden sm:block" />
           {isSignedIn ? (
             <Link
@@ -150,9 +152,6 @@ export function SiteNav() {
               {t(l.label)}
             </Link>
           ))}
-          <div className="flex items-center justify-between px-3 pt-2 sm:hidden" style={{ borderBottom: `1px solid ${C.border}` }}>
-            <CountrySwitcher />
-          </div>
           <div className="flex flex-col gap-2 p-3">
             {isSignedIn ? (
               <Link href="/dashboard" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>

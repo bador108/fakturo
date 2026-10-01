@@ -57,7 +57,7 @@ export async function PUT(
     // Ověření, že faktura patří přihlášenému uživateli
     const { data: existing } = await db
       .from('invoices')
-      .select('id')
+      .select('id, currency')
       .eq('id', params.id)
       .eq('user_id', userId)
       .single();
@@ -66,8 +66,9 @@ export async function PUT(
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
     }
 
-    // Cizí měna = jiná než domácí měna země uživatele
-    const foreignCurrency = invoiceData.currency && invoiceData.currency !== country.currency;
+    // Cizí měna = jiná než domácí měna země uživatele. Měnu, kterou faktura už má, jde upravit vždy
+    // (např. staré faktury v Kč po přepnutí účtu na jinou zemi).
+    const foreignCurrency = invoiceData.currency && invoiceData.currency !== country.currency && invoiceData.currency !== existing.currency;
     if (invoiceData.invoice_type === 'nabidka' || foreignCurrency) {
       const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single();
       const effectivePlan = getEffectivePlan(user?.plan ?? 'free', user?.email);

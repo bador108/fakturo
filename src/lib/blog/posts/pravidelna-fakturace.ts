@@ -11,7 +11,7 @@ export const pravidelnaFakturace: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Pokud každý měsíc vystavuješ stejné faktury stejným klientům, děláš práci, kterou má za tebe dělat počítač. Pravidelná fakturace je nejjednodušší způsob, jak si uvolnit ruce a nezapomenout.',
+      text: 'Pokud každý měsíc vystavuješ stejné faktury stejným klientům, děláš práci, kterou má za tebe dělat počítač. Pravidelná fakturace je nejjednodušší způsob, jak si uvolnit ruce a na žádnou fakturu nezapomenout.',
     },
     { t: 'h2', text: 'Kdy se pravidelná fakturace hodí' },
     {
@@ -53,7 +53,7 @@ export const pravidelnaFakturace: Post = {
     { t: 'h2', text: 'Kolik času si tím ušetříš' },
     {
       t: 'p',
-      text: 'Pokud máš třeba pět klientů s měsíčním paušálem, je to šedesát faktur za rok. Při pěti minutách na jednu to dělá pět hodin práce, které můžeš strávit něčím užitečnějším. Důležitější je ale to, že žádná fakturace nezapadne.',
+      text: 'Pokud máš třeba pět klientů s měsíčním paušálem, je to šedesát faktur za rok. Při pěti minutách na jednu to dělá pět hodin práce, které můžeš strávit něčím užitečnějším. Důležitější je ale to, že žádná faktura nezapadne.',
     },
     {
       t: 'tip',

@@ -45,7 +45,7 @@ export const upominkaNezaplacenaFaktura: Post = {
       t: 'ol',
       items: [
         'Pošli druhou upomínku s pevným termínem a upozorněním na úrok z prodlení',
-        'Zavolej. Osobní kontakt často vyřeší to, co e-maily neřešily',
+        'Zavolej. Osobní kontakt často vyřeší to, co e-maily nevyřešily',
         'Pošli předžalobní výzvu, ve které oznámíš, že věc předáš k vymáhání',
         'Podej návrh na vydání platebního rozkazu u soudu',
       ],

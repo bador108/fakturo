@@ -150,7 +150,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 <p className="text-sm text-slate-500 leading-relaxed mb-6">{t(`${plan.id}.description`)}</p>
 
                 {/* Features */}
-                <ul className="space-y-2 text-sm mb-7 flex-1">
+                <ul className="space-y-2 text-sm mb-7 flex-1 md:content-start">
                   {featureKeysFor(plan.id, locale).map(f => (
                     <li key={f.key} className={cn('flex items-center gap-2', f.included ? 'text-slate-600' : 'text-slate-300')}>
                       {f.included

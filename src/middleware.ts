@@ -22,6 +22,7 @@ const isPublicApi = createRouteMatcher([
   '/api/stripe/webhook(.*)',
   '/api/ares(.*)',
   '/api/pdf/generate(.*)',
+  '/api/cnb-rates(.*)',
 ])
 
 function localeOf(pathname: string): string | null {
