@@ -30,7 +30,7 @@ interface MonthRow {
   invoiceCount: number
 }
 
-interface Slice { label: string; amount: number; color: string }
+interface Slice { label: string; amount: number; color: string; weight?: number }
 interface ClientTotal { name: string; amount: number }
 interface OverdueItem { id: string; clientName: string; invoiceNumber: string; total: number; currency: string; daysOverdue: number }
 interface RecentItem { id: string; clientName: string; invoiceNumber: string; total: number; currency: string; status: string }

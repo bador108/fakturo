@@ -243,7 +243,8 @@ export default async function DashboardPage() {
   const currencyTotals = invoices.reduce((acc, i) => { acc[i.currency] = (acc[i.currency] ?? 0) + Number(i.total); return acc }, {} as Record<string, number>)
   const currencySlices = Object.entries(currencyTotals)
     .filter(([, v]) => v > 0)
-    .map(([key, amount]) => ({ label: key, amount: Math.round(amount), color: CURRENCY_COLORS[key] ?? '#94a3b8' }))
+    // Částka zůstává v původní měně, velikost výseče podle přepočtu — 1 000 € není 1 000 Kč
+    .map(([key, amount]) => ({ label: key, amount: Math.round(amount), weight: toHome(amount, key), color: CURRENCY_COLORS[key] ?? '#94a3b8' }))
 
   const weeklyRevenue = Array.from({ length: 8 }, (_, i) => {
     const weekStart = new Date(now.getTime() - (7 - i) * 7 * 86400000)

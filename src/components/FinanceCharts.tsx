@@ -13,6 +13,8 @@ interface CategorySlice {
   label: string
   amount: number
   color: string
+  // Velikost výseče, když se částky liší měnou (přepočet do domácí měny)
+  weight?: number
 }
 
 export function ValueBubble({ x, y, text }: { x: number; y: number; text: string }) {
@@ -95,7 +97,7 @@ export function CategoryDonut({ slices, format, centerLabel }: {
   const t = useTranslations('dashboard')
   const { money0 } = useFormat()
   const show = format ?? ((n: number) => money0(n))
-  const total = slices.reduce((s, x) => s + x.amount, 0)
+  const total = slices.reduce((s, x) => s + (x.weight ?? x.amount), 0)
   if (total === 0) return <p className="text-sm text-slate-400 py-6 text-center">{t('noExpenses')}</p>
 
   const R = 76
@@ -104,7 +106,7 @@ export function CategoryDonut({ slices, format, centerLabel }: {
   let cursor = -Math.PI / 2
 
   const paths = slices.map(s => {
-    const pct = s.amount / total
+    const pct = (s.weight ?? s.amount) / total
     const angle = pct * 2 * Math.PI
     const x1 = cx + R * Math.cos(cursor)
     const y1 = cy + R * Math.sin(cursor)
