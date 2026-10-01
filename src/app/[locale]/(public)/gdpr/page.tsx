@@ -76,7 +76,7 @@ function GdprCs() {
 
         <Section title="1. Správce osobních údajů">
           <p>Správcem osobních údajů je Jiří Zahrádka, IČO 29695759, fyzická osoba podnikající dle živnostenského zákona, provozovatel služby Fakturo (<strong>fakturo.online</strong>), Česká republika.</p>
-          <p style={{ marginTop: 12 }}>Kontaktní email: <strong>support@fakturo.online</strong></p>
+          <p style={{ marginTop: 12 }}>Kontaktní e-mail: <strong>support@fakturo.online</strong></p>
         </Section>
 
         <Section title="2. Jaké osobní údaje zpracováváme">
@@ -131,7 +131,7 @@ function GdprCs() {
           <BulletList items={[
             'Právo na přístup k osobním údajům (čl. 15 GDPR)',
             'Právo na opravu nepřesných údajů (čl. 16 GDPR)',
-            'Právo na výmaz („právo být zapomenut") (čl. 17 GDPR)',
+            'Právo na výmaz („právo být zapomenut“) (čl. 17 GDPR)',
             'Právo na omezení zpracování (čl. 18 GDPR)',
             'Právo na přenositelnost dat (čl. 20 GDPR) — export v PDF nebo CSV',
             'Právo vznést námitku (čl. 21 GDPR)',
@@ -162,13 +162,13 @@ function GdprCs() {
         </Section>
 
         <Section title="9. Změny těchto zásad">
-          <p>O podstatných změnách vás budeme informovat emailem a upozorněním v aplikaci, a to nejméně 14 dní předem. Aktuální verze je vždy dostupná na této stránce.</p>
+          <p>O podstatných změnách vás budeme informovat e-mailem a upozorněním v aplikaci, a to nejméně 14 dní předem. Aktuální verze je vždy dostupná na této stránce.</p>
         </Section>
 
         <Section title="10. Kontakt">
           <p>Pro jakékoli dotazy ke zpracování osobních údajů nás kontaktujte:</p>
           <BulletList items={[
-            'Email: support@fakturo.online',
+            'E-mail: support@fakturo.online',
             'Formulář: fakturo.online/kontakt',
           ]} />
         </Section>

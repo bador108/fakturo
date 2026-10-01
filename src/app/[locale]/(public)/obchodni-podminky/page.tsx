@@ -77,11 +77,11 @@ function TermsCs() {
         <Section title="1. Poskytovatel a úvodní ustanovení">
           <p>Provozovatelem služby Fakturo (<strong>fakturo.online</strong>) je Jiří Zahrádka, IČO 29695759, fyzická osoba podnikající dle živnostenského zákona (dále jen „Poskytovatel“). Sídlo je dohledatelné ve veřejném živnostenském rejstříku.</p>
           <p style={{ marginTop: 12 }}>Tyto obchodní podmínky upravují vzájemná práva a povinnosti Poskytovatele a osoby, která užívá službu Fakturo (dále jen „Uživatel“). Registrací účtu nebo užíváním služby Uživatel vyjadřuje souhlas s těmito podmínkami.</p>
-          <p style={{ marginTop: 12 }}>Kontaktní email: <strong>support@fakturo.online</strong></p>
+          <p style={{ marginTop: 12 }}>Kontaktní e-mail: <strong>support@fakturo.online</strong></p>
         </Section>
 
         <Section title="2. Popis služby">
-          <p>Fakturo je webová aplikace pro tvorbu a správu faktur, evidenci klientů a výdajů, sledování cashflow a související fakturační agendu, určená především pro OSVČ, freelancery a malé firmy v České republice.</p>
+          <p>Fakturo je webová aplikace pro tvorbu a správu faktur, evidenci klientů a výdajů, sledování cashflow a související fakturační agendu, určená především pro OSVČ, freelancery a malé firmy v České republice i v dalších zemích.</p>
           <p style={{ marginTop: 12 }}>Službu lze užívat v bezplatné variantě s omezeným rozsahem funkcí nebo v placených variantách (Start, Pro) s rozšířenými funkcemi. Aktuální rozsah a ceny jednotlivých variant jsou uvedeny na stránce <a href="/cenik" style={{ color: C.primary, textDecoration: 'none' }}>Ceník</a>.</p>
           <p style={{ marginTop: 12 }}>Uživatel odpovídá za to, že faktury vystavené ve Fakturu splňují požadavky státu, ve kterém podniká. V některých státech (např. v Itálii, Polsku nebo Portugalsku) je povinná elektronická fakturace přes státní systém nebo certifikovaný software, kterou Fakturo zatím neposkytuje.</p>
         </Section>
@@ -150,7 +150,7 @@ function TermsCs() {
         </Section>
 
         <Section title="10. Duševní vlastnictví">
-          <p>Software, design a obsah služby Fakturo jsou chráněny autorským právem a náleží Poskytovateli. Uživateli nevzniká užíváním služby žádné vlastnické právo k software, pouze licence k jeho užívání v rozsahu daném těmito podmínkami.</p>
+          <p>Software, design a obsah služby Fakturo jsou chráněny autorským právem a náleží Poskytovateli. Uživateli nevzniká užíváním služby žádné vlastnické právo k softwaru, pouze licence k jeho užívání v rozsahu daném těmito podmínkami.</p>
           <p style={{ marginTop: 12 }}>Data a dokumenty, které Uživatel do služby vloží nebo vytvoří (faktury, klientská data apod.), zůstávají jeho vlastnictvím a lze je kdykoliv exportovat.</p>
         </Section>
 
@@ -159,7 +159,7 @@ function TermsCs() {
         </Section>
 
         <Section title="12. Změny obchodních podmínek">
-          <p>Poskytovatel může tyto podmínky přiměřeně měnit, zejména v souvislosti se změnou rozsahu služby nebo právních předpisů. O podstatných změnách bude Uživatel informován emailem nebo oznámením v aplikaci, a to nejméně 14 dní předem. Aktuální znění je vždy dostupné na této stránce.</p>
+          <p>Poskytovatel může tyto podmínky přiměřeně měnit, zejména v souvislosti se změnou rozsahu služby nebo právních předpisů. O podstatných změnách bude Uživatel informován e-mailem nebo oznámením v aplikaci, a to nejméně 14 dní předem. Aktuální znění je vždy dostupné na této stránce.</p>
         </Section>
 
         <Section title="13. Závěrečná ustanovení">

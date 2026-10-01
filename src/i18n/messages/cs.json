@@ -190,11 +190,11 @@
       },
       {
         "title": "Bez ruční práce",
-        "text": "Opakující se faktury a upomínky odejdou samy, přesně podle rozvrhu, kterej si nastavíš jednou."
+        "text": "Opakující se faktury a upomínky odejdou samy, přesně podle rozvrhu, který si nastavíš jednou."
       }
     ],
     "featuresKicker": "Funkce",
-    "featuresTitle": "Méně klikání víc tvojí práce",
+    "featuresTitle": "Méně klikání, víc tvé práce",
     "featuresText": "Vše, co OSVČ potřebuje k profesionální fakturaci. Nic, co nepotřebuje.",
     "rowSpeedTag": "Rychlost",
     "rowSpeedTitle": "Vystav fakturu za 30 vteřin",
@@ -212,7 +212,7 @@
       },
       {
         "title": "Víceměnové faktury",
-        "text": "CZK · EUR · USD s live kurzy ČNB. DPH 0, 12, 21 %."
+        "text": "CZK, EUR a USD s aktuálními kurzy ČNB. DPH 0, 12 a 21 %."
       },
       {
         "title": "EU faktury",
@@ -244,7 +244,7 @@
       },
       {
         "q": "Funguje to s českou legislativou?",
-        "a": "Plátce i neplátce DPH a reverse charge. Vše, co OSVČ v ČR potřebuje."
+        "a": "Ano. Plátce i neplátce DPH, reverse charge i vše ostatní, co OSVČ v ČR potřebuje."
       },
       {
         "q": "Umí Fakturo počítat DPH?",
@@ -264,7 +264,7 @@
       },
       {
         "q": "Funguje to v EU?",
-        "a": "Cizí měny (CZK, EUR, USD) a reverse charge pro faktury do zemí EU."
+        "a": "Ano. Cizí měny (CZK, EUR, USD) i reverse charge pro faktury do zemí EU."
       },
       {
         "q": "Jsou moje data v bezpečí?",
@@ -309,7 +309,7 @@
     "trustImport": "Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a faktury i klienty se <strong>převedou samy</strong>. Když něco nepůjde, převedeme je za tebe zdarma.",
     "pricingKicker": "Ceník",
     "pricingTitle": "Ceny bez háčku",
-    "pricingText": "Začni zdarma, plať jen když to appka fakt využiješ.",
+    "pricingText": "Začni zdarma a plať, až ti appka opravdu pomůže.",
     "ctaTitle": "Vystav první fakturu za 30 sekund",
     "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Žádný závazek. Žádné překvapení.",
     "ctaButton": "Vystav fakturu zdarma →",
@@ -329,7 +329,7 @@
         "idoklad": "~290 Kč"
       },
       {
-        "label": "Zdarma varianta",
+        "label": "Varianta zdarma",
         "fakturo": "5 faktur/měs, 5 klientů",
         "fakturoid": "do 5 klientů",
         "idoklad": "omezené doklady"
@@ -378,15 +378,15 @@
     "reference": "VS {ref}",
     "matched": "Spárováno → {number}",
     "retainer": "Měsíční retainer · Studio Pixel",
-    "retainerTerms": "{amount} · k 28. dni v měsíci",
+    "retainerTerms": "{amount} · každý měsíc 28. dne",
     "active": "Aktivní",
     "paid": "Zaplaceno",
     "scheduled": "Naplánováno",
     "dates": [
-      "28. dub 2026",
-      "28. bře 2026",
-      "28. úno 2026",
-      "28. kvě 2026"
+      "28. 4. 2026",
+      "28. 3. 2026",
+      "28. 2. 2026",
+      "28. 5. 2026"
     ]
   },
   "plans": {
@@ -413,7 +413,7 @@
     "start": {
       "name": "Start",
       "subtitle": "Pro aktivní freelancery",
-      "description": "Pro každýho, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi."
+      "description": "Pro každého, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi."
     },
     "pro": {
       "name": "Pro",
@@ -510,7 +510,7 @@
     "quantity": "Množství",
     "unit": "Jednotka",
     "unitValue": "ks",
-    "unitPrice": "Cena / jednotku",
+    "unitPrice": "Cena za jednotku",
     "addItem": "Přidat položku",
     "total": "Celkem",
     "invoices": "Faktury",
@@ -677,7 +677,7 @@
     "clients": "Klienti",
     "clientsCount": "6 klientů celkem",
     "newClient": "Nový klient",
-    "clientSearch": "Hledat klienta, IČO, email…",
+    "clientSearch": "Hledat klienta, IČO, e-mail…",
     "companyId": "IČO {id}",
     "clientInvoices": "Faktury →",
     "clientNames": [
@@ -737,7 +737,7 @@
     "monthlyFreq": "Měsíčně",
     "quarterly": "Čtvrtletně",
     "yearly": "Ročně",
-    "next": "příští {date}",
+    "next": "další {date}",
     "active": "Aktivní",
     "paused": "Pozastaveno",
     "settings": "Nastavení",
@@ -748,7 +748,7 @@
     "autoRenew": "Automaticky obnovovat",
     "autoRenewText": "Další platba proběhne {date}. Vypnout můžeš kdykoliv.",
     "remindersSection": "Upomínky",
-    "remindersText": "Fakturo samo pošle klientovi e‑mail, když se faktura blíží splatnosti nebo je po ní. Vyber kdy a jakým tónem.",
+    "remindersText": "Fakturo samo pošle klientovi e‑mail, když se faktura blíží splatnosti nebo je po ní. Vyber, kdy a jakým tónem.",
     "tone": "Tón upomínek",
     "when": "Kdy upomínky posílat",
     "afterDue": "po splatnosti",
@@ -796,19 +796,19 @@
     "metaTitle": "Funkce – Fakturo",
     "metaDescription": "Vše, co potřebuješ pro profesionální fakturaci. Faktury za 30 sekund, párování plateb z výpisu banky, opakované fakturace a export pro účetní.",
     "kicker": "Funkce",
-    "titleA": "Vše co potřebuješ pro fakturaci",
+    "titleA": "Vše, co potřebuješ pro fakturaci",
     "titleB": "Nic navíc",
-    "text": "Fakturo je postavené tak, abys vystavil fakturu za 30 sekund — ne za 30 minut.",
+    "text": "Fakturo je postavené tak, aby vystavení faktury trvalo 30 sekund — ne 30 minut.",
     "cta": "Vyzkoušet zdarma →",
     "groups": [
       {
         "title": "Vystavování faktur",
         "desc": "Faktura za 30 sekund — žádné zbytečné klikání.",
         "items": [
-          "Automatické vyplnění z ARES podle IČO",
+          "Automatické vyplnění firmy z ARESu podle IČO",
           "Autocomplete klientů a položek z databáze",
-          "Šablony pro opakované typy faktur",
-          "Výpočet DPH (0 %, 12 %, 21 %) automaticky",
+          "Šablony pro opakující se typy faktur",
+          "Automatický výpočet DPH (0 %, 12 %, 21 %)",
           "Víceměnové faktury — CZK, EUR, USD s kurzy ČNB",
           "PDF ke stažení nebo odeslání přímo z aplikace",
           "QR platba přímo na faktuře"
@@ -819,9 +819,8 @@
         "desc": "Vše o klientovi na jednom místě.",
         "items": [
           "Centrální adresář klientů",
-          "Automatické předvyplnění z IČO přes ARES",
-          "Historie faktur per klient",
-          "Označení preferované měny a splatnosti",
+          "Historie faktur u každého klienta",
+          "Výchozí splatnost u každého klienta",
           "Export klientů v CSV"
         ]
       },
@@ -829,10 +828,10 @@
         "title": "Sledování plateb",
         "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
         "items": [
-          "Napojení na Fio, ČSOB, KB a Air Bank",
-          "Párování plateb z výpisu banky (CSV i ABO)",
+          "Párování plateb z nahraného výpisu banky (CSV i ABO)",
           "Upomínky — první, druhá, třetí. Tón si nastavíš.",
           "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
+          "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
           "Export faktur a výdajů v CSV, faktur také v PDF"
         ]
       },
@@ -841,7 +840,7 @@
         "desc": "Předej podklady účetní jedním kliknutím.",
         "items": [
           "Měsíční balíček faktur v PDF i ZIP",
-          "Export do Pohoda XML formátu",
+          "Export do formátu Pohoda XML",
           "Přehled příjmů po měsících",
           "Podpora plátce i neplátce DPH",
           "Reverse charge a cizí měny"
@@ -853,8 +852,9 @@
         "items": [
           "Responzivní webová aplikace bez instalace",
           "Vystav fakturu z mobilu za méně než minutu",
-          "Notifikace při přijetí platby",
-          "Funkční na iOS i Androidu"
+          "Přidání na plochu jako u běžné aplikace",
+          "Oznámení o fakturách po splatnosti",
+          "Funguje na iOS i Androidu"
         ]
       }
     ],
@@ -863,7 +863,7 @@
   },
   "pricingPage": {
     "metaTitle": "Ceník – Fakturo",
-    "metaDescription": "Jednoduché ceny bez překvapení. Free plán zdarma (5 faktur/měsíc), Start 99 Kč/měsíc, Pro 249 Kč/měsíc.",
+    "metaDescription": "Jednoduché ceny bez překvapení. Plán Free zdarma (5 faktur měsíčně), Start za 99 Kč měsíčně, Pro za 249 Kč měsíčně.",
     "kicker": "Ceník",
     "titleA": "Jednoduché ceny",
     "titleB": "Žádná překvapení",
@@ -880,19 +880,19 @@
         "a": "V platební bráně při objednání měsíčního předplatného Start nebo Pro, v poli pro slevový kód."
       },
       {
-        "q": "Přijímáte platební kartu?",
+        "q": "Přijímáte platební karty?",
         "a": "Platíš kartou přes zabezpečenou platební bránu Stripe."
       },
       {
-        "q": "Mohu přejít mezi plány kdykoliv?",
-        "a": "Ano, upgrade nebo downgrade kdykoliv v Nastavení."
+        "q": "Můžu kdykoliv změnit plán?",
+        "a": "Ano, plán můžeš kdykoliv změnit v Nastavení."
       },
       {
         "q": "Co když na Free dojdou faktury?",
         "a": "Free plán má 5 faktur měsíčně a až 5 klientů. Další měsíc se limit faktur obnoví, nebo přejdeš na Start s neomezenými fakturami."
       },
       {
-        "q": "Mám faktury v bezpečí?",
+        "q": "Jsou moje faktury v bezpečí?",
         "a": "Přenos dat je šifrovaný (TLS), data každého uživatele jsou v databázi oddělená a databáze běží v EU (Frankfurt)."
       }
     ],
@@ -913,11 +913,11 @@
     "who": [
       {
         "label": "Vývojáři",
-        "desc": "Měsíční retainery a maintenance"
+        "desc": "Měsíční retainery a údržba"
       },
       {
         "label": "Designéři",
-        "desc": "Opakované projekty a brandové smlouvy"
+        "desc": "Opakující se projekty a dlouhodobé smlouvy"
       },
       {
         "label": "Copywriteři",
@@ -946,38 +946,38 @@
       }
     ],
     "canKicker": "Co umí",
-    "canTitle": "Pravidelné fakturace v Fakturo",
+    "canTitle": "Pravidelné fakturace ve Fakturu",
     "capabilities": [
       "Opakování měsíčně, čtvrtletně nebo ročně",
-      "Automatické odeslání faktury emailem",
+      "Automatické odeslání faktury e-mailem",
       "Párování plateb s bankovním výpisem",
       "Upomínky při nezaplacení",
       "Podpora CZK, EUR a USD",
       "Faktury do EU s reverse charge",
-      "Pause nebo zrušení kdykoliv jedním kliknutím"
+      "Pozastavení nebo zrušení kdykoliv jedním kliknutím"
     ],
     "example": "Příklad",
     "exampleTitle": "Měsíční retainer · Studio Pixel",
-    "exampleTerms": "{amount} · každý 28. v měsíci",
+    "exampleTerms": "{amount} · každý měsíc 28. dne",
     "exampleDates": [
-      "28. dub 2026",
-      "28. bře 2026",
-      "28. kvě 2026"
+      "28. 4. 2026",
+      "28. 3. 2026",
+      "28. 5. 2026"
     ],
     "paid": "Zaplaceno",
     "scheduled": "Naplánováno",
     "ctaTitle": "Nastav si to ještě dnes",
-    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Opakující se fakturace najdeš v nastavení faktury."
+    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Pravidelné fakturace (plán Pro) najdeš v menu aplikace."
   },
   "aboutPage": {
     "metaTitle": "O nás – Fakturo",
     "metaDescription": "Fakturo je moderní fakturační nástroj pro českou realitu. Stavíme fakturaci pro lidi, kteří dělají skutečnou práci.",
     "kicker": "O nás",
-    "title": "Fakturace jak má vypadat v roce 2026",
+    "title": "Fakturace, jak má vypadat v roce 2026",
     "textA": "Fakturo vzniklo ze frustrace. Existující fakturační nástroje jsou buď příliš složité, příliš drahé, nebo příliš ošklivé. My věříme, že to jde lépe.",
-    "textB": "Stavíme produkt pro českou realitu — OSVČ, freelancery a malé firmy, kteří chtějí strávit co nejméně času papírováním a co nejvíce času prací, která je baví.",
+    "textB": "Stavíme produkt pro českou realitu — pro OSVČ, freelancery a malé firmy, tedy pro všechny, kdo chtějí trávit co nejméně času papírováním a co nejvíce prací, která je baví.",
     "valuesKicker": "Naše hodnoty",
-    "valuesTitle": "Čtyři principy kterými se řídíme",
+    "valuesTitle": "Čtyři principy, kterými se řídíme",
     "principles": [
       {
         "title": "Rychlost nade vše",
@@ -989,7 +989,7 @@
       },
       {
         "title": "Česká realita",
-        "text": "IČO, DIČ, DPH, OSVČ — Czech first. Nejedná se o port zahraniční aplikace, ale o produkt postavený pro českou legislativu."
+        "text": "IČO, DIČ, DPH, OSVČ — počítáme s nimi od začátku. Fakturo není předělávka zahraniční aplikace, ale produkt postavený pro českou legislativu."
       },
       {
         "title": "Tvoje data patří tobě",
@@ -997,7 +997,7 @@
       }
     ],
     "contactTitle": "Chceš se ozvat?",
-    "contactText": "Máš nápad, zpětnou vazbu nebo chceš spolupracovat? Rádi se ozveme.",
+    "contactText": "Máš nápad, zpětnou vazbu, nebo chceš spolupracovat? Budeme rádi, když se ozveš.",
     "contactCta": "Napsat nám →"
   },
   "contactPage": {
@@ -1005,8 +1005,8 @@
     "metaDescription": "Napiš nám. Rádi odpovíme na dotazy, zpětnou vazbu nebo technické problémy.",
     "kicker": "Kontakt",
     "title": "Ozvi se nám",
-    "text": "Máš otázku, zpětnou vazbu nebo narazil jsi na problém? Ozveme se co nejdřív.",
-    "email": "Email",
+    "text": "Máš otázku, nápad nebo problém? Ozveme se ti co nejdřív.",
+    "email": "E-mail",
     "responseTime": "Obvyklá reakce",
     "responseTimeValue": "Do 24 hodin v pracovní dny.",
     "seat": "Sídlo",
@@ -1048,15 +1048,15 @@
     "recurringMailFailed": "Pravidelná faktura č. {number} ({client}) byla vystavena, ale automatické odeslání e-mailem selhalo. Odešlete ji prosím ručně.",
     "userCreateFailed": "Nepodařilo se vytvořit uživatele.",
     "limitReached": "Dosáhli jste limitu {limit} faktur za měsíc (Free plán). Přejděte na Start nebo Pro.",
-    "quotesPaid": "Cenové nabídky jsou součástí Start a Pro plánu.",
-    "foreignCurrencyPaid": "Fakturace v cizí měně je součástí Start a Pro plánu.",
+    "quotesPaid": "Cenové nabídky jsou součástí plánů Start a Pro.",
+    "foreignCurrencyPaid": "Fakturace v cizí měně je součástí plánů Start a Pro.",
     "duplicateNumber": "Toto číslo faktury už používáte.",
     "saveFailed": "Fakturu se nepodařilo uložit.",
     "invalidCompanyId": "Neplatné IČO",
-    "missingInvoiceIds": "Chybí IDs faktur",
+    "missingInvoiceIds": "Chybí ID faktur",
     "missingFile": "Chybí soubor",
     "noTransactions": "Nepodařilo se načíst žádné transakce. Zkontrolujte formát souboru.",
-    "expensesPaid": "Evidence výdajů je součástí Start a Pro plánu.",
+    "expensesPaid": "Evidence výdajů je součástí plánů Start a Pro.",
     "inboxCreateFailed": "Adresu se nepodařilo vytvořit",
     "inboxChangeFailed": "Adresu se nepodařilo změnit",
     "emptyText": "Prázdný text",
@@ -1297,7 +1297,7 @@
     "colPrice": "Cena / jedn.",
     "itemPlaceholder": "Popis položky",
     "unitLabel": "Jednotka",
-    "priceLabel": "Cena / jednotku",
+    "priceLabel": "Cena za jednotku",
     "priceAria": "Cena za jednotku",
     "itemVatAria": "Sazba {vat} položky",
     "removeItem": "Odebrat položku {n}",
@@ -1330,7 +1330,7 @@
     "title": "Nová opakující se faktura",
     "noProfile": "Nemáte žádný profil dodavatele — vytvořte si ho v Nastavení, ať má faktura odkud vzít vaše údaje.",
     "templateName": "Název šablony",
-    "templatePlaceholder": "Např. Měsíční support",
+    "templatePlaceholder": "Např. Měsíční podpora",
     "defaultName": "Faktura pro {client}",
     "email": "E-mail",
     "recurrence": "Opakování",
@@ -1358,17 +1358,17 @@
     "subtitle": "Orientační výpočet daně a odvodů za rok {year}",
     "subtitleFree": "Kolik zhruba zaplatíš na daních a pojištění",
     "upsellTitle": "Odhad daní a odvodů",
-    "upsellText": "Z tvých faktur a výdajů spočítáme daň z příjmů a odvody podle pravidel tvé země. Součást Start a Pro plánu.",
-    "disclaimer": "Je to odhad, ne daňové přiznání. Počítá se svobodným poplatníkem s hlavní činností, bez dětí a dalších slev. U konkrétní situace se poraď s daňovým poradcem.",
+    "upsellText": "Z tvých faktur a výdajů spočítáme daň z příjmů a odvody podle pravidel tvé země. Součást plánů Start a Pro.",
+    "disclaimer": "Je to odhad, ne daňové přiznání. Počítá se s jednotlivcem, pro kterého je to hlavní činnost, bez dětí a dalších slev. Ve své konkrétní situaci se poraď s daňovým poradcem.",
     "rulesFor": "Pravidla: {country}, rok {year}",
     "olderRules": "Sazby pro rok {year} zatím nemáme, počítáme se sazbami pro rok {rulesYear}.",
     "inputs": "Vstupy",
     "actual": "Dosavadní stav",
     "projection": "Odhad na celý rok",
     "income": "Příjmy za rok (bez DPH)",
-    "incomeHint": "Zaplacené faktury za {year} ({count}) dosud dělají {paid}. Čeká na zaplacení {pending}, to se nepočítá.",
+    "incomeHint": "Zaplacené faktury za rok {year} ({count}) dosud činí {paid}. Dalších {pending} čeká na zaplacení a nezapočítává se.",
     "expenses": "Výdaje za rok",
-    "expensesHint": "Evidované výdaje za {year} ({count}) dosud dělají {amount}.",
+    "expensesHint": "Evidované výdaje za rok {year} ({count}) dosud činí {amount}.",
     "expensesIgnored": "V tomhle režimu se daň počítá z tržeb, skutečné výdaje se nezohledňují.",
     "skippedForeign": "Položky v jiné měně než {currency} se nezapočítaly (celkem {count}).",
     "resultLabel": "Odhad daní a odvodů",
@@ -1460,13 +1460,13 @@
       "deChurch": "Bez církevní daně. Pečovatelské pojištění v sazbě pro bezdětné (4,2 %), zdravotní s průměrným Zusatzbeitrag 2,9 %.",
       "atSvsBase": "SVS vyměřuje zálohy předběžně z příjmů před třemi lety a pak doúčtuje – skutečné platby se mohou lišit.",
       "atNewcomer": "Noví podnikatelé mají první roky nižší vyměřovací základ.",
-      "plPreferential": "Počítá se standardním ZUS. Začínající mají 6 měsíců úlevu na start a pak 2 roky preferenční ZUS, výrazně nižší.",
+      "plPreferential": "Používá se standardní ZUS. Začínající podnikatelé mají 6 měsíců úlevu na start a pak 2 roky výrazně nižší preferenční ZUS.",
       "plLinearHealth": "U lineární daně jde zdravotní pojištění částečně odečíst – odhad to nezahrnuje, daň tak vychází spíš vyšší.",
       "frCfp": "Nezahrnuje příspěvek na vzdělávání (CFP, 0,1–0,3 %) ani místní daň CFE placenou jednou ročně.",
       "frLiberatory": "Versement libératoire jde zvolit jen při nižším příjmu domácnosti.",
       "frCeiling": "Tržby jsou nad limitem mikropodniku – přechází se do běžného režimu a výpočet už neplatí.",
       "esRegional": "Regionální část IRPF se liší podle autonomní oblasti, počítá se s obecnou stupnicí.",
-      "esFlatRate": "Noví autónomos platí první rok tarifa plana 80 € měsíčně.",
+      "esFlatRate": "Noví autónomos platí první rok paušální sazbu (tarifa plana) 80 € měsíčně.",
       "itInpsReduction": "Obchodníci a řemeslníci ve forfettario si můžou snížit příspěvky INPS o 35 %.",
       "itAdvances": "Daň i příspěvky se platí zálohami (acconti) v červnu a listopadu.",
       "itCeiling": "Tržby nad 85 000 € – režim forfettario už neplatí, výpočet je jen hrubý.",
@@ -1479,14 +1479,14 @@
       "actualLabel": "Skutečné výdaje",
       "flatExpLabel": "Výdajový paušál {pct} %",
       "flatTaxLabel": "Paušální daň ({band}. pásmo)",
-      "disclaimer": "Je to odhad, ne daňové přiznání. Počítá s hlavní činností, sleva na poplatníka je zahrnutá, žádné další slevy ani odpočty ne. U konkrétní situace se poraď s účetní.",
+      "disclaimer": "Je to odhad, ne daňové přiznání. Předpokládá hlavní činnost a zahrnuje základní slevu na poplatníka, ale žádné další slevy ani odpočty. Ve své konkrétní situaci se poraď s daňovým poradcem.",
       "lowest": "Nejnižší odhad odvodů",
       "share": "zhruba {share} % příjmů",
       "setAside": "odkládej asi <b>{amount}</b> měsíčně",
       "income": "Příjmy za rok (bez DPH)",
-      "incomeHint": "Zaplacené faktury za {year} ({count}) dosud dělají {paid}. Čeká na zaplacení {pending}, to se nepočítá.",
+      "incomeHint": "Zaplacené faktury za rok {year} ({count}) dosud činí {paid}. Dalších {pending} čeká na zaplacení a nezapočítává se.",
       "expenses": "Skutečné výdaje za rok",
-      "expensesHint": "Evidované výdaje za {year} ({count}) dosud dělají {amount}.",
+      "expensesHint": "Evidované výdaje za rok {year} ({count}) dosud činí {amount}.",
       "flatExpenses": "Výdajový paušál",
       "vatPayer": "Jsem plátce DPH",
       "skippedForeign": "Položky v cizí měně se nezapočítaly (celkem {count}), odhad počítá jen s korunami.",
@@ -1529,10 +1529,10 @@
     "pending": "Čeká na platbu",
     "overdue": "Po splatnosti",
     "upsellTitle": "Finanční přehledy a grafy",
-    "upsellText": "Výdaje, cashflow, marže a přizpůsobitelný dashboard s widgety — součást Start a Pro plánu.",
+    "upsellText": "Výdaje, cashflow, marže a přizpůsobitelný dashboard s widgety — součást plánů Start a Pro.",
     "recent": "Poslední faktury",
     "emptyTitle": "Zatím žádné faktury",
-    "emptyText": "Vytvořte svoji první fakturu",
+    "emptyText": "Vystav svou první fakturu",
     "createInvoice": "Vytvořit fakturu",
     "importHint": "Přecházíš z jiné aplikace? Převeď si data",
     "dueOn": "splatnost {date}",
@@ -1541,7 +1541,7 @@
     "colors": "Barvy",
     "addWidget": "Přidat widget",
     "reset": "Výchozí",
-    "allAdded": "Všechny widgety jsou už na nástěnce.",
+    "allAdded": "Všechny widgety jsou už na přehledu.",
     "removeWidget": "Odebrat widget",
     "income": "Příjmy",
     "expenses": "Výdaje",
@@ -1575,7 +1575,7 @@
     "removeNamed": "Odebrat {name}",
     "colorNamed": "Barva widgetu {name}",
     "moveNamed": "Přesunout {name}, šipkami nahoru a dolů",
-    "resetArmed": "Klepni znovu, obnoví se i počítač",
+    "resetArmed": "Klepni znovu — obnoví se i rozložení na počítači",
     "resetLayout": "Obnovit výchozí rozložení",
     "widgets": {
       "stat-revenue": {
@@ -1616,7 +1616,7 @@
       },
       "chart-category": {
         "title": "Výdaje podle kategorií",
-        "desc": "Donut graf kategorií výdajů"
+        "desc": "Koláčový graf kategorií výdajů"
       },
       "chart-status": {
         "title": "Stav faktur",
@@ -1769,13 +1769,13 @@
   "recurringList": {
     "title": "Opakující se faktury",
     "subtitle": "Automaticky generované faktury podle plánu",
-    "upsellText": "Nastav šablonu jednou a Fakturo ji sám podle plánu vystaví a odešle klientovi — součást Pro plánu.",
+    "upsellText": "Nastav šablonu jednou a Fakturo ji samo podle plánu vystaví a odešle klientovi — součást Pro plánu.",
     "newTemplate": "Nová šablona",
     "confirmDelete": "Opravdu smazat tuto opakující se šablonu?",
     "loadFailed": "Šablony se nepodařilo načíst",
     "empty": "Žádné opakující se faktury",
     "emptyText": "Vytvořte šablonu — Fakturo podle ní automaticky vystaví a odešle fakturu.",
-    "next": "příští {date}",
+    "next": "další {date}",
     "active": "Aktivní",
     "paused": "Pozastaveno",
     "pause": "Pozastavit",
@@ -1793,9 +1793,9 @@
     "removeLogo": "Odebrat logo",
     "logoPro": "Logo na faktuře je součástí Pro plánu.",
     "upgrade": "Upgradovat",
-    "countryHint": "Podle země se na fakturách z tohoto profilu počítá DPH, QR platba a zákonné poznámky.",
+    "countryHint": "Podle země se na fakturách z tohoto profilu řídí DPH, QR platba a zákonné poznámky.",
     "color": "Barva faktury",
-    "colorPaid": "Vlastní barva faktury je součástí Start a Pro plánu.",
+    "colorPaid": "Vlastní barva faktury je součástí plánů Start a Pro.",
     "save": "Uložit",
     "saved": "Uloženo",
     "delete": "Smazat",
@@ -1846,7 +1846,7 @@
   "password": {
     "failed": "Nepodařilo se nastavit heslo.",
     "title": "Přihlašovací heslo",
-    "text": "Účet je zatím jen přes Google. Nastavte si heslo, ať se můžete přihlásit i bez Google účtu.",
+    "text": "Zatím se přihlašujete jen přes Google. Nastavte si heslo, ať se můžete přihlásit i bez Google účtu.",
     "done": "Heslo nastaveno. Od teď se můžete přihlásit i e-mailem a heslem.",
     "placeholder": "Nové heslo",
     "submit": "Nastavit heslo"
@@ -1873,7 +1873,7 @@
       "Faktury v cizí měně"
     ],
     "featuresPro": [
-      "Vše ze Start",
+      "Vše z plánu Start",
       "Opakující se faktury",
       "Automatické upomínky",
       "Finanční grafy",
@@ -1890,21 +1890,21 @@
     "processingFailed": "Chyba při zpracování",
     "uploadFailed": "Nepodařilo se nahrát soubor.",
     "done": "Hotovo",
-    "markedPaid": "{count, plural, one {# faktura označena} few {# faktury označeny} other {# faktur označeno}} jako zaplaceno.",
+    "markedPaid": "Označeno jako zaplacené: {count, plural, one {# faktura} few {# faktury} other {# faktur}}.",
     "uploadAnother": "Nahrát další výpis",
     "intro": "Exportujte výpis z vašeho internetového bankovnictví (CSV nebo ABO) a nahrajte ho zde. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
     "processing": "Zpracovávám výpis…",
-    "drop": "Přetáhněte výpis nebo klikněte pro výběr",
+    "drop": "Přetáhněte sem výpis nebo klikněte a vyberte soubor",
     "loaded": "Načteno <b>{count}</b> transakcí",
     "matches": " · nalezena shoda pro {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
     "noMatches": " · žádná shoda s otevřenými fakturami",
-    "markPaid": "Označit {count, plural, one {# fakturu} few {# faktury} other {# faktur}} jako zaplaceno",
+    "markPaid": "Označit jako zaplacené ({count})",
     "uploadOther": "Nahrát jiný výpis"
   },
   "countrySettings": {
     "country": "Země podnikání",
     "language": "Jazyk aplikace",
-    "summary": "Měna {currency} · sazby {vatName} {vat}. Podle země se počítá DPH na fakturách, QR platba, zákonné poznámky a odhad daní.",
+    "summary": "Měna {currency} · sazby {vatName} {vat}. Země určuje DPH na fakturách, QR platbu, zákonné poznámky i odhad daní.",
     "save": "Uložit a přenačíst",
     "hint": "Existující faktury se nezmění."
   },
@@ -1934,7 +1934,7 @@
     "templatesText": "Oblíbené položky, které do faktury vložíš jedním kliknutím.",
     "templatesUpsell": "Uložte si oblíbené položky pro rychlé vyplnění faktury — součást Pro plánu.",
     "remindersTitle": "Upomínky",
-    "remindersText": "Fakturo samo pošle klientovi e-mail, když se faktura blíží splatnosti nebo je po ní. Vyber kdy a jakým tónem.",
+    "remindersText": "Fakturo samo pošle klientovi e-mail, když se faktura blíží splatnosti nebo je po ní. Vyber, kdy a jakým tónem.",
     "remindersUpsellTitle": "Automatické upomínky",
     "remindersUpsell": "Fakturo samo pošle klientovi upomínku před i po splatnosti — součást Pro plánu.",
     "matchingTitle": "Párování plateb ručně",
@@ -1954,14 +1954,14 @@
   "support": {
     "types": {
       "support": {
-        "label": "Napsat podporu",
+        "label": "Napsat podpoře",
         "subject": "",
-        "placeholder": "Popište váš problém co nejpodrobněji…"
+        "placeholder": "Popište svůj problém co nejpodrobněji…"
       },
       "idea": {
         "label": "Navrhnout zlepšení",
-        "subject": "Nápad na zlepšení Fakturo",
-        "placeholder": "Popište váš nápad…",
+        "subject": "Nápad na zlepšení aplikace Fakturo",
+        "placeholder": "Popište svůj nápad…",
         "sub": "Váš nápad nás posouvá dál"
       },
       "feedback": {
@@ -1999,7 +1999,7 @@
     "appName": "Generátor faktur zdarma",
     "breadcrumb": "Generátor faktur",
     "badge": "Generátor zdarma · bez registrace",
-    "signUp": "Registrovat zdarma",
+    "signUp": "Registrace zdarma",
     "title": "Generátor faktur zdarma",
     "subtitle": "Vytvořte fakturu bez registrace · PDF ke stažení zdarma",
     "generating": "Generuji…",
@@ -2015,10 +2015,10 @@
   "importPage": {
     "metaTitle": "Převod dat",
     "title": "Převod dat",
-    "intro": "Přenes si faktury a klienty z Fakturoidu, iDokladu, Money S3 nebo z tabulky. Nic se nepřepíše, co už ve Fakturu máš, přeskočíme.",
+    "intro": "Přenes si faktury a klienty z Fakturoidu, iDokladu, Money S3 nebo z tabulky. Nic se nepřepisuje — co už ve Fakturu máš, přeskočíme.",
     "nothing": "V souborech jsme nenašli žádné faktury ani tabulku. Zkontroluj export podle návodu, nebo nám ho pošli níže.",
     "excel": "Soubory Excelu ({files}) ulož jako CSV a nahraj znovu.",
-    "unread": "Nepřečetli jsme: {files}",
+    "unread": "Nepodařilo se nám přečíst: {files}",
     "duplicates": "{count, plural, one {# záznam už ve Fakturu byl, přeskočili jsme ho.} few {# záznamy už ve Fakturu byly, přeskočili jsme je.} other {# záznamů už ve Fakturu bylo, přeskočili jsme je.}}",
     "invalid": "{count, plural, one {# záznam nešlo přečíst} few {# záznamy nešlo přečíst} other {# záznamů nešlo přečíst}} (chybí číslo, datum nebo název).",
     "clientLimit": "Do Free plánu se vejde {limit} klientů, dalších {count} jsme do adresáře nepřidali.",
@@ -2048,7 +2048,7 @@
     "typeZalohova": "záloha",
     "typeOpravny": "opravný",
     "andMore": "a dalších {count}",
-    "statusLegend": "U {count, plural, one {# faktury} other {# faktur}} export neříká, jestli jsou zaplacené. Převést je:",
+    "statusLegend": "U některých faktur ({count}) export neříká, jestli jsou zaplacené. Převést je:",
     "statusPaid": "Jako zaplacené",
     "statusPaidText": "Nebudou se hlásit po splatnosti a nepůjdou na ně upomínky.",
     "statusSent": "Jako nezaplacené",
@@ -2056,10 +2056,10 @@
     "requestFailed": "Odeslání se nepodařilo",
     "requestSentTitle": "Export máme",
     "requestSentText": "Data převedeme za tebe zdarma a ozveme se e-mailem, až budou ve Fakturu.",
-    "requestTitle": "Nepřečetli jsme tvůj export?",
+    "requestTitle": "Export se nepodařilo přečíst?",
     "requestText": "Pošli nám ho, data převedeme za tebe zdarma a ozveme se e-mailem.",
     "sourcePlaceholder": "Z jaké aplikace přecházíš",
-    "attach": "Přiložit soubory (max 4 MB)",
+    "attach": "Přiložit soubory (max. 4 MB)",
     "notePlaceholder": "Poznámka (volitelné)",
     "sending": "Odesílám…",
     "sendExport": "Poslat export",
@@ -2121,7 +2121,7 @@
     "title": "Výdaje",
     "subtitle": "Evidence nákladů pro daňové účely",
     "upsellTitle": "Evidence výdajů",
-    "upsellText": "Zapisuj náklady, ať máš pro daně i sebe přehled co ti kolik stojí — součást Start a Pro plánu.",
+    "upsellText": "Zapisuj si náklady, ať máš přehled, co ti kolik stojí — pro daně i pro sebe. Součást plánů Start a Pro.",
     "add": "Přidat výdaj",
     "byEmail": "Výdaje e-mailem",
     "byEmailText": "Přepošli sem účtenku nebo fakturu od dodavatele. PDF přečteme a výdaj se objeví v seznamu k potvrzení. Adresu můžeš uvést i jako fakturační e-mail u služeb, které platíš.",
@@ -2138,7 +2138,7 @@
     "vendor": "Dodavatel / název",
     "vendorPlaceholder": "např. Adobe, Bolt, Alza…",
     "description": "Popis (volitelné)",
-    "descriptionPlaceholder": "Předplatné, letenka Praha-Berlín…",
+    "descriptionPlaceholder": "Předplatné, letenka Praha–Berlín…",
     "amount": "Částka",
     "currency": "Měna",
     "vatClaimable": "Uplatnitelné DPH",

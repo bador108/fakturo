@@ -90,7 +90,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
         <PostBody blocks={post.blocks} />
 
         <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '40px 0 0' }}>
-          Článek je obecný přehled a nenahrazuje daňové ani právní poradenství. Předpisy se mění, u konkrétní situace si informace ověř na webu Finanční správy nebo u své účetní.
+          Článek je obecný přehled a nenahrazuje daňové ani právní poradenství. Předpisy se mění, ve své konkrétní situaci si informace ověř na webu Finanční správy nebo u účetní či daňového poradce.
         </p>
       </article>
 

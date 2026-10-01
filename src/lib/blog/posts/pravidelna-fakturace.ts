@@ -42,7 +42,7 @@ export const pravidelnaFakturace: Post = {
         'Vytvoř šablonu faktury s položkami, cenou a DPH',
         'Zvol frekvenci: měsíčně, čtvrtletně nebo ročně',
         'Nastav den vystavení a datum první faktury',
-        'Zkontroluj první vystavenou fakturu a klientovi ji potvrď',
+        'Zkontroluj první vystavenou fakturu a ať ji klient odsouhlasí',
         'Sleduj platby. Pokud klient nezaplatí, pomůže [upomínka](/blog/upominka-nezaplacena-faktura)',
       ],
     },
@@ -50,7 +50,7 @@ export const pravidelnaFakturace: Post = {
       t: 'p',
       text: 'Nepravidelné doplatky, jako je hodinový nadstandard nad paušál, fakturuj zvlášť. Nemíchej je do pravidelné šablony, jinak přestane být přehledná.',
     },
-    { t: 'h2', text: 'Kolik faktur si tím ušetříš' },
+    { t: 'h2', text: 'Kolik času si tím ušetříš' },
     {
       t: 'p',
       text: 'Pokud máš třeba pět klientů s měsíčním paušálem, je to šedesát faktur za rok. Při pěti minutách na jednu to dělá pět hodin práce, které můžeš strávit něčím užitečnějším. Důležitější je ale to, že žádná fakturace nezapadne.',

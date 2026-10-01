@@ -101,8 +101,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
           </div>
         </div>
 
-        {/* 3 cards */}
-        <div className="grid md:grid-cols-3 gap-5 items-start">
+        {/* 3 cards — na desktopu sdílí řádky (cena, popis, funkce, tlačítko) přes subgrid, takže jsou stejně vysoké a řady lícují */}
+        <div className="grid md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto] gap-5 md:gap-y-0">
           {plans.map(plan => {
             const price = annual ? plan.annual : plan.monthly
             const saving = plan.monthly > 0 ? (plan.monthly - plan.annual) * 12 : 0
@@ -111,7 +111,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
             return (
               <div
                 key={plan.id}
-                className={cn('rounded-2xl p-7 flex flex-col relative', plan.cardClass)}
+                className={cn('rounded-2xl p-7 flex flex-col relative md:grid md:grid-rows-subgrid md:row-span-4', plan.cardClass)}
               >
                 {plan.badge && (
                   <div className={cn(

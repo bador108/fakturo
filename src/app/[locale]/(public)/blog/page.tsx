@@ -38,7 +38,7 @@ export default function BlogIndexPage({ params: { locale } }: { params: { locale
             Fakturace srozumitelně
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.65, color: C.muted, margin: 0 }}>
-            Krátké články o tom, jak správně fakturovat, platit daně a nenechat si zaplatit pozdě. Psané pro OSVČ a malé firmy.
+            Krátké články o tom, jak správně fakturovat, platit daně a dostat zaplaceno včas. Psané pro OSVČ a malé firmy.
           </p>
         </div>
       </section>

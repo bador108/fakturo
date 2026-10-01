@@ -11,7 +11,7 @@ export const kdyStatPlatcemDph: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Dokud jsi neplátce, fakturuješ bez DPH a nemáš s ní žádnou administrativu. Jakmile tržby dosáhnou limitu, registrace k DPH je povinná. Chyba se tu vyplatí opravdu draze, protože DPH by se ti počítalo zpětně z faktur, které jsi už vystavil bez ní.',
+      text: 'Dokud jsi neplátce, fakturuješ bez DPH a nemáš s ní žádnou administrativu. Jakmile tržby dosáhnou limitu, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítalo zpětně z faktur, které jsi už vystavil bez ní.',
     },
     { t: 'h2', text: 'Limit dva miliony korun' },
     {
@@ -54,7 +54,7 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'tip',
       title: 'Limit si pohlídáš v přehledu',
-      text: 'V přehledu Fakturu vidíš příjmy za posledních 12 měsíců, takže víš, jak blízko limitu jsi. Když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ho na faktuře.',
+      text: 'V přehledu aplikace Fakturo vidíš příjmy za posledních 12 měsíců, takže víš, jak blízko limitu jsi. Když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ho na faktuře.',
     },
   ],
 }

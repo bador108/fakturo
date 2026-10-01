@@ -16,7 +16,7 @@ export const vydajeOsvc: Post = {
     { t: 'h2', text: 'Skutečné výdaje nebo paušál' },
     {
       t: 'p',
-      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Kolik ti vyjde lépe, spočítej na svých číslech, nebo se zeptej účetní.',
+      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Která varianta se ti víc vyplatí, spočítej na svých číslech, nebo se zeptej účetní.',
     },
     { t: 'h2', text: 'Co je daňový výdaj' },
     {
@@ -52,8 +52,8 @@ export const vydajeOsvc: Post = {
       t: 'ul',
       items: [
         'Na dokladu musí být tvoje jméno nebo IČO, jinak ho účetní může odmítnout, zvlášť u větších částek',
-        'Zálohu, dobropis a fakturu nezaměňuj a ukládej u sebe, viz [zálohová faktura nebo daňový doklad](/blog/zalohova-faktura-nebo-danovy-doklad)',
-        'Cizí měna se přepočítává kurzem, který si vybereš a budeš ho držet',
+        'Zálohu, dobropis a fakturu nezaměňuj, viz [zálohová faktura nebo daňový doklad](/blog/zalohova-faktura-nebo-danovy-doklad)',
+        'Cizí měnu přepočítávej pořád stejným způsobem, například kurzem ČNB ke dni výdaje',
       ],
     },
     {
