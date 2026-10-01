@@ -1,1 +1,2163 @@
-{}
+{
+  "meta": {
+    "title": "Fakturo – Online-Rechnungen",
+    "description": "Professionelle Rechnungsstellung für Freelancer und kleine Unternehmen."
+  },
+  "common": {
+    "close": "Schließen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "back": "Zurück",
+    "loading": "Wird geladen…",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "homeAria": "Fakturo — Startseite",
+    "error": "Etwas ist schiefgelaufen, bitte versuche es noch einmal.",
+    "upgradeStart": "Auf Start upgraden",
+    "upgradePro": "Auf Pro upgraden",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "status": {
+      "draft": "Entwurf",
+      "sent": "Versendet",
+      "paid": "Bezahlt",
+      "overdue": "Überfällig",
+      "cancelled": "Storniert"
+    },
+    "retry": "Erneut versuchen",
+    "checkConnection": "Prüfe deine Internetverbindung und versuche es noch einmal.",
+    "pickDate": "Datum auswählen",
+    "datePicker": "Datumsauswahl",
+    "datePickerFor": "{label} — Datumsauswahl",
+    "today": "Heute",
+    "pickMonth": "Monat auswählen",
+    "backToDays": "Zurück zu den Tagen",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "prevYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr",
+    "account": "Konto",
+    "preparingPayment": "Zahlung wird vorbereitet…",
+    "redirectingStripe": "Du wirst gleich zu Stripe weitergeleitet"
+  },
+  "country": {
+    "switcherLabel": "Land und Sprache",
+    "switcherHint": "Das Land bestimmt Sprache, Währung und Steuern auf deinen Rechnungen.",
+    "eInvoicingRequired": "In diesem Land ist die elektronische Rechnung über {system} Pflicht. Fakturo unterstützt sie noch nicht – eine PDF-Rechnung allein reicht dort nicht aus.",
+    "eInvoicingUpcoming": "Ab {date} ist in diesem Land die elektronische Rechnung ({system}) Pflicht. Fakturo ergänzt sie bis dahin."
+  },
+  "consent": {
+    "title": "Cookies",
+    "settings": "Cookie-Einstellungen",
+    "text": "Wir messen die Besucherzahlen mit Google Analytics. Das startet nur mit deiner Zustimmung – ohne funktioniert alles genauso.",
+    "more": "Mehr erfahren",
+    "deny": "Ablehnen",
+    "allow": "Zulassen"
+  },
+  "nav": {
+    "features": "Funktionen",
+    "compare": "Vergleich",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "dashboard": "Dashboard",
+    "signIn": "Anmelden",
+    "signUp": "Kostenlos starten"
+  },
+  "footer": {
+    "tagline": "Rechnungen für Freelancer und Selbstständige.",
+    "product": "Produkt",
+    "company": "Unternehmen",
+    "help": "Hilfe",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "recurring": "Wiederkehrende Rechnungen",
+    "about": "Über uns",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "gdpr": "Datenschutzerklärung",
+    "terms": "AGB",
+    "rights": "© {year} Fakturo. Alle Rechte vorbehalten."
+  },
+  "sidebar": {
+    "groupMain": "Hauptmenü",
+    "groupTools": "Werkzeuge",
+    "groupSystem": "System",
+    "dashboard": "Übersicht",
+    "invoices": "Rechnungen",
+    "clients": "Kunden",
+    "expenses": "Ausgaben",
+    "taxes": "Steuerschätzung",
+    "recurring": "Wiederkehrend",
+    "import": "Daten importieren",
+    "settings": "Einstellungen",
+    "messages": "Nachrichten",
+    "newInvoice": "Neue Rechnung",
+    "signOut": "Abmelden",
+    "planPro": "Pro-Tarif",
+    "planStart": "Start-Tarif",
+    "planFree": "Free-Tarif"
+  },
+  "notFound": {
+    "metaTitle": "Seite nicht gefunden – Fakturo",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "recurring": "Wiederkehrende Rechnungen",
+    "contact": "Kontakt",
+    "kicker": "Fehler 404",
+    "title": "Hier gibt es keine Rechnung",
+    "text": "Die gesuchte Seite existiert nicht oder ist umgezogen. Prüfe die Adresse oder geh dorthin zurück, wo du dich auskennst.",
+    "home": "Zurück zur Startseite",
+    "app": "Zur App",
+    "maybe": "Vielleicht suchst du"
+  },
+  "auth": {
+    "title": "Anmelden",
+    "signUpTitle": "Kostenlos registrieren",
+    "genericError": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal.",
+    "unsupportedStep": "Für die Anmeldung ist ein weiterer Schritt ({status}) nötig, den wir noch nicht unterstützen. Bitte wende dich an den Support.",
+    "verifyFailed": "Die Bestätigung konnte nicht abgeschlossen werden. Bitte versuche es noch einmal.",
+    "resetFailed": "Das Zurücksetzen des Passworts konnte nicht abgeschlossen werden. Bitte versuche es noch einmal.",
+    "welcomeBack": "Willkommen zurück",
+    "signInSubtitle": "Melde dich in deinem Konto an",
+    "google": "Weiter mit Google",
+    "or": "oder",
+    "identifier": "E-Mail oder Benutzername",
+    "emailPlaceholder": "du@firma.de",
+    "password": "Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "forgot": "Passwort vergessen?",
+    "signIn": "Anmelden",
+    "noAccount": "Noch kein Konto?",
+    "signUpFree": "Kostenlos registrieren",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetSubtitle": "Wir senden dir einen Bestätigungscode per E-Mail",
+    "email": "E-Mail",
+    "sendCode": "Code senden",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "newPasswordTitle": "Neues Passwort",
+    "codeSent": "Wir haben einen Code an {email} gesendet",
+    "code": "Bestätigungscode",
+    "newPassword": "Neues Passwort",
+    "setPassword": "Passwort festlegen und anmelden",
+    "twoFactor": "Zwei-Faktor-Authentifizierung",
+    "verifyAndSignIn": "Bestätigen und anmelden",
+    "twoFactorUnsupported": "Dieses Konto verwendet eine Art der Zwei-Faktor-Authentifizierung, die unsere Anmeldeseite noch nicht unterstützt. Bitte wende dich an den Support.",
+    "signUpHeading": "Erstelle dein Konto",
+    "signUpSubtitle": "Free-Tarif · 5 Rechnungen pro Monat",
+    "passwordPlaceholder": "Mindestens 8 Zeichen",
+    "signUp": "Registrieren",
+    "consent": "Mit der Registrierung stimmst du den <terms>AGB</terms> zu und nimmst die <privacy>Datenschutzerklärung</privacy> zur Kenntnis.",
+    "haveAccount": "Schon ein Konto?",
+    "signInLink": "Anmelden",
+    "verifyEmail": "E-Mail bestätigen",
+    "confirm": "Bestätigen und fortfahren",
+    "back": "Zurück",
+    "finishing": "Einen Moment, wir schließen deine Registrierung ab…",
+    "verifyCheckCode": "Die Bestätigung konnte nicht abgeschlossen werden. Prüfe den Code."
+  },
+  "home": {
+    "metaTitle": "Fakturo – Rechnung in 30 Sekunden | Rechnungs-App für Freelancer",
+    "metaDescription": "Erstelle eine Rechnung in 30 Sekunden, nicht in 30 Minuten. Fakturo überwacht Fälligkeiten und verschickt Zahlungserinnerungen für dich. 5 Rechnungen pro Monat kostenlos.",
+    "ogTitle": "Fakturo – Rechnung in 30 Sekunden",
+    "heroTitleA": "Eine Rechnung in ",
+    "heroTitleAccent": "30 Sekunden",
+    "heroTitleB": "Nicht in 30 Minuten",
+    "heroText": "Erstelle eine Rechnung in einer halben Minute. Fakturo behält Fälligkeiten im Blick und erinnert säumige Zahler von selbst. Für Freelancer und Selbstständige, die ihre Zeit nicht in Buchhaltungssoftware verbringen wollen.",
+    "heroCta": "Jetzt kostenlos ausprobieren →",
+    "toDashboard": "Zum Dashboard →",
+    "heroSecondary": "So funktioniert es →",
+    "heroBadges": [
+      "5 Rechnungen pro Monat kostenlos",
+      "Jederzeit kündbar",
+      "Daten in der EU gespeichert"
+    ],
+    "howKicker": "So funktioniert es",
+    "howTitle": "Eine Rechnung in 30 Sekunden",
+    "howText": "Vom Dashboard bis zur Zahlung. Sieh dir an, wie alles zusammenspielt.",
+    "learnMore": "Mehr erfahren",
+    "highlights": [
+      {
+        "title": "Von Stunden auf Minuten",
+        "text": "Erstelle und versende eine Rechnung in 30 Sekunden. Wofür du früher einen Abend mit der Tabelle gebraucht hast, schaffst du jetzt zwischen zwei Terminen."
+      },
+      {
+        "title": "Zahlungen ordnen sich selbst zu",
+        "text": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Ohne manuelles Abgleichen."
+      },
+      {
+        "title": "Keine Handarbeit",
+        "text": "Wiederkehrende Rechnungen und Zahlungserinnerungen gehen von allein raus – genau nach dem Zeitplan, den du einmal festlegst."
+      }
+    ],
+    "featuresKicker": "Funktionen",
+    "featuresTitle": "Weniger klicken, mehr eigene Arbeit",
+    "featuresText": "Alles, was Freelancer für professionelle Rechnungen brauchen. Nichts, was sie nicht brauchen.",
+    "rowSpeedTag": "Tempo",
+    "rowSpeedTitle": "Rechnung in 30 Sekunden erstellen",
+    "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
+    "rowBankTag": "Bank",
+    "rowBankTitle": "Zahlungen werden automatisch zugeordnet",
+    "rowBankText": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Mit einem Klick markierst du sie als bezahlt.",
+    "rowAutoTag": "Automatisierung",
+    "rowAutoTitle": "Wiederkehrende Rechnungen ohne Aufwand",
+    "rowAutoText": "Monatliches Retainer mit einem Kunden? Lege einen Rhythmus fest – Fakturo erstellt und versendet die Rechnung von selbst.",
+    "grid": [
+      {
+        "title": "Höfliche Zahlungserinnerungen",
+        "text": "Freundlich, aber klar. Drei Höflichkeitsstufen – du wählst."
+      },
+      {
+        "title": "Rechnungen in mehreren Währungen",
+        "text": "EUR, USD, GBP, PLN und CZK mit aktuellen Wechselkursen."
+      },
+      {
+        "title": "Grenzüberschreitende Rechnungen",
+        "text": "Reverse Charge für Kunden in der EU und die passenden Umsatzsteuer-Hinweise für dein Land."
+      },
+      {
+        "title": "Für deine Steuerberatung",
+        "text": "Monatsunterlagen mit einem Klick. CSV und PDF."
+      },
+      {
+        "title": "QR-Zahlungen",
+        "text": "Auf jeder Rechnung ein QR-Code zum Bezahlen, den die Banken vor Ort lesen (SEPA im Euroraum)."
+      },
+      {
+        "title": "Sicherheit",
+        "text": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail."
+      }
+    ],
+    "faqKicker": "FAQ",
+    "faqTitle": "Häufige Fragen",
+    "faq": [
+      {
+        "q": "Kann ich jederzeit kündigen?",
+        "a": "Ja. Ohne Kündigungsfrist. Ein Klick in den Einstellungen, und fertig. Deine Daten kannst du als PDF und CSV herunterladen."
+      },
+      {
+        "q": "Fakturo ist neu – warum sollte ich ihm vertrauen?",
+        "a": "Wir bauen die App von Grund auf für die heutigen Vorschriften – ohne alten Code, der Jahre voller Kompromisse mit sich herumträgt. Du musst uns nicht blind glauben: Starte mit dem kostenlosen Tarif und nimm deine Daten jederzeit als PDF oder CSV mit. Wenn es nicht zu dir passt, hält dich nichts."
+      },
+      {
+        "q": "Hält sich Fakturo an die Steuerregeln meines Landes?",
+        "a": "Wähle dein Land, und Fakturo verwendet dessen Umsatzsteuersätze, Bezeichnungen für Steuernummern und die vorgeschriebenen Rechnungshinweise, einschließlich Reverse Charge. In Italien, Polen und Portugal ist die elektronische Rechnung über ein staatliches System Pflicht, das Fakturo noch nicht unterstützt – das sagen wir dir sofort in der App."
+      },
+      {
+        "q": "Berechnet Fakturo die Umsatzsteuer?",
+        "a": "Natürlich. Wähle für jede Position einen Satz aus den Sätzen deines Landes, und Fakturo berechnet den Nettobetrag, die Umsatzsteuer und die Aufschlüsselung auf der Rechnung. In den USA, wo auf Dienstleistungen meist keine Sales Tax anfällt, gehen Rechnungen ohne Steuer raus."
+      },
+      {
+        "q": "Wie funktioniert die QR-Zahlung?",
+        "a": "Rechnungen in Euro aus Ländern des Euroraums erhalten einen EPC-QR-Code (SEPA, auch GiroCode genannt), tschechische Rechnungen die lokale QR Platba. Dein Kunde scannt ihn in seiner Banking-App, und Betrag und Verwendungszweck füllen sich von selbst aus."
+      },
+      {
+        "q": "Was, wenn ich schon etwas anderes nutze?",
+        "a": "Lade einen CSV-Export deiner Kunden oder Rechnungen hoch und ordne die Spalten zu – oder schick uns den Export, dann übernehmen wir die Daten kostenlos für dich."
+      },
+      {
+        "q": "Was, wenn ich eine Steuerberatung habe?",
+        "a": "Sie bekommt die Monatsunterlagen mit einem Klick – CSV und PDF jeder Rechnung."
+      },
+      {
+        "q": "Funktioniert es in der ganzen EU?",
+        "a": "Ja. Fremdwährungen, Reverse Charge für Rechnungen in andere EU-Länder und Rechnungen in zehn Sprachen."
+      },
+      {
+        "q": "Sind meine Daten sicher?",
+        "a": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail. Die Daten werden in der EU gespeichert."
+      },
+      {
+        "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
+        "a": "Nichts – sie gehören weiterhin dir. Der Export aller Rechnungen als PDF oder CSV ist selbst im kostenlosen Tarif enthalten, deshalb hält dich die App nie als Geisel."
+      }
+    ],
+    "showcaseKicker": "Die App von innen",
+    "showcaseTitle": "So sieht Fakturo von innen aus",
+    "showcaseText": "Geh die App Seite für Seite durch. Klicke links, und die Vorschau springt dorthin, wo du hinwillst.",
+    "useCasesKicker": "Fakturo in der Praxis",
+    "useCasesTitle": "Für wen es gedacht ist",
+    "useCasesText": "Freelancer, Einzelunternehmer und kleine Firmen nutzen Fakturo – jeder ein wenig anders. Ein paar Beispiele, in denen sich viele wiedererkennen.",
+    "useCases": [
+      {
+        "title": "Entwickler",
+        "text": "Du rechnest mit Kunden nach Stunden oder fertigen Lieferungen ab. Positionsvorlagen und eine wiederkehrende Rechnung für dein monatliches Retainer ersparen dir das ständige Neuausfüllen."
+      },
+      {
+        "title": "Designer",
+        "text": "Eine Anzahlungsrechnung zu Projektbeginn, die Restzahlung am Ende. Dein eigenes Logo auf der Rechnung und mehrere Absenderprofile, wenn du unter mehreren Namen Rechnungen stellst."
+      },
+      {
+        "title": "Handwerker",
+        "text": "Erstelle die Rechnung direkt vor Ort am Handy, und dein Kunde zahlt per Scan des QR-Codes. Kein Papierkram abends zu Hause."
+      },
+      {
+        "title": "Berater",
+        "text": "Dein monatliches Retainer stellt sich selbst aus und wird von allein versendet. Auch Erinnerungen für unbezahlte Rechnungen gehen automatisch raus – du musst niemandem hinterherlaufen."
+      }
+    ],
+    "accountantTitle": "Hast du eine Steuerberatung?",
+    "accountantText": "Monatsunterlagen mit einem Klick – CSV-Exporte und schlichte PDFs. Sie importiert sie, ohne etwas abtippen zu müssen.",
+    "trustA": "Keine Verpflichtung. Probiere es kostenlos aus und überzeug dich selbst, ob es zu dir passt – du musst niemandem aufs Wort glauben.",
+    "trustB": "Und wenn nicht: Deine Daten gehören dir. Export als PDF und CSV jederzeit, mit einem Klick. Nichts hält dich fest.",
+    "trustEu": "Daten in der EU",
+    "trustEncrypted": "Verschlüsselt bei Übertragung und Speicherung",
+    "trustGdpr": "DSGVO",
+    "trustImport": "Du wechselst von einer anderen App? Lade einen CSV-Export hoch, und deine Kunden und Rechnungen <strong>werden von selbst übernommen</strong>. Wenn etwas nicht klappt, übernehmen wir sie kostenlos für dich.",
+    "pricingKicker": "Preise",
+    "pricingTitle": "Preise ohne Haken",
+    "pricingText": "Starte kostenlos und zahle erst, wenn dir die App wirklich etwas bringt.",
+    "ctaTitle": "Verschicke deine erste Rechnung in 30 Sekunden",
+    "ctaText": "5 Rechnungen pro Monat kostenlos. Keine Verpflichtung. Keine Überraschungen.",
+    "ctaButton": "Rechnung kostenlos erstellen →",
+    "ldDescription": "Online-Rechnungen für Freelancer und kleine Unternehmen in Europa und den USA. Rechnung in 30 Sekunden, QR-Zahlungen, Zahlungsabgleich per Kontoauszug, automatische Zahlungserinnerungen, Ausgaben und wiederkehrende Rechnungen.",
+    "ldSubCategory": "Rechnungsstellung"
+  },
+  "compare": {
+    "kicker": "Vergleich",
+    "title": "Fakturo vs. Fakturoid vs. iDoklad",
+    "text": "Ein ehrlicher Vergleich – in manchen Punkten sind wir vorn, in anderen nicht. Die Preise der Konkurrenz sind Richtwerte (Stand September 2026); prüfe sie auf deren Websites.",
+    "note": "Fakturoid und iDoklad sind etablierte Apps mit mehr Funktionen als wir (zum Beispiel einer Steuererklärung). Wir setzen auf Tempo, einfachere Preise und eine moderne Oberfläche.",
+    "rows": [
+      {
+        "label": "Preis ab (monatlich)",
+        "fakturo": "99 CZK",
+        "fakturoid": "199 CZK",
+        "idoklad": "~290 CZK"
+      },
+      {
+        "label": "Kostenloser Tarif",
+        "fakturo": "5 Rechnungen/Monat, 5 Kunden",
+        "fakturoid": "bis zu 5 Kunden",
+        "idoklad": "begrenzte Dokumente"
+      },
+      {
+        "label": "Zahlungsabgleich",
+        "fakturo": "Kontoauszug hochladen, Abgleich rückwirkend",
+        "fakturoid": "nur E-Mail der Bank in Echtzeit",
+        "idoklad": "Bankanbindung"
+      },
+      {
+        "label": "QR-Zahlung auf der Rechnung",
+        "fakturo": "ja",
+        "fakturoid": "ja",
+        "idoklad": "ja"
+      },
+      {
+        "label": "Export nach Pohoda",
+        "fakturo": "im Pro-Tarif",
+        "fakturoid": "ja",
+        "idoklad": "ja"
+      },
+      {
+        "label": "Rechnung erstellen",
+        "fakturo": "~30 Sekunden, mobil und Desktop",
+        "fakturoid": "Formular, mehrere Schritte",
+        "idoklad": "Formular, mehrere Schritte"
+      }
+    ]
+  },
+  "demo": {
+    "invoice": "Rechnung",
+    "supplier": "Rechnungssteller",
+    "customer": "Rechnungsempfänger",
+    "supplierName": "Julia Berger",
+    "customerName": "Pixel Studio GmbH",
+    "companyId": "Firmen-Nr. {id}",
+    "item1": "Webdesign — April",
+    "item2": "UX-Beratung (4 Std.)",
+    "item3": "Kleine Anpassungen",
+    "total": "Gesamt",
+    "bankUploaded": "Kontoauszug hochgeladen · heute 14:32",
+    "payer2": "Atelier Holub",
+    "payer3": "Kaffee & Code",
+    "payer4": "Handyrechnung",
+    "reference": "Ref. {ref}",
+    "matched": "Zugeordnet → {number}",
+    "retainer": "Monatliches Retainer · Pixel Studio",
+    "retainerTerms": "{amount} · jeden Monat am 28.",
+    "active": "Aktiv",
+    "paid": "Bezahlt",
+    "scheduled": "Geplant",
+    "dates": [
+      "28. Apr. 2026",
+      "28. März 2026",
+      "28. Feb. 2026",
+      "28. Mai 2026"
+    ]
+  },
+  "plans": {
+    "monthly": "Monatlich",
+    "annually": "Jährlich",
+    "annualSave": "spare bis zu 20 %",
+    "currency": "CZK",
+    "perMonth": "/Monat",
+    "foreverFree": "Für immer kostenlos",
+    "perYear": "{amount} CZK/Jahr",
+    "youSave": "du sparst {amount} CZK",
+    "startFree": "Kostenlos starten",
+    "loading": "Wird geladen…",
+    "choose": "{plan} wählen",
+    "badgeStart": "AM BELIEBTESTEN",
+    "badgePro": "ALLES IN EINEM",
+    "footnote": "Du hast einen Rabattcode? Gib ihn beim Bezahlen für das Monatsabo ein. Die Verlängerung schaltest du mit einem Schalter in den Einstellungen ab – dein Tarif läuft bis zum Ende des bezahlten Zeitraums weiter.",
+    "currencyNote": "Abonnements werden in tschechischen Kronen (CZK) abgerechnet; deine Bank rechnet den Betrag in deine Währung um.",
+    "free": {
+      "name": "Free",
+      "subtitle": "Unverbindlich ausprobieren",
+      "description": "5 Rechnungen pro Monat und bis zu 5 Kunden. Genug für ein paar Aufträge oder um herauszufinden, ob Fakturo zu dir passt. Ohne Zeitlimit."
+    },
+    "start": {
+      "name": "Start",
+      "subtitle": "Für aktive Freelancer",
+      "description": "Für alle, die regelmäßig Rechnungen stellen. Unbegrenzte Rechnungen und Kunden, Fremdwährungen, Angebote und Ausgaben mit Cashflow-Übersicht – du weißt immer, wo du stehst."
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Für Profis und Unternehmen",
+      "description": "Rechnungen im Autopilot-Modus. Wiederkehrende Rechnungen stellen sich selbst aus, Zahlungserinnerungen gehen von allein raus und deine Steuerberatung bekommt die Exporte – die App erledigt die Arbeit, du kümmerst dich ums Geschäft."
+    },
+    "features": {
+      "invoices": "Unbegrenzte Rechnungen",
+      "invoicesFree": "5 Rechnungen pro Monat",
+      "clients": "Unbegrenzte Kunden",
+      "clientsFree": "Bis zu 5 Kunden",
+      "pdfEmailQr": "PDF, Versand per E-Mail und QR-Zahlung",
+      "clientLink": "Rechnungslink für deinen Kunden",
+      "ares": "Firmensuche in ARES",
+      "bankMatching": "Zahlungsabgleich per Kontoauszug",
+      "currencies": "Fremdwährungen mit aktuellen Wechselkursen",
+      "quotes": "Angebote",
+      "expenses": "Ausgaben und Belege",
+      "cashflow": "Cashflow, Diagramme und Steuerschätzung",
+      "invoiceColor": "Eigene Rechnungsfarbe",
+      "recurring": "Wiederkehrende Rechnungen",
+      "reminders": "Automatische Zahlungserinnerungen",
+      "pohoda": "Pohoda-Export für die Steuerberatung",
+      "logo": "Logo auf Rechnungen",
+      "templates": "Positionsvorlagen und mehrere Absenderprofile"
+    }
+  },
+  "phoneDemo": {
+    "steps": [
+      {
+        "title": "Übersicht",
+        "text": "Ein Bildschirm zeigt, was bezahlt ist und was noch offen ist."
+      },
+      {
+        "title": "Neue Rechnung",
+        "text": "Wähle einen Kunden und füge eine Position und einen Preis hinzu. Das war’s."
+      },
+      {
+        "title": "Versendet",
+        "text": "Die Rechnung geht direkt per E-Mail an deinen Kunden – mit QR-Code zum Bezahlen."
+      },
+      {
+        "title": "Bezahlt",
+        "text": "Lade einen Kontoauszug hoch, und Fakturo ordnet Zahlungen den Rechnungen zu. Die Übersicht aktualisiert sich sofort."
+      }
+    ],
+    "paperAlt": "Rechnung 2026/042 für Pixel Studio GmbH, in Fakturo erstellt, mit QR-Code zur Zahlung",
+    "paperPaid": "Bezahlt · aus Kontoauszug zugeordnet",
+    "paperSent": "PDF an Kunden gesendet",
+    "bannerTitle": "Kontoauszug zugeordnet · +{amount}",
+    "bannerText": "{client} hat 2026/042 bezahlt",
+    "accountName": "Julia",
+    "plan": "Pro-Tarif",
+    "overview": "Übersicht",
+    "overviewSub": "Pro-Tarif · unbegrenzte Rechnungen",
+    "statRevenue": "Gesamteinnahmen",
+    "statExpenses": "Gesamtausgaben",
+    "statProfit": "Reingewinn",
+    "statPending": "Wartet auf Zahlung",
+    "today": "+{amount} heute",
+    "chartTitle": "Einnahmen vs. Ausgaben",
+    "chartIncome": "Einnahmen",
+    "chartExpenses": "Ausgaben",
+    "newInvoice": "Neue Rechnung",
+    "fillBelow": "Fülle unten die Angaben aus",
+    "saveDraft": "Entwurf speichern",
+    "send": "Senden",
+    "docType": "Dokumenttyp",
+    "docTypeValue": "Rechnung",
+    "invoiceNumber": "Rechnungsnummer",
+    "supplier": "Rechnungssteller",
+    "customer": "Rechnungsempfänger",
+    "name": "Name / Firma",
+    "address": "Adresse",
+    "city": "Ort",
+    "zip": "PLZ",
+    "companyId": "Firmen-Nr.",
+    "vatId": "USt-IdNr.",
+    "clientEmail": "E-Mail des Kunden",
+    "pickClient": "Kunden auswählen",
+    "lookup": "Firma suchen",
+    "lookingUp": "Suche läuft…",
+    "supplierAddress": "Marktstraße 120",
+    "supplierCity": "Berlin",
+    "supplierZip": "10115",
+    "customerAddress": "Hafenstraße 48",
+    "customerCity": "Hamburg",
+    "customerZip": "20457",
+    "customerVatId": "DE123456789",
+    "customerEmail": "buchhaltung@pixelstudio.de",
+    "items": "Positionen",
+    "itemDescription": "Beschreibung der Position",
+    "itemValue": "Website-Relaunch",
+    "quantity": "Menge",
+    "unit": "Einheit",
+    "unitValue": "Stk.",
+    "unitPrice": "Einzelpreis",
+    "addItem": "Position hinzufügen",
+    "total": "Gesamt",
+    "invoices": "Rechnungen",
+    "tabAll": "Alle",
+    "tabSent": "Versendet",
+    "tabPaid": "Bezahlt",
+    "tabOverdue": "Überfällig",
+    "search": "Nach Kunde oder Rechnungsnummer suchen…",
+    "bakery": "Bäckerei Mühlgasse GmbH",
+    "sentToast": "Rechnung an {email} gesendet",
+    "navMain": "Hauptmenü",
+    "navTools": "Werkzeuge",
+    "navSystem": "System",
+    "navOverview": "Übersicht",
+    "navInvoices": "Rechnungen",
+    "navClients": "Kunden",
+    "navExpenses": "Ausgaben",
+    "navTaxes": "Steuerschätzung",
+    "navRecurring": "Wiederkehrend",
+    "navSettings": "Einstellungen"
+  },
+  "reminders": {
+    "tones": {
+      "pratelsky": {
+        "label": "Freundlich",
+        "description": "Herzlich, wie unter Bekannten."
+      },
+      "vecny": {
+        "label": "Sachlich",
+        "description": "Kurz und klar, ohne Umschweife."
+      },
+      "formalni": {
+        "label": "Förmlich",
+        "description": "Ein offizieller Ton für Unternehmen und Behörden."
+      }
+    },
+    "days": "{n, plural, one {# Tag} other {# Tage}}",
+    "beforeDue": "{days} vor Fälligkeit",
+    "afterDue": "{days} nach Fälligkeit",
+    "labelBefore": "Erinnerung vor Fälligkeit",
+    "labelOrdinal": "{ordinal}. Mahnung — {level}",
+    "level1": "sanft",
+    "level2": "deutlicher",
+    "level3": "nachdrücklich",
+    "invoiceRef": "die Rechnung Nr. {number} von {sender}",
+    "greeting": "Guten Tag,",
+    "greetingFormal": "Sehr geehrte Damen und Herren,",
+    "subjectBefore": "Zahlungserinnerung: Rechnung Nr. {number} – noch {days} bis zur Fälligkeit",
+    "subjectFirst": "Zahlungserinnerung: Rechnung Nr. {number} ist {days} überfällig",
+    "subjectNth": "{ordinal}. Mahnung: Rechnung Nr. {number} ist {days} überfällig",
+    "texts": {
+      "pratelsky": {
+        "before": "wir möchten Sie nur kurz daran erinnern, dass {f} bald fällig wird – noch {d} bis zum Fälligkeitsdatum. Vielen Dank!",
+        "o1": "wir möchten Sie nur kurz darauf hinweisen, dass {f} bereits {d} überfällig ist. Vielleicht ist sie nur im Posteingang untergegangen. Falls die Zahlung schon unterwegs ist, vielen Dank – dann ignorieren Sie diese Nachricht bitte.",
+        "o2": "wir melden uns noch einmal – {f} ist weiterhin unbezahlt und bereits {d} überfällig. Wir wären Ihnen sehr dankbar, wenn Sie sie in den nächsten Tagen begleichen könnten.",
+        "o3": "{f} ist inzwischen {d} überfällig, und Ihre Zahlung ist bei uns noch nicht eingegangen. Bitte überweisen Sie den Betrag innerhalb von 5 Werktagen. Falls etwas nicht stimmt, antworten Sie einfach auf diese E-Mail, dann klären wir es gemeinsam."
+      },
+      "vecny": {
+        "before": "wir erinnern Sie daran, dass {f} bald fällig wird – noch {d} bis zum Fälligkeitsdatum.",
+        "o1": "bitte beachten Sie, dass {f} bereits {d} überfällig ist. Wir bitten um Begleichung.",
+        "o2": "{f} ist weiterhin unbezahlt und bereits {d} überfällig. Wir bitten um Zahlung in den nächsten Tagen.",
+        "o3": "{f} ist bereits {d} überfällig und weiterhin unbezahlt. Wir bitten um Zahlung spätestens innerhalb von 5 Werktagen nach Erhalt dieser E-Mail. Falls Sie bereits bezahlt haben, melden Sie sich bitte bei uns."
+      },
+      "formalni": {
+        "before": "wir erlauben uns, Sie daran zu erinnern, dass {f} bald fällig wird – noch {d} bis zum Fälligkeitsdatum.",
+        "o1": "wir erlauben uns, Sie darauf hinzuweisen, dass {f} bereits {d} überfällig ist. Wir bitten Sie hiermit um Begleichung.",
+        "o2": "wir weisen Sie erneut darauf hin, dass {f} bereits {d} überfällig ist und bislang nicht beglichen wurde. Wir bitten um Zahlung ohne unnötigen Verzug.",
+        "o3": "{f} ist bereits {d} überfällig und wurde trotz vorheriger Mahnungen nicht beglichen. Wir bitten um Zahlung spätestens innerhalb von 5 Werktagen nach Erhalt dieser Mahnung. Sollte die Zahlung bereits veranlasst worden sein, betrachten Sie diese Nachricht bitte als gegenstandslos."
+      }
+    },
+    "preview": "Vorschau — {label}",
+    "escalates": "Jede weitere Mahnung nach der Fälligkeit wird etwas bestimmter, bleibt aber höflich.",
+    "toneGroup": "Ton der Erinnerungen",
+    "emailBadge": "{ordinal}. Mahnung",
+    "emailInvoiceNumber": "Rechnungsnummer",
+    "emailDueDate": "Fälligkeitsdatum",
+    "emailAmount": "Offener Betrag",
+    "emailCta": "Rechnung ansehen und bezahlen",
+    "emailCtaHint": "QR-Zahlung und Bankverbindung"
+  },
+  "appDemo": {
+    "pages": [
+      {
+        "title": "Alles auf einen Blick",
+        "desc": "Einnahmen, Ausgaben, Gewinn und was auf Zahlung wartet. Ein Diagramm fürs Jahr und die Ausgaben nach Kategorie."
+      },
+      {
+        "title": "Alle deine Rechnungen",
+        "desc": "Ein Klick zeigt, was bezahlt, versendet oder überfällig ist."
+      },
+      {
+        "title": "Kundenverzeichnis",
+        "desc": "Finde eine Firma nach Name, Firmennummer oder E-Mail."
+      },
+      {
+        "title": "Ausgaben ohne Abtippen",
+        "desc": "Tippe einen Satz vom Beleg, und Fakturo füllt Lieferant, Betrag und Kategorie aus."
+      },
+      {
+        "title": "Wiederkehrende Rechnungen",
+        "desc": "Ein monatliches Retainer oder eine jährliche Lizenz wird planmäßig und von selbst erstellt und versendet."
+      },
+      {
+        "title": "Zahlungserinnerungen",
+        "desc": "Wähle Ton und Tage. Dein Kunde bekommt eine höfliche Erinnerung per E-Mail, und du musst nichts schreiben."
+      },
+      {
+        "title": "Daten importieren",
+        "desc": "Du wechselst von einer anderen App? Lade einen Export hoch, und deine Rechnungen und Kunden werden von selbst übernommen."
+      }
+    ],
+    "newInvoice": "Neue Rechnung",
+    "navMain": "Hauptmenü",
+    "navTools": "Werkzeuge",
+    "navSystem": "System",
+    "navDashboard": "Übersicht",
+    "navInvoices": "Rechnungen",
+    "navClients": "Kunden",
+    "navExpenses": "Ausgaben",
+    "navTaxes": "Steuerschätzung",
+    "navRecurring": "Wiederkehrend",
+    "navImport": "Daten importieren",
+    "navSettings": "Einstellungen",
+    "plan": "Pro-Tarif",
+    "install": "App installieren",
+    "signOut": "Abmelden",
+    "account": "Julia",
+    "overview": "Übersicht",
+    "overviewSub": "Pro-Tarif · unbegrenzte Rechnungen",
+    "editLayout": "Layout bearbeiten",
+    "statRevenue": "Gesamteinnahmen",
+    "statExpenses": "Gesamtausgaben",
+    "statProfit": "Reingewinn",
+    "statVat": "Umsatzsteuer-Zahllast",
+    "statPending": "Wartet auf Zahlung",
+    "chartTitle": "Einnahmen vs. Ausgaben",
+    "income": "Einnahmen",
+    "expenses": "Ausgaben",
+    "categories": "Ausgaben nach Kategorie",
+    "catOffice": "Büro",
+    "catMarketing": "Marketing",
+    "catSoftware": "Software",
+    "monthly": "Monatsübersicht",
+    "colMonth": "Monat",
+    "colInvoices": "Rechnungen",
+    "colInvoiced": "Fakturiert",
+    "colPaid": "Bezahlt",
+    "colOverdue": "Überfällig",
+    "invoices": "Rechnungen",
+    "tabAll": "Alle",
+    "tabSent": "Versendet",
+    "tabPaid": "Bezahlt",
+    "tabOverdue": "Überfällig",
+    "tabDrafts": "Entwürfe",
+    "tabQuotes": "Angebote",
+    "statusDraft": "Entwurf",
+    "search": "Nach Kunde oder Rechnungsnummer suchen…",
+    "colCustomer": "Kunde",
+    "colNumber": "Nummer",
+    "colIssued": "Ausgestellt",
+    "colDue": "Fällig",
+    "colStatus": "Status",
+    "colAmount": "Betrag",
+    "clients": "Kunden",
+    "clientsCount": "6 Kunden insgesamt",
+    "newClient": "Neuer Kunde",
+    "clientSearch": "Nach Kunde, Firmennummer, E-Mail suchen…",
+    "companyId": "Firmen-Nr. {id}",
+    "clientInvoices": "Rechnungen →",
+    "clientNames": [
+      "Café Novus GmbH",
+      "Atelier Grün",
+      "Bäckerei Mühlgasse GmbH",
+      "Rheinufer Kaffee",
+      "Tischlerei Eiche & Korn"
+    ],
+    "clientCities": [
+      "Berlin",
+      "Hamburg",
+      "München",
+      "Köln",
+      "Leipzig",
+      "Frankfurt"
+    ],
+    "clientEmails": [
+      "buchhaltung@pixelstudio.de",
+      "hallo@atelier-gruen.de",
+      "hi@atelier-holub.de",
+      "rechnungen@kaffeeundcode.de",
+      "konto@muehlgasse-baeckerei.de",
+      "info@cafe-novus.de"
+    ],
+    "expensesTitle": "Ausgaben",
+    "expensesSub": "Behalte deine Kosten für die Steuer im Blick",
+    "addExpense": "Ausgabe hinzufügen",
+    "byEmail": "Ausgaben per E-Mail",
+    "byEmailText": "Leite einen Beleg oder eine Lieferantenrechnung hierher weiter, und die Ausgabe erscheint in deiner Liste.",
+    "quickEntry": "Schnelleingabe",
+    "quickEntryText": "Tippe einen Satz vom Beleg, und wir füllen die Felder für dich aus.",
+    "quickTyped": "Adobe-Abo {amount} gestern",
+    "quickPlaceholder": "Adobe-Abo {amount} gestern…",
+    "recognize": "Erkennen",
+    "expensesTotal": "Gesamtausgaben ({currency})",
+    "vat": "USt.",
+    "wework": "Coworking-Platz, September",
+    "metaAds": "Instagram-Kampagne",
+    "adobe": "Creative-Cloud-Abo",
+    "date": "Datum",
+    "category": "Kategorie",
+    "vendor": "Lieferant / Name",
+    "note": "Beschreibung (optional)",
+    "amount": "Betrag",
+    "currency": "Währung",
+    "vatDeductible": "Abziehbare Vorsteuer",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "recurringTitle": "Wiederkehrende Rechnungen",
+    "recurringSub": "Rechnungen, die automatisch nach Zeitplan erstellt werden",
+    "newTemplate": "Neue Vorlage",
+    "tplWeb": "Website-Betreuung",
+    "tplHosting": "Hosting und Wartung",
+    "tplLicense": "Onlineshop-Lizenz",
+    "monthlyFreq": "Monatlich",
+    "quarterly": "Vierteljährlich",
+    "yearly": "Jährlich",
+    "next": "nächste am {date}",
+    "active": "Aktiv",
+    "paused": "Pausiert",
+    "settings": "Einstellungen",
+    "settingsSub": "Abonnement, Rechnungsangaben und Automatisierung",
+    "planSection": "Tarif und Abonnement",
+    "planSectionText": "Dein Tarif, die Verlängerung des Abos und deine Rechnungen von Fakturo.",
+    "planMonthly": "Monatsabo",
+    "autoRenew": "Automatisch verlängern",
+    "autoRenewText": "Deine nächste Zahlung ist am {date}. Du kannst das jederzeit ausschalten.",
+    "remindersSection": "Zahlungserinnerungen",
+    "remindersText": "Fakturo schreibt deinem Kunden, wenn eine Rechnung bald fällig oder überfällig ist. Wähle Zeitpunkt und Ton.",
+    "tone": "Ton der Erinnerungen",
+    "when": "Wann Erinnerungen gesendet werden",
+    "afterDue": "nach Fälligkeit",
+    "saveSettings": "Einstellungen speichern",
+    "saved": "Gespeichert",
+    "importTitle": "Daten importieren",
+    "importSub": "Hole deine Rechnungen und Kunden aus einer anderen App oder Tabelle herüber.",
+    "reading": "Dateien werden gelesen…",
+    "dropHere": "Exportdateien hier ablegen",
+    "dropHint": "ZIP, ISDOC, ISDOCX oder CSV · wir finden heraus, was drin ist",
+    "pickFiles": "Dateien auswählen",
+    "foundInvoices": "42 Rechnungen aus ISDOC",
+    "foundDetail": "17 Kunden · samt Positionen und Umsatzsteuer",
+    "converting": "Import läuft… {count} von 42",
+    "convert": "42 Rechnungen importieren",
+    "converted": "42 Rechnungen importiert · 17 neue Kunden",
+    "convertedNote": "Alte Rechnungen werden als bezahlt markiert, daher gehen dafür keine Erinnerungen raus.",
+    "whereFrom": "Woher kommst du",
+    "importSteps": [
+      "Rechnungen → Export → Format ISDOC. Du erhältst ein ZIP mit allen Rechnungen.",
+      "Die Kunden legen wir direkt aus den Rechnungen an.",
+      "Lade das ZIP hier hoch, du musst es nicht entpacken."
+    ]
+  },
+  "invoiceDetail": {
+    "autoReminders": "Automatische Zahlungserinnerungen",
+    "editInSettings": "In den Einstellungen bearbeiten",
+    "remindersOff": "Du hast Erinnerungen ausgeschaltet.",
+    "due": "Fällig",
+    "overdue": "Überfällig",
+    "noClientEmail": "Diese Rechnung hat keine Kunden-E-Mail, deshalb werden keine Erinnerungen gesendet.",
+    "rowSent": "Gesendet",
+    "rowPlanned": "Geplant",
+    "rowSkipped": "Nicht gesendet"
+  },
+  "settings": {
+    "remindersWhen": "Wann Erinnerungen gesendet werden",
+    "remindersAfterDue": "nach Fälligkeit",
+    "remindersNote": "Erinnerungen gehen nur für Rechnungen raus, die als „Versendet“ markiert sind und eine Kunden-E-Mail haben. Sobald die Rechnung bezahlt ist, hören sie auf.",
+    "saveSettings": "Einstellungen speichern",
+    "saved": "Gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen."
+  },
+  "featuresPage": {
+    "metaTitle": "Funktionen – Fakturo",
+    "metaDescription": "Alles, was du für professionelle Rechnungen brauchst. Rechnungen in 30 Sekunden, Zahlungsabgleich per Kontoauszug, wiederkehrende Rechnungen und Exporte für deine Steuerberatung.",
+    "kicker": "Funktionen",
+    "titleA": "Alles, was du für Rechnungen brauchst",
+    "titleB": "Nichts Überflüssiges",
+    "text": "Fakturo ist so gebaut, dass du eine Rechnung in 30 Sekunden erstellst – nicht in 30 Minuten.",
+    "cta": "Kostenlos ausprobieren →",
+    "groups": [
+      {
+        "title": "Rechnungen erstellen",
+        "desc": "Eine Rechnung in 30 Sekunden – ohne unnötiges Klicken.",
+        "items": [
+          "Autovervollständigung für Kunden und Positionen aus deinem Verzeichnis",
+          "Vorlagen für Rechnungen, die du immer wieder verschickst",
+          "Umsatzsteuer wird automatisch mit den Sätzen deines Landes berechnet",
+          "Rechnungen in mehreren Währungen – EUR, USD, GBP, PLN und CZK",
+          "PDF zum Herunterladen oder direkt aus der App versenden",
+          "QR-Code zur Zahlung auf der Rechnung, den die Banken vor Ort lesen",
+          "Rechnungen in zehn Sprachen"
+        ]
+      },
+      {
+        "title": "Kunden und Verzeichnis",
+        "desc": "Alles über einen Kunden an einem Ort.",
+        "items": [
+          "Ein zentrales Kundenverzeichnis",
+          "Die passenden Bezeichnungen für Firmen- und Steuernummern in jedem Land",
+          "Rechnungshistorie pro Kunde",
+          "Land des Kunden für Reverse Charge",
+          "Kundenexport als CSV"
+        ]
+      },
+      {
+        "title": "Zahlungsverfolgung",
+        "desc": "Du weißt, was bezahlt und was offen ist – ohne Tabelle.",
+        "items": [
+          "Zahlungsabgleich per hochgeladenem Kontoauszug (CSV)",
+          "Zahlungserinnerungen – erste, zweite, dritte. Den Ton legst du fest.",
+          "Ein übersichtliches Dashboard – bezahlt, offen, überfällig",
+          "Ein Link zur Rechnung, den dein Kunde öffnen und bezahlen kann",
+          "Export von Rechnungen und Ausgaben als CSV, Rechnungen auch als PDF"
+        ]
+      },
+      {
+        "title": "Für deine Steuerberatung",
+        "desc": "Gib deine Unterlagen mit einem Klick weiter.",
+        "items": [
+          "Monatliche Rechnungen als PDF",
+          "CSV-Exporte von Rechnungen, Kunden und Ausgaben",
+          "Monatliche Einnahmenübersicht",
+          "Mit oder ohne Umsatzsteuerpflicht",
+          "Reverse Charge und Fremdwährungen"
+        ]
+      },
+      {
+        "title": "Mobiler Zugriff",
+        "desc": "Rechnungen von überall – auch vom Handy.",
+        "items": [
+          "Eine responsive Web-App, nichts zu installieren",
+          "Rechnung am Handy in unter einer Minute erstellen",
+          "Zum Startbildschirm hinzufügen wie eine App",
+          "Funktioniert auf iOS und Android"
+        ]
+      }
+    ],
+    "ctaTitle": "Kostenlos starten",
+    "ctaText": "Registriere dich in einer Minute – mit 5 Rechnungen pro Monat kostenlos."
+  },
+  "pricingPage": {
+    "metaTitle": "Preise – Fakturo",
+    "metaDescription": "Einfache Preise ohne Überraschungen. Free-Tarif (5 Rechnungen pro Monat), Start für 99 CZK im Monat, Pro für 249 CZK im Monat.",
+    "kicker": "Preise",
+    "titleA": "Einfache Preise",
+    "titleB": "Keine Überraschungen",
+    "text": "Monatlich zahlen, jederzeit kündigen. Ohne Verpflichtung. Starte kostenlos.",
+    "faqKicker": "FAQ",
+    "faqTitle": "Häufige Fragen",
+    "faq": [
+      {
+        "q": "Kann ich jederzeit kündigen?",
+        "a": "Ja, ohne Kündigungsfrist. Schalte die automatische Verlängerung in den Einstellungen aus, und dein Abo läuft bis zum Ende des bezahlten Zeitraums. Danach wechselst du zu Free und behältst deine Rechnungen und Daten."
+      },
+      {
+        "q": "Ich habe einen Rabattcode. Wo löse ich ihn ein?",
+        "a": "Beim Bezahlen, wenn du ein monatliches Start- oder Pro-Abo bestellst, im Feld für den Rabattcode."
+      },
+      {
+        "q": "Akzeptiert ihr Kreditkarten?",
+        "a": "Du bezahlst per Karte über den sicheren Checkout von Stripe."
+      },
+      {
+        "q": "Kann ich jederzeit den Tarif wechseln?",
+        "a": "Ja, du kannst jederzeit in den Einstellungen upgraden oder downgraden."
+      },
+      {
+        "q": "Was, wenn mir im Free-Tarif die Rechnungen ausgehen?",
+        "a": "Der Free-Tarif enthält 5 Rechnungen pro Monat und bis zu 5 Kunden. Das Rechnungslimit setzt sich im nächsten Monat zurück, oder du wechselst zu Start für unbegrenzte Rechnungen."
+      },
+      {
+        "q": "Sind meine Rechnungen sicher?",
+        "a": "Die Daten werden bei der Übertragung verschlüsselt (TLS), die Daten jedes Nutzers sind in der Datenbank getrennt, und die Datenbank läuft in der EU (Frankfurt)."
+      }
+    ],
+    "ctaTitle": "Starte noch heute",
+    "ctaText": "5 Rechnungen pro Monat kostenlos. Jederzeit kündbar.",
+    "cta": "Kostenlos ausprobieren →"
+  },
+  "recurringPage": {
+    "metaTitle": "Wiederkehrende Rechnungen – Fakturo",
+    "metaDescription": "Erstelle eine Rechnung einmal und versende sie jeden Monat automatisch. Ideal für Retainer, Abos und Folgeaufträge.",
+    "badge": "Teil des Pro-Tarifs",
+    "titleA": "Eine Rechnung einmal erstellen",
+    "titleB": "Jeden Monat automatisch versenden",
+    "text": "Ideal für Retainer, Abos und Folgeaufträge. Richte es einmal ein und kümmere dich dann um deine Arbeit – nicht um den Papierkram.",
+    "cta": "Kostenlos ausprobieren →",
+    "whoKicker": "Für wen",
+    "whoTitle": "Wer profitiert am meisten?",
+    "who": [
+      {
+        "label": "Entwickler",
+        "desc": "Monatliche Retainer und Wartung"
+      },
+      {
+        "label": "Designer",
+        "desc": "Folgeprojekte und Markenverträge"
+      },
+      {
+        "label": "Texter",
+        "desc": "Regelmäßige Content-Arbeit"
+      },
+      {
+        "label": "Fotografen",
+        "desc": "Jahresverträge und Abos"
+      }
+    ],
+    "howKicker": "So funktioniert es",
+    "howTitle": "Drei Schritte, dann hast du Ruhe",
+    "step": "Schritt {n}",
+    "steps": [
+      {
+        "title": "Rechnungsvorlage einrichten",
+        "text": "Wähle einen Kunden, fülle die Positionen aus und lege den Betrag fest. Nur ein einziges Mal."
+      },
+      {
+        "title": "Rhythmus und Termin festlegen",
+        "text": "Monatlich, vierteljährlich oder jährlich. Die Rechnung geht genau an dem Tag raus, den du wählst."
+      },
+      {
+        "title": "Fakturo erledigt den Rest",
+        "text": "Die Rechnung wird erstellt, an deinen Kunden gesendet und wartet auf die Zahlung. Du schaust nur noch auf die Übersicht."
+      }
+    ],
+    "canKicker": "Was es kann",
+    "canTitle": "Wiederkehrende Rechnungen in Fakturo",
+    "capabilities": [
+      "Wiederholung monatlich, vierteljährlich oder jährlich",
+      "Rechnungen werden automatisch per E-Mail versendet",
+      "Zahlungsabgleich mit Kontoauszügen",
+      "Erinnerungen, wenn eine Rechnung nicht bezahlt wird",
+      "EUR, USD, GBP, PLN und CZK",
+      "EU-Rechnungen mit Reverse Charge",
+      "Jederzeit mit einem Klick pausieren oder beenden"
+    ],
+    "example": "Beispiel",
+    "exampleTitle": "Monatliches Retainer · Pixel Studio",
+    "exampleTerms": "{amount} · jeden Monat am 28.",
+    "exampleDates": [
+      "28. Apr. 2026",
+      "28. März 2026",
+      "28. Mai 2026"
+    ],
+    "paid": "Bezahlt",
+    "scheduled": "Geplant",
+    "ctaTitle": "Richte es noch heute ein",
+    "ctaText": "5 Rechnungen pro Monat kostenlos. Wiederkehrende Rechnungen findest du im Menü der App."
+  },
+  "aboutPage": {
+    "metaTitle": "Über uns – Fakturo",
+    "metaDescription": "Fakturo ist ein modernes Rechnungstool für Freelancer. Wir bauen Rechnungsstellung für Menschen, die echte Arbeit leisten.",
+    "kicker": "Über uns",
+    "title": "Rechnungen, wie sie 2026 aussehen sollten",
+    "textA": "Fakturo ist aus Frust entstanden. Bestehende Rechnungstools sind zu kompliziert, zu teuer oder zu hässlich. Wir glauben, dass es besser geht.",
+    "textB": "Wir haben in Tschechien angefangen und bauen jetzt für Freelancer, Einzelunternehmer und kleine Firmen in ganz Europa und den USA – für Menschen, die so wenig Zeit wie möglich mit Papierkram verbringen wollen und so viel wie möglich mit Arbeit, die ihnen Freude macht.",
+    "valuesKicker": "Unsere Werte",
+    "valuesTitle": "Vier Prinzipien, nach denen wir arbeiten",
+    "principles": [
+      {
+        "title": "Tempo vor allem",
+        "text": "Jede zusätzliche Sekunde in der App ist eine Sekunde weg von deiner eigentlichen Arbeit. Deshalb zielen wir auf eine Rechnung in 30 Sekunden."
+      },
+      {
+        "title": "Weniger ist mehr",
+        "text": "Wir bauen keine Funktionen ein, nur um etwas vorzeigen zu können. Wir bauen sie ein, weil sie echte Probleme echter Menschen lösen."
+      },
+      {
+        "title": "Lokale Regeln",
+        "text": "Umsatzsteuersätze, Firmennummern und die Hinweise, die deine Rechnungen brauchen – bestimmt von deinem Land und nicht von irgendwoher kopiert."
+      },
+      {
+        "title": "Deine Daten gehören dir",
+        "text": "Kein Vendor-Lock-in. Exportiere jederzeit in offenen Formaten. Du behältst immer die Kontrolle über deine Daten."
+      }
+    ],
+    "contactTitle": "Du möchtest dich melden?",
+    "contactText": "Du hast eine Idee, Feedback oder möchtest mit uns zusammenarbeiten? Wir freuen uns, von dir zu hören.",
+    "contactCta": "Schreib uns →"
+  },
+  "contactPage": {
+    "metaTitle": "Kontakt – Fakturo",
+    "metaDescription": "Schreib uns. Wir beantworten gern Fragen, nehmen Feedback entgegen und helfen bei technischen Problemen.",
+    "kicker": "Kontakt",
+    "title": "Melde dich bei uns",
+    "text": "Du hast eine Frage, Feedback oder ein Problem? Wir melden uns so schnell wie möglich.",
+    "email": "E-Mail",
+    "responseTime": "Übliche Antwortzeit",
+    "responseTimeValue": "Innerhalb von 24 Stunden an Werktagen.",
+    "seat": "Sitz",
+    "seatValue": "Tschechische Republik",
+    "name": "Name",
+    "namePlaceholder": "Dein Name",
+    "emailPlaceholder": "du@email.de",
+    "subject": "Betreff",
+    "subjectPick": "Betreff auswählen…",
+    "subjectProduct": "Frage zum Produkt",
+    "subjectSupport": "Technischer Support",
+    "subjectBilling": "Abrechnung und Zahlung",
+    "subjectPartnership": "Partnerschaft",
+    "subjectOther": "Sonstiges",
+    "message": "Nachricht",
+    "messagePlaceholder": "Schreib uns, was du möchtest…",
+    "consent": "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der <link>Datenschutzerklärung</link> zu.",
+    "sending": "Wird gesendet…",
+    "send": "Nachricht senden →",
+    "sendFailed": "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es noch einmal.",
+    "sentTitle": "Nachricht gesendet",
+    "sentText": "Wir antworten an <strong>{email}</strong>, sobald wir können. In der Regel innerhalb von 24 Stunden."
+  },
+  "api": {
+    "invalidData": "Ungültige Daten.",
+    "contactTooMany": "Zu viele Nachrichten, bitte versuche es gleich noch einmal.",
+    "contactMissing": "Bitte fülle alle Felder aus.",
+    "contactTooLong": "Der Text ist zu lang.",
+    "contactFailed": "Deine Nachricht konnte nicht gesendet werden",
+    "tooManyRequests": "Zu viele Anfragen, bitte versuche es gleich noch einmal.",
+    "tooManyDownloads": "Zu viele Downloads, bitte versuche es gleich noch einmal.",
+    "badRequest": "Ungültige Anfrage",
+    "invoiceIncomplete": "Rechnungssteller, Kunde oder Rechnungspositionen fehlen",
+    "tooManyItems": "Zu viele Positionen",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden",
+    "emailMissing": "E-Mail-Adresse fehlt",
+    "sendFailed": "Die Rechnung konnte nicht gesendet werden",
+    "recurringMailFailedTitle": "Eine Rechnung konnte nicht per E-Mail gesendet werden",
+    "recurringMailFailed": "Die wiederkehrende Rechnung Nr. {number} ({client}) wurde erstellt, aber der Versand per E-Mail ist fehlgeschlagen. Bitte sende sie manuell.",
+    "userCreateFailed": "Dein Konto konnte nicht erstellt werden.",
+    "limitReached": "Du hast das Limit von {limit} Rechnungen pro Monat erreicht (Free-Tarif). Wechsle zu Start oder Pro.",
+    "quotesPaid": "Angebote gehören zu den Tarifen Start und Pro.",
+    "foreignCurrencyPaid": "Rechnungen in Fremdwährung gehören zu den Tarifen Start und Pro.",
+    "duplicateNumber": "Du verwendest diese Rechnungsnummer bereits.",
+    "saveFailed": "Die Rechnung konnte nicht gespeichert werden.",
+    "invalidCompanyId": "Ungültige Firmennummer",
+    "missingInvoiceIds": "Rechnungs-IDs fehlen",
+    "missingFile": "Datei fehlt",
+    "noTransactions": "Es konnten keine Transaktionen gelesen werden. Prüfe das Dateiformat.",
+    "expensesPaid": "Die Ausgabenverwaltung gehört zu den Tarifen Start und Pro.",
+    "inboxCreateFailed": "Die Adresse konnte nicht erstellt werden",
+    "inboxChangeFailed": "Die Adresse konnte nicht geändert werden",
+    "emptyText": "Der Text ist leer",
+    "parseFailed": "Der Text konnte nicht verarbeitet werden",
+    "receiptFormats": "Unterstützte Formate: JPG, PNG, WEBP, HEIC, PDF",
+    "receiptTooLarge": "Ein Beleg darf höchstens 8 MB groß sein",
+    "receiptUploadFailed": "Der Beleg konnte nicht hochgeladen werden",
+    "invalidReceipt": "Ungültiger Beleg",
+    "invalidVendor": "Ungültiger Lieferant",
+    "invalidDescription": "Ungültige Beschreibung",
+    "invalidAmount": "Ungültiger Betrag",
+    "invalidCurrency": "Ungültige Währung",
+    "invalidCategory": "Ungültige Kategorie",
+    "invalidDate": "Ungültiges Datum",
+    "nothingToChange": "Nichts zu ändern",
+    "expenseNotFound": "Ausgabe nicht gefunden",
+    "unknownExport": "Unbekannter Exporttyp",
+    "pohodaPro": "Der Pohoda-XML-Export gehört zum Pro-Tarif.",
+    "attachFile": "Füge mindestens eine Datei bei",
+    "filesTooLarge": "Die Dateien sind zusammen größer als 4 MB – bitte sende sie per E-Mail an support@fakturo.online",
+    "fileUploadFailed": "Die Datei konnte nicht hochgeladen werden",
+    "importMissing": "Keine Daten zum Importieren",
+    "unknownImport": "Unbekannter Importtyp",
+    "importFailed": "Der Import konnte nicht gespeichert werden",
+    "templatesPro": "Positionsvorlagen gehören zum Pro-Tarif.",
+    "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+    "logoFormats": "Unterstützte Formate: PNG, JPG, SVG, WEBP",
+    "logoTooLarge": "Ein Logo darf höchstens 2 MB groß sein",
+    "logoUploadFailed": "Das Logo konnte nicht hochgeladen werden",
+    "recurringPro": "Wiederkehrende Rechnungen gehören zum Pro-Tarif.",
+    "profilesPro": "Mehrere Absenderprofile gehören zum Pro-Tarif.",
+    "remindersPro": "Automatische Zahlungserinnerungen gehören zum Pro-Tarif.",
+    "noSubscription": "Du hast kein aktives Abonnement.",
+    "subscriptionChangeFailed": "Das Abonnement konnte nicht geändert werden.",
+    "supportMissing": "Betreff oder Nachricht fehlt",
+    "vatDefault": "Standardsatz",
+    "vatBooks": "Bücher unterliegen dem Umsatzsteuersatz von 0 %.",
+    "vatReduced": "Unterkunft, Gastronomie und ausgewählte Grunddienstleistungen unterliegen dem ermäßigten Satz von 12 %.",
+    "vatStandard": "Der Regelsatz von 21 % gilt für Dienstleistungen, IT, Beratung und die meisten Waren.",
+    "vatError": "Fehler bei der Auswertung",
+    "clientLimit": "Der Free-Tarif ist auf {limit} Kunden begrenzt. Wechsle zu Start oder Pro.",
+    "tooManyFiles": "Du kannst höchstens {max} Dateien auf einmal senden",
+    "tooManyRecords": "Du kannst höchstens {max} Datensätze auf einmal senden",
+    "csvInvoices": [
+      "Nummer",
+      "Typ",
+      "Status",
+      "Ausstellungsdatum",
+      "Leistungsdatum",
+      "Fälligkeitsdatum",
+      "Kunde",
+      "Firmen-Nr. des Kunden",
+      "USt-IdNr. des Kunden",
+      "E-Mail des Kunden",
+      "Währung",
+      "Netto",
+      "USt.",
+      "Gesamt",
+      "Verwendungszweck"
+    ],
+    "csvClients": [
+      "Name",
+      "Firmen-Nr.",
+      "USt-IdNr.",
+      "E-Mail",
+      "Telefon",
+      "Adresse",
+      "Ort",
+      "PLZ",
+      "Land"
+    ],
+    "csvExpenses": [
+      "Datum",
+      "Lieferant",
+      "Beschreibung",
+      "Kategorie",
+      "Betrag",
+      "Währung",
+      "Abziehbare Vorsteuer"
+    ],
+    "yes": "ja",
+    "no": "nein"
+  },
+  "invoiceDoc": {
+    "titles": {
+      "faktura": "Rechnung",
+      "zalohova": "Anzahlungsrechnung",
+      "opravny": "Gutschrift",
+      "nabidka": "Angebot"
+    },
+    "titlesNonPayer": {
+      "faktura": "Rechnung",
+      "opravny": "Gutschrift"
+    },
+    "payment": {
+      "bank_transfer": "Banküberweisung",
+      "cash": "Barzahlung",
+      "card": "Kartenzahlung"
+    },
+    "vat": "USt.",
+    "vatRow": "{vat} ({rate} %)",
+    "vatBase": "Netto (ohne {vat})",
+    "recapRate": "{vat}-Satz",
+    "recapBase": "Netto",
+    "recapVat": "{vat}-Betrag",
+    "recapTotal": "Gesamt",
+    "bankAccount": "Bankverbindung",
+    "reference": "Verwendungszweck",
+    "paymentMethod": "Zahlungsart",
+    "amountDue": "Zu zahlen",
+    "qr": "QR-Zahlung",
+    "paymentTerms": "Die Fälligkeit ist oben angegeben. Die Zahlung gilt als erfolgt, sobald der Betrag auf dem Konto des Rechnungsstellers gutgeschrieben ist.",
+    "vatExempt": "Der Rechnungssteller ist nicht umsatzsteuerpflichtig.",
+    "reverseCharge": "Reverse Charge: Die Umsatzsteuer schuldet der Leistungsempfänger.",
+    "numberPrefix": "Nr. {number}",
+    "issued": "Ausstellungsdatum",
+    "supplyDate": "Leistungsdatum",
+    "due": "Fälligkeitsdatum",
+    "supplier": "Rechnungssteller",
+    "customer": "Rechnungsempfänger",
+    "companyId": "Firmen-Nr.",
+    "vatId": "USt-IdNr.",
+    "colDescription": "Beschreibung",
+    "colQty": "Menge",
+    "colUnit": "Einheit",
+    "colPrice": "Einzelpreis",
+    "notes": "Anmerkungen",
+    "thanks": "Vielen Dank für Ihren Auftrag",
+    "footerNumber": "Rechnung Nr. {number}",
+    "footerIssued": "Erstellt mit Fakturo · {date}",
+    "fileName": "rechnung-{number}",
+    "emailSubject": "Rechnung Nr. {number} von {sender}",
+    "emailTitle": "Rechnung Nr. {number}",
+    "emailGreeting": "Guten Tag,",
+    "emailIntro": "anbei erhalten Sie eine Rechnung von {sender}.",
+    "emailIntroRecurring": "anbei erhalten Sie Ihre wiederkehrende Rechnung von {sender}.",
+    "emailInvoiceNumber": "Rechnungsnummer",
+    "emailDueDate": "Fälligkeitsdatum",
+    "emailCta": "Rechnung ansehen und bezahlen",
+    "emailCtaHint": "Zahlungsdetails",
+    "emailAttached": "Die Rechnung ist als PDF angehängt.",
+    "pageTitle": "Rechnung – Fakturo",
+    "downloadPdf": "PDF herunterladen",
+    "howToPay": "So bezahlen Sie",
+    "scanInApp": "Scannen Sie den Code in Ihrer Banking-App",
+    "accountNumber": "Kontonummer",
+    "amount": "Betrag",
+    "validUntil": "Gültig bis",
+    "colItem": "Position",
+    "colQtyFull": "Menge",
+    "colAmount": "Preis",
+    "baseRow": "Netto bei {rate} %",
+    "issuedVia": "Erstellt mit",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "status": {
+      "draft": "Entwurf",
+      "sent": "Zahlung offen",
+      "paid": "Bezahlt",
+      "overdue": "Überfällig",
+      "cancelled": "Storniert"
+    }
+  },
+  "invoiceForm": {
+    "vat": "USt.",
+    "titleNew": "Neue Rechnung",
+    "titleEdit": "Rechnung {number}",
+    "subtitle": "Fülle unten die Angaben aus",
+    "copy": "Duplizieren",
+    "pdf": "PDF",
+    "json": "JSON",
+    "clientLink": "Kundenlink",
+    "linkCopied": "Link kopiert",
+    "copyLinkPrompt": "Kopiere den Rechnungslink:",
+    "email": "E-Mail",
+    "convert": "In Rechnung umwandeln",
+    "saveDraft": "Entwurf speichern",
+    "send": "Senden",
+    "saveAndSend": "Speichern und senden",
+    "docType": "Dokumenttyp",
+    "types": {
+      "faktura": "Rechnung",
+      "zalohova": "Anzahlungsrechnung",
+      "nabidka": "Angebot",
+      "opravny": "Gutschrift"
+    },
+    "paidSuffix": "{label} (Start)",
+    "invoiceNumber": "Rechnungsnummer",
+    "currency": "Währung",
+    "issueDate": "Ausstellungsdatum",
+    "dueDate": "Fälligkeitsdatum",
+    "supplyDate": "Leistungsdatum",
+    "reference": "Verwendungszweck",
+    "paymentMethod": "Zahlungsart",
+    "payment": {
+      "bank_transfer": "Banküberweisung",
+      "cash": "Barzahlung",
+      "card": "Kartenzahlung"
+    },
+    "language": "Rechnungssprache",
+    "languageDefault": "Aus den Einstellungen ({language})",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "inDays": "{n} Tage",
+    "sameAsIssue": "Wie Ausstellungsdatum",
+    "supplier": "Rechnungssteller",
+    "customer": "Rechnungsempfänger",
+    "loadProfile": "Profil laden…",
+    "myDetails": "Meine Angaben…",
+    "name": "Name / Firma",
+    "address": "Adresse",
+    "city": "Ort",
+    "zip": "PLZ",
+    "country": "Land",
+    "companyId": "Firmen-Nr.",
+    "vatId": "USt-IdNr.",
+    "aresLookup": "Aus ARES ausfüllen",
+    "aresLoading": "Suche läuft…",
+    "aresNotFound": "Firma nicht gefunden",
+    "registry": "Handelsregistereintrag",
+    "registryPlaceholder": "z. B. eingetragen im Handelsregister Berlin, HRB 123456",
+    "iban": "Kontonummer / IBAN",
+    "ibanPlaceholder": "DE89 3704 0044 0532 0130 00",
+    "senderEmail": "E-Mail",
+    "phone": "Telefon",
+    "web": "Website",
+    "webPlaceholder": "www.firma.de",
+    "clientEmail": "E-Mail des Kunden",
+    "items": "Positionen",
+    "vatPayer": "{vat}-pflichtig",
+    "vatAllAria": "{vat}-Satz für alle Positionen",
+    "vatOption": "{vat} {rate} %",
+    "rateOption": "{rate} %",
+    "noVat": "Keine Steuer — auf Dienstleistungen fällt in den USA meist keine Sales Tax an",
+    "colDescription": "Beschreibung",
+    "colQty": "Menge",
+    "colUnit": "Einheit",
+    "colPrice": "Einzelpreis",
+    "itemPlaceholder": "Beschreibung der Position",
+    "unitLabel": "Einheit",
+    "priceLabel": "Einzelpreis",
+    "priceAria": "Preis pro Einheit",
+    "itemVatAria": "{vat}-Satz für diese Position",
+    "removeItem": "Position {n} entfernen",
+    "vatSuggested": "{vat} automatisch vorgeschlagen: {reason}",
+    "addItem": "Position hinzufügen",
+    "defaultUnit": "Stk.",
+    "notes": "Anmerkungen",
+    "notesPlaceholder": "Zahlungsbedingungen, Bankverbindung, ein Dankeschön…",
+    "reverseCharge": "Reverse Charge",
+    "reverseChargeHint": "Auf der Rechnung steht: {note}",
+    "summary": "Zusammenfassung",
+    "vatBase": "Netto (ohne {vat})",
+    "vatRow": "{vat} ({rate} %)",
+    "total": "Gesamt",
+    "approxHome": "≈ in {currency} (ČNB-Kurs {rate})",
+    "qr": "QR-Zahlung",
+    "qrHint": "Scanne den Code in deiner Banking-App",
+    "sendTitle": "Rechnung per E-Mail senden",
+    "sent": "Rechnung gesendet",
+    "sentTo": "E-Mail an {email} gesendet",
+    "sendIntro": "Die Rechnung wird als PDF-Anhang gesendet.",
+    "recipient": "E-Mail des Empfängers",
+    "recipientPlaceholder": "kunde@firma.de",
+    "resendTestMode": "Der E-Mail-Versand befindet sich noch im Testmodus und kann nur an die Adresse des Kontoinhabers gehen. Die Domain muss in Resend verifiziert werden.",
+    "sendFailed": "Das Senden ist fehlgeschlagen. Bitte versuche es noch einmal.",
+    "duplicateNumber": "Du verwendest diese Rechnungsnummer bereits. Bitte versuche es noch einmal.",
+    "saveFailed": "Die Rechnung konnte nicht gespeichert werden. Bitte versuche es noch einmal."
+  },
+  "recurringForm": {
+    "title": "Neue wiederkehrende Rechnung",
+    "noProfile": "Du hast noch kein Absenderprofil – lege in den Einstellungen eines an, damit die Rechnung deine Angaben enthält.",
+    "templateName": "Name der Vorlage",
+    "templatePlaceholder": "z. B. Monatlicher Support",
+    "defaultName": "Rechnung für {client}",
+    "email": "E-Mail",
+    "recurrence": "Wiederholung",
+    "recurrences": {
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "quarterly": "Vierteljährlich",
+      "yearly": "Jährlich"
+    },
+    "firstIssue": "Erste Rechnung",
+    "firstNextMonth": "1. des nächsten Monats",
+    "dueDays": "Zahlungsziel (Tage)",
+    "noVat": "Ohne {vat}",
+    "pricePlaceholder": "Preis",
+    "total": "Gesamt pro Rechnung:",
+    "note": "Anmerkung (optional)",
+    "create": "Vorlage erstellen",
+    "errNoProfile": "Lege zuerst in den Einstellungen ein Absenderprofil an.",
+    "errNoClient": "Fülle den Kunden aus.",
+    "errNoItems": "Füge mindestens eine Position hinzu.",
+    "errSave": "Speichern fehlgeschlagen."
+  },
+  "taxEstimate": {
+    "title": "Steuerschätzung",
+    "subtitle": "Eine unverbindliche Berechnung von Steuern und Beiträgen für {year}",
+    "subtitleFree": "Ungefähr, wie viel du an Steuern und Beiträgen zahlst",
+    "upsellTitle": "Schätzung von Steuern und Beiträgen",
+    "upsellText": "Aus deinen Rechnungen und Ausgaben schätzen wir Einkommensteuer und Beiträge nach den Regeln deines Landes. Teil der Tarife Start und Pro.",
+    "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie geht von einer Einzelperson aus, für die das die Haupttätigkeit ist, ohne Kinder und ohne weitere Freibeträge. Für deine konkrete Situation sprich mit einer Steuerberatung.",
+    "rulesFor": "Regeln: {country}, {year}",
+    "olderRules": "Die Sätze für {year} haben wir noch nicht, deshalb verwenden wir die Sätze für {rulesYear}.",
+    "inputs": "Eingaben",
+    "actual": "Bisher",
+    "projection": "Hochrechnung fürs ganze Jahr",
+    "income": "Einnahmen im Jahr (ohne USt.)",
+    "incomeHint": "Die bezahlten Rechnungen für {year} ({count}) ergeben bisher {paid}. {pending} warten noch auf Zahlung und werden nicht mitgezählt.",
+    "expenses": "Ausgaben im Jahr",
+    "expensesHint": "Die erfassten Ausgaben für {year} ({count}) ergeben bisher {amount}.",
+    "expensesIgnored": "In dieser Regelung richtet sich die Steuer nach dem Umsatz, deshalb werden die tatsächlichen Ausgaben nicht berücksichtigt.",
+    "skippedForeign": "Positionen in einer anderen Währung als {currency} wurden nicht mitgezählt (insgesamt {count}).",
+    "resultLabel": "Geschätzte Steuern und Beiträge",
+    "perIncome": "etwa {share} % der Einnahmen",
+    "setAside": "lege etwa {amount} pro Monat zurück",
+    "profit": "Gewinn / Bemessungsgrundlage",
+    "total": "Gesamt für das Jahr",
+    "sources": "Quellen",
+    "lines": {
+      "incomeTax": "Einkommensteuer",
+      "selfEmployment": "Self-Employment Tax (Social Security und Medicare)",
+      "nationalInsurance": "National Insurance (Class 4)",
+      "usc": "USC (Universal Social Charge)",
+      "prsi": "PRSI (Class S)",
+      "social": "Sozialversicherung",
+      "health": "Krankenversicherung",
+      "care": "Pflegeversicherung",
+      "solidarity": "Solidaritätszuschlag",
+      "pension": "Rentenversicherung",
+      "otherSocial": "Unfallversicherung und Selbständigenvorsorge",
+      "substituteTax": "Ersatzsteuer (imposta sostitutiva)"
+    },
+    "options": {
+      "SK": {
+        "expenses": {
+          "label": "Ausgaben",
+          "values": {
+            "real": "Tatsächliche Ausgaben",
+            "flat": "Betriebsausgabenpauschale 60 % (max. 20.000 €)"
+          }
+        }
+      },
+      "PL": {
+        "form": {
+          "label": "Besteuerung",
+          "values": {
+            "scale": "Steuerskala (12 / 32 %)",
+            "linear": "Flat Tax 19 %",
+            "lumpSum": "Ryczałt 12 % (IT-Dienstleistungen)"
+          }
+        }
+      },
+      "FR": {
+        "activity": {
+          "label": "Tätigkeit",
+          "values": {
+            "bnc": "Freier Beruf (BNC)",
+            "services": "Dienstleistungen (BIC)",
+            "goods": "Warenverkauf"
+          }
+        },
+        "mode": {
+          "label": "Einkommensteuer",
+          "values": {
+            "scale": "Progressiver Tarif",
+            "liberatory": "Versement libératoire"
+          }
+        }
+      },
+      "IT": {
+        "activity": {
+          "label": "Tätigkeit",
+          "values": {
+            "professional": "Freie Berufe (Koeffizient 78 %)",
+            "services": "Sonstige Dienstleistungen (Koeffizient 67 %)",
+            "commerce": "Handel (Koeffizient 40 %)"
+          }
+        },
+        "startup": {
+          "label": "Neugründung",
+          "values": {
+            "no": "Nein, Satz 15 %",
+            "yes": "Erste 5 Jahre, Satz 5 %"
+          }
+        }
+      }
+    },
+    "notes": {
+      "usState": "Einkommensteuer von Bundesstaat und Stadt ist nicht enthalten – sie variiert je nach Bundesstaat (von 0 bis etwa 13 %).",
+      "usQbi": "Enthält den QBI-Abzug von 20 %; über 197.300 $ zu versteuerndem Einkommen entfällt er wegen der Grenzen für Dienstleistungsunternehmen.",
+      "usEstimated": "Die Steuer wird in vierteljährlichen Vorauszahlungen (Estimated Payments) gezahlt.",
+      "gbScotland": "Schottland hat andere Einkommensteuersätze.",
+      "gbPayments": "Die Steuer wird über Self Assessment gezahlt, meist mit zwei Vorauszahlungen (Payments on Account).",
+      "iePreliminary": "PRSI verwendet den durchschnittlichen Satz für 2026 (4,2 % bis September, 4,35 % ab Oktober). Die Steuer wird als Preliminary Tax gezahlt.",
+      "skSocialFirstYear": "Im ersten Geschäftsjahr wird keine Sozialversicherung gezahlt, später nur oberhalb einer gesetzlichen Einkommensgrenze – die Schätzung geht davon aus, dass du sie zahlst.",
+      "skAdvances": "Der Satz von 15 % gilt für Selbstständige mit Einnahmen bis 100.000 €; darüber ist er progressiv, 19–35 %.",
+      "dePension": "Die meisten Freiberufler müssen nicht in die gesetzliche Rentenversicherung einzahlen (Ausnahmen sind z. B. Lehrkräfte und Künstler über die KSK).",
+      "deTrade": "Gewerbetreibende zahlen zusätzlich Gewerbesteuer auf Gewinne über 24.500 € – hier nicht enthalten; Freiberufler zahlen sie nicht.",
+      "deChurch": "Ohne Kirchensteuer. Pflegeversicherung mit dem Satz für Kinderlose (4,2 %), Krankenversicherung mit dem durchschnittlichen Zusatzbeitrag von 2,9 %.",
+      "atSvsBase": "Die SVS setzt vorläufige Beiträge anhand deines Einkommens von vor drei Jahren fest und rechnet später ab – die tatsächlichen Zahlungen können abweichen.",
+      "atNewcomer": "Neue Unternehmen haben in den ersten Jahren eine niedrigere Beitragsgrundlage.",
+      "plPreferential": "Es wird das Standard-ZUS verwendet. Neugründer erhalten eine 6-monatige Starterermäßigung und danach 2 Jahre deutlich niedrigeres ermäßigtes ZUS.",
+      "plLinearHealth": "Bei der Flat Tax ist die Krankenversicherung teilweise absetzbar – hier nicht enthalten, daher fällt die Steuer etwas höher aus.",
+      "frCfp": "Ohne Fortbildungsbeitrag (CFP, 0,1–0,3 %) und ohne die lokale CFE-Steuer, die einmal im Jahr gezahlt wird.",
+      "frLiberatory": "Das versement libératoire ist nur unterhalb einer Einkommensgrenze des Haushalts möglich.",
+      "frCeiling": "Der Umsatz liegt über der Grenze für Kleinstunternehmen – du wechselst in die Regelbesteuerung, und diese Berechnung gilt nicht mehr.",
+      "esRegional": "Der regionale Anteil der IRPF unterscheidet sich je nach Autonomer Gemeinschaft; es wird die allgemeine Skala verwendet.",
+      "esFlatRate": "Neue Autónomos zahlen im ersten Jahr die Pauschale (tarifa plana) von 80 € pro Monat.",
+      "itInpsReduction": "Händler und Handwerker im Regime forfettario können ihre INPS-Beiträge um 35 % senken.",
+      "itAdvances": "Steuern und Beiträge werden in Vorauszahlungen (acconti) im Juni und November gezahlt.",
+      "itCeiling": "Der Umsatz liegt über 85.000 € – das Regime forfettario gilt nicht mehr, und dies ist nur ein grober Wert.",
+      "ptFirstYear": "In den ersten 12 Monaten der Tätigkeit wird keine Sozialversicherung gezahlt.",
+      "ptSolidarity": "Es wird der Koeffizient 0,75 für gelistete freiberufliche Dienstleistungen verwendet, ohne Existenzminimum und andere Abzüge.",
+      "nlHours": "Der zelfstandigenaftrek setzt voraus, dass du das Stundenkriterium erfüllst (1.225 Stunden pro Jahr).",
+      "nlStartersaftrek": "Neue Unternehmer erhalten außerdem den startersaftrek – hier nicht enthalten."
+    },
+    "cz": {
+      "actualLabel": "Tatsächliche Ausgaben",
+      "flatExpLabel": "Ausgabenpauschale {pct} %",
+      "flatTaxLabel": "Pauschalsteuer (Stufe {band})",
+      "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie geht davon aus, dass dies deine Haupttätigkeit ist, und berücksichtigt den Grundfreibetrag (Steuerermäßigung für Steuerpflichtige), ohne weitere Ermäßigungen oder Abzüge. Für deine konkrete Situation sprich mit deiner Steuerberatung.",
+      "lowest": "Niedrigste geschätzte Steuern und Beiträge",
+      "share": "etwa {share} % der Einnahmen",
+      "setAside": "lege etwa <b>{amount}</b> pro Monat zurück",
+      "income": "Einnahmen im Jahr (ohne USt.)",
+      "incomeHint": "Die bezahlten Rechnungen für {year} ({count}) ergeben bisher {paid}. {pending} warten noch auf Zahlung und werden nicht mitgezählt.",
+      "expenses": "Tatsächliche Ausgaben im Jahr",
+      "expensesHint": "Die erfassten Ausgaben für {year} ({count}) ergeben bisher {amount}.",
+      "flatExpenses": "Ausgabenpauschale",
+      "vatPayer": "Ich bin zur Umsatzsteuer registriert",
+      "skippedForeign": "Positionen in Fremdwährungen wurden nicht mitgezählt (insgesamt {count}); die Schätzung verwendet nur CZK.",
+      "colActual": "Tatsächliche Ausgaben",
+      "colFlat": "Pauschale {pct} %",
+      "colFlatTax": "Pauschalsteuer",
+      "rowExpenses": "Ausgaben",
+      "rowProfit": "Gewinn",
+      "rowIncomeTax": "Einkommensteuer",
+      "rowSocial": "Sozialversicherung",
+      "rowHealth": "Krankenversicherung",
+      "rowTotal": "Gesamt für das Jahr",
+      "notEligible": "entfällt",
+      "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
+      "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Die Beiträge werden vom halben Gewinn berechnet: Sozialversicherung 29,2 % (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % (mindestens {healthMin} im Monat).",
+      "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
+      "flatOptions": {
+        "30": "30 % (Mieteinnahmen)",
+        "40": "40 % (freie Berufe, Urheberhonorare)",
+        "60": "60 % (sonstige Gewerbe)",
+        "80": "80 % (Landwirtschaft, Handwerk)"
+      },
+      "reasons": {
+        "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
+        "band2": "Über 1 Mio. CZK verlangt die Pauschalsteuer-Regelung, dass der Großteil deiner Einnahmen unter die Pauschale von 80 % oder 60 % fällt.",
+        "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Übersicht",
+    "planPro": "Pro-Tarif · unbegrenzte Rechnungen",
+    "planStart": "Start-Tarif · unbegrenzte Rechnungen",
+    "planFree": "{count, plural, one {# Rechnung} other {# Rechnungen}} in diesem Monat · Free-Tarif",
+    "overdueAlert": "{count, plural, one {# Rechnung ist} other {# Rechnungen sind}} überfällig",
+    "show": "Ansehen →",
+    "showAll": "Alle ansehen →",
+    "totalIncome": "Gesamteinnahmen",
+    "paidCount": "{count, plural, one {# bezahlte Rechnung} other {# bezahlte Rechnungen}}",
+    "pending": "Wartet auf Zahlung",
+    "overdue": "Überfällig",
+    "upsellTitle": "Finanzübersichten und Diagramme",
+    "upsellText": "Ausgaben, Cashflow, Marge und ein anpassbares Dashboard mit Widgets – Teil der Tarife Start und Pro.",
+    "recent": "Letzte Rechnungen",
+    "emptyTitle": "Noch keine Rechnungen",
+    "emptyText": "Erstelle deine erste Rechnung",
+    "createInvoice": "Rechnung erstellen",
+    "importHint": "Du kommst von einer anderen App? Importiere deine Daten",
+    "dueOn": "fällig am {date}",
+    "done": "Fertig",
+    "editLayout": "Layout bearbeiten",
+    "colors": "Farben",
+    "addWidget": "Widget hinzufügen",
+    "reset": "Zurücksetzen",
+    "allAdded": "Alle Widgets sind bereits auf dem Dashboard.",
+    "removeWidget": "Widget entfernen",
+    "income": "Einnahmen",
+    "expenses": "Ausgaben",
+    "total": "gesamt",
+    "noExpenses": "Keine Ausgaben",
+    "noInvoices": "Keine Rechnungen",
+    "nothingOverdue": "Nichts überfällig",
+    "noData": "Noch keine Daten",
+    "nothingDueSoon": "Diese Woche ist nichts fällig",
+    "daysOverdue": "{count, plural, one {# Tag} other {# Tage}}",
+    "goal": "Ziel {amount}",
+    "notePlaceholder": "Schreib dir eine Notiz…",
+    "month": "Monat",
+    "invoicesCol": "Rechnungen",
+    "vatBase": "Nettobetrag",
+    "vat": "USt.",
+    "invoiced": "Fakturiert",
+    "paid": "Bezahlt",
+    "sum": "Gesamt",
+    "quotes": [
+      "Kleine Schritte jeden Tag führen zu großen Ergebnissen.",
+      "Eine pünktlich versendete Rechnung ist eine pünktlich bezahlte Rechnung.",
+      "Der beste Zeitpunkt anzufangen war gestern. Der zweitbeste ist jetzt.",
+      "Ordentliche Bücher, ordentlicher Kopf.",
+      "Kunden erinnern sich daran, wie einfach es war, dich zu bezahlen."
+    ],
+    "mobileHint": "Ziehe den Griff rechts, um die Reihenfolge zu ändern. Dein Desktop-Layout bleibt, wie es ist.",
+    "onDashboard": "Auf dem Dashboard",
+    "emptyDashboard": "Das Dashboard ist leer – füge unten etwas hinzu",
+    "addToDashboard": "Zum Dashboard hinzufügen",
+    "removeNamed": "{name} entfernen",
+    "colorNamed": "Farbe von {name}",
+    "moveNamed": "{name} verschieben, nutze die Pfeiltasten nach oben und unten",
+    "resetArmed": "Tippe noch einmal – das setzt auch den Desktop zurück",
+    "resetLayout": "Auf das Standard-Layout zurücksetzen",
+    "widgets": {
+      "stat-revenue": {
+        "title": "Gesamteinnahmen",
+        "desc": "Summe der bezahlten Rechnungen"
+      },
+      "stat-expenses": {
+        "title": "Gesamtausgaben",
+        "desc": "Summe der erfassten Ausgaben"
+      },
+      "stat-profit": {
+        "title": "Reingewinn",
+        "desc": "Einnahmen minus Ausgaben"
+      },
+      "stat-vat": {
+        "title": "Umsatzsteuer-Zahllast",
+        "desc": "Umsatzsteuer aus bezahlten Rechnungen"
+      },
+      "stat-pending": {
+        "title": "Wartet auf Zahlung",
+        "desc": "Versendet und überfällig"
+      },
+      "stat-clients": {
+        "title": "Kunden",
+        "desc": "Wie viele Kunden du gespeichert hast"
+      },
+      "stat-avg-invoice": {
+        "title": "Durchschnittliche Rechnung",
+        "desc": "Durchschnittlicher Rechnungswert"
+      },
+      "stat-margin": {
+        "title": "Gewinnmarge",
+        "desc": "Marge in % der Einnahmen"
+      },
+      "chart-revenue": {
+        "title": "Einnahmen vs. Ausgaben",
+        "desc": "Balkendiagramm der letzten Monate"
+      },
+      "chart-category": {
+        "title": "Ausgaben nach Kategorie",
+        "desc": "Kreisdiagramm der Ausgabenkategorien"
+      },
+      "chart-status": {
+        "title": "Rechnungsstatus",
+        "desc": "Aufschlüsselung nach Status"
+      },
+      "chart-currency": {
+        "title": "Währungen",
+        "desc": "Fakturiert nach Währung"
+      },
+      "chart-weekly": {
+        "title": "Wocheneinnahmen",
+        "desc": "Letzte 8 Wochen"
+      },
+      "list-overdue": {
+        "title": "Überfällig",
+        "desc": "Rechnungen, die auf Zahlung warten"
+      },
+      "list-top-clients": {
+        "title": "Top-Kunden",
+        "desc": "5 Kunden mit dem höchsten Umsatz"
+      },
+      "list-recent": {
+        "title": "Letzte Rechnungen",
+        "desc": "Die 5 neuesten Rechnungen"
+      },
+      "list-due-soon": {
+        "title": "Bald fällig",
+        "desc": "Rechnungen, die innerhalb von 7 Tagen fällig sind"
+      },
+      "widget-goal": {
+        "title": "Monatsziel",
+        "desc": "Lege einen Zielumsatz fest"
+      },
+      "widget-note": {
+        "title": "Notiz",
+        "desc": "Eine freie Notiz / To-do"
+      },
+      "widget-clock": {
+        "title": "Datum und Uhrzeit",
+        "desc": "Ein dekoratives Widget"
+      },
+      "widget-quote": {
+        "title": "Motivation",
+        "desc": "Ein Zitat für einen guten Morgen"
+      },
+      "table-monthly": {
+        "title": "Monatsübersicht",
+        "desc": "Rechnungsstellung nach Monat"
+      }
+    }
+  },
+  "expenseCategories": {
+    "software": "Software",
+    "hardware": "Hardware",
+    "marketing": "Marketing",
+    "kancelar": "Büro",
+    "cestovne": "Reisekosten",
+    "sluzby": "Dienstleistungen",
+    "ostatni": "Sonstiges"
+  },
+  "invoiceList": {
+    "title": "Rechnungen",
+    "new": "Neue Rechnung",
+    "filters": {
+      "all": "Alle",
+      "sent": "Versendet",
+      "paid": "Bezahlt",
+      "overdue": "Überfällig",
+      "draft": "Entwürfe",
+      "nabidka": "Angebote"
+    },
+    "search": "Nach Kunde oder Rechnungsnummer suchen…",
+    "loadFailed": "Die Rechnungen konnten nicht geladen werden",
+    "empty": "Keine Rechnungen",
+    "showAll": "Alle anzeigen",
+    "colClient": "Kunde",
+    "colNumber": "Nummer",
+    "colIssued": "Ausgestellt",
+    "colDue": "Fällig",
+    "colStatus": "Status",
+    "colAmount": "Betrag"
+  },
+  "clientDetail": {
+    "back": "Zurück zu den Kunden",
+    "paidTotal": "Insgesamt bezahlt",
+    "pending": "Wartet auf Zahlung",
+    "invoiceCount": "Rechnungen insgesamt",
+    "invoices": "Rechnungen",
+    "newInvoice": "+ Neue Rechnung",
+    "issuedDue": "Ausgestellt {issued} · fällig {due}"
+  },
+  "clientPicker": {
+    "noClients": "Keine gespeicherten Kunden",
+    "notFound": "Nicht gefunden",
+    "companyId": "Firmen-Nr. {id}",
+    "addToDirectory": "+ Kunden zum Verzeichnis hinzufügen →"
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "markAllRead": "Alle als gelesen markieren",
+    "empty": "Keine Benachrichtigungen"
+  },
+  "subscription": {
+    "manage": "Abonnement verwalten",
+    "portalFailed": "Das Abrechnungsportal konnte nicht geöffnet werden. Prüfe die Stripe-Konfiguration.",
+    "stripeError": "Verbindung zu Stripe nicht möglich.",
+    "remindersSent": "Gesendet: {count}",
+    "remindersFailed": "Senden fehlgeschlagen.",
+    "remindersSending": "Wird gesendet…",
+    "remindersNow": "Erinnerungen jetzt senden"
+  },
+  "clients": {
+    "title": "Kunden",
+    "count": "{count, plural, one {# Kunde insgesamt} other {# Kunden insgesamt}}",
+    "new": "Neuer Kunde",
+    "search": "Nach Kunde, Firmennummer, E-Mail suchen…",
+    "notFound": "Kein Kunde gefunden",
+    "empty": "Noch keine Kunden",
+    "addFirst": "+ Ersten Kunden hinzufügen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "invoices": "Rechnungen →",
+    "editTitle": "Kunde bearbeiten",
+    "name": "Name / Firma *",
+    "namePlaceholder": "Muster GmbH",
+    "aresLookup": "Aus ARES ausfüllen",
+    "aresLoading": "Suche läuft…",
+    "vatIdPlaceholder": "z. B. DE123456789",
+    "address": "Adresse",
+    "addressPlaceholder": "Musterstraße 123",
+    "city": "Ort",
+    "cityPlaceholder": "Berlin",
+    "zip": "PLZ",
+    "zipPlaceholder": "10115",
+    "country": "Land",
+    "email": "E-Mail",
+    "emailPlaceholder": "info@firma.de",
+    "phone": "Telefon",
+    "phonePlaceholder": "+49 30 12345678",
+    "notes": "Notiz",
+    "notesPlaceholder": "Interne Notizen zu diesem Kunden…",
+    "saveFailed": "Speichern fehlgeschlagen.",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "add": "Kunden hinzufügen",
+    "deleteTitle": "Kunden löschen?",
+    "deleteText": "Das lässt sich nicht rückgängig machen. Die Rechnungen des Kunden bleiben erhalten.",
+    "vatIdGeneric": "USt-IdNr."
+  },
+  "recurringList": {
+    "title": "Wiederkehrende Rechnungen",
+    "subtitle": "Rechnungen, die automatisch nach Zeitplan erstellt werden",
+    "upsellText": "Richte eine Vorlage einmal ein, und Fakturo erstellt und versendet sie planmäßig an deinen Kunden – Teil des Pro-Tarifs.",
+    "newTemplate": "Neue Vorlage",
+    "confirmDelete": "Diese wiederkehrende Vorlage wirklich löschen?",
+    "loadFailed": "Die Vorlagen konnten nicht geladen werden",
+    "empty": "Keine wiederkehrenden Rechnungen",
+    "emptyText": "Lege eine Vorlage an – Fakturo erstellt und versendet daraus die Rechnung automatisch.",
+    "next": "nächste am {date}",
+    "active": "Aktiv",
+    "paused": "Pausiert",
+    "pause": "Pausieren",
+    "activate": "Aktivieren",
+    "delete": "Löschen"
+  },
+  "senderProfiles": {
+    "uploadFailed": "Hochladen fehlgeschlagen.",
+    "confirmDelete": "Dieses Profil wirklich löschen?",
+    "newProfile": "Neues Profil",
+    "default": "Standard",
+    "logo": "Logo",
+    "changeLogo": "Logo ändern",
+    "uploadLogo": "Logo hochladen",
+    "removeLogo": "Logo entfernen",
+    "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+    "upgrade": "Upgraden",
+    "countryHint": "Das Land bestimmt Umsatzsteuer, QR-Zahlung und rechtliche Hinweise auf Rechnungen aus diesem Profil.",
+    "color": "Rechnungsfarbe",
+    "colorPaid": "Eine eigene Rechnungsfarbe gehört zu den Tarifen Start und Pro.",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "delete": "Löschen",
+    "add": "Absenderprofil hinzufügen",
+    "morePro": "Mehrere Absenderprofile gehören zum Pro-Tarif."
+  },
+  "itemTemplates": {
+    "empty": "Keine Vorlagen. Speichere deine häufigsten Positionen, um Rechnungen schneller auszufüllen.",
+    "emptyShort": "Keine Vorlagen. Speichere deine häufigsten Positionen.",
+    "perUnit": "{price}/{unit}",
+    "newTemplate": "Neue Vorlage",
+    "name": "Name der Vorlage",
+    "namePlaceholder": "z. B. Webentwicklung",
+    "description": "Beschreibung der Position",
+    "descriptionPlaceholder": "Die Beschreibung, die auf der Rechnung erscheint",
+    "unit": "Einheit",
+    "unitPlaceholder": "Stk., Std., Tage…",
+    "price": "Einzelpreis",
+    "addTemplate": "Vorlage hinzufügen",
+    "addItemTemplate": "Positionsvorlage hinzufügen",
+    "remove": "Vorlage entfernen",
+    "insert": "Zur Rechnung hinzufügen",
+    "button": "Vorlagen",
+    "title": "Positionsvorlagen",
+    "saveFirst": "+ Erste Position als Vorlage speichern",
+    "saveAs": "Als Vorlage speichern",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern"
+  },
+  "billing": {
+    "yearly": "Jahresabo",
+    "monthly": "Monatsabo",
+    "changeFailed": "Das Abonnement konnte nicht geändert werden.",
+    "planLine": "<b>{plan}-Tarif</b> · {period}",
+    "autoRenew": "Automatisch verlängern",
+    "autoRenewAria": "Abonnement automatisch verlängern",
+    "nextPayment": "Deine nächste Zahlung ist am {date}. Du kannst das jederzeit ausschalten.",
+    "nextPaymentUnknown": "Deine nächste Zahlung ist am Ende des Zeitraums. Du kannst das jederzeit ausschalten.",
+    "endsOn": "Dein Abonnement endet am {date}. Bis dahin hast du alle Funktionen, danach wechselst du zu Free. Deine Rechnungen und Daten bleiben erhalten.",
+    "endsUnknown": "Dein Abonnement endet am Ende des bezahlten Zeitraums. Bis dahin hast du alle Funktionen, danach wechselst du zu Free. Deine Rechnungen und Daten bleiben erhalten.",
+    "confirmOff": "Verlängerung ausschalten? Es wird keine weitere Zahlung eingezogen, und du wechselst ab {date} zum Free-Tarif.",
+    "confirmOffUnknown": "Verlängerung ausschalten? Es wird keine weitere Zahlung eingezogen, und du wechselst am Ende des Zeitraums zum Free-Tarif.",
+    "turningOff": "Wird ausgeschaltet…",
+    "turnOff": "Verlängerung ausschalten",
+    "keepOn": "Eingeschaltet lassen",
+    "portalHint": "Zahlungskarte, Abo-Rechnungen, Tarifwechsel"
+  },
+  "password": {
+    "failed": "Das Passwort konnte nicht festgelegt werden.",
+    "title": "Anmeldepasswort",
+    "text": "Dein Konto nutzt bisher nur Google. Lege ein Passwort fest, damit du dich auch ohne dein Google-Konto anmelden kannst.",
+    "done": "Passwort festgelegt. Ab jetzt kannst du dich auch mit E-Mail und Passwort anmelden.",
+    "placeholder": "Neues Passwort",
+    "submit": "Passwort festlegen"
+  },
+  "cursor": {
+    "hint": "Der Cursor ändert sich sofort – bewege die Maus über die Seite, um ihn zu sehen.",
+    "color": "Farbe",
+    "dark": "Schwarz",
+    "light": "Weiß",
+    "size": "Größe"
+  },
+  "upgrade": {
+    "button": "Upgraden",
+    "title": "Abonnement auswählen",
+    "subtitle": "Wähle einen Tarif und einen Abrechnungszeitraum",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "perMonth": "/Monat",
+    "perYear": "{amount}/Jahr",
+    "featuresStart": [
+      "Unbegrenzte Rechnungen",
+      "Ausgabenverwaltung",
+      "Cashflow-Übersicht",
+      "Rechnungen in Fremdwährung"
+    ],
+    "featuresPro": [
+      "Alles aus Start",
+      "Wiederkehrende Rechnungen",
+      "Automatische Zahlungserinnerungen",
+      "Finanzdiagramme",
+      "Pohoda-XML-Export",
+      "Online-Zahlungslink"
+    ],
+    "summary": "Fakturo {plan} · {period}",
+    "periodAnnual": "jährlich",
+    "periodMonthly": "monatlich",
+    "billedYearly": "Abrechnung {amount} pro Jahr · du sparst {saving}",
+    "continue": "Weiter zur Zahlung"
+  },
+  "bankUpload": {
+    "processingFailed": "Verarbeitung fehlgeschlagen",
+    "uploadFailed": "Die Datei konnte nicht hochgeladen werden.",
+    "done": "Fertig",
+    "markedPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markiert.",
+    "uploadAnother": "Weiteren Kontoauszug hochladen",
+    "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV) und lade ihn hier hoch. Fakturo findet die Zahlungen zu deinen Rechnungen und markiert sie nach deiner Bestätigung als bezahlt.",
+    "processing": "Kontoauszug wird verarbeitet…",
+    "drop": "Kontoauszug hier ablegen oder zum Auswählen klicken",
+    "loaded": "<b>{count}</b> Transaktionen geladen",
+    "matches": " · Treffer für {count, plural, one {# Rechnung} other {# Rechnungen}} gefunden",
+    "noMatches": " · kein Treffer bei offenen Rechnungen",
+    "markPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markieren",
+    "uploadOther": "Anderen Kontoauszug hochladen"
+  },
+  "countrySettings": {
+    "country": "Land des Unternehmens",
+    "language": "Sprache der App",
+    "summary": "Währung {currency} · {vatName}-Sätze {vat}. Dein Land bestimmt die Umsatzsteuer auf Rechnungen, die QR-Zahlung, die rechtlichen Hinweise und die Steuerschätzung.",
+    "save": "Speichern und neu laden",
+    "hint": "Bestehende Rechnungen ändern sich nicht."
+  },
+  "settingsPage": {
+    "yourName": "Dein Name",
+    "navSubscription": "Abonnement",
+    "navCountry": "Land und Sprache",
+    "navProfiles": "Absenderprofile",
+    "navTemplates": "Positionsvorlagen",
+    "navReminders": "Zahlungserinnerungen",
+    "navMatching": "Zahlungsabgleich",
+    "navExport": "Datenexport",
+    "navCursor": "Cursor",
+    "navAria": "Bereiche der Einstellungen",
+    "title": "Einstellungen",
+    "subtitle": "Abonnement, Rechnungsangaben und Automatisierung",
+    "planTitle": "Tarif und Abonnement",
+    "planText": "Dein Tarif, die Verlängerung des Abos und deine Rechnungen von Fakturo.",
+    "proActive": "Pro-Tarif aktiv – unbegrenzte Rechnungen + alle Funktionen",
+    "startActive": "Start-Tarif aktiv – unbegrenzte Rechnungen",
+    "freeUsage": "Free-Tarif · {used} / {limit} Rechnungen in diesem Monat",
+    "countryTitle": "Land und Sprache",
+    "countryText": "Steuern und Umsatzsteuer auf Rechnungen berechnen wir nach deinem Land. Die Sprache ändert die Texte der App.",
+    "profilesTitle": "Absenderprofile",
+    "profilesText": "Angaben für verschiedene Firmen oder Geschäfte. Das ausgewählte Profil wird in jede neue Rechnung geladen.",
+    "templatesTitle": "Positionsvorlagen",
+    "templatesText": "Lieblingspositionen, die du mit einem Klick zu einer Rechnung hinzufügst.",
+    "templatesUpsell": "Speichere deine Lieblingspositionen, um Rechnungen schneller auszufüllen – Teil des Pro-Tarifs.",
+    "remindersTitle": "Zahlungserinnerungen",
+    "remindersText": "Fakturo schreibt deinem Kunden, wenn eine Rechnung bald fällig oder überfällig ist. Wähle Zeitpunkt und Ton.",
+    "remindersUpsellTitle": "Automatische Zahlungserinnerungen",
+    "remindersUpsell": "Fakturo sendet deinem Kunden vor und nach dem Fälligkeitsdatum eine Erinnerung – Teil des Pro-Tarifs.",
+    "matchingTitle": "Manueller Zahlungsabgleich",
+    "matchingText": "Lade einen Kontoauszug hoch, und deine Rechnungen werden automatisch als bezahlt markiert.",
+    "exportTitle": "Datenexport",
+    "exportText": "Deine Daten gehören dir. Öffne die CSV in Excel; PDFs lädst du bei jeder Rechnung herunter.",
+    "exportInvoices": "Rechnungen (CSV)",
+    "exportClients": "Kunden (CSV)",
+    "exportExpenses": "Ausgaben (CSV)",
+    "accountant": "Unterlagen für deine Steuerberatung",
+    "pohodaTitle": "Pohoda-XML-Export",
+    "pohodaUpsell": "Monatsunterlagen für deine Steuerberatung im Pohoda-XML-Format – Teil des Pro-Tarifs.",
+    "pohodaYear": "Exportjahr",
+    "cursorTitle": "Cursor",
+    "cursorText": "Wie der Cursor in der App aussieht. Gilt nur für diesen Browser und dieses Gerät."
+  },
+  "support": {
+    "types": {
+      "support": {
+        "label": "Support kontaktieren",
+        "subject": "",
+        "placeholder": "Beschreibe dein Problem so genau wie möglich…"
+      },
+      "idea": {
+        "label": "Verbesserung vorschlagen",
+        "subject": "Eine Idee für Fakturo",
+        "placeholder": "Beschreibe deine Idee…",
+        "sub": "Deine Ideen bringen uns voran"
+      },
+      "feedback": {
+        "label": "Feedback",
+        "subject": "Feedback",
+        "placeholder": "Sag uns, was du denkst…",
+        "sub": "Sag uns, was du denkst"
+      }
+    },
+    "fillBoth": "Fülle Betreff und Nachricht aus.",
+    "sendFailed": "Deine Nachricht konnte nicht gesendet werden.",
+    "back": "Zurück",
+    "title": "Support",
+    "replyTime": "Wir antworten innerhalb von 24 Stunden",
+    "subject": "Betreff",
+    "subjectPlaceholder": "Betreff der Nachricht",
+    "message": "Nachricht",
+    "sending": "Wird gesendet…",
+    "send": "Senden",
+    "sent": "Nachricht gesendet",
+    "replyTimeDot": "Wir antworten innerhalb von 24 Stunden.",
+    "backToMenu": "Zurück zum Menü"
+  },
+  "install": {
+    "button": "App installieren",
+    "howTo": "So fügst du Fakturo zu deinem Home-Bildschirm hinzu",
+    "title": "Zum Home-Bildschirm hinzufügen",
+    "step1": "1. Tippe unten in Safari auf <share></share>",
+    "share": "Teilen",
+    "step2": "2. Wähle „Zum Home-Bildschirm“"
+  },
+  "generator": {
+    "metaTitle": "Kostenloser Rechnungsgenerator ohne Anmeldung – Fakturo",
+    "metaDescription": "Erstelle online in wenigen Minuten eine Rechnung und lade sie als PDF herunter. Ohne Anmeldung, mit der richtigen Umsatzsteuer für dein Land und einem QR-Code zur Zahlung.",
+    "appName": "Kostenloser Rechnungsgenerator",
+    "breadcrumb": "Rechnungsgenerator",
+    "badge": "Kostenloser Generator · ohne Anmeldung",
+    "signUp": "Kostenlos registrieren",
+    "title": "Kostenloser Rechnungsgenerator",
+    "subtitle": "Erstelle eine Rechnung ohne Anmeldung · kostenloser PDF-Download",
+    "generating": "Wird erstellt…",
+    "download": "PDF herunterladen",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden",
+    "supplier": "Von (du)",
+    "customer": "An (Kunde)",
+    "ctaTitle": "Du möchtest Rechnungen speichern und Zahlungen verfolgen?",
+    "ctaText": "Kostenlos registrieren · 5 Rechnungen pro Monat ohne Kosten",
+    "generatingPdf": "PDF wird erstellt…",
+    "downloadFree": "PDF kostenlos herunterladen"
+  },
+  "importPage": {
+    "metaTitle": "Daten importieren",
+    "title": "Daten importieren",
+    "intro": "Hole deine Rechnungen und Kunden aus einer anderen App oder Tabelle herüber. Nichts wird überschrieben – was schon in Fakturo ist, wird übersprungen.",
+    "nothing": "In diesen Dateien haben wir keine Rechnungen oder Tabellen gefunden. Vergleiche den Export mit der Anleitung oder schick ihn uns unten.",
+    "excel": "Speichere die Excel-Dateien ({files}) als CSV und lade sie erneut hoch.",
+    "unread": "Nicht lesen konnten wir: {files}",
+    "duplicates": "{count, plural, one {# Datensatz war bereits in Fakturo, deshalb haben wir ihn übersprungen.} other {# Datensätze waren bereits in Fakturo, deshalb haben wir sie übersprungen.}}",
+    "invalid": "{count, plural, one {# Datensatz konnte nicht gelesen werden} other {# Datensätze konnten nicht gelesen werden}} (Nummer, Datum oder Name fehlt).",
+    "clientLimit": "Der Free-Tarif umfasst {limit} Kunden, deshalb haben wir {count} weitere nicht in dein Verzeichnis aufgenommen.",
+    "importedInvoices": "{count, plural, one {# Rechnung} other {# Rechnungen}} importiert",
+    "newClients": " · {count, plural, one {# neuer Kunde} other {# neue Kunden}}",
+    "importedClients": "{count, plural, one {# Kunde} other {# Kunden}} zu deinem Verzeichnis hinzugefügt",
+    "invoices": "Rechnungen",
+    "clients": "Kunden",
+    "pricing": "Preise",
+    "failed": "Der Import konnte nicht abgeschlossen werden",
+    "readingFiles": "Dateien werden gelesen…",
+    "dropHere": "Exportdateien hier ablegen",
+    "dropFormats": "ZIP, ISDOC, ISDOCX oder CSV · wir finden heraus, was drin ist",
+    "chooseFiles": "Dateien auswählen",
+    "rowsCols": "{rows} Zeilen · {cols} Spalten",
+    "required": " · erforderlich",
+    "unused": "— nicht verwenden —",
+    "column": "Spalte {n}",
+    "noRows": "Mit dieser Zuordnung haben wir keine Zeilen gefunden. Prüfe die Spalten oben.",
+    "csvNoItems": "Eine Rechnungsliste als CSV enthält keine Positionen, deshalb erhält jede Rechnung eine Sammelposition.",
+    "assignMissing": "Noch zuzuordnen: {fields}",
+    "converting": "Import läuft… {done} von {total}",
+    "convertClients": "{count, plural, one {# Kunden} other {# Kunden}} importieren",
+    "convertInvoices": "{count, plural, one {# Rechnung} other {# Rechnungen}} importieren",
+    "isdocTitle": "{count, plural, one {# Rechnung} other {# Rechnungen}} aus ISDOC",
+    "isdocText": "{count, plural, one {# Kunde} other {# Kunden}} · samt Positionen und Umsatzsteuer · fehlende Kunden werden in dein Verzeichnis aufgenommen",
+    "typeZalohova": "Anzahlung",
+    "typeOpravny": "Gutschrift",
+    "andMore": "und {count} weitere",
+    "statusLegend": "Bei {count, plural, one {# Rechnung} other {# Rechnungen}} sagt der Export nicht, ob sie bezahlt sind. Importiere sie:",
+    "statusPaid": "Als bezahlt",
+    "statusPaidText": "Sie erscheinen nicht als überfällig, und es gehen keine Erinnerungen dafür raus.",
+    "statusSent": "Als unbezahlt",
+    "statusSentText": "Sobald sie überfällig sind, erscheinen sie in deiner Übersicht, und im Pro-Tarif können Erinnerungen dafür rausgehen.",
+    "requestFailed": "Senden fehlgeschlagen",
+    "requestSentTitle": "Wir haben deinen Export erhalten",
+    "requestSentText": "Wir übernehmen deine Daten kostenlos für dich und schreiben dir per E-Mail, sobald sie in Fakturo sind.",
+    "requestTitle": "Dein Export ließ sich nicht lesen?",
+    "requestText": "Schick ihn uns – wir übernehmen deine Daten kostenlos für dich und melden uns per E-Mail.",
+    "sourcePlaceholder": "Von welcher App wechselst du",
+    "attach": "Dateien anhängen (max. 4 MB)",
+    "notePlaceholder": "Anmerkung (optional)",
+    "sending": "Wird gesendet…",
+    "sendExport": "Export senden",
+    "fromWhere": "Woher kommst du",
+    "other": "Andere App",
+    "guide": {
+      "fakturoid": [
+        "Rechnungen → Export → Zeitraum und Format ISDOC wählen. Du erhältst ein ZIP mit allen Rechnungen.",
+        "Die Kunden legen wir direkt aus den Rechnungen an. Für Kunden ohne Rechnung exportiere deine Kontakte als CSV.",
+        "Lade das ZIP (und die CSV, falls du eine hast) hier hoch – du musst es nicht entpacken."
+      ],
+      "idoklad": [
+        "Verzeichnis → Kontakte → Export → CSV. Damit kommen alle deine Kunden herüber.",
+        "Exportiere deine Liste der ausgestellten Rechnungen als CSV. Sie kommen mit je einer Sammelposition herüber.",
+        "Du willst Rechnungen samt Positionen? Wenn iDoklad für eine Rechnung einen ISDOC-Download anbietet, lade ihn hier hoch."
+      ],
+      "money": [
+        "Ausgestellte Rechnungen → Rechnungen auswählen → ISDOC-Export. Du erhältst .isdoc- oder .isdocx-Dateien.",
+        "Die Kunden legen wir automatisch aus den Rechnungen an.",
+        "Lade alle Dateien auf einmal hier hoch, gern auch als ZIP."
+      ],
+      "other": [
+        "Exportiere deine Kunden oder Rechnungen aus deiner aktuellen App oder Tabelle als CSV, und wir ordnen die Spalten gemeinsam zu.",
+        "Viele tschechische und slowakische Apps können Rechnungen nach ISDOC exportieren – diese importieren wir vollständig, samt Positionen.",
+        "Wenn nichts davon klappt, schick uns unten deinen Export, und wir übernehmen ihn für dich."
+      ]
+    },
+    "fields": {
+      "name": "Name",
+      "ico": "Firmen-Nr.",
+      "dic": "USt-IdNr.",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "address": "Straße",
+      "city": "Ort",
+      "zip": "PLZ",
+      "country": "Land",
+      "number": "Rechnungsnummer",
+      "client": "Kunde",
+      "client_ico": "Firmen-Nr. des Kunden",
+      "client_dic": "USt-IdNr. des Kunden",
+      "issue_date": "Ausstellungsdatum",
+      "due_date": "Fälligkeitsdatum",
+      "duzp": "Leistungsdatum",
+      "subtotal": "Netto (ohne USt.)",
+      "total": "Gesamt",
+      "currency": "Währung",
+      "variable_symbol": "Verwendungszweck",
+      "paid": "Bezahlt / Status",
+      "description": "Beschreibung"
+    }
+  },
+  "expenses": {
+    "confirmRegenerate": "Deine alte Adresse funktioniert dann nicht mehr. Eine neue generieren?",
+    "saveFailed": "Die Ausgabe konnte nicht gespeichert werden.",
+    "uploadFailed": "Der Beleg konnte nicht hochgeladen werden.",
+    "parseFailed": "Wir konnten es nicht erkennen – bitte fülle es manuell aus.",
+    "amountMissing": "Wir konnten den Betrag nicht finden – bitte fülle ihn manuell aus.",
+    "title": "Ausgaben",
+    "subtitle": "Behalte deine Kosten für die Steuer im Blick",
+    "upsellTitle": "Ausgabenverwaltung",
+    "upsellText": "Erfasse deine Kosten, damit du weißt, was alles kostet – für die Steuer und für dich selbst. Teil der Tarife Start und Pro.",
+    "add": "Ausgabe hinzufügen",
+    "byEmail": "Ausgaben per E-Mail",
+    "byEmailText": "Leite einen Beleg oder eine Lieferantenrechnung hierher weiter. Wir lesen das PDF, und die Ausgabe erscheint zur Bestätigung in deiner Liste. Du kannst diese Adresse auch als Rechnungs-E-Mail für Dienste verwenden, die du bezahlst.",
+    "regenerate": "Neue generieren",
+    "quick": "Schnelleingabe",
+    "quickText": "Füge Text aus einem Beleg oder einer E-Mail ein (z. B. „Adobe-Abo 29 EUR gestern“), und wir füllen die Felder für dich aus.",
+    "quickPlaceholder": "Adobe-Abo 29 EUR gestern…",
+    "parsing": "Wird verarbeitet…",
+    "parse": "Erkennen",
+    "totalIn": "Gesamtausgaben ({currency})",
+    "edit": "Ausgabe bearbeiten",
+    "date": "Datum",
+    "category": "Kategorie",
+    "vendor": "Lieferant / Name",
+    "vendorPlaceholder": "z. B. Adobe, Uber, Amazon…",
+    "description": "Beschreibung (optional)",
+    "descriptionPlaceholder": "Abo, Flug nach Berlin…",
+    "amount": "Betrag",
+    "currency": "Währung",
+    "vatClaimable": "Abziehbare Vorsteuer",
+    "receipt": "Beleg (optional)",
+    "receiptPreview": "Belegvorschau",
+    "removeReceipt": "Beleg entfernen",
+    "pickReceipt": "Foto aufnehmen oder Beleg hochladen",
+    "ocrReading": "Beleg wird gelesen…",
+    "ocrDone": "Wir haben die Angaben aus dem Beleg vorausgefüllt – bitte prüfe sie.",
+    "ocrFailed": "Wir konnten dem Beleg nichts entnehmen – bitte fülle die Angaben manuell aus.",
+    "saving": "Wird gespeichert…",
+    "save": "Speichern",
+    "loadFailed": "Die Ausgaben konnten nicht geladen werden",
+    "empty": "Keine Ausgaben",
+    "emptyText": "Erfasse deine Kosten für Übersicht und Steuer",
+    "vatBadge": "USt.",
+    "fromEmailTitle": "Aus einer E-Mail – prüfe die Angaben und bestätige",
+    "fromEmail": "Aus E-Mail · bestätigen",
+    "showReceipt": "Beleg ansehen",
+    "delete": "Ausgabe löschen"
+  }
+}
