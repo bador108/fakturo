@@ -102,7 +102,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
         </div>
 
         {/* 3 cards */}
-        <div className="grid md:grid-cols-3 gap-5 items-start">
+        {/* Subgrid: řádky (cena, popis, funkce, tlačítko) jsou ve všech kartách stejně vysoké */}
+        <div className="grid gap-5 md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto] md:gap-y-0">
           {plans.map(plan => {
             const price = annual ? plan.annual : plan.monthly
             const saving = plan.monthly > 0 ? (plan.monthly - plan.annual) * 12 : 0
@@ -111,7 +112,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
             return (
               <div
                 key={plan.id}
-                className={cn('rounded-2xl p-7 flex flex-col relative', plan.cardClass)}
+                className={cn('rounded-2xl p-7 flex flex-col relative md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0', plan.cardClass)}
               >
                 {plan.badge && (
                   <div className={cn(
@@ -150,7 +151,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 <p className="text-sm text-slate-500 leading-relaxed mb-6">{t(`${plan.id}.description`)}</p>
 
                 {/* Features */}
-                <ul className="space-y-2 text-sm mb-7 flex-1">
+                <ul className="space-y-2 text-sm mb-7 flex-1 md:content-start">
                   {featureKeysFor(plan.id, locale).map(f => (
                     <li key={f.key} className={cn('flex items-center gap-2', f.included ? 'text-slate-600' : 'text-slate-300')}>
                       {f.included

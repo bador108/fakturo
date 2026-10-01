@@ -162,7 +162,7 @@ function GdprCs() {
         </Section>
 
         <Section title="9. Změny těchto zásad">
-          <p>O podstatných změnách vás budeme informovat emailem a upozorněním v aplikaci, a to nejméně 14 dní předem. Aktuální verze je vždy dostupná na této stránce.</p>
+          <p>O podstatných změnách vás budeme informovat e-mailem a upozorněním v aplikaci, a to nejméně 14 dní předem. Aktuální verze je vždy dostupná na této stránce.</p>
         </Section>
 
         <Section title="10. Kontakt">

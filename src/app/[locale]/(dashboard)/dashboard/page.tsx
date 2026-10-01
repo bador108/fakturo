@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { createServiceClient } from '@/lib/supabase'
 import { getUserRegion } from '@/lib/userCountry'
+import { convert, getCnbRates } from '@/lib/fx'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid } from '@/lib/plan'
 import { formatCurrency, formatDate } from '@/lib/utils'
@@ -73,6 +74,9 @@ export default async function DashboardPage() {
   const { data: invData } = await db.from('invoices').select('*').eq('user_id', userId).order('issue_date', { ascending: false })
   const invoices = (invData ?? []) as Invoice[]
   const today = new Date().toISOString().slice(0, 10)
+  // Součty v domácí měně uživatele — faktury v jiných měnách se přepočtou kurzem ČNB
+  const rates = await getCnbRates()
+  const toHome = (amount: number, currency: string) => convert(amount, currency || 'CZK', home.currency, rates)
   const overdueCount = invoices.filter(i => i.status === 'sent' && i.due_date < today).length
 
   const header = (
@@ -97,8 +101,8 @@ export default async function DashboardPage() {
     const stats = {
       total: invoices.length,
       paid: invoices.filter(i => i.status === 'paid').length,
-      revenue: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + Number(i.total), 0),
-      pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + Number(i.total), 0),
+      revenue: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.total), i.currency), 0),
+      pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + toHome(Number(i.total), i.currency), 0),
     }
     const recent = invoices.slice(0, 8)
 
@@ -185,19 +189,6 @@ export default async function DashboardPage() {
   ])
   const expenses = (expData ?? []) as Expense[]
 
-  // ČNB rates
-  let cnbRates: Record<string, number> = {}
-  try {
-    const ratesRes = await fetch(`${process.env.NEXT_PUBLIC_APP_URL ?? 'https://fakturo.online'}/api/cnb-rates`, { next: { revalidate: 14400 } })
-    if (ratesRes.ok) cnbRates = await ratesRes.json()
-  } catch { /* fallback */ }
-
-  // Přepočet do domácí měny přes kurzy ČNB (Kč za jednotku): EUR → CZK → USD apod.
-  const czkPer = (currency: string) => (currency === 'CZK' ? 1 : cnbRates[currency] ?? 1)
-  function toHome(amount: number, currency: string): number {
-    if (currency === home.currency) return amount
-    return (amount * czkPer(currency)) / czkPer(home.currency)
-  }
 
   const totalRevenue = invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.total), i.currency), 0)
   const totalVat = invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.vat_amount), i.currency), 0)

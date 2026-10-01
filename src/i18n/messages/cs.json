@@ -29,7 +29,7 @@
     },
     "retry": "Zkusit znovu",
     "checkConnection": "Zkontroluj připojení k internetu a zkus to znovu.",
-    "pickDate": "Vyberte datum",
+    "pickDate": "Vyber datum",
     "datePicker": "Výběr data",
     "datePickerFor": "{label} — výběr data",
     "today": "Dnes",
@@ -41,7 +41,7 @@
     "nextYear": "Další rok",
     "account": "Účet",
     "preparingPayment": "Připravujeme platbu…",
-    "redirectingStripe": "Za chvíli budete přesměrováni do Stripe"
+    "redirectingStripe": "Za chvíli tě přesměrujeme do Stripe"
   },
   "country": {
     "switcherLabel": "Země a jazyk",
@@ -116,12 +116,12 @@
   "auth": {
     "title": "Přihlášení",
     "signUpTitle": "Registrace zdarma",
-    "genericError": "Něco se nepovedlo. Zkuste to znovu.",
-    "unsupportedStep": "Přihlášení vyžaduje další krok ({status}), který zatím nepodporujeme. Kontaktujte podporu.",
-    "verifyFailed": "Ověření se nepodařilo dokončit. Zkuste to znovu.",
-    "resetFailed": "Nepodařilo se dokončit reset hesla. Zkuste to znovu.",
-    "welcomeBack": "Vítejte zpět",
-    "signInSubtitle": "Přihlaste se ke svému účtu",
+    "genericError": "Něco se nepovedlo. Zkus to znovu.",
+    "unsupportedStep": "Přihlášení vyžaduje další krok ({status}), který zatím neumíme. Napiš prosím podpoře.",
+    "verifyFailed": "Ověření se nepodařilo dokončit. Zkus to znovu.",
+    "resetFailed": "Heslo se nepodařilo obnovit. Zkus to znovu.",
+    "welcomeBack": "Vítej zpět",
+    "signInSubtitle": "Přihlas se ke svému účtu",
     "google": "Pokračovat přes Google",
     "or": "nebo",
     "identifier": "E-mail nebo uživatelské jméno",
@@ -131,10 +131,10 @@
     "hidePassword": "Skrýt heslo",
     "forgot": "Zapomenuté heslo?",
     "signIn": "Přihlásit se",
-    "noAccount": "Nemáte účet?",
-    "signUpFree": "Zaregistrujte se zdarma",
+    "noAccount": "Nemáš účet?",
+    "signUpFree": "Zaregistruj se zdarma",
     "resetTitle": "Obnovit heslo",
-    "resetSubtitle": "Pošleme vám ověřovací kód na e-mail",
+    "resetSubtitle": "Pošleme ti ověřovací kód na e-mail",
     "email": "E-mail",
     "sendCode": "Poslat kód",
     "backToSignIn": "Zpět na přihlášení",
@@ -145,19 +145,19 @@
     "setPassword": "Nastavit heslo a přihlásit",
     "twoFactor": "Dvoufázové ověření",
     "verifyAndSignIn": "Ověřit a přihlásit",
-    "twoFactorUnsupported": "Tento účet vyžaduje typ dvoufázového ověření, který zatím naše přihlašovací stránka nepodporuje. Kontaktujte podporu.",
-    "signUpHeading": "Vytvořte si účet",
+    "twoFactorUnsupported": "Tenhle účet používá dvoufázové ověření, které naše přihlášení zatím neumí. Napiš prosím podpoře.",
+    "signUpHeading": "Vytvoř si účet",
     "signUpSubtitle": "Zdarma · Bez kreditní karty",
     "passwordPlaceholder": "Minimálně 8 znaků",
     "signUp": "Zaregistrovat se",
-    "consent": "Registrací souhlasíte s <terms>obchodními podmínkami</terms> a berete na vědomí <privacy>zásady ochrany osobních údajů</privacy>.",
-    "haveAccount": "Již máte účet?",
-    "signInLink": "Přihlaste se",
+    "consent": "Registrací souhlasíš s <terms>obchodními podmínkami</terms> a bereš na vědomí <privacy>zásady ochrany osobních údajů</privacy>.",
+    "haveAccount": "Už máš účet?",
+    "signInLink": "Přihlas se",
     "verifyEmail": "Ověřte e-mail",
     "confirm": "Potvrdit a pokračovat",
     "back": "Zpět",
     "finishing": "Chvilku strpení, dokončujeme registraci…",
-    "verifyCheckCode": "Ověření se nepodařilo dokončit. Zkontrolujte kód."
+    "verifyCheckCode": "Ověření se nepodařilo dokončit. Zkontroluj kód."
   },
   "home": {
     "metaTitle": "Fakturo – faktura za 30 vteřin | appka pro OSVČ",
@@ -190,15 +190,15 @@
       },
       {
         "title": "Bez ruční práce",
-        "text": "Opakující se faktury a upomínky odejdou samy, přesně podle rozvrhu, kterej si nastavíš jednou."
+        "text": "Opakující se faktury a upomínky odejdou samy, přesně podle rozvrhu, který si jednou nastavíš."
       }
     ],
     "featuresKicker": "Funkce",
-    "featuresTitle": "Méně klikání víc tvojí práce",
+    "featuresTitle": "Méně klikání a víc času na práci",
     "featuresText": "Vše, co OSVČ potřebuje k profesionální fakturaci. Nic, co nepotřebuje.",
     "rowSpeedTag": "Rychlost",
     "rowSpeedTitle": "Vystav fakturu za 30 vteřin",
-    "rowSpeedText": "Šablony, automatické vyplnění z IČO, autocomplete klientů a sazeb. Pamatuje si tvoje pracovní zvyky a nabízí to, co skutečně používáš.",
+    "rowSpeedText": "Šablony, doplnění firmy podle IČO a našeptávání klientů i sazeb. Co fakturuješ nejčastěji, máš po ruce jako první.",
     "rowBankTag": "Banka",
     "rowBankTitle": "Platby se párují automaticky",
     "rowBankText": "Nahraješ výpis z banky a Fakturo samo pozná, která platba patří ke které faktuře. Jedním kliknutím je pak označíš jako zaplacené.",
@@ -212,11 +212,11 @@
       },
       {
         "title": "Víceměnové faktury",
-        "text": "CZK · EUR · USD s live kurzy ČNB. DPH 0, 12, 21 %."
+        "text": "CZK, EUR a USD s aktuálním kurzem ČNB. Sazby DPH 0, 12 i 21 %."
       },
       {
-        "title": "EU faktury",
-        "text": "Reverse charge a cizí měny (CZK, EUR, USD). S DPH i bez."
+        "title": "Faktury do EU",
+        "text": "Přenesená daňová povinnost (reverse charge) a faktury v cizí měně. S DPH i bez."
       },
       {
         "title": "Pro účetní",
@@ -244,7 +244,7 @@
       },
       {
         "q": "Funguje to s českou legislativou?",
-        "a": "Plátce i neplátce DPH a reverse charge. Vše, co OSVČ v ČR potřebuje."
+        "a": "Ano. Faktury pro plátce i neplátce DPH, přenesená daňová povinnost a všechny povinné náležitosti. Vše, co OSVČ v Česku potřebuje."
       },
       {
         "q": "Umí Fakturo počítat DPH?",
@@ -264,7 +264,7 @@
       },
       {
         "q": "Funguje to v EU?",
-        "a": "Cizí měny (CZK, EUR, USD) a reverse charge pro faktury do zemí EU."
+        "a": "Ano. Faktury v eurech i dolarech, přenesená daňová povinnost pro odběratele z EU a faktury v deseti jazycích."
       },
       {
         "q": "Jsou moje data v bezpečí?",
@@ -284,7 +284,7 @@
     "useCases": [
       {
         "title": "Programátor a vývojář",
-        "text": "Fakturuješ klientům za hodiny nebo hotové dodávky. Šablona položek a opakující se faktura na měsíční retainer ti ušetří vyplňování pokaždé znovu."
+        "text": "Fakturuješ klientům za hodiny nebo hotové dodávky. Šablona položek a opakující se faktura na měsíční retainer ti ušetří opakované vyplňování."
       },
       {
         "title": "Grafik a designér",
@@ -292,7 +292,7 @@
       },
       {
         "title": "Řemeslník",
-        "text": "Vystavíš fakturu z mobilu hned na place, klient zaplatí přes QR kód v bankovní appce. Žádné papírování večer doma."
+        "text": "Vystavíš fakturu z mobilu hned u zákazníka a klient zaplatí přes QR kód v bankovní appce. Žádné papírování večer doma."
       },
       {
         "title": "Konzultant a poradce",
@@ -302,14 +302,14 @@
     "accountantTitle": "Máš účetní?",
     "accountantText": "Měsíční podklady jedním kliknutím — export do Pohody i obyčejné PDF/CSV. Naimportuje si je bez ručního přepisování.",
     "trustA": "Žádná kreditní karta. Žádný závazek. Vyzkoušíš zdarma a uvidíš sám, jestli ti to sedí — nemusíš věřit nikomu na slovo.",
-    "trustB": "A kdyby se ti to nesedlo: tvoje data jsou tvoje. Export do PDF i CSV kdykoliv, jedním klikem. Nic tě nedrží.",
+    "trustB": "A kdyby ti to nesedlo: tvoje data jsou tvoje. Export do PDF i CSV kdykoliv, jedním kliknutím. Nic tě nedrží.",
     "trustEu": "Data v EU",
     "trustEncrypted": "Šifrovaný přenos i uložení",
     "trustGdpr": "GDPR",
     "trustImport": "Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a faktury i klienty se <strong>převedou samy</strong>. Když něco nepůjde, převedeme je za tebe zdarma.",
     "pricingKicker": "Ceník",
     "pricingTitle": "Ceny bez háčku",
-    "pricingText": "Začni zdarma, plať jen když to appka fakt využiješ.",
+    "pricingText": "Začni zdarma a plať, až appku opravdu začneš využívat.",
     "ctaTitle": "Vystav první fakturu za 30 sekund",
     "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Žádný závazek. Žádné překvapení.",
     "ctaButton": "Vystav fakturu zdarma →",
@@ -413,12 +413,12 @@
     "start": {
       "name": "Start",
       "subtitle": "Pro aktivní freelancery",
-      "description": "Pro každýho, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi."
+      "description": "Pro každého, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Pro profesionály a firmy",
-      "description": "Fakturace na autopilota. Pravidelné faktury se vystaví samy, upomínky klientům odejdou samy a účetní dostane export do Pohody — appka pracuje, ty fakturuješ."
+      "description": "Fakturace na autopilota. Pravidelné faktury se vystaví samy, upomínky klientům odejdou samy a účetní dostane export do Pohody. Appka pracuje za tebe."
     },
     "features": {
       "invoices": "Neomezené faktury",
@@ -805,10 +805,10 @@
         "title": "Vystavování faktur",
         "desc": "Faktura za 30 sekund — žádné zbytečné klikání.",
         "items": [
-          "Automatické vyplnění z ARES podle IČO",
-          "Autocomplete klientů a položek z databáze",
+          "Doplnění firmy z ARESu podle IČO",
+          "Našeptávání klientů a položek z adresáře",
           "Šablony pro opakované typy faktur",
-          "Výpočet DPH (0 %, 12 %, 21 %) automaticky",
+          "Automatický výpočet DPH (0 %, 12 %, 21 %)",
           "Víceměnové faktury — CZK, EUR, USD s kurzy ČNB",
           "PDF ke stažení nebo odeslání přímo z aplikace",
           "QR platba přímo na faktuře"
@@ -819,32 +819,32 @@
         "desc": "Vše o klientovi na jednom místě.",
         "items": [
           "Centrální adresář klientů",
-          "Automatické předvyplnění z IČO přes ARES",
-          "Historie faktur per klient",
-          "Označení preferované měny a splatnosti",
-          "Export klientů v CSV"
+          "Doplnění údajů z ARESu podle IČO",
+          "Historie faktur u každého klienta",
+          "Rychlý výběr klienta přímo ve faktuře",
+          "Export klientů do CSV"
         ]
       },
       {
         "title": "Sledování plateb",
         "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
         "items": [
-          "Napojení na Fio, ČSOB, KB a Air Bank",
+          "Odkaz na fakturu, kde klient rovnou zaplatí",
           "Párování plateb z výpisu banky (CSV i ABO)",
           "Upomínky — první, druhá, třetí. Tón si nastavíš.",
           "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
-          "Export faktur a výdajů v CSV, faktur také v PDF"
+          "Export faktur a výdajů do CSV, faktury i v PDF"
         ]
       },
       {
         "title": "Pro účetní",
         "desc": "Předej podklady účetní jedním kliknutím.",
         "items": [
-          "Měsíční balíček faktur v PDF i ZIP",
-          "Export do Pohoda XML formátu",
+          "Faktury v PDF ke stažení",
+          "Export do Pohody (XML)",
           "Přehled příjmů po měsících",
-          "Podpora plátce i neplátce DPH",
-          "Reverse charge a cizí měny"
+          "Faktury pro plátce i neplátce DPH",
+          "Přenesená daňová povinnost a cizí měny"
         ]
       },
       {
@@ -853,8 +853,8 @@
         "items": [
           "Responzivní webová aplikace bez instalace",
           "Vystav fakturu z mobilu za méně než minutu",
-          "Notifikace při přijetí platby",
-          "Funkční na iOS i Androidu"
+          "Přidání na plochu telefonu jako aplikace",
+          "Funguje na iOS i Androidu"
         ]
       }
     ],
@@ -946,15 +946,15 @@
       }
     ],
     "canKicker": "Co umí",
-    "canTitle": "Pravidelné fakturace v Fakturo",
+    "canTitle": "Pravidelné fakturace ve Fakturu",
     "capabilities": [
       "Opakování měsíčně, čtvrtletně nebo ročně",
-      "Automatické odeslání faktury emailem",
+      "Automatické odeslání faktury e-mailem",
       "Párování plateb s bankovním výpisem",
       "Upomínky při nezaplacení",
-      "Podpora CZK, EUR a USD",
+      "Faktury v CZK, EUR i USD",
       "Faktury do EU s reverse charge",
-      "Pause nebo zrušení kdykoliv jedním kliknutím"
+      "Pozastavení nebo zrušení kdykoliv jedním kliknutím"
     ],
     "example": "Příklad",
     "exampleTitle": "Měsíční retainer · Studio Pixel",
@@ -967,7 +967,7 @@
     "paid": "Zaplaceno",
     "scheduled": "Naplánováno",
     "ctaTitle": "Nastav si to ještě dnes",
-    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Opakující se fakturace najdeš v nastavení faktury."
+    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Pravidelné faktury najdeš v menu aplikace."
   },
   "aboutPage": {
     "metaTitle": "O nás – Fakturo",
@@ -989,7 +989,7 @@
       },
       {
         "title": "Česká realita",
-        "text": "IČO, DIČ, DPH, OSVČ — Czech first. Nejedná se o port zahraniční aplikace, ale o produkt postavený pro českou legislativu."
+        "text": "IČO, DIČ, DPH, OSVČ — česká realita na prvním místě. Nejde o předělávku zahraniční aplikace, ale o produkt postavený pro českou legislativu."
       },
       {
         "title": "Tvoje data patří tobě",
@@ -1006,7 +1006,7 @@
     "kicker": "Kontakt",
     "title": "Ozvi se nám",
     "text": "Máš otázku, zpětnou vazbu nebo narazil jsi na problém? Ozveme se co nejdřív.",
-    "email": "Email",
+    "email": "E-mail",
     "responseTime": "Obvyklá reakce",
     "responseTimeValue": "Do 24 hodin v pracovní dny.",
     "seat": "Sídlo",
@@ -1026,18 +1026,18 @@
     "consent": "Souhlasím se zpracováním osobních údajů dle <link>zásad GDPR</link>.",
     "sending": "Odesílám…",
     "send": "Odeslat zprávu →",
-    "sendFailed": "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.",
+    "sendFailed": "Zprávu se nepodařilo odeslat. Zkus to prosím znovu.",
     "sentTitle": "Zpráva odeslána",
     "sentText": "Ozveme se ti na <strong>{email}</strong> co nejdříve. Obvykle do 24 hodin."
   },
   "api": {
     "invalidData": "Neplatné údaje.",
-    "contactTooMany": "Příliš mnoho zpráv, zkuste to prosím za chvíli.",
-    "contactMissing": "Vyplňte prosím všechna pole.",
+    "contactTooMany": "Příliš mnoho zpráv, zkus to prosím za chvíli.",
+    "contactMissing": "Vyplň prosím všechna pole.",
     "contactTooLong": "Text je příliš dlouhý.",
     "contactFailed": "Nepodařilo se odeslat zprávu",
-    "tooManyRequests": "Příliš mnoho požadavků, zkuste to prosím za chvíli.",
-    "tooManyDownloads": "Příliš mnoho stažení, zkuste to prosím za chvíli.",
+    "tooManyRequests": "Příliš mnoho požadavků, zkus to prosím za chvíli.",
+    "tooManyDownloads": "Příliš mnoho stažení, zkus to prosím za chvíli.",
     "badRequest": "Neplatný požadavek",
     "invoiceIncomplete": "Chybí dodavatel, odběratel nebo položky faktury",
     "tooManyItems": "Příliš mnoho položek",
@@ -1045,17 +1045,17 @@
     "emailMissing": "Chybí e-mail",
     "sendFailed": "Nepodařilo se odeslat fakturu",
     "recurringMailFailedTitle": "Fakturu se nepodařilo odeslat e-mailem",
-    "recurringMailFailed": "Pravidelná faktura č. {number} ({client}) byla vystavena, ale automatické odeslání e-mailem selhalo. Odešlete ji prosím ručně.",
+    "recurringMailFailed": "Pravidelná faktura č. {number} ({client}) byla vystavena, ale automatické odeslání e-mailem selhalo. Odešli ji prosím ručně.",
     "userCreateFailed": "Nepodařilo se vytvořit uživatele.",
-    "limitReached": "Dosáhli jste limitu {limit} faktur za měsíc (Free plán). Přejděte na Start nebo Pro.",
+    "limitReached": "Free plán má limit {limit} faktur za měsíc a ten je vyčerpaný. Přejdi na Start nebo Pro.",
     "quotesPaid": "Cenové nabídky jsou součástí Start a Pro plánu.",
     "foreignCurrencyPaid": "Fakturace v cizí měně je součástí Start a Pro plánu.",
-    "duplicateNumber": "Toto číslo faktury už používáte.",
+    "duplicateNumber": "Tohle číslo faktury už používáš.",
     "saveFailed": "Fakturu se nepodařilo uložit.",
     "invalidCompanyId": "Neplatné IČO",
     "missingInvoiceIds": "Chybí IDs faktur",
     "missingFile": "Chybí soubor",
-    "noTransactions": "Nepodařilo se načíst žádné transakce. Zkontrolujte formát souboru.",
+    "noTransactions": "Z výpisu se nepodařilo načíst žádné transakce. Zkontroluj formát souboru.",
     "expensesPaid": "Evidence výdajů je součástí Start a Pro plánu.",
     "inboxCreateFailed": "Adresu se nepodařilo vytvořit",
     "inboxChangeFailed": "Adresu se nepodařilo změnit",
@@ -1097,7 +1097,7 @@
     "vatReduced": "Ubytovací, stravovací nebo vybrané základní služby podléhají snížené sazbě 12 %.",
     "vatStandard": "Standardní sazba 21 % pro služby, IT, poradenství a většinu zboží.",
     "vatError": "Chyba při vyhodnocení",
-    "clientLimit": "Free plán má limit {limit} klientů. Upgradujte na Start nebo Pro.",
+    "clientLimit": "Free plán má limit {limit} klientů. Přejdi na Start nebo Pro.",
     "tooManyFiles": "Najednou jde poslat nejvýš {max} souborů",
     "tooManyRecords": "Najednou jde poslat nejvýš {max} záznamů",
     "csvInvoices": [
@@ -1224,13 +1224,13 @@
     "vat": "DPH",
     "titleNew": "Nová faktura",
     "titleEdit": "Faktura {number}",
-    "subtitle": "Vyplňte údaje níže",
+    "subtitle": "Vyplň údaje níže",
     "copy": "Kopírovat",
     "pdf": "PDF",
     "json": "JSON",
     "clientLink": "Odkaz pro klienta",
     "linkCopied": "Odkaz zkopírován",
-    "copyLinkPrompt": "Zkopírujte odkaz na fakturu:",
+    "copyLinkPrompt": "Zkopíruj odkaz na fakturu:",
     "email": "E-mail",
     "convert": "Převést na fakturu",
     "saveDraft": "Uložit koncept",
@@ -1314,7 +1314,7 @@
     "total": "Celkem",
     "approxHome": "≈ v {currency} (kurz ČNB {rate})",
     "qr": "QR platba",
-    "qrHint": "Naskenujte kód v mobilní bance",
+    "qrHint": "Naskenuj kód v mobilní bance",
     "sendTitle": "Odeslat fakturu e-mailem",
     "sent": "Faktura odeslána",
     "sentTo": "E-mail odešel na {email}",
@@ -1322,13 +1322,13 @@
     "recipient": "E-mail příjemce",
     "recipientPlaceholder": "klient@firma.cz",
     "resendTestMode": "Odesílání e-mailů je zatím v testovacím režimu – smí jen na adresu vlastníka účtu. Je potřeba ověřit doménu v Resendu.",
-    "sendFailed": "Nepodařilo se odeslat. Zkuste to znovu.",
-    "duplicateNumber": "Toto číslo faktury už používáte. Zkuste to prosím znovu.",
-    "saveFailed": "Fakturu se nepodařilo uložit. Zkuste to prosím znovu."
+    "sendFailed": "Nepodařilo se odeslat. Zkus to znovu.",
+    "duplicateNumber": "Tohle číslo faktury už používáš. Zkus to prosím znovu.",
+    "saveFailed": "Fakturu se nepodařilo uložit. Zkus to prosím znovu."
   },
   "recurringForm": {
     "title": "Nová opakující se faktura",
-    "noProfile": "Nemáte žádný profil dodavatele — vytvořte si ho v Nastavení, ať má faktura odkud vzít vaše údaje.",
+    "noProfile": "Nemáš žádný profil dodavatele — vytvoř si ho v Nastavení, ať má faktura odkud vzít tvoje údaje.",
     "templateName": "Název šablony",
     "templatePlaceholder": "Např. Měsíční support",
     "defaultName": "Faktura pro {client}",
@@ -1348,9 +1348,9 @@
     "total": "Celkem za fakturu:",
     "note": "Poznámka (nepovinné)",
     "create": "Vytvořit šablonu",
-    "errNoProfile": "Nejdřív si v Nastavení vytvořte profil dodavatele.",
-    "errNoClient": "Vyplňte odběratele.",
-    "errNoItems": "Přidejte alespoň jednu položku.",
+    "errNoProfile": "Nejdřív si v Nastavení vytvoř profil dodavatele.",
+    "errNoClient": "Vyplň odběratele.",
+    "errNoItems": "Přidej alespoň jednu položku.",
     "errSave": "Nepodařilo se uložit."
   },
   "taxEstimate": {
@@ -1532,7 +1532,7 @@
     "upsellText": "Výdaje, cashflow, marže a přizpůsobitelný dashboard s widgety — součást Start a Pro plánu.",
     "recent": "Poslední faktury",
     "emptyTitle": "Zatím žádné faktury",
-    "emptyText": "Vytvořte svoji první fakturu",
+    "emptyText": "Vytvoř svou první fakturu",
     "createInvoice": "Vytvořit fakturu",
     "importHint": "Přecházíš z jiné aplikace? Převeď si data",
     "dueOn": "splatnost {date}",
@@ -1774,7 +1774,7 @@
     "confirmDelete": "Opravdu smazat tuto opakující se šablonu?",
     "loadFailed": "Šablony se nepodařilo načíst",
     "empty": "Žádné opakující se faktury",
-    "emptyText": "Vytvořte šablonu — Fakturo podle ní automaticky vystaví a odešle fakturu.",
+    "emptyText": "Vytvoř šablonu a Fakturo podle ní samo vystaví a odešle fakturu.",
     "next": "příští {date}",
     "active": "Aktivní",
     "paused": "Pozastaveno",
@@ -1803,8 +1803,8 @@
     "morePro": "Víc profilů dodavatele je součástí Pro plánu."
   },
   "itemTemplates": {
-    "empty": "Žádné šablony. Přidejte si oblíbené položky pro rychlé vyplnění faktury.",
-    "emptyShort": "Žádné šablony. Přidejte si oblíbené položky.",
+    "empty": "Žádné šablony. Přidej si oblíbené položky, ať fakturu vyplníš rychleji.",
+    "emptyShort": "Žádné šablony. Přidej si oblíbené položky.",
     "perUnit": "{price}/{unit}",
     "newTemplate": "Nová šablona",
     "name": "Název šablony",
@@ -1846,13 +1846,13 @@
   "password": {
     "failed": "Nepodařilo se nastavit heslo.",
     "title": "Přihlašovací heslo",
-    "text": "Účet je zatím jen přes Google. Nastavte si heslo, ať se můžete přihlásit i bez Google účtu.",
-    "done": "Heslo nastaveno. Od teď se můžete přihlásit i e-mailem a heslem.",
+    "text": "Účet je zatím jen přes Google. Nastav si heslo, ať se můžeš přihlásit i bez Google účtu.",
+    "done": "Heslo je nastavené. Od teď se můžeš přihlásit i e-mailem a heslem.",
     "placeholder": "Nové heslo",
     "submit": "Nastavit heslo"
   },
   "cursor": {
-    "hint": "Kurzor se mění rovnou — přejeďte myší po stránce a uvidíte.",
+    "hint": "Kurzor se mění hned — přejeď myší po stránce a uvidíš.",
     "color": "Barva",
     "dark": "Černý",
     "light": "Bílý",
@@ -1861,7 +1861,7 @@
   "upgrade": {
     "button": "Upgradovat",
     "title": "Vybrat předplatné",
-    "subtitle": "Zvolte plán a způsob platby",
+    "subtitle": "Zvol plán a způsob platby",
     "monthly": "Měsíčně",
     "annual": "Ročně",
     "perMonth": "/měs.",
@@ -1890,15 +1890,15 @@
     "processingFailed": "Chyba při zpracování",
     "uploadFailed": "Nepodařilo se nahrát soubor.",
     "done": "Hotovo",
-    "markedPaid": "{count, plural, one {# faktura označena} few {# faktury označeny} other {# faktur označeno}} jako zaplaceno.",
+    "markedPaid": "{count, plural, one {# faktura označena jako zaplacená} few {# faktury označeny jako zaplacené} other {# faktur označeno jako zaplacené}}.",
     "uploadAnother": "Nahrát další výpis",
-    "intro": "Exportujte výpis z vašeho internetového bankovnictví (CSV nebo ABO) a nahrajte ho zde. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
+    "intro": "Vyexportuj výpis z internetového bankovnictví (CSV nebo ABO) a nahraj ho sem. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
     "processing": "Zpracovávám výpis…",
-    "drop": "Přetáhněte výpis nebo klikněte pro výběr",
-    "loaded": "Načteno <b>{count}</b> transakcí",
+    "drop": "Přetáhni výpis sem nebo klikni a vyber soubor",
+    "loaded": "Načteno transakcí: <b>{count}</b>",
     "matches": " · nalezena shoda pro {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
     "noMatches": " · žádná shoda s otevřenými fakturami",
-    "markPaid": "Označit {count, plural, one {# fakturu} few {# faktury} other {# faktur}} jako zaplaceno",
+    "markPaid": "Označit {count, plural, one {# fakturu} few {# faktury} other {# faktur}} jako zaplacené",
     "uploadOther": "Nahrát jiný výpis"
   },
   "countrySettings": {
@@ -1956,22 +1956,22 @@
       "support": {
         "label": "Napsat podporu",
         "subject": "",
-        "placeholder": "Popište váš problém co nejpodrobněji…"
+        "placeholder": "Popiš problém co nejpodrobněji…"
       },
       "idea": {
         "label": "Navrhnout zlepšení",
         "subject": "Nápad na zlepšení Fakturo",
-        "placeholder": "Popište váš nápad…",
-        "sub": "Váš nápad nás posouvá dál"
+        "placeholder": "Popiš svůj nápad…",
+        "sub": "Tvůj nápad nás posune dál"
       },
       "feedback": {
         "label": "Zpětná vazba",
         "subject": "Zpětná vazba",
-        "placeholder": "Řekněte nám, co si myslíte…",
-        "sub": "Řekněte nám, co si myslíte"
+        "placeholder": "Řekni nám, co si myslíš…",
+        "sub": "Řekni nám, co si myslíš"
       }
     },
-    "fillBoth": "Vyplňte předmět i zprávu.",
+    "fillBoth": "Vyplň předmět i zprávu.",
     "sendFailed": "Nepodařilo se odeslat zprávu.",
     "back": "Zpět",
     "title": "Podpora",
@@ -2001,13 +2001,13 @@
     "badge": "Generátor zdarma · bez registrace",
     "signUp": "Registrovat zdarma",
     "title": "Generátor faktur zdarma",
-    "subtitle": "Vytvořte fakturu bez registrace · PDF ke stažení zdarma",
+    "subtitle": "Vytvoř fakturu bez registrace · PDF ke stažení zdarma",
     "generating": "Generuji…",
     "download": "Stáhnout PDF",
     "pdfFailed": "Chyba při generování PDF",
     "supplier": "Dodavatel (vy)",
     "customer": "Odběratel (klient)",
-    "ctaTitle": "Chcete ukládat faktury a sledovat platby?",
+    "ctaTitle": "Chceš ukládat faktury a sledovat platby?",
     "ctaText": "Registrace zdarma · 5 faktur měsíčně bez poplatku",
     "generatingPdf": "Generuji PDF…",
     "downloadFree": "Stáhnout PDF zdarma"
@@ -2116,8 +2116,8 @@
     "confirmRegenerate": "Stará adresa přestane fungovat. Vygenerovat novou?",
     "saveFailed": "Výdaj se nepodařilo uložit.",
     "uploadFailed": "Nahrání účtenky se nezdařilo.",
-    "parseFailed": "Nepodařilo se rozpoznat, doplňte ručně.",
-    "amountMissing": "Částku se nepodařilo najít, doplňte ji ručně.",
+    "parseFailed": "Text se nepodařilo rozpoznat, doplň údaje ručně.",
+    "amountMissing": "Částku se nepodařilo najít, doplň ji ručně.",
     "title": "Výdaje",
     "subtitle": "Evidence nákladů pro daňové účely",
     "upsellTitle": "Evidence výdajů",
@@ -2127,7 +2127,7 @@
     "byEmailText": "Přepošli sem účtenku nebo fakturu od dodavatele. PDF přečteme a výdaj se objeví v seznamu k potvrzení. Adresu můžeš uvést i jako fakturační e-mail u služeb, které platíš.",
     "regenerate": "Vygenerovat novou",
     "quick": "Rychlé zadání",
-    "quickText": "Vložte text z účtenky nebo e-mailu (např. „Adobe předplatné 599 Kč včera“) a doplníme pole za vás.",
+    "quickText": "Vlož text z účtenky nebo e-mailu (třeba „Adobe předplatné 599 Kč včera“) a pole doplníme za tebe.",
     "quickPlaceholder": "Adobe předplatné 599 Kč včera…",
     "parsing": "Zpracovávám…",
     "parse": "Rozpoznat",
@@ -2153,7 +2153,7 @@
     "save": "Uložit",
     "loadFailed": "Výdaje se nepodařilo načíst",
     "empty": "Žádné výdaje",
-    "emptyText": "Evidujte náklady pro přehled a daně",
+    "emptyText": "Eviduj náklady pro přehled i daně",
     "vatBadge": "DPH",
     "fromEmailTitle": "Z e-mailu — zkontroluj údaje a potvrď",
     "fromEmail": "Z e-mailu · potvrdit",

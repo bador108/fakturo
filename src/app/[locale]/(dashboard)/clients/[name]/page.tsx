@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { createServiceClient } from '@/lib/supabase'
 import { getUserRegion } from '@/lib/userCountry'
+import { convert, getCnbRates } from '@/lib/fx'
 import { StatusBadge } from '@/components/ui/badge'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { FileText, ArrowLeft, TrendingUp, Clock, CheckCircle } from 'lucide-react'
@@ -32,10 +33,13 @@ export default async function ClientDetailPage({ params }: { params: { name: str
   const invoices = data as Invoice[]
   const today = new Date().toISOString().slice(0, 10)
 
+  // Součty v domácí měně uživatele (faktury v jiných měnách přepočtené kurzem ČNB)
+  const rates = await getCnbRates()
+  const toHome = (i: Invoice) => convert(Number(i.total), i.currency || 'CZK', country.currency, rates)
   const stats = {
-    paid: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + Number(i.total), 0),
-    pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + Number(i.total), 0),
-    overdue: invoices.filter(i => i.status === 'sent' && i.due_date < today).reduce((s, i) => s + Number(i.total), 0),
+    paid: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(i), 0),
+    pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + toHome(i), 0),
+    overdue: invoices.filter(i => i.status === 'sent' && i.due_date < today).reduce((s, i) => s + toHome(i), 0),
   }
 
   return (

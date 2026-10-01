@@ -24,7 +24,7 @@ export const qrPlatba: Post = {
       items: [
         '**Rychlejší platba**, protože stačí otevřít bankovnictví a naskenovat kód',
         '**Méně překlepů** v čísle účtu i v částce',
-        '**Správný variabilní symbol**, díky kterému platbu snadno spárujete s fakturou',
+        '**Správný variabilní symbol**, díky kterému platbu snadno spáruješ s fakturou',
         '**Méně dotazů**, protože klient hned vidí, kam a kolik poslat',
       ],
     },
@@ -32,7 +32,7 @@ export const qrPlatba: Post = {
     {
       t: 'ul',
       items: [
-        'Číslo účtu musí být správně, kód zapisuje ve tvaru IBAN',
+        'Číslo účtu musí být správně, v kódu se zapisuje ve tvaru IBAN',
         'Částka v kódu musí odpovídat částce k úhradě na faktuře',
         'Variabilní symbol by měl být jedinečný pro každou fakturu, obvykle číslo faktury',
         'Měna kódu se musí shodovat s měnou faktury',

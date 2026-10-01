@@ -58,7 +58,12 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const isProPlan = plan === 'pro'
   const isPaidPlan = plan === 'start' || plan === 'pro'
   // Free plán fakturuje jen v domácí měně země uživatele (stejně hlídá API)
-  const currencyAllowed = useCallback((c: Currency) => isPaidPlan || c === home.currency, [isPaidPlan, home.currency])
+  // Měnu, kterou upravovaná faktura už má, nechat vždy povolenou (např. staré faktury v Kč po změně země)
+  const originalCurrency = invoiceId ? defaultValues?.currency : undefined
+  const currencyAllowed = useCallback(
+    (c: Currency) => isPaidPlan || c === home.currency || c === originalCurrency,
+    [isPaidPlan, home.currency, originalCurrency],
+  )
 
   const [linkCopied, setLinkCopied] = useState(false)
   const [saving, setSaving] = useState(false)

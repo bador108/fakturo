@@ -159,7 +159,7 @@ function TermsCs() {
         </Section>
 
         <Section title="12. Změny obchodních podmínek">
-          <p>Poskytovatel může tyto podmínky přiměřeně měnit, zejména v souvislosti se změnou rozsahu služby nebo právních předpisů. O podstatných změnách bude Uživatel informován emailem nebo oznámením v aplikaci, a to nejméně 14 dní předem. Aktuální znění je vždy dostupné na této stránce.</p>
+          <p>Poskytovatel může tyto podmínky přiměřeně měnit, zejména v souvislosti se změnou rozsahu služby nebo právních předpisů. O podstatných změnách bude Uživatel informován e-mailem nebo oznámením v aplikaci, a to nejméně 14 dní předem. Aktuální znění je vždy dostupné na této stránce.</p>
         </Section>
 
         <Section title="13. Závěrečná ustanovení">
