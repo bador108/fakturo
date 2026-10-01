@@ -33,7 +33,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Vzor první upomínky' },
     {
       t: 'quote',
-      text: 'Dobrý den, dovolujeme si vás upozornit, že faktura č. 20260012 na částku 15 730 Kč měla splatnost 14. 9. 2026 a zatím jsme neevidovali její úhradu. Prosíme o zaplacení do sedmi dnů. Pokud jste již platili, berte tuto zprávu jako bezpředmětnou. Děkujeme.',
+      text: 'Dobrý den, dovolujeme si vás upozornit, že faktura č. 20260012 na částku 15 730 Kč měla splatnost 14. 9. 2026 a zatím jsme neevidovali její úhradu. Prosíme o zaplacení do sedmi dnů. Pokud jste již zaplatili, berte tuto zprávu jako bezpředmětnou. Děkujeme.',
     },
     { t: 'h2', text: 'Úrok z prodlení' },
     {
@@ -57,12 +57,12 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Jak si upomínky ulehčit' },
     {
       t: 'p',
-      text: 'Nejlepší upomínka je ta, kterou nemusíš psát. Snižuje se i počet faktur, které se vůbec dostanou po splatnosti, když je na nich [QR platba](/blog/qr-platba-na-fakture) a správný variabilní symbol.',
+      text: 'Nejlepší upomínka je ta, kterou nemusíš psát. Po splatnosti se navíc dostane méně faktur, když je na nich [QR platba](/blog/qr-platba-na-fakture) a správný variabilní symbol.',
     },
     {
       t: 'tip',
       title: 'Upomínky za tebe',
-      text: 'V plánu Pro Fakturo posílá upomínky samo, ve výchozím nastavení tři, sedm a čtrnáct dní po splatnosti. Platby z výpisu z banky se navíc [párují s fakturami](/funkce), takže zaplacené faktury upomínku nedostanou.',
+      text: 'V plánu Pro Fakturo posílá upomínky samo, ve výchozím nastavení tři, sedm a čtrnáct dní po splatnosti. Platby z bankovního výpisu se navíc [párují s fakturami](/funkce), takže zaplacené faktury upomínku nedostanou.',
     },
   ],
 }

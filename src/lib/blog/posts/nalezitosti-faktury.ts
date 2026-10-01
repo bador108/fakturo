@@ -11,7 +11,7 @@ export const nalezitostiFaktury: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Faktura je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Plátce DPH si navíc bez správného dokladu nemusí odečíst daň.',
+      text: 'Faktura je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Plátce DPH si navíc bez správného dokladu nemůže uplatnit odpočet daně.',
     },
     { t: 'h2', text: 'Co musí být na každé faktuře' },
     {
@@ -40,7 +40,7 @@ export const nalezitostiFaktury: Post = {
         '**Datum uskutečnění zdanitelného plnění** (DUZP), tedy den, kdy jsi službu dodal nebo zboží předal',
         '**Množství a jednotková cena** bez DPH',
         '**Základ daně** zvlášť pro každou sazbu DPH',
-        '**Sazba DPH** a její výše v korunách',
+        '**Sazba DPH** a výše daně v korunách',
         '**Celková částka k úhradě**',
       ],
     },

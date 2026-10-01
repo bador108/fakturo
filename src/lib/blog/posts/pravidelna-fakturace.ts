@@ -42,7 +42,7 @@ export const pravidelnaFakturace: Post = {
         'Vytvoř šablonu faktury s položkami, cenou a DPH',
         'Zvol frekvenci: měsíčně, čtvrtletně nebo ročně',
         'Nastav den vystavení a datum první faktury',
-        'Zkontroluj první vystavenou fakturu a ať ji klient odsouhlasí',
+        'Zkontroluj první vystavenou fakturu a nech si ji od klienta odsouhlasit',
         'Sleduj platby. Pokud klient nezaplatí, pomůže [upomínka](/blog/upominka-nezaplacena-faktura)',
       ],
     },

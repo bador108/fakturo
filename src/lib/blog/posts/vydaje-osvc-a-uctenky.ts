@@ -4,7 +4,7 @@ export const vydajeOsvc: Post = {
   slug: 'vydaje-osvc-a-uctenky',
   title: 'Výdaje OSVČ a jak si pohlídat účtenky',
   description:
-    'Co jsou daňové výdaje OSVČ, rozdíl mezi skutečnými výdaji a výdajovým paušálem a jak uchovat účtenky, aby ti nevyblednul termopapír.',
+    'Co jsou daňové výdaje OSVČ, rozdíl mezi skutečnými výdaji a výdajovým paušálem a jak uchovat účtenky, aby ti nevybledl termopapír.',
   category: 'Výdaje',
   published: '2026-09-21',
   related: ['nalezitosti-faktury', 'pravidelna-fakturace', 'kdy-se-stat-platcem-dph'],
@@ -42,7 +42,7 @@ export const vydajeOsvc: Post = {
       t: 'ul',
       items: [
         '**Foť účtenku hned.** Termopapír na pokladních blocích po čase vybledne a za rok je často prázdný',
-        'K výdaji vždy patří doklad. Ukládej ho tam, kde výdaj evidenčně vedeš',
+        'K výdaji vždy patří doklad. Ukládej ho tam, kde výdaje eviduješ',
         'Doklady je dobré držet **minimálně pět let**, doklady k DPH deset let',
         'Původní papír vyhoď až po ověření, že fotka je čitelná',
       ],
@@ -51,7 +51,7 @@ export const vydajeOsvc: Post = {
     {
       t: 'ul',
       items: [
-        'Na dokladu musí být tvoje jméno nebo IČO, jinak ho účetní může odmítnout, zvlášť u větších částek',
+        'U větších nákupů chtěj doklad na své jméno a IČO. Běžná účtenka do 10 000 Kč je zjednodušený doklad a tvoje údaje mít nemusí',
         'Zálohu, dobropis a fakturu nezaměňuj, viz [zálohová faktura nebo daňový doklad](/blog/zalohova-faktura-nebo-danovy-doklad)',
         'Cizí měnu přepočítávej pořád stejným způsobem, například kurzem ČNB ke dni výdaje',
       ],

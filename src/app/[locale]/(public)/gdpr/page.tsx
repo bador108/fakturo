@@ -10,7 +10,7 @@ export function generateMetadata({ params: { locale } }: { params: { locale: Loc
     return {
       alternates: { canonical: '/gdpr', languages },
       title: 'Ochrana osobních údajů (GDPR) – Fakturo',
-      description: 'Zásady ochrany osobních údajů Fakturo. Jak zpracováváme a chráníme tvoje data v souladu s GDPR.',
+      description: 'Zásady ochrany osobních údajů Fakturo. Jak zpracováváme a chráníme vaše data v souladu s GDPR.',
     }
   }
   return {
@@ -104,7 +104,7 @@ function GdprCs() {
         <Section title="4. Doba uchovávání dat">
           <BulletList items={[
             'Uživatelský účet (e-mail, jméno, fakturační údaje): po dobu trvání účtu a 1 rok po jeho zrušení kvůli případným nárokům',
-            'Data, která v aplikaci vytváříte (faktury, klienti, výdaje, účtenky): po dobu trvání účtu. Po zrušení účtu je do 30 dnů smažeme. Uchovávat vystavené faktury po dobu stanovenou zákonem je povinnost vás jako jejich vystavitele, před zrušením účtu si je proto vyexportujte.',
+            'Data, která v aplikaci vytváříte (faktury, klienti, výdaje, účtenky): po dobu trvání účtu. Po zrušení účtu je do 30 dnů smažeme. Vystavené faktury musíte jako jejich vystavitel uchovávat po dobu stanovenou zákonem, před zrušením účtu si je proto vyexportujte.',
             'Doklady o platbách za předplatné: po dobu stanovenou daňovými a účetními předpisy',
             'Technické logy: 90 dní',
             'Souhlas s analytickými cookies: 6 měsíců, pak se zeptáme znovu',
@@ -131,7 +131,7 @@ function GdprCs() {
           <BulletList items={[
             'Právo na přístup k osobním údajům (čl. 15 GDPR)',
             'Právo na opravu nepřesných údajů (čl. 16 GDPR)',
-            'Právo na výmaz („právo být zapomenut“) (čl. 17 GDPR)',
+            'Právo na výmaz, tzv. právo být zapomenut (čl. 17 GDPR)',
             'Právo na omezení zpracování (čl. 18 GDPR)',
             'Právo na přenositelnost dat (čl. 20 GDPR) — export v PDF nebo CSV',
             'Právo vznést námitku (čl. 21 GDPR)',
@@ -150,7 +150,7 @@ function GdprCs() {
         </Section>
 
         <Section title="8. Zabezpečení dat">
-          <p>Implementujeme technická a organizační opatření k ochraně vašich dat:</p>
+          <p>K ochraně vašich dat jsme přijali tato technická a organizační opatření:</p>
           <BulletList items={[
             'Šifrování přenosu dat (HTTPS/TLS)',
             'Šifrování dat v databázi (AES-256)',

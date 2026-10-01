@@ -17,7 +17,7 @@ export const fakturaNeplatceDph: Post = {
     {
       t: 'ul',
       items: [
-        'Tvoje jméno a adresa, u OSVČ jméno a příjmení',
+        'Tvoje jméno a příjmení nebo obchodní firma a adresa',
         'Tvoje IČO',
         'Údaje odběratele: název nebo jméno, adresa a IČO',
         'Číslo faktury',
@@ -52,7 +52,7 @@ export const fakturaNeplatceDph: Post = {
     { t: 'h2', text: 'Kdy se z neplátce stane plátce' },
     {
       t: 'p',
-      text: 'Když tvoje tržby za posledních dvanáct měsíců přesáhnou zákonný limit, musíš se stát plátcem. Podrobně to popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Od té chvíle se mění i podoba tvých faktur, viz [náležitosti faktury](/blog/nalezitosti-faktury).',
+      text: 'Když tvůj obrat za kalendářní rok přesáhne zákonný limit, musíš se stát plátcem. Podrobně to popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Od té chvíle se mění i podoba tvých faktur, viz [náležitosti faktury](/blog/nalezitosti-faktury).',
     },
     {
       t: 'tip',

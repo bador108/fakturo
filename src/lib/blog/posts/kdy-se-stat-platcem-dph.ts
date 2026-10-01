@@ -7,24 +7,26 @@ export const kdyStatPlatcemDph: Post = {
     'Limit obratu pro povinnou registraci k DPH, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách.',
   category: 'DPH',
   published: '2026-09-21',
+  updated: '2026-10-02',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'zalohova-faktura-nebo-danovy-doklad'],
   blocks: [
     {
       t: 'p',
-      text: 'Dokud jsi neplátce, fakturuješ bez DPH a nemáš s ní žádnou administrativu. Jakmile tržby dosáhnou limitu, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
+      text: 'Dokud jsi neplátce, fakturuješ bez DPH a nemáš s ní žádnou administrativu. Jakmile obrat překročí limit, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
     },
     { t: 'h2', text: 'Limit dva miliony korun' },
     {
       t: 'p',
-      text: 'Od roku 2025 se plátcem DPH musíš stát, když tvůj obrat za nejvýše dvanáct po sobě jdoucích kalendářních měsíců přesáhne **2 000 000 Kč**. Do konce roku 2024 platil limit milion korun. Počítají se tržby z činnosti, ne zisk, a dvanáct měsíců se sleduje průběžně, ne jen za kalendářní rok.',
+      text: 'Od roku 2025 se obrat sleduje za **kalendářní rok**. Když za něj přesáhne **2 000 000 Kč**, musíš se stát plátcem DPH. Do konce roku 2024 platil limit milion korun a počítalo se dvanáct po sobě jdoucích měsíců. Do obratu patří tržby z činnosti, ne zisk.',
     },
     { t: 'h2', text: 'Do kdy se přihlásit a od kdy platíš' },
     {
       t: 'ul',
       items: [
-        'Přihlášku k registraci podáš do **15 dnů** po skončení měsíce, ve kterém jsi limit překročil',
-        'Plátcem se stáváš od **prvního dne druhého měsíce** po měsíci, ve kterém k překročení došlo',
-        'Příklad: limit překročíš v září, přihlášku podáš do 15. října a plátcem jsi od 1. listopadu',
+        'Přihlášku k registraci podáš do **10 pracovních dnů** od překročení limitu',
+        'Při překročení 2 000 000 Kč se plátcem stáváš od **1. ledna následujícího roku**, pokud si v přihlášce nezvolíš dřívější den',
+        'Když v témže roce přesáhneš **2 536 500 Kč**, jsi plátcem hned **od následujícího dne**',
+        'Příklad: v září přesáhneš 2 miliony, přihlášku podáš do 10 pracovních dnů a plátcem jsi od 1. ledna. Kdyby obrat do konce roku přesáhl 2 536 500 Kč, stal by ses plátcem hned následující den',
       ],
     },
     { t: 'h2', text: 'Dobrovolná registrace' },
@@ -54,7 +56,7 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'tip',
       title: 'Limit si pohlídáš v přehledu',
-      text: 'V přehledu aplikace Fakturo vidíš příjmy za posledních 12 měsíců, takže víš, jak blízko limitu jsi. Když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
+      text: 'V přehledu aplikace Fakturo vidíš příjmy po měsících, takže víš, jak blízko limitu jsi. Když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
     },
   ],
 }

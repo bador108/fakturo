@@ -99,7 +99,7 @@ function TermsCs() {
           <BulletList items={[
             'Placené varianty se hradí formou předplatného (měsíčně nebo ročně), platba probíhá prostřednictvím platební brány Stripe. Ceny jsou v českých korunách (CZK); případný převod na jinou měnu provádí banka Uživatele.',
             'Předplatné se automaticky obnovuje, dokud jej Uživatel nezruší.',
-            'Zkušební doba (je-li nabízena) je časově omezená a po jejím uplynutí se — pokud Uživatel aktivně nezruší — mění na placené předplatné dle zvoleného tarifu.',
+            'Zkušební období (je-li nabízeno) je časově omezené. Po jeho uplynutí přechází na placené předplatné dle zvoleného tarifu, pokud je Uživatel předtím nezruší.',
             'Uživatel může předplatné kdykoliv zrušit v nastavení účtu; služba zůstává aktivní do konce již zaplaceného období.',
             'Poskytovatel si vyhrazuje právo měnit ceník do budoucna; o zvýšení ceny stávajícího tarifu bude Uživatel předem informován.',
           ]} />

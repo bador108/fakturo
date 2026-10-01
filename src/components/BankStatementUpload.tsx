@@ -90,7 +90,7 @@ export function BankStatementUpload() {
 
       {/* Otestované formáty českých bank; jinde funguje obecný CSV výpis */}
       {country.code === 'CZ' && <div className="text-xs text-slate-400 flex flex-wrap gap-2">
-        {['Fio Banka', 'ČSOB', 'Komerční banka', 'Česká spořitelna', 'Raiffeisenbank', 'Air Bank', 'mBank', 'UniCredit', 'Moneta'].map(b => (
+        {['Fio banka', 'ČSOB', 'Komerční banka', 'Česká spořitelna', 'Raiffeisenbank', 'Air Bank', 'mBank', 'UniCredit', 'Moneta'].map(b => (
           <span key={b} className="bg-slate-50 border border-slate-100 rounded-full px-2 py-0.5">{b}</span>
         ))}
       </div>}
