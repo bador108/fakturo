@@ -71,7 +71,8 @@ export default async function SettingsPage() {
       <div className="grid grid-cols-1 gap-12 2xl:grid-cols-[11rem_minmax(0,1fr)]">
         <SettingsNav items={sections} ariaLabel={t('navAria')} />
 
-        <div className="max-w-6xl divide-y divide-slate-200/70">
+        {/* 2xl:pb — místo pod obsahem, ať i poslední sekce (Kurzor) dojede po kliknutí v navigaci nahoru */}
+        <div className="max-w-6xl divide-y divide-slate-200/70 2xl:pb-[55vh]">
 
           <SettingsSection id="predplatne" title={t('planTitle')} description={t('planText')}>
             {subscription ? (

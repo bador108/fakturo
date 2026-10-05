@@ -1852,6 +1852,8 @@
     "submit": "Nastaviť heslo"
   },
   "cursor": {
+    "enabled": "Vlastný kurzor",
+    "enabledHint": "Výraznejšia šípka a ruka Fakturo namiesto systémového kurzora.",
     "hint": "Kurzor sa okamžite zmení – pohybujte myšou po stránke a uvidíte to.",
     "color": "Farba",
     "dark": "Čierna",

@@ -1852,6 +1852,8 @@
     "submit": "Definir palavra-passe"
   },
   "cursor": {
+    "enabled": "Cursor personalizado",
+    "enabledHint": "Uma seta e uma mão Fakturo mais visíveis em vez do cursor do sistema.",
     "hint": "O cursor muda imediatamente — move o rato pela página para veres.",
     "color": "Cor",
     "dark": "Preto",

@@ -1852,6 +1852,8 @@
     "submit": "Set password"
   },
   "cursor": {
+    "enabled": "Custom cursor",
+    "enabledHint": "A bolder Fakturo arrow and hand instead of the system cursor.",
     "hint": "The cursor changes straight away — move your mouse around the page to see it.",
     "color": "Colour",
     "dark": "Black",

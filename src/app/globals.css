@@ -19,26 +19,25 @@
   * { box-sizing: border-box; }
   body { min-height: 100dvh; }
 
-  /* Vlastní kurzor místo OS šipky — s fallbackem na auto/pointer, kdyby se
-     SVG nenačetlo. Na textových polích se stejně uplatní prohlížečí "text"
-     kurzor, ten je specifičtější než dědění z body. */
-  body { cursor: var(--cursor-arrow), auto; }
-  a, button, select, summary, label[for], label:has(input) {
+  /* Vlastní kurzor místo OS šipky — jen když si ho uživatel zapne v Nastavení
+     (CursorPreferenceLoader pak dá na <html> data-cursor="custom"). Výchozí je
+     kurzor systému. Fallback auto/pointer, kdyby se SVG nenačetlo. Na textových
+     polích se stejně uplatní prohlížečí "text" kurzor. */
+  html[data-cursor='custom'] body { cursor: var(--cursor-arrow), auto; }
+  html[data-cursor='custom'] :is(a, button, select, summary, label[for], label:has(input)) {
     cursor: var(--cursor-hand), pointer;
   }
 
-  /* Tailwindí .cursor-pointer je class selektor – stejná specificita jako
-     tenhle blok, ale @tailwind utilities se injektuje před @layer base, takže
-     bez !important by prohrál. Používá se na non-button klikatelných prvcích
-     (dropzone, label toggly, input[type=color]…), musí dostat vlastní kurzor. */
-  .cursor-pointer {
+  /* Tailwindí .cursor-pointer by bez !important prohrál (utilities jsou před
+     @layer base). Používá se na non-button klikatelných prvcích (dropzone,
+     label toggly, input[type=color]…). */
+  html[data-cursor='custom'] .cursor-pointer {
     cursor: var(--cursor-hand), pointer !important;
   }
 
   /* Clerk komponenty (UserButton, "Manage account" modál) si nastavují cursor
-     inline stylem – přebije naše pravidlo výše. Cíl na jejich cl- třídy s
-     !important, ať to platí i pro budoucí Clerk prvky bez ručního patchování. */
-  a[class*='cl-'], button[class*='cl-'] {
+     inline stylem — cíl na jejich cl- třídy s !important. */
+  html[data-cursor='custom'] :is(a[class*='cl-'], button[class*='cl-']) {
     cursor: var(--cursor-hand), pointer !important;
   }
 

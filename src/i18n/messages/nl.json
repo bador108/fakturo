@@ -1852,6 +1852,8 @@
     "submit": "Wachtwoord instellen"
   },
   "cursor": {
+    "enabled": "Eigen cursor",
+    "enabledHint": "Een duidelijkere Fakturo-pijl en -hand in plaats van de systeemcursor.",
     "hint": "De cursor verandert meteen — beweeg je muis over de pagina om het te zien.",
     "color": "Kleur",
     "dark": "Zwart",

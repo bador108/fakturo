@@ -1852,6 +1852,8 @@
     "submit": "Ustaw hasło"
   },
   "cursor": {
+    "enabled": "Własny kursor",
+    "enabledHint": "Wyraźniejsza strzałka i dłoń Fakturo zamiast kursora systemowego.",
     "hint": "Kursor zmienia się od razu – przesuń myszką po stronie, żeby to zobaczyć.",
     "color": "Kolor",
     "dark": "Czarny",

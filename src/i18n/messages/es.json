@@ -1852,6 +1852,8 @@
     "submit": "Establecer contraseña"
   },
   "cursor": {
+    "enabled": "Cursor personalizado",
+    "enabledHint": "Una flecha y una mano de Fakturo más visibles en lugar del cursor del sistema.",
     "hint": "El cursor cambia al instante: mueve el ratón por la página para verlo.",
     "color": "Color",
     "dark": "Negro",

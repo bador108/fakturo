@@ -1852,6 +1852,8 @@
     "submit": "Passwort festlegen"
   },
   "cursor": {
+    "enabled": "Eigener Mauszeiger",
+    "enabledHint": "Ein deutlicherer Fakturo-Pfeil und eine Hand statt des Systemzeigers.",
     "hint": "Der Cursor ändert sich sofort – bewege die Maus über die Seite, um ihn zu sehen.",
     "color": "Farbe",
     "dark": "Schwarz",

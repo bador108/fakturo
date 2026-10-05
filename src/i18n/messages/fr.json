@@ -1852,6 +1852,8 @@
     "submit": "Définir le mot de passe"
   },
   "cursor": {
+    "enabled": "Curseur personnalisé",
+    "enabledHint": "Une flèche et une main Fakturo plus visibles à la place du curseur système.",
     "hint": "Le curseur change immédiatement : déplacez la souris sur la page pour le voir.",
     "color": "Couleur",
     "dark": "Noir",

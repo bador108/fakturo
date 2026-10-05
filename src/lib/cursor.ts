@@ -1,5 +1,6 @@
 export type CursorColor = 'dark' | 'light'
 
+export const CURSOR_ENABLED_KEY = 'fakturo-cursor-enabled'
 export const CURSOR_COLOR_KEY = 'fakturo-cursor-color'
 export const CURSOR_SIZE_KEY = 'fakturo-cursor-size'
 export const CURSOR_DEFAULT_COLOR: CursorColor = 'dark'
@@ -55,23 +56,40 @@ export function buildCursorCssVars(color: CursorColor, size: number): { arrow: s
   }
 }
 
-export function applyCursorPreference(color: CursorColor, size: number): void {
+// Vlastní kurzor je ve výchozím stavu vypnutý — zapíná se v Nastavení (globals.css reaguje na data-cursor).
+export function applyCursorPreference(enabled: boolean, color: CursorColor, size: number): void {
+  const root = document.documentElement
+  if (!enabled) {
+    root.removeAttribute('data-cursor')
+    return
+  }
   const { arrow, hand } = buildCursorCssVars(color, size)
-  document.documentElement.style.setProperty('--cursor-arrow', arrow)
-  document.documentElement.style.setProperty('--cursor-hand', hand)
+  root.style.setProperty('--cursor-arrow', arrow)
+  root.style.setProperty('--cursor-hand', hand)
+  root.setAttribute('data-cursor', 'custom')
 }
 
-export function loadCursorPreference(): { color: CursorColor; size: number } {
-  if (typeof window === 'undefined') return { color: CURSOR_DEFAULT_COLOR, size: CURSOR_DEFAULT_SIZE }
-  const storedColor = window.localStorage.getItem(CURSOR_COLOR_KEY)
-  const storedSize = Number(window.localStorage.getItem(CURSOR_SIZE_KEY))
+// localStorage může v soukromém okně nebo při zablokovaných datech webu vyhodit — pak platí výchozí
+function read(key: string): string | null {
+  try { return window.localStorage.getItem(key) } catch { return null }
+}
+
+export function loadCursorPreference(): { enabled: boolean; color: CursorColor; size: number } {
+  if (typeof window === 'undefined') return { enabled: false, color: CURSOR_DEFAULT_COLOR, size: CURSOR_DEFAULT_SIZE }
+  const storedSize = Number(read(CURSOR_SIZE_KEY))
   return {
-    color: storedColor === 'light' ? 'light' : CURSOR_DEFAULT_COLOR,
+    enabled: read(CURSOR_ENABLED_KEY) === '1',
+    color: read(CURSOR_COLOR_KEY) === 'light' ? 'light' : CURSOR_DEFAULT_COLOR,
     size: Number.isFinite(storedSize) && storedSize >= CURSOR_MIN_SIZE && storedSize <= CURSOR_MAX_SIZE ? storedSize : CURSOR_DEFAULT_SIZE,
   }
 }
 
-export function saveCursorPreference(color: CursorColor, size: number): void {
-  window.localStorage.setItem(CURSOR_COLOR_KEY, color)
-  window.localStorage.setItem(CURSOR_SIZE_KEY, String(size))
+export function saveCursorPreference(enabled: boolean, color: CursorColor, size: number): void {
+  try {
+    window.localStorage.setItem(CURSOR_ENABLED_KEY, enabled ? '1' : '0')
+    window.localStorage.setItem(CURSOR_COLOR_KEY, color)
+    window.localStorage.setItem(CURSOR_SIZE_KEY, String(size))
+  } catch {
+    // Bez úložiště platí volba jen do zavření stránky
+  }
 }

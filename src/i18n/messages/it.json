@@ -1852,6 +1852,8 @@
     "submit": "Imposta password"
   },
   "cursor": {
+    "enabled": "Cursore personalizzato",
+    "enabledHint": "Una freccia e una mano Fakturo più visibili al posto del cursore di sistema.",
     "hint": "Il cursore cambia immediatamente: sposta il mouse sulla pagina per vederlo.",
     "color": "Colore",
     "dark": "Nero",
