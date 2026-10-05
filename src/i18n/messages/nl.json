@@ -1,1 +1,2163 @@
-{}
+{
+  "meta": {
+    "title": "Fakturo – Online factureren",
+    "description": "Professionele facturering voor freelancers en kleine bedrijven."
+  },
+  "common": {
+    "close": "Sluiten",
+    "save": "Opslaan",
+    "saving": "Bezig met opslaan…",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "back": "Terug",
+    "loading": "Bezig met laden…",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "homeAria": "Fakturo — startpagina",
+    "error": "Er is iets misgegaan, probeer het nog eens.",
+    "upgradeStart": "Upgrade naar Start",
+    "upgradePro": "Upgrade naar Pro",
+    "copy": "Tekst",
+    "copied": "Gekopieerd",
+    "status": {
+      "draft": "Concept",
+      "sent": "Verzonden",
+      "paid": "Betaald",
+      "overdue": "Achterstallig",
+      "cancelled": "Geannuleerd"
+    },
+    "retry": "Probeer het nog eens",
+    "checkConnection": "Controleer je internetverbinding en probeer het nog eens.",
+    "pickDate": "Kies een datum",
+    "datePicker": "Datumkiezer",
+    "datePickerFor": "{label} — datumkiezer",
+    "today": "Vandaag",
+    "pickMonth": "Kies een maand",
+    "backToDays": "Terug naar dagen",
+    "prevMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "prevYear": "Vorig jaar",
+    "nextYear": "Volgend jaar",
+    "account": "Account",
+    "preparingPayment": "Je betaling wordt verwerkt…",
+    "redirectingStripe": "Je wordt zo meteen doorgestuurd naar Stripe"
+  },
+  "country": {
+    "switcherLabel": "Land en taal",
+    "switcherHint": "Je land bepaalt de taal, valuta en belastingen op je facturen.",
+    "eInvoicingRequired": "E-factureren via {system} is in dit land verplicht. Fakturo ondersteunt dit nog niet, dus een pdf-factuur alleen is daar niet genoeg.",
+    "eInvoicingUpcoming": "Vanaf {date} wordt e-facturering ({system}) in dit land verplicht. Fakturo zal dit nog voor die tijd toevoegen."
+  },
+  "consent": {
+    "title": "Cookies",
+    "settings": "Cookie-instellingen",
+    "text": "We meten het websiteverkeer met Google Analytics. Dit werkt alleen als je daar toestemming voor geeft — zonder die toestemming werkt alles gewoon hetzelfde.",
+    "more": "Meer informatie",
+    "deny": "Afwijzen",
+    "allow": "Toestaan"
+  },
+  "nav": {
+    "features": "Functies",
+    "compare": "Vergelijk",
+    "pricing": "Prijzen",
+    "faq": "Veelgestelde vragen",
+    "dashboard": "Dashboard",
+    "signIn": "Inloggen",
+    "signUp": "Probeer het gratis"
+  },
+  "footer": {
+    "tagline": "Factureren voor freelancers en zelfstandigen.",
+    "product": "Product",
+    "company": "Bedrijf",
+    "help": "Help",
+    "features": "Functies",
+    "pricing": "Prijzen",
+    "recurring": "Terugkerende facturen",
+    "about": "Over",
+    "blog": "Blog",
+    "contact": "Contact",
+    "gdpr": "Privacybeleid",
+    "terms": "Gebruiksvoorwaarden",
+    "rights": "© {year} Fakturo. Alle rechten voorbehouden."
+  },
+  "sidebar": {
+    "groupMain": "Hoofdpagina",
+    "groupTools": "Tools",
+    "groupSystem": "Systeem",
+    "dashboard": "Overzicht",
+    "invoices": "Facturen",
+    "clients": "Klanten",
+    "expenses": "Onkosten",
+    "taxes": "Belastingraming",
+    "recurring": "Terugkerend",
+    "import": "Gegevens importeren",
+    "settings": "Instellingen",
+    "messages": "Berichten",
+    "newInvoice": "Nieuwe factuur",
+    "signOut": "Uitloggen",
+    "planPro": "Pro plan",
+    "planStart": "Start plan",
+    "planFree": "Free plan"
+  },
+  "notFound": {
+    "metaTitle": "Pagina niet gevonden – Fakturo",
+    "features": "Functies",
+    "pricing": "Prijzen",
+    "recurring": "Terugkerende facturen",
+    "contact": "Contact",
+    "kicker": "Fout 404",
+    "title": "Er is hier geen factuur",
+    "text": "De pagina die je zoekt bestaat niet of is verplaatst. Controleer het adres, of ga terug naar een bekende pagina.",
+    "home": "Terug naar de startpagina",
+    "app": "Open de app",
+    "maybe": "Misschien ben je op zoek naar"
+  },
+  "auth": {
+    "title": "Inloggen",
+    "signUpTitle": "Meld je gratis aan",
+    "genericError": "Er is iets misgegaan. Probeer het nog eens.",
+    "unsupportedStep": "Inloggen vereist nog een extra stap ({status}) die we nog niet ondersteunen. Neem contact op met de helpdesk.",
+    "verifyFailed": "De verificatie kon niet worden voltooid. Probeer het nog eens.",
+    "resetFailed": "Het resetten van je wachtwoord is niet gelukt. Probeer het nog eens.",
+    "welcomeBack": "Welkom terug",
+    "signInSubtitle": "Log in op je account",
+    "google": "Ga verder met Google",
+    "or": "of",
+    "identifier": "E-mailadres of gebruikersnaam",
+    "emailPlaceholder": "you@company.com",
+    "password": "Wachtwoord",
+    "showPassword": "Wachtwoord weergeven",
+    "hidePassword": "Wachtwoord verbergen",
+    "forgot": "Wachtwoord vergeten?",
+    "signIn": "Inloggen",
+    "noAccount": "Heb je nog geen account?",
+    "signUpFree": "Meld je gratis aan",
+    "resetTitle": "Wachtwoord opnieuw instellen",
+    "resetSubtitle": "We sturen je een verificatiecode per e-mail",
+    "email": "E-mail",
+    "sendCode": "Code verzenden",
+    "backToSignIn": "Terug naar inloggen",
+    "newPasswordTitle": "Nieuw wachtwoord",
+    "codeSent": "We hebben een code gestuurd naar {email}",
+    "code": "Verificatiecode",
+    "newPassword": "Nieuw wachtwoord",
+    "setPassword": "Wachtwoord instellen en inloggen",
+    "twoFactor": "Tweestapsverificatie",
+    "verifyAndSignIn": "Controleer en log in",
+    "twoFactorUnsupported": "Dit account maakt gebruik van een vorm van tweestapsverificatie die onze inlogpagina nog niet ondersteunt. Neem contact op met de klantenservice.",
+    "signUpHeading": "Maak je account aan",
+    "signUpSubtitle": "Free abonnement · 5 facturen per maand",
+    "passwordPlaceholder": "Minimaal 8 tekens",
+    "signUp": "Aanmelden",
+    "consent": "Door je aan te melden ga je akkoord met de <terms>gebruiksvoorwaarden</terms> en verklaar je het <privacy>privacybeleid</privacy> te hebben gelezen en ermee akkoord te gaan.",
+    "haveAccount": "Heb je al een account?",
+    "signInLink": "Inloggen",
+    "verifyEmail": "Bevestig je e-mailadres",
+    "confirm": "Bevestig en ga verder",
+    "back": "Terug",
+    "finishing": "Wacht even, we zijn je aanmelding aan het afronden…",
+    "verifyCheckCode": "De verificatie kon niet worden voltooid. Controleer de code."
+  },
+  "compare": {
+    "kicker": "Vergelijk",
+    "title": "Fakturo vs. Fakturoid vs. iDoklad",
+    "text": "Een eerlijke vergelijking — op sommige punten liggen we voor, op andere niet. De prijzen van de concurrenten zijn indicatief vanaf september 2026; kijk voor de actuele prijzen op hun websites.",
+    "note": "Fakturoid en iDoklad zijn gevestigde apps met meer functies dan wij (bijvoorbeeld een belastingaangifte). Wij richten ons op snelheid, een eenvoudiger prijsmodel en een moderne interface.",
+    "rows": [
+      {
+        "label": "Prijs vanaf (per maand)",
+        "fakturo": "CZK 99",
+        "fakturoid": "CZK 199",
+        "idoklad": "~CZK 290"
+      },
+      {
+        "label": "Free plan",
+        "fakturo": "5 facturen per maand, 5 klanten",
+        "fakturoid": "tot 5 klanten",
+        "idoklad": "beperkt aantal documenten"
+      },
+      {
+        "label": "Betalingen koppelen",
+        "fakturo": "een afschrift uploaden, achteraf koppelen",
+        "fakturoid": "alleen realtime e-mails van de bank",
+        "idoklad": "bankkoppeling"
+      },
+      {
+        "label": "QR-betaling op facturen",
+        "fakturo": "ja",
+        "fakturoid": "ja",
+        "idoklad": "ja"
+      },
+      {
+        "label": "Exporteren naar Pohoda",
+        "fakturo": "in het ’Pro’-abonnement",
+        "fakturoid": "ja",
+        "idoklad": "ja"
+      },
+      {
+        "label": "Een factuur aanmaken",
+        "fakturo": "~30 seconden, mobiel en desktop",
+        "fakturoid": "formulier, meer stappen",
+        "idoklad": "formulier, meer stappen"
+      }
+    ]
+  },
+  "demo": {
+    "invoice": "Factuur",
+    "supplier": "Van",
+    "customer": "Factureren aan",
+    "supplierName": "Jane Cooper",
+    "customerName": "Pixel Studio LLC",
+    "companyId": "Bedrijfsnummer{id}",
+    "item1": "Webdesign — april",
+    "item2": "UX-advies (4 uur)",
+    "item3": "Kleine aanpassingen",
+    "total": "Totaal",
+    "bankUploaded": "Afschrift geüpload · vandaag 14:32",
+    "payer2": "Holub Atelier",
+    "payer3": "Coffee & Code",
+    "payer4": "Telefoonrekening",
+    "reference": "Ref{ref}",
+    "matched": "Aangepast → {number}",
+    "retainer": "Maandelijks vast bedrag · Pixel Studio",
+    "retainerTerms": "{amount} · op de 28e van elke maand",
+    "active": "Actief",
+    "paid": "Betaald",
+    "scheduled": "Gepland",
+    "dates": [
+      "28 april 2026",
+      "28 maart 2026",
+      "28 februari 2026",
+      "28 mei 2026"
+    ]
+  },
+  "plans": {
+    "monthly": "Maandelijks",
+    "annually": "Jaarlijks",
+    "annualSave": "bespaar tot 20%",
+    "currency": "CZK",
+    "perMonth": "/maand",
+    "foreverFree": "Voor altijd gratis",
+    "perYear": "CZK {amount}/jaar",
+    "youSave": "Je bespaart CZK {amount}",
+    "startFree": "Probeer het gratis",
+    "loading": "Bezig met laden…",
+    "choose": "Kies ’{plan}’",
+    "badgeStart": "MEEST POPULAIR",
+    "badgePro": "ALLES IN ÉÉN",
+    "footnote": "Heb je een kortingscode? Voer die dan in bij het afrekenen voor een maandelijks abonnement. Schakel verlenging uit met één schakelaar in Instellingen — je abonnement loopt dan door tot het einde van de betaalde periode.",
+    "currencyNote": "Abonnementen worden in Tsjechische kroon (CZK) in rekening gebracht; je bank rekent dit om naar jouw valuta.",
+    "free": {
+      "name": "Free",
+      "subtitle": "Probeer het vrijblijvend uit",
+      "description": "5 facturen per maand en maximaal 5 klanten. Genoeg voor een paar klussen of om te kijken of Fakturo iets voor jou is. Geen tijdslimiet."
+    },
+    "start": {
+      "name": "Start",
+      "subtitle": "Voor actieve freelancers",
+      "description": "Voor iedereen die regelmatig facturen verstuurt. Onbeperkt aantal facturen en klanten, vreemde valuta, offertes en onkosten met een overzicht van je cashflow — je weet altijd precies waar je aan toe bent."
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Voor professionals en bedrijven",
+      "description": "Factureren op de automatische piloot. Terugkerende facturen worden automatisch aangemaakt, betalingsherinneringen worden vanzelf verstuurd en je boekhouder krijgt de exportbestanden – de app doet het werk, jij doet de facturering."
+    },
+    "features": {
+      "invoices": "Onbeperkt aantal facturen",
+      "invoicesFree": "5 facturen per maand",
+      "clients": "Onbeperkt aantal klanten",
+      "clientsFree": "Maximaal 5 klanten",
+      "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
+      "clientLink": "Factuurlink voor je klant",
+      "ares": "Bedrijf zoeken in ARES",
+      "bankMatching": "Betalingen koppelen aan bankafschriften",
+      "currencies": "Vreemde valuta’s met actuele wisselkoersen",
+      "quotes": "Offertes",
+      "expenses": "Uitgaven en bonnen",
+      "cashflow": "Cashflow, grafieken en belastingraming",
+      "invoiceColor": "Aangepaste factuurkleur",
+      "recurring": "Terugkerende facturen",
+      "reminders": "Automatische betalingsherinneringen",
+      "pohoda": "Pohoda-export voor accountants",
+      "logo": "Logo op facturen",
+      "templates": "Sjablonen voor facturen en meerdere afzenderprofielen"
+    }
+  },
+  "home": {
+    "metaTitle": "Fakturo – een factuur in 30 seconden | factureren voor freelancers",
+    "metaDescription": "Maak een factuur in 30 seconden, in plaats van 30 minuten. Fakturo houdt de vervaldata bij en verstuurt betalingsherinneringen voor je. 5 facturen per maand gratis.",
+    "ogTitle": "Fakturo – een factuur in 30 seconden",
+    "heroTitleA": "Een factuur in ",
+    "heroTitleAccent": "30 seconden",
+    "heroTitleB": "Niet in 30 minuten",
+    "heroText": "Maak binnen een halve minuut een factuur aan. Fakturo houdt zelf de vervaldata bij en gaat achter achterstallige betalingen aan. Voor freelancers en zelfstandigen die liever niet in boekhoudsoftware willen leven.",
+    "heroCta": "Probeer het nu gratis uit →",
+    "toDashboard": "Ga naar het dashboard →",
+    "heroSecondary": "Bekijk hoe het werkt →",
+    "heroBadges": [
+      "5 facturen per maand gratis",
+      "Op elk moment annuleren",
+      "Gegevens worden opgeslagen in de EU"
+    ],
+    "howKicker": "Hoe het werkt",
+    "howTitle": "Een factuur in 30 seconden",
+    "howText": "Van het dashboard tot de betaling. Bekijk hoe het allemaal werkt.",
+    "learnMore": "Meer informatie",
+    "highlights": [
+      {
+        "title": "Van uren naar minuten",
+        "text": "Maak en verstuur een factuur in 30 seconden. Wat vroeger een hele avond met een spreadsheet kostte, lukt nu tussendoor, tussen twee vergaderingen door."
+      },
+      {
+        "title": "Betalingen worden automatisch gekoppeld",
+        "text": "Upload een bankafschrift en Fakturo bepaalt zelf welke betaling bij welke factuur hoort. Je hoeft het niet handmatig te controleren."
+      },
+      {
+        "title": "Geen onnodig werk",
+        "text": "Terugkerende facturen en herinneringen worden automatisch verstuurd, precies volgens het schema dat je eenmalig instelt."
+      }
+    ],
+    "featuresKicker": "Functies",
+    "featuresTitle": "Minder klikken, meer tijd voor je eigen werk",
+    "featuresText": "Alles wat een freelancer nodig heeft voor professionele facturering. Niets wat je niet nodig hebt.",
+    "rowSpeedTag": "Snelheid",
+    "rowSpeedTitle": "Maak een factuur in 30 seconden",
+    "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
+    "rowBankTag": "Bank",
+    "rowBankTitle": "Betalingen worden automatisch gekoppeld",
+    "rowBankText": "Upload een bankafschrift en Fakturo herkent welke betaling bij welke factuur hoort. Markeer ze met één klik als betaald.",
+    "rowAutoTag": "Automatisering",
+    "rowAutoTitle": "Terugkerende facturen zonder al dat gedoe",
+    "rowAutoText": "Heb je een maandelijkse vaste overeenkomst met een klant? Stel dan een schema in — Fakturo maakt de factuur automatisch aan en verstuurt deze zelf.",
+    "grid": [
+      {
+        "title": "Vriendelijke herinneringen",
+        "text": "Vriendelijk maar duidelijk. Drie beleefdheidsniveaus, jij kiest."
+      },
+      {
+        "title": "Facturen in meerdere valuta’s",
+        "text": "EUR, USD, GBP, PLN en CZK met actuele wisselkoersen."
+      },
+      {
+        "title": "Grensoverschrijdende facturen",
+        "text": "Verleggingsregeling voor klanten in de EU en de juiste btw-vermeldingen voor jouw land."
+      },
+      {
+        "title": "Voor je accountant",
+        "text": "Maandelijkse overzichten met één klik. CSV en PDF."
+      },
+      {
+        "title": "QR-betalingen",
+        "text": "Op elke factuur staat een QR-code voor betalingen die door lokale banken kan worden gescand (SEPA in de eurozone)."
+      },
+      {
+        "title": "Beveiliging",
+        "text": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail."
+      }
+    ],
+    "faqKicker": "Veelgestelde vragen",
+    "faqTitle": "Veelgestelde vragen",
+    "faq": [
+      {
+        "q": "Kan ik op elk moment opzeggen?",
+        "a": "Ja. Geen opzegtermijn. Eén klik in Instellingen en je bent klaar. Je kunt je gegevens downloaden als PDF en CSV."
+      },
+      {
+        "q": "Fakturo Het is nieuw — waarom zou ik het vertrouwen?",
+        "a": "We bouwen het helemaal vanaf nul volgens de regels van vandaag, zonder oude code die jaren aan compromissen met zich meebrengt. Je hoeft ons niet op ons woord te geloven: begin met het gratis abonnement en neem je gegevens op elk moment mee als PDF of CSV. Als het je niet bevalt, houdt niets je tegen."
+      },
+      {
+        "q": "Voldoet het aan de belastingregels van mijn land?",
+        "a": "Kies je land en Fakturo past de bijbehorende btw-tarieven, identificatielabels en verplichte factuurvermeldingen toe, inclusief verlegging van de btw. In Italië, Polen en Portugal is e-facturering via een overheidssysteem verplicht, wat Fakturo nog niet ondersteunt — dat laten we je meteen in de app weten."
+      },
+      {
+        "q": "Berekent Fakturo de btw?",
+        "a": "Natuurlijk. Kies voor elk artikel een tarief uit de tarieven van jouw land en Fakturo berekent het nettobedrag, de btw en de specificatie op de factuur. In de VS, waar diensten meestal geen omzetbelasting hebben, worden facturen zonder belasting verstuurd."
+      },
+      {
+        "q": "Hoe werken QR-betalingen?",
+        "a": "Facturen in euro’s uit landen van de eurozone krijgen een EPC (SEPA) QR-code, Tsjechische facturen de lokale QR Platba. Je klant scant deze in zijn bankapp en het bedrag en de referentie worden automatisch ingevuld."
+      },
+      {
+        "q": "Wat als ik al iets anders gebruik?",
+        "a": "Upload een CSV-export van je klanten of facturen en koppel de kolommen aan elkaar — of stuur ons de export en wij zetten de gegevens gratis voor je over."
+      },
+      {
+        "q": "Wat als ik een accountant heb?",
+        "a": "Met één klik hebben ze de maandelijkse gegevens binnen — CSV- en PDF-bestanden van elke factuur."
+      },
+      {
+        "q": "Werkt het in de hele EU?",
+        "a": "Ja. Vreemde valuta’s, verlegging van btw voor facturen naar andere EU-landen en facturen in tien talen."
+      },
+      {
+        "q": "Zijn mijn gegevens veilig?",
+        "a": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail. Gegevens worden opgeslagen in de EU."
+      },
+      {
+        "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
+        "a": "Niets — het blijft van jou. Het exporteren van elke factuur naar PDF of CSV zit zelfs in het gratis abonnement inbegrepen, dus de app houdt je nooit in zijn greep."
+      }
+    ],
+    "showcaseKicker": "In de app",
+    "showcaseTitle": "Zo ziet Fakturo er van binnen uit",
+    "showcaseText": "Blader pagina voor pagina door de app. Klik aan de linkerkant en het voorbeeld springt naar waar je wilt.",
+    "useCasesKicker": "Fakturo in de praktijk",
+    "useCasesTitle": "Voor wie is het bedoeld?",
+    "useCasesText": "Freelancers, eenmanszaken en kleine bedrijven gebruiken Fakturo — elk op een iets andere manier. Een paar voorbeelden waarin mensen zichzelf herkennen.",
+    "useCases": [
+      {
+        "title": "Ontwikkelaars",
+        "text": "Je factureert klanten per uur of per opdracht. Met sjablonen voor afzonderlijke posten en een doorlopende factuur voor je maandelijkse vast bedrag hoef je niet elke keer alles opnieuw in te vullen."
+      },
+      {
+        "title": "Ontwerpers",
+        "text": "Een aanbetalingsfactuur bij de start van het project, het restbedrag aan het einde. Je eigen logo op de factuur en meerdere afzenderprofielen als je onder meer dan één naam factureert."
+      },
+      {
+        "title": "Vakmensen",
+        "text": "Maak de factuur direct ter plekke op je telefoon aan, en je klant betaalt door de QR-code te scannen. ’s Avonds hoef je geen papierwerk meer te doen."
+      },
+      {
+        "title": "Consultants",
+        "text": "Je maandelijkse vast bedrag wordt automatisch aangemaakt en verstuurd. Herinneringen voor onbetaalde facturen worden ook automatisch verstuurd — je hoeft niemand achterna te zitten."
+      }
+    ],
+    "accountantTitle": "Heb je een boekhouder?",
+    "accountantText": "Maandelijkse gegevens met één klik — CSV-exporten en eenvoudige PDF’s. Je kunt ze importeren zonder iets opnieuw te hoeven typen.",
+    "trustA": "Geen verplichtingen. Probeer het gratis uit en kijk zelf of het bij je past — je hoeft niemand op zijn woord te geloven.",
+    "trustB": "En als dat niet lukt: je gegevens zijn van jou. Exporteer ze op elk moment naar PDF en CSV, met één klik. Niets houdt je tegen.",
+    "trustEu": "Gegevens in de EU",
+    "trustEncrypted": "Versleuteld tijdens verzending en opslag",
+    "trustGdpr": "AVG",
+    "trustImport": "Stap je over van een andere app? Upload een CSV-bestand en je klanten en facturen <strong>worden automatisch overgezet</strong>. Als er iets niet lukt, zetten we het gratis voor je over.",
+    "pricingKicker": "Prijzen",
+    "pricingTitle": "Prijzen zonder addertjes onder het gras",
+    "pricingText": "Begin gratis, betaal pas als de app echt zijn geld waard is.",
+    "ctaTitle": "Stuur je eerste factuur binnen 30 seconden",
+    "ctaText": "5 facturen per maand gratis. Geen verplichtingen. Geen verrassingen.",
+    "ctaButton": "Maak gratis een factuur →",
+    "ldDescription": "Online factureren voor freelancers en kleine bedrijven in heel Europa en de VS. Een factuur in 30 seconden, betalen via QR-code, koppelen van betalingen aan bankafschriften, automatische herinneringen, onkosten en terugkerende facturen.",
+    "ldSubCategory": "Factureren"
+  },
+  "phoneDemo": {
+    "steps": [
+      {
+        "title": "Overzicht",
+        "text": "Op één scherm zie je wat er al betaald is en wat er nog openstaat."
+      },
+      {
+        "title": "Nieuwe factuur",
+        "text": "Kies een klant en voeg een artikel en een prijs toe. Dat is alles."
+      },
+      {
+        "title": "Verzonden",
+        "text": "De factuur wordt direct per e-mail naar je klant gestuurd, met een QR-code voor de betaling."
+      },
+      {
+        "title": "Betaald",
+        "text": "Upload een bankafschrift en Fakturo koppelt de betalingen aan de facturen. Het overzicht wordt meteen bijgewerkt."
+      }
+    ],
+    "paperAlt": "Factuur 2026/042 voor Pixel Studio LLC, gemaakt in Fakturo, met een QR-code voor betaling",
+    "paperPaid": "Betaald · afgestemd op de afrekening",
+    "paperSent": "PDF naar klant gestuurd",
+    "bannerTitle": "Verklaring klopt · +{amount}",
+    "bannerText": "{client} betaald 2026/042",
+    "accountName": "Jane",
+    "plan": "Pro plan",
+    "overview": "Overzicht",
+    "overviewSub": "Pro abonnement · onbeperkt aantal facturen",
+    "statRevenue": "Totaal inkomen",
+    "statExpenses": "Totale uitgaven",
+    "statProfit": "Nettowinst",
+    "statPending": "In afwachting van betaling",
+    "today": "+{amount} vandaag nog",
+    "chartTitle": "Inkomsten versus uitgaven",
+    "chartIncome": "Inkomsten",
+    "chartExpenses": "Onkosten",
+    "newInvoice": "Nieuwe factuur",
+    "fillBelow": "Vul hieronder de gegevens in",
+    "saveDraft": "Concept opslaan",
+    "send": "Verzenden",
+    "docType": "Documenttype",
+    "docTypeValue": "Factuur",
+    "invoiceNumber": "Factuurnummer",
+    "supplier": "Van",
+    "customer": "Factureren aan",
+    "name": "Naam / bedrijf",
+    "address": "Adres",
+    "city": "Stad",
+    "zip": "Postcode",
+    "companyId": "Bedrijfsnummer",
+    "vatId": "BTW-nummer",
+    "clientEmail": "E-mail van de klant",
+    "pickClient": "Kies een klant",
+    "lookup": "Bedrijf opzoeken",
+    "lookingUp": "Zoeken…",
+    "supplierAddress": "120 Market Street",
+    "supplierCity": "San Francisco, CA",
+    "supplierZip": "94105",
+    "customerAddress": "48 Harbor Drive",
+    "customerCity": "Oakland, Californië",
+    "customerZip": "94607",
+    "customerVatId": "94-3141592",
+    "customerEmail": "billing@pixelstudio.com",
+    "items": "Items",
+    "itemDescription": "Beschrijving van het item",
+    "itemValue": "Herontwerp van de website",
+    "quantity": "Aantal",
+    "unit": "Eenheid",
+    "unitValue": "stuks",
+    "unitPrice": "Eenheidsprijs",
+    "addItem": "Item toevoegen",
+    "total": "Totaal",
+    "invoices": "Facturen",
+    "tabAll": "Alles",
+    "tabSent": "Verzonden",
+    "tabPaid": "Betaald",
+    "tabOverdue": "Achterstallig",
+    "search": "Zoeken op klant of factuurnummer…",
+    "bakery": "Mill Lane Bakery LLC",
+    "sentToast": "Factuur verzonden naar {email}",
+    "navMain": "Hoofdpagina",
+    "navTools": "Tools",
+    "navSystem": "Systeem",
+    "navOverview": "Overzicht",
+    "navInvoices": "Facturen",
+    "navClients": "Klanten",
+    "navExpenses": "Onkosten",
+    "navTaxes": "Belastingraming",
+    "navRecurring": "Terugkerend",
+    "navSettings": "Instellingen"
+  },
+  "appDemo": {
+    "pages": [
+      {
+        "title": "Alles in één oogopslag",
+        "desc": "Inkomsten, uitgaven, winst en wat er nog betaald moet worden. Een grafiek voor het hele jaar en uitgaven per categorie."
+      },
+      {
+        "title": "Al je facturen",
+        "desc": "Met één klik zie je wat er betaald, verzonden of achterstallig is."
+      },
+      {
+        "title": "Klantenlijst",
+        "desc": "Zoek een bedrijf op naam, bedrijfsnummer of e-mailadres."
+      },
+      {
+        "title": "Onkosten zonder opnieuw te hoeven typen",
+        "desc": "Typ één zin van een bonnetje in en Fakturo vult de leverancier, het bedrag en de categorie automatisch in."
+      },
+      {
+        "title": "Terugkerende facturen",
+        "desc": "Er wordt automatisch een maandelijks vast bedrag of een jaarlijkse licentie aangemaakt en op tijd verstuurd."
+      },
+      {
+        "title": "Herinneringen",
+        "desc": "Kies de toon en de dagen. Je klant krijgt een beleefde herinnering per e-mail en jij hoeft geen letter te schrijven."
+      },
+      {
+        "title": "Gegevens importeren",
+        "desc": "Stap je over van een andere app? Upload een exportbestand en je facturen en klanten worden automatisch overgezet."
+      }
+    ],
+    "newInvoice": "Nieuwe factuur",
+    "navMain": "Hoofdpagina",
+    "navTools": "Tools",
+    "navSystem": "Systeem",
+    "navDashboard": "Overzicht",
+    "navInvoices": "Facturen",
+    "navClients": "Klanten",
+    "navExpenses": "Onkosten",
+    "navTaxes": "Belastingraming",
+    "navRecurring": "Terugkerend",
+    "navImport": "Gegevens importeren",
+    "navSettings": "Instellingen",
+    "plan": "Pro plan",
+    "install": "Installeer de app",
+    "signOut": "Uitloggen",
+    "account": "Jane",
+    "overview": "Overzicht",
+    "overviewSub": "Pro abonnement · onbeperkt aantal facturen",
+    "editLayout": "Lay-out bewerken",
+    "statRevenue": "Totaal inkomen",
+    "statExpenses": "Totale uitgaven",
+    "statProfit": "Nettowinst",
+    "statVat": "Te betalen btw",
+    "statPending": "In afwachting van betaling",
+    "chartTitle": "Inkomsten versus uitgaven",
+    "income": "Inkomsten",
+    "expenses": "Onkosten",
+    "categories": "Uitgaven per categorie",
+    "catOffice": "Office",
+    "catMarketing": "Marketing",
+    "catSoftware": "Software",
+    "monthly": "Maandoverzicht",
+    "colMonth": "Maand",
+    "colInvoices": "Facturen",
+    "colInvoiced": "Gefactureerd",
+    "colPaid": "Betaald",
+    "colOverdue": "Achterstallig",
+    "invoices": "Facturen",
+    "tabAll": "Alles",
+    "tabSent": "Verzonden",
+    "tabPaid": "Betaald",
+    "tabOverdue": "Achterstallig",
+    "tabDrafts": "Concepten",
+    "tabQuotes": "Offertes",
+    "statusDraft": "Concept",
+    "search": "Zoeken op klant of factuurnummer…",
+    "colCustomer": "Opdrachtgever",
+    "colNumber": "Aantal",
+    "colIssued": "Uitgegeven",
+    "colDue": "Vervaldatum",
+    "colStatus": "Status",
+    "colAmount": "Bedrag",
+    "clients": "Klanten",
+    "clientsCount": "In totaal 6 klanten",
+    "newClient": "Nieuwe klant",
+    "clientSearch": "Zoeken op klant, bedrijfsnummer, e-mail…",
+    "companyId": "Bedrijfsnummer{id}",
+    "clientInvoices": "Facturen →",
+    "clientNames": [
+      "Café Novus LLC",
+      "Green Atelier",
+      "Mill Lane Bakery LLC",
+      "Riverside Coffee",
+      "Oak & Grain Joinery"
+    ],
+    "clientCities": [
+      "San Francisco",
+      "Oakland",
+      "Austin",
+      "Denver",
+      "Portland",
+      "Seattle"
+    ],
+    "clientEmails": [
+      "billing@pixelstudio.com",
+      "hello@greenatelier.com",
+      "hi@holubatelier.com",
+      "invoices@coffeeandcode.com",
+      "accounts@milllanebakery.com",
+      "info@cafenovus.com"
+    ],
+    "expensesTitle": "Onkosten",
+    "expensesSub": "Houd je kosten bij voor de belasting",
+    "addExpense": "Uitgaven toevoegen",
+    "byEmail": "Onkosten via e-mail",
+    "byEmailText": "Stuur hier een bonnetje of een leveranciersfactuur door en de uitgave verschijnt in je lijst.",
+    "quickEntry": "Snel invoeren",
+    "quickEntryText": "Typ een zin uit de bon en wij vullen de velden voor je in.",
+    "quickTyped": "Gisteren was er een Adobe-abonnements{amount}",
+    "quickPlaceholder": "Gisteren was er een Adobe-abonnements{amount}…",
+    "recognize": "Herken",
+    "expensesTotal": "Totale uitgaven ({currency})",
+    "vat": "BTW",
+    "wework": "Coworking-werkplek, september",
+    "metaAds": "Instagram-campagne",
+    "adobe": "Creative Cloud-abonnement",
+    "date": "Datum",
+    "category": "Categorie",
+    "vendor": "Leverancier / naam",
+    "note": "Beschrijving (optioneel)",
+    "amount": "Bedrag",
+    "currency": "Valuta",
+    "vatDeductible": "Terugvorderbare btw",
+    "cancel": "Annuleren",
+    "save": "Opslaan",
+    "saving": "Bezig met opslaan…",
+    "recurringTitle": "Terugkerende facturen",
+    "recurringSub": "Facturen worden automatisch volgens schema gegenereerd",
+    "newTemplate": "Nieuw sjabloon",
+    "tplWeb": "Websitebeheer",
+    "tplHosting": "Hosting en onderhoud",
+    "tplLicense": "E-shop-licentie",
+    "monthlyFreq": "Maandelijks",
+    "quarterly": "Per kwartaal",
+    "yearly": "Jaarlijks",
+    "next": "volgende {date}",
+    "active": "Actief",
+    "paused": "Gepauzeerd",
+    "settings": "Instellingen",
+    "settingsSub": "Abonnement, factuurgegevens en automatisering",
+    "planSection": "Abonnementen en pakketten",
+    "planSectionText": "Je abonnement, abonnementsverlenging en facturen voor Fakturo.",
+    "planMonthly": "maandelijks abonnement",
+    "autoRenew": "Automatisch verlengen",
+    "autoRenewText": "Je volgende betaling is op {date}. Je kunt dit op elk moment uitschakelen.",
+    "remindersSection": "Herinneringen",
+    "remindersText": "Fakturo Stuur je klant een e-mail als een factuur bijna vervalt of al achterstallig is. Bepaal zelf wanneer en in welke toon.",
+    "tone": "Herinneringstoon",
+    "when": "Wanneer moet je herinneringen versturen?",
+    "afterDue": "na de vervaldatum",
+    "saveSettings": "Instellingen opslaan",
+    "saved": "Opgeslagen",
+    "importTitle": "Gegevens importeren",
+    "importSub": "Importeer je facturen en klanten vanuit een andere app of een spreadsheet.",
+    "reading": "Bestanden lezen…",
+    "dropHere": "Zet je exportbestanden hier neer",
+    "dropHint": "ZIP, ISDOC, ISDOCX of CSV · we zoeken wel uit wat erin zit",
+    "pickFiles": "Bestanden kiezen",
+    "foundInvoices": "42 facturen van ISDOC",
+    "foundDetail": "17 klanten · inclusief artikelen en btw",
+    "converting": "Bezig met importeren… {count} van 42",
+    "convert": "42 facturen importeren",
+    "converted": "42 facturen geïmporteerd · 17 nieuwe klanten",
+    "convertedNote": "Oude facturen worden gemarkeerd als betaald, zodat er geen herinneringen voor worden verstuurd.",
+    "whereFrom": "Waar kom je vandaan?",
+    "importSteps": [
+      "Facturen → Exporteren → ISDOC-formaat. Je krijgt een ZIP-bestand met alle facturen erin.",
+      "We maken de klanten rechtstreeks aan op basis van de facturen.",
+      "Upload de ZIP hier, je hoeft hem niet uit te pakken."
+    ]
+  },
+  "reminders": {
+    "tones": {
+      "pratelsky": {
+        "label": "Vriendelijk",
+        "description": "Vriendelijk, zoals tussen mensen die elkaar kennen."
+      },
+      "vecny": {
+        "label": "Zakelijk",
+        "description": "Kort en duidelijk, zonder overbodige informatie."
+      },
+      "formalni": {
+        "label": "Formeel",
+        "description": "Een formele toon voor bedrijven en instellingen."
+      }
+    },
+    "days": "{n, plural, one {# dag} other {# dagen}}",
+    "beforeDue": "{days} vóór de vervaldatum",
+    "afterDue": "{days} na de vervaldatum",
+    "labelBefore": "Herinnering vóór de vervaldatum",
+    "labelOrdinal": "Herinnerings{ordinal} — {level}",
+    "level1": "subtiel",
+    "level2": "duidelijker",
+    "level3": "bedrijf",
+    "invoiceRef": "factuur {number} van {sender}",
+    "greeting": "Goedendag,",
+    "greetingFormal": "Geachte heer, mevrouw,",
+    "subjectBefore": "Herinnering: factuurnummer {number} moet worden voldaan op {days}",
+    "subjectFirst": "Herinnering: factuurnummer {number} is {days} achterstallig",
+    "subjectNth": "{ordinal} voor herinneringen: factuurnummer {number} is {days} achterstallig",
+    "texts": {
+      "pratelsky": {
+        "before": "Een korte herinnering: {f} vervalt over {d}. Alvast bedankt!",
+        "o1": "Even een seintje: {f} is al {d} over de vervaldatum. Misschien is de e-mail gewoon ondergesneeuwd. Is de betaling al onderweg? Dan bedanken we u en kunt u dit bericht negeren.",
+        "o2": "We nemen nogmaals contact op: {f} is nog niet betaald en inmiddels {d} over de vervaldatum. We zouden het fijn vinden als u deze in de komende dagen voldoet.",
+        "o3": "We schrijven u omdat {f} inmiddels {d} over de vervaldatum is en we de betaling nog niet hebben ontvangen. Wilt u deze binnen 5 werkdagen voldoen? Klopt er iets niet, beantwoord dan gewoon deze e-mail, dan lossen we het samen op."
+      },
+      "vecny": {
+        "before": "Wij herinneren u eraan dat {f} over {d} vervalt.",
+        "o1": "Wij wijzen u erop dat {f} al {d} over de vervaldatum is. Wij verzoeken u deze te voldoen.",
+        "o2": "Wij wijzen u erop dat {f} nog niet is betaald en al {d} over de vervaldatum is. Wij verzoeken u deze in de komende dagen te voldoen.",
+        "o3": "Wij wijzen u erop dat {f} al {d} over de vervaldatum is en nog steeds niet is betaald. Wij verzoeken u het bedrag uiterlijk binnen 5 werkdagen na ontvangst van deze e-mail te voldoen. Heeft u al betaald, laat het ons dan weten."
+      },
+      "formalni": {
+        "before": "Hierbij herinneren wij u eraan dat {f} over {d} vervalt.",
+        "o1": "Hierbij delen wij u mee dat {f} al {d} over de vervaldatum is. Wij verzoeken u het verschuldigde bedrag te voldoen.",
+        "o2": "Wij delen u nogmaals mee dat {f} al {d} over de vervaldatum is en nog niet is voldaan. Wij verzoeken u het bedrag zonder verder uitstel te voldoen.",
+        "o3": "Wij delen u mee dat {f} al {d} over de vervaldatum is en ondanks eerdere herinneringen nog niet is voldaan. Wij verzoeken u het bedrag uiterlijk binnen 5 werkdagen na ontvangst van deze aanmaning te voldoen. Is de betaling inmiddels verzonden, dan kunt u dit bericht als niet verzonden beschouwen."
+      }
+    },
+    "preview": "Voorbeeld — {label}",
+    "escalates": "Elke herinnering na de vervaldatum wordt iets dringender, maar blijft beleefd.",
+    "toneGroup": "Herinneringstoon",
+    "emailBadge": "Herinnerings{ordinal}",
+    "emailInvoiceNumber": "Factuurnummer",
+    "emailDueDate": "Vervaldatum",
+    "emailAmount": "Te betalen bedrag",
+    "emailCta": "Factuur bekijken en betalen",
+    "emailCtaHint": "QR-betaling en bankgegevens"
+  },
+  "invoiceDetail": {
+    "autoReminders": "Automatische herinneringen",
+    "editInSettings": "Bewerk in Instellingen",
+    "remindersOff": "Je hebt de herinneringen uitgeschakeld.",
+    "due": "Vervaldatum",
+    "overdue": "Achterstallig",
+    "noClientEmail": "Op deze factuur staat geen e-mailadres van de klant, dus er worden geen herinneringen verstuurd.",
+    "rowSent": "Verzonden",
+    "rowPlanned": "Gepland",
+    "rowSkipped": "Niet verzonden"
+  },
+  "settings": {
+    "remindersWhen": "Wanneer moet je herinneringen versturen?",
+    "remindersAfterDue": "na de vervaldatum",
+    "remindersNote": "Er worden alleen herinneringen verstuurd voor facturen met de status ‘Verzonden’ waarvoor een e-mailadres van de klant is opgegeven. Zodra de factuur is betaald, stoppen de herinneringen.",
+    "saveSettings": "Instellingen opslaan",
+    "saved": "Opgeslagen",
+    "saveFailed": "Kon niet opslaan."
+  },
+  "featuresPage": {
+    "metaTitle": "Functies – Fakturo",
+    "metaDescription": "Alles wat je nodig hebt voor professionele facturering. Facturen binnen 30 seconden, koppeling van betalingen aan bankafschriften, terugkerende facturen en exportmogelijkheden voor je boekhouder.",
+    "kicker": "Functies",
+    "titleA": "Alles wat je nodig hebt om facturen te maken",
+    "titleB": "Niets extra’s",
+    "text": "Fakturo is zo ontworpen dat je binnen 30 seconden een factuur kunt maken — in plaats van 30 minuten.",
+    "cta": "Probeer het gratis →",
+    "groups": [
+      {
+        "title": "Facturen aanmaken",
+        "desc": "Een factuur in 30 seconden — zonder onnodig geklik.",
+        "items": [
+          "Automatisch aanvullen van klanten en artikelen uit je adresboek",
+          "Sjablonen voor facturen die je steeds weer verstuurt",
+          "BTW wordt automatisch berekend volgens de tarieven van jouw land",
+          "Facturen in meerdere valuta’s — EUR, USD, GBP, PLN en CZK",
+          "PDF om te downloaden of direct vanuit de app te versturen",
+          "QR-code voor betaling op de factuur, die door lokale banken kan worden gescand",
+          "Facturen in tien talen"
+        ]
+      },
+      {
+        "title": "Klanten en overzicht",
+        "desc": "Alles over een klant op één plek.",
+        "items": [
+          "Een centraal klantenbestand",
+          "De juiste labels voor bedrijfs- en btw-nummers voor elk land",
+          "Factuurgeschiedenis per klant",
+          "Land van de klant voor verlegging",
+          "Exporteren van klanten naar CSV"
+        ]
+      },
+      {
+        "title": "Betalingen bijhouden",
+        "desc": "Weet wat er betaald is en wat er nog openstaat — zonder spreadsheet.",
+        "items": [
+          "Betalingen koppelen aan geüploade bankafschriften (CSV)",
+          "Herinneringen — eerste, tweede, derde. Jij bepaalt de toon.",
+          "Een overzichtelijk dashboard — betaald, in behandeling, achterstallig",
+          "Een link naar de factuur die je klant kan openen en betalen",
+          "Facturen en onkosten kunnen je exporteren naar CSV, facturen ook als PDF"
+        ]
+      },
+      {
+        "title": "Voor je boekhouder",
+        "desc": "Lever je administratie in met één klik.",
+        "items": [
+          "Maandelijkse facturen als PDF",
+          "CSV-exporten van facturen, klanten en onkosten",
+          "Maandelijks inkomensoverzicht",
+          "Btw-geregistreerd of niet",
+          "Verleggingsregeling en vreemde valuta"
+        ]
+      },
+      {
+        "title": "Toegang via mobiel",
+        "desc": "Factureren waar je maar wilt — zelfs vanaf je telefoon.",
+        "items": [
+          "Een responsieve webapp, je hoeft niets te installeren",
+          "Maak binnen een minuut een factuur op je telefoon",
+          "Voeg het toe aan je startscherm, net als een app",
+          "Werkt op iOS en Android"
+        ]
+      }
+    ],
+    "ctaTitle": "Probeer het gratis",
+    "ctaText": "Meld je binnen een minuut aan, met 5 gratis facturen per maand."
+  },
+  "pricingPage": {
+    "metaTitle": "Prijzen – Fakturo",
+    "metaDescription": "Eenvoudige prijzen zonder verrassingen. Het Free-abonnement (5 facturen per maand), Start voor ‘CZK 99’ per maand, Pro voor ‘CZK 249’ per maand.",
+    "kicker": "Prijzen",
+    "titleA": "Eenvoudige prijsstelling",
+    "titleB": "Geen verrassingen",
+    "text": "Betaal maandelijks, op elk moment opzegbaar. Geen vast contract. Gratis beginnen.",
+    "faqKicker": "Veelgestelde vragen",
+    "faqTitle": "Veelgestelde vragen",
+    "faq": [
+      {
+        "q": "Kan ik op elk moment opzeggen?",
+        "a": "Ja, zonder opzegtermijn. Schakel automatische verlenging uit in Instellingen en je abonnement loopt tot het einde van de betaalde periode. Daarna ga je over naar de gratis versie en behoud je je facturen en gegevens."
+      },
+      {
+        "q": "Ik heb een kortingscode. Waar kan ik die gebruiken?",
+        "a": "Bij het afrekenen, wanneer je een maandelijks abonnement op Start of Pro bestelt, in het veld voor de kortingscode."
+      },
+      {
+        "q": "Accepteer je creditcards?",
+        "a": "Je betaalt met je kaart via de beveiligde betaalpagina van Stripe."
+      },
+      {
+        "q": "Kan ik op elk moment van abonnement wisselen?",
+        "a": "Ja, je kunt op elk moment upgraden of downgraden via Instellingen."
+      },
+      {
+        "q": "Wat als mijn facturen op Free opraken?",
+        "a": "Het Free-abonnement omvat 5 facturen per maand en maximaal 5 klanten. Het factuurlimiet wordt de volgende maand weer op nul gezet, of je kunt overstappen naar Start voor een onbeperkt aantal facturen."
+      },
+      {
+        "q": "Zijn mijn facturen veilig?",
+        "a": "Gegevens worden tijdens de overdracht versleuteld (TLS), de gegevens van elke gebruiker worden apart bewaard in de database en de database staat in de EU (Frankfurt)."
+      }
+    ],
+    "ctaTitle": "Begin vandaag nog",
+    "ctaText": "5 facturen per maand gratis. Je kunt op elk moment opzeggen.",
+    "cta": "Probeer het gratis →"
+  },
+  "recurringPage": {
+    "metaTitle": "Terugkerende facturen – Fakturo",
+    "metaDescription": "Maak één keer een factuur aan. Verstuur die elke maand automatisch. Ideaal voor vaste opdrachten, abonnementen en terugkerend werk.",
+    "badge": "Onderdeel van het Pro-abonnement",
+    "titleA": "Maak één keer een factuur aan",
+    "titleB": "Stuur het elke maand automatisch",
+    "text": "Ideaal voor vaste opdrachten, abonnementen en terugkerend werk. Stel het een keer in, en houd je daarna bezig met je werk — niet met het papierwerk.",
+    "cta": "Probeer het gratis →",
+    "whoKicker": "Voor wie is het bedoeld?",
+    "whoTitle": "Voor wie is dit het meest geschikt?",
+    "who": [
+      {
+        "label": "Ontwikkelaars",
+        "desc": "Maandelijkse vaste vergoedingen en onderhoud"
+      },
+      {
+        "label": "Ontwerpers",
+        "desc": "Terugkerende projecten en merkcontracten"
+      },
+      {
+        "label": "Tekstschrijvers",
+        "desc": "Regelmatig werk aan de inhoud"
+      },
+      {
+        "label": "Fotografen",
+        "desc": "Jaarcontracten en abonnementen"
+      }
+    ],
+    "howKicker": "Hoe het werkt",
+    "howTitle": "Drie stappen en je hebt er geen zorgen meer over",
+    "step": "Stap{n}",
+    "steps": [
+      {
+        "title": "Een factuursjabloon instellen",
+        "text": "Kies een klant, vul de artikelen in en stel het bedrag in. Maar één keer."
+      },
+      {
+        "title": "Kies hoe vaak en wanneer",
+        "text": "Maandelijks, per kwartaal of per jaar. De factuur wordt precies op de dag verstuurd die je kiest."
+      },
+      {
+        "title": "Fakturo zorgt voor de rest",
+        "text": "De factuur is aangemaakt, naar je klant gestuurd en wacht op betaling. Je hoeft alleen maar het overzicht te bekijken."
+      }
+    ],
+    "canKicker": "Wat het doet",
+    "canTitle": "Terugkerende facturen in Fakturo",
+    "capabilities": [
+      "Maandelijks, driemaandelijks of jaarlijks herhalen",
+      "Facturen worden automatisch per e-mail verstuurd",
+      "Afstemming van betalingen met bankafschriften",
+      "Herinneringen als een factuur nog niet is betaald",
+      "EUR, USD, GBP, PLN en CZK",
+      "EU-facturen met verlegging",
+      "Op elk moment pauzeren of annuleren met één klik"
+    ],
+    "example": "Voorbeeld",
+    "exampleTitle": "Maandelijks vast bedrag · Pixel Studio",
+    "exampleTerms": "{amount} · op de 28e van elke maand",
+    "exampleDates": [
+      "28 april 2026",
+      "28 maart 2026",
+      "28 mei 2026"
+    ],
+    "paid": "Betaald",
+    "scheduled": "Gepland",
+    "ctaTitle": "Stel het vandaag nog in",
+    "ctaText": "5 facturen per maand gratis. Je vindt terugkerende facturen in het app-menu."
+  },
+  "aboutPage": {
+    "metaTitle": "Over – Fakturo",
+    "metaDescription": "Fakturo is een moderne factureringstool voor freelancers. We maken facturering voor mensen die echt werk doen.",
+    "kicker": "Over",
+    "title": "Zo zou factureren er in 2026 uit moeten zien",
+    "textA": "Fakturo is ontstaan uit frustratie. Bestaande factureringstools zijn te ingewikkeld, te duur of te lelijk. Wij geloven dat het beter kan.",
+    "textB": "We zijn begonnen in Tsjechië en bouwen nu voor freelancers, eenmanszaken en kleine bedrijven in heel Europa en de VS — mensen die zo min mogelijk tijd willen besteden aan papierwerk en zo veel mogelijk aan werk dat ze leuk vinden.",
+    "valuesKicker": "Onze waarden",
+    "valuesTitle": "Vier principes die we hanteren",
+    "principles": [
+      {
+        "title": "Snelheid boven alles",
+        "text": "Elke extra seconde die je in de app doorbrengt, is een seconde die je niet aan je echte werk kunt besteden. Daarom streven we ernaar om een factuur binnen 30 seconden te maken."
+      },
+      {
+        "title": "Minder is meer",
+        "text": "We voegen geen functies toe alleen maar om iets te laten zien. We voegen ze toe omdat ze echte problemen voor echte mensen oplossen."
+      },
+      {
+        "title": "Lokale regels",
+        "text": "BTW-tarieven, bedrijfsnummers en de vermeldingen die op je facturen moeten staan — bepaald door je land, niet ergens anders vandaan gekopieerd."
+      },
+      {
+        "title": "Jouw gegevens zijn van jou",
+        "text": "Geen vendor lock-in. Exporteer op elk moment, in open bestandsformaten. Je hebt altijd de controle over je gegevens."
+      }
+    ],
+    "contactTitle": "Wil je contact opnemen?",
+    "contactText": "Heb je een idee, feedback of wil je met ons samenwerken? We horen graag van je.",
+    "contactCta": "Schrijf ons →"
+  },
+  "contactPage": {
+    "metaTitle": "Contact – Fakturo",
+    "metaDescription": "Schrijf ons gerust. We beantwoorden graag je vragen, feedback of technische problemen.",
+    "kicker": "Contact",
+    "title": "Neem contact op",
+    "text": "Heb je een vraag, feedback of ben je ergens tegenaan gelopen? We nemen zo snel mogelijk contact met je op.",
+    "email": "E-mail",
+    "responseTime": "Gebruikelijke reactie",
+    "responseTimeValue": "Binnen 24 uur op werkdagen.",
+    "seat": "Gevestigd in",
+    "seatValue": "Tsjechië",
+    "name": "Naam",
+    "namePlaceholder": "Je naam",
+    "emailPlaceholder": "you@email.com",
+    "subject": "Onderwerp",
+    "subjectPick": "Kies een onderwerp…",
+    "subjectProduct": "Vraag over het product",
+    "subjectSupport": "Technische ondersteuning",
+    "subjectBilling": "Facturering en betaling",
+    "subjectPartnership": "Samenwerking",
+    "subjectOther": "Overig",
+    "message": "Bericht",
+    "messagePlaceholder": "Schrijf ons maar wat je wilt…",
+    "consent": "Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens het <link>privacybeleid</link>.",
+    "sending": "Bezig met verzenden…",
+    "send": "Bericht versturen →",
+    "sendFailed": "Je bericht kon niet worden verzonden. Probeer het nog eens.",
+    "sentTitle": "Bericht verzonden",
+    "sentText": "We reageren zo snel mogelijk op <strong>{email}</strong>. Meestal binnen 24 uur."
+  },
+  "api": {
+    "invalidData": "Ongeldige gegevens.",
+    "contactTooMany": "Te veel berichten, probeer het straks nog eens.",
+    "contactMissing": "Vul alle velden in.",
+    "contactTooLong": "De tekst is te lang.",
+    "contactFailed": "Je bericht kon niet worden verzonden",
+    "tooManyRequests": "Te veel verzoeken, probeer het straks nog eens.",
+    "tooManyDownloads": "Te veel downloads, probeer het straks nog eens.",
+    "badRequest": "Ongeldig verzoek",
+    "invoiceIncomplete": "De leverancier, klant of factuurregels ontbreken",
+    "tooManyItems": "Te veel items",
+    "pdfFailed": "De PDF kon niet worden gegenereerd",
+    "emailMissing": "E-mail ontbreekt",
+    "sendFailed": "De factuur kon niet worden verzonden",
+    "recurringMailFailedTitle": "Een factuur kon niet via e-mail worden verstuurd",
+    "recurringMailFailed": "Er is een terugkerend factuurnummer {number} ({client}) aangemaakt, maar het versturen via e-mail is mislukt. Stuur het alsjeblieft handmatig.",
+    "userCreateFailed": "Je account kon niet worden aangemaakt.",
+    "limitReached": "Je hebt de limiet van {limit} facturen per maand bereikt (het Free-abonnement). Upgrade naar Start of Pro.",
+    "quotesPaid": "Offertes zitten in de abonnementen Start en Pro.",
+    "foreignCurrencyPaid": "Factureren in een vreemde valuta is inbegrepen bij de abonnementen Start en Pro.",
+    "duplicateNumber": "Dit factuurnummer gebruik je al.",
+    "saveFailed": "De factuur kon niet worden opgeslagen.",
+    "invalidCompanyId": "Ongeldig bedrijfs-ID",
+    "missingInvoiceIds": "Factuurnummers ontbreken",
+    "missingFile": "Bestand ontbreekt",
+    "noTransactions": "Er konden geen transacties worden gelezen. Controleer het bestandsformaat.",
+    "expensesPaid": "Het bijhouden van uitgaven zit in de abonnementen Start en Pro.",
+    "inboxCreateFailed": "Het adres kon niet worden aangemaakt",
+    "inboxChangeFailed": "Het adres kon niet worden gewijzigd",
+    "emptyText": "De tekst is leeg",
+    "parseFailed": "De tekst kon niet worden verwerkt",
+    "receiptFormats": "Ondersteunde formaten: JPG, PNG, WEBP, HEIC, PDF",
+    "receiptTooLarge": "Een bon mag maximaal 8 MB groot zijn",
+    "receiptUploadFailed": "Het bonnetje kon niet worden geüpload",
+    "invalidReceipt": "Ongeldig ontvangstbewijs",
+    "invalidVendor": "Ongeldige leverancier",
+    "invalidDescription": "Ongeldige beschrijving",
+    "invalidAmount": "Ongeldig bedrag",
+    "invalidCurrency": "Ongeldige valuta",
+    "invalidCategory": "Ongeldige categorie",
+    "invalidDate": "Ongeldige datum",
+    "nothingToChange": "Niets te veranderen",
+    "expenseNotFound": "Uitgave niet gevonden",
+    "unknownExport": "Onbekend exporttype",
+    "pohodaPro": "De XML-export van Pohoda maakt deel uit van het Pro-abonnement.",
+    "attachFile": "Voeg minstens één bestand toe",
+    "filesTooLarge": "De bestanden zijn samen meer dan 4 MB groot — stuur ze alsjeblieft per e-mail naar support@fakturo.online",
+    "fileUploadFailed": "Het bestand kon niet worden geüpload",
+    "importMissing": "Geen gegevens om te importeren",
+    "unknownImport": "Onbekend importtype",
+    "importFailed": "De import kon niet worden opgeslagen",
+    "templatesPro": "Itemsjablonen zitten in het ’Pro’-abonnement.",
+    "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+    "logoFormats": "Ondersteunde formaten: PNG, JPG, SVG, WEBP",
+    "logoTooLarge": "Een logo mag maximaal 2 MB groot zijn",
+    "logoUploadFailed": "Het logo kon niet worden geüpload",
+    "recurringPro": "Terugkerende facturen zitten in het Pro-abonnement.",
+    "profilesPro": "Meerdere afzenderprofielen zitten in het Pro-abonnement.",
+    "remindersPro": "Automatische herinneringen zitten in het Pro-abonnement.",
+    "noSubscription": "Je hebt geen actief abonnement.",
+    "subscriptionChangeFailed": "Het abonnement kon niet worden gewijzigd.",
+    "supportMissing": "Het onderwerp of bericht ontbreekt",
+    "vatDefault": "Standaardtarief",
+    "vatBooks": "Voor boeken geldt een btw-tarief van 0%.",
+    "vatReduced": "Voor accommodatie, catering en bepaalde basisdiensten geldt het verlaagde tarief van 12%.",
+    "vatStandard": "Het standaardtarief van 21% voor diensten, IT, advies en de meeste goederen.",
+    "vatError": "Fout bij evaluatie",
+    "clientLimit": "Het Free-abonnement is beperkt tot ‘{limit}’-klanten. Upgrade naar Start of Pro.",
+    "tooManyFiles": "Je kunt maximaal {max}-bestanden tegelijk versturen",
+    "tooManyRecords": "Je kunt maximaal {max} records tegelijk versturen",
+    "csvInvoices": [
+      "Aantal",
+      "Type",
+      "Status",
+      "Publicatiedatum",
+      "Datum van levering",
+      "Vervaldatum",
+      "Opdrachtgever",
+      "ID van het klantbedrijf",
+      "BTW-nummer van de klant",
+      "E-mail van de klant",
+      "Valuta",
+      "Net",
+      "BTW",
+      "Totaal",
+      "Betalingsreferentie"
+    ],
+    "csvClients": [
+      "Naam",
+      "Bedrijfs-ID",
+      "BTW-nummer",
+      "E-mail",
+      "Telefoon",
+      "Adres",
+      "Stad",
+      "Postcode",
+      "Land"
+    ],
+    "csvExpenses": [
+      "Datum",
+      "Leverancier",
+      "Beschrijving",
+      "Categorie",
+      "Bedrag",
+      "Valuta",
+      "Terugvorderbare btw"
+    ],
+    "yes": "ja",
+    "no": "nee"
+  },
+  "invoiceDoc": {
+    "titles": {
+      "faktura": "Fiscale factuur",
+      "zalohova": "Aanbetalingsfactuur",
+      "opravny": "Creditnota",
+      "nabidka": "Offerte"
+    },
+    "titlesNonPayer": {
+      "faktura": "Factuur",
+      "opravny": "Creditnota"
+    },
+    "payment": {
+      "bank_transfer": "Bankoverschrijving",
+      "cash": "Contant geld",
+      "card": "Kaart"
+    },
+    "vat": "BTW",
+    "vatRow": "{vat} ({rate}%)",
+    "vatBase": "{vat} basis",
+    "recapRate": "{vat} tarief",
+    "recapBase": "Net",
+    "recapVat": "{vat} bedrag",
+    "recapTotal": "Totaal",
+    "bankAccount": "Bankrekening",
+    "reference": "Betalingsreferentie",
+    "paymentMethod": "Betaalmethode",
+    "amountDue": "Te betalen bedrag",
+    "qr": "Betalen via QR-code",
+    "paymentTerms": "De vervaldatum wordt hierboven weergegeven. De betaling wordt geacht te zijn voldaan op de dag waarop het bedrag op de rekening van de leverancier is bijgeschreven.",
+    "vatExempt": "De leverancier is niet btw-geregistreerd.",
+    "reverseCharge": "Verlegging van de btw-aansprakelijkheid: de btw dient door de klant te worden afgedragen.",
+    "numberPrefix": "Nr. {number}",
+    "issued": "Publicatiedatum",
+    "supplyDate": "Datum van levering",
+    "due": "Vervaldatum",
+    "supplier": "Van",
+    "customer": "Factureren aan",
+    "companyId": "Bedrijfs-ID",
+    "vatId": "BTW-nummer",
+    "colDescription": "Beschrijving",
+    "colQty": "Aantal",
+    "colUnit": "Eenheid",
+    "colPrice": "Eenheidsprijs",
+    "notes": "Opmerkingen",
+    "thanks": "Hartelijk dank voor uw vertrouwen",
+    "footerNumber": "Factuurnummer{number}",
+    "footerIssued": "Uitgegeven met Fakturo · {date}",
+    "fileName": "invoice-{number}",
+    "emailSubject": "Factuur {number} van {sender}",
+    "emailTitle": "Factuurnummer{number}",
+    "emailGreeting": "Goedendag,",
+    "emailIntro": "Bijgevoegd vindt u de factuur van {sender}.",
+    "emailIntroRecurring": "Bijgevoegd vindt u de periodieke factuur van {sender}.",
+    "emailInvoiceNumber": "Factuurnummer",
+    "emailDueDate": "Vervaldatum",
+    "emailCta": "Factuur bekijken en betalen",
+    "emailCtaHint": "Betalingsgegevens",
+    "emailAttached": "De factuur is als PDF bijgevoegd.",
+    "pageTitle": "Factuur – Fakturo",
+    "downloadPdf": "PDF downloaden",
+    "howToPay": "Hoe kunt u betalen?",
+    "scanInApp": "Scan het in uw bankapp",
+    "accountNumber": "Rekeningnummer",
+    "amount": "Bedrag",
+    "validUntil": "Geldig tot",
+    "colItem": "Item",
+    "colQtyFull": "Aantal",
+    "colAmount": "Prijs",
+    "baseRow": "Netto op {rate}%",
+    "issuedVia": "Uitgebracht met",
+    "copy": "Tekst",
+    "copied": "Gekopieerd",
+    "status": {
+      "draft": "Concept",
+      "sent": "In afwachting van betaling",
+      "paid": "Betaald",
+      "overdue": "Achterstallig",
+      "cancelled": "Geannuleerd"
+    }
+  },
+  "invoiceForm": {
+    "vat": "BTW",
+    "titleNew": "Nieuwe factuur",
+    "titleEdit": "Factuur{number}",
+    "subtitle": "Vul hieronder de gegevens in",
+    "copy": "Duplicaat",
+    "pdf": "PDF",
+    "json": "JSON",
+    "clientLink": "Link naar de klant",
+    "linkCopied": "Link gekopieerd",
+    "copyLinkPrompt": "Kopieer de factuurlink:",
+    "email": "E-mail",
+    "convert": "Omzetten naar factuur",
+    "saveDraft": "Concept opslaan",
+    "send": "Verzenden",
+    "saveAndSend": "Opslaan en verzenden",
+    "docType": "Documenttype",
+    "types": {
+      "faktura": "Factuur",
+      "zalohova": "Aanbetalingsfactuur",
+      "nabidka": "Offerte",
+      "opravny": "Creditnota"
+    },
+    "paidSuffix": "{label} (Start)",
+    "invoiceNumber": "Factuurnummer",
+    "currency": "Valuta",
+    "issueDate": "Publicatiedatum",
+    "dueDate": "Vervaldatum",
+    "supplyDate": "Datum van levering",
+    "reference": "Betalingsreferentie",
+    "paymentMethod": "Betaalmethode",
+    "payment": {
+      "bank_transfer": "Bankoverschrijving",
+      "cash": "Contant geld",
+      "card": "Kaart"
+    },
+    "language": "Taal van de factuur",
+    "languageDefault": "Uit de instellingen ({language})",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "inDays": "{n} dagen",
+    "sameAsIssue": "Hetzelfde als de factuurdatum",
+    "supplier": "Van",
+    "customer": "Factureren aan",
+    "loadProfile": "Profiel laden…",
+    "myDetails": "Mijn gegevens…",
+    "name": "Naam / bedrijf",
+    "address": "Adres",
+    "city": "Stad",
+    "zip": "Postcode",
+    "country": "Land",
+    "companyId": "Bedrijfs-ID",
+    "vatId": "BTW-nummer",
+    "aresLookup": "Invullen vanuit ARES",
+    "aresLoading": "Zoeken…",
+    "aresNotFound": "Bedrijf niet gevonden",
+    "registry": "Bedrijfsregistratie",
+    "registryPlaceholder": "bijv. geregistreerd in Engeland en Wales, nr. 01234567",
+    "iban": "Rekeningnummer / IBAN",
+    "ibanPlaceholder": "DE89 3704 0044 0532 0130 00",
+    "senderEmail": "E-mail",
+    "phone": "Telefoon",
+    "web": "Website",
+    "webPlaceholder": "www.company.com",
+    "clientEmail": "E-mail van de klant",
+    "items": "Items",
+    "vatPayer": "{vat} geregistreerd",
+    "vatAllAria": "{vat} tarief voor alle items",
+    "vatOption": "{vat} {rate}%",
+    "rateOption": "{rate}",
+    "noVat": "Geen belasting — in de VS geldt meestal geen omzetbelasting op diensten",
+    "colDescription": "Beschrijving",
+    "colQty": "Aantal",
+    "colUnit": "Eenheid",
+    "colPrice": "Eenheidsprijs",
+    "itemPlaceholder": "Beschrijving van het item",
+    "unitLabel": "Eenheid",
+    "priceLabel": "Eenheidsprijs",
+    "priceAria": "Prijs per stuk",
+    "itemVatAria": "{vat} prijs voor dit item",
+    "removeItem": "Item verwijderen {n}",
+    "vatSuggested": "{vat} automatisch voorgesteld: {reason}",
+    "addItem": "Item toevoegen",
+    "defaultUnit": "stuks",
+    "notes": "Opmerkingen",
+    "notesPlaceholder": "Betalingsvoorwaarden, bankgegevens, een bedankje…",
+    "reverseCharge": "Verleggingsregeling",
+    "reverseChargeHint": "Op de factuur staat: {note}",
+    "summary": "Samenvatting",
+    "vatBase": "{vat} basis",
+    "vatRow": "{vat} ({rate}%)",
+    "total": "Totaal",
+    "approxHome": "≈ in {currency} (CNB-koers {rate})",
+    "qr": "Betalen via QR-code",
+    "qrHint": "Scan de code in je bankapp",
+    "sendTitle": "Factuur per e-mail versturen",
+    "sent": "Factuur verzonden",
+    "sentTo": "E-mail verzonden naar {email}",
+    "sendIntro": "De factuur wordt als PDF-bijlage verstuurd.",
+    "recipient": "E-mailadres van de ontvanger",
+    "recipientPlaceholder": "client@company.com",
+    "resendTestMode": "Het versturen van e-mails zit nog in de testfase en kan alleen naar het adres van de accounteigenaar. Het domein moet worden geverifieerd in Resend.",
+    "sendFailed": "Het verzenden is mislukt. Probeer het nog eens.",
+    "duplicateNumber": "Dit factuurnummer wordt al gebruikt. Probeer het nog eens.",
+    "saveFailed": "De factuur kon niet worden opgeslagen. Probeer het nog eens."
+  },
+  "recurringForm": {
+    "title": "Nieuwe terugkerende factuur",
+    "noProfile": "Je hebt nog geen afzenderprofiel — maak er een aan in Instellingen, zodat je gegevens op de factuur komen te staan.",
+    "templateName": "Naam van het sjabloon",
+    "templatePlaceholder": "bijv. Maandelijkse ondersteuning",
+    "defaultName": "Factuur voor {client}",
+    "email": "E-mail",
+    "recurrence": "Herhalingen",
+    "recurrences": {
+      "weekly": "Wekelijks",
+      "monthly": "Maandelijks",
+      "quarterly": "Per kwartaal",
+      "yearly": "Jaarlijks"
+    },
+    "firstIssue": "Eerste uitgave",
+    "firstNextMonth": "De 1e van volgende maand",
+    "dueDays": "Betalingstermijnen (dagen)",
+    "noVat": "Geen {vat}",
+    "pricePlaceholder": "Prijs",
+    "total": "Totaal per factuur:",
+    "note": "Opmerking (optioneel)",
+    "create": "Sjabloon maken",
+    "errNoProfile": "Maak eerst een afzenderprofiel aan in Instellingen.",
+    "errNoClient": "Vul de klantgegevens in.",
+    "errNoItems": "Voeg minstens één item toe.",
+    "errSave": "Kon niet opslaan."
+  },
+  "taxEstimate": {
+    "title": "Belastingraming",
+    "subtitle": "Een indicatieve berekening van belastingen en premies voor {year}",
+    "subtitleFree": "Ongeveer hoeveel je aan belasting en premies gaat betalen",
+    "upsellTitle": "Schatting van belastingen en premies",
+    "upsellText": "Op basis van je facturen en uitgaven berekenen we je inkomstenbelasting en premies volgens de regels van jouw land. Onderdeel van de abonnementen Start en Pro.",
+    "disclaimer": "Dit is een schatting, geen belastingaangifte. Er wordt uitgegaan van een alleenstaande die dit als hoofdactiviteit heeft, zonder kinderen en zonder andere toeslagen. Neem voor jouw specifieke situatie contact op met een belastingadviseur.",
+    "rulesFor": "Regels: {country}, {year}",
+    "olderRules": "We hebben de tarieven voor {year} nog niet, dus gebruiken we de tarieven voor {rulesYear}.",
+    "inputs": "Invoer",
+    "actual": "Tot nu toe",
+    "projection": "Prognose voor het hele jaar",
+    "income": "Inkomsten van het jaar (excl. btw)",
+    "incomeHint": "De betaalde facturen voor {year} ({count}) komen tot nu toe uit op {paid}. {pending} is nog in afwachting van betaling en wordt niet meegeteld.",
+    "expenses": "Uitgaven van het jaar",
+    "expensesHint": "De geregistreerde uitgaven voor {year} ({count}) bedragen tot nu toe {amount}.",
+    "expensesIgnored": "In dit stelsel wordt de belasting berekend op basis van de omzet, dus er wordt geen rekening gehouden met de werkelijke kosten.",
+    "skippedForeign": "Items in een andere valuta dan {currency} zijn niet meegeteld (in totaal {count}).",
+    "resultLabel": "Geschatte belasting en premies",
+    "perIncome": "over {share}% van het inkomen",
+    "setAside": "Reken op zo’n {amount} per maand",
+    "profit": "Winst / belastbare grondslag",
+    "total": "Totaal voor het jaar",
+    "sources": "Bronnen",
+    "lines": {
+      "incomeTax": "Inkomstenbelasting",
+      "selfEmployment": "Belasting voor zelfstandigen (Sociale Zekerheid en Medicare)",
+      "nationalInsurance": "Sociale verzekering (klasse 4)",
+      "usc": "USC (Universal Social Charge)",
+      "prsi": "PRSI (klasse S)",
+      "social": "Sociale verzekering",
+      "health": "Ziektekostenverzekering",
+      "care": "Verzekering voor langdurige zorg",
+      "solidarity": "Solidariteitstoeslag",
+      "pension": "Pensioenverzekering",
+      "otherSocial": "Ongevallenverzekering en Selbständigenvorsorge",
+      "substituteTax": "Vervangende belasting (imposta sostitutiva)"
+    },
+    "options": {
+      "SK": {
+        "expenses": {
+          "label": "Onkosten",
+          "values": {
+            "real": "Werkelijke uitgaven",
+            "flat": "Forfaitaire onkosten 60% (max. €20,000)"
+          }
+        }
+      },
+      "PL": {
+        "form": {
+          "label": "Belasting",
+          "values": {
+            "scale": "Belastingtarieven (12 / 32%)",
+            "linear": "Vaste belasting van 19%",
+            "lumpSum": "Forfaitair tarief 12% (IT-diensten)"
+          }
+        }
+      },
+      "FR": {
+        "activity": {
+          "label": "Activiteit",
+          "values": {
+            "bnc": "Vrij beroep (BNC)",
+            "services": "Diensten (BIC)",
+            "goods": "Goederen verkopen"
+          }
+        },
+        "mode": {
+          "label": "Inkomstenbelasting",
+          "values": {
+            "scale": "Progressieve schaal",
+            "liberatory": "Vrijstellende betaling"
+          }
+        }
+      },
+      "IT": {
+        "activity": {
+          "label": "Activiteit",
+          "values": {
+            "professional": "Beroepen (coëfficiënt 78%)",
+            "services": "Overige diensten (coëfficiënt 67%)",
+            "commerce": "Handel (coëfficiënt 40%)"
+          }
+        },
+        "startup": {
+          "label": "Nieuwe klant",
+          "values": {
+            "no": "Nee, tarief van 15%",
+            "yes": "Eerste 5 jaar, tarief van 5%"
+          }
+        }
+      }
+    },
+    "notes": {
+      "usState": "Inkomstenbelasting van de staat en de gemeente is niet inbegrepen — die verschilt per staat (van 0 tot ongeveer 13%).",
+      "usQbi": "Inclusief de 20%-aftrek voor bedrijfsinkomsten (QBI); boven de $197,300 aan belastbaar inkomen wordt deze niet meegerekend vanwege de limieten voor dienstverlenende bedrijven.",
+      "usEstimated": "De belasting wordt betaald in de vorm van driemaandelijkse voorlopige afdrachten.",
+      "gbScotland": "In Schotland gelden verschillende inkomstenbelastingtarieven.",
+      "gbPayments": "Belasting wordt betaald via zelfaangifte, meestal in twee termijnen.",
+      "iePreliminary": "Voor de PRSI wordt het gemiddelde tarief voor 2026 gebruikt (4,2% tot en met september, 4,35% vanaf oktober). De belasting wordt als voorlopige belasting betaald.",
+      "skSocialFirstYear": "Sociale verzekeringen hoef je het eerste jaar dat je ondernemt niet te betalen, en daarna pas als je boven een wettelijke inkomensdrempel komt — in deze schatting wordt ervan uitgegaan dat je ze wel betaalt.",
+      "skAdvances": "Het tarief van 15% geldt voor zelfstandigen met een inkomen tot €100,000; daarboven is het tarief progressief, van 19 tot 35%.",
+      "dePension": "De meeste freelancers hoeven geen premie te betalen voor het staatspensioen (uitzonderingen zijn onder andere leraren en kunstenaars via de KSK).",
+      "deTrade": "Ondernemers (Gewerbetreibende) betalen ook bedrijfsbelasting (Gewerbesteuer) over winst boven de €24,500 — dit staat hier niet vermeld; vrije beroepen betalen deze belasting niet.",
+      "deChurch": "Exclusief kerkbelasting. Langdurige zorg tegen het tarief voor kinderlozen (4,2%), ziektekostenverzekering met de gemiddelde Zusatzbeitrag van 2,9%.",
+      "atSvsBase": "SVS stelt voorlopige bijdragen vast op basis van je inkomen van drie jaar geleden en rekent dit later af — de daadwerkelijke betalingen kunnen afwijken.",
+      "atNewcomer": "Nieuwe bedrijven hebben in de eerste jaren een lagere bijdragegrondslag.",
+      "plPreferential": "Maakt gebruik van standaard ZUS. Nieuwkomers krijgen 6 maanden startvoordeel en daarna 2 jaar lang een veel lagere, preferentiële ZUS-bijdrage.",
+      "plLinearHealth": "Bij de forfaitaire belasting is de ziektekostenverzekering gedeeltelijk aftrekbaar — dat is hier niet meegerekend, dus komt de belasting iets hoger uit.",
+      "frCfp": "Exclusief de opleidingsbijdrage (CFP, 0,1–0,3%) en de lokale CFE-belasting die je één keer per jaar betaalt.",
+      "frLiberatory": "De bevrijdende betaling is alleen beschikbaar als je huishoudinkomen onder een bepaalde drempel ligt.",
+      "frCeiling": "De omzet ligt boven de grens voor micro-ondernemingen — je gaat over naar het standaardregime en deze berekening geldt dan niet meer.",
+      "esRegional": "Het regionale deel van de IRPF verschilt per autonome gemeenschap; er wordt de algemene schaal gebruikt.",
+      "esFlatRate": "Nieuwe freelancers betalen het eerste jaar een vast bedrag van €80 per maand.",
+      "itInpsReduction": "Ondernemers en ambachtslieden die onder het forfettario-stelsel vallen, kunnen hun INPS-bijdragen met 35% verlagen.",
+      "itAdvances": "Belastingen en premies worden in juni en november in termijnen (acconti) betaald.",
+      "itCeiling": "Omzet boven de €85,000 — dan geldt het forfettario-stelsel niet meer en dit is slechts een schatting.",
+      "ptFirstYear": "In de eerste 12 maanden dat je actief bent, hoef je geen sociale premies te betalen.",
+      "ptSolidarity": "Gebruikt de coëfficiënt 0,75 voor de vermelde professionele diensten, zonder de minimumvergoeding voor levensonderhoud of andere aftrekposten.",
+      "nlHours": "Bij de zelfstandigenaftrek wordt ervan uitgegaan dat je aan het uurencriterium voldoet (1.225 uur per jaar).",
+      "nlStartersaftrek": "Startende ondernemers krijgen ook de startersaftrek — die staat hier niet vermeld."
+    },
+    "cz": {
+      "actualLabel": "Werkelijke uitgaven",
+      "flatExpLabel": "{pct}% voor forfaitaire onkosten",
+      "flatTaxLabel": "Vlakke belasting ({band} per schijf)",
+      "disclaimer": "Dit is een schatting, geen belastingaangifte. Er wordt vanuit gegaan dat dit je hoofdactiviteit is en het omvat de basiskorting voor belastingplichtigen, zonder andere kortingen of aftrekposten. Neem voor je specifieke situatie contact op met een accountant.",
+      "lowest": "Laagste geschatte belasting en premies",
+      "share": "over {share}% van het inkomen",
+      "setAside": "Reken op zo’n <b>{amount}</b> per maand",
+      "income": "Inkomsten van het jaar (excl. btw)",
+      "incomeHint": "De betaalde facturen voor {year} ({count}) komen tot nu toe uit op {paid}. {pending} is nog in afwachting van betaling en wordt niet meegeteld.",
+      "expenses": "Werkelijke uitgaven voor het jaar",
+      "expensesHint": "De geregistreerde uitgaven voor {year} ({count}) bedragen tot nu toe {amount}.",
+      "flatExpenses": "Vaste onkostenvergoeding",
+      "vatPayer": "Ik ben btw-geregistreerd",
+      "skippedForeign": "Items in vreemde valuta zijn niet meegeteld (in totaal {count}); de schatting is alleen gebaseerd op CZK.",
+      "colActual": "Werkelijke uitgaven",
+      "colFlat": "Vaste tarief{pct}%",
+      "colFlatTax": "Vlakke belasting",
+      "rowExpenses": "Onkosten",
+      "rowProfit": "Winst",
+      "rowIncomeTax": "Inkomstenbelasting",
+      "rowSocial": "Sociale verzekering",
+      "rowHealth": "Ziektekostenverzekering",
+      "rowTotal": "Totaal voor het jaar",
+      "notEligible": "n.v.t.",
+      "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
+      "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Premies worden berekend over de helft van de winst: sociale premies 29,2% (minimaal {socialMin} per maand), zorgpremie 13,5% (minimaal {healthMin} per maand).",
+      "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
+      "flatOptions": {
+        "30": "30% (huurinkomsten)",
+        "40": "40% (vrije beroepen, auteursrechten)",
+        "60": "60% (andere beroepen)",
+        "80": "80% (landbouw, ambachten)"
+      },
+      "reasons": {
+        "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
+        "band2": "Boven de CZK 1 miljoen geldt dat volgens het forfaitaire belastingstelsel het grootste deel van je inkomen onder het forfaitaire tarief van 80% of 60% moet vallen.",
+        "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Overzicht",
+    "planPro": "Pro abonnement · onbeperkt aantal facturen",
+    "planStart": "Start abonnement · onbeperkt aantal facturen",
+    "planFree": "{count, plural, one {# factuur deze maand · Free-abonnement} other {# facturen deze maand · Free-abonnement}}",
+    "overdueAlert": "{count, plural, one {# factuur is achterstallig} other {Er zijn # achterstallige facturen}}",
+    "show": "Bekijken →",
+    "showAll": "Alles bekijken →",
+    "totalIncome": "Totaal inkomen",
+    "paidCount": "{count, plural, one {# betaalde factuur} other {# betaalde facturen}}",
+    "pending": "In afwachting van betaling",
+    "overdue": "Achterstallig",
+    "upsellTitle": "Financiële overzichten en grafieken",
+    "upsellText": "Uitgaven, cashflow, marge en een aanpasbaar dashboard met widgets — onderdeel van de abonnementen Start en Pro.",
+    "recent": "Recente facturen",
+    "emptyTitle": "Nog geen facturen",
+    "emptyText": "Maak je eerste factuur",
+    "createInvoice": "Factuur aanmaken",
+    "importHint": "Kom je van een andere app? Importeer je gegevens",
+    "dueOn": "deadline{date}",
+    "done": "Klaar",
+    "editLayout": "Lay-out bewerken",
+    "colors": "Kleuren",
+    "addWidget": "Widget toevoegen",
+    "reset": "Reset",
+    "allAdded": "Alle widgets staan al op het dashboard.",
+    "removeWidget": "Widget verwijderen",
+    "income": "Inkomsten",
+    "expenses": "Onkosten",
+    "total": "totaal",
+    "noExpenses": "Geen onkosten",
+    "noInvoices": "Geen facturen",
+    "nothingOverdue": "Niets is achterstallig",
+    "noData": "Nog geen gegevens",
+    "nothingDueSoon": "Deze week niets te doen",
+    "daysOverdue": "{count, plural, one {# dag} other {# dagen}}",
+    "goal": "doel{amount}",
+    "notePlaceholder": "Schrijf even een notitie voor jezelf…",
+    "month": "Maand",
+    "invoicesCol": "Facturen",
+    "vatBase": "BTW-grondslag",
+    "vat": "BTW",
+    "invoiced": "Gefactureerd",
+    "paid": "Betaald",
+    "sum": "Totaal",
+    "quotes": [
+      "Elke dag een klein beetje doen, leidt tot grote resultaten.",
+      "Een factuur die op tijd wordt verstuurd, wordt ook op tijd betaald.",
+      "Het beste moment om te beginnen was gisteren. Het op één na beste moment is nu.",
+      "Opgeruimde boeken, opgeruimd hoofd.",
+      "Klanten onthouden hoe makkelijk het was om je te betalen."
+    ],
+    "mobileHint": "Sleep het handvat aan de rechterkant om de volgorde te wijzigen. Je bureaubladindeling blijft zoals hij is.",
+    "onDashboard": "Op het dashboard",
+    "emptyDashboard": "Het dashboard is leeg — voeg hieronder iets toe",
+    "addToDashboard": "Toevoegen aan het dashboard",
+    "removeNamed": "Verwijder {name}",
+    "colorNamed": "Kleur van {name}",
+    "moveNamed": "{name} verplaatsen, gebruik de pijltjes omhoog en omlaag",
+    "resetArmed": "Tik nog een keer — hiermee wordt ook de desktop gereset",
+    "resetLayout": "Terug naar de standaardindeling",
+    "widgets": {
+      "stat-revenue": {
+        "title": "Totaal inkomen",
+        "desc": "Totaal van betaalde facturen"
+      },
+      "stat-expenses": {
+        "title": "Totale uitgaven",
+        "desc": "Totaal van de geregistreerde uitgaven"
+      },
+      "stat-profit": {
+        "title": "Nettowinst",
+        "desc": "Inkomsten minus uitgaven"
+      },
+      "stat-vat": {
+        "title": "Te betalen btw",
+        "desc": "BTW van betaalde facturen"
+      },
+      "stat-pending": {
+        "title": "In afwachting van betaling",
+        "desc": "Verzonden en achterstallig"
+      },
+      "stat-clients": {
+        "title": "Klanten",
+        "desc": "Hoeveel klanten heb je in je bestand?"
+      },
+      "stat-avg-invoice": {
+        "title": "Gemiddelde factuur",
+        "desc": "Gemiddelde factuurwaarde"
+      },
+      "stat-margin": {
+        "title": "Winstmarge",
+        "desc": "Marge als percentage van de inkomsten"
+      },
+      "chart-revenue": {
+        "title": "Inkomsten versus uitgaven",
+        "desc": "Staafdiagram van de afgelopen maanden"
+      },
+      "chart-category": {
+        "title": "Uitgaven per categorie",
+        "desc": "Ringdiagram met uitgavencategorieën"
+      },
+      "chart-status": {
+        "title": "Factuurstatus",
+        "desc": "Uitsplitsing per status"
+      },
+      "chart-currency": {
+        "title": "Valuta’s",
+        "desc": "Facturen per valuta"
+      },
+      "chart-weekly": {
+        "title": "Wekelijks inkomen",
+        "desc": "De afgelopen 8 weken"
+      },
+      "list-overdue": {
+        "title": "Achterstallig",
+        "desc": "Facturen die nog moeten worden betaald"
+      },
+      "list-top-clients": {
+        "title": "Belangrijkste klanten",
+        "desc": "De 5 klanten met de hoogste omzet"
+      },
+      "list-recent": {
+        "title": "Recente facturen",
+        "desc": "5 nieuwste facturen"
+      },
+      "list-due-soon": {
+        "title": "Binnenkort te verwachten",
+        "desc": "Facturen moeten binnen 7 dagen worden betaald"
+      },
+      "widget-goal": {
+        "title": "Maandelijks doel",
+        "desc": "Stel een omzetdoel vast"
+      },
+      "widget-note": {
+        "title": "Opmerking",
+        "desc": "Een gratis notitie / takenlijst"
+      },
+      "widget-clock": {
+        "title": "Datum en tijd",
+        "desc": "Een decoratieve widget"
+      },
+      "widget-quote": {
+        "title": "Motivatie",
+        "desc": "Een quote voor een goedemorgen"
+      },
+      "table-monthly": {
+        "title": "Maandoverzicht",
+        "desc": "Factureren per maand"
+      }
+    }
+  },
+  "expenseCategories": {
+    "software": "Software",
+    "hardware": "Hardware",
+    "marketing": "Marketing",
+    "kancelar": "Office",
+    "cestovne": "Reizen",
+    "sluzby": "Diensten",
+    "ostatni": "Overig"
+  },
+  "invoiceList": {
+    "title": "Facturen",
+    "new": "Nieuwe factuur",
+    "filters": {
+      "all": "Alles",
+      "sent": "Verzonden",
+      "paid": "Betaald",
+      "overdue": "Achterstallig",
+      "draft": "Concepten",
+      "nabidka": "Offertes"
+    },
+    "search": "Zoeken op klant of factuurnummer…",
+    "loadFailed": "Facturen konden niet worden geladen",
+    "empty": "Geen facturen",
+    "showAll": "Alles weergeven",
+    "colClient": "Opdrachtgever",
+    "colNumber": "Aantal",
+    "colIssued": "Uitgegeven",
+    "colDue": "Vervaldatum",
+    "colStatus": "Status",
+    "colAmount": "Bedrag"
+  },
+  "clientDetail": {
+    "back": "Terug naar klanten",
+    "paidTotal": "Totaal betaald",
+    "pending": "In afwachting van betaling",
+    "invoiceCount": "Totaal aantal facturen",
+    "invoices": "Facturen",
+    "newInvoice": "+ Nieuwe factuur",
+    "issuedDue": "Aangemaakt op {issued} · inleverdatum {due}"
+  },
+  "clientPicker": {
+    "noClients": "Geen opgeslagen klanten",
+    "notFound": "Niet gevonden",
+    "companyId": "Bedrijfs-ID{id}",
+    "addToDirectory": "+ Voeg een klant toe aan je klantenbestand →"
+  },
+  "notifications": {
+    "title": "Meldingen",
+    "markAllRead": "Alles als gelezen markeren",
+    "empty": "Geen meldingen"
+  },
+  "subscription": {
+    "manage": "Abonnement beheren",
+    "portalFailed": "Het factureringsportaal kon niet worden geopend. Controleer de Stripe-configuratie.",
+    "stripeError": "Kon geen verbinding maken met Stripe.",
+    "remindersSent": "Verzonden: {count}",
+    "remindersFailed": "Verzenden is mislukt.",
+    "remindersSending": "Bezig met verzenden…",
+    "remindersNow": "Stuur nu herinneringen"
+  },
+  "clients": {
+    "title": "Klanten",
+    "count": "{count, plural, one {In totaal # klant} other {In totaal # klanten}}",
+    "new": "Nieuwe klant",
+    "search": "Zoeken op klant, bedrijfs-ID, e-mail…",
+    "notFound": "Geen klant gevonden",
+    "empty": "Nog geen klanten",
+    "addFirst": "+ Voeg je eerste klant toe",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "invoices": "Facturen →",
+    "editTitle": "Klant bewerken",
+    "name": "Naam / bedrijf *",
+    "namePlaceholder": "Company Ltd",
+    "aresLookup": "Invullen vanuit ARES",
+    "aresLoading": "Zoeken…",
+    "vatIdPlaceholder": "bijv. DE123456789",
+    "address": "Adres",
+    "addressPlaceholder": "123 Main Street",
+    "city": "Stad",
+    "cityPlaceholder": "Londen",
+    "zip": "Postcode",
+    "zipPlaceholder": "SW1A 1AA",
+    "country": "Land",
+    "email": "E-mail",
+    "emailPlaceholder": "info@company.com",
+    "phone": "Telefoon",
+    "phonePlaceholder": "+44 20 7946 0000",
+    "notes": "Opmerking",
+    "notesPlaceholder": "Interne aantekeningen over deze klant…",
+    "saveFailed": "Opslaan is mislukt.",
+    "saving": "Bezig met opslaan…",
+    "saveChanges": "Wijzigingen opslaan",
+    "add": "Klant toevoegen",
+    "deleteTitle": "Klant verwijderen?",
+    "deleteText": "Dit kan niet ongedaan worden gemaakt. De facturen van de klant blijven bewaard.",
+    "vatIdGeneric": "BTW-nummer"
+  },
+  "recurringList": {
+    "title": "Terugkerende facturen",
+    "subtitle": "Facturen worden automatisch volgens schema gegenereerd",
+    "upsellText": "Stel één keer een sjabloon in en Fakturo maakt de factuur aan en stuurt deze volgens schema naar je klant — onderdeel van het Pro-abonnement.",
+    "newTemplate": "Nieuw sjabloon",
+    "confirmDelete": "Wil je dit terugkerende sjabloon echt verwijderen?",
+    "loadFailed": "De sjablonen konden niet worden geladen",
+    "empty": "Geen terugkerende facturen",
+    "emptyText": "Maak een sjabloon aan — Fakturo maakt en verstuurt de factuur dan automatisch op basis daarvan.",
+    "next": "volgende {date}",
+    "active": "Actief",
+    "paused": "Gepauzeerd",
+    "pause": "Pauze",
+    "activate": "Activeren",
+    "delete": "Verwijderen"
+  },
+  "senderProfiles": {
+    "uploadFailed": "Uploaden is mislukt.",
+    "confirmDelete": "Wil je dit profiel echt verwijderen?",
+    "newProfile": "Nieuw profiel",
+    "default": "Standaard",
+    "logo": "Logo",
+    "changeLogo": "Logo wijzigen",
+    "uploadLogo": "Logo uploaden",
+    "removeLogo": "Logo verwijderen",
+    "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+    "upgrade": "Upgrade",
+    "countryHint": "Via dit profiel stel je de btw, QR-betalingen en wettelijke vermeldingen op facturen in.",
+    "color": "Kleur van de factuur",
+    "colorPaid": "Een aangepaste factuurkleur zit in de abonnementen Start en Pro.",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "delete": "Verwijderen",
+    "add": "Afzenderprofiel toevoegen",
+    "morePro": "Meerdere afzenderprofielen zitten in het Pro-abonnement."
+  },
+  "itemTemplates": {
+    "empty": "Geen sjablonen. Sla je favoriete items op om facturen sneller in te vullen.",
+    "emptyShort": "Geen sjablonen. Sla je favoriete items op.",
+    "perUnit": "{price}/{unit}",
+    "newTemplate": "Nieuw sjabloon",
+    "name": "Naam van het sjabloon",
+    "namePlaceholder": "bijv. Webontwikkeling",
+    "description": "Beschrijving van het item",
+    "descriptionPlaceholder": "De tekst die op de factuur staat",
+    "unit": "Eenheid",
+    "unitPlaceholder": "stuks, uren, dagen…",
+    "price": "Eenheidsprijs",
+    "addTemplate": "Sjabloon toevoegen",
+    "addItemTemplate": "Sjabloon voor item toevoegen",
+    "remove": "Sjabloon verwijderen",
+    "insert": "Toevoegen aan factuur",
+    "button": "Sjablonen",
+    "title": "Itemsjablonen",
+    "saveFirst": "+ Sla het eerste item op als sjabloon",
+    "saveAs": "Opslaan als sjabloon",
+    "saving": "Bezig met opslaan…",
+    "save": "Opslaan"
+  },
+  "billing": {
+    "yearly": "jaarlijks",
+    "monthly": "maandelijks",
+    "changeFailed": "Het abonnement kon niet worden gewijzigd.",
+    "planLine": "<b>{plan} </b>abonnement · {period}",
+    "autoRenew": "Automatisch verlengen",
+    "autoRenewAria": "Abonnement automatisch verlengen",
+    "nextPayment": "Je volgende betaling is op {date}. Je kunt dit op elk moment uitschakelen.",
+    "nextPaymentUnknown": "Je volgende betaling is aan het einde van de periode. Je kunt dit op elk moment uitschakelen.",
+    "endsOn": "Je abonnement loopt af op {date}. Tot die tijd heb je toegang tot alle functies, daarna ga je naar Free. Je facturen en gegevens blijven behouden.",
+    "endsUnknown": "Je abonnement loopt af aan het einde van de betaalde periode. Tot die tijd heb je toegang tot alle functies, daarna ga je over naar Free. Je facturen en gegevens blijven behouden.",
+    "confirmOff": "Vernieuwing uitschakelen? Er worden dan geen verdere betalingen meer geïnd en je stapt over naar het Free-abonnement vanaf {date}.",
+    "confirmOffUnknown": "Vernieuwing uitschakelen? Er wordt dan geen betaling meer geïnd en je stapt aan het einde van de periode over naar het Free-abonnement.",
+    "turningOff": "Uitschakelen…",
+    "turnOff": "Vernieuwing uitschakelen",
+    "keepOn": "Laat het aanstaan",
+    "portalHint": "Betaalkaarten, facturen voor abonnementen, wijzigingen in abonnementen"
+  },
+  "password": {
+    "failed": "Het wachtwoord kon niet worden ingesteld.",
+    "title": "Wachtwoord om in te loggen",
+    "text": "Je account maakt tot nu toe alleen gebruik van Google. Stel een wachtwoord in, zodat je ook zonder je Google-account kunt inloggen.",
+    "done": "Wachtwoord ingesteld. Vanaf nu kun je je ook aanmelden met je e-mailadres en wachtwoord.",
+    "placeholder": "Nieuw wachtwoord",
+    "submit": "Wachtwoord instellen"
+  },
+  "cursor": {
+    "hint": "De cursor verandert meteen — beweeg je muis over de pagina om het te zien.",
+    "color": "Kleur",
+    "dark": "Zwart",
+    "light": "Wit",
+    "size": "Omvang"
+  },
+  "upgrade": {
+    "button": "Upgrade",
+    "title": "Kies een abonnement",
+    "subtitle": "Kies een abonnement en een factureringsperiode",
+    "monthly": "Maandelijks",
+    "annual": "Jaarlijks",
+    "perMonth": "/maand",
+    "perYear": "{amount}/jaar",
+    "featuresStart": [
+      "Onbeperkt aantal facturen",
+      "Uitgaven bijhouden",
+      "Overzicht van de cashflow",
+      "Facturen in vreemde valuta"
+    ],
+    "featuresPro": [
+      "Alles staat op Start",
+      "Terugkerende facturen",
+      "Automatische herinneringen",
+      "Financiële grafieken",
+      "Pohoda XML-export",
+      "Link voor online betalen"
+    ],
+    "summary": "Fakturo {plan} · {period}",
+    "periodAnnual": "jaarlijks",
+    "periodMonthly": "maandelijks",
+    "billedYearly": "Factuur{amount} per jaar · je bespaart {saving}",
+    "continue": "Ga verder naar de betaling"
+  },
+  "bankUpload": {
+    "processingFailed": "Verwerking mislukt",
+    "uploadFailed": "Het bestand kon niet worden geüpload.",
+    "done": "Klaar",
+    "markedPaid": "{count, plural, one {# factuur gemarkeerd als betaald.} other {# facturen gemarkeerd als betaald.}}",
+    "uploadAnother": "Nog een afschrift uploaden",
+    "intro": "Exporteer een afschrift uit je internetbankieren (CSV) en upload het hier. Fakturo zoekt de betalingen voor je facturen op en markeert ze als betaald zodra je dit bevestigt.",
+    "processing": "Bezig met verwerken…",
+    "drop": "Zet hier een opmerking of klik om te kiezen",
+    "loaded": "<b>{count}</b>-transacties geladen",
+    "matches": " {count, plural, one { · er is # overeenkomst gevonden voor 1 factuur} other { · er is een match gevonden voor # facturen}}",
+    "noMatches": " · geen overeenkomst met openstaande facturen",
+    "markPaid": "{count, plural, one {Markeer # factuur als betaald} other {Markeer # facturen als betaald}}",
+    "uploadOther": "Een ander afschrift uploaden"
+  },
+  "countrySettings": {
+    "country": "Land waar je actief bent",
+    "language": "Taal van de app",
+    "summary": "Valuta {currency} · {vatName} koersen {vat}. Jouw land bepaalt de btw op facturen, de QR-betaling, de wettelijke vermeldingen en de belastingraming.",
+    "save": "Opslaan en opnieuw laden",
+    "hint": "Bestaande facturen blijven ongewijzigd."
+  },
+  "settingsPage": {
+    "yourName": "Je naam",
+    "navSubscription": "Abonnement",
+    "navCountry": "Land en taal",
+    "navProfiles": "Profielen van afzenders",
+    "navTemplates": "Itemsjablonen",
+    "navReminders": "Herinneringen",
+    "navMatching": "Betalingen koppelen",
+    "navExport": "Gegevens exporteren",
+    "navCursor": "Cursor",
+    "navAria": "Instellingssecties",
+    "title": "Instellingen",
+    "subtitle": "Abonnement, factuurgegevens en automatisering",
+    "planTitle": "Abonnementen en pakketten",
+    "planText": "Je abonnement, abonnementsverlenging en facturen voor Fakturo.",
+    "proActive": "Pro plan active – onbeperkt facturen + alle functies",
+    "startActive": "Start plan active – onbeperkt aantal facturen",
+    "freeUsage": "Free plan · {used} / {limit} facturen deze maand",
+    "countryTitle": "Land en taal",
+    "countryText": "We berekenen belastingen en btw op facturen op basis van je land. De taal bepaalt de tekst in de app.",
+    "profilesTitle": "Profielen van afzenders",
+    "profilesText": "Gegevens voor verschillende bedrijven of ondernemingen. Het geselecteerde profiel wordt in elke nieuwe factuur geladen.",
+    "templatesTitle": "Itemsjablonen",
+    "templatesText": "Je favoriete items voeg je met één klik toe aan een factuur.",
+    "templatesUpsell": "Sla je favoriete items op om facturen sneller in te vullen — onderdeel van het Pro-abonnement.",
+    "remindersTitle": "Herinneringen",
+    "remindersText": "Fakturo Stuur je klant een e-mail als een factuur bijna vervalt of al achterstallig is. Bepaal zelf wanneer en in welke toon.",
+    "remindersUpsellTitle": "Automatische herinneringen",
+    "remindersUpsell": "Fakturo stuurt je klant een herinnering voor en na de vervaldatum — onderdeel van het Pro-abonnement.",
+    "matchingTitle": "Handmatig betalingen koppelen",
+    "matchingText": "Upload een bankafschrift en je facturen worden automatisch als betaald gemarkeerd.",
+    "exportTitle": "Gegevens exporteren",
+    "exportText": "Jouw gegevens zijn van jou. Open het CSV-bestand in Excel; download PDF’s van elke factuur.",
+    "exportInvoices": "Facturen (CSV)",
+    "exportClients": "Klanten (CSV)",
+    "exportExpenses": "Onkosten (CSV)",
+    "accountant": "Gegevens voor je boekhouder",
+    "pohodaTitle": "Pohoda XML-export",
+    "pohodaUpsell": "Maandelijkse gegevens voor je boekhouder in Pohoda XML — onderdeel van het Pro-abonnement.",
+    "pohodaYear": "Exportjaar",
+    "cursorTitle": "Cursor",
+    "cursorText": "Zo ziet de cursor eruit in de app. Dit geldt alleen voor deze browser en dit apparaat."
+  },
+  "support": {
+    "types": {
+      "support": {
+        "label": "Neem contact op met de ondersteuning",
+        "subject": "",
+        "placeholder": "Beschrijf je probleem zo gedetailleerd mogelijk…"
+      },
+      "idea": {
+        "label": "Stel een verbetering voor",
+        "subject": "Een idee voor Fakturo",
+        "placeholder": "Beschrijf je idee…",
+        "sub": "Jouw ideeën helpen ons vooruit"
+      },
+      "feedback": {
+        "label": "Feedback",
+        "subject": "Feedback",
+        "placeholder": "Laat ons weten wat je ervan vindt…",
+        "sub": "Laat ons weten wat je ervan vindt"
+      }
+    },
+    "fillBoth": "Vul het onderwerp en het bericht in.",
+    "sendFailed": "Je bericht kon niet worden verzonden.",
+    "back": "Terug",
+    "title": "Ondersteuning",
+    "replyTime": "We reageren binnen 24 uur",
+    "subject": "Onderwerp",
+    "subjectPlaceholder": "Onderwerp van het bericht",
+    "message": "Bericht",
+    "sending": "Bezig met verzenden…",
+    "send": "Verzenden",
+    "sent": "Bericht verzonden",
+    "replyTimeDot": "We reageren binnen 24 uur.",
+    "backToMenu": "Terug naar het menu"
+  },
+  "install": {
+    "button": "Installeer de app",
+    "howTo": "Zo voeg je ’Fakturo’ toe aan je startscherm",
+    "title": "Toevoegen aan startscherm",
+    "step1": "1. Tik <share></share>op  onderaan in Safari",
+    "share": "Delen",
+    "step2": "2. Kies ‘Toevoegen aan startscherm’"
+  },
+  "importPage": {
+    "metaTitle": "Gegevens importeren",
+    "title": "Gegevens importeren",
+    "intro": "Importeer je facturen en klanten vanuit een andere app of een spreadsheet. Er wordt niets overschreven — alles wat al in Fakturo staat, wordt overgeslagen.",
+    "nothing": "We hebben geen facturen of tabellen in deze bestanden gevonden. Controleer de export aan de hand van de handleiding, of stuur hem hieronder naar ons op.",
+    "excel": "Sla de Excel-bestanden ({files}) op als CSV en upload ze opnieuw.",
+    "unread": "We konden het volgende niet lezen: {files}",
+    "duplicates": "{count, plural, one {Er stond al # record in Fakturo, dus dat hebben we overgeslagen.} other {Er stonden al # records in Fakturo, dus die hebben we overgeslagen.}}",
+    "invalid": "{count, plural, one {# record kon niet worden gelezen (ontbrekend nummer, datum of naam).} other {# records konden niet worden gelezen (ontbrekend nummer, datum of naam).}}",
+    "clientLimit": "Het Free-abonnement is geschikt voor {limit}-klanten, dus we hebben geen extra {count} aan je directory toegevoegd.",
+    "importedInvoices": "{count, plural, one {# factuur geïmporteerd} other {# facturen geïmporteerd}}",
+    "newClients": " {count, plural, one { · # nieuwe klant} other { · # nieuwe klanten}}",
+    "importedClients": "{count, plural, one {Er is # klant toegevoegd aan je bestand} other {Er zijn # klanten aan je adresboek toegevoegd}}",
+    "invoices": "Facturen",
+    "clients": "Klanten",
+    "pricing": "Prijzen",
+    "failed": "Het importeren kon niet worden voltooid",
+    "readingFiles": "Bestanden lezen…",
+    "dropHere": "Zet je exportbestanden hier neer",
+    "dropFormats": "ZIP, ISDOC, ISDOCX of CSV · we zoeken wel uit wat erin zit",
+    "chooseFiles": "Bestanden kiezen",
+    "rowsCols": "{rows} rijen · {cols} kolommen",
+    "required": " · verplicht",
+    "unused": "— niet gebruiken —",
+    "column": "Kolom{n}",
+    "noRows": "We hebben geen rijen gevonden met deze toewijzing. Kijk even naar de kolommen hierboven.",
+    "csvNoItems": "Een factuurlijst in CSV-formaat bevat geen afzonderlijke factuurregels, dus elke factuur krijgt één verzamelpost.",
+    "assignMissing": "Moet nog in kaart worden gebracht: {fields}",
+    "converting": "Bezig met importeren… {done} van {total}",
+    "convertClients": "{count, plural, one {# klant importeren} other {# klanten importeren}}",
+    "convertInvoices": "{count, plural, one {# factuur importeren} other {# facturen importeren}}",
+    "isdocTitle": "{count, plural, one {# factuur van ISDOC} other {# facturen van ISDOC}}",
+    "isdocText": "{count, plural, one {# klant · inclusief artikelen en btw · ontbrekende klanten worden aan je klantenbestand toegevoegd} other {# klanten · inclusief artikelen en btw · ontbrekende klanten worden aan je klantenbestand toegevoegd}}",
+    "typeZalohova": "aanbetaling",
+    "typeOpravny": "creditnota",
+    "andMore": "en {count} meer",
+    "statusLegend": "{count, plural, one {Bij # factuur staat bij het exporteren niet vermeld of deze betaald is. Importeer ze:} other {Bij # facturen staat bij het exporteren niet vermeld of ze betaald zijn. Importeer ze:}}",
+    "statusPaid": "Als betaald",
+    "statusPaidText": "Ze worden niet als achterstallig weergegeven en er worden geen herinneringen voor verstuurd.",
+    "statusSent": "Als onbetaald",
+    "statusSentText": "Zodra ze achterstallig zijn, verschijnen ze in je overzicht, en bij het Pro-abonnement kun je er herinneringen voor versturen.",
+    "requestFailed": "Verzenden mislukt",
+    "requestSentTitle": "We hebben je export geregeld",
+    "requestSentText": "We zetten je gegevens gratis voor je over en sturen je een e-mail zodra ze in Fakturo staan.",
+    "requestTitle": "Konden we je exportbestand niet lezen?",
+    "requestText": "Stuur het ons toe — wij zetten je gegevens gratis voor je over en nemen per e-mail contact met je op.",
+    "sourcePlaceholder": "Van welke app stap je over?",
+    "attach": "Bestanden bijvoegen (max. 4 MB)",
+    "notePlaceholder": "Opmerking (optioneel)",
+    "sending": "Bezig met verzenden…",
+    "sendExport": "Exporteren",
+    "fromWhere": "Waar kom je vandaan?",
+    "other": "Nog een app",
+    "guide": {
+      "fakturoid": [
+        "Facturen → Exporteren → kies de periode en het ISDOC-formaat. Je krijgt een ZIP-bestand met alle facturen.",
+        "We maken de klanten rechtstreeks aan op basis van de facturen. Voor klanten zonder factuur kun je je contacten exporteren naar CSV.",
+        "Upload het ZIP-bestand (en het CSV-bestand als je dat hebt) hier — je hoeft het niet uit te pakken."
+      ],
+      "idoklad": [
+        "Menu → Contacten → Exporteren → CSV. Daarmee zet je al je klanten over.",
+        "Exporteer je lijst met verzonden facturen naar CSV. Ze worden elk als één overzichtspost weergegeven.",
+        "Wil je facturen met de afzonderlijke posten? Als iDoklad een ISDOC-download voor een factuur aanbiedt, upload die dan hier."
+      ],
+      "money": [
+        "Uitgezonden facturen → facturen selecteren → ISDOC-export. Je krijgt dan .isdoc- of .isdocx-bestanden.",
+        "We maken de klanten automatisch aan op basis van de facturen.",
+        "Upload alle bestanden hier in één keer, eventueel als zip-bestand."
+      ],
+      "other": [
+        "Exporteer je klanten of facturen vanuit je huidige app of spreadsheet als CSV-bestand, dan zorgen wij ervoor dat de kolommen op elkaar worden afgestemd.",
+        "Veel Tsjechische en Slowaakse apps kunnen facturen exporteren naar ISDOC — die importeren we volledig, inclusief de posten.",
+        "Als dat allemaal niet lukt, stuur ons dan hieronder je exportbestand en dan zetten wij het voor je over."
+      ]
+    },
+    "fields": {
+      "name": "Naam",
+      "ico": "Bedrijfs-ID",
+      "dic": "BTW-nummer",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "address": "Straat",
+      "city": "Stad",
+      "zip": "Postcode",
+      "country": "Land",
+      "number": "Factuurnummer",
+      "client": "Opdrachtgever",
+      "client_ico": "ID van het klantbedrijf",
+      "client_dic": "BTW-nummer van de klant",
+      "issue_date": "Publicatiedatum",
+      "due_date": "Vervaldatum",
+      "duzp": "Datum van levering",
+      "subtotal": "Netto (excl. btw)",
+      "total": "Totaal",
+      "currency": "Valuta",
+      "variable_symbol": "Betalingsreferentie",
+      "paid": "Betaald / status",
+      "description": "Beschrijving"
+    }
+  },
+  "expenses": {
+    "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",
+    "saveFailed": "De uitgave kon niet worden opgeslagen.",
+    "uploadFailed": "Het bonnetje kon niet worden geüpload.",
+    "parseFailed": "We konden het niet herkennen — vul het alsjeblieft handmatig in.",
+    "amountMissing": "We konden het bedrag niet vinden — vul het alsjeblieft handmatig in.",
+    "title": "Onkosten",
+    "subtitle": "Houd je kosten bij voor de belasting",
+    "upsellTitle": "Uitgaven bijhouden",
+    "upsellText": "Houd je kosten bij, zodat je weet wat alles je kost, voor de belastingdienst en voor jezelf — onderdeel van de abonnementen Start en Pro.",
+    "add": "Uitgaven toevoegen",
+    "byEmail": "Onkosten via e-mail",
+    "byEmailText": "Stuur hier een bonnetje of leveranciersfactuur door. We lezen de PDF en de uitgave verschijnt in je lijst, zodat je deze kunt bevestigen. Je kunt dit adres ook gebruiken als factuuradres voor diensten waarvoor je betaalt.",
+    "regenerate": "Maak een nieuwe aan",
+    "quick": "Snel invoeren",
+    "quickText": "Plak tekst uit een bonnetje of e-mail (bijv. “Adobe-abonnement 29 EUR gisteren”) en wij vullen de velden voor je in.",
+    "quickPlaceholder": "Gisteren was er een Adobe-abonnements29 EUR…",
+    "parsing": "Bezig met verwerken…",
+    "parse": "Herken",
+    "totalIn": "Totale uitgaven ({currency})",
+    "edit": "Uitgaven bewerken",
+    "date": "Datum",
+    "category": "Categorie",
+    "vendor": "Leverancier / naam",
+    "vendorPlaceholder": "bijv. Adobe, Uber, Amazon…",
+    "description": "Beschrijving (optioneel)",
+    "descriptionPlaceholder": "Abonnement, vlucht naar Berlijn…",
+    "amount": "Bedrag",
+    "currency": "Valuta",
+    "vatClaimable": "Terugvorderbare btw",
+    "receipt": "Ontvangstbewijs (optioneel)",
+    "receiptPreview": "Voorbeeld van een factuur",
+    "removeReceipt": "Bon verwijderen",
+    "pickReceipt": "Maak een foto of upload een bonnetje",
+    "ocrReading": "De bon wordt gelezen…",
+    "ocrDone": "We hebben de gegevens van de bon al ingevuld — controleer ze even.",
+    "ocrFailed": "We konden niets op het bonnetje lezen — vul de gegevens alsjeblieft handmatig in.",
+    "saving": "Bezig met opslaan…",
+    "save": "Opslaan",
+    "loadFailed": "De onkosten konden niet worden geladen",
+    "empty": "Geen onkosten",
+    "emptyText": "Houd je kosten bij voor je overzicht en je belastingaangifte",
+    "vatBadge": "BTW",
+    "fromEmailTitle": "Uit e-mail — bekijk de details en bevestig",
+    "fromEmail": "Uit e-mail · bevestigen",
+    "showReceipt": "Bekijk het ontvangstbewijs",
+    "delete": "Uitgave verwijderen"
+  },
+  "generator": {
+    "metaTitle": "Gratis factuurgenerator, geen aanmelding nodig – Fakturo",
+    "metaDescription": "Maak binnen enkele minuten online een factuur aan en download deze als PDF. Geen aanmelding nodig, met het juiste btw-tarief voor jouw land en een QR-code voor betaling.",
+    "appName": "Gratis factuurgenerator",
+    "breadcrumb": "Factuurgenerator",
+    "badge": "Gratis generator · geen registratie nodig",
+    "signUp": "Meld je gratis aan",
+    "title": "Gratis factuurgenerator",
+    "subtitle": "Maak een factuur aan zonder je aan te melden · gratis PDF-download",
+    "generating": "Bezig met genereren…",
+    "download": "Download PDF",
+    "pdfFailed": "De PDF kon niet worden gegenereerd",
+    "supplier": "Van (jij)",
+    "customer": "Factureren aan (klant)",
+    "ctaTitle": "Wil je facturen opslaan en betalingen bijhouden?",
+    "ctaText": "Gratis aanmelden · 5 facturen per maand helemaal gratis",
+    "generatingPdf": "PDF wordt gegenereerd…",
+    "downloadFree": "Download de PDF gratis"
+  }
+}

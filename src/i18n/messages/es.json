@@ -1,1 +1,2163 @@
-{}
+{
+  "meta": {
+    "title": "Fakturo – Facturación online",
+    "description": "Facturación profesional para autónomos y pequeñas empresas."
+  },
+  "common": {
+    "close": "Cerrar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "back": "Atrás",
+    "loading": "Cargando…",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "homeAria": "Fakturo — Inicio",
+    "error": "Ha habido un error, inténtalo de nuevo.",
+    "upgradeStart": "Actualízate a Start",
+    "upgradePro": "Actualízate a Pro",
+    "copy": "Texto",
+    "copied": "Copiado",
+    "status": {
+      "draft": "Borrador",
+      "sent": "Enviado",
+      "paid": "De pago",
+      "overdue": "Vencido",
+      "cancelled": "Cancelado"
+    },
+    "retry": "Inténtalo de nuevo",
+    "checkConnection": "Comprueba tu conexión a Internet e inténtalo de nuevo.",
+    "pickDate": "Elige una fecha",
+    "datePicker": "Selector de fecha",
+    "datePickerFor": "{label} — selector de fecha",
+    "today": "Hoy",
+    "pickMonth": "Elige un mes",
+    "backToDays": "Volver a los días",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "El mes que viene",
+    "prevYear": "El año pasado",
+    "nextYear": "El año que viene",
+    "account": "Cuenta",
+    "preparingPayment": "Preparando tu pago…",
+    "redirectingStripe": "En un momento te redirigiremos a Stripe"
+  },
+  "country": {
+    "switcherLabel": "País e idioma",
+    "switcherHint": "Tu país determina el idioma, la moneda y los impuestos que aparecen en tus facturas.",
+    "eInvoicingRequired": "La facturación electrónica a través de {system} es obligatoria en este país. Fakturo aún no la admite, así que allí no basta con una factura en PDF.",
+    "eInvoicingUpcoming": "A partir del {date}, la facturación electrónica ({system}) será obligatoria en este país. Fakturo la incorporará antes de esa fecha."
+  },
+  "consent": {
+    "title": "Cookies",
+    "settings": "Configuración de cookies",
+    "text": "Medimos el tráfico de la web con Google Analytics. Solo se activa si nos das tu consentimiento; sin él, todo funciona igual.",
+    "more": "Más información",
+    "deny": "Rechazar",
+    "allow": "Permitir"
+  },
+  "nav": {
+    "features": "Características",
+    "compare": "Comparar",
+    "pricing": "Precios",
+    "faq": "Preguntas frecuentes",
+    "dashboard": "Panel de control",
+    "signIn": "Iniciar sesión",
+    "signUp": "Empieza gratis"
+  },
+  "footer": {
+    "tagline": "Facturación para autónomos y trabajadores por cuenta propia.",
+    "product": "Producto",
+    "company": "Empresa",
+    "help": "Ayuda",
+    "features": "Características",
+    "pricing": "Precios",
+    "recurring": "Facturas periódicas",
+    "about": "Acerca de",
+    "blog": "Blog",
+    "contact": "Contacto",
+    "gdpr": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "rights": "© {year} Fakturo. Todos los derechos reservados."
+  },
+  "sidebar": {
+    "groupMain": "Principal",
+    "groupTools": "Herramientas",
+    "groupSystem": "Sistema",
+    "dashboard": "Resumen",
+    "invoices": "Facturas",
+    "clients": "Clientes",
+    "expenses": "Gastos",
+    "taxes": "Estimación de impuestos",
+    "recurring": "Recurrente",
+    "import": "Importar datos",
+    "settings": "Configuración",
+    "messages": "Mensajes",
+    "newInvoice": "Nueva factura",
+    "signOut": "Cerrar sesión",
+    "planPro": "Pro plan",
+    "planStart": "Start plan",
+    "planFree": "Free plan"
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada – Fakturo",
+    "features": "Características",
+    "pricing": "Precios",
+    "recurring": "Facturas periódicas",
+    "contact": "Contacto",
+    "kicker": "Error 404",
+    "title": "Aquí no hay ninguna factura",
+    "text": "La página que buscas no existe o se ha trasladado. Comprueba la dirección o vuelve a algún sitio que te resulte familiar.",
+    "home": "Volver a la página de inicio",
+    "app": "Abre la app",
+    "maybe": "Quizá estés buscando"
+  },
+  "auth": {
+    "title": "Iniciar sesión",
+    "signUpTitle": "Regístrate gratis",
+    "genericError": "Ha habido un error. Inténtalo de nuevo.",
+    "unsupportedStep": "Para iniciar sesión hay que dar un paso más ({status}) que todavía no admitimos. Ponte en contacto con el servicio de asistencia.",
+    "verifyFailed": "No se ha podido completar la verificación. Inténtalo de nuevo.",
+    "resetFailed": "No hemos podido restablecer tu contraseña. Inténtalo de nuevo.",
+    "welcomeBack": "Bienvenido de nuevo",
+    "signInSubtitle": "Inicia sesión en tu cuenta",
+    "google": "Continuar con Google",
+    "or": "o",
+    "identifier": "Correo electrónico o nombre de usuario",
+    "emailPlaceholder": "you@company.com",
+    "password": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "forgot": "¿Has olvidado la contraseña?",
+    "signIn": "Iniciar sesión",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "signUpFree": "Regístrate gratis",
+    "resetTitle": "Restablecer contraseña",
+    "resetSubtitle": "Te enviaremos un código de verificación por correo electrónico",
+    "email": "Correo electrónico",
+    "sendCode": "Enviar código",
+    "backToSignIn": "Volver a iniciar sesión",
+    "newPasswordTitle": "Nueva contraseña",
+    "codeSent": "Hemos enviado un código a {email}",
+    "code": "Código de verificación",
+    "newPassword": "Nueva contraseña",
+    "setPassword": "Establecer contraseña e iniciar sesión",
+    "twoFactor": "Verificación en dos pasos",
+    "verifyAndSignIn": "Verifica y inicia sesión",
+    "twoFactorUnsupported": "Esta cuenta usa un tipo de verificación en dos pasos que nuestra página de inicio de sesión aún no admite. Ponte en contacto con el servicio de asistencia.",
+    "signUpHeading": "Crea tu cuenta",
+    "signUpSubtitle": "Free plan · 5 facturas al mes",
+    "passwordPlaceholder": "Mínimo 8 caracteres",
+    "signUp": "Regístrate",
+    "consent": "Al registrarte, aceptas las <terms>condiciones del servicio</terms> y reconoces la <privacy>política de privacidad</privacy>.",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "signInLink": "Iniciar sesión",
+    "verifyEmail": "Confirma tu correo electrónico",
+    "confirm": "Confirmar y continuar",
+    "back": "Atrás",
+    "finishing": "Espera un momento, estamos terminando tu registro…",
+    "verifyCheckCode": "No se ha podido completar la verificación. Comprueba el código."
+  },
+  "compare": {
+    "kicker": "Comparar",
+    "title": "Fakturo vs. Fakturoid vs. iDoklad",
+    "text": "Una comparación sincera: en algunos aspectos vamos por delante y en otros no. Los precios de la competencia son orientativos a fecha de septiembre de 2026; compruébalos en sus páginas web.",
+    "note": "Fakturoid e iDoklad son apps ya consolidadas que tienen más funciones que la nuestra (por ejemplo, la declaración de la renta). Nosotros nos centramos en la rapidez, una estructura de precios más sencilla y una interfaz moderna.",
+    "rows": [
+      {
+        "label": "Precio a partir de (mensual)",
+        "fakturo": "CZK 99",
+        "fakturoid": "CZK 199",
+        "idoklad": "~CZK 290"
+      },
+      {
+        "label": "Free plan",
+        "fakturo": "5 facturas al mes, 5 clientes",
+        "fakturoid": "hasta 5 clientes",
+        "idoklad": "documentos limitados"
+      },
+      {
+        "label": "Conciliación de pagos",
+        "fakturo": "subir un extracto, conciliar con carácter retroactivo",
+        "fakturoid": "solo correo electrónico bancario en tiempo real",
+        "idoklad": "conexión bancaria"
+      },
+      {
+        "label": "Pago mediante código QR en las facturas",
+        "fakturo": "Sí",
+        "fakturoid": "Sí",
+        "idoklad": "Sí"
+      },
+      {
+        "label": "Exportar a Pohoda",
+        "fakturo": "en el plan Pro",
+        "fakturoid": "Sí",
+        "idoklad": "Sí"
+      },
+      {
+        "label": "Crear una factura",
+        "fakturo": "Unos 30 segundos, para móvil y ordenador",
+        "fakturoid": "formulario, más pasos",
+        "idoklad": "formulario, más pasos"
+      }
+    ]
+  },
+  "demo": {
+    "invoice": "Factura",
+    "supplier": "De",
+    "customer": "Facturar a",
+    "supplierName": "Jane Cooper",
+    "customerName": "Pixel Studio LLC",
+    "companyId": "N.º de empresa{id}",
+    "item1": "Diseño web — abril",
+    "item2": "Asesoramiento sobre experiencia de usuario (4 h)",
+    "item3": "Pequeñas correcciones",
+    "total": "Total",
+    "bankUploaded": "Extracto subido · hoy a las 14:32",
+    "payer2": "Holub Atelier",
+    "payer3": "Coffee & Code",
+    "payer4": "Factura de teléfono",
+    "reference": "Ref. {ref}",
+    "matched": "Coincide → {number}",
+    "retainer": "Honorarios mensuales · Pixel Studio",
+    "retainerTerms": "{amount} · el día 28 de cada mes",
+    "active": "Activo",
+    "paid": "De pago",
+    "scheduled": "Programado",
+    "dates": [
+      "28 de abril de 2026",
+      "28 de marzo de 2026",
+      "28 de febrero de 2026",
+      "28 de mayo de 2026"
+    ]
+  },
+  "plans": {
+    "monthly": "Mensual",
+    "annually": "Anual",
+    "annualSave": "ahorra hasta un 20 %",
+    "currency": "CZK",
+    "perMonth": "/mes",
+    "foreverFree": "Gratis para siempre",
+    "perYear": "CZK {amount}/año",
+    "youSave": "Ahorras CZK {amount}",
+    "startFree": "Empieza gratis",
+    "loading": "Cargando…",
+    "choose": "Elige «{plan}»",
+    "badgeStart": "LO MÁS POPULAR",
+    "badgePro": "TODO EN UNO",
+    "footnote": "¿Tienes un código de descuento? Introdúcelo al finalizar la compra para una suscripción mensual. Desactiva la renovación con un solo clic en «Configuración»: tu plan seguirá vigente hasta el final del periodo pagado.",
+    "currencyNote": "Las suscripciones se cobran en coronas checas (CZK); tu banco las convierte a tu moneda.",
+    "free": {
+      "name": "Free",
+      "subtitle": "Pruébala sin compromiso",
+      "description": "5 facturas al mes y hasta 5 clientes. Suficiente para unos cuantos trabajos o para ver si Fakturo te conviene. Sin límite de tiempo."
+    },
+    "start": {
+      "name": "Start",
+      "subtitle": "Para autónomos en activo",
+      "description": "Para cualquiera que facture con regularidad. Facturas y clientes ilimitados, divisas extranjeras, presupuestos y gastos con un resumen del flujo de caja: siempre sabrás en qué situación estás."
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Para profesionales y empresas",
+      "description": "Facturación en piloto automático. Las facturas periódicas se emiten solas, los recordatorios de pago se envían automáticamente y tu contable recibe los archivos de exportación: la app se encarga del trabajo, tú solo tienes que facturar."
+    },
+    "features": {
+      "invoices": "Facturas ilimitadas",
+      "invoicesFree": "5 facturas al mes",
+      "clients": "Clientes ilimitados",
+      "clientsFree": "Hasta 5 clientes",
+      "pdfEmailQr": "PDF, envío por correo electrónico y pago mediante código QR",
+      "clientLink": "Enlace a la factura para tu cliente",
+      "ares": "Búsqueda de empresas en ARES",
+      "bankMatching": "Conciliación de pagos a partir de extractos bancarios",
+      "currencies": "Divisas extranjeras con tipos de cambio en tiempo real",
+      "quotes": "Presupuestos",
+      "expenses": "Gastos y recibos",
+      "cashflow": "Flujo de caja, gráficos y estimación de impuestos",
+      "invoiceColor": "Color personalizado de la factura",
+      "recurring": "Facturas periódicas",
+      "reminders": "Recordatorios de pago automáticos",
+      "pohoda": "Exportación a Pohoda para contables",
+      "logo": "Logotipo en las facturas",
+      "templates": "Plantillas de artículos y varios perfiles de remitente"
+    }
+  },
+  "home": {
+    "metaTitle": "Fakturo – una factura en 30 segundos | facturación para autónomos",
+    "metaDescription": "Crea una factura en 30 segundos, no en 30 minutos. Fakturo lleva un control de las fechas de vencimiento y te envía recordatorios de pago. 5 facturas al mes gratis.",
+    "ogTitle": "Fakturo – una factura en 30 segundos",
+    "heroTitleA": "Una factura en ",
+    "heroTitleAccent": "30 segundos",
+    "heroTitleB": "No en 30 minutos",
+    "heroText": "Crea una factura en medio minuto. Fakturo lleva un control de las fechas de vencimiento y se encarga por sí sola de reclamar los pagos atrasados. Para autónomos y trabajadores por cuenta propia que prefieren no pasar la vida pegados a un programa de contabilidad.",
+    "heroCta": "Pruébala ahora, gratis →",
+    "toDashboard": "Ir al panel de control →",
+    "heroSecondary": "Descubre cómo funciona →",
+    "heroBadges": [
+      "5 facturas al mes gratis",
+      "Cancela cuando quieras",
+      "Datos almacenados en la UE"
+    ],
+    "howKicker": "Cómo funciona",
+    "howTitle": "Una factura en 30 segundos",
+    "howText": "Desde el panel de control hasta el pago. Echa un vistazo a cómo funciona todo.",
+    "learnMore": "Más información",
+    "highlights": [
+      {
+        "title": "De horas a minutos",
+        "text": "Crea y envía una factura en 30 segundos. Lo que antes te llevaba toda una tarde con una hoja de cálculo, ahora lo haces entre dos reuniones."
+      },
+      {
+        "title": "Los pagos se emparejan automáticamente",
+        "text": "Sube un extracto bancario y Fakturo se encarga de asignar cada pago a la factura correspondiente. Sin necesidad de comprobarlo a mano."
+      },
+      {
+        "title": "Sin tareas rutinarias",
+        "text": "Las facturas periódicas y los recordatorios se envían automáticamente, justo según el calendario que hayas configurado una vez."
+      }
+    ],
+    "featuresKicker": "Características",
+    "featuresTitle": "Menos clics y más tiempo para tu trabajo",
+    "featuresText": "Todo lo que un autónomo necesita para facturar de forma profesional. Nada que no necesite.",
+    "rowSpeedTag": "Rapidez",
+    "rowSpeedTitle": "Crea una factura en 30 segundos",
+    "rowSpeedText": "Plantillas, autocompletado de clientes y artículos, tipos de IVA de tu país. Fakturo recuerda cómo trabajas y te ofrece lo que realmente usas.",
+    "rowBankTag": "Banco",
+    "rowBankTitle": "Los pagos se sincronizan automáticamente",
+    "rowBankText": "Sube un extracto bancario y Fakturo reconoce qué pago corresponde a cada factura. Márcalas como pagadas con un solo clic.",
+    "rowAutoTag": "Automatización",
+    "rowAutoTitle": "Facturas periódicas sin trabajo extra",
+    "rowAutoText": "¿Tienes un contrato mensual con un cliente? Configura un calendario: Fakturo se encarga de generar y enviar la factura automáticamente.",
+    "grid": [
+      {
+        "title": "Recordatorios amables",
+        "text": "Amable pero claro. Tres niveles de cortesía, tú eliges."
+      },
+      {
+        "title": "Facturas en varias divisas",
+        "text": "EUR, USD, GBP, PLN y CZK con tipos de cambio en tiempo real."
+      },
+      {
+        "title": "Facturas transfronterizas",
+        "text": "Inversión del sujeto pasivo para clientes de la UE y las indicaciones correctas sobre el IVA para tu país."
+      },
+      {
+        "title": "Para tu contable",
+        "text": "Registros mensuales con un solo clic. CSV y PDF."
+      },
+      {
+        "title": "Pagos mediante código QR",
+        "text": "Un código QR de pago en cada factura que los bancos locales pueden leer (SEPA en la zona del euro)."
+      },
+      {
+        "title": "Seguridad",
+        "text": "Cifrado en tránsito y en reposo, el RGPD y códigos de inicio de sesión por correo electrónico."
+      }
+    ],
+    "faqKicker": "Preguntas frecuentes",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿Puedo darme de baja en cualquier momento?",
+        "a": "Sí. Sin plazo de preaviso. Un clic en «Configuración» y ya está. Puedes descargar tus datos en formato PDF y CSV."
+      },
+      {
+        "q": "Fakturo Es nueva... ¿por qué debería confiar en ella?",
+        "a": "La estamos creando desde cero según las normas actuales, sin código antiguo que arrastre años de concesiones. No tienes por qué creernos: empieza con el plan gratuito y llévate tus datos en formato PDF o CSV cuando quieras. Si no te convence, nada te lo impide."
+      },
+      {
+        "q": "¿Cumple con la normativa fiscal de mi país?",
+        "a": "Elige tu país y Fakturo aplicará los tipos de IVA, las etiquetas de identificación y las notas obligatorias en las facturas correspondientes, incluida la inversión del sujeto pasivo. Italia, Polonia y Portugal exigen la facturación electrónica a través de un sistema estatal, algo que Fakturo aún no admite; te lo indicamos directamente en la app."
+      },
+      {
+        "q": "¿Fakturoa el IVA?",
+        "a": "Claro. Elige una tarifa para cada artículo de entre las de tu país y Fakturo calcula el importe neto, el IVA y el desglose de la factura. En EE. UU., donde los servicios no suelen estar sujetos al impuesto sobre las ventas, las facturas se emiten sin impuestos."
+      },
+      {
+        "q": "¿Cómo funcionan los pagos con códigos QR?",
+        "a": "Las facturas en euros de los países de la zona del euro incluyen un código QR EPC (SEPA), mientras que las facturas checas llevan el código QR local «Platba». Tu cliente lo escanea en su app bancaria y el importe y la referencia se rellenan solos."
+      },
+      {
+        "q": "¿Y si ya uso otra cosa?",
+        "a": "Sube un archivo CSV con tus clientes o facturas y haz coincidir las columnas, o mándanos el archivo y nosotros nos encargaremos de pasar los datos por ti, sin coste alguno."
+      },
+      {
+        "q": "¿Y si tengo un contable?",
+        "a": "Con un solo clic, obtienes los registros mensuales: archivos CSV y PDF de cada factura."
+      },
+      {
+        "q": "¿Funciona en toda la UE?",
+        "a": "Sí. Divisas extranjeras, inversión del sujeto pasivo para facturas a otros países de la UE y facturas en diez idiomas."
+      },
+      {
+        "q": "¿Están a salvo mis datos?",
+        "a": "Cifrado en tránsito y en reposo, RGPD y códigos de inicio de sesión por correo electrónico. Los datos se almacenan en la UE."
+      },
+      {
+        "q": "¿Qué pasa con mis datos si dejo de usar la app?",
+        "a": "Nada: sigue siendo tuyo. La exportación de todas las facturas a PDF o CSV está incluida incluso en el plan gratuito, así que la app nunca te tiene atado."
+      }
+    ],
+    "showcaseKicker": "Dentro de la app",
+    "showcaseTitle": "Así es como se ve Fakturo por dentro",
+    "showcaseText": "Recorre la app página por página. Haz clic a la izquierda y la vista previa saltará donde quieras.",
+    "useCasesKicker": "Fakturo En la práctica",
+    "useCasesTitle": "A quién va dirigida",
+    "useCasesText": "Los autónomos, los empresarios individuales y las pequeñas empresas usan Fakturo, cada uno a su manera. Aquí tienes algunos ejemplos con los que te sentirás identificado.",
+    "useCases": [
+      {
+        "title": "Desarrolladores",
+        "text": "Facturas a tus clientes por horas o por entrega. Las plantillas de partidas y la factura periódica para tu honorario mensual te ahorran tener que rellenarla cada vez."
+      },
+      {
+        "title": "Diseñadores",
+        "text": "Una factura de anticipo al inicio del proyecto y el saldo al final. Tu propio logotipo en la factura y varios perfiles de remitente si facturas con más de un nombre."
+      },
+      {
+        "title": "Profesionales",
+        "text": "Crea la factura en tu móvil allí mismo, y tu cliente paga escaneando el código QR. Sin papeleo por la noche."
+      },
+      {
+        "title": "Consultores",
+        "text": "Tu cuota mensual se gestiona y se envía sola. Los recordatorios de las facturas pendientes también se envían automáticamente; así no tienes que estar persiguiendo a nadie."
+      }
+    ],
+    "accountantTitle": "¿Tienes un contable?",
+    "accountantText": "Registros mensuales con un solo clic: exportaciones a CSV y archivos PDF sin formato. Los importas sin tener que volver a teclear nada.",
+    "trustA": "Sin compromiso. Pruébala gratis y comprueba por ti mismo si te conviene; no hace falta que te fíes de lo que digan los demás.",
+    "trustB": "Y si no es así: tus datos son tuyos. Exporta a PDF y CSV cuando quieras, con un solo clic. Nada te lo impide.",
+    "trustEu": "Datos en la UE",
+    "trustEncrypted": "Cifrado tanto en tránsito como en reposo",
+    "trustGdpr": "RGPD",
+    "trustImport": "¿Te cambias de otra app? Sube un archivo CSV y tus clientes y facturas <strong>se transferirán solos</strong>. Si algo no funciona, nosotros nos encargaremos de transferirlo por ti sin coste alguno.",
+    "pricingKicker": "Precios",
+    "pricingTitle": "Precios sin trampa alguna",
+    "pricingText": "Empieza gratis y paga solo cuando la app realmente te resulte rentable.",
+    "ctaTitle": "Envía tu primera factura en 30 segundos",
+    "ctaText": "5 facturas al mes gratis. Sin compromiso. Sin sorpresas.",
+    "ctaButton": "Crea una factura gratis →",
+    "ldDescription": "Facturación online para autónomos y pequeñas empresas de toda Europa y EE. UU. Una factura en 30 segundos, pagos mediante código QR, conciliación de pagos a partir de extractos bancarios, recordatorios automáticos, gastos y facturas periódicas.",
+    "ldSubCategory": "Facturación"
+  },
+  "phoneDemo": {
+    "steps": [
+      {
+        "title": "Resumen",
+        "text": "Una pantalla muestra lo que está pagado y lo que aún está pendiente."
+      },
+      {
+        "title": "Nueva factura",
+        "text": "Elige un cliente y añade un artículo y un precio. Y ya está."
+      },
+      {
+        "title": "Enviado",
+        "text": "La factura se envía directamente a tu cliente por correo electrónico, con un código QR de pago."
+      },
+      {
+        "title": "De pago",
+        "text": "Sube un extracto bancario y Fakturo emparejará los pagos con las facturas. El resumen se actualiza al instante."
+      }
+    ],
+    "paperAlt": "Factura 2026/042 para Pixel Studio LLC creada en Fakturo, con un código QR de pago",
+    "paperPaid": "Pagado · coincidido con el extracto",
+    "paperSent": "PDF enviado al cliente",
+    "bannerTitle": "Declaración coincidente · +{amount}",
+    "bannerText": "{client} pagado 2026/042",
+    "accountName": "Jane",
+    "plan": "Pro plan",
+    "overview": "Resumen",
+    "overviewSub": "Pro plan · facturas ilimitadas",
+    "statRevenue": "Ingresos totales",
+    "statExpenses": "Gastos totales",
+    "statProfit": "Beneficio neto",
+    "statPending": "A la espera de pago",
+    "today": "+{amount} hoy mismo",
+    "chartTitle": "Ingresos frente a gastos",
+    "chartIncome": "Ingresos",
+    "chartExpenses": "Gastos",
+    "newInvoice": "Nueva factura",
+    "fillBelow": "Rellena los datos que aparecen a continuación",
+    "saveDraft": "Guardar borrador",
+    "send": "Enviar",
+    "docType": "Tipo de documento",
+    "docTypeValue": "Factura",
+    "invoiceNumber": "Número de factura",
+    "supplier": "De",
+    "customer": "Facturar a",
+    "name": "Nombre / empresa",
+    "address": "Dirección",
+    "city": "Ciudad",
+    "zip": "Código postal",
+    "companyId": "N.º de empresa:",
+    "vatId": "N.º de identificación fiscal",
+    "clientEmail": "Correo electrónico del cliente",
+    "pickClient": "Elige un cliente",
+    "lookup": "Buscar empresa",
+    "lookingUp": "Buscando…",
+    "supplierAddress": "120 Market Street",
+    "supplierCity": "San Francisco, California",
+    "supplierZip": "94105",
+    "customerAddress": "48 Harbor Drive",
+    "customerCity": "Oakland, California",
+    "customerZip": "94607",
+    "customerVatId": "94-3141592",
+    "customerEmail": "billing@pixelstudio.com",
+    "items": "Elementos",
+    "itemDescription": "Descripción del artículo",
+    "itemValue": "Rediseño de la web",
+    "quantity": "Cantidad",
+    "unit": "Unidad",
+    "unitValue": "unidades",
+    "unitPrice": "Precio unitario",
+    "addItem": "Añadir artículo",
+    "total": "Total",
+    "invoices": "Facturas",
+    "tabAll": "Todo",
+    "tabSent": "Enviado",
+    "tabPaid": "De pago",
+    "tabOverdue": "Vencido",
+    "search": "Busca por cliente o número de factura…",
+    "bakery": "Mill Lane Bakery LLC",
+    "sentToast": "Factura enviada a {email}",
+    "navMain": "Inicio",
+    "navTools": "Herramientas",
+    "navSystem": "Sistema",
+    "navOverview": "Resumen",
+    "navInvoices": "Facturas",
+    "navClients": "Clientes",
+    "navExpenses": "Gastos",
+    "navTaxes": "Estimación de impuestos",
+    "navRecurring": "Recurrente",
+    "navSettings": "Configuración"
+  },
+  "appDemo": {
+    "pages": [
+      {
+        "title": "Todo de un vistazo",
+        "desc": "Ingresos, gastos, beneficios y lo que queda pendiente de pago. Un gráfico del año y los gastos por categoría."
+      },
+      {
+        "title": "Todas tus facturas",
+        "desc": "Con un solo clic puedes ver qué está pagado, enviado o pendiente de pago."
+      },
+      {
+        "title": "Directorio de clientes",
+        "desc": "Busca una empresa por nombre, número de registro o correo electrónico."
+      },
+      {
+        "title": "Gastos sin tener que volver a teclear",
+        "desc": "Escribe una frase de un recibo y Fakturo completará el nombre del proveedor, el importe y la categoría."
+      },
+      {
+        "title": "Facturas periódicas",
+        "desc": "Se emite y envía automáticamente, según lo previsto, una cuota mensual o una licencia anual."
+      },
+      {
+        "title": "Recordatorios",
+        "desc": "Elige el tono y los días. Tu cliente recibe un correo electrónico de recordatorio educado y tú no tienes que escribir nada."
+      },
+      {
+        "title": "Importar datos",
+        "desc": "¿Te cambias de otra app? Sube un archivo de exportación y tus facturas y clientes se transferirán solos."
+      }
+    ],
+    "newInvoice": "Nueva factura",
+    "navMain": "Principal",
+    "navTools": "Herramientas",
+    "navSystem": "Sistema",
+    "navDashboard": "Resumen",
+    "navInvoices": "Facturas",
+    "navClients": "Clientes",
+    "navExpenses": "Gastos",
+    "navTaxes": "Estimación de impuestos",
+    "navRecurring": "Recurrente",
+    "navImport": "Importar datos",
+    "navSettings": "Configuración",
+    "plan": "Pro plan",
+    "install": "Instala la app",
+    "signOut": "Cerrar sesión",
+    "account": "Jane",
+    "overview": "Resumen",
+    "overviewSub": "Pro plan · facturas ilimitadas",
+    "editLayout": "Editar diseño",
+    "statRevenue": "Ingresos totales",
+    "statExpenses": "Gastos totales",
+    "statProfit": "Beneficio neto",
+    "statVat": "IVA a pagar",
+    "statPending": "A la espera de pago",
+    "chartTitle": "Ingresos frente a gastos",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "categories": "Gastos por categoría",
+    "catOffice": "Office",
+    "catMarketing": "Marketing",
+    "catSoftware": "Software",
+    "monthly": "Resumen mensual",
+    "colMonth": "Mes",
+    "colInvoices": "Facturas",
+    "colInvoiced": "Facturado",
+    "colPaid": "De pago",
+    "colOverdue": "Vencido",
+    "invoices": "Facturas",
+    "tabAll": "Todo",
+    "tabSent": "Enviado",
+    "tabPaid": "De pago",
+    "tabOverdue": "Vencido",
+    "tabDrafts": "Borradores",
+    "tabQuotes": "Presupuestos",
+    "statusDraft": "Borrador",
+    "search": "Busca por cliente o número de factura…",
+    "colCustomer": "Cliente",
+    "colNumber": "Número",
+    "colIssued": "Publicado",
+    "colDue": "Fecha de entrega",
+    "colStatus": "Estado",
+    "colAmount": "Importe",
+    "clients": "Clientes",
+    "clientsCount": "6 clientes en total",
+    "newClient": "Nuevo cliente",
+    "clientSearch": "Busca por cliente, número de empresa, correo electrónico…",
+    "companyId": "N.º de empresa{id}",
+    "clientInvoices": "Facturas →",
+    "clientNames": [
+      "Café Novus LLC",
+      "Green Atelier",
+      "Mill Lane Bakery LLC",
+      "Riverside Coffee",
+      "Carpintería Oak & Grain"
+    ],
+    "clientCities": [
+      "San Francisco",
+      "Oakland",
+      "Austin",
+      "Denver",
+      "Portland",
+      "Seattle"
+    ],
+    "clientEmails": [
+      "billing@pixelstudio.com",
+      "hello@greenatelier.com",
+      "hi@holubatelier.com",
+      "invoices@coffeeandcode.com",
+      "accounts@milllanebakery.com",
+      "info@cafenovus.com"
+    ],
+    "expensesTitle": "Gastos",
+    "expensesSub": "Lleva un control de tus gastos a efectos fiscales",
+    "addExpense": "Añadir gasto",
+    "byEmail": "Gastos por correo electrónico",
+    "byEmailText": "Reenvía aquí un recibo o una factura de un proveedor y el gasto aparecerá en tu lista.",
+    "quickEntry": "Introducción rápida",
+    "quickEntryText": "Escribe una frase del recibo y nosotros rellenamos los campos por ti.",
+    "quickTyped": "{amount}, de la suscripción a Adobe, ayer",
+    "quickPlaceholder": "{amount}, de la suscripción a Adobe, ayer…",
+    "recognize": "Reconocer",
+    "expensesTotal": "{currency} ()",
+    "vat": "IVA",
+    "wework": "Mesa de coworking, septiembre",
+    "metaAds": "Campaña de Instagram",
+    "adobe": "Suscripción a Creative Cloud",
+    "date": "Fecha",
+    "category": "Categoría",
+    "vendor": "Proveedor / nombre",
+    "note": "Descripción (opcional)",
+    "amount": "Importe",
+    "currency": "Moneda",
+    "vatDeductible": "IVA recuperable",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "recurringTitle": "Facturas periódicas",
+    "recurringSub": "Facturas generadas automáticamente según lo programado",
+    "newTemplate": "Nueva plantilla",
+    "tplWeb": "Gestión de la página web",
+    "tplHosting": "Alojamiento y mantenimiento",
+    "tplLicense": "Licencia de tienda online",
+    "monthlyFreq": "Mensual",
+    "quarterly": "Trimestral",
+    "yearly": "Anual",
+    "next": "Siguiente{date}",
+    "active": "Activo",
+    "paused": "En pausa",
+    "settings": "Configuración",
+    "settingsSub": "Suscripción, detalles de la factura y automatización",
+    "planSection": "Plan y suscripción",
+    "planSectionText": "Tu plan, la renovación de la suscripción y las facturas de Fakturo.",
+    "planMonthly": "suscripción mensual",
+    "autoRenew": "Renovar automáticamente",
+    "autoRenewText": "Tu próximo pago se realizará el {date}. Puedes desactivar esta opción cuando quieras.",
+    "remindersSection": "Recordatorios",
+    "remindersText": "Fakturo Envía un correo a tu cliente cuando una factura esté a punto de vencer o ya esté vencida. Elige cuándo y en qué tono.",
+    "tone": "Tono de recordatorio",
+    "when": "Cuándo enviar recordatorios",
+    "afterDue": "después de la fecha de vencimiento",
+    "saveSettings": "Guardar configuración",
+    "saved": "Guardado",
+    "importTitle": "Importar datos",
+    "importSub": "Importa tus facturas y clientes desde otra app o una hoja de cálculo.",
+    "reading": "Leyendo archivos…",
+    "dropHere": "Suelta aquí tus archivos de exportación",
+    "dropHint": "ZIP, ISDOC, ISDOCX o CSV: nos encargaremos de descifrar lo que hay dentro",
+    "pickFiles": "Elige archivos",
+    "foundInvoices": "42 facturas de ISDOC",
+    "foundDetail": "17 clientes · incluyendo artículos e IVA",
+    "converting": "Importando… {count} de 42",
+    "convert": "Importar 42 facturas",
+    "converted": "Se han importado 42 facturas · 17 clientes nuevos",
+    "convertedNote": "Las facturas antiguas se marcan como pagadas, así que no se enviarán recordatorios por ellas.",
+    "whereFrom": "¿De dónde vienes?",
+    "importSteps": [
+      "Facturas → Exportar → Formato ISDOC. Recibes un archivo ZIP con todas las facturas.",
+      "Creamos los clientes directamente a partir de las facturas.",
+      "Sube aquí el archivo ZIP, no hace falta descomprimirlo."
+    ]
+  },
+  "reminders": {
+    "tones": {
+      "pratelsky": {
+        "label": "Amable",
+        "description": "Cálida, como entre personas que se conocen."
+      },
+      "vecny": {
+        "label": "Estilo sobrio",
+        "description": "Breves y claros, sin florituras."
+      },
+      "formalni": {
+        "label": "Formal",
+        "description": "Un tono oficial para empresas e instituciones."
+      }
+    },
+    "days": "{n, plural, one {# día} other {# días}}",
+    "beforeDue": "{days} antes de la fecha de vencimiento",
+    "afterDue": "{days} tras la fecha de vencimiento",
+    "labelBefore": "Recordatorio antes de la fecha de vencimiento",
+    "labelOrdinal": "Recordatorio: {ordinal} — {level}",
+    "level1": "suave",
+    "level2": "más claras",
+    "level3": "empresa",
+    "invoiceRef": "la factura n.º {number} de {sender}",
+    "greeting": "Buenos días:",
+    "greetingFormal": "Estimado/a señor/a:",
+    "subjectBefore": "Recordatorio: la factura n.º {number} vence el {days}",
+    "subjectFirst": "Recordatorio: la factura n.º {number} lleva {days} de retraso",
+    "subjectNth": "{ordinal} de recordatorio: la factura n.º {number} lleva {days} de retraso",
+    "texts": {
+      "pratelsky": {
+        "before": "Solo le recordamos que {f} vence dentro de {d}. ¡Muchas gracias!",
+        "o1": "Solo un pequeño aviso: {f} lleva {d} de retraso. Puede que simplemente se le haya pasado entre otros correos. Si el pago ya está en camino, se lo agradecemos y puede ignorar este mensaje.",
+        "o2": "Volvemos a escribirle porque {f} sigue pendiente de pago y ya lleva {d} de retraso. Le agradeceríamos mucho que pudiera abonarla en los próximos días.",
+        "o3": "Le escribimos porque {f} lleva ya {d} de retraso y el pago aún no ha llegado. Le rogamos que la abone en un plazo de 5 días hábiles. Si hay algún problema, basta con responder a este correo y lo solucionamos."
+      },
+      "vecny": {
+        "before": "Le recordamos que {f} vence dentro de {d}.",
+        "o1": "Le informamos de que {f} lleva {d} de retraso. Le rogamos que proceda a su pago.",
+        "o2": "Le informamos de que {f} sigue sin pagar y lleva {d} de retraso. Le rogamos que la abone en los próximos días.",
+        "o3": "Le informamos de que {f} lleva {d} de retraso y sigue sin pagar. Le pedimos que la abone en un plazo máximo de 5 días hábiles desde la recepción de este correo. Si ya ha realizado el pago, le rogamos que nos lo comunique."
+      },
+      "formalni": {
+        "before": "Nos permitimos recordarle que {f} vence dentro de {d}.",
+        "o1": "Nos permitimos comunicarle que {f} lleva {d} de retraso. Por la presente le solicitamos su pago.",
+        "o2": "Le comunicamos nuevamente que {f} lleva {d} de retraso y todavía no ha sido abonada. Le solicitamos su pago sin más demora.",
+        "o3": "Le comunicamos que {f} lleva {d} de retraso y, pese a los recordatorios anteriores, no ha sido abonada. Le solicitamos su pago en un plazo máximo de 5 días hábiles desde la recepción de este recordatorio. Si ya ha efectuado el pago, le rogamos que considere este mensaje sin efecto."
+      }
+    },
+    "preview": "Vista previa — {label}",
+    "escalates": "Cada recordatorio tras la fecha de vencimiento se vuelve un poco más firme, pero sigue siendo cortés.",
+    "toneGroup": "Tono de recordatorio",
+    "emailBadge": "Recordatorio: {ordinal}",
+    "emailInvoiceNumber": "Número de factura",
+    "emailDueDate": "Fecha de vencimiento",
+    "emailAmount": "Importe a pagar",
+    "emailCta": "Ver factura y pagar",
+    "emailCtaHint": "Pago mediante código QR y datos bancarios"
+  },
+  "invoiceDetail": {
+    "autoReminders": "Recordatorios automáticos",
+    "editInSettings": "Editar en Ajustes",
+    "remindersOff": "Tienes los recordatorios desactivados.",
+    "due": "Fecha de entrega",
+    "overdue": "Vencido",
+    "noClientEmail": "Esta factura no tiene el correo electrónico del cliente, así que no se enviarán recordatorios.",
+    "rowSent": "Enviado",
+    "rowPlanned": "Programado",
+    "rowSkipped": "No enviado"
+  },
+  "settings": {
+    "remindersWhen": "Cuándo enviar recordatorios",
+    "remindersAfterDue": "después de la fecha de vencimiento",
+    "remindersNote": "Solo se envían recordatorios de las facturas marcadas como «Enviadas» que tengan el correo electrónico de un cliente. En cuanto se paga la factura, dejan de enviarse.",
+    "saveSettings": "Guardar configuración",
+    "saved": "Guardado",
+    "saveFailed": "No se ha podido guardar."
+  },
+  "featuresPage": {
+    "metaTitle": "Funcionalidades – Fakturo",
+    "metaDescription": "Todo lo que necesitas para facturar como un profesional. Facturas en 30 segundos, conciliación de pagos a partir de extractos bancarios, facturas periódicas y exportaciones para tu contable.",
+    "kicker": "Características",
+    "titleA": "Todo lo que necesitas para facturar",
+    "titleB": "Nada más",
+    "text": "Fakturo Está diseñada para que puedas crear una factura en 30 segundos, no en 30 minutos.",
+    "cta": "Pruébala gratis →",
+    "groups": [
+      {
+        "title": "Crear facturas",
+        "desc": "Una factura en 30 segundos, sin clics innecesarios.",
+        "items": [
+          "Autocompletado de clientes y artículos desde tu directorio",
+          "Plantillas para las facturas que envías una y otra vez",
+          "El IVA se calcula automáticamente según los tipos de tu país",
+          "Facturas en varias divisas: EUR, USD, GBP, PLN y CZK",
+          "PDF para descargar o enviar directamente desde la app",
+          "Código QR de pago en la factura que pueden leer los bancos locales",
+          "Facturas en diez idiomas"
+        ]
+      },
+      {
+        "title": "Clientes y directorio",
+        "desc": "Toda la información sobre un cliente en un solo sitio.",
+        "items": [
+          "Un directorio central de clientes",
+          "Las etiquetas correctas de la empresa y del número de IVA para cada país",
+          "Historial de facturas por cliente",
+          "País del cliente para la inversión del sujeto pasivo",
+          "Exportación de clientes a CSV"
+        ]
+      },
+      {
+        "title": "Seguimiento de pagos",
+        "desc": "Entérate de lo que está pagado y lo que queda pendiente, sin necesidad de una hoja de cálculo.",
+        "items": [
+          "Conciliación de pagos a partir de extractos bancarios subidos (CSV)",
+          "Recordatorios: primero, segundo, tercero. Tú marcas el tono.",
+          "Un panel de control claro: pagadas, pendientes, vencidas",
+          "Un enlace a la factura que tu cliente puede abrir y pagar",
+          "Exportación de facturas y gastos a CSV; las facturas también se pueden exportar en formato PDF."
+        ]
+      },
+      {
+        "title": "Para tu contable",
+        "desc": "Envía tus registros con un solo clic.",
+        "items": [
+          "Facturas mensuales en formato PDF",
+          "Exportaciones en formato CSV de facturas, clientes y gastos",
+          "Resumen de ingresos mensuales",
+          "¿Estás registrado a efectos del IVA o no?",
+          "Inversión del sujeto pasivo y divisas extranjeras"
+        ]
+      },
+      {
+        "title": "Acceso desde el móvil",
+        "desc": "Factura desde cualquier sitio, incluso desde tu móvil.",
+        "items": [
+          "Una app web adaptativa, no hace falta instalar nada",
+          "Crea una factura en tu móvil en menos de un minuto",
+          "Añádela a tu pantalla de inicio como si fuera una app",
+          "Funciona en iOS y Android"
+        ]
+      }
+    ],
+    "ctaTitle": "Empieza gratis",
+    "ctaText": "Regístrate en un minuto y disfruta de 5 facturas al mes gratis."
+  },
+  "pricingPage": {
+    "metaTitle": "Precios: Fakturo",
+    "metaDescription": "Precios sencillos y sin sorpresas. Plan Free (5 facturas al mes), Start por CZK 99 al mes, Pro por CZK 249 al mes.",
+    "kicker": "Precios",
+    "titleA": "Precios sencillos",
+    "titleB": "Sin sorpresas",
+    "text": "Paga mensualmente, cancela cuando quieras. Sin compromiso. Empieza gratis.",
+    "faqKicker": "Preguntas frecuentes",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": [
+      {
+        "q": "¿Puedo darme de baja en cualquier momento?",
+        "a": "Sí, sin plazo de preaviso. Desactiva la renovación automática en «Configuración» y tu suscripción seguirá vigente hasta el final del periodo pagado. Después pasarás a la versión gratuita y conservarás tus facturas y datos."
+      },
+      {
+        "q": "Tengo un código de descuento. ¿Dónde lo uso?",
+        "a": "Al finalizar la compra, cuando contrates una suscripción mensual a Start o Pro, en el campo del código de descuento."
+      },
+      {
+        "q": "¿Aceptas tarjetas?",
+        "a": "Pagas con tarjeta a través del sistema de pago seguro de Stripe."
+      },
+      {
+        "q": "¿Puedo cambiar de plan cuando quiera?",
+        "a": "Sí, puedes cambiar de plan en cualquier momento en «Ajustes»."
+      },
+      {
+        "q": "¿Qué pasa si se me acaban las facturas en Free?",
+        "a": "El plan Free incluye 5 facturas al mes y hasta 5 clientes. El límite de facturas se restablece al mes siguiente, o puedes pasarte a Start para tener facturas ilimitadas."
+      },
+      {
+        "q": "¿Están seguras mis facturas?",
+        "a": "Los datos se cifran durante la transmisión (TLS), los datos de cada usuario se guardan por separado en la base de datos y esta se encuentra en la UE (Fráncfort)."
+      }
+    ],
+    "ctaTitle": "Empieza hoy mismo",
+    "ctaText": "5 facturas al mes gratis. Cancela cuando quieras.",
+    "cta": "Pruébala gratis →"
+  },
+  "recurringPage": {
+    "metaTitle": "Facturas periódicas – Fakturo",
+    "metaDescription": "Crea una factura una vez. Envíala cada mes automáticamente. Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes.",
+    "badge": "Parte del plan Pro",
+    "titleA": "Crea una factura de una vez",
+    "titleB": "Envíalo cada mes automáticamente",
+    "text": "Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes. Configúralo una vez y luego dedícate a tu trabajo, no al papeleo.",
+    "cta": "Pruébala gratis →",
+    "whoKicker": "A quién va dirigida",
+    "whoTitle": "¿Quién le saca el máximo partido?",
+    "who": [
+      {
+        "label": "Desarrolladores",
+        "desc": "Honorarios mensuales y mantenimiento"
+      },
+      {
+        "label": "Diseñadores",
+        "desc": "Proyectos recurrentes y contratos de marca"
+      },
+      {
+        "label": "Redactores",
+        "desc": "Trabajo habitual de redacción de contenidos"
+      },
+      {
+        "label": "Fotógrafos",
+        "desc": "Contratos y suscripciones anuales"
+      }
+    ],
+    "howKicker": "Cómo funciona",
+    "howTitle": "Tres pasos y ya puedes estar tranquilo",
+    "step": "Paso {n}",
+    "steps": [
+      {
+        "title": "Configurar una plantilla de factura",
+        "text": "Elige un cliente, rellena los artículos y pon el importe. Solo tienes que hacerlo una vez."
+      },
+      {
+        "title": "Elige con qué frecuencia y cuándo",
+        "text": "Mensual, trimestral o anual. La factura se envía exactamente el día que elijas."
+      },
+      {
+        "title": "Fakturo se encarga del resto",
+        "text": "La factura ya está emitida, enviada a tu cliente y a la espera de que la paguen. Solo tienes que echar un vistazo al resumen."
+      }
+    ],
+    "canKicker": "Para qué sirve",
+    "canTitle": "Facturas periódicas en Fakturo",
+    "capabilities": [
+      "Repetir mensualmente, trimestralmente o anualmente",
+      "Las facturas se envían automáticamente por correo electrónico",
+      "Conciliación de pagos con extractos bancarios",
+      "Recordatorios cuando una factura no se ha pagado",
+      "EUR, USD, GBP, PLN y CZK",
+      "Facturas de la UE con inversión del sujeto pasivo",
+      "Pausa o cancela en cualquier momento con un solo clic"
+    ],
+    "example": "Ejemplo",
+    "exampleTitle": "Honorarios mensuales · Pixel Studio",
+    "exampleTerms": "{amount} · el día 28 de cada mes",
+    "exampleDates": [
+      "28 de abril de 2026",
+      "28 de marzo de 2026",
+      "28 de mayo de 2026"
+    ],
+    "paid": "De pago",
+    "scheduled": "Programado",
+    "ctaTitle": "Configúrala hoy mismo",
+    "ctaText": "5 facturas al mes gratis. Encontrarás las facturas recurrentes en el menú de la app."
+  },
+  "aboutPage": {
+    "metaTitle": "Acerca de – Fakturo",
+    "metaDescription": "Fakturo es una herramienta moderna de facturación para autónomos. Creamos soluciones de facturación para gente que se dedica de verdad a su trabajo.",
+    "kicker": "Acerca de",
+    "title": "Así es como debería ser la facturación en 2026",
+    "textA": "Fakturo Nació de la frustración. Las herramientas de facturación que hay son demasiado complicadas, demasiado caras o demasiado feas. Creemos que se puede hacer mejor.",
+    "textB": "Empezamos en la República Checa y ahora desarrollamos nuestra aplicación para autónomos, autónomos sin sociedad y pequeñas empresas de toda Europa y EE. UU., gente que quiere dedicar el menor tiempo posible al papeleo y el mayor tiempo posible al trabajo que les gusta.",
+    "valuesKicker": "Nuestros valores",
+    "valuesTitle": "Cuatro principios que seguimos",
+    "principles": [
+      {
+        "title": "La rapidez es lo primero",
+        "text": "Cada segundo extra que pasas en la app es un segundo que te aleja de tu trabajo de verdad. Por eso nuestro objetivo es que puedas crear una factura en 30 segundos."
+      },
+      {
+        "title": "Menos es más",
+        "text": "No añadimos funciones solo por añadir. Las añadimos porque resuelven problemas reales para gente real."
+      },
+      {
+        "title": "Normas locales",
+        "text": "Tipos de IVA, números de identificación fiscal y las notas que necesitan tus facturas: todo ello según tu país, sin copiarlo de ningún otro sitio."
+      },
+      {
+        "title": "Tus datos te pertenecen",
+        "text": "Sin dependencia de un proveedor concreto. Exporta tus datos cuando quieras, en formatos abiertos. Tú siempre tienes el control de tus datos."
+      }
+    ],
+    "contactTitle": "¿Quieres ponerte en contacto conmigo?",
+    "contactText": "¿Tienes alguna idea, quieres darnos tu opinión o te gustaría trabajar con nosotros? Nos encantaría saber de ti.",
+    "contactCta": "Escríbenos →"
+  },
+  "contactPage": {
+    "metaTitle": "Contacto: Fakturo",
+    "metaDescription": "Escríbenos. Estaremos encantados de responder a tus preguntas, comentarios o problemas técnicos.",
+    "kicker": "Contacto",
+    "title": "Ponte en contacto con nosotros",
+    "text": "¿Tienes alguna pregunta, comentario o te has encontrado con algún problema? Te responderemos lo antes posible.",
+    "email": "Correo electrónico",
+    "responseTime": "Respuesta habitual",
+    "responseTimeValue": "En 24 horas los días laborables.",
+    "seat": "Con sede en",
+    "seatValue": "República Checa",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "you@email.com",
+    "subject": "Asunto",
+    "subjectPick": "Elige un tema…",
+    "subjectProduct": "Pregunta sobre el producto",
+    "subjectSupport": "Soporte técnico",
+    "subjectBilling": "Facturación y pagos",
+    "subjectPartnership": "Colaboración",
+    "subjectOther": "Otros",
+    "message": "Mensaje",
+    "messagePlaceholder": "Escríbenos lo que quieras…",
+    "consent": "Acepto que se traten mis datos personales según la <link>política de privacidad</link>.",
+    "sending": "Enviando…",
+    "send": "Enviar mensaje →",
+    "sendFailed": "No se ha podido enviar tu mensaje. Inténtalo de nuevo.",
+    "sentTitle": "Mensaje enviado",
+    "sentText": "Te responderemos a <strong>{email}</strong> tan pronto como podamos. Normalmente, en un plazo de 24 horas."
+  },
+  "api": {
+    "invalidData": "Datos no válidos.",
+    "contactTooMany": "Hay demasiados mensajes, inténtalo de nuevo dentro de un momento.",
+    "contactMissing": "Rellena todos los campos, por favor.",
+    "contactTooLong": "El texto es demasiado largo.",
+    "contactFailed": "No se ha podido enviar tu mensaje",
+    "tooManyRequests": "Demasiadas solicitudes, inténtalo de nuevo dentro de un momento.",
+    "tooManyDownloads": "Demasiadas descargas, inténtalo de nuevo dentro de un momento.",
+    "badRequest": "Solicitud no válida",
+    "invoiceIncomplete": "Faltan el proveedor, el cliente o las partidas de la factura",
+    "tooManyItems": "Demasiados elementos",
+    "pdfFailed": "No se ha podido generar el PDF",
+    "emailMissing": "Falta el correo electrónico",
+    "sendFailed": "No se ha podido enviar la factura",
+    "recurringMailFailedTitle": "No se ha podido enviar una factura por correo electrónico",
+    "recurringMailFailed": "Se ha emitido la factura periódica n.º {number} ({client}), pero no se ha podido enviar por correo electrónico. Envíala manualmente, por favor.",
+    "userCreateFailed": "No se ha podido crear tu cuenta.",
+    "limitReached": "Has alcanzado el límite de facturas de «{limit}» al mes (plan Free). Cambia a Start o Pro.",
+    "quotesPaid": "Los presupuestos forman parte de los planes Start y Pro.",
+    "foreignCurrencyPaid": "La facturación en moneda extranjera está incluida en los planes Start y Pro.",
+    "duplicateNumber": "Ya estás usando este número de factura.",
+    "saveFailed": "No se ha podido guardar la factura.",
+    "invalidCompanyId": "ID de empresa no válido",
+    "missingInvoiceIds": "Faltan los números de factura",
+    "missingFile": "Falta el archivo",
+    "noTransactions": "No se han podido leer las transacciones. Comprueba el formato del archivo.",
+    "expensesPaid": "El control de gastos está incluido en los planes Start y Pro.",
+    "inboxCreateFailed": "No se ha podido crear la dirección",
+    "inboxChangeFailed": "No se ha podido cambiar la dirección",
+    "emptyText": "El texto está vacío",
+    "parseFailed": "No se ha podido procesar el texto",
+    "receiptFormats": "Formatos compatibles: JPG, PNG, WEBP, HEIC, PDF",
+    "receiptTooLarge": "Un recibo puede tener un tamaño máximo de 8 MB",
+    "receiptUploadFailed": "No se ha podido subir el recibo",
+    "invalidReceipt": "Recibo no válido",
+    "invalidVendor": "Proveedor no válido",
+    "invalidDescription": "Descripción no válida",
+    "invalidAmount": "Importe no válido",
+    "invalidCurrency": "Moneda no válida",
+    "invalidCategory": "Categoría no válida",
+    "invalidDate": "Fecha no válida",
+    "nothingToChange": "No hay que cambiar nada",
+    "expenseNotFound": "No se ha encontrado el gasto",
+    "unknownExport": "Tipo de exportación desconocido",
+    "pohodaPro": "La exportación a XML de Pohoda forma parte del plan Pro.",
+    "attachFile": "Adjunta al menos un archivo",
+    "filesTooLarge": "Los archivos suman más de 4 MB; por favor, envíalos por correo electrónico a support@fakturo.online",
+    "fileUploadFailed": "No se ha podido subir el archivo",
+    "importMissing": "No hay datos que importar",
+    "unknownImport": "Tipo de importación desconocido",
+    "importFailed": "No se ha podido guardar la importación",
+    "templatesPro": "Las plantillas de artículos forman parte del plan Pro.",
+    "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+    "logoFormats": "Formatos compatibles: PNG, JPG, SVG, WEBP",
+    "logoTooLarge": "El logotipo no puede superar los 2 MB.",
+    "logoUploadFailed": "No se ha podido subir el logotipo",
+    "recurringPro": "Las facturas periódicas forman parte del plan Pro.",
+    "profilesPro": "Los perfiles de remitente múltiples forman parte del plan Pro.",
+    "remindersPro": "Los recordatorios automáticos forman parte del plan Pro.",
+    "noSubscription": "No tienes ninguna suscripción activa.",
+    "subscriptionChangeFailed": "No se pudo modificar la suscripción.",
+    "supportMissing": "Falta el asunto o el mensaje",
+    "vatDefault": "Tarifa predeterminada",
+    "vatBooks": "Los libros están sujetos al tipo de IVA del 0 %.",
+    "vatReduced": "El alojamiento, la restauración y determinados servicios básicos están sujetos al tipo reducido del 12 %.",
+    "vatStandard": "El tipo impositivo estándar del 21 % para servicios, informática, consultoría y la mayoría de los productos.",
+    "vatError": "Error de evaluación",
+    "clientLimit": "El plan Free está limitado a los clientes de {limit}. Cambia a Start o Pro.",
+    "tooManyFiles": "Puedes enviar como máximo {max} archivos a la vez",
+    "tooManyRecords": "Puedes enviar como máximo {max} registros de una sola vez",
+    "csvInvoices": [
+      "Número",
+      "Tipo",
+      "Estado",
+      "Fecha de emisión",
+      "Fecha de entrega",
+      "Fecha de vencimiento",
+      "Cliente",
+      "ID de la empresa cliente",
+      "N.º de IVA del cliente",
+      "Correo electrónico del cliente",
+      "Moneda",
+      "Net",
+      "IVA",
+      "Total",
+      "Referencia de pago"
+    ],
+    "csvClients": [
+      "Nombre",
+      "N.º de identificación de la empresa",
+      "N.º de IVA",
+      "Correo electrónico",
+      "Teléfono",
+      "Dirección",
+      "Ciudad",
+      "Código postal",
+      "País"
+    ],
+    "csvExpenses": [
+      "Fecha",
+      "Proveedor",
+      "Descripción",
+      "Categoría",
+      "Importe",
+      "Moneda",
+      "IVA recuperable"
+    ],
+    "yes": "Sí",
+    "no": "no"
+  },
+  "invoiceDoc": {
+    "titles": {
+      "faktura": "Factura fiscal",
+      "zalohova": "Factura de depósito",
+      "opravny": "Nota de crédito",
+      "nabidka": "Presupuesto"
+    },
+    "titlesNonPayer": {
+      "faktura": "Factura",
+      "opravny": "Nota de crédito"
+    },
+    "payment": {
+      "bank_transfer": "Transferencia bancaria",
+      "cash": "Efectivo",
+      "card": "Tarjeta"
+    },
+    "vat": "IVA",
+    "vatRow": "{vat} ({rate}%)",
+    "vatBase": "{vat} base",
+    "recapRate": "{vat} tarifa",
+    "recapBase": "Net",
+    "recapVat": "{vat} importe",
+    "recapTotal": "Total",
+    "bankAccount": "Cuenta bancaria",
+    "reference": "Referencia de pago",
+    "paymentMethod": "Forma de pago",
+    "amountDue": "Importe a pagar",
+    "qr": "Pago mediante código QR",
+    "paymentTerms": "La fecha de vencimiento se muestra más arriba. El pago se considera efectuado el día en que el importe se abona en la cuenta del proveedor.",
+    "vatExempt": "El proveedor no está registrado a efectos del IVA.",
+    "reverseCharge": "Autoliquidación: el IVA debe ser declarado por el cliente.",
+    "numberPrefix": "N.º{number}",
+    "issued": "Fecha de emisión",
+    "supplyDate": "Fecha de entrega",
+    "due": "Fecha de vencimiento",
+    "supplier": "De",
+    "customer": "Facturar a",
+    "companyId": "N.º de identificación de la empresa",
+    "vatId": "N.º de IVA",
+    "colDescription": "Descripción",
+    "colQty": "Cantidad",
+    "colUnit": "Unidad",
+    "colPrice": "Precio unitario",
+    "notes": "Notas",
+    "thanks": "Gracias por su confianza",
+    "footerNumber": "N.º de factura{number}",
+    "footerIssued": "Publicado con Fakturo · {date}",
+    "fileName": "factura -{number}",
+    "emailSubject": "Factura n.º {number} de {sender}",
+    "emailTitle": "N.º de factura{number}",
+    "emailGreeting": "Buenos días:",
+    "emailIntro": "Adjunto encontrará la factura de {sender}.",
+    "emailIntroRecurring": "Adjunto encontrará la factura periódica de {sender}.",
+    "emailInvoiceNumber": "Número de factura",
+    "emailDueDate": "Fecha de vencimiento",
+    "emailCta": "Ver factura y pagar",
+    "emailCtaHint": "Datos de pago",
+    "emailAttached": "La factura se adjunta en formato PDF.",
+    "pageTitle": "Factura – Fakturo",
+    "downloadPdf": "Descargar PDF",
+    "howToPay": "Cómo pagar",
+    "scanInApp": "Escanéelo en su aplicación bancaria",
+    "accountNumber": "Número de cuenta",
+    "amount": "Importe",
+    "validUntil": "Válido hasta",
+    "colItem": "Elemento",
+    "colQtyFull": "Cantidad",
+    "colAmount": "Precio",
+    "baseRow": "Net en {rate}%",
+    "issuedVia": "Publicado con",
+    "copy": "Texto",
+    "copied": "Copiado",
+    "status": {
+      "draft": "Borrador",
+      "sent": "A la espera de pago",
+      "paid": "De pago",
+      "overdue": "Vencido",
+      "cancelled": "Cancelado"
+    }
+  },
+  "invoiceForm": {
+    "vat": "IVA",
+    "titleNew": "Nueva factura",
+    "titleEdit": "Factura {number}",
+    "subtitle": "Rellena los datos que aparecen a continuación",
+    "copy": "Duplicado",
+    "pdf": "PDF",
+    "json": "JSON",
+    "clientLink": "Enlace del cliente",
+    "linkCopied": "Enlace copiado",
+    "copyLinkPrompt": "Copia el enlace de la factura:",
+    "email": "Correo electrónico",
+    "convert": "Convertir en factura",
+    "saveDraft": "Guardar borrador",
+    "send": "Enviar",
+    "saveAndSend": "Guardar y enviar",
+    "docType": "Tipo de documento",
+    "types": {
+      "faktura": "Factura",
+      "zalohova": "Factura de depósito",
+      "nabidka": "Presupuesto",
+      "opravny": "Nota de crédito"
+    },
+    "paidSuffix": "{label} (Start)",
+    "invoiceNumber": "Número de factura",
+    "currency": "Moneda",
+    "issueDate": "Fecha de emisión",
+    "dueDate": "Fecha de vencimiento",
+    "supplyDate": "Fecha de entrega",
+    "reference": "Referencia de pago",
+    "paymentMethod": "Forma de pago",
+    "payment": {
+      "bank_transfer": "Transferencia bancaria",
+      "cash": "Efectivo",
+      "card": "Tarjeta"
+    },
+    "language": "Idioma de la factura",
+    "languageDefault": "Desde el menú de configuración ({language})",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "inDays": "{n} días",
+    "sameAsIssue": "Igual que la fecha de emisión",
+    "supplier": "De",
+    "customer": "Facturar a",
+    "loadProfile": "Cargar perfil…",
+    "myDetails": "Mis datos…",
+    "name": "Nombre / empresa",
+    "address": "Dirección",
+    "city": "Ciudad",
+    "zip": "Código postal",
+    "country": "País",
+    "companyId": "N.º de identificación de la empresa",
+    "vatId": "N.º de IVA",
+    "aresLookup": "Rellena desde ARES",
+    "aresLoading": "Buscando…",
+    "aresNotFound": "No se ha encontrado la empresa",
+    "registry": "Registro de la empresa",
+    "registryPlaceholder": "Por ejemplo: registrada en Inglaterra y Gales, n.º 01234567",
+    "iban": "Número de cuenta / IBAN",
+    "ibanPlaceholder": "DE89 3704 0044 0532 0130 00",
+    "senderEmail": "Correo electrónico",
+    "phone": "Teléfono",
+    "web": "Página web",
+    "webPlaceholder": "www.company.com",
+    "clientEmail": "Correo electrónico del cliente",
+    "items": "Elementos",
+    "vatPayer": "{vat} registrado",
+    "vatAllAria": "{vat} tarifa para todos los elementos",
+    "vatOption": "{vat} {rate}%",
+    "rateOption": "{rate}",
+    "noVat": "Sin impuestos: en EE. UU., el impuesto sobre las ventas no suele aplicarse a los servicios.",
+    "colDescription": "Descripción",
+    "colQty": "Cantidad",
+    "colUnit": "Unidad",
+    "colPrice": "Precio unitario",
+    "itemPlaceholder": "Descripción del artículo",
+    "unitLabel": "Unidad",
+    "priceLabel": "Precio unitario",
+    "priceAria": "Precio por unidad",
+    "itemVatAria": "{vat} Valora este artículo",
+    "removeItem": "Eliminar elemento {n}",
+    "vatSuggested": "{vat} Sugerido automáticamente: {reason}",
+    "addItem": "Añadir artículo",
+    "defaultUnit": "unidades",
+    "notes": "Notas",
+    "notesPlaceholder": "Condiciones de pago, datos bancarios, un mensaje de agradecimiento…",
+    "reverseCharge": "Inversión del sujeto pasivo",
+    "reverseChargeHint": "En la factura aparecerá: «{note}»",
+    "summary": "Resumen",
+    "vatBase": "{vat} base",
+    "vatRow": "{vat} ({rate}%)",
+    "total": "Total",
+    "approxHome": "≈ en {currency} (tipo de cambio del CNB {rate})",
+    "qr": "Pago mediante código QR",
+    "qrHint": "Escanea el código en tu app bancaria",
+    "sendTitle": "Enviar factura por correo electrónico",
+    "sent": "Factura enviada",
+    "sentTo": "Correo electrónico enviado a {email}",
+    "sendIntro": "La factura se enviará como archivo adjunto en formato PDF.",
+    "recipient": "Correo electrónico del destinatario",
+    "recipientPlaceholder": "client@company.com",
+    "resendTestMode": "El envío de correos electrónicos todavía está en modo de prueba y solo se puede enviar a la dirección del titular de la cuenta. Hay que verificar el dominio en «Reenviar».",
+    "sendFailed": "El envío ha fallado. Inténtalo de nuevo.",
+    "duplicateNumber": "Ya estás usando este número de factura. Inténtalo de nuevo.",
+    "saveFailed": "No se ha podido guardar la factura. Inténtalo de nuevo."
+  },
+  "recurringForm": {
+    "title": "Nueva factura periódica",
+    "noProfile": "Aún no tienes un perfil de remitente: créate uno en «Configuración» para que la factura incluya tus datos.",
+    "templateName": "Nombre de la plantilla",
+    "templatePlaceholder": "Por ejemplo: «Asistencia mensual»",
+    "defaultName": "Factura para {client}",
+    "email": "Correo electrónico",
+    "recurrence": "Repeticiones",
+    "recurrences": {
+      "weekly": "Semanal",
+      "monthly": "Mensual",
+      "quarterly": "Trimestral",
+      "yearly": "Anual"
+    },
+    "firstIssue": "Primer número",
+    "firstNextMonth": "El día 1 del mes que viene",
+    "dueDays": "Condiciones de pago (días)",
+    "noVat": "No {vat}",
+    "pricePlaceholder": "Precio",
+    "total": "Total por factura:",
+    "note": "Nota (opcional)",
+    "create": "Crear plantilla",
+    "errNoProfile": "Primero, crea un perfil de remitente en «Configuración».",
+    "errNoClient": "Introduce los datos del cliente.",
+    "errNoItems": "Añade al menos un artículo.",
+    "errSave": "No se ha podido guardar."
+  },
+  "taxEstimate": {
+    "title": "Estimación de impuestos",
+    "subtitle": "Un cálculo orientativo de impuestos y cotizaciones para {year}",
+    "subtitleFree": "Más o menos cuánto vas a pagar en impuestos y cotizaciones",
+    "upsellTitle": "Calculadora de impuestos y cotizaciones",
+    "upsellText": "A partir de tus facturas y gastos, calculamos el impuesto sobre la renta y las cotizaciones según la normativa de tu país. Incluido en los planes Start y Pro.",
+    "disclaimer": "Esto es un presupuesto, no una declaración de la renta. Se basa en el caso de una persona soltera que se dedica a esto como actividad principal, sin hijos ni otras deducciones. Para tu situación concreta, consulta con un asesor fiscal.",
+    "rulesFor": "Normas: {country}, {year}",
+    "olderRules": "Todavía no tenemos las tarifas de {year}, así que usamos las de {rulesYear}.",
+    "inputs": "Datos de entrada",
+    "actual": "Hasta ahora",
+    "projection": "Previsión para todo el año",
+    "income": "Ingresos del año (sin IVA)",
+    "incomeHint": "Las facturas pagadas de {year} ({count}) suman hasta ahora {paid}. {pending} sigue pendiente de pago y no se cuenta.",
+    "expenses": "Gastos del año",
+    "expensesHint": "Los gastos registrados en {year} ({count}) suman hasta ahora {amount}.",
+    "expensesIgnored": "En este régimen, el impuesto se calcula en función de la facturación, así que no se tienen en cuenta los gastos reales.",
+    "skippedForeign": "No se han tenido en cuenta los elementos en una moneda distinta de {currency} (un total de {count}).",
+    "resultLabel": "Imputación de impuestos y cotizaciones",
+    "perIncome": "sobre {share}% de los ingresos",
+    "setAside": "Reserva unos {amount} al mes",
+    "profit": "Beneficio / base imponible",
+    "total": "Total del año",
+    "sources": "Fuentes",
+    "lines": {
+      "incomeTax": "Impuesto sobre la renta",
+      "selfEmployment": "Impuestos para autónomos (Seguridad Social y Medicare)",
+      "nationalInsurance": "Seguridad Social (Clase 4)",
+      "usc": "USC (Tasa Social Universal)",
+      "prsi": "PRSI (Clase S)",
+      "social": "Seguridad social",
+      "health": "Seguro médico",
+      "care": "Seguro de cuidados de larga duración",
+      "solidarity": "Recargo solidario",
+      "pension": "Seguro de pensiones",
+      "otherSocial": "Seguro de accidentes y previsión para autónomos",
+      "substituteTax": "Impuesto sustitutivo (imposta sostitutiva)"
+    },
+    "options": {
+      "SK": {
+        "expenses": {
+          "label": "Gastos",
+          "values": {
+            "real": "Gastos reales",
+            "flat": "Gastos a tanto alzado: 60 % (máx. €20,000)"
+          }
+        }
+      },
+      "PL": {
+        "form": {
+          "label": "Fiscalidad",
+          "values": {
+            "scale": "Escala impositiva (12 / 32 %)",
+            "linear": "Impuesto fijo del 19 %",
+            "lumpSum": "Ryczałt 12 % (servicios informáticos)"
+          }
+        }
+      },
+      "FR": {
+        "activity": {
+          "label": "Actividad",
+          "values": {
+            "bnc": "Profesión liberal (BNC)",
+            "services": "Servicios (BIC)",
+            "goods": "Venta de productos"
+          }
+        },
+        "mode": {
+          "label": "Impuesto sobre la renta",
+          "values": {
+            "scale": "Escala progresiva",
+            "liberatory": "Pago liberatorio"
+          }
+        }
+      },
+      "IT": {
+        "activity": {
+          "label": "Actividad",
+          "values": {
+            "professional": "Profesiones (coeficiente del 78 %)",
+            "services": "Otros servicios (coeficiente del 67 %)",
+            "commerce": "Comercio (coeficiente del 40 %)"
+          }
+        },
+        "startup": {
+          "label": "Nuevo negocio",
+          "values": {
+            "no": "No, tipo del 15 %",
+            "yes": "Primeros 5 años, tipo del 5 %"
+          }
+        }
+      }
+    },
+    "notes": {
+      "usState": "El impuesto sobre la renta estatal y municipal no está incluido; varía según el estado (desde el 0 % hasta alrededor del 13 %).",
+      "usQbi": "Incluye la deducción del 20 % por ingresos empresariales (QBI); a partir de un$197,300s de ingresos imponibles, no se aplica debido a los límites para las empresas de servicios.",
+      "usEstimated": "Los impuestos se pagan mediante pagos trimestrales a cuenta.",
+      "gbScotland": "En Escocia hay diferentes tipos impositivos del IRPF.",
+      "gbPayments": "Los impuestos se pagan a través de la autodeclaración, normalmente con dos pagos a cuenta.",
+      "iePreliminary": "El PRSI se calcula según la tasa media de 2026 (4,2 % hasta septiembre, 4,35 % a partir de octubre). El impuesto se paga como impuesto a cuenta.",
+      "skSocialFirstYear": "La Seguridad Social no se paga durante el primer año de actividad y, a partir de entonces, solo a partir de un umbral de ingresos establecido por ley; el presupuesto parte de la base de que lo pagas.",
+      "skAdvances": "El tipo del 15 % se aplica a los autónomos con ingresos de hasta €100,000; por encima de esa cifra, el tipo es progresivo, entre el 19 % y el 35 %.",
+      "dePension": "La mayoría de los autónomos no tienen que cotizar a la Seguridad Social (las excepciones son, por ejemplo, los profesores y los artistas a través de la KSK).",
+      "deTrade": "Los comerciantes (Gewerbetreibende) también pagan el impuesto de actividades económicas (Gewerbesteuer) sobre los beneficios que superen los €24,500, que no se incluyen aquí; las profesiones liberales no lo pagan.",
+      "deChurch": "No incluye el impuesto eclesiástico. Cuidados de larga duración con la tarifa para personas sin hijos (4,2 %), seguro médico con la cotización adicional media del 2,9 %.",
+      "atSvsBase": "SVS calcula las cotizaciones provisionales a partir de tus ingresos de hace tres años y las liquida más adelante; los pagos reales pueden variar.",
+      "atNewcomer": "Las empresas nuevas tienen una base de cotización más baja durante sus primeros años.",
+      "plPreferential": "Se aplica el régimen estándar de la ZUS. Los nuevos afiliados disfrutan de una exención inicial de 6 meses y, después, de 2 años con una cotización preferencial a la ZUS mucho más baja.",
+      "plLinearHealth": "Con el impuesto fijo, el seguro médico es parcialmente deducible; como no se ha incluido aquí, el impuesto sale un poco más alto.",
+      "frCfp": "No incluye la contribución a la formación (CFP, 0,1-0,3 %) ni el impuesto local CFE que se paga una vez al año.",
+      "frLiberatory": "El «versement libératoire» solo está disponible si los ingresos familiares no superan un umbral determinado.",
+      "frCeiling": "La facturación supera el límite de las microempresas: pasas al régimen estándar y este cálculo ya no se aplica.",
+      "esRegional": "La parte regional del IRPF varía según la comunidad autónoma; se utiliza la escala general.",
+      "esFlatRate": "Los nuevos autónomos pagan una tarifa plana de €80 al mes durante su primer año.",
+      "itInpsReduction": "Los comerciantes y artesanos acogidos al régimen forfettario pueden reducir sus cotizaciones al INPS en un 35 %.",
+      "itAdvances": "Los impuestos y las cotizaciones se pagan a cuenta (acconti) en junio y noviembre.",
+      "itCeiling": "Si la facturación supera los €85,000, ya no se aplica el régimen forfetario y esta cifra es solo orientativa.",
+      "ptFirstYear": "No se cotiza a la Seguridad Social durante los primeros 12 meses de actividad.",
+      "ptSolidarity": "Utiliza el coeficiente de 0,75 para los servicios profesionales incluidos en la lista, sin la asignación mínima de subsistencia ni otras deducciones.",
+      "nlHours": "La deducción para autónomos (zelfstandigenaftrek) da por hecho que cumples el criterio de horas (1.225 horas al año).",
+      "nlStartersaftrek": "Los nuevos emprendedores también se benefician de la «startersaftrek», que no se incluye aquí."
+    },
+    "cz": {
+      "actualLabel": "Gastos reales",
+      "flatExpLabel": "Gastos a tanto alzado {pct}%",
+      "flatTaxLabel": "Impuesto fijo ({band} por tramos)",
+      "disclaimer": "Esto es un presupuesto, no una declaración de la renta. Se parte de la base de que esta es tu actividad principal e incluye la deducción básica por contribuyente, sin otras deducciones ni desgravaciones. Para tu situación concreta, habla con un contable.",
+      "lowest": "Importe estimado más bajo de impuestos y cotizaciones",
+      "share": "sobre {share}% de los ingresos",
+      "setAside": "Reserva unos <b>{amount}</b> al mes",
+      "income": "Ingresos del año (sin IVA)",
+      "incomeHint": "Las facturas pagadas de {year} ({count}) suman hasta ahora {paid}. {pending} sigue pendiente de pago y no se cuenta.",
+      "expenses": "Gastos reales del año",
+      "expensesHint": "Los gastos registrados en {year} ({count}) suman hasta ahora {amount}.",
+      "flatExpenses": "Gastos a tanto alzado",
+      "vatPayer": "Estoy dado de alta a efectos del IVA",
+      "skippedForeign": "No se han tenido en cuenta los elementos en divisas extranjeras (un total de {count}); la estimación solo utiliza CZK.",
+      "colActual": "Gastos reales",
+      "colFlat": "Tarifa plana{pct}%",
+      "colFlatTax": "Impuesto fijo",
+      "rowExpenses": "Gastos",
+      "rowProfit": "Beneficios",
+      "rowIncomeTax": "Impuesto sobre la renta",
+      "rowSocial": "Seguridad social",
+      "rowHealth": "Seguro médico",
+      "rowTotal": "Total del año",
+      "notEligible": "n/a",
+      "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
+      "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Las cotizaciones se calculan sobre la mitad de los beneficios: cotizaciones sociales del 29,2 % (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % (mínimo {healthMin} al mes).",
+      "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
+      "flatOptions": {
+        "30": "30 % (ingresos por alquiler)",
+        "40": "40 % (profesiones liberales, derechos de autor)",
+        "60": "60 % (otros sectores)",
+        "80": "80 % (agricultura, artesanía)"
+      },
+      "reasons": {
+        "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
+        "band2": "A partir de CZK 1 millón, el régimen de impuesto único exige que la mayor parte de tus ingresos se incluya en el tipo único del 80 % o del 60 %.",
+        "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Resumen",
+    "planPro": "Pro plan · facturas ilimitadas",
+    "planStart": "Start plan · facturas ilimitadas",
+    "planFree": "{count, plural, one {# factura este mes · Plan Free} other {# facturas este mes · Plan Free}}",
+    "overdueAlert": "{count, plural, one {Hay # factura vencida} other {Hay # facturas vencidas}}",
+    "show": "Ver →",
+    "showAll": "Ver todo →",
+    "totalIncome": "Ingresos totales",
+    "paidCount": "{count, plural, one {# factura pagada} other {# facturas pagadas}}",
+    "pending": "A la espera de pago",
+    "overdue": "Vencido",
+    "upsellTitle": "Resúmenes financieros y gráficos",
+    "upsellText": "Gastos, flujo de caja, margen y un panel de control personalizable con widgets: todo ello incluido en los planes Start y Pro.",
+    "recent": "Facturas recientes",
+    "emptyTitle": "Aún no hay facturas",
+    "emptyText": "Crea tu primera factura",
+    "createInvoice": "Crear factura",
+    "importHint": "¿Vienes de otra app? Importa tus datos",
+    "dueOn": "vence el {date}",
+    "done": "Hecho",
+    "editLayout": "Editar diseño",
+    "colors": "Colores",
+    "addWidget": "Añadir widget",
+    "reset": "Restablecer",
+    "allAdded": "Todos los widgets ya están en el panel de control.",
+    "removeWidget": "Eliminar widget",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "total": "total",
+    "noExpenses": "Sin gastos",
+    "noInvoices": "No hay facturas",
+    "nothingOverdue": "No hay nada pendiente",
+    "noData": "Aún no hay datos",
+    "nothingDueSoon": "Esta semana no hay nada pendiente",
+    "daysOverdue": "{count, plural, one {# día} other {# días}}",
+    "goal": "objetivo{amount}",
+    "notePlaceholder": "Escríbete una nota…",
+    "month": "Mes",
+    "invoicesCol": "Facturas",
+    "vatBase": "Base del IVA",
+    "vat": "IVA",
+    "invoiced": "Facturado",
+    "paid": "De pago",
+    "sum": "Total",
+    "quotes": [
+      "Los pequeños pasos diarios dan grandes resultados.",
+      "Una factura enviada a tiempo es una factura pagada a tiempo.",
+      "El mejor momento para empezar fue ayer. El segundo mejor es ahora.",
+      "Libros ordenados, mente ordenada.",
+      "Los clientes se acuerdan de lo fácil que fue pagarte."
+    ],
+    "mobileHint": "Arrastra el controlador de la derecha para cambiar el orden. La disposición de tu escritorio se mantiene tal y como está.",
+    "onDashboard": "En el panel de control",
+    "emptyDashboard": "El panel de control está vacío: añade algo aquí abajo",
+    "addToDashboard": "Añadir al panel de control",
+    "removeNamed": "Quita «{name}»",
+    "colorNamed": "Color de {name}",
+    "moveNamed": "Mueve «{name}», usa las flechas arriba y abajo",
+    "resetArmed": "Toca otra vez: esto también reinicia el escritorio",
+    "resetLayout": "Restablecer el diseño predeterminado",
+    "widgets": {
+      "stat-revenue": {
+        "title": "Ingresos totales",
+        "desc": "Importe total de las facturas pagadas"
+      },
+      "stat-expenses": {
+        "title": "Gastos totales",
+        "desc": "Suma de los gastos registrados"
+      },
+      "stat-profit": {
+        "title": "Beneficio neto",
+        "desc": "Ingresos menos gastos"
+      },
+      "stat-vat": {
+        "title": "IVA a pagar",
+        "desc": "IVA de las facturas pagadas"
+      },
+      "stat-pending": {
+        "title": "A la espera de pago",
+        "desc": "Enviadas y vencidas"
+      },
+      "stat-clients": {
+        "title": "Clientes",
+        "desc": "¿Cuántos clientes tienes registrados?"
+      },
+      "stat-avg-invoice": {
+        "title": "Factura media",
+        "desc": "Importe medio de las facturas"
+      },
+      "stat-margin": {
+        "title": "Margen de beneficio",
+        "desc": "Margen como % de los ingresos"
+      },
+      "chart-revenue": {
+        "title": "Ingresos frente a gastos",
+        "desc": "Gráfico de barras de los últimos meses"
+      },
+      "chart-category": {
+        "title": "Gastos por categoría",
+        "desc": "Gráfico de donut con las categorías de gastos"
+      },
+      "chart-status": {
+        "title": "Estado de la factura",
+        "desc": "Desglose por estado"
+      },
+      "chart-currency": {
+        "title": "Monedas",
+        "desc": "Facturado por moneda"
+      },
+      "chart-weekly": {
+        "title": "Ingresos semanales",
+        "desc": "Últimas 8 semanas"
+      },
+      "list-overdue": {
+        "title": "Vencido",
+        "desc": "Facturas pendientes de pago"
+      },
+      "list-top-clients": {
+        "title": "Clientes destacados",
+        "desc": "Los 5 clientes con mayor volumen de negocio"
+      },
+      "list-recent": {
+        "title": "Facturas recientes",
+        "desc": "Las 5 facturas más recientes"
+      },
+      "list-due-soon": {
+        "title": "Próximamente",
+        "desc": "Facturas con vencimiento en un plazo de 7 días"
+      },
+      "widget-goal": {
+        "title": "Objetivo mensual",
+        "desc": "Establece un objetivo de facturación"
+      },
+      "widget-note": {
+        "title": "Nota",
+        "desc": "Una nota o lista de tareas gratuita"
+      },
+      "widget-clock": {
+        "title": "Fecha y hora",
+        "desc": "Un widget decorativo"
+      },
+      "widget-quote": {
+        "title": "Motivación",
+        "desc": "Una cita para empezar bien el día"
+      },
+      "table-monthly": {
+        "title": "Resumen mensual",
+        "desc": "Facturación mensual"
+      }
+    }
+  },
+  "expenseCategories": {
+    "software": "Software",
+    "hardware": "Hardware",
+    "marketing": "Marketing",
+    "kancelar": "Office",
+    "cestovne": "Viajes",
+    "sluzby": "Servicios",
+    "ostatni": "Otros"
+  },
+  "invoiceList": {
+    "title": "Facturas",
+    "new": "Nueva factura",
+    "filters": {
+      "all": "Todo",
+      "sent": "Enviado",
+      "paid": "De pago",
+      "overdue": "Vencido",
+      "draft": "Borradores",
+      "nabidka": "Presupuestos"
+    },
+    "search": "Busca por cliente o número de factura…",
+    "loadFailed": "No se han podido cargar las facturas",
+    "empty": "No hay facturas",
+    "showAll": "Mostrar todo",
+    "colClient": "Cliente",
+    "colNumber": "Número",
+    "colIssued": "Publicado",
+    "colDue": "Fecha de entrega",
+    "colStatus": "Estado",
+    "colAmount": "Importe"
+  },
+  "clientDetail": {
+    "back": "Volver a clientes",
+    "paidTotal": "Importe total pagado",
+    "pending": "A la espera de pago",
+    "invoiceCount": "Total de facturas",
+    "invoices": "Facturas",
+    "newInvoice": "+ Nueva factura",
+    "issuedDue": "Publicado el {issued} · fecha límite el {due}"
+  },
+  "clientPicker": {
+    "noClients": "No hay clientes guardados",
+    "notFound": "No encontrado",
+    "companyId": "ID de la empresa{id}",
+    "addToDirectory": "+ Añade un cliente a tu agenda →"
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "markAllRead": "Marcar todo como leído",
+    "empty": "Sin notificaciones"
+  },
+  "subscription": {
+    "manage": "Gestionar la suscripción",
+    "portalFailed": "No se ha podido abrir el portal de facturación. Comprueba la configuración de Stripe.",
+    "stripeError": "No se ha podido conectar a Stripe.",
+    "remindersSent": "Enviado: {count}",
+    "remindersFailed": "No se ha podido enviar.",
+    "remindersSending": "Enviando…",
+    "remindersNow": "Envía recordatorios ahora"
+  },
+  "clients": {
+    "title": "Clientes",
+    "count": "{count, plural, one {# cliente en total} other {# clientes en total}}",
+    "new": "Nuevo cliente",
+    "search": "Búsqueda por cliente, número de identificación de la empresa, correo electrónico…",
+    "notFound": "No se ha encontrado ningún cliente",
+    "empty": "Aún no hay clientes",
+    "addFirst": "+ Añade a tu primer cliente",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "invoices": "Facturas →",
+    "editTitle": "Editar cliente",
+    "name": "Nombre / empresa *",
+    "namePlaceholder": "Company Ltd",
+    "aresLookup": "Rellena desde ARES",
+    "aresLoading": "Buscando…",
+    "vatIdPlaceholder": "Por ejemplo: DE123456789",
+    "address": "Dirección",
+    "addressPlaceholder": "Calle Principal, 123",
+    "city": "Ciudad",
+    "cityPlaceholder": "Londres",
+    "zip": "Código postal",
+    "zipPlaceholder": "SW1A 1AA",
+    "country": "País",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "info@company.com",
+    "phone": "Teléfono",
+    "phonePlaceholder": "+44 20 7946 0000",
+    "notes": "Nota",
+    "notesPlaceholder": "Notas internas sobre este cliente…",
+    "saveFailed": "No se ha podido guardar.",
+    "saving": "Guardando…",
+    "saveChanges": "Guardar cambios",
+    "add": "Añadir cliente",
+    "deleteTitle": "¿Borrar cliente?",
+    "deleteText": "Esto no se puede deshacer. Se conservarán las facturas del cliente.",
+    "vatIdGeneric": "N.º de IVA"
+  },
+  "recurringList": {
+    "title": "Facturas periódicas",
+    "subtitle": "Facturas generadas automáticamente según lo programado",
+    "upsellText": "Configura una plantilla una vez y Fakturo se encarga de generarla y enviársela a tu cliente según lo previsto — forma parte del plan Pro.",
+    "newTemplate": "Nueva plantilla",
+    "confirmDelete": "¿De verdad quieres borrar esta plantilla recurrente?",
+    "loadFailed": "No se han podido cargar las plantillas",
+    "empty": "No hay facturas recurrentes",
+    "emptyText": "Crea una plantilla: Fakturo generará y enviará la factura automáticamente a partir de ella.",
+    "next": "Siguiente{date}",
+    "active": "Activo",
+    "paused": "En pausa",
+    "pause": "Pausa",
+    "activate": "Activar",
+    "delete": "Eliminar"
+  },
+  "senderProfiles": {
+    "uploadFailed": "Error al subir el archivo.",
+    "confirmDelete": "¿De verdad quieres borrar este perfil?",
+    "newProfile": "Nuevo perfil",
+    "default": "Por defecto",
+    "logo": "Logotipo",
+    "changeLogo": "Cambiar el logotipo",
+    "uploadLogo": "Subir logotipo",
+    "removeLogo": "Quita el logotipo",
+    "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+    "upgrade": "Actualizar",
+    "countryHint": "Desde este perfil se configuran el IVA, el pago mediante código QR y las notas legales que deben aparecer en las facturas.",
+    "color": "Color de la factura",
+    "colorPaid": "La opción de personalizar el color de las facturas está incluida en los planes Start y Pro.",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "delete": "Eliminar",
+    "add": "Añadir perfil de remitente",
+    "morePro": "Los perfiles de remitente múltiples forman parte del plan Pro."
+  },
+  "itemTemplates": {
+    "empty": "Sin plantillas. Guarda tus datos favoritos para rellenar las facturas más rápido.",
+    "emptyShort": "Sin plantillas. Guarda tus elementos favoritos.",
+    "perUnit": "{price}/{unit}",
+    "newTemplate": "Nueva plantilla",
+    "name": "Nombre de la plantilla",
+    "namePlaceholder": "Por ejemplo: desarrollo web",
+    "description": "Descripción del artículo",
+    "descriptionPlaceholder": "La descripción que aparece en la factura",
+    "unit": "Unidad",
+    "unitPlaceholder": "unidades, horas, días…",
+    "price": "Precio unitario",
+    "addTemplate": "Añadir plantilla",
+    "addItemTemplate": "Añadir plantilla de artículo",
+    "remove": "Eliminar plantilla",
+    "insert": "Añadir a la factura",
+    "button": "Plantillas",
+    "title": "Plantillas de artículos",
+    "saveFirst": "+ Guardar el primer elemento como plantilla",
+    "saveAs": "Guardar como plantilla",
+    "saving": "Guardando…",
+    "save": "Guardar"
+  },
+  "billing": {
+    "yearly": "anual",
+    "monthly": "mensual",
+    "changeFailed": "No se pudo modificar la suscripción.",
+    "planLine": "<b>{plan} plan</b> · suscripción a {period}",
+    "autoRenew": "Renovar automáticamente",
+    "autoRenewAria": "Renovar la suscripción automáticamente",
+    "nextPayment": "Tu próximo pago se realizará el {date}. Puedes desactivar esta opción cuando quieras.",
+    "nextPaymentUnknown": "Tu próximo pago es al final del periodo. Puedes desactivar esta opción cuando quieras.",
+    "endsOn": "Tu suscripción termina el {date}. Hasta entonces tendrás acceso a todas las funciones; después, pasarás a Free. Tus facturas y datos se mantendrán.",
+    "endsUnknown": "Tu suscripción termina al final del periodo de pago. Hasta entonces, tendrás acceso a todas las funciones; después, pasarás a Free. Tus facturas y datos se conservarán.",
+    "confirmOff": "¿Quieres desactivar la renovación? No se te cobrará nada más y pasarás del plan «{date}» al plan Free.",
+    "confirmOffUnknown": "¿Quieres desactivar la renovación? No se te cobrará nada más y pasarás al plan Free al final del periodo.",
+    "turningOff": "Desactivando…",
+    "turnOff": "Desactivar la renovación",
+    "keepOn": "Déjalo así",
+    "portalHint": "Tarjetas de pago, facturas de suscripción, cambios de plan"
+  },
+  "password": {
+    "failed": "No se ha podido establecer la contraseña.",
+    "title": "Contraseña de inicio de sesión",
+    "text": "De momento, tu cuenta solo usa Google. Establece una contraseña para poder iniciar sesión también sin tu cuenta de Google.",
+    "done": "Contraseña configurada. A partir de ahora también puedes iniciar sesión con tu correo y contraseña.",
+    "placeholder": "Nueva contraseña",
+    "submit": "Establecer contraseña"
+  },
+  "cursor": {
+    "hint": "El cursor cambia al instante: mueve el ratón por la página para verlo.",
+    "color": "Color",
+    "dark": "Negro",
+    "light": "Blanco",
+    "size": "Tamaño"
+  },
+  "upgrade": {
+    "button": "Actualizar",
+    "title": "Elige una suscripción",
+    "subtitle": "Elige un plan y un periodo de facturación",
+    "monthly": "Mensual",
+    "annual": "Anual",
+    "perMonth": "/mes",
+    "perYear": "{amount}/año",
+    "featuresStart": [
+      "Facturas ilimitadas",
+      "Control de gastos",
+      "Resumen del flujo de caja",
+      "Facturas en moneda extranjera"
+    ],
+    "featuresPro": [
+      "Todo en Start",
+      "Facturas periódicas",
+      "Recordatorios automáticos",
+      "Gráficos financieros",
+      "Exportación a XML de Pohoda",
+      "Enlace de pago online"
+    ],
+    "summary": "Fakturo {plan} · {period}",
+    "periodAnnual": "anual",
+    "periodMonthly": "mensual",
+    "billedYearly": "{amount} al año · te ahorras {saving}",
+    "continue": "Continuar con el pago"
+  },
+  "bankUpload": {
+    "processingFailed": "Error al procesar",
+    "uploadFailed": "No se ha podido subir el archivo.",
+    "done": "Hecho",
+    "markedPaid": "{count, plural, one {# factura marcada como pagada.} other {# facturas marcadas como pagadas.}}",
+    "uploadAnother": "Subir otro extracto",
+    "intro": "Exporta un extracto de tu banca online (CSV) y súbelo aquí. Fakturo busca los pagos correspondientes a tus facturas y los marca como pagados en cuanto lo confirmes.",
+    "processing": "Procesando el mensaje…",
+    "drop": "Escribe algo aquí o haz clic para elegir",
+    "loaded": "Se han cargado las transacciones de<b>{count}</b>",
+    "matches": " {count, plural, one { · Se ha encontrado una coincidencia para # factura} other { · Se ha encontrado una coincidencia para # facturas}}",
+    "noMatches": " · No hay coincidencias con facturas pendientes",
+    "markPaid": "{count, plural, one {Marcar una factura como pagada} other {Marcar # facturas como pagadas}}",
+    "uploadOther": "Sube otro extracto"
+  },
+  "countrySettings": {
+    "country": "País de actividad",
+    "language": "Idioma de la app",
+    "summary": "Moneda {currency} · Tipos de cambio de {vatName} {vat}. Tu país establece el IVA en las facturas, el pago mediante código QR, las notas legales y la estimación fiscal.",
+    "save": "Guardar y volver a cargar",
+    "hint": "Las facturas ya existentes no cambiarán."
+  },
+  "settingsPage": {
+    "yourName": "Tu nombre",
+    "navSubscription": "Suscripción",
+    "navCountry": "País e idioma",
+    "navProfiles": "Perfiles de remitentes",
+    "navTemplates": "Plantillas de artículos",
+    "navReminders": "Recordatorios",
+    "navMatching": "Conciliación de pagos",
+    "navExport": "Exportación de datos",
+    "navCursor": "Cursor",
+    "navAria": "Secciones de configuración",
+    "title": "Configuración",
+    "subtitle": "Suscripción, detalles de la factura y automatización",
+    "planTitle": "Plan y suscripción",
+    "planText": "Tu plan, la renovación de la suscripción y las facturas de Fakturo.",
+    "proActive": "Pro Plan Active: facturas ilimitadas + todas las funciones",
+    "startActive": "Start Plan activo: facturas ilimitadas",
+    "freeUsage": "Free plan · {used} / {limit} facturas de este mes",
+    "countryTitle": "País e idioma",
+    "countryText": "Calculamos los impuestos y el IVA de las facturas según tu país. El idioma cambia el texto de la app.",
+    "profilesTitle": "Perfiles de remitentes",
+    "profilesText": "Datos de diferentes empresas o negocios. El perfil seleccionado se carga en cada nueva factura.",
+    "templatesTitle": "Plantillas de artículos",
+    "templatesText": "Añade tus artículos favoritos a una factura con un solo clic.",
+    "templatesUpsell": "Guarda tus datos favoritos para rellenar las facturas más rápido: forma parte del plan Pro.",
+    "remindersTitle": "Recordatorios",
+    "remindersText": "Fakturo Envía un correo a tu cliente cuando una factura esté a punto de vencer o ya esté vencida. Elige cuándo y en qué tono.",
+    "remindersUpsellTitle": "Recordatorios automáticos",
+    "remindersUpsell": "Fakturo Envía a tu cliente un recordatorio antes y después de la fecha de vencimiento — forma parte del plan Pro.",
+    "matchingTitle": "Conciliación manual de pagos",
+    "matchingText": "Sube un extracto bancario y tus facturas se marcarán como pagadas automáticamente.",
+    "exportTitle": "Exportación de datos",
+    "exportText": "Tus datos son tuyos. Abre el archivo CSV en Excel; descarga los PDF de cada factura.",
+    "exportInvoices": "Facturas (CSV)",
+    "exportClients": "Clientes (CSV)",
+    "exportExpenses": "Gastos (CSV)",
+    "accountant": "Documentación para tu contable",
+    "pohodaTitle": "Exportación a XML de Pohoda",
+    "pohodaUpsell": "Registros mensuales para tu contable en formato XML de Pohoda, incluidos en el plan Pro.",
+    "pohodaYear": "Año de exportación",
+    "cursorTitle": "Cursor",
+    "cursorText": "Aspecto del cursor en la app. Solo se aplica a este navegador y a este dispositivo."
+  },
+  "support": {
+    "types": {
+      "support": {
+        "label": "Contacta con el servicio de asistencia",
+        "subject": "",
+        "placeholder": "Describe tu problema con todo el detalle que puedas…"
+      },
+      "idea": {
+        "label": "Sugiere una mejora",
+        "subject": "Una idea para Fakturo",
+        "placeholder": "Cuéntanos tu idea…",
+        "sub": "Tus ideas nos hacen avanzar"
+      },
+      "feedback": {
+        "label": "Comentarios",
+        "subject": "Comentarios",
+        "placeholder": "Dinos qué te parece…",
+        "sub": "Dinos qué te parece"
+      }
+    },
+    "fillBoth": "Rellena el asunto y el mensaje.",
+    "sendFailed": "No se ha podido enviar tu mensaje.",
+    "back": "Atrás",
+    "title": "Asistencia",
+    "replyTime": "Te respondemos en un plazo de 24 horas",
+    "subject": "Asunto",
+    "subjectPlaceholder": "Asunto del mensaje",
+    "message": "Mensaje",
+    "sending": "Enviando…",
+    "send": "Enviar",
+    "sent": "Mensaje enviado",
+    "replyTimeDot": "Te respondemos en un plazo de 24 horas.",
+    "backToMenu": "Volver al menú"
+  },
+  "install": {
+    "button": "Instala la app",
+    "howTo": "Cómo añadir «Fakturo» a tu pantalla de inicio",
+    "title": "Añadir a la pantalla de inicio",
+    "step1": "1. Toca  <share></share>en la parte inferior de Safari",
+    "share": "Compartir",
+    "step2": "2. Elige «Añadir a la pantalla de inicio»"
+  },
+  "importPage": {
+    "metaTitle": "Importar datos",
+    "title": "Importar datos",
+    "intro": "Traslada tus facturas y clientes desde otra app o una hoja de cálculo. No se sobrescribe nada: todo lo que ya esté en Fakturo se omite.",
+    "nothing": "No hemos encontrado ninguna factura ni tabla en estos archivos. Comprueba la exportación con la guía o envíanosla a través del siguiente formulario.",
+    "excel": "Guarda los archivos de Excel ({files}) como CSV y vuelve a subirlos.",
+    "unread": "No pudimos leer: {files}",
+    "duplicates": "{count, plural, one {Ya había un registro en Fakturo, así que lo hemos omitido.} other {Ya había # registros en Fakturo, así que los hemos omitido.}}",
+    "invalid": "{count, plural, one {No se ha podido leer # registro (falta el número, la fecha o el nombre).} other {No se han podido leer # registros (faltaba el número, la fecha o el nombre).}}",
+    "clientLimit": "El plan Free es ideal para los clientes de {limit}, así que no hemos añadido otra {count} a tu directorio.",
+    "importedInvoices": "{count, plural, one {Se ha importado # factura} other {Se han importado # facturas}}",
+    "newClients": " {count, plural, one { · # nuevo cliente} other { · # clientes nuevos}}",
+    "importedClients": "{count, plural, one {Se ha añadido # cliente a tu directorio} other {Se han añadido # clientes a tu directorio}}",
+    "invoices": "Facturas",
+    "clients": "Clientes",
+    "pricing": "Precios",
+    "failed": "No se ha podido completar la importación",
+    "readingFiles": "Leyendo archivos…",
+    "dropHere": "Suelta aquí tus archivos de exportación",
+    "dropFormats": "ZIP, ISDOC, ISDOCX o CSV: nos encargaremos de descifrar lo que hay dentro",
+    "chooseFiles": "Elige archivos",
+    "rowsCols": "{rows} filas · {cols} columnas",
+    "required": " · obligatorio",
+    "unused": "— no uses —",
+    "column": "Columna «{n}»",
+    "noRows": "No hemos encontrado ninguna fila con esta correspondencia. Echa un vistazo a las columnas de arriba.",
+    "csvNoItems": "Una lista de facturas en formato CSV no tiene partidas individuales, así que cada factura tiene una sola partida de resumen.",
+    "assignMissing": "Aún queda por traducir: {fields}",
+    "converting": "Importando… {done} de {total}",
+    "convertClients": "{count, plural, one {Importar # cliente} other {Importar # clientes}}",
+    "convertInvoices": "{count, plural, one {Importar # factura} other {Importar # facturas}}",
+    "isdocTitle": "{count, plural, one {# factura de ISDOC} other {# facturas de ISDOC}}",
+    "isdocText": "{count, plural, one {# cliente · incluye artículos e IVA · los clientes que faltan se añaden a tu directorio} other {# clientes · incluyendo artículos e IVA · los clientes que faltan se añaden a tu directorio}}",
+    "typeZalohova": "depósito",
+    "typeOpravny": "nota de crédito",
+    "andMore": "y {count} más",
+    "statusLegend": "{count, plural, one {En el caso de una factura, la exportación no indica si está pagada. Imporlas:} other {En el caso de # facturas, la exportación no indica si están pagadas. Imporlas:}}",
+    "statusPaid": "Como servicio de pago",
+    "statusPaidText": "No aparecerán como vencidos y no se enviarán recordatorios por ellos.",
+    "statusSent": "Como trabajo no remunerado",
+    "statusSentText": "Una vez que se retrasan, aparecen en tu resumen y, con el plan Pro, se pueden enviar recordatorios para ellos.",
+    "requestFailed": "Error al enviar",
+    "requestSentTitle": "Nos encargamos de tu exportación",
+    "requestSentText": "Nos encargaremos de trasladar tus datos sin coste alguno y te enviaremos un correo electrónico en cuanto estén en Fakturo.",
+    "requestTitle": "¿No hemos podido leer tu archivo exportado?",
+    "requestText": "Envíanoslo: te trasladaremos los datos sin coste alguno y te responderemos por correo electrónico.",
+    "sourcePlaceholder": "¿De qué app te estás pasando?",
+    "attach": "Adjuntar archivos (máx. 4 MB)",
+    "notePlaceholder": "Nota (opcional)",
+    "sending": "Enviando…",
+    "sendExport": "Enviar exportación",
+    "fromWhere": "¿De dónde vienes?",
+    "other": "Otra app",
+    "guide": {
+      "fakturoid": [
+        "Facturas → Exportar → elige el periodo y el formato ISDOC. Recibirás un archivo ZIP con todas las facturas.",
+        "Creamos los clientes directamente a partir de las facturas. Para los clientes que no tengan factura, exporta tus contactos a CSV.",
+        "Sube aquí el archivo ZIP (y el CSV si lo tienes); no hace falta que lo descomprimas."
+      ],
+      "idoklad": [
+        "Directorio → Contactos → Exportar → CSV. Así se transfieren todos tus clientes.",
+        "Exporta tu lista de facturas emitidas a CSV. Se importan con un único elemento de resumen cada una.",
+        "¿Quieres facturas con sus partidas? Si iDoklad te ofrece la descarga de un ISDOC para una factura, súbelo aquí."
+      ],
+      "money": [
+        "Facturas emitidas → seleccionar facturas → exportación a ISDOC. Obtendrás archivos .isdoc o .isdocx.",
+        "Creamos automáticamente los clientes a partir de las facturas.",
+        "Sube aquí todos los archivos de una vez, en un archivo comprimido si quieres."
+      ],
+      "other": [
+        "Exporta tus clientes o facturas desde tu app o hoja de cálculo actual en formato CSV y nosotros nos encargaremos de hacer coincidir las columnas.",
+        "Muchas apps checas y eslovacas pueden exportar facturas a ISDOC; las importamos al completo, incluyendo las partidas.",
+        "Si nada de esto funciona, mándanos tu archivo exportado aquí abajo y lo trasladaremos por ti."
+      ]
+    },
+    "fields": {
+      "name": "Nombre",
+      "ico": "N.º de identificación de la empresa",
+      "dic": "N.º de IVA",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "address": "Calle",
+      "city": "Ciudad",
+      "zip": "Código postal",
+      "country": "País",
+      "number": "Número de factura",
+      "client": "Cliente",
+      "client_ico": "ID de la empresa cliente",
+      "client_dic": "N.º de IVA del cliente",
+      "issue_date": "Fecha de emisión",
+      "due_date": "Fecha de vencimiento",
+      "duzp": "Fecha de entrega",
+      "subtotal": "Neto (sin IVA)",
+      "total": "Total",
+      "currency": "Moneda",
+      "variable_symbol": "Referencia de pago",
+      "paid": "De pago / estado",
+      "description": "Descripción"
+    }
+  },
+  "expenses": {
+    "confirmRegenerate": "Tu dirección antigua dejará de funcionar. ¿Quieres generar una nueva?",
+    "saveFailed": "No se ha podido guardar el gasto.",
+    "uploadFailed": "No se ha podido subir el recibo.",
+    "parseFailed": "No lo hemos podido reconocer; por favor, rellénalo a mano.",
+    "amountMissing": "No hemos podido encontrar el importe; por favor, introdúcelo a mano.",
+    "title": "Gastos",
+    "subtitle": "Lleva un control de tus gastos a efectos fiscales",
+    "upsellTitle": "Control de gastos",
+    "upsellText": "Anota tus gastos para saber cuánto te cuesta cada cosa, tanto para la declaración de la renta como para ti mismo: forma parte de los planes Start y Pro.",
+    "add": "Añadir gasto",
+    "byEmail": "Gastos por correo electrónico",
+    "byEmailText": "Reenvía aquí un recibo o una factura de un proveedor. Leemos el PDF y el gasto aparece en tu lista para que lo confirmes. También puedes usar esta dirección como correo electrónico de facturación para los servicios que pagas.",
+    "regenerate": "Generar uno nuevo",
+    "quick": "Introducción rápida",
+    "quickText": "Pega el texto de un recibo o un correo electrónico (por ejemplo, «Suscripción a Adobe 29 EUR ayer») y nosotros rellenamos los campos por ti.",
+    "quickPlaceholder": "29 EUR, de la suscripción a Adobe, ayer…",
+    "parsing": "Procesando…",
+    "parse": "Reconocer",
+    "totalIn": "{currency} ()",
+    "edit": "Editar gasto",
+    "date": "Fecha",
+    "category": "Categoría",
+    "vendor": "Proveedor / nombre",
+    "vendorPlaceholder": "Por ejemplo: Adobe, Uber, Amazon…",
+    "description": "Descripción (opcional)",
+    "descriptionPlaceholder": "Suscripción, vuelo a Berlín…",
+    "amount": "Importe",
+    "currency": "Moneda",
+    "vatClaimable": "IVA recuperable",
+    "receipt": "Recibo (opcional)",
+    "receiptPreview": "Vista previa del recibo",
+    "removeReceipt": "Eliminar recibo",
+    "pickReceipt": "Haz una foto o sube un recibo",
+    "ocrReading": "Leyendo el recibo…",
+    "ocrDone": "Hemos rellenado automáticamente los datos del recibo; por favor, compruébalos.",
+    "ocrFailed": "No hemos podido leer nada del recibo; por favor, rellena los datos a mano.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "loadFailed": "No se han podido cargar los gastos",
+    "empty": "Sin gastos",
+    "emptyText": "Lleva un control de tus gastos para tener una visión general y para los impuestos",
+    "vatBadge": "IVA",
+    "fromEmailTitle": "Desde el correo electrónico: revisa los detalles y confirma",
+    "fromEmail": "Desde el correo electrónico · confirmar",
+    "showReceipt": "Ver recibo",
+    "delete": "Eliminar gasto"
+  },
+  "generator": {
+    "metaTitle": "Generador de facturas gratis, sin necesidad de registrarte: Fakturo",
+    "metaDescription": "Crea una factura online en cuestión de minutos y descárgala en formato PDF. Sin necesidad de registrarte, con el IVA correspondiente a tu país y un código QR de pago.",
+    "appName": "Generador de facturas gratuito",
+    "breadcrumb": "Generador de facturas",
+    "badge": "Generador gratuito · sin necesidad de registrarse",
+    "signUp": "Regístrate gratis",
+    "title": "Generador de facturas gratuito",
+    "subtitle": "Crea una factura sin registrarte · descarga gratuita en PDF",
+    "generating": "Generando…",
+    "download": "Descargar PDF",
+    "pdfFailed": "No se ha podido generar el PDF",
+    "supplier": "De (tú)",
+    "customer": "Facturar a (cliente)",
+    "ctaTitle": "¿Quieres guardar facturas y hacer un seguimiento de los pagos?",
+    "ctaText": "Registro gratuito · 5 facturas al mes sin coste alguno",
+    "generatingPdf": "Generando PDF…",
+    "downloadFree": "Descarga el PDF gratis"
+  }
+}

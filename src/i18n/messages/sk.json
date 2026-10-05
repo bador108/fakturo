@@ -1,1 +1,2163 @@
-{}
+{
+  "meta": {
+    "title": "Fakturo – Online fakturácia",
+    "description": "Profesionálna fakturácia pre živnostníkov a malé podniky."
+  },
+  "common": {
+    "close": "Zatvoriť",
+    "save": "Uložiť",
+    "saving": "Ukladanie…",
+    "cancel": "Zrušiť",
+    "delete": "Odstrániť",
+    "edit": "Upraviť",
+    "back": "Späť",
+    "loading": "Načítava sa…",
+    "openMenu": "Otvoriť menu",
+    "closeMenu": "Zatvoriť menu",
+    "homeAria": "Fakturo — domovská stránka",
+    "error": "Niečo sa nepodarilo, skúste to prosím znova.",
+    "upgradeStart": "Prejdite nStart",
+    "upgradePro": "Prejdite nPro",
+    "copy": "Text",
+    "copied": "Skopírované",
+    "status": {
+      "draft": "Návrh",
+      "sent": "Odoslané",
+      "paid": "Platené",
+      "overdue": "Po splatnosti",
+      "cancelled": "Zrušené"
+    },
+    "retry": "Skúste to znova",
+    "checkConnection": "Skontrolujte pripojenie k internetu a skúste to znovu.",
+    "pickDate": "Vyberte dátum",
+    "datePicker": "Výber dátumu",
+    "datePickerFor": "{label} — výber dátumu",
+    "today": "Dnes",
+    "pickMonth": "Vyberte mesiac",
+    "backToDays": "Späť na dni",
+    "prevMonth": "Predchádzajúci mesiac",
+    "nextMonth": "Budúci mesiac",
+    "prevYear": "Predchádzajúci rok",
+    "nextYear": "Budúci rok",
+    "account": "Účet",
+    "preparingPayment": "Pripravujeme vašu platbu…",
+    "redirectingStripe": "O chvíľu budete presmerovaní na Stripe"
+  },
+  "country": {
+    "switcherLabel": "Krajina a jazyk",
+    "switcherHint": "Vaša krajina určuje jazyk, menu a dane na vašich faktúrach.",
+    "eInvoicingRequired": "Elektronická fakturácia prostredníctvom {system} je v tejto krajine povinná. Fakturo to zatiaľ nepodporuje, takže samotná faktúra vo formáte PDF tam nestačí.",
+    "eInvoicingUpcoming": "Od {date} sa elektronická fakturácia ({system}) stáva v tejto krajine povinnou. Fakturo ju pridá ešte pred týmto termínom."
+  },
+  "consent": {
+    "title": "Súbory cookie",
+    "settings": "Nastavenia súborov cookie",
+    "text": "Návštevnosť stránky meriame pomocou služby Google Analytics. Tá funguje iba s vaším súhlasom – bez neho funguje všetko rovnako.",
+    "more": "Zistiť viac",
+    "deny": "Odmietnuť",
+    "allow": "Povoliť"
+  },
+  "nav": {
+    "features": "Funkcie",
+    "compare": "Porovnať",
+    "pricing": "Ceny",
+    "faq": "Často kladené otázky",
+    "dashboard": "Nástenná tabuľa",
+    "signIn": "Prihlásiť sa",
+    "signUp": "Začnite zadarmo"
+  },
+  "footer": {
+    "tagline": "Fakturácia pre freelancerov a živnostníkov.",
+    "product": "Produkt",
+    "company": "Spoločnosť",
+    "help": "Pomoc",
+    "features": "Funkcie",
+    "pricing": "Ceny",
+    "recurring": "Opakované faktúry",
+    "about": "O nás",
+    "blog": "Blog",
+    "contact": "Kontakt",
+    "gdpr": "Zásady ochrany osobných údajov",
+    "terms": "Podmienky používania",
+    "rights": "© {year} Fakturo. Všetky práva vyhradené."
+  },
+  "sidebar": {
+    "groupMain": "Hlavná stránka",
+    "groupTools": "Nástroje",
+    "groupSystem": "Systém",
+    "dashboard": "Prehľad",
+    "invoices": "Faktúry",
+    "clients": "Klienti",
+    "expenses": "Výdavky",
+    "taxes": "Odhad dane",
+    "recurring": "Opakované",
+    "import": "Import údajov",
+    "settings": "Nastavenia",
+    "messages": "Správy",
+    "newInvoice": "Nová faktúra",
+    "signOut": "Odhlásiť sa",
+    "planPro": "Pro plán",
+    "planStart": "Start plán",
+    "planFree": "Free plán"
+  },
+  "notFound": {
+    "metaTitle": "Stránka nebola nájdená – Fakturo",
+    "features": "Funkcie",
+    "pricing": "Ceny",
+    "recurring": "Opakované faktúry",
+    "contact": "Kontakt",
+    "kicker": "Chyba 404",
+    "title": "Tu žiadna faktúra nie je",
+    "text": "Stránka, ktorú hľadáte, neexistuje alebo bola presunutá. Skontrolujte adresu alebo sa vráťte na nejakú známu stránku.",
+    "home": "Späť na hlavnú stránku",
+    "app": "Otvorte aplikáciu",
+    "maybe": "Možno hľadáte"
+  },
+  "auth": {
+    "title": "Prihlásiť sa",
+    "signUpTitle": "Zaregistrujte sa zadarmo",
+    "genericError": "Niečo sa nepodarilo. Skúste to prosím znova.",
+    "unsupportedStep": "Prihlásenie si vyžaduje ďalší krok ({status}), ktorý zatiaľ nepodporujeme. Prosím, kontaktujte podporu.",
+    "verifyFailed": "Overenie sa nepodarilo dokončiť. Skúste to prosím znova.",
+    "resetFailed": "Nepodarilo sa nám dokončiť obnovenie vášho hesla. Skúste to prosím znova.",
+    "welcomeBack": "Vitajte späť",
+    "signInSubtitle": "Prihláste sa do svojho účtu",
+    "google": "Pokračovať cez Google",
+    "or": "alebo",
+    "identifier": "E-mail alebo používateľské meno",
+    "emailPlaceholder": "you@company.com",
+    "password": "Heslo",
+    "showPassword": "Zobraziť heslo",
+    "hidePassword": "Skryť heslo",
+    "forgot": "Zabudli ste heslo?",
+    "signIn": "Prihlásiť sa",
+    "noAccount": "Nemáte účet?",
+    "signUpFree": "Zaregistrujte sa zadarmo",
+    "resetTitle": "Obnoviť heslo",
+    "resetSubtitle": "Na e-mail vám zašleme overovací kód",
+    "email": "E-mail",
+    "sendCode": "Odoslať kód",
+    "backToSignIn": "Späť na prihlásenie",
+    "newPasswordTitle": "Nové heslo",
+    "codeSent": "Kód sme zaslali na adresu {email}",
+    "code": "Overovací kód",
+    "newPassword": "Nové heslo",
+    "setPassword": "Nastavte heslo a prihláste sa",
+    "twoFactor": "Dvojstupňové overovanie",
+    "verifyAndSignIn": "Overiť a prihlásiť sa",
+    "twoFactorUnsupported": "Tento účet používa typ dvojstupňového overovania, ktorý naša prihlasovacia stránka zatiaľ nepodporuje. Prosím, kontaktujte podporu.",
+    "signUpHeading": "Vytvorte si účet",
+    "signUpSubtitle": "Free balík · 5 faktúr mesačne",
+    "passwordPlaceholder": "Minimálne 8 znakov",
+    "signUp": "Zaregistrovať sa",
+    "consent": "Registráciou súhlasíte s <terms>podmienkami používania</terms> a beriete na vedomie <privacy>zásady</privacy> <privacy>ochrany osobných údajov</privacy>.",
+    "haveAccount": "Už máte účet?",
+    "signInLink": "Prihlásiť sa",
+    "verifyEmail": "Overte si e-mailovú adresu",
+    "confirm": "Potvrdiť a pokračovať",
+    "back": "Späť",
+    "finishing": "Počkajte, dokončujeme vašu registráciu…",
+    "verifyCheckCode": "Overenie sa nepodarilo dokončiť. Skontrolujte kód."
+  },
+  "compare": {
+    "kicker": "Porovnať",
+    "title": "Fakturo vs. Fakturoid vs. iDoklad",
+    "text": "Úprimné porovnanie – v niektorých oblastiach máme náskok, v iných nie. Ceny konkurencie sú orientačné k septembru 2026; overte si ich na ich webových stránkach.",
+    "note": "Fakturoid a iDoklad sú etablované aplikácie s väčším množstvom funkcií ako my (napríklad daňové priznanie). My sa zameriavame na rýchlosť, jednoduchšie cenové nastavenie a moderné rozhranie.",
+    "rows": [
+      {
+        "label": "Cena od (mesačne)",
+        "fakturo": "CZK 99",
+        "fakturoid": "CZK 199",
+        "idoklad": "~CZK 290"
+      },
+      {
+        "label": "Free plán",
+        "fakturo": "5 faktúr mesačne, 5 klientov",
+        "fakturoid": "až 5 klientov",
+        "idoklad": "obmedzený počet dokumentov"
+      },
+      {
+        "label": "Zosúlaďovanie platieb",
+        "fakturo": "nahrať výpis, spätné priradenie",
+        "fakturoid": "len e-maily z banky v reálnom čase",
+        "idoklad": "pripojenie k bankovému účtu"
+      },
+      {
+        "label": "Platba prostredníctvom QR kódu na faktúrach",
+        "fakturo": "áno",
+        "fakturoid": "áno",
+        "idoklad": "áno"
+      },
+      {
+        "label": "Export do Pohody",
+        "fakturo": "v rámci plánu „Pro“",
+        "fakturoid": "áno",
+        "idoklad": "áno"
+      },
+      {
+        "label": "Vytvorenie faktúry",
+        "fakturo": "~30 sekúnd, mobilné zariadenia a počítače",
+        "fakturoid": "formulár, ďalšie kroky",
+        "idoklad": "formulár, ďalšie kroky"
+      }
+    ]
+  },
+  "demo": {
+    "invoice": "Faktúra",
+    "supplier": "Od",
+    "customer": "Fakturovať na",
+    "supplierName": "Jane Cooper",
+    "customerName": "Pixel Studio LLC",
+    "companyId": "IČO{id}",
+    "item1": "Webdizajn — apríl",
+    "item2": "Poradenstvo v oblasti UX (4 hodiny)",
+    "item3": "Drobné opravy",
+    "total": "Celkom",
+    "bankUploaded": "Výpis nahratý · dnes o 14:32",
+    "payer2": "Holub Atelier",
+    "payer3": "Coffee & Code",
+    "payer4": "Účet za telefón",
+    "reference": "Ref.{ref}",
+    "matched": "Zhodné → {number}",
+    "retainer": "Mesačný paušál · Pixel Studio",
+    "retainerTerms": "{amount} · 28. dňa každého mesiaca",
+    "active": "Aktívne",
+    "paid": "Platené",
+    "scheduled": "Naplánované",
+    "dates": [
+      "28. apríla 2026",
+      "28. marca 2026",
+      "28. februára 2026",
+      "28. mája 2026"
+    ]
+  },
+  "plans": {
+    "monthly": "Mesačne",
+    "annually": "Ročne",
+    "annualSave": "ušetrite až 20 %",
+    "currency": "CZK",
+    "perMonth": "/mesiac",
+    "foreverFree": "Navždy zadarmo",
+    "perYear": "CZK {amount}/rok",
+    "youSave": "Ušetríte CZK {amount}",
+    "startFree": "Začnite zadarmo",
+    "loading": "Načítava sa…",
+    "choose": "Vyberte si {plan}",
+    "badgeStart": "NAJOBĽÚBENEJŠIE",
+    "badgePro": "VŠETKO V JEDNOM",
+    "footnote": "Máte zľavový kód? Zadajte ho pri platbe za mesačné predplatné. Obnovenie predplatného môžete vypnúť jedným prepínačom v nastaveniach – váš tarif bude platiť až do konca zaplateného obdobia.",
+    "currencyNote": "Predplatné sa účtuje v českých korunách (CZK); vaša banka ho prepočíta na vašu menu.",
+    "free": {
+      "name": "Free",
+      "subtitle": "Vyskúšajte si ju bez záväzkov",
+      "description": "5 faktúr mesačne a až 5 klientov. To stačí na niekoľko zákaziek alebo na to, aby ste zistili, či vám aplikácia Fakturo vyhovuje. Bez časového obmedzenia."
+    },
+    "start": {
+      "name": "Start",
+      "subtitle": "Pre aktívnych freelancerov",
+      "description": "Pre každého, kto pravidelne vystavuje faktúry. Neobmedzený počet faktúr a klientov, cudzie meny, cenové ponuky a výdavky s prehľadom o peňažných tokoch – vždy viete, na čom ste."
+    },
+    "pro": {
+      "name": "Pro",
+      "subtitle": "Pre profesionálov a firmy",
+      "description": "Fakturácia na autopilote. Opakované faktúry sa vystavujú samy, upomienky na platbu sa odosielajú automaticky a váš účtovník dostáva exportované súbory – aplikácia robí prácu, vy sa venujete fakturácii."
+    },
+    "features": {
+      "invoices": "Neobmedzený počet faktúr",
+      "invoicesFree": "5 faktúr mesačne",
+      "clients": "Neobmedzený počet klientov",
+      "clientsFree": "Až 5 klientov",
+      "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
+      "clientLink": "Odkaz na faktúru pre vášho klienta",
+      "ares": "Vyhľadávanie firiem v systéme ARES",
+      "bankMatching": "Porovnávanie platieb z výpisov z bankových účtov",
+      "currencies": "Cudzie meny s aktuálnymi kurzami",
+      "quotes": "Citáty",
+      "expenses": "Výdavky a účtenky",
+      "cashflow": "Peňažný tok, grafy a odhad daní",
+      "invoiceColor": "Vlastná farba faktúry",
+      "recurring": "Opakované faktúry",
+      "reminders": "Automatické upomienky na platbu",
+      "pohoda": "Export do programu Pohoda pre účtovníkov",
+      "logo": "Logo na faktúrach",
+      "templates": "Šablóny položiek a viacero profilov odosielateľov"
+    }
+  },
+  "home": {
+    "metaTitle": "Fakturo – faktúra za 30 sekúnd | fakturácia pre freelancerov",
+    "metaDescription": "Vytvorte faktúru za 30 sekúnd, nie za 30 minút. Aplikácia Fakturo sleduje termíny splatnosti a za vás posiela upomienky na platbu. 5 faktúr mesačne zadarmo.",
+    "ogTitle": "Fakturo – faktúra za 30 sekúnd",
+    "heroTitleA": "Faktúra za ",
+    "heroTitleAccent": "30 sekúnd",
+    "heroTitleB": "Nie za 30 minút",
+    "heroText": "Vytvorte faktúru za pol minúty. Aplikácia „Fakturo“ sama sleduje termíny splatnosti a upomína za oneskorené platby. Pre freelancerov a živnostníkov, ktorí sa nechcú strácať v účtovnom softvéri.",
+    "heroCta": "Vyskúšajte ju teraz zadarmo →",
+    "toDashboard": "Prejsť na hlavnú obrazovku →",
+    "heroSecondary": "Pozrite si, ako to funguje →",
+    "heroBadges": [
+      "5 faktúr mesačne zadarmo",
+      "Zrušiť kedykoľvek",
+      "Údaje sú uložené v EÚ"
+    ],
+    "howKicker": "Ako to funguje",
+    "howTitle": "Faktúra za 30 sekúnd",
+    "howText": "Od hlavnej obrazovky až po platbu. Pozrite sa, ako to celé funguje.",
+    "learnMore": "Zistiť viac",
+    "highlights": [
+      {
+        "title": "Z hodín na minúty",
+        "text": "Vytvorte a odošlite faktúru za 30 sekúnd. Čo vám kedysi zabralo celý večer s tabuľkovým procesorom, teraz stihnete medzi dvoma schôdzkami."
+      },
+      {
+        "title": "Platby sa zosúlaďujú automaticky",
+        "text": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ sama zistí, ktorá platba patrí ku ktorej faktúre. Bez ručnej kontroly."
+      },
+      {
+        "title": "Žiadna zbytočná práca",
+        "text": "Opakované faktúry a upomienky sa odosielajú automaticky, presne podľa harmonogramu, ktorý nastavíte len raz."
+      }
+    ],
+    "featuresKicker": "Funkcie",
+    "featuresTitle": "Menej klikania, viac času na vašu prácu",
+    "featuresText": "Všetko, čo freelancer potrebuje na profesionálne fakturovanie. Nič, čo nepotrebuje.",
+    "rowSpeedTag": "Rýchlosť",
+    "rowSpeedTitle": "Vytvorte faktúru za 30 sekúnd",
+    "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
+    "rowBankTag": "Banka",
+    "rowBankTitle": "Platby sa automaticky zosúlaďujú",
+    "rowBankText": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ rozpozná, ktorá platba patrí ku ktorej faktúre. Jedným kliknutím ich označte ako zaplatené.",
+    "rowAutoTag": "Automatizácia",
+    "rowAutoTitle": "Opakované faktúry bez námahy",
+    "rowAutoText": "Máte s klientom dohodnutý mesačný paušál? Nastavte si harmonogram – aplikácia „Fakturo“ sama vystaví a odošle faktúru.",
+    "grid": [
+      {
+        "title": "Zdvorilé upomienky",
+        "text": "Priateľské, ale jasné. Tri úrovne zdvorilosti, vyberte si."
+      },
+      {
+        "title": "Faktúry v rôznych menách",
+        "text": "EUR, USD, GBP, PLN a CZK s aktuálnymi kurzami."
+      },
+      {
+        "title": "Cezhraničné faktúry",
+        "text": "Mechanizmus prenesenia daňovej povinnosti pre klientov z EÚ a správne poznámky o DPH pre vašu krajinu."
+      },
+      {
+        "title": "Pre vášho účtovníka",
+        "text": "Mesačné výkazy jedným kliknutím. CSV a PDF."
+      },
+      {
+        "title": "Platby prostredníctvom QR kódov",
+        "text": "Na každej faktúre je uvedený platobný QR kód, ktorý dokážu prečítať miestne banky (SEPA v eurozóne)."
+      },
+      {
+        "title": "Bezpečnosť",
+        "text": "Šifrovanie pri prenose aj v úložisku, GDPR a prihlasovacie kódy zasielané e-mailom."
+      }
+    ],
+    "faqKicker": "Často kladené otázky",
+    "faqTitle": "Často kladené otázky",
+    "faq": [
+      {
+        "q": "Môžem kedykoľvek zrušiť predplatné?",
+        "a": "Áno. Bez výpovednej lehoty. Stačí jedno kliknutie v nastaveniach a je to hotové. Svoje údaje si môžete stiahnuť vo formátoch PDF a CSV."
+      },
+      {
+        "q": "Fakturo je novinka – prečo by som jej mal dôverovať?",
+        "a": "Vytvárame ju od základov podľa súčasných štandardov, bez starého kódu, ktorý so sebou ťahá roky kompromisov. Nemusíte nám veriť na slovo: začnite s bezplatným tarifom a svoje údaje si kedykoľvek môžete exportovať vo formáte PDF alebo CSV. Ak vám to nevyhovuje, nič vám nebráni v tom, aby ste odišli."
+      },
+      {
+        "q": "Je to v súlade s daňovými predpismi mojej krajiny?",
+        "a": "Vyberte si krajinu a aplikácia Fakturo použije príslušné sadzby DPH, identifikačné označenia a povinné poznámky na faktúrach, vrátane mechanizmu prenesenia daňovej povinnosti. Taliansko, Poľsko a Portugalsko vyžadujú elektronickú fakturáciu prostredníctvom štátneho systému, ktorý aplikácia Fakturo zatiaľ nepodporuje – o tom vás v aplikácii ihneď informujeme."
+      },
+      {
+        "q": "Vypočíta aplikácia „Fakturo“ DPH?",
+        "a": "Samozrejme. Vyberte si sadzbu pre každú položku zo zoznamu sadzieb vašej krajiny a aplikácia „Fakturo“ vypočíta čistú sumu, DPH a rozpis na faktúre. V USA, kde sa na služby zvyčajne nevzťahuje daň z predaja, sa faktúry vystavujú bez dane."
+      },
+      {
+        "q": "Ako fungujú platby prostredníctvom QR kódov?",
+        "a": "Faktúry v eurách z krajín eurozóny sú opatrené QR kódom EPC (SEPA), české faktúry majú miestny QR kód Platba. Váš klient ho naskenuje vo svojej bankovej aplikácii a suma a referenčné číslo sa vyplnia automaticky."
+      },
+      {
+        "q": "Čo ak už používam niečo iné?",
+        "a": "Nahrajte export vo formáte CSV so zoznamom vašich klientov alebo faktúr a priraďte stĺpce – alebo nám export pošlite a my údaje prenesieme za vás, a to bezplatne."
+      },
+      {
+        "q": "A čo ak mám účtovníka?",
+        "a": "Jedným kliknutím získajú mesačné výpisy – súbory CSV a PDF všetkých faktúr."
+      },
+      {
+        "q": "Funguje to v celej EÚ?",
+        "a": "Áno. Cudzie meny, mechanizmus prenesenia daňovej povinnosti pri faktúrach do iných krajín EÚ a faktúry v desiatich jazykoch."
+      },
+      {
+        "q": "Sú moje údaje v bezpečí?",
+        "a": "Šifrovanie pri prenose aj v úložisku, súlad s nariadením GDPR a prihlasovacie kódy zasielané e-mailom. Údaje sa ukladajú v EÚ."
+      },
+      {
+        "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
+        "a": "Vôbec nič – stále je to vaše. Export každej faktúry do formátu PDF alebo CSV je zahrnutý aj v bezplatnom pláne, takže aplikácia vás nikdy nebude držať ako rukojemníka."
+      }
+    ],
+    "showcaseKicker": "V aplikácii",
+    "showcaseTitle": "Takto vyzerá aplikácia Fakturo zvnútra",
+    "showcaseText": "Prejdite si aplikáciu stránku po stránke. Kliknite na ľavú stranu a náhľad preskočí na požadované miesto.",
+    "useCasesKicker": "Fakturo v praxi",
+    "useCasesTitle": "Pre koho je určená",
+    "useCasesText": "Fakturo využívajú živnostníci, samostatne zárobkovo činné osoby a malé podniky – každý z nich trochu inak. Tu je niekoľko príkladov, v ktorých sa ľudia spoznávajú.",
+    "useCases": [
+      {
+        "title": "Vývojári",
+        "text": "Klientom fakturujete podľa počtu hodín alebo podľa dodávky. Šablóny položiek a opakovaná faktúra za mesačný paušál vám ušetria čas, ktorý by ste inak strávili ich každým vyplňovaním."
+      },
+      {
+        "title": "Dizajnéri",
+        "text": "Faktúra na zálohu pri začatí projektu, faktúra na zostatok na konci. Vaše vlastné logo na faktúre a niekoľko profilov odosielateľa, ak fakturujete pod viacerými menami."
+      },
+      {
+        "title": "Remeselníci",
+        "text": "Vytvorte faktúru priamo na mieste pomocou telefónu a váš klient zaplatí naskenovaním QR kódu. Žiadne papierovanie večer."
+      },
+      {
+        "title": "Konzultanti",
+        "text": "Vaše mesačné paušálne platby sa vystavujú a odosielajú automaticky. Automaticky sa odosielajú aj upomienky na nezaplatené faktúry – nemusíte nikoho naháňať."
+      }
+    ],
+    "accountantTitle": "Máte účtovníka?",
+    "accountantText": "Mesačné záznamy jedným kliknutím — export do formátu CSV a jednoduché PDF súbory. Importujú ich bez toho, aby museli čokoľvek prepisovať.",
+    "trustA": "Žiadne záväzky. Vyskúšajte si ju zadarmo a presvedčte sa sami, či vám vyhovuje – nemusíte veriť len slovám iných.",
+    "trustB": "A ak nie: vaše údaje sú vaše. Kedykoľvek ich môžete jedným kliknutím exportovať do formátov PDF a CSV. Nič vás neobmedzuje.",
+    "trustEu": "Údaje v EÚ",
+    "trustEncrypted": "Šifrované počas prenosu aj v úložisku",
+    "trustGdpr": "GDPR",
+    "trustImport": "Prechádzate z inej aplikácie? Nahrajte export v formáte CSV a vaši klienti a faktúry <strong>sa prenesú automaticky</strong>. Ak niečo nefunguje, prenesieme to za vás bezplatne.",
+    "pricingKicker": "Ceny",
+    "pricingTitle": "Ceny bez háčikov",
+    "pricingText": "Začnite zadarmo, platíte až vtedy, keď sa aplikácia skutočne oplatí.",
+    "ctaTitle": "Odošlite svoju prvú faktúru za 30 sekúnd",
+    "ctaText": "5 faktúr mesačne zadarmo. Bez záväzkov. Bez prekvapení.",
+    "ctaButton": "Vytvorte faktúru zadarmo →",
+    "ldDescription": "Online fakturácia pre freelancerov a malé podniky v Európe a USA. Vystavenie faktúry za 30 sekúnd, platby prostredníctvom QR kódov, priraďovanie platieb z výpisov z bankových účtov, automatické upomienky, výdavky a opakované faktúry.",
+    "ldSubCategory": "Fakturácia"
+  },
+  "phoneDemo": {
+    "steps": [
+      {
+        "title": "Prehľad",
+        "text": "Na jednej obrazovke je zobrazené, čo je už zaplatené a čo ešte zostáva nezaplatené."
+      },
+      {
+        "title": "Nová faktúra",
+        "text": "Vyberte si klienta a pridajte položku a cenu. To je všetko."
+      },
+      {
+        "title": "Odoslané",
+        "text": "Faktúra sa odošle priamo vášmu klientovi e-mailom spolu s QR kódom na platbu."
+      },
+      {
+        "title": "Platené",
+        "text": "Nahrajte výpis z bankového účtu a aplikácia Fakturo priradí platby k faktúram. Prehľad sa aktualizuje okamžite."
+      }
+    ],
+    "paperAlt": "Faktúra č. 2026/042 pre spoločnosť Pixel Studio LLC vytvorená v aplikácii „Fakturo“, s QR kódom na platbu",
+    "paperPaid": "Platené · zosúladené s výpisom",
+    "paperSent": "PDF zaslané klientovi",
+    "bannerTitle": "Vyhlásenie zodpovedá · +{amount}",
+    "bannerText": "{client} zaplatené 2026/042",
+    "accountName": "Jane",
+    "plan": "Pro plán",
+    "overview": "Prehľad",
+    "overviewSub": "Pro balík · neobmedzený počet faktúr",
+    "statRevenue": "Celkový príjem",
+    "statExpenses": "Celkové výdavky",
+    "statProfit": "Čistý zisk",
+    "statPending": "Čaká sa na platbu",
+    "today": "+{amount} dnes",
+    "chartTitle": "Príjmy vs. výdavky",
+    "chartIncome": "Príjmy",
+    "chartExpenses": "Výdavky",
+    "newInvoice": "Nová faktúra",
+    "fillBelow": "Vyplňte nižšie uvedené údaje",
+    "saveDraft": "Uložiť koncept",
+    "send": "Odoslať",
+    "docType": "Typ dokumentu",
+    "docTypeValue": "Faktúra",
+    "invoiceNumber": "Číslo faktúry",
+    "supplier": "Od",
+    "customer": "Fakturovať na",
+    "name": "Meno / firma",
+    "address": "Adresa",
+    "city": "Mesto",
+    "zip": "PSČ",
+    "companyId": "IČO",
+    "vatId": "Daňové identifikačné číslo",
+    "clientEmail": "E-mail klienta",
+    "pickClient": "Vyberte si klienta",
+    "lookup": "Vyhľadať spoločnosť",
+    "lookingUp": "Hľadám…",
+    "supplierAddress": "120 Market Street",
+    "supplierCity": "San Francisco, Kalifornia",
+    "supplierZip": "94105",
+    "customerAddress": "48 Harbor Drive",
+    "customerCity": "Oakland, Kalifornia",
+    "customerZip": "94607",
+    "customerVatId": "94-3141592",
+    "customerEmail": "billing@pixelstudio.com",
+    "items": "Položky",
+    "itemDescription": "Popis položky",
+    "itemValue": "Redizajn webovej stránky",
+    "quantity": "Počet",
+    "unit": "Jednotka",
+    "unitValue": "ks",
+    "unitPrice": "Jednotková cena",
+    "addItem": "Pridať položku",
+    "total": "Celkom",
+    "invoices": "Faktúry",
+    "tabAll": "Všetko",
+    "tabSent": "Odoslané",
+    "tabPaid": "Platené",
+    "tabOverdue": "Po splatnosti",
+    "search": "Vyhľadávanie podľa klienta alebo čísla faktúry…",
+    "bakery": "Mill Lane Bakery LLC",
+    "sentToast": "Faktúra odoslaná na adresu {email}",
+    "navMain": "Hlavná stránka",
+    "navTools": "Nástroje",
+    "navSystem": "Systém",
+    "navOverview": "Prehľad",
+    "navInvoices": "Faktúry",
+    "navClients": "Klienti",
+    "navExpenses": "Výdavky",
+    "navTaxes": "Odhad dane",
+    "navRecurring": "Opakované",
+    "navSettings": "Nastavenia"
+  },
+  "appDemo": {
+    "pages": [
+      {
+        "title": "Všetko na prvý pohľad",
+        "desc": "Príjmy, výdavky, zisk a pohľadávky. Graf za rok a výdavky podľa kategórií."
+      },
+      {
+        "title": "Všetky vaše faktúry",
+        "desc": "Jedným kliknutím zistíte, čo je zaplatené, odoslané alebo po splatnosti."
+      },
+      {
+        "title": "Zoznam klientov",
+        "desc": "Vyhľadajte spoločnosť podľa názvu, IČO alebo e-mailovej adresy."
+      },
+      {
+        "title": "Výdavky bez opätovného zadávania",
+        "desc": "Stačí napísať jednu vetu z účtenky a aplikácia Fakturo automaticky vyplní dodávateľa, sumu a kategóriu."
+      },
+      {
+        "title": "Opakované faktúry",
+        "desc": "Mesačný paušál alebo ročná licencia sa vydávajú a zasielajú automaticky podľa plánu."
+      },
+      {
+        "title": "Upomienky",
+        "desc": "Vyberte si tón a dni. Váš klient dostane zdvorilú e-mailovú upomienku a vy nemusíte písať ani slovo."
+      },
+      {
+        "title": "Import údajov",
+        "desc": "Prechádzate z inej aplikácie? Nahrajte export a vaše faktúry a klienti sa prenesú automaticky."
+      }
+    ],
+    "newInvoice": "Nová faktúra",
+    "navMain": "Hlavná stránka",
+    "navTools": "Nástroje",
+    "navSystem": "Systém",
+    "navDashboard": "Prehľad",
+    "navInvoices": "Faktúry",
+    "navClients": "Klienti",
+    "navExpenses": "Výdavky",
+    "navTaxes": "Odhad dane",
+    "navRecurring": "Opakované",
+    "navImport": "Import údajov",
+    "navSettings": "Nastavenia",
+    "plan": "Pro plán",
+    "install": "Nainštalujte si aplikáciu",
+    "signOut": "Odhlásiť sa",
+    "account": "Jane",
+    "overview": "Prehľad",
+    "overviewSub": "Pro balík · neobmedzený počet faktúr",
+    "editLayout": "Upraviť rozloženie",
+    "statRevenue": "Celkový príjem",
+    "statExpenses": "Celkové výdavky",
+    "statProfit": "Čistý zisk",
+    "statVat": "Splatná DPH",
+    "statPending": "Čaká sa na platbu",
+    "chartTitle": "Príjmy vs. výdavky",
+    "income": "Príjmy",
+    "expenses": "Výdavky",
+    "categories": "Výdavky podľa kategórie",
+    "catOffice": "Kancelária",
+    "catMarketing": "Marketing",
+    "catSoftware": "Softvér",
+    "monthly": "Mesačný prehľad",
+    "colMonth": "Mesiac",
+    "colInvoices": "Faktúry",
+    "colInvoiced": "Vyfakturované",
+    "colPaid": "Platené",
+    "colOverdue": "Po splatnosti",
+    "invoices": "Faktúry",
+    "tabAll": "Všetko",
+    "tabSent": "Odoslané",
+    "tabPaid": "Platené",
+    "tabOverdue": "Po splatnosti",
+    "tabDrafts": "Návrhy",
+    "tabQuotes": "Citáty",
+    "statusDraft": "Návrh",
+    "search": "Vyhľadávanie podľa klienta alebo čísla faktúry…",
+    "colCustomer": "Klient",
+    "colNumber": "Číslo",
+    "colIssued": "Vydané",
+    "colDue": "Termín",
+    "colStatus": "Stav",
+    "colAmount": "Suma",
+    "clients": "Klienti",
+    "clientsCount": "Celkovo 6 klientov",
+    "newClient": "Nový klient",
+    "clientSearch": "Vyhľadávanie podľa klienta, IČO, e-mailu…",
+    "companyId": "IČO{id}",
+    "clientInvoices": "Faktúry →",
+    "clientNames": [
+      "Café Novus LLC",
+      "Green Atelier",
+      "Mill Lane Bakery LLC",
+      "Riverside Coffee",
+      "Tesárstvo Oak & Grain"
+    ],
+    "clientCities": [
+      "San Francisco",
+      "Oakland",
+      "Austin",
+      "Denver",
+      "Portland",
+      "Seattle"
+    ],
+    "clientEmails": [
+      "billing@pixelstudio.com",
+      "hello@greenatelier.com",
+      "hi@holubatelier.com",
+      "invoices@coffeeandcode.com",
+      "accounts@milllanebakery.com",
+      "info@cafenovus.com"
+    ],
+    "expensesTitle": "Výdavky",
+    "expensesSub": "Sledujte svoje náklady pre daňové účely",
+    "addExpense": "Pridať výdavok",
+    "byEmail": "Výdavky e-mailom",
+    "byEmailText": "Pošlite sem potvrdenku alebo faktúru od dodávateľa a výdavok sa zobrazí vo vašom zozname.",
+    "quickEntry": "Rýchle zadávanie",
+    "quickEntryText": "Napíšte vetu z účtenky a my za vás vyplníme polia.",
+    "quickTyped": "Včera sa konala konferencia Adobe Subscription{amount}",
+    "quickPlaceholder": "Včera sa na stránke {amount} objavila informácia o predplatnom služby Adobe…",
+    "recognize": "Rozpoznať",
+    "expensesTotal": "Celkové výdavky ({currency})",
+    "vat": "DPH",
+    "wework": "Coworkingový stôl, september",
+    "metaAds": "Kampaň na Instagrame",
+    "adobe": "Predplatné Creative Cloud",
+    "date": "Dátum",
+    "category": "Kategória",
+    "vendor": "Dodávateľ / názov",
+    "note": "Popis (voliteľné)",
+    "amount": "Suma",
+    "currency": "Mena",
+    "vatDeductible": "Odpočítateľná DPH",
+    "cancel": "Zrušiť",
+    "save": "Uložiť",
+    "saving": "Ukladanie…",
+    "recurringTitle": "Opakované faktúry",
+    "recurringSub": "Faktúry generované automaticky podľa harmonogramu",
+    "newTemplate": "Nová šablóna",
+    "tplWeb": "Správa webových stránok",
+    "tplHosting": "Hosting a údržba",
+    "tplLicense": "Licencia pre e-shop",
+    "monthlyFreq": "Mesačne",
+    "quarterly": "Štvrťročne",
+    "yearly": "Ročne",
+    "next": "ďalej {date}",
+    "active": "Aktívne",
+    "paused": "Pozastavené",
+    "settings": "Nastavenia",
+    "settingsSub": "Predplatné, podrobnosti faktúry a automatizácia",
+    "planSection": "Plány a predplatné",
+    "planSectionText": "Váš tarif, obnovenie predplatného a faktúry pre Fakturo.",
+    "planMonthly": "mesačné predplatné",
+    "autoRenew": "Automatické obnovenie",
+    "autoRenewText": "Vaša ďalšia platba bude na {date}. Túto funkciu môžete kedykoľvek vypnúť.",
+    "remindersSection": "Upomienky",
+    "remindersText": "Fakturo Posiela e-maily vašim klientom, keď sa blíži splatnosť faktúry alebo je faktúra po splatnosti. Vyberte si, kedy a akým tónom.",
+    "tone": "Upozorňovací tón",
+    "when": "Kedy posielať upomienky",
+    "afterDue": "po termíne splatnosti",
+    "saveSettings": "Uložiť nastavenia",
+    "saved": "Uložené",
+    "importTitle": "Import údajov",
+    "importSub": "Preneste si svoje faktúry a klientov z inej aplikácie alebo z tabuľkového procesora.",
+    "reading": "Načítavanie súborov…",
+    "dropHere": "Vložte sem svoje exportované súbory",
+    "dropHint": "ZIP, ISDOC, ISDOCX alebo CSV – zistíme, čo je vo vnútri",
+    "pickFiles": "Vyberte súbory",
+    "foundInvoices": "42 faktúr z ISDOC",
+    "foundDetail": "17 klientov · vrátane položiek a DPH",
+    "converting": "Načítava sa… {count} z 42",
+    "convert": "Importovať 42 faktúr",
+    "converted": "Importovaných 42 faktúr · 17 nových klientov",
+    "convertedNote": "Staré faktúry sú označené ako zaplatené, takže na ne nebudú zasielané žiadne upomienky.",
+    "whereFrom": "Odkiaľ prichádzate",
+    "importSteps": [
+      "Faktúry → Export → formát ISDOC. Ku každej faktúre dostanete súbor ZIP.",
+      "Klientov vytvárame priamo z faktúr.",
+      "Nahrajte ZIP súbor sem, nie je potrebné ho rozbaľovať."
+    ]
+  },
+  "reminders": {
+    "tones": {
+      "pratelsky": {
+        "label": "Priateľské",
+        "description": "Príjemné, ako medzi ľuďmi, ktorí sa poznajú."
+      },
+      "vecny": {
+        "label": "Vecný štýl",
+        "description": "Stručné a jasné, bez zbytočných slov."
+      },
+      "formalni": {
+        "label": "Formálne",
+        "description": "Oficiálny štýl pre spoločnosti a inštitúcie."
+      }
+    },
+    "days": "{n, plural, one {# deň} few {# dni} other {# dní}}",
+    "beforeDue": "{days} pred dátumom splatnosti",
+    "afterDue": "{days} po termíne splatnosti",
+    "labelBefore": "Upozornenie pred dátumom splatnosti",
+    "labelOrdinal": "Pripomienka {ordinal} — {level}",
+    "level1": "jemný",
+    "level2": "prehľadnejšie",
+    "level3": "firma",
+    "invoiceRef": "faktúra č. {number} od {sender}",
+    "greeting": "Dobrý deň,",
+    "greetingFormal": "Vážená pani, vážený pán,",
+    "subjectBefore": "Upozornenie: faktúra č. {number} je splatná d{days}",
+    "subjectFirst": "Upozornenie: faktúra č. {number} je po splatnosti {days}",
+    "subjectNth": "{ordinal} s upomienkou: faktúra č. {number} je {days} po splatnosti",
+    "texts": {
+      "pratelsky": {
+        "before": "len pripomíname, že {f} bude splatná o {d}. Ďakujeme!",
+        "o1": "len drobné upozornenie — {f} je {d} po splatnosti. Možno len zapadla medzi e-mailmi. Ak je platba už na ceste, ďakujeme a túto správu, prosím, ignorujte.",
+        "o2": "ozývame sa znova — {f} je stále neuhradená, už {d} po splatnosti. Budeme radi, keď ju uhradíte v najbližších dňoch.",
+        "o3": "{f} je už {d} po splatnosti a platba zatiaľ neprišla. Prosíme o úhradu do 5 pracovných dní. Ak je niečo v neporiadku, stačí odpovedať na tento e-mail a dohodneme sa."
+      },
+      "vecny": {
+        "before": "pripomíname, že {f} bude splatná o {d}.",
+        "o1": "upozorňujeme, že {f} je {d} po splatnosti. Prosíme o jej úhradu.",
+        "o2": "{f} zostáva neuhradená, je {d} po splatnosti. Prosíme o úhradu v najbližších dňoch.",
+        "o3": "{f} je {d} po splatnosti a stále nie je uhradená. Žiadame o úhradu najneskôr do 5 pracovných dní od doručenia tohto e-mailu. Ak ste už zaplatili, ozvite sa nám, prosím."
+      },
+      "formalni": {
+        "before": "dovoľujeme si Vám pripomenúť, že {f} bude splatná o {d}.",
+        "o1": "dovoľujeme si Vás upozorniť, že {f} je {d} po splatnosti. Týmto Vás žiadame o jej úhradu.",
+        "o2": "opakovane Vás upozorňujeme, že {f} je {d} po splatnosti a doteraz nebola uhradená. Žiadame Vás o úhradu bez zbytočného odkladu.",
+        "o3": "{f} je {d} po splatnosti a napriek predchádzajúcim upomienkam nebola uhradená. Žiadame Vás o úhradu najneskôr do 5 pracovných dní od doručenia tejto upomienky. Ak už bola platba odoslaná, považujte, prosím, túto správu za bezpredmetnú."
+      }
+    },
+    "preview": "Ukážka — {label}",
+    "escalates": "Každá upomienka po termíne splatnosti je o niečo dôraznejšia, ale stále zostáva zdvorilá.",
+    "toneGroup": "Upozorňovací tón",
+    "emailBadge": "Upozornenie {ordinal}",
+    "emailInvoiceNumber": "Číslo faktúry",
+    "emailDueDate": "Termín splatnosti",
+    "emailAmount": "Suma k úhrade",
+    "emailCta": "Zobraziť faktúru a zaplatiť",
+    "emailCtaHint": "Platba prostredníctvom QR kódu a bankové údaje"
+  },
+  "invoiceDetail": {
+    "autoReminders": "Automatické upomienky",
+    "editInSettings": "Upraviť v nastaveniach",
+    "remindersOff": "Máte vypnuté pripomienky.",
+    "due": "Termín",
+    "overdue": "Po splatnosti",
+    "noClientEmail": "Táto faktúra neobsahuje e-mailovú adresu klienta, preto nebudú zasielané upomienky.",
+    "rowSent": "Odoslané",
+    "rowPlanned": "Naplánované",
+    "rowSkipped": "Neodoslané"
+  },
+  "settings": {
+    "remindersWhen": "Kedy posielať upomienky",
+    "remindersAfterDue": "po termíne splatnosti",
+    "remindersNote": "Upomienky sa zasielajú len v prípade faktúr označených ako „Odoslané“, ktoré obsahujú e-mailovú adresu klienta. Po zaplatení faktúry sa ich zasielanie zastaví.",
+    "saveSettings": "Uložiť nastavenia",
+    "saved": "Uložené",
+    "saveFailed": "Nepodarilo sa uložiť."
+  },
+  "featuresPage": {
+    "metaTitle": "Funkcie – Fakturo",
+    "metaDescription": "Všetko, čo potrebujete na profesionálnu fakturáciu. Faktúry za 30 sekúnd, priraďovanie platieb z výpisov z bankových účtov, opakované faktúry a exporty pre vášho účtovníka.",
+    "kicker": "Funkcie",
+    "titleA": "Všetko, čo potrebujete na vystavovanie faktúr",
+    "titleB": "Nič navyše",
+    "text": "Fakturo je navrhnutá tak, aby ste mohli vytvoriť faktúru za 30 sekúnd — nie za 30 minút.",
+    "cta": "Vyskúšajte zadarmo →",
+    "groups": [
+      {
+        "title": "Vytváranie faktúr",
+        "desc": "Faktúra za 30 sekúnd – bez zbytočného klikania.",
+        "items": [
+          "Automatické dopĺňanie klientov a položiek z vášho adresára",
+          "Šablóny pre faktúry, ktoré posielate opakovane",
+          "DPH sa vypočítava automaticky podľa sadzieb platných vo vašej krajine",
+          "Faktúry v rôznych menách — EUR, USD, GBP, PLN a CZK",
+          "PDF na stiahnutie alebo odoslanie priamo z aplikácie",
+          "Platobný QR kód na faktúre, ktorý dokážu prečítať miestne banky",
+          "Faktúry v desiatich jazykoch"
+        ]
+      },
+      {
+        "title": "Klienti a adresár",
+        "desc": "Všetko o klientovi na jednom mieste.",
+        "items": [
+          "Centrálny zoznam klientov",
+          "Správne označenia spoločnosti a DIČ pre každú krajinu",
+          "História faktúr podľa klienta",
+          "Krajina klienta pre mechanizmus prenesenia daňovej povinnosti",
+          "Export klientov do formátu CSV"
+        ]
+      },
+      {
+        "title": "Sledovanie platieb",
+        "desc": "Majte prehľad o tom, čo je zaplatené a čo je ešte nezaplatené – bez tabuľky.",
+        "items": [
+          "Porovnávanie platieb na základe nahratých výpisov z bankových účtov (CSV)",
+          "Upomienky – prvá, druhá, tretia. Tón určujete vy.",
+          "Prehľadný prehľad – zaplatené, čakajúce, po splatnosti",
+          "Odkaz na faktúru, ktorú si váš klient môže otvoriť a zaplatiť",
+          "Export faktúr a výdavkov do formátu CSV, faktúry aj vo formáte PDF"
+        ]
+      },
+      {
+        "title": "Pre vášho účtovníka",
+        "desc": "Odovzdajte svoje záznamy jedným kliknutím.",
+        "items": [
+          "Mesačné faktúry vo formáte PDF",
+          "Export faktúr, klientov a výdavkov do formátu CSV",
+          "Prehľad mesačných príjmov",
+          "S registráciou na DPH alebo bez nej",
+          "Mechanizmus prenesenia daňovej povinnosti a cudzie meny"
+        ]
+      },
+      {
+        "title": "Mobilný prístup",
+        "desc": "Vystavujte faktúry odkiaľkoľvek – dokonca aj z telefónu.",
+        "items": [
+          "Responzívna webová aplikácia, ktorú nie je potrebné inštalovať",
+          "Vytvorte faktúru na telefóne za menej ako minútu",
+          "Pridajte si ju na domovskú obrazovku ako aplikáciu",
+          "Funguje na iOS a Android"
+        ]
+      }
+    ],
+    "ctaTitle": "Začnite zadarmo",
+    "ctaText": "Zaregistrujte sa za minútu a získajte 5 faktúr mesačne zadarmo."
+  },
+  "pricingPage": {
+    "metaTitle": "Ceny – Fakturo",
+    "metaDescription": "Jednoduché cenové podmienky bez prekvapení. Balík „Free“ (5 faktúr mesačne), „Start“ za CZK 99 mesačne, „Pro“ za CZK 249 mesačne.",
+    "kicker": "Ceny",
+    "titleA": "Jednoduché cenové podmienky",
+    "titleB": "Žiadne prekvapenia",
+    "text": "Platíte mesačne, zrušiť môžete kedykoľvek. Žiadne záväzky. Začnite zadarmo.",
+    "faqKicker": "Často kladené otázky",
+    "faqTitle": "Často kladené otázky",
+    "faq": [
+      {
+        "q": "Môžem kedykoľvek zrušiť predplatné?",
+        "a": "Áno, bez výpovednej lehoty. V nastaveniach vypnite automatické predĺženie a vaše predplatné bude platiť do konca zaplateného obdobia. Potom prejdete na bezplatnú verziu a vaše faktúry a údaje zostanú zachované."
+      },
+      {
+        "q": "Mám zľavový kód. Kde ho môžem použiť?",
+        "a": "Pri platbe, keď si objednáte mesačné predplatné Start alebo Pro, do poľa pre zľavový kód."
+      },
+      {
+        "q": "Prijímate platby kartou?",
+        "a": "Platíte kartou prostredníctvom zabezpečenej platobnej brány Stripe."
+      },
+      {
+        "q": "Môžem kedykoľvek zmeniť tarifný plán?",
+        "a": "Áno, v nastaveniach môžete kedykoľvek prejsť na vyššiu alebo nižšiu verziu."
+      },
+      {
+        "q": "Čo ak mi na stránke Free dôjdu faktúry?",
+        "a": "Balík „Free“ zahŕňa 5 faktúr mesačne a až 5 klientov. Limit faktúr sa vynuluje nasledujúci mesiac, alebo môžete prejsť na balík „Start“ s neobmedzeným počtom faktúr."
+      },
+      {
+        "q": "Sú moje faktúry v bezpečí?",
+        "a": "Dáta sú počas prenosu šifrované (TLS), údaje každého používateľa sú v databáze uchovávané oddelene a databáza beží v EÚ (Frankfurt)."
+      }
+    ],
+    "ctaTitle": "Začnite ešte dnes",
+    "ctaText": "5 faktúr mesačne zadarmo. Zrušiť kedykoľvek.",
+    "cta": "Vyskúšajte zadarmo →"
+  },
+  "recurringPage": {
+    "metaTitle": "Opakované faktúry – Fakturo",
+    "metaDescription": "Vytvorte faktúru raz. Posielajte ju každý mesiac automaticky. Ideálne pre paušálne platby, predplatné a opakované práce.",
+    "badge": "Súčasť balíka „Pro“",
+    "titleA": "Vytvorte faktúru jednorazovo",
+    "titleB": "Odosielajte to každý mesiac automaticky",
+    "text": "Ideálne pre paušálne platby, predplatné a opakované zákazky. Nastavte si to raz a potom sa venujte svojej práci – nie papierovačkám.",
+    "cta": "Vyskúšajte zadarmo →",
+    "whoKicker": "Pre koho je určená",
+    "whoTitle": "Kto z toho má najväčší úžitok?",
+    "who": [
+      {
+        "label": "Vývojári",
+        "desc": "Mesačné paušály a údržba"
+      },
+      {
+        "label": "Dizajnéri",
+        "desc": "Opakované projekty a zmluvy so značkami"
+      },
+      {
+        "label": "Textári",
+        "desc": "Pravidelná práca s obsahom"
+      },
+      {
+        "label": "Fotografi",
+        "desc": "Ročné zmluvy a predplatné"
+      }
+    ],
+    "howKicker": "Ako to funguje",
+    "howTitle": "Tri kroky a potom pokoj na duši",
+    "step": "Krok {n}",
+    "steps": [
+      {
+        "title": "Nastavenie šablóny faktúry",
+        "text": "Vyberte si klienta, vyplňte položky a nastavte sumu. Stačí to urobiť len raz."
+      },
+      {
+        "title": "Vyberte si, ako často a kedy",
+        "text": "Mesačne, štvrťročne alebo ročne. Faktúra sa odošle presne v deň, ktorý si vyberiete."
+      },
+      {
+        "title": "Fakturo o zvyšok sa postará",
+        "text": "Faktúra je vystavená, odoslaná klientovi a čaká na zaplatenie. Stačí si skontrolovať prehľad."
+      }
+    ],
+    "canKicker": "Čo robí",
+    "canTitle": "Opakované faktúry v aplikácii „Fakturo“",
+    "capabilities": [
+      "Opakovať mesačne, štvrťročne alebo ročne",
+      "Faktúry sa automaticky odosielajú e-mailom",
+      "Porovnávanie platieb s výpismi z bankových účtov",
+      "Upozornenia v prípade nezaplatenej faktúry",
+      "EUR, USD, GBP, PLN a CZK",
+      "Faktúry v EÚ s mechanizmom prenesenia daňovej povinnosti",
+      "Kedykoľvek môžete jedným kliknutím pozastaviť alebo zrušiť"
+    ],
+    "example": "Príklad",
+    "exampleTitle": "Mesačný paušál · Pixel Studio",
+    "exampleTerms": "{amount} · 28. dňa každého mesiaca",
+    "exampleDates": [
+      "28. apríla 2026",
+      "28. marca 2026",
+      "28. mája 2026"
+    ],
+    "paid": "Platené",
+    "scheduled": "Naplánované",
+    "ctaTitle": "Nastavte si ju ešte dnes",
+    "ctaText": "5 faktúr mesačne zadarmo. Opakované faktúry nájdete v ponuke aplikácie."
+  },
+  "aboutPage": {
+    "metaTitle": "O nás – Fakturo",
+    "metaDescription": "Fakturo je moderný nástroj na vystavovanie faktúr pre freelancerov. Vytvárame faktúry pre ľudí, ktorí skutočne pracujú.",
+    "kicker": "O nás",
+    "title": "Vystavovanie faktúr tak, ako by malo vyzerať v roku 2026",
+    "textA": "Fakturo vznikla z frustrácie. Existujúce nástroje na fakturáciu sú príliš zložité, príliš drahé alebo príliš nevzhľadné. Veríme, že to ide aj lepšie.",
+    "textB": "Začali sme v Českej republike a teraz vytvárame riešenia pre freelancerov, živnostníkov a malé podniky v celej Európe a v USA – pre ľudí, ktorí chcú venovať čo najmenej času papierovaniu a čo najviac času práci, ktorá ich baví.",
+    "valuesKicker": "Naše hodnoty",
+    "valuesTitle": "Štyri zásady, ktorými sa riadime",
+    "principles": [
+      {
+        "title": "Rýchlosť nadovšetko",
+        "text": "Každá sekunda strávená v aplikácii je sekundou, ktorú nemôžete venovať svojej skutočnej práci. Preto sa snažíme, aby vystavenie faktúry trvalo len 30 sekúnd."
+      },
+      {
+        "title": "Menej je viac",
+        "text": "Nepridávame funkcie len preto, aby sme mali čo ukázať. Pridávame ich, pretože riešia skutočné problémy skutočných ľudí."
+      },
+      {
+        "title": "Miestne pravidlá",
+        "text": "Sadzby DPH, identifikačné čísla firiem a poznámky, ktoré vaše faktúry potrebujú – nastavené podľa vašej krajiny, nie skopírované odniekiaľ inam."
+      },
+      {
+        "title": "Vaše údaje patria vám",
+        "text": "Žiadna závislosť od dodávateľa. Exportujte kedykoľvek v otvorených formátoch. Nad svojimi údajmi máte vždy kontrolu."
+      }
+    ],
+    "contactTitle": "Chcete sa s nami skontaktovať?",
+    "contactText": "Máte nápad, spätnú väzbu alebo chcete s nami spolupracovať? Radi vás vypočujeme.",
+    "contactCta": "Napíšte nám →"
+  },
+  "contactPage": {
+    "metaTitle": "Kontakt – Fakturo",
+    "metaDescription": "Napíšte nám. Radi odpovieme na vaše otázky, pripomienky alebo technické problémy.",
+    "kicker": "Kontakt",
+    "title": "Kontaktujte nás",
+    "text": "Máte otázku, pripomienku alebo ste narazili na problém? Ozveme sa vám čo najskôr.",
+    "email": "E-mail",
+    "responseTime": "Bežná odpoveď",
+    "responseTimeValue": "Do 24 hodín v pracovných dňoch.",
+    "seat": "Sídlo v",
+    "seatValue": "Česká republika",
+    "name": "Názov",
+    "namePlaceholder": "Vaše meno",
+    "emailPlaceholder": "you@email.com",
+    "subject": "Téma",
+    "subjectPick": "Vyberte tému…",
+    "subjectProduct": "Otázka týkajúca sa produktu",
+    "subjectSupport": "Technická podpora",
+    "subjectBilling": "Fakturácia a platby",
+    "subjectPartnership": "Partnerstvo",
+    "subjectOther": "Ostatné",
+    "message": "Správa",
+    "messagePlaceholder": "Napíšte nám čokoľvek…",
+    "consent": "Súhlasím so spracovaním mojich osobných údajov v súlade so <link>zásadami</link> <link>ochrany osobných údajov</link>.",
+    "sending": "Odosielanie…",
+    "send": "Odoslať správu →",
+    "sendFailed": "Vaša správa sa nepodarilo odoslať. Skúste to prosím znova.",
+    "sentTitle": "Správa odoslaná",
+    "sentText": "Na e-mailovú adresu <strong>{email}</strong> odpovieme čo najskôr. Zvyčajne do 24 hodín."
+  },
+  "api": {
+    "invalidData": "Neplatné údaje.",
+    "contactTooMany": "Príliš veľa správ, prosím, skúste to o chvíľu znova.",
+    "contactMissing": "Vyplňte, prosím, všetky polia.",
+    "contactTooLong": "Text je príliš dlhý.",
+    "contactFailed": "Vaša správa sa nepodarilo odoslať",
+    "tooManyRequests": "Príliš veľa požiadaviek, prosím, skúste to o chvíľu znova.",
+    "tooManyDownloads": "Počet stiahnutí prekročil limit, prosím, skúste to o chvíľu znova.",
+    "badRequest": "Neplatná požiadavka",
+    "invoiceIncomplete": "Chýba dodávateľ, klient alebo položky faktúry",
+    "tooManyItems": "Príliš veľa položiek",
+    "pdfFailed": "PDF sa nepodarilo vygenerovať",
+    "emailMissing": "Chýba e-mailová adresa",
+    "sendFailed": "Faktúru nebolo možné odoslať",
+    "recurringMailFailedTitle": "Faktúru nebolo možné odoslať e-mailom",
+    "recurringMailFailed": "Bola vystavená opakovaná faktúra č. {number} ({client}), ale jej odoslanie e-mailom sa nepodarilo. Prosím, odošlite ju ručne.",
+    "userCreateFailed": "Váš účet sa nepodarilo vytvoriť.",
+    "limitReached": "Dosiahli ste limit {limit} faktúr za mesiac (plán Free). Prejdite na plán Start alebo Pro.",
+    "quotesPaid": "Cenové ponuky sú súčasťou balíkov „Start“ a „Pro“.",
+    "foreignCurrencyPaid": "Fakturácia v cudzej mene je súčasťou balíkov „Start“ a „Pro“.",
+    "duplicateNumber": "Toto číslo faktúry už používate.",
+    "saveFailed": "Faktúru sa nepodarilo uložiť.",
+    "invalidCompanyId": "Neplatné ID spoločnosti",
+    "missingInvoiceIds": "Chýbajú identifikačné čísla faktúr",
+    "missingFile": "Chýba súbor",
+    "noTransactions": "Nepodarilo sa prečítať žiadne transakcie. Skontrolujte formát súboru.",
+    "expensesPaid": "Sledovanie výdavkov je súčasťou balíkov „Start“ a „Pro“.",
+    "inboxCreateFailed": "Adresu sa nepodarilo vytvoriť",
+    "inboxChangeFailed": "Adresu nebolo možné zmeniť",
+    "emptyText": "Text je prázdny",
+    "parseFailed": "Text sa nepodarilo spracovať",
+    "receiptFormats": "Podporované formáty: JPG, PNG, WEBP, HEIC, PDF",
+    "receiptTooLarge": "Veľkosť potvrdenia nesmie presiahnuť 8 MB",
+    "receiptUploadFailed": "Účtenku sa nepodarilo nahrať",
+    "invalidReceipt": "Neplatná faktúra",
+    "invalidVendor": "Neplatný dodávateľ",
+    "invalidDescription": "Neplatný popis",
+    "invalidAmount": "Neplatná suma",
+    "invalidCurrency": "Neplatná mena",
+    "invalidCategory": "Neplatná kategória",
+    "invalidDate": "Neplatný dátum",
+    "nothingToChange": "Nič sa nemení",
+    "expenseNotFound": "Výdavok nebol nájdený",
+    "unknownExport": "Neznámy typ exportu",
+    "pohodaPro": "Export do formátu XML v programe Pohoda je súčasťou plánu „Pro“.",
+    "attachFile": "Priložte aspoň jeden súbor",
+    "filesTooLarge": "Súbory majú celkovú veľkosť viac ako 4 MB – prosím, pošlite ich e-mailom na adresu support@fakturo.online",
+    "fileUploadFailed": "Súbor sa nepodarilo nahrať",
+    "importMissing": "Nie sú k dispozícii žiadne údaje na import",
+    "unknownImport": "Neznámy typ importu",
+    "importFailed": "Import sa nepodarilo uložiť",
+    "templatesPro": "Šablóny položiek sú súčasťou plánu „Pro“.",
+    "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+    "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
+    "logoTooLarge": "Veľkosť loga nesmie presiahnuť 2 MB",
+    "logoUploadFailed": "Logo sa nepodarilo nahrať",
+    "recurringPro": "Opakované faktúry sú súčasťou plánu „Pro“.",
+    "profilesPro": "Súčasťou balíka „Pro“ je možnosť vytvoriť viacero profilov odosielateľov.",
+    "remindersPro": "Automatické upomienky sú súčasťou balíka „Pro“.",
+    "noSubscription": "Nemáte aktívne predplatné.",
+    "subscriptionChangeFailed": "Predplatné sa nedalo zmeniť.",
+    "supportMissing": "Chýba predmet alebo správa",
+    "vatDefault": "Predvolená sadzba",
+    "vatBooks": "Na knihy sa vzťahuje 0 % sadzba DPH.",
+    "vatReduced": "Ubytovanie, stravovanie a vybrané základné služby podliehajú zníženej sadzbe 12 %.",
+    "vatStandard": "Štandardná sadzba 21 % pre služby, IT, poradenstvo a väčšinu tovaru.",
+    "vatError": "Chyba vyhodnotenia",
+    "clientLimit": "Plán „Free“ je obmedzený n{limit}ných klientov. Prejdite na plán „Start“ alebo „Pro“.",
+    "tooManyFiles": "Najviac môžete naraz odoslať {max} súborov",
+    "tooManyRecords": "Najviac môžete odoslať {max} záznamov naraz",
+    "csvInvoices": [
+      "Číslo",
+      "Typ",
+      "Stav",
+      "Dátum vydania",
+      "Dátum dodania",
+      "Termín splatnosti",
+      "Klient",
+      "ID klientskej spoločnosti",
+      "DIČ klienta",
+      "E-mail klienta",
+      "Mena",
+      "Net",
+      "DPH",
+      "Celkom",
+      "Referenčné číslo platby"
+    ],
+    "csvClients": [
+      "Názov",
+      "Identifikačné číslo spoločnosti",
+      "DIČ",
+      "E-mail",
+      "Telefón",
+      "Adresa",
+      "Mesto",
+      "PSČ",
+      "Krajina"
+    ],
+    "csvExpenses": [
+      "Dátum",
+      "Dodávateľ",
+      "Popis",
+      "Kategória",
+      "Suma",
+      "Mena",
+      "Odpočítateľná DPH"
+    ],
+    "yes": "áno",
+    "no": "nie"
+  },
+  "invoiceDoc": {
+    "titles": {
+      "faktura": "Daňová faktúra",
+      "zalohova": "Faktúra za zálohu",
+      "opravny": "Dobropis",
+      "nabidka": "Cenová ponuka"
+    },
+    "titlesNonPayer": {
+      "faktura": "Faktúra",
+      "opravny": "Dobropis"
+    },
+    "payment": {
+      "bank_transfer": "Bankový prevod",
+      "cash": "Hotovosť",
+      "card": "Karta"
+    },
+    "vat": "DPH",
+    "vatRow": "{vat} ({rate}%)",
+    "vatBase": "{vat} základ",
+    "recapRate": "{vat} cena",
+    "recapBase": "Net",
+    "recapVat": "{vat} suma",
+    "recapTotal": "Celkom",
+    "bankAccount": "Bankový účet",
+    "reference": "Referenčné číslo platby",
+    "paymentMethod": "Spôsob platby",
+    "amountDue": "Suma k úhrade",
+    "qr": "Platba prostredníctvom QR kódu",
+    "paymentTerms": "Termín splatnosti je uvedený vyššie. Platba sa považuje za uskutočnenú v deň, keď je suma pripísaná na účet dodávateľa.",
+    "vatExempt": "Dodávateľ nie je registrovaný ako platca DPH.",
+    "reverseCharge": "Mechanizmus prenesenia daňovej povinnosti: DPH má zaúčtovať zákazník.",
+    "numberPrefix": "Č.{number}",
+    "issued": "Dátum vydania",
+    "supplyDate": "Dátum dodania",
+    "due": "Termín splatnosti",
+    "supplier": "Od",
+    "customer": "Fakturovať na",
+    "companyId": "Identifikačné číslo spoločnosti",
+    "vatId": "DIČ",
+    "colDescription": "Popis",
+    "colQty": "Množstvo",
+    "colUnit": "Jednotka",
+    "colPrice": "Jednotková cena",
+    "notes": "Poznámky",
+    "thanks": "Ďakujeme za vašu dôveru",
+    "footerNumber": "Číslo faktúry{number}",
+    "footerIssued": "Vydané prostredníctvom Fakturo · {date}",
+    "fileName": "invoice-{number}",
+    "emailSubject": "Faktúra č. {number} od {sender}",
+    "emailTitle": "Číslo faktúry{number}",
+    "emailGreeting": "Dobrý deň,",
+    "emailIntro": "v prílohe Vám posielame faktúru od {sender}.",
+    "emailIntroRecurring": "v prílohe Vám posielame pravidelnú faktúru od {sender}.",
+    "emailInvoiceNumber": "Číslo faktúry",
+    "emailDueDate": "Termín splatnosti",
+    "emailCta": "Zobraziť faktúru a zaplatiť",
+    "emailCtaHint": "Platobné údaje",
+    "emailAttached": "Faktúra je priložená vo formáte PDF.",
+    "pageTitle": "Faktúra – Fakturo",
+    "downloadPdf": "Stiahnuť PDF",
+    "howToPay": "Ako zaplatiť",
+    "scanInApp": "Naskenujte to vo svojej bankovej aplikácii",
+    "accountNumber": "Číslo účtu",
+    "amount": "Suma",
+    "validUntil": "Platné do",
+    "colItem": "Položka",
+    "colQtyFull": "Počet",
+    "colAmount": "Cena",
+    "baseRow": "Net na {rate}%",
+    "issuedVia": "Vydané s",
+    "copy": "Text",
+    "copied": "Skopírované",
+    "status": {
+      "draft": "Návrh",
+      "sent": "Čaká sa na platbu",
+      "paid": "Platené",
+      "overdue": "Po splatnosti",
+      "cancelled": "Zrušené"
+    }
+  },
+  "invoiceForm": {
+    "vat": "DPH",
+    "titleNew": "Nová faktúra",
+    "titleEdit": "Faktura {number}",
+    "subtitle": "Vyplňte nižšie uvedené údaje",
+    "copy": "Duplikát",
+    "pdf": "PDF",
+    "json": "JSON",
+    "clientLink": "Odkaz na klienta",
+    "linkCopied": "Odkaz skopírovaný",
+    "copyLinkPrompt": "Skopírujte odkaz na faktúru:",
+    "email": "E-mail",
+    "convert": "Previesť na faktúru",
+    "saveDraft": "Uložiť koncept",
+    "send": "Odoslať",
+    "saveAndSend": "Uložiť a odoslať",
+    "docType": "Typ dokumentu",
+    "types": {
+      "faktura": "Faktúra",
+      "zalohova": "Faktúra za zálohu",
+      "nabidka": "Cenová ponuka",
+      "opravny": "Dobropis"
+    },
+    "paidSuffix": "{label} (Start)",
+    "invoiceNumber": "Číslo faktúry",
+    "currency": "Mena",
+    "issueDate": "Dátum vydania",
+    "dueDate": "Termín splatnosti",
+    "supplyDate": "Dátum dodania",
+    "reference": "Referenčné číslo platby",
+    "paymentMethod": "Spôsob platby",
+    "payment": {
+      "bank_transfer": "Bankový prevod",
+      "cash": "Hotovosť",
+      "card": "Karta"
+    },
+    "language": "Jazyk faktúry",
+    "languageDefault": "Z nastavení ({language})",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "inDays": "{n} dní",
+    "sameAsIssue": "Rovnaké ako dátum vystavenia",
+    "supplier": "Od",
+    "customer": "Fakturovať na",
+    "loadProfile": "Načítať profil…",
+    "myDetails": "Moje údaje…",
+    "name": "Meno / firma",
+    "address": "Adresa",
+    "city": "Mesto",
+    "zip": "PSČ",
+    "country": "Krajina",
+    "companyId": "ID spoločnosti",
+    "vatId": "DIČ",
+    "aresLookup": "Vyplňte z ARES",
+    "aresLoading": "Hľadám…",
+    "aresNotFound": "Spoločnosť nebola nájdená",
+    "registry": "Registrácia spoločnosti",
+    "registryPlaceholder": "napr. zaregistrovaná v Anglicku a Walese pod č. 01234567",
+    "iban": "Číslo účtu / IBAN",
+    "ibanPlaceholder": "DE89 3704 0044 0532 0130 00",
+    "senderEmail": "E-mail",
+    "phone": "Telefón",
+    "web": "Webová stránka",
+    "webPlaceholder": "www.company.com",
+    "clientEmail": "E-mail klienta",
+    "items": "Položky",
+    "vatPayer": "{vat} zaregistrovaný",
+    "vatAllAria": "{vat} cena za všetky položky",
+    "vatOption": "{vat} {rate}%",
+    "rateOption": "{rate}",
+    "noVat": "Žiadna daň — daň z predaja sa v USA zvyčajne nevzťahuje na služby",
+    "colDescription": "Popis",
+    "colQty": "Počet",
+    "colUnit": "Jednotka",
+    "colPrice": "Jednotková cena",
+    "itemPlaceholder": "Popis položky",
+    "unitLabel": "Jednotka",
+    "priceLabel": "Jednotková cena",
+    "priceAria": "Cena za jednotku",
+    "itemVatAria": "{vat} Ohodnoťte túto položku",
+    "removeItem": "Odstrániť položku {n}",
+    "vatSuggested": "{vat} automaticky navrhnuté: {reason}",
+    "addItem": "Pridať položku",
+    "defaultUnit": "ks",
+    "notes": "Poznámky",
+    "notesPlaceholder": "Platobné podmienky, bankové údaje, poďakovanie…",
+    "reverseCharge": "Mechanizmus prenesenia daňovej povinnosti",
+    "reverseChargeHint": "Na faktúre bude uvedené: {note}",
+    "summary": "Zhrnutie",
+    "vatBase": "{vat} základ",
+    "vatRow": "{vat} ({rate}%)",
+    "total": "Celkom",
+    "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+    "qr": "Platba prostredníctvom QR kódu",
+    "qrHint": "Naskenujte kód vo vašej bankovej aplikácii",
+    "sendTitle": "Odoslať faktúru e-mailom",
+    "sent": "Faktúra odoslaná",
+    "sentTo": "E-mail zaslaný na adresu {email}",
+    "sendIntro": "Faktúra bude odoslaná ako príloha vo formáte PDF.",
+    "recipient": "E-mail príjemcu",
+    "recipientPlaceholder": "client@company.com",
+    "resendTestMode": "Odosielanie e-mailov je stále v testovacom režime a e-maily je možné posielať iba na adresu vlastníka účtu. Doménu je potrebné overiť v aplikácii Resend.",
+    "sendFailed": "Odoslanie sa nepodarilo. Skúste to prosím znova.",
+    "duplicateNumber": "Toto číslo faktúry už používate. Skúste to prosím znova.",
+    "saveFailed": "Faktúru sa nepodarilo uložiť. Skúste to prosím znova."
+  },
+  "recurringForm": {
+    "title": "Nová opakovaná faktúra",
+    "noProfile": "Ešte nemáte profil odosielateľa – vytvorte si ho v Nastaveniach, aby faktúra obsahovala vaše údaje.",
+    "templateName": "Názov šablóny",
+    "templatePlaceholder": "napr. Mesačná podpora",
+    "defaultName": "Faktúra pre {client}",
+    "email": "E-mail",
+    "recurrence": "Opakované prvky",
+    "recurrences": {
+      "weekly": "Týždenne",
+      "monthly": "Mesačne",
+      "quarterly": "Štvrťročne",
+      "yearly": "Ročne"
+    },
+    "firstIssue": "Prvé vydanie",
+    "firstNextMonth": "1. deň nasledujúceho mesiaca",
+    "dueDays": "Platobné podmienky (dni)",
+    "noVat": "Bez {vat}",
+    "pricePlaceholder": "Cena",
+    "total": "Celková suma za faktúru:",
+    "note": "Poznámka (voliteľné)",
+    "create": "Vytvoriť šablónu",
+    "errNoProfile": "Najskôr si v Nastaveniach vytvorte profil odosielateľa.",
+    "errNoClient": "Vyplňte údaje o klientovi.",
+    "errNoItems": "Pridajte aspoň jednu položku.",
+    "errSave": "Nepodarilo sa uložiť."
+  },
+  "taxEstimate": {
+    "title": "Odhad dane",
+    "subtitle": "Orientačný výpočet daní a odvodov pre {year}",
+    "subtitleFree": "Približná výška daní a odvodov, ktoré budete platiť",
+    "upsellTitle": "Odhad daní a odvodov",
+    "upsellText": "Na základe vašich faktúr a výdavkov vypočítame daň z príjmu a príspevky podľa predpisov platných vo vašej krajine. Súčasť balíkov „Start“ a „Pro“.",
+    "disclaimer": "Toto je odhad, nie daňové priznanie. Predpokladá sa, že ide o jednu osobu, pre ktorú je táto činnosť hlavnou činnosťou, bez detí a bez ďalších príspevkov. Ohľadom vašej konkrétnej situácie sa poraďte s daňovým poradcom.",
+    "rulesFor": "Pravidlá: {country}, {year}",
+    "olderRules": "Zatiaľ nemáme ceny pre {year}, preto používame ceny pre {rulesYear}.",
+    "inputs": "Vstupné údaje",
+    "actual": "Zatiaľ",
+    "projection": "Celoročná prognóza",
+    "income": "Ročný príjem (bez DPH)",
+    "incomeHint": "Sumou zaplatených faktúr za {year} ({count}) je doteraz {paid}. Faktúra {pending} stále čaká na zaplatenie a nie je zahrnutá v súčte.",
+    "expenses": "Výdavky za rok",
+    "expensesHint": "Zaznamenané výdavky pre {year} ({count}) dosiahli doteraz sumu {amount}.",
+    "expensesIgnored": "V tomto režime sa daň vypočítava na základe obratu, takže skutočné výdavky sa nezohľadňujú.",
+    "skippedForeign": "Položky v inej mene než {currency} neboli započítané (celkovo {count}).",
+    "resultLabel": "Odhadovaná daň a odvody",
+    "perIncome": "o {share}% z príjmu",
+    "setAside": "vyčleňte si približne {amount} mesačne",
+    "profit": "Zisk / zdaniteľný základ",
+    "total": "Celkom za rok",
+    "sources": "Zdroje",
+    "lines": {
+      "incomeTax": "Daň z príjmov",
+      "selfEmployment": "Daň zo samostatnej zárobkovej činnosti (sociálne zabezpečenie a zdravotné poistenie)",
+      "nationalInsurance": "Národné poistenie (trieda 4)",
+      "usc": "USC (univerzálny sociálny poplatok)",
+      "prsi": "PRSI (trieda S)",
+      "social": "Sociálne poistenie",
+      "health": "Zdravotné poistenie",
+      "care": "Poistenie dlhodobej starostlivosti",
+      "solidarity": "Solidárny príplatok",
+      "pension": "Dôchodkové poistenie",
+      "otherSocial": "Úrazové poistenie a dôchodkové zabezpečenie pre samostatne zárobkovo činné osoby",
+      "substituteTax": "Náhradná daň (imposta sostitutiva)"
+    },
+    "options": {
+      "SK": {
+        "expenses": {
+          "label": "Výdavky",
+          "values": {
+            "real": "Skutočné výdavky",
+            "flat": "Paušálne výdavky 60 % (max. €20,000)"
+          }
+        }
+      },
+      "PL": {
+        "form": {
+          "label": "Zdanenie",
+          "values": {
+            "scale": "Daňová sadzba (12 / 32 %)",
+            "linear": "Paušálna daň 19 %",
+            "lumpSum": "Paušál 12 % (IT služby)"
+          }
+        }
+      },
+      "FR": {
+        "activity": {
+          "label": "Činnosť",
+          "values": {
+            "bnc": "Slobodné povolanie (BNC)",
+            "services": "Služby (BIC)",
+            "goods": "Predaj tovaru"
+          }
+        },
+        "mode": {
+          "label": "Daň z príjmov",
+          "values": {
+            "scale": "Progresívna stupnica",
+            "liberatory": "Zúčtovanie s oslobodením od dane"
+          }
+        }
+      },
+      "IT": {
+        "activity": {
+          "label": "Činnosť",
+          "values": {
+            "professional": "Profesie (koeficient 78 %)",
+            "services": "Ostatné služby (koeficient 67 %)",
+            "commerce": "Obchod (koeficient 40 %)"
+          }
+        },
+        "startup": {
+          "label": "Nové podnikanie",
+          "values": {
+            "no": "Nie, sadzba 15 %",
+            "yes": "Prvých 5 rokov, sadzba 5 %"
+          }
+        }
+      }
+    },
+    "notes": {
+      "usState": "Štátna a mestská daň z príjmu nie je zahrnutá – líši sa podľa štátu (od 0 do približne 13 %).",
+      "usQbi": "Zahŕňa 20 % odpočet QBI; pri zdaniteľnom príjme nad $197,300 sa tento odpočet neuplatňuje kvôli obmedzeniam pre podniky poskytujúce služby.",
+      "usEstimated": "Daň sa platí vo forme štvrťročných odhadovaných platieb.",
+      "gbScotland": "Škótsko má rôzne sadzby dane z príjmu.",
+      "gbPayments": "Daň sa platí prostredníctvom systému Self Assessment, zvyčajne dvoma zálohami.",
+      "iePreliminary": "PRSI používa priemernú sadzbu na rok 2026 (4,2 % do septembra, 4,35 % od októbra). Daň sa platí ako predbežná daň.",
+      "skSocialFirstYear": "Sociálne poistenie sa v prvom roku podnikania neplatí a neskôr sa platí len pri prekročení zákonnej príjmovej hranice – odhad predpokladá, že ho platíte.",
+      "skAdvances": "Sadzba 15 % platí pre živnostníkov s príjmom do €100,000; nad touto hranicou je sadzba progresívna, v rozmedzí 19–35 %.",
+      "dePension": "Väčšina freelancerov nemusí prispievať do štátneho dôchodkového systému (výnimkou sú učitelia a umelci prostredníctvom KSK).",
+      "deTrade": "Podnikatelia (Gewerbetreibende) platia tiež daň z podnikania (Gewerbesteuer) zo zisku presahujúceho €24,500 — táto informácia tu nie je uvedená; slobodné povolania túto daň neplatia.",
+      "deChurch": "Nezahŕňa cirkevnú daň. Dlhodobá starostlivosť v sadzbe pre bezdetných (4,2 %), zdravotné poistenie s priemerným dodatočným príspevkom (Zusatzbeitrag) vo výške 2,9 %.",
+      "atSvsBase": "SVS stanovuje predbežné príspevky na základe vašich príjmov z predchádzajúcich troch rokov a vyúčtovanie uskutočňuje neskôr – skutočné platby sa môžu líšiť.",
+      "atNewcomer": "Nové podniky majú v prvých rokoch nižšiu základňu príspevkov.",
+      "plPreferential": "Využíva štandardný systém ZUS. Nováčikovia majú nárok na 6-mesačné úľavy pre začínajúce podniky a následne na 2 roky výrazne nižších preferenčných sadzieb ZUS.",
+      "plLinearHealth": "V rámci paušálnej dane je zdravotné poistenie čiastočne odpočítateľné – tu nie je zahrnuté, takže daň je o niečo vyššia.",
+      "frCfp": "Nezahŕňa príspevok na odbornú prípravu (CFP, 0,1–0,3 %) a miestnu daň CFE, ktorá sa platí raz ročne.",
+      "frLiberatory": "Systém „versement libératoire“ je k dispozícii len v prípade, že príjem domácnosti neprekročí stanovenú hranicu.",
+      "frCeiling": "Obrat presahuje limit pre mikropodniky – prechádzate do štandardného režimu a tento výpočet už neplatí.",
+      "esRegional": "Regionálna časť dane z príjmov fyzických osôb (IRPF) sa líši v závislosti od autonómnej oblasti; používa sa všeobecná stupnica.",
+      "esFlatRate": "Noví živnostníci platia v prvom roku mesačný paušálny poplatok vo výške €80.",
+      "itInpsReduction": "Obchodníci a remeselníci v režime forfettario môžu znížiť svoje príspevky do INPS o 35 %.",
+      "itAdvances": "Dane a príspevky sa platia v preddavkoch (acconti) v júni a novembri.",
+      "itCeiling": "Pri obrate nad €85,000 sa režim forfettario už neuplatňuje a ide len o orientačný údaj.",
+      "ptFirstYear": "Počas prvých 12 mesiacov činnosti sa neplatia príspevky na sociálne zabezpečenie.",
+      "ptSolidarity": "Používa koeficient 0,75 pre uvedené odborné služby, bez minimálneho životného minima ani iných odpočtov.",
+      "nlHours": "Zelfstandigenaftrek predpokladá, že spĺňate kritérium počtu hodín (1 225 hodín ročne).",
+      "nlStartersaftrek": "Noví podnikatelia majú nárok aj na daňovú úľavu pre začínajúcich podnikateľov (startersaftrek) — tá tu nie je zahrnutá."
+    },
+    "cz": {
+      "actualLabel": "Skutočné výdavky",
+      "flatExpLabel": "Paušálne výdavky {pct}%",
+      "flatTaxLabel": "Paušálna daň ({band} podľa daňových pásiem)",
+      "disclaimer": "Toto je odhad, nie daňové priznanie. Predpokladá sa, že ide o vašu hlavnú činnosť, a zahŕňa základný daňový odpočet bez ďalších odpočtov alebo zrážok. Ohľadom vašej konkrétnej situácie sa poraďte s účtovníkom.",
+      "lowest": "Najnižšia odhadovaná daň a odvody",
+      "share": "o {share}% z príjmu",
+      "setAside": "vyčleňte si približne <b>{amount}</b> mesačne",
+      "income": "Ročný príjem (bez DPH)",
+      "incomeHint": "Sumou zaplatených faktúr za {year} ({count}) je doteraz {paid}. Faktúra {pending} stále čaká na zaplatenie a nie je zahrnutá v súčte.",
+      "expenses": "Skutočné výdavky za rok",
+      "expensesHint": "Zaznamenané výdavky pre {year} ({count}) dosiahli doteraz sumu {amount}.",
+      "flatExpenses": "Paušálne výdavky",
+      "vatPayer": "Som registrovaný ako platca DPH",
+      "skippedForeign": "Položky v cudzích menách neboli započítané (celkovo {count}); odhad vychádza iba z CZK.",
+      "colActual": "Skutočné výdavky",
+      "colFlat": "Paušálna sadzba{pct}%",
+      "colFlatTax": "Paušálna daň",
+      "rowExpenses": "Výdavky",
+      "rowProfit": "Zisk",
+      "rowIncomeTax": "Daň z príjmov",
+      "rowSocial": "Sociálne poistenie",
+      "rowHealth": "Zdravotné poistenie",
+      "rowTotal": "Celkom za rok",
+      "notEligible": "n/a",
+      "flatTaxNote": "Paušálna daň nahrádza daň z príjmu a obe poistné platby jednou mesačnou platbou ({amount}). Zaregistrovať sa na ňu môžete na daňovom úrade.",
+      "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Príspevky sa počítajú z polovice zisku: sociálne 29,2 % (minimálne {socialMin} mesačne), zdravotné 13,5 % (minimálne {healthMin} mesačne).",
+      "basis": "Príjmy sa počítajú podľa dátumu vystavenia faktúry a stavu zaplatenia. Preddavky na dane a poistenie počas roka sa tu nezohľadňujú.",
+      "flatOptions": {
+        "30": "30 % (príjmy z prenájmu)",
+        "40": "40 % (slobodné povolania, autorské honoráre)",
+        "60": "60 % (ostatné odvetvia)",
+        "80": "80 % (poľnohospodárstvo, remeslá)"
+      },
+      "reasons": {
+        "vatPayer": "Platcovia DPH sa nemôžu zapojiť do režimu paušálnej dane.",
+        "band2": "Pri príjme nad CZK 1 milión sa v rámci režimu paušálnej dane vyžaduje, aby väčšina vášho príjmu spadala pod 80 % alebo 60 % paušálnu sadzbu.",
+        "over": "Príjem nad CZK 2 milióny nezodpovedá režimu paušálnej dane."
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Prehľad",
+    "planPro": "Pro balík · neobmedzený počet faktúr",
+    "planStart": "Start balík · neobmedzený počet faktúr",
+    "planFree": "{count, plural, one {# faktúra tento mesiac · Plán „Free“} few {# faktúry tento mesiac · Plán „Free“} other {# faktúr tento mesiac · Plán „Free“}}",
+    "overdueAlert": "{count, plural, one {# faktúra je po splatnosti} few {# faktúry sú po splatnosti} other {# faktúr je po splatnosti}}",
+    "show": "Zobraziť →",
+    "showAll": "Zobraziť všetko →",
+    "totalIncome": "Celkový príjem",
+    "paidCount": "{count, plural, one {# zaplatená faktúra} few {# zaplatené faktúry} other {# zaplatených faktúr}}",
+    "pending": "Čaká sa na platbu",
+    "overdue": "Po splatnosti",
+    "upsellTitle": "Finančné prehľady a grafy",
+    "upsellText": "Výdavky, peňažný tok, marža a prispôsobiteľný riadiaci panel s widgetmi – súčasť balíkov „Start“ a „Pro“.",
+    "recent": "Posledné faktúry",
+    "emptyTitle": "Zatiaľ žiadne faktúry",
+    "emptyText": "Vytvorte svoju prvú faktúru",
+    "createInvoice": "Vytvoriť faktúru",
+    "importHint": "Prechádzate z inej aplikácie? Importujte svoje údaje",
+    "dueOn": "splatnosť {date}",
+    "done": "Hotovo",
+    "editLayout": "Upraviť rozloženie",
+    "colors": "Farby",
+    "addWidget": "Pridať widget",
+    "reset": "Obnoviť",
+    "allAdded": "Všetky widgety sú už na hlavnej obrazovke.",
+    "removeWidget": "Odstrániť widget",
+    "income": "Príjmy",
+    "expenses": "Výdavky",
+    "total": "celkom",
+    "noExpenses": "Žiadne výdavky",
+    "noInvoices": "Žiadne faktúry",
+    "nothingOverdue": "Žiadne omeškania",
+    "noData": "Zatiaľ žiadne údaje",
+    "nothingDueSoon": "Tento týždeň nie je nič na splatenie",
+    "daysOverdue": "{count, plural, one {# deň} few {# dni} other {# dní}}",
+    "goal": "cieľ {amount}",
+    "notePlaceholder": "Napíšte si poznámku…",
+    "month": "Mesiac",
+    "invoicesCol": "Faktúry",
+    "vatBase": "Základ DPH",
+    "vat": "DPH",
+    "invoiced": "Vyfakturované",
+    "paid": "Platené",
+    "sum": "Celkom",
+    "quotes": [
+      "Každodenné malé kroky vedú k veľkým výsledkom.",
+      "Faktúra odoslaná včas je faktúra zaplatená včas.",
+      "Najlepší čas na začatie bol včera. Druhý najlepší je práve teraz.",
+      "Upratané účtovníctvo, uprataná myseľ.",
+      "Klienti si zapamätajú, ako jednoduché bolo zaplatiť vám."
+    ],
+    "mobileHint": "Zmeňte poradie ťahaním za úchyt na pravej strane. Rozloženie vašej pracovnej plochy zostane nezmenené.",
+    "onDashboard": "Na hlavnej obrazovke",
+    "emptyDashboard": "Hlavná obrazovka je prázdna — pridajte niečo nižšie",
+    "addToDashboard": "Pridať na hlavnú obrazovku",
+    "removeNamed": "Odstráňte {name}",
+    "colorNamed": "Farba aplikácie {name}",
+    "moveNamed": "Presuňte kurzor n{name} a použite šípky nahor a nadol",
+    "resetArmed": "Kliknite znovu – tým sa tiež obnoví pracovná plocha",
+    "resetLayout": "Obnoviť predvolené rozloženie",
+    "widgets": {
+      "stat-revenue": {
+        "title": "Celkový príjem",
+        "desc": "Súčet zaplatených faktúr"
+      },
+      "stat-expenses": {
+        "title": "Celkové výdavky",
+        "desc": "Súčet zaznamenaných výdavkov"
+      },
+      "stat-profit": {
+        "title": "Čistý zisk",
+        "desc": "Príjmy mínus výdavky"
+      },
+      "stat-vat": {
+        "title": "Splatná DPH",
+        "desc": "DPH z uhradených faktúr"
+      },
+      "stat-pending": {
+        "title": "Čaká sa na platbu",
+        "desc": "Odoslané a po splatnosti"
+      },
+      "stat-clients": {
+        "title": "Klienti",
+        "desc": "Koľko klientov máte v databáze"
+      },
+      "stat-avg-invoice": {
+        "title": "Priemerná faktúra",
+        "desc": "Priemerná hodnota faktúry"
+      },
+      "stat-margin": {
+        "title": "Zisková marža",
+        "desc": "Marža ako % z príjmu"
+      },
+      "chart-revenue": {
+        "title": "Príjmy vs. výdavky",
+        "desc": "Stĺpcový graf za posledné mesiace"
+      },
+      "chart-category": {
+        "title": "Výdavky podľa kategórie",
+        "desc": "Kruhový graf kategórií výdavkov"
+      },
+      "chart-status": {
+        "title": "Stav faktúry",
+        "desc": "Rozdelenie podľa stavu"
+      },
+      "chart-currency": {
+        "title": "Mena",
+        "desc": "Fakturované podľa meny"
+      },
+      "chart-weekly": {
+        "title": "Týždenný príjem",
+        "desc": "Posledných 8 týždňov"
+      },
+      "list-overdue": {
+        "title": "Po splatnosti",
+        "desc": "Faktúry čakajúce na zaplatenie"
+      },
+      "list-top-clients": {
+        "title": "Najvýznamnejší klienti",
+        "desc": "5 klientov s najvyšším obratom"
+      },
+      "list-recent": {
+        "title": "Posledné faktúry",
+        "desc": "5 najnovších faktúr"
+      },
+      "list-due-soon": {
+        "title": "Termín dodania sa blíži",
+        "desc": "Faktúry splatné do 7 dní"
+      },
+      "widget-goal": {
+        "title": "Mesačný cieľ",
+        "desc": "Nastavte cieľový obrat"
+      },
+      "widget-note": {
+        "title": "Poznámka",
+        "desc": "Bezplatná poznámka / úloha"
+      },
+      "widget-clock": {
+        "title": "Dátum a čas",
+        "desc": "Dekoratívny widget"
+      },
+      "widget-quote": {
+        "title": "Motivácia",
+        "desc": "Citát na dobré ráno"
+      },
+      "table-monthly": {
+        "title": "Mesačný prehľad",
+        "desc": "Fakturácia podľa mesiacov"
+      }
+    }
+  },
+  "expenseCategories": {
+    "software": "Softvér",
+    "hardware": "Hardvér",
+    "marketing": "Marketing",
+    "kancelar": "Kancelária",
+    "cestovne": "Cestovanie",
+    "sluzby": "Služby",
+    "ostatni": "Ostatné"
+  },
+  "invoiceList": {
+    "title": "Faktúry",
+    "new": "Nová faktúra",
+    "filters": {
+      "all": "Všetko",
+      "sent": "Odoslané",
+      "paid": "Platené",
+      "overdue": "Po splatnosti",
+      "draft": "Návrhy",
+      "nabidka": "Citáty"
+    },
+    "search": "Vyhľadávanie podľa klienta alebo čísla faktúry…",
+    "loadFailed": "Faktúry sa nepodarilo načítať",
+    "empty": "Žiadne faktúry",
+    "showAll": "Zobraziť všetko",
+    "colClient": "Klient",
+    "colNumber": "Číslo",
+    "colIssued": "Vydané",
+    "colDue": "Termín",
+    "colStatus": "Stav",
+    "colAmount": "Suma"
+  },
+  "clientDetail": {
+    "back": "Späť na klientov",
+    "paidTotal": "Celková suma zaplatená",
+    "pending": "Čaká sa na platbu",
+    "invoiceCount": "Celkový počet faktúr",
+    "invoices": "Faktúry",
+    "newInvoice": "+ Nová faktúra",
+    "issuedDue": "Vydané{issued} · termín{due}"
+  },
+  "clientPicker": {
+    "noClients": "Žiadni uložení klienti",
+    "notFound": "Nenájdené",
+    "companyId": "ID spoločnosti{id}",
+    "addToDirectory": "+ Pridať klienta do zoznamu →"
+  },
+  "notifications": {
+    "title": "Oznámenia",
+    "markAllRead": "Označiť všetko ako prečítané",
+    "empty": "Žiadne upozornenia"
+  },
+  "subscription": {
+    "manage": "Správa predplatného",
+    "portalFailed": "Fakturačný portál sa nedal otvoriť. Skontrolujte nastavenia služby Stripe.",
+    "stripeError": "Nepodarilo sa pripojiť k Stripe.",
+    "remindersSent": "Odoslané: {count}",
+    "remindersFailed": "Odoslanie sa nepodarilo.",
+    "remindersSending": "Odosielanie…",
+    "remindersNow": "Odoslať upomienky teraz"
+  },
+  "clients": {
+    "title": "Klienti",
+    "count": "{count, plural, one {Celkovo # klient} few {Celkovo # klienti} other {Celkovo # klientov}}",
+    "new": "Nový klient",
+    "search": "Vyhľadávanie podľa klienta, identifikačného čísla spoločnosti, e-mailu…",
+    "notFound": "Nenašiel sa žiadny klient",
+    "empty": "Zatiaľ žiadni klienti",
+    "addFirst": "+ Pridajte svojho prvého klienta",
+    "edit": "Upraviť",
+    "delete": "Odstrániť",
+    "invoices": "Faktúry →",
+    "editTitle": "Upraviť klienta",
+    "name": "Meno / firma *",
+    "namePlaceholder": "Spoločnosť s ručením obmedzeným",
+    "aresLookup": "Vyplňte z ARES",
+    "aresLoading": "Hľadám…",
+    "vatIdPlaceholder": "napr. DE123456789",
+    "address": "Adresa",
+    "addressPlaceholder": "123 Hlavná ulica",
+    "city": "Mesto",
+    "cityPlaceholder": "Londýn",
+    "zip": "PSČ",
+    "zipPlaceholder": "SW1A 1AA",
+    "country": "Krajina",
+    "email": "E-mail",
+    "emailPlaceholder": "info@company.com",
+    "phone": "Telefón",
+    "phonePlaceholder": "+44 20 7946 0000",
+    "notes": "Poznámka",
+    "notesPlaceholder": "Interné poznámky o tomto klientovi…",
+    "saveFailed": "Uloženie sa nepodarilo.",
+    "saving": "Ukladanie…",
+    "saveChanges": "Uložiť zmeny",
+    "add": "Pridať klienta",
+    "deleteTitle": "Odstrániť klienta?",
+    "deleteText": "Túto akciu nie je možné vrátiť späť. Faktúry klienta zostanú zachované.",
+    "vatIdGeneric": "DIČ"
+  },
+  "recurringList": {
+    "title": "Opakované faktúry",
+    "subtitle": "Faktúry generované automaticky podľa harmonogramu",
+    "upsellText": "Stačí raz nastaviť šablónu a aplikácia „Fakturo“ ju podľa plánu vystaví a odošle vášmu klientovi – súčasť balíka „Pro“.",
+    "newTemplate": "Nová šablóna",
+    "confirmDelete": "Naozaj chcete túto opakovanú šablónu odstrániť?",
+    "loadFailed": "Šablóny sa nepodarilo načítať",
+    "empty": "Žiadne opakované faktúry",
+    "emptyText": "Vytvorte šablónu — aplikácia „Fakturo“ na jej základe automaticky vystaví a odošle faktúru.",
+    "next": "ďalej {date}",
+    "active": "Aktívne",
+    "paused": "Pozastavené",
+    "pause": "Pozastaviť",
+    "activate": "Aktivovať",
+    "delete": "Odstrániť"
+  },
+  "senderProfiles": {
+    "uploadFailed": "Nahratie sa nepodarilo.",
+    "confirmDelete": "Naozaj chcete tento profil odstrániť?",
+    "newProfile": "Nový profil",
+    "default": "Predvolené",
+    "logo": "Logo",
+    "changeLogo": "Zmeniť logo",
+    "uploadLogo": "Nahrať logo",
+    "removeLogo": "Odstrániť logo",
+    "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+    "upgrade": "Aktualizácia",
+    "countryHint": "V tomto profile sa nastavuje sadzba DPH, platba prostredníctvom QR kódu a zákonné poznámky na faktúrach.",
+    "color": "Farba faktúry",
+    "colorPaid": "Možnosť vlastného farebného nastavenia faktúr je súčasťou balíkov „Start“ a „Pro“.",
+    "save": "Uložiť",
+    "saved": "Uložené",
+    "delete": "Odstrániť",
+    "add": "Pridať profil odosielateľa",
+    "morePro": "Súčasťou plánu „Pro“ je možnosť vytvoriť viacero profilov odosielateľov."
+  },
+  "itemTemplates": {
+    "empty": "Žiadne šablóny. Uložte si obľúbené položky, aby ste faktúry vyplňovali rýchlejšie.",
+    "emptyShort": "Žiadne šablóny. Uložte si svoje obľúbené položky.",
+    "perUnit": "{price}/{unit}",
+    "newTemplate": "Nová šablóna",
+    "name": "Názov šablóny",
+    "namePlaceholder": "napr. Vývoj webových stránok",
+    "description": "Popis položky",
+    "descriptionPlaceholder": "Popis, ktorý sa zobrazuje na faktúre",
+    "unit": "Jednotka",
+    "unitPlaceholder": "ks, hod., dni…",
+    "price": "Jednotková cena",
+    "addTemplate": "Pridať šablónu",
+    "addItemTemplate": "Šablóna na pridanie položky",
+    "remove": "Odstrániť šablónu",
+    "insert": "Pridať do faktúry",
+    "button": "Šablóny",
+    "title": "Šablóny položiek",
+    "saveFirst": "+ Uložiť prvú položku ako šablónu",
+    "saveAs": "Uložiť ako šablónu",
+    "saving": "Ukladanie…",
+    "save": "Uložiť"
+  },
+  "billing": {
+    "yearly": "ročne",
+    "monthly": "mesačne",
+    "changeFailed": "Predplatné nebolo možné zmeniť.",
+    "planLine": "<b>{plan} plán</b> · predplatné {period}",
+    "autoRenew": "Automatické obnovenie",
+    "autoRenewAria": "Automaticky obnoviť predplatné",
+    "nextPayment": "Vaša ďalšia platba je na {date}. Túto funkciu môžete kedykoľvek vypnúť.",
+    "nextPaymentUnknown": "Vaša ďalšia platba je na konci obdobia. Túto funkciu môžete kedykoľvek vypnúť.",
+    "endsOn": "Vaše predplatné končí na {date}. Do tej doby máte k dispozícii všetky funkcie, potom prejdete na Free. Vaše faktúry a údaje zostanú zachované.",
+    "endsUnknown": "Vaše predplatné končí na konci platného obdobia. Do tej doby máte k dispozícii všetky funkcie, potom prejdete na Free. Vaše faktúry a údaje zostanú zachované.",
+    "confirmOff": "Chcete vypnúť automatické obnovenie? Nebudú vám účtované žiadne ďalšie platby a prejdete z plánu „{date}“ na plán „Free“.",
+    "confirmOffUnknown": "Chcete vypnúť automatické predĺženie? Nebudú vám účtované žiadne ďalšie platby a na konci obdobia prejdete na tarifu „Free“.",
+    "turningOff": "Vypínanie…",
+    "turnOff": "Vypnúť obnovenie",
+    "keepOn": "Nechaj to zapnuté",
+    "portalHint": "Platobná karta, faktúry za predplatné, zmeny tarifných plánov"
+  },
+  "password": {
+    "failed": "Heslo sa nepodarilo nastaviť.",
+    "title": "Heslo na prihlásenie",
+    "text": "Váš účet zatiaľ využíva iba Google. Nastavte si heslo, aby ste sa mohli prihlásiť aj bez svojho účtu Google.",
+    "done": "Nastavené heslo. Odteraz sa môžete prihlásiť aj pomocou e-mailovej adresy a hesla.",
+    "placeholder": "Nové heslo",
+    "submit": "Nastaviť heslo"
+  },
+  "cursor": {
+    "hint": "Kurzor sa okamžite zmení – pohybujte myšou po stránke a uvidíte to.",
+    "color": "Farba",
+    "dark": "Čierna",
+    "light": "Biela",
+    "size": "Veľkosť"
+  },
+  "upgrade": {
+    "button": "Aktualizácia",
+    "title": "Vyberte si predplatné",
+    "subtitle": "Vyberte si tarifný plán a fakturačné obdobie",
+    "monthly": "Mesačne",
+    "annual": "Ročne",
+    "perMonth": "/mesiac",
+    "perYear": "{amount}/rok",
+    "featuresStart": [
+      "Neobmedzený počet faktúr",
+      "Sledovanie výdavkov",
+      "Prehľad o peňažných tokoch",
+      "Faktúry v cudzej mene"
+    ],
+    "featuresPro": [
+      "Všetko nájdete na stránke Start",
+      "Opakované faktúry",
+      "Automatické upomienky",
+      "Finančné grafy",
+      "Export do formátu XML v programe Pohoda",
+      "Odkaz na online platbu"
+    ],
+    "summary": "Fakturo {plan} · {period}",
+    "periodAnnual": "ročne",
+    "periodMonthly": "mesačne",
+    "billedYearly": "Cena{amount}a ročne · ušetríte{saving}",
+    "continue": "Pokračovať k platbe"
+  },
+  "bankUpload": {
+    "processingFailed": "Spracovanie sa nepodarilo",
+    "uploadFailed": "Súbor sa nepodarilo nahrať.",
+    "done": "Hotovo",
+    "markedPaid": "{count, plural, one {# faktúra označená ako zaplatená.} few {# faktúry označené ako zaplatené.} other {# faktúr označených ako zaplatené.}}",
+    "uploadAnother": "Nahrať ďalší výpis",
+    "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV) a nahrajte ho sem. Aplikácia Fakturo vyhľadá platby za vaše faktúry a po vašom potvrdení ich označí ako zaplatené.",
+    "processing": "Spracovávanie výpisu…",
+    "drop": "Napíšte sem svoj komentár alebo kliknite a vyberte si",
+    "loaded": "Načítané transakcie z aplikácie<b>{count}</b>",
+    "matches": " {count, plural, one { · našiel sa zhodný záznam pre # faktúru} few { · našiel zhodu pre # faktúry} other { · našlo sa # zhodných faktúr}}",
+    "noMatches": " · žiadna zhoda s otvorenými faktúrami",
+    "markPaid": "{count, plural, one {Označiť faktúru č. # ako zaplatenú} few {Označiť # faktúry ako zaplatené} other {Označiť # faktúr ako zaplatené}}",
+    "uploadOther": "Nahrať iný výpis"
+  },
+  "countrySettings": {
+    "country": "Krajina pôsobenia",
+    "language": "Jazyk aplikácie",
+    "summary": "Mena {currency} · Kurzy {vatName} {vat}. Vaša krajina určuje sadzbu DPH na faktúrach, platbu prostredníctvom QR kódu, zákonné poznámky a odhad dane.",
+    "save": "Uložiť a znovu načítať",
+    "hint": "Existujúce faktúry sa nezmenia."
+  },
+  "settingsPage": {
+    "yourName": "Vaše meno",
+    "navSubscription": "Predplatné",
+    "navCountry": "Krajina a jazyk",
+    "navProfiles": "Profily odosielateľov",
+    "navTemplates": "Šablóny položiek",
+    "navReminders": "Upomienky",
+    "navMatching": "Zosúlaďovanie platieb",
+    "navExport": "Export údajov",
+    "navCursor": "Kurzor",
+    "navAria": "Sekcie nastavení",
+    "title": "Nastavenia",
+    "subtitle": "Predplatné, podrobnosti faktúry a automatizácia",
+    "planTitle": "Plány a predplatné",
+    "planText": "Váš tarif, obnovenie predplatného a faktúry pre Fakturo.",
+    "proActive": "Pro plán „active“ – neobmedzený počet faktúr + všetky funkcie",
+    "startActive": "Start aktívny plán – neobmedzený počet faktúr",
+    "freeUsage": "Free plán · {used} / {limit} faktúry za tento mesiac",
+    "countryTitle": "Krajina a jazyk",
+    "countryText": "Daň a DPH na faktúrach vypočítavame podľa vašej krajiny. Zmena jazyka ovplyvňuje text v aplikácii.",
+    "profilesTitle": "Profily odosielateľov",
+    "profilesText": "Podrobnosti o rôznych spoločnostiach alebo podnikoch. Vybraný profil sa načíta do každej novej faktúry.",
+    "templatesTitle": "Šablóny položiek",
+    "templatesText": "Obľúbené položky môžete pridať do faktúry jedným kliknutím.",
+    "templatesUpsell": "Uložte si obľúbené položky, aby ste mohli faktúry vyplňovať rýchlejšie — súčasť balíka „Pro“.",
+    "remindersTitle": "Upomienky",
+    "remindersText": "Fakturo Posielajte e-maily svojim klientom, keď sa blíži termín splatnosti faktúry alebo je faktúra po splatnosti. Vyberte si, kedy a akým tónom.",
+    "remindersUpsellTitle": "Automatické upomienky",
+    "remindersUpsell": "Fakturo zasiela vašim klientom upomienku pred a po dátume splatnosti — súčasť balíka „Pro“.",
+    "matchingTitle": "Ručné priraďovanie platieb",
+    "matchingText": "Nahrajte výpis z bankového účtu a vaše faktúry sa automaticky označia ako zaplatené.",
+    "exportTitle": "Export údajov",
+    "exportText": "Vaše údaje patria vám. Otvorte súbor CSV v programe Excel; stiahnite si PDF súbory z každej faktúry.",
+    "exportInvoices": "Faktúry (CSV)",
+    "exportClients": "Klienti (CSV)",
+    "exportExpenses": "Výdavky (CSV)",
+    "accountant": "Záznamy pre vášho účtovníka",
+    "pohodaTitle": "Export do formátu XML v programe Pohoda",
+    "pohodaUpsell": "Mesačné výkazy pre vášho účtovníka vo formáte Pohoda XML — súčasť balíka „Pro“.",
+    "pohodaYear": "Rok exportu",
+    "cursorTitle": "Kurzor",
+    "cursorText": "Vzhľad kurzora v aplikácii. Platí iba pre tento prehliadač a toto zariadenie."
+  },
+  "support": {
+    "types": {
+      "support": {
+        "label": "Kontaktujte podporu",
+        "subject": "",
+        "placeholder": "Opíšte svoj problém čo najpodrobnejšie..."
+      },
+      "idea": {
+        "label": "Navrhnite vylepšenie",
+        "subject": "Nápad pre Fakturo",
+        "placeholder": "Opíšte svoj nápad…",
+        "sub": "Vaše nápady nás posúvajú vpred"
+      },
+      "feedback": {
+        "label": "Spätná väzba",
+        "subject": "Spätná väzba",
+        "placeholder": "Povedzte nám, čo si o tom myslíte…",
+        "sub": "Povedzte nám, čo si o tom myslíte"
+      }
+    },
+    "fillBoth": "Vyplňte predmet a správu.",
+    "sendFailed": "Vaša správa sa nepodarilo odoslať.",
+    "back": "Späť",
+    "title": "Podpora",
+    "replyTime": "Odpovieme do 24 hodín",
+    "subject": "Téma",
+    "subjectPlaceholder": "Predmet správy",
+    "message": "Správa",
+    "sending": "Odosielanie…",
+    "send": "Odoslať",
+    "sent": "Správa odoslaná",
+    "replyTimeDot": "Odpovieme do 24 hodín.",
+    "backToMenu": "Späť do menu"
+  },
+  "install": {
+    "button": "Nainštalujte si aplikáciu",
+    "howTo": "Ako pridať aplikáciu „Fakturo“ na domovskú obrazovku",
+    "title": "Pridať na domovskú obrazovku",
+    "step1": "1. Ťuknite na  v<share></share> dolnej časti prehliadača Safari",
+    "share": "Zdieľať",
+    "step2": "2. Zvoľte možnosť „Pridať na domovskú obrazovku“"
+  },
+  "importPage": {
+    "metaTitle": "Import údajov",
+    "title": "Import údajov",
+    "intro": "Preneste si svoje faktúry a klientov z inej aplikácie alebo z tabuľkového procesora. Nič sa neprepíše – všetko, čo už je v aplikácii Fakturo, sa preskočí.",
+    "nothing": "V týchto súboroch sme nenašli žiadne faktúry ani tabuľky. Skontrolujte export podľa návodu alebo nám ho pošlite nižšie.",
+    "excel": "Uložte súbory Excel ({files}) vo formáte CSV a nahrajte ich znovu.",
+    "unread": "Nedokázali sme prečítať: {files}",
+    "duplicates": "{count, plural, one {# záznam už bol v súbore Fakturo, preto sme ho vynechali.} few {V súbore Fakturo už boli # záznamy, preto sme ich vynechali.} other {V súbore Fakturo už bolo # záznamov, preto sme ich vynechali.}}",
+    "invalid": "{count, plural, one {# záznam sa nepodarilo prečítať (chýba číslo, dátum alebo meno).} few {# záznamy sa nepodarilo prečítať (chýbajúce číslo, dátum alebo meno).} other {# záznamov sa nepodarilo prečítať (chýbalo číslo, dátum alebo meno).}}",
+    "clientLimit": "Plán „Free“ je vhodný pre klientov {limit}, preto sme do vášho adresára nepridali ďalší {count}.",
+    "importedInvoices": "{count, plural, one {Importovaná # faktúra} few {Importované # faktúry} other {Importovaných # faktúr}}",
+    "newClients": " {count, plural, one { · # nový klient} few { · # noví klienti} other { · # nových klientov}}",
+    "importedClients": "{count, plural, one {Do vášho zoznamu bol pridaný # klient} few {Do vášho adresára boli pridaní # klienti} other {Do vášho zoznamu bolo pridaných # klientov}}",
+    "invoices": "Faktúry",
+    "clients": "Klienti",
+    "pricing": "Ceny",
+    "failed": "Import sa nepodarilo dokončiť",
+    "readingFiles": "Načítavanie súborov…",
+    "dropHere": "Vložte sem svoje exportované súbory",
+    "dropFormats": "ZIP, ISDOC, ISDOCX alebo CSV – zistíme, čo je vo vnútri",
+    "chooseFiles": "Vyberte súbory",
+    "rowsCols": "{rows} riadky · {cols} stĺpce",
+    "required": " · povinné",
+    "unused": "— nepoužívajte —",
+    "column": "Stĺpec „{n}“",
+    "noRows": "Nenašli sme žiadne riadky s týmto priradením. Skontrolujte stĺpce vyššie.",
+    "csvNoItems": "Zoznam faktúr v formáte CSV neobsahuje jednotlivé položky, takže každá faktúra má jednu súhrnnú položku.",
+    "assignMissing": "Ešte zostáva priradiť: {fields}",
+    "converting": "Načítavanie… {done} z {total}",
+    "convertClients": "{count, plural, one {Importovať # klienta} few {Importovať # klientov} other {Importovať # klientov}}",
+    "convertInvoices": "{count, plural, one {Importovať # faktúru} few {Importovať # faktúry} other {Importovať # faktúr}}",
+    "isdocTitle": "{count, plural, one {# faktúra z ISDOC} few {# faktúry z ISDOC} other {# faktúr z ISDOC}}",
+    "isdocText": "{count, plural, one {# klient · vrátane položiek a DPH · chýbajúci klienti sa pridajú do vášho zoznamu} few {# klienti · vrátane položiek a DPH · chýbajúci klienti sa pridajú do vášho zoznamu} other {# klientov · vrátane položiek a DPH · chýbajúci klienti sa pridajú do vášho zoznamu}}",
+    "typeZalohova": "záloha",
+    "typeOpravny": "dobropis",
+    "andMore": "a {count} viac",
+    "statusLegend": "{count, plural, one {Pri # faktúre export neuvádza, či sú zaplatené. Importujte ich:} few {Pri # faktúrach export neuvádza, či sú zaplatené. Importujte ich:} other {Pri # faktúrach export neuvádza, či sú zaplatené. Importujte ich:}}",
+    "statusPaid": "Ako platené",
+    "statusPaidText": "Nebudú sa zobrazovať ako po splatnosti a nebudú sa na ne posielať žiadne upomienky.",
+    "statusSent": "Ako neplatený",
+    "statusSentText": "Akonáhle sú po splatnosti, zobrazia sa vo vašom prehľade a v rámci plánu „Pro“ je možné pre ne odoslať upomienky.",
+    "requestFailed": "Odosielanie sa nepodarilo",
+    "requestSentTitle": "Máme pre vás export",
+    "requestSentText": "Vaše údaje presunieme bezplatne a po ich presune do služby Fakturo vám pošleme e-mail.",
+    "requestTitle": "Nepodarilo sa nám prečítať váš export?",
+    "requestText": "Pošlite nám to – vaše údaje presunieme zadarmo a ozveme sa vám e-mailom.",
+    "sourcePlaceholder": "Z akej aplikácie prechádzate?",
+    "attach": "Priložiť súbory (max. 4 MB)",
+    "notePlaceholder": "Poznámka (voliteľné)",
+    "sending": "Odosielanie…",
+    "sendExport": "Odoslať export",
+    "fromWhere": "Odkiaľ prichádzate",
+    "other": "Ďalšia aplikácia",
+    "guide": {
+      "fakturoid": [
+        "Faktúry → Export → vyberte obdobie a formát ISDOC. Dostanete súbor ZIP so všetkými faktúrami.",
+        "Klientov vytvárame priamo z faktúr. V prípade klientov bez faktúry exportujte svoje kontakty do formátu CSV.",
+        "Nahrajte sem súbor ZIP (a ak máte, aj CSV) – nie je potrebné ho rozbaľovať."
+      ],
+      "idoklad": [
+        "Adresár → Kontakty → Export → CSV. Týmto sa prenesú všetci vaši klienti.",
+        "Exportujte zoznam vystavených faktúr do formátu CSV. Každá faktúra sa exportuje ako jedna súhrnná položka.",
+        "Chcete faktúry s položkami? Ak iDoklad ponúka stiahnutie súboru ISDOC pre faktúru, nahrajte ho sem."
+      ],
+      "money": [
+        "Vystavené faktúry → vybrať faktúry → export do formátu ISDOC. Získate súbory s príponou .isdoc alebo .isdocx.",
+        "Klientov vytvárame automaticky na základe faktúr.",
+        "Všetky súbory nahrajte sem naraz, ak chcete, aj v komprimovanej podobe."
+      ],
+      "other": [
+        "Exportujte svojich klientov alebo faktúry zo súčasnej aplikácie alebo tabuľky vo formáte CSV a my stĺpce navzájom priradíme.",
+        "Mnohé české a slovenské aplikácie dokážu exportovať faktúry do formátu ISDOC — tie importujeme v plnom rozsahu, vrátane položiek.",
+        "Ak nič z toho nefunguje, pošlite nám nižšie svoj export a my to za vás presunieme."
+      ]
+    },
+    "fields": {
+      "name": "Názov",
+      "ico": "Identifikačné číslo spoločnosti",
+      "dic": "DIČ",
+      "email": "E-mail",
+      "phone": "Telefón",
+      "address": "Ulica",
+      "city": "Mesto",
+      "zip": "PSČ",
+      "country": "Krajina",
+      "number": "Číslo faktúry",
+      "client": "Klient",
+      "client_ico": "ID klientskej spoločnosti",
+      "client_dic": "DIČ klienta",
+      "issue_date": "Dátum vydania",
+      "due_date": "Termín splatnosti",
+      "duzp": "Dátum dodania",
+      "subtotal": "Neto (bez DPH)",
+      "total": "Celkom",
+      "currency": "Mena",
+      "variable_symbol": "Referenčné číslo platby",
+      "paid": "Platené / stav",
+      "description": "Popis"
+    }
+  },
+  "expenses": {
+    "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",
+    "saveFailed": "Výdavok sa nepodarilo uložiť.",
+    "uploadFailed": "Účtenku sa nepodarilo nahrať.",
+    "parseFailed": "Toto sme nedokázali rozpoznať – prosím, vyplňte to ručne.",
+    "amountMissing": "Nenašli sme sumu – prosím, vyplňte ju ručne.",
+    "title": "Výdavky",
+    "subtitle": "Sledujte svoje náklady pre daňové účely",
+    "upsellTitle": "Sledovanie výdavkov",
+    "upsellText": "Zaznamenávajte si svoje náklady, aby ste vedeli, koľko vás čo stojí, pre daňové účely aj pre seba – súčasť balíkov „Start“ a „Pro“.",
+    "add": "Pridať výdavok",
+    "byEmail": "Výdavky e-mailom",
+    "byEmailText": "Sem môžete poslať potvrdenku alebo faktúru od dodávateľa. Prečítame PDF súbor a výdavok sa zobrazí vo vašom zozname, kde ho môžete potvrdiť. Túto adresu môžete použiť aj ako fakturačnú e-mailovú adresu pre služby, za ktoré platíte.",
+    "regenerate": "Vytvoriť nový",
+    "quick": "Rýchle zadávanie",
+    "quickText": "Vložte text z potvrdenia alebo e-mailu (napr. „Včerajšie predplatné Adobe 29 EUR“) a my za vás vyplníme príslušné polia.",
+    "quickPlaceholder": "Včera sa na stránke 29 EUR objavila informácia o predplatnom služby Adobe…",
+    "parsing": "Spracúvanie…",
+    "parse": "Rozpoznať",
+    "totalIn": "Celkové výdavky ({currency})",
+    "edit": "Upraviť výdavok",
+    "date": "Dátum",
+    "category": "Kategória",
+    "vendor": "Dodávateľ / názov",
+    "vendorPlaceholder": "napr. Adobe, Uber, Amazon…",
+    "description": "Popis (voliteľné)",
+    "descriptionPlaceholder": "Predplatné, let do Berlína…",
+    "amount": "Suma",
+    "currency": "Mena",
+    "vatClaimable": "Odpočítateľná DPH",
+    "receipt": "Potvrdenie (voliteľné)",
+    "receiptPreview": "Náhľad potvrdenia",
+    "removeReceipt": "Odstrániť potvrdenie",
+    "pickReceipt": "Vyfoťte alebo nahrajte účtenku",
+    "ocrReading": "Čítanie potvrdenia…",
+    "ocrDone": "Predvyplnili sme údaje z účtenky – prosím, skontrolujte ich.",
+    "ocrFailed": "Z potvrdenia sme nedokázali prečítať žiadne údaje – prosím, vyplňte údaje ručne.",
+    "saving": "Ukladanie…",
+    "save": "Uložiť",
+    "loadFailed": "Náklady sa nepodarilo načítať",
+    "empty": "Žiadne výdavky",
+    "emptyText": "Sledujte svoje náklady pre lepší prehľad a daňové účely",
+    "vatBadge": "DPH",
+    "fromEmailTitle": "Z e-mailu — skontrolujte podrobnosti a potvrďte",
+    "fromEmail": "Z e-mailu · potvrdiť",
+    "showReceipt": "Zobraziť potvrdenie",
+    "delete": "Odstrániť výdavok"
+  },
+  "generator": {
+    "metaTitle": "Bezplatný generátor faktúr, bez registrácie – Fakturo",
+    "metaDescription": "Vytvorte faktúru online za pár minút a stiahnite si ju vo formáte PDF. Bez registrácie, s správnou sadzbou DPH pre vašu krajinu a platobným QR kódom.",
+    "appName": "Bezplatný generátor faktúr",
+    "breadcrumb": "Generátor faktúr",
+    "badge": "Bezplatný generátor · bez registrácie",
+    "signUp": "Zaregistrujte sa zadarmo",
+    "title": "Bezplatný generátor faktúr",
+    "subtitle": "Vytvorte faktúru bez registrácie · bezplatné stiahnutie vo formáte PDF",
+    "generating": "Vytváranie…",
+    "download": "Stiahnuť PDF",
+    "pdfFailed": "PDF sa nepodarilo vygenerovať",
+    "supplier": "Od (vás)",
+    "customer": "Fakturovať na (klient)",
+    "ctaTitle": "Chcete ukladať faktúry a sledovať platby?",
+    "ctaText": "Bezplatná registrácia · 5 faktúr mesačne zadarmo",
+    "generatingPdf": "Vytváranie PDF…",
+    "downloadFree": "Stiahnite si PDF zadarmo"
+  }
+}
