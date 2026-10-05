@@ -1,0 +1,59 @@
+import Link from 'next/link'
+import { JsonLd, faqPage } from '@/components/seo/JsonLd'
+
+// Návod a časté otázky pod generátorem (jen česky) — stránka se samotným formulářem je pro vyhledávače „prázdná“
+// a lidé hledají „faktura online“, „pro neplátce DPH“ nebo „zálohová faktura online“.
+const FAQ: [string, string][] = [
+  ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — 5 faktur měsíčně je zdarma.'],
+  ['Ukládáte údaje, které do generátoru vyplním?', 'Ne. Údaje se použijí jen k vytvoření PDF a nikam se neukládají. Po zavření stránky zmizí.'],
+  ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
+  ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],
+  ['Jak funguje QR platba na faktuře?', 'Když vyplníš číslo účtu (IBAN), faktura dostane QR kód s účtem, částkou a variabilním symbolem. Klient ho naskenuje v bankovní aplikaci a nic nepřepisuje.'],
+]
+
+const h2 = 'text-xl font-semibold text-slate-900 tracking-tight'
+const p = 'text-[15px] leading-7 text-slate-600'
+const a = 'text-brand underline underline-offset-2'
+
+export function GeneratorGuideCs() {
+  return (
+    <section className="max-w-5xl mx-auto px-4 pb-20 pt-4">
+      <JsonLd data={faqPage(FAQ)} />
+      <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
+        <div className="space-y-4">
+          <h2 className={h2}>Jak vystavit fakturu online</h2>
+          <ol className={`${p} list-decimal pl-5 space-y-2`}>
+            <li>Vyplň své IČO a IČO odběratele — název a adresa se doplní z registru ARES.</li>
+            <li>Nech zaškrtnuté Plátce DPH, nebo ho odškrtni, pokud plátcem nejsi.</li>
+            <li>Přidej položky s množstvím a cenou, součty se spočítají samy.</li>
+            <li>Stáhni fakturu v PDF. S vyplněným IBAN bude mít i QR kód pro platbu.</li>
+          </ol>
+          <h2 className={`${h2} pt-4`}>Faktura pro neplátce DPH</h2>
+          <p className={p}>
+            Neplátce na faktuře DPH nevyčísluje. <a className={a} href="/generator?neplatce=1">Otevři generátor rovnou pro neplátce</a> nebo
+            se podívej na <Link className={a} href="/blog/faktura-neplatce-dph">vzor faktury neplátce DPH</Link> s vysvětlením.
+          </p>
+          <h2 className={`${h2} pt-4`}>Zálohová faktura online</h2>
+          <p className={p}>
+            Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <a className={a} href="/generator?typ=zalohova">otevřít generátor se zálohovou fakturou</a>.
+            Rozdíl oproti daňovému dokladu vysvětluje článek <Link className={a} href="/blog/zalohova-faktura-nebo-danovy-doklad">zálohová faktura nebo daňový doklad</Link>.
+          </p>
+        </div>
+        <div>
+          <h2 className={h2}>Časté otázky</h2>
+          <div className="mt-2 divide-y divide-slate-100">
+            {FAQ.map(([q, ans]) => (
+              <div key={q} className="py-4">
+                <h3 className="text-[15px] font-semibold text-slate-900">{q}</h3>
+                <p className={`${p} mt-1`}>{ans}</p>
+              </div>
+            ))}
+          </div>
+          <p className={`${p} pt-2`}>
+            Co všechno musí faktura obsahovat, popisuje článek <Link className={a} href="/blog/nalezitosti-faktury">náležitosti faktury</Link>.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}

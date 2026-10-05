@@ -60,7 +60,8 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
   const senderIds = ctx.idLabels('sender')
   const clientIds = ctx.idLabels('client')
   // DUZP / datum plnění má smysl u plátců DPH a v Česku (tam se uvádí vždy)
-  const showSupplyDate = invoice.vat_payer || ctx.sender.code === 'CZ'
+  // Zálohová faktura a nabídka nejsou daňové doklady — žádné zdanitelné plnění, takže ani DUZP
+  const showSupplyDate = (invoice.vat_payer || ctx.sender.code === 'CZ') && invoice.invoice_type !== 'zalohova' && invoice.invoice_type !== 'nabidka'
   const accent = sanitizeColor(invoice.accent_color)
   const { vatBreakdown } = calcTotals(
     items.map(i => ({ description: i.description, quantity: i.quantity, unit: i.unit, unit_price: i.unit_price, vat_rate: i.vat_rate })),

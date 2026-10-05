@@ -2,12 +2,13 @@ import type { Post } from '../types'
 
 export const kdyStatPlatcemDph: Post = {
   slug: 'kdy-se-stat-platcem-dph',
-  title: 'Kdy se OSVČ musí stát plátcem DPH',
+  title: 'Kdy se OSVČ musí stát plátcem DPH v roce 2026',
+  seoTitle: 'OSVČ a plátce DPH 2026: limit 2 miliony a kdy se registrovat – Fakturo',
   description:
-    'Limit obratu pro povinnou registraci k DPH, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách.',
+    'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-10-02',
+  updated: '2026-10-05',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'zalohova-faktura-nebo-danovy-doklad'],
   blocks: [
     {
@@ -52,6 +53,16 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'p',
       text: 'Pokud nejsi plátce, ale kupuješ služby nebo zboží z jiné země EU, například reklamu nebo software, můžeš se stát takzvanou identifikovanou osobou. Není to totéž co plátce, řeší se tím jen DPH u těchto zahraničních nákupů. Podrobnosti ověř u finančního úřadu.',
+    },
+    {
+      t: 'faq',
+      items: [
+        { q: 'Jaký je limit pro plátce DPH v roce 2026?', a: '2 000 000 Kč obratu za kalendářní rok. Když v průběhu roku přesáhneš 2 536 500 Kč, stáváš se plátcem hned od následujícího dne.' },
+        { q: 'Do kdy musím podat přihlášku k DPH?', a: 'Do 10 pracovních dnů od překročení limitu, a to i u limitu 2 milionů, kdy se plátcem stáváš až od 1. ledna dalšího roku.' },
+        { q: 'Počítají se do obratu výdaje nebo zisk?', a: 'Ne. Obrat jsou tržby z činnosti bez odečtení výdajů. Rozhoduje, kolik ti za tvou práci nebo zboží náleží (tedy co jsi vyfakturoval), ne kolik ti zůstalo.' },
+        { q: 'Vyplatí se registrace k DPH dobrovolně?', a: 'Někdy ano, hlavně když fakturuješ firmám, které jsou samy plátci, nebo když nakupuješ drahé vybavení a chceš si odečíst DPH. Počítej ale s přiznáním k DPH a kontrolním hlášením.' },
+        { q: 'Co se po registraci změní na fakturách?', a: 'Přibude DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb. Faktura se stává daňovým dokladem, viz [vzor faktury plátce DPH](/blog/nalezitosti-faktury).' },
+      ],
     },
     {
       t: 'tip',

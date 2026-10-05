@@ -72,6 +72,9 @@ function blockToMarkdown(b: Block): string {
     case 'ol': return b.items.map((i, n) => `${n + 1}. ${i}`).join('\n')
     case 'quote': return `> ${b.text}`
     case 'tip': return `**${b.title}:** ${b.text}`
+    case 'template': return `**${b.title}:**\n\n> ${b.text.split('\n').join('\n> ')}`
+    case 'figure': return `![${b.alt}](${b.src})${b.pdf ? ` — [vzor v PDF](${b.pdf})` : ''}`
+    case 'faq': return b.items.map(i => `**${i.q}** ${i.a}`).join('\n\n')
   }
 }
 

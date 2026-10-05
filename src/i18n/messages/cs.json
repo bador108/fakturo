@@ -160,13 +160,13 @@
     "verifyCheckCode": "Ověření se nepodařilo dokončit. Zkontroluj kód."
   },
   "home": {
-    "metaTitle": "Fakturo – faktura za 30 vteřin | appka pro OSVČ",
-    "metaDescription": "Vystav fakturu za 30 vteřin, ne za 30 minut. Fakturo hlídá splatnost a posílá upomínky za tebe. 5 faktur měsíčně zdarma, bez karty.",
-    "ogTitle": "Fakturo – faktura za 30 vteřin",
+    "metaTitle": "Faktura online zdarma pro OSVČ – Fakturo",
+    "metaDescription": "Vystav fakturu online za 30 vteřin. Faktury s QR platbou, automatické upomínky a párování plateb pro OSVČ, plátce i neplátce DPH. 5 faktur měsíčně zdarma.",
+    "ogTitle": "Faktura online za 30 vteřin – Fakturo",
     "heroTitleA": "Faktura za ",
     "heroTitleAccent": "30 vteřin",
     "heroTitleB": "Ne za 30 minut",
-    "heroText": "Vystavíš fakturu za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.",
+    "heroText": "Vystavíš fakturu online za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.",
     "heroCta": "Zkus to teď, bez karty →",
     "toDashboard": "Přejít do dashboardu →",
     "heroSecondary": "Podívat se, jak to funguje →",
@@ -234,6 +234,10 @@
     "faqKicker": "FAQ",
     "faqTitle": "Časté otázky",
     "faq": [
+      {
+        "q": "Jak vystavit fakturu online?",
+        "a": "Zaregistruješ se zdarma, zadáš IČO odběratele (zbytek doplní ARES), přidáš položky a fakturu odešleš e-mailem i s QR platbou. Celé to zabere zhruba 30 vteřin. Jednorázovou fakturu bez registrace vytvoříš v generátoru faktur."
+      },
       {
         "q": "Můžu zrušit kdykoliv?",
         "a": "Ano. Žádná výpovědní doba. Klikneš v nastavení a hotovo. Data si stáhneš v PDF i CSV."
@@ -1994,8 +1998,8 @@
     "step2": "2. Vyber „Přidat na plochu“"
   },
   "generator": {
-    "metaTitle": "Generátor faktur zdarma bez registrace – Fakturo",
-    "metaDescription": "Vystav fakturu online během pár minut a stáhni ji jako PDF. Bez registrace, s QR platbou a správným DPH. Pro OSVČ i firmy.",
+    "metaTitle": "Generátor faktur zdarma – faktura bez registrace v PDF | Fakturo",
+    "metaDescription": "Vystav fakturu online zdarma a stáhni ji v PDF. Pro plátce i neplátce DPH, i zálohovou fakturu. Bez registrace, s QR platbou a doplněním firmy z ARESu.",
     "appName": "Generátor faktur zdarma",
     "breadcrumb": "Generátor faktur",
     "badge": "Generátor zdarma · bez registrace",

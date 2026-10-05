@@ -2,11 +2,13 @@ import type { Post } from '../types'
 
 export const nalezitostiFaktury: Post = {
   slug: 'nalezitosti-faktury',
-  title: 'Náležitosti faktury a co na ní musí být',
+  title: 'Náležitosti faktury v roce 2026',
+  seoTitle: 'Náležitosti faktury 2026: co musí obsahovat (vzor plátce i neplátce) – Fakturo',
   description:
-    'Co musí obsahovat faktura od neplátce a od plátce DPH. Povinné údaje, rozdíly mezi nimi a nejčastější chyby, kvůli kterým se faktura vrací.',
+    'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   category: 'Základy fakturace',
   published: '2026-09-21',
+  updated: '2026-10-05',
   related: ['faktura-neplatce-dph', 'kdy-se-stat-platcem-dph', 'qr-platba-na-fakture'],
   blocks: [
     {
@@ -29,7 +31,16 @@ export const nalezitostiFaktury: Post = {
     },
     {
       t: 'p',
-      text: 'Pro neplátce DPH zákon nestanoví pevný vzor. Tyto údaje jsou ale to, co se na fakturách běžně uvádí a co od nich čeká odběratel i účetní.',
+      text: 'Pro neplátce DPH zákon nestanoví pevný vzor. Tyto údaje jsou ale to, co se na fakturách běžně uvádí a co od nich čeká odběratel i účetní. Takhle vypadá faktura neplátce se všemi náležitostmi:',
+    },
+    {
+      t: 'figure',
+      src: '/blog/vzory/faktura-neplatce-dph.webp',
+      width: 1400,
+      height: 1458,
+      alt: 'Vzor faktury neplátce DPH se všemi náležitostmi: dodavatel s IČO, odběratel, číslo faktury, data, položky, částka a platební údaje',
+      caption: 'Vzor faktury neplátce DPH.',
+      pdf: '/blog/vzory/vzor-faktura-neplatce-dph.pdf',
     },
     { t: 'h2', text: 'Co navíc musí mít plátce DPH' },
     { t: 'p', text: 'Faktura plátce DPH je zároveň daňový doklad, takže musí obsahovat víc:' },
@@ -45,13 +56,27 @@ export const nalezitostiFaktury: Post = {
       ],
     },
     {
+      t: 'figure',
+      src: '/blog/vzory/faktura-platce-dph.webp',
+      width: 1400,
+      height: 1396,
+      alt: 'Vzor faktury plátce DPH: nadpis Faktura – daňový doklad, DIČ obou stran, DUZP, sazba 21 %, základ daně, DPH a celková částka 30 068,50 Kč',
+      caption: 'Vzor faktury plátce DPH (daňový doklad) se sazbou 21 %.',
+      pdf: '/blog/vzory/vzor-faktura-platce-dph.pdf',
+    },
+    {
       t: 'p',
-      text: 'V Česku jsou od roku 2024 dvě sazby DPH: základní **21 %** a snížená **12 %**. Faktura s více položkami může mít obě, DPH se pak rozepisuje zvlášť pro každou sazbu.',
+      text: 'V Česku jsou od roku 2024 dvě sazby DPH: základní **21 %** a snížená **12 %**. Faktura s více položkami může mít obě, DPH se pak rozepisuje zvlášť pro každou sazbu. Plátce musí daňový doklad vystavit **do 15 dnů** od uskutečnění plnění nebo od přijetí platby.',
+    },
+    { t: 'h2', text: 'Zjednodušený daňový doklad' },
+    {
+      t: 'p',
+      text: 'Když celková částka včetně DPH nepřesáhne **10 000 Kč**, může plátce vystavit zjednodušený daňový doklad. Nemusí na něm být údaje o odběrateli a stačí cena včetně daně. Typicky jde o účtenky z obchodu nebo pokladny.',
     },
     { t: 'h2', text: 'Jak poznáš, jestli je dodavatel plátce' },
     {
       t: 'p',
-      text: 'Stav plátce DPH je veřejný. Zkontroluješ ho v registru plátců DPH na webu Finanční správy. Je to důležité hlavně tehdy, když si chceš z faktury odečíst DPH. Pokud dodavatel plátcem není, finanční úřad by ti odpočet mohl nepovolit.',
+      text: 'Stav plátce DPH je veřejný. Zkontroluješ ho v registru plátců DPH na webu Finanční správy. Je to důležité hlavně tehdy, když si chceš z faktury odečíst DPH. U nespolehlivého plátce navíc můžeš za jeho daň ručit.',
     },
     { t: 'h2', text: 'Nejčastější chyby' },
     {
@@ -62,6 +87,16 @@ export const nalezitostiFaktury: Post = {
         'Dvě faktury se stejným číslem',
         'Chybí variabilní symbol, takže se platba nespáruje s fakturou',
         'DPH je spočtené z celkové částky místo po jednotlivých sazbách',
+      ],
+    },
+    {
+      t: 'faq',
+      items: [
+        { q: 'Jaké náležitosti musí mít faktura neplátce DPH?', a: 'Dodavatele a odběratele s adresou a IČO, číslo faktury, datum vystavení a splatnosti, popis plnění, částku k úhradě a platební údaje. DPH ani DUZP na ní být nemusí.' },
+        { q: 'Musí být na faktuře razítko nebo podpis?', a: 'Ne. Razítko povinné není a zákon o DPH podpis nevyžaduje. Faktura v PDF poslaná e-mailem je plnohodnotná.' },
+        { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano. Elektronická faktura je rovnocenná papírové, pokud s ní odběratel souhlasí. Většina firem to tak dnes chce.' },
+        { q: 'Jak číslovat faktury?', a: 'Číslo musí být jedinečné a řada by měla jít průběžně za sebou. Běžné je spojení roku a pořadí, například 2026001, 2026002 a tak dál.' },
+        { q: 'Do kdy musí plátce vystavit daňový doklad?', a: 'Do 15 dnů od uskutečnění zdanitelného plnění nebo od přijetí platby, podle toho, co nastane dřív.' },
       ],
     },
     {

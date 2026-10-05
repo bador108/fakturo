@@ -3,15 +3,17 @@ import type { Post } from '../types'
 export const upominkaNezaplacenaFaktura: Post = {
   slug: 'upominka-nezaplacena-faktura',
   title: 'Jak napsat upomínku za nezaplacenou fakturu',
+  seoTitle: 'Upomínka nezaplacené faktury: vzor a jak ji napsat – Fakturo',
   description:
-    'Kdy poslat první upomínku, co v ní má být, vzor textu a co dělat, když klient dál nereaguje. Včetně úroku z prodlení.',
+    'Kdy poslat první upomínku, co v ní má být a co dělat, když klient dál nereaguje. Tři vzory ke zkopírování: první upomínka, druhá upomínka a předžalobní výzva.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
+  updated: '2026-10-05',
   related: ['nalezitosti-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
   blocks: [
     {
       t: 'p',
-      text: 'Většina opožděných plateb není zlý úmysl, klient na fakturu prostě zapomněl. Proto začni věcně a klidně. Tvrdší tón si nech na později, kdyby první zprávy nezabraly.',
+      text: 'Většina opožděných plateb není zlý úmysl, klient na fakturu prostě zapomněl. Proto začni věcně a klidně. Tvrdší tón si nech na později, kdyby první zprávy nezabraly. Níže najdeš tři vzory, které stačí zkopírovat a doplnit.',
     },
     { t: 'h2', text: 'Kdy poslat první upomínku' },
     {
@@ -31,14 +33,33 @@ export const upominkaNezaplacenaFaktura: Post = {
       ],
     },
     { t: 'h2', text: 'Vzor první upomínky' },
+    { t: 'p', text: 'Slušná připomínka, kterou pošleš pár dní po splatnosti. Nikoho neobviňuje a nechává prostor pro to, že platba je už na cestě.' },
     {
-      t: 'quote',
-      text: 'Dobrý den, dovolujeme si vás upozornit, že faktura č. 20260012 na částku 15 730 Kč měla splatnost 14. 9. 2026 a zatím jsme neevidovali její úhradu. Prosíme o zaplacení do sedmi dnů. Pokud jste již zaplatili, berte tuto zprávu jako bezpředmětnou. Děkujeme.',
+      t: 'template',
+      title: 'První upomínka',
+      text: 'Dobrý den,\n\ndovolujeme si vás upozornit, že faktura č. 2026/042 na částku 15 730 Kč byla splatná 14. 9. 2026 a její úhradu zatím neevidujeme. Prosíme o zaplacení do 7 dnů na účet 123456789/0800, variabilní symbol 2026042.\n\nPokud jste již zaplatili, považujte prosím tuto zprávu za bezpředmětnou. Fakturu pro jistotu přikládáme znovu.\n\nDěkujeme a přejeme hezký den\nJana Nováková',
+    },
+    { t: 'h2', text: 'Vzor druhé upomínky' },
+    { t: 'p', text: 'Když na první upomínku nikdo nereaguje, druhá má pevný termín a připomene úrok z prodlení. Pořád ale nechává možnost, že se něco pokazilo.' },
+    {
+      t: 'template',
+      title: 'Druhá upomínka',
+      text: 'Dobrý den,\n\nani po naší upomínce ze dne 21. 9. 2026 jsme neobdrželi úhradu faktury č. 2026/042 na částku 15 730 Kč, splatné 14. 9. 2026. Prosíme o její zaplacení nejpozději do 5. 10. 2026 na účet 123456789/0800, variabilní symbol 2026042.\n\nUpozorňujeme, že od data splatnosti nám vzniká nárok na zákonný úrok z prodlení. Pokud je s fakturou nějaký problém, ozvěte se nám prosím.\n\nS pozdravem\nJana Nováková',
+    },
+    { t: 'h2', text: 'Vzor předžalobní výzvy' },
+    {
+      t: 'p',
+      text: 'Poslední krok před soudem. Podle § 142a občanského soudního řádu ji musíš dlužníkovi poslat **nejméně 7 dní před podáním žaloby**, jinak ti soud nemusí přiznat náhradu nákladů řízení. Pošli ji doporučeně nebo do datové schránky, ať máš doklad o doručení.',
+    },
+    {
+      t: 'template',
+      title: 'Předžalobní výzva',
+      text: 'Předžalobní výzva k zaplacení\n\nVážená paní, vážený pane,\n\nvyzýváme vás k úhradě dlužné částky 15 730 Kč z faktury č. 2026/042, splatné 14. 9. 2026, spolu se zákonným úrokem z prodlení. Částku uhraďte nejpozději do 7 dnů od doručení této výzvy na účet 123456789/0800, variabilní symbol 2026042.\n\nPokud pohledávku v této lhůtě neuhradíte, podáme návrh na vydání platebního rozkazu u příslušného soudu. Náklady řízení včetně soudního poplatku pak ponesete vy.\n\nVýzvu zasíláme podle § 142a zákona č. 99/1963 Sb., občanský soudní řád.\n\nV Praze dne 6. 10. 2026\nJana Nováková, IČO 12345678',
     },
     { t: 'h2', text: 'Úrok z prodlení' },
     {
       t: 'p',
-      text: 'Mezi podnikateli ti od prvního dne po splatnosti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí plus osm procentních bodů ročně**. Můžeš požadovat i paušální náhradu nákladů spojených s vymáháním pohledávky. Jestli ji uplatnit, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
+      text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí plus osm procentních bodů ročně**. Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
     },
     { t: 'h2', text: 'Když klient dál nereaguje' },
     {
@@ -46,7 +67,7 @@ export const upominkaNezaplacenaFaktura: Post = {
       items: [
         'Pošli druhou upomínku s pevným termínem a upozorněním na úrok z prodlení',
         'Zavolej. Osobní kontakt často vyřeší to, co e-maily nevyřešily',
-        'Pošli předžalobní výzvu, ve které oznámíš, že věc předáš k vymáhání',
+        'Pošli předžalobní výzvu, nejméně 7 dní před podáním žaloby',
         'Podej návrh na vydání platebního rozkazu u soudu',
       ],
     },
@@ -58,6 +79,16 @@ export const upominkaNezaplacenaFaktura: Post = {
     {
       t: 'p',
       text: 'Nejlepší upomínka je ta, kterou nemusíš psát. Po splatnosti se navíc dostane méně faktur, když je na nich [QR platba](/blog/qr-platba-na-fakture) a správný variabilní symbol.',
+    },
+    {
+      t: 'faq',
+      items: [
+        { q: 'Kdy poslat první upomínku?', a: 'Tři až sedm dní po splatnosti. Předtím zkontroluj účet, jestli platba nepřišla pod jiným variabilním symbolem.' },
+        { q: 'Musí být upomínka písemná?', a: 'Zákon formu nepředepisuje, stačí e-mail. Pro případný spor se ale hodí mít písemný záznam, takže e-mail nebo dopis je lepší než telefon.' },
+        { q: 'Kolik upomínek poslat?', a: 'Obvykle dvě. První slušnou připomínku a druhou s pevným termínem a upozorněním na úrok z prodlení. Když nezabere ani ta, přichází na řadu předžalobní výzva.' },
+        { q: 'Můžu po klientovi chtít úrok z prodlení?', a: 'Ano, od prvního dne po splatnosti. Výše je repo sazba ČNB platná k prvnímu dni pololetí plus osm procentních bodů ročně. Mezi podnikateli navíc paušální náhrada nákladů na vymáhání, nejméně 1 200 Kč.' },
+        { q: 'Co je předžalobní výzva?', a: 'Poslední výzva k zaplacení před podáním žaloby. Podle § 142a občanského soudního řádu ji musíš odeslat nejméně 7 dní před podáním žaloby, jinak ti soud nemusí přiznat náhradu nákladů řízení.' },
+      ],
     },
     {
       t: 'tip',

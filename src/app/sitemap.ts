@@ -1,36 +1,48 @@
 import type { MetadataRoute } from 'next'
 import { posts } from '@/lib/blog'
+import { LOCALES, type Locale } from '@/lib/countries'
+import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
 
+type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; locales: readonly Locale[] }
+
+// Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
+const ROUTES: Route[] = [
+  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES },
+  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
+  { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
+  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
+  { path: '/pravidelne-fakturace', priority: 0.6, changeFrequency: 'monthly', locales: LOCALES },
+  { path: '/o-nas', priority: 0.4, changeFrequency: 'monthly', locales: LOCALES },
+  { path: '/kontakt', priority: 0.4, changeFrequency: 'yearly', locales: LOCALES },
+  { path: '/gdpr', priority: 0.2, changeFrequency: 'yearly', locales: ['cs', 'en'] },
+  { path: '/obchodni-podminky', priority: 0.2, changeFrequency: 'yearly', locales: ['cs', 'en'] },
+]
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = [
-    { path: '/', priority: 1, changeFrequency: 'weekly' as const },
-    { path: '/funkce', priority: 0.8, changeFrequency: 'monthly' as const },
-    { path: '/cenik', priority: 0.8, changeFrequency: 'monthly' as const },
-    { path: '/pravidelne-fakturace', priority: 0.6, changeFrequency: 'monthly' as const },
-    { path: '/generator', priority: 0.6, changeFrequency: 'monthly' as const },
-    { path: '/blog', priority: 0.7, changeFrequency: 'weekly' as const },
-    { path: '/o-nas', priority: 0.4, changeFrequency: 'monthly' as const },
-    { path: '/kontakt', priority: 0.4, changeFrequency: 'yearly' as const },
-    { path: '/gdpr', priority: 0.2, changeFrequency: 'yearly' as const },
-    { path: '/obchodni-podminky', priority: 0.2, changeFrequency: 'yearly' as const },
+  // Každá jazyková verze je vlastní položka s odkazy na ostatní (hreflang), jak to chce Google.
+  // Datum změny jen u článků — „změněno dnes“ u každé stránky při každém nasazení by Google přestal brát vážně.
+  const pages = ROUTES.flatMap(({ path, priority, changeFrequency, locales }) => {
+    const languages = Object.fromEntries(locales.map(l => [l, `${BASE_URL}${localizedPath(l, path)}`]))
+    return locales.map(locale => ({
+      url: `${BASE_URL}${localizedPath(locale, path)}`,
+      changeFrequency,
+      priority: locale === 'cs' ? priority : Math.round(priority * 0.8 * 10) / 10,
+      alternates: { languages },
+    }))
+  })
+
+  // Blog je jen česky
+  const articles = [
+    { url: `${BASE_URL}/blog`, changeFrequency: 'weekly' as const, priority: 0.7 },
+    ...posts.map(post => ({
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.updated ?? post.published),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ]
-
-  // Datum poslední změny uvádíme jen tam, kde ho známe přesně (články). „Změněno dnes“ u každé stránky
-  // při každém nasazení by Google brzy přestal brát vážně.
-  const pages = routes.map(({ path, priority, changeFrequency }) => ({
-    url: `${BASE_URL}${path}`,
-    changeFrequency,
-    priority,
-  }))
-
-  const articles = posts.map(post => ({
-    url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.updated ?? post.published),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
 
   return [...pages, ...articles]
 }

@@ -49,10 +49,15 @@ export default function GeneratorPage() {
   const { sender, hasVat, vatName, vatRates, senderIds, clientIds } = useInvoiceCountry(form.sender_country, form.client_country)
   const money = (n: number) => formatCurrency(n, form.currency, sender.formatLocale)
 
-  // Země z cookie je známá až v prohlížeči — prázdný formulář přizpůsobit jí
+  // Země z cookie je známá až v prohlížeči — prázdný formulář přizpůsobit jí.
+  // Odkazy z článků můžou rovnou předvolit typ dokladu (?typ=zalohova) nebo neplátce DPH (?neplatce=1).
   useEffect(() => {
     if (!ready) return
-    setForm(emptyForm(country, tf('defaultUnit')))
+    const params = new URLSearchParams(window.location.search)
+    const preset = emptyForm(country, tf('defaultUnit'))
+    if (params.get('typ') === 'zalohova') preset.invoice_type = 'zalohova'
+    if (params.get('neplatce') === '1') preset.vat_payer = false
+    setForm(preset)
     setCurrentVatRate(COUNTRIES[country].vatRates[0])
   }, [ready, country, tf])
 
@@ -163,7 +168,11 @@ export default function GeneratorPage() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
+          <Select label={tf('docType')} value={form.invoice_type} onChange={e => set('invoice_type', e.target.value as InvoiceFormData['invoice_type'])}>
+            <option value="faktura">{tf('types.faktura')}</option>
+            <option value="zalohova">{tf('types.zalohova')}</option>
+          </Select>
           <Input label={tf('invoiceNumber')} value={form.invoice_number} onChange={e => set('invoice_number', e.target.value)} />
           <Select label={tf('currency')} value={form.currency} onChange={e => set('currency', e.target.value as Currency)}>
             {[sender.currency, ...CURRENCIES.filter(c => c !== sender.currency)].map(c => <option key={c} value={c}>{c}</option>)}
@@ -214,9 +223,18 @@ export default function GeneratorPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-slate-800">{tf('items')}</h2>
             {hasVat ? (
-              <Select label="" aria-label={tf('vatAllAria', { vat: vatName })} className="w-40" value={currentVatRate} onChange={e => applyVatRateToAllItems(Number(e.target.value))}>
-                {vatRates.map(r => <option key={r} value={r}>{tf('vatOption', { vat: vatName, rate: r })}</option>)}
-              </Select>
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Většina OSVČ plátci DPH nejsou — bez přepínače by generátor vystavil jen daňový doklad */}
+                <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer select-none">
+                  <input type="checkbox" checked={form.vat_payer} onChange={e => set('vat_payer', e.target.checked)} className="h-4 w-4 accent-brand" />
+                  {tf('vatPayer', { vat: vatName })}
+                </label>
+                {form.vat_payer && (
+                  <Select label="" aria-label={tf('vatAllAria', { vat: vatName })} className="w-40" value={currentVatRate} onChange={e => applyVatRateToAllItems(Number(e.target.value))}>
+                    {vatRates.map(r => <option key={r} value={r}>{tf('vatOption', { vat: vatName, rate: r })}</option>)}
+                  </Select>
+                )}
+              </div>
             ) : (
               <p className="text-xs text-slate-400">{tf('noVat')}</p>
             )}

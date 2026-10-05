@@ -439,6 +439,8 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
       url: 'https://fakturo.online',
       logo: 'https://fakturo.online/icons/icon-512.png',
       email: 'support@fakturo.online',
+      // Oficiální profily — Google podle nich pozná, že „Fakturo“ je samostatná značka
+      sameAs: ['https://www.tiktok.com/@fakturo.online'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
     },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fakturo', url: pageUrl, inLanguage: country.formatLocale },

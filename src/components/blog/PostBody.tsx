@@ -1,6 +1,8 @@
 import { Fragment } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Block } from '@/lib/blog/types'
+import { CopyTemplate } from './CopyTemplate'
 
 const C = {
   fg: '#0c0c0e', fg2: '#1f1f23', muted: '#6b7280', border: '#ececef', primary: '#15803d', soft: '#fafafa',
@@ -90,6 +92,40 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
                 <div style={{ fontSize: 16, fontWeight: 600, color: C.fg, marginBottom: 6 }}>{block.title}</div>
                 <p style={{ ...bodyText, fontSize: 16, margin: 0 }}><Inline text={block.text} /></p>
               </aside>
+            )
+          case 'figure':
+            return (
+              <figure key={i} style={{ margin: '8px 0 32px' }}>
+                <div style={{ border: `1px solid ${C.border}`, borderRadius: 14, overflow: 'hidden', background: '#fff' }}>
+                  <Image src={block.src} width={block.width} height={block.height} alt={block.alt} sizes="(max-width: 760px) 100vw, 712px" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                </div>
+                {(block.caption || block.pdf) && (
+                  <figcaption style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginTop: 12, fontSize: 14, lineHeight: 1.6, color: C.muted }}>
+                    {block.caption && <span>{block.caption}</span>}
+                    {block.pdf && (
+                      <a href={block.pdf} download style={{ color: C.primary, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                        Stáhnout vzor v PDF
+                      </a>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            )
+          case 'template':
+            return <CopyTemplate key={i} title={block.title} text={block.text} />
+          case 'faq':
+            return (
+              <section key={i} style={{ margin: '48px 0 8px' }}>
+                <h2 style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '0 0 16px' }}>Časté otázky</h2>
+                <div style={{ borderTop: `1px solid ${C.border}` }}>
+                  {block.items.map((item, j) => (
+                    <div key={j} style={{ padding: '18px 0', borderBottom: `1px solid ${C.border}` }}>
+                      <h3 style={{ fontSize: 18, fontWeight: 600, color: C.fg, margin: '0 0 6px', lineHeight: 1.4 }}>{item.q}</h3>
+                      <p style={{ ...bodyText, fontSize: 16, margin: 0 }}><Inline text={item.a} /></p>
+                    </div>
+                  ))}
+                </div>
+              </section>
             )
         }
       })}

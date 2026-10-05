@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { PostBody } from '@/components/blog/PostBody'
+import { JsonLd, faqPage } from '@/components/seo/JsonLd'
 import { posts, getPost, readingMinutes, formatBlogDate } from '@/lib/blog'
 
 const BASE = 'https://fakturo.online'
@@ -19,7 +20,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!post) return {}
   const url = `${BASE}/blog/${post.slug}`
   return {
-    title: `${post.title} – Fakturo`,
+    title: post.seoTitle ?? `${post.title} – Fakturo`,
     description: post.description,
     alternates: { canonical: url },
     openGraph: {
@@ -44,6 +45,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
 
   const url = `${BASE}/blog/${post.slug}`
   const related = post.related.map(getPost).filter((p): p is NonNullable<typeof p> => Boolean(p))
+  const faq = post.blocks.flatMap(b => (b.t === 'faq' ? b.items : []))
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -71,6 +73,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
     <div style={{ background: C.bg, color: C.fg }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faq.length > 0 && <JsonLd data={faqPage(faq.map(i => [i.q.replace(/\*\*/g, ''), i.a.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')]))} />}
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '72px 24px 40px' }}>
         <nav aria-label="Drobečková navigace" style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>

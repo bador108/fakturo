@@ -31,7 +31,9 @@ export function readingMinutes(post: Post): number {
   const words = post.blocks
     .map(b => {
       if (b.t === 'ul' || b.t === 'ol') return b.items.join(' ')
-      if (b.t === 'tip') return `${b.title} ${b.text}`
+      if (b.t === 'tip' || b.t === 'template') return `${b.title} ${b.text}`
+      if (b.t === 'faq') return b.items.map(i => `${i.q} ${i.a}`).join(' ')
+      if (b.t === 'figure') return b.caption ?? ''
       return b.text
     })
     .map(stripInline)

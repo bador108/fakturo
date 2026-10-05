@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { IntlScope } from '@/components/i18n/IntlScope'
+import { GeneratorGuideCs } from '@/components/generator/GeneratorGuideCs'
 import { alternates } from '@/i18n/seo'
 import { isLocale, type Locale } from '@/lib/countries'
 
@@ -37,6 +38,7 @@ export default async function GeneratorLayout({ children, params }: { children: 
       <JsonLd data={jsonLd} />
       <JsonLd data={breadcrumbs([{ name: t('breadcrumb'), path: '/generator' }])} />
       {children}
+      {locale === 'cs' && <GeneratorGuideCs />}
     </IntlScope>
   )
 }
