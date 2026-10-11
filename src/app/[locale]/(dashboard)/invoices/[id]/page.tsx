@@ -15,7 +15,7 @@ export default async function InvoicePage({ params }: { params: { id: string } }
   const db = createServiceClient()
   const [{ data, error }, { data: user }] = await Promise.all([
     db.from('invoices').select('*, invoice_items(*)').eq('id', params.id).eq('user_id', userId).single(),
-    db.from('users').select('plan, email, reminder_days').eq('id', userId).single(),
+    db.from('users').select('plan, email, reminder_days, country').eq('id', userId).single(),
   ])
 
   if (error || !data) notFound()
@@ -33,6 +33,7 @@ export default async function InvoicePage({ params }: { params: { id: string } }
         reminderDays={user?.reminder_days ?? DEFAULT_REMINDER_DAYS}
         sentOffsets={(sent ?? []).map(r => r.days_offset)}
         hasClientEmail={Boolean(invoice.client_email)}
+        country={user?.country ?? null}
       />
     )
   }

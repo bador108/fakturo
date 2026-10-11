@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { COUNTRIES, LOCALES, LOCALE_DEFAULT_COUNTRY, type Locale } from '@/lib/countries'
+import { LOCALES, LOCALE_DEFAULT_COUNTRY, getCountry, type Locale } from '@/lib/countries'
 
 // Adresa stránky v daném jazyce: čeština bez prefixu, ostatní /en/…
 export function localizedPath(locale: Locale, path: string): string {
@@ -16,6 +16,7 @@ export function alternates(locale: Locale, path: string, only: readonly Locale[]
 }
 
 // Země a měna, se kterou se na veřejném webu počítá pro daný jazyk (statické stránky cookie nečtou).
+// Neplatný locale (boti na /wp-login.php projdou do [locale]) spadne na výchozí zemi, layout pak vrátí 404.
 export function localeCountry(locale: Locale) {
-  return COUNTRIES[LOCALE_DEFAULT_COUNTRY[locale]]
+  return getCountry(LOCALE_DEFAULT_COUNTRY[locale])
 }
