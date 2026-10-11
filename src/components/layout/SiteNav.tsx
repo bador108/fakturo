@@ -110,7 +110,7 @@ export function SiteNav() {
               className="hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
               style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
             >
-              {t('dashboard')} →
+              {t('dashboard')}
             </Link>
           ) : (
             <>
@@ -122,7 +122,7 @@ export function SiteNav() {
                 className="hidden items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
                 style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
               >
-                {t('signUp')} <span aria-hidden>→</span>
+                {t('signUp')}
               </Link>
             </>
           )}
@@ -155,7 +155,7 @@ export function SiteNav() {
           <div className="flex flex-col gap-2 p-3">
             {isSignedIn ? (
               <Link href="/dashboard" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                {t('dashboard')} →
+                {t('dashboard')}
               </Link>
             ) : (
               <>
@@ -163,7 +163,7 @@ export function SiteNav() {
                   {t('signIn')}
                 </Link>
                 <Link href="/sign-up" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                  {t('signUp')} →
+                  {t('signUp')}
                 </Link>
               </>
             )}

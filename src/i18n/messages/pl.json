@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Zweryfikuj i zaloguj się",
     "twoFactorUnsupported": "To konto korzysta z rodzaju weryfikacji dwuetapowej, której nasza strona logowania jeszcze nie obsługuje. Skontaktuj się z pomocą techniczną.",
     "signUpHeading": "Załóż konto",
-    "signUpSubtitle": "Free plan · 5 faktur miesięcznie",
+    "signUpSubtitle": "Plan Free · nielimitowane faktury",
     "passwordPlaceholder": "Co najmniej 8 znaków",
     "signUp": "Zarejestruj się",
     "consent": "Rejestrując się, zgadzasz się na <terms>warunki korzystania z usługi</terms> i potwierdzasz, że zapoznałeś się z <privacy>polityką prywatności</privacy>.",
@@ -173,7 +173,7 @@
       },
       {
         "label": "Free plan",
-        "fakturo": "5 faktur miesięcznie, 5 klientów",
+        "fakturo": "nielimitowane faktury, 5 klientów",
         "fakturoid": "do 5 klientów",
         "idoklad": "ograniczona liczba dokumentów"
       },
@@ -190,8 +190,8 @@
         "idoklad": "tak"
       },
       {
-        "label": "Eksport do Pohody",
-        "fakturo": "w planie Pro",
+        "label": "Eksport dla księgowej",
+        "fakturo": "Pohoda, ISDOC, UBL od planu Start",
         "fakturoid": "tak",
         "idoklad": "tak"
       },
@@ -251,21 +251,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Wypróbuj bez żadnych zobowiązań",
-      "description": "5 faktur miesięcznie i maksymalnie 5 klientów. Wystarczy na kilka zleceń albo żeby sprawdzić, czy Fakturo Ci odpowiada. Bez ograniczeń czasowych."
+      "description": "Nielimitowane faktury dla maksymalnie 5 klientów. Wystarczy na kilka stałych zleceń albo żeby sprawdzić, czy Fakturo ci pasuje. Bez limitu czasu."
     },
     "start": {
       "name": "Start",
       "subtitle": "Dla aktywnych freelancerów",
-      "description": "Dla każdego, kto regularnie wystawia faktury. Nieograniczona liczba faktur i klientów, waluty obce, oferty i wydatki wraz z przeglądem przepływów pieniężnych – zawsze wiesz, na czym stoisz."
+      "description": "Dla każdego, kto wystawia faktury regularnie. Nielimitowani klienci, waluty obce, oferty, wydatki z przeglądem cash flow i eksport dla księgowej — zawsze wiesz, na czym stoisz."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Dla profesjonalistów i firm",
-      "description": "Fakturowanie na autopilocie. Faktury cykliczne wystawiają się same, przypomnienia o płatnościach wysyłają się automatycznie, a Twój księgowy dostaje pliki eksportowe – aplikacja wykonuje całą pracę, a Ty zajmujesz się tylko fakturowaniem."
+      "description": "Fakturowanie na autopilocie. Faktury cykliczne wystawiają się same, a przypomnienia o płatnościach wychodzą same — aplikacja pracuje za ciebie."
     },
     "features": {
       "invoices": "Nieograniczona liczba faktur",
-      "invoicesFree": "5 faktur miesięcznie",
       "clients": "Nieograniczona liczba klientów",
       "clientsFree": "Do 5 klientów",
       "pdfEmailQr": "PDF, wysyłanie e-maili i płatności QR",
@@ -279,26 +278,26 @@
       "invoiceColor": "Indywidualny kolor faktury",
       "recurring": "Faktury cykliczne",
       "reminders": "Automatyczne przypomnienia o płatnościach",
-      "pohoda": "Eksport do programu Pohoda dla księgowych",
       "logo": "Logo na fakturach",
-      "templates": "Szablony pozycji i wiele profili nadawców"
+      "templates": "Szablony pozycji i wiele profili nadawców",
+      "accounting": "Eksport do programów księgowych i link dla księgowej"
     }
   },
   "home": {
     "metaTitle": "Fakturo – faktura w 30 sekund | fakturowanie dla freelancerów",
-    "metaDescription": "Sporządź fakturę w 30 sekund, a nie w 30 minut. Fakturo śledzi terminy płatności i wysyła za Ciebie przypomnienia o płatnościach. 5 faktur miesięcznie za darmo.",
+    "metaDescription": "Sporządź fakturę w 30 sekund, a nie w 30 minut. Fakturo śledzi terminy płatności i wysyła za Ciebie przypomnienia o płatnościach. Nielimitowane faktury za darmo.",
     "ogTitle": "Fakturo – faktura w 30 sekund",
     "heroTitleA": "Faktura w ",
     "heroTitleAccent": "30 sekund",
     "heroTitleB": "Nie w 30 minut",
     "heroText": "Sporządź fakturę w pół minuty. Fakturo sam śledzi terminy płatności i przypomina o zaległościach. Dla freelancerów i osób prowadzących własną działalność, które wolą nie spędzać życia w programach księgowych.",
-    "heroCta": "Wypróbuj teraz za darmo →",
-    "toDashboard": "Przejdź do pulpitu nawigacyjnego →",
-    "heroSecondary": "Zobacz, jak to działa →",
+    "heroCta": "Wypróbuj teraz za darmo",
+    "toDashboard": "Przejdź do pulpitu nawigacyjnego",
+    "heroSecondary": "Zobacz, jak to działa",
     "heroBadges": [
-      "5 faktur miesięcznie za darmo",
+      "Nielimitowane faktury za darmo",
       "Możesz zrezygnować w dowolnym momencie",
-      "Dane przechowywane w UE"
+      "Eksport danych w każdej chwili"
     ],
     "howKicker": "Jak to działa",
     "howTitle": "Faktura w 30 sekund",
@@ -345,7 +344,7 @@
       },
       {
         "title": "Dla twojego księgowego",
-        "text": "Miesięczne zestawienia jednym kliknięciem. CSV i PDF."
+        "text": "Eksport do UBL, Xero i QuickBooks oraz link, przez który księgowa sama pobierze dokumenty."
       },
       {
         "title": "Płatności QR",
@@ -393,7 +392,7 @@
       },
       {
         "q": "Czy moje dane są bezpieczne?",
-        "a": "Szyfrowanie danych podczas przesyłania i przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem. Dane są przechowywane w UE."
+        "a": "Szyfrowanie danych podczas przesyłania i przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem. Dane są przechowywane w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych."
       },
       {
         "q": "Co stanie się z moimi danymi, jeśli przestanę korzystać z aplikacji?",
@@ -425,10 +424,10 @@
       }
     ],
     "accountantTitle": "Masz księgowego?",
-    "accountantText": "Miesięczne zestawienia jednym kliknięciem — eksport do plików CSV i zwykłych plików PDF. Można je zaimportować bez konieczności ponownego wpisywania danych.",
+    "accountantText": "Wyślij księgowej link, a sama pobierze wszystko — UBL, Xero, QuickBooks, CSV i PDF. Bez przepisywania.",
     "trustA": "Bez żadnych zobowiązań. Wypróbuj za darmo i przekonaj się sam, czy to coś dla ciebie – nie musisz wierzyć nikomu na słowo.",
     "trustB": "A jeśli tak się nie stanie: twoje dane należą do ciebie. Eksportuj je do plików PDF i CSV w dowolnym momencie, jednym kliknięciem. Nic cię nie powstrzymuje.",
-    "trustEu": "Dane w UE",
+    "trustEu": "Dane w Europie",
     "trustEncrypted": "Dane są szyfrowane zarówno podczas przesyłania, jak i przechowywania",
     "trustGdpr": "RODO",
     "trustImport": "Przechodzisz z innej aplikacji? Prześlij plik CSV z danymi, a Twoi klienci i faktury <strong>przeniosą się same</strong>. Jeśli coś nie zadziała, przeniesiemy to za Ciebie za darmo.",
@@ -436,8 +435,8 @@
     "pricingTitle": "Ceny bez haczyków",
     "pricingText": "Zacznij za darmo, zapłać dopiero wtedy, gdy aplikacja naprawdę się opłaci.",
     "ctaTitle": "Wyślij swoją pierwszą fakturę w 30 sekund",
-    "ctaText": "5 faktur miesięcznie za darmo. Bez zobowiązań. Bez niespodzianek.",
-    "ctaButton": "Utwórz fakturę za darmo →",
+    "ctaText": "Nielimitowane faktury za darmo. Bez zobowiązań. Bez niespodzianek.",
+    "ctaButton": "Utwórz fakturę za darmo",
     "ldDescription": "Fakturowanie online dla freelancerów i małych firm w całej Europie i USA. Faktura w 30 sekund, płatności QR, dopasowywanie płatności z wyciągów bankowych, automatyczne przypomnienia, wydatki i faktury cykliczne.",
     "ldSubCategory": "Fakturowanie"
   },
@@ -620,7 +619,7 @@
     "newClient": "Nowy klient",
     "clientSearch": "Wyszukiwanie według klienta, numeru firmy, adresu e-mail…",
     "companyId": "Nr firmy{id}",
-    "clientInvoices": "Faktury →",
+    "clientInvoices": "Faktury",
     "clientNames": [
       "Café Novus LLC",
       "Green Atelier",
@@ -799,7 +798,7 @@
     "titleA": "Wszystko, czego potrzebujesz do wystawiania faktur",
     "titleB": "Bez zbędnych dodatków",
     "text": "Fakturo Aplikacja została zaprojektowana tak, żebyś mógł wystawić fakturę w 30 sekund – a nie w 30 minut.",
-    "cta": "Wypróbuj za darmo →",
+    "cta": "Wypróbuj za darmo",
     "groups": [
       {
         "title": "Tworzenie faktur",
@@ -842,7 +841,7 @@
         "items": [
           "Miesięczne faktury w formacie PDF",
           "Eksport do plików CSV faktur, klientów i wydatków",
-          "Przegląd miesięcznych dochodów",
+          "Eksport do UBL, Xero i QuickBooks",
           "Zarejestrowany jako płatnik VAT czy nie",
           "Mechanizm odwrotnego obciążenia i waluty obce"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Zacznij za darmo",
-    "ctaText": "Zarejestruj się w minutę i korzystaj z 5 darmowych faktur miesięcznie."
+    "ctaText": "Zarejestruj się w minutę i wystawiaj nielimitowane faktury za darmo."
   },
   "pricingPage": {
     "metaTitle": "Ceny – Fakturo",
-    "metaDescription": "Prosty cennik bez żadnych niespodzianek. Plan Free (5 faktur miesięcznie), Start za CZK 99 miesięcznie, Pro za CZK 249 miesięcznie.",
+    "metaDescription": "Prosty cennik bez żadnych niespodzianek. Plan Free (nielimitowane faktury dla 5 klientów), Start za CZK 99 miesięcznie, Pro za CZK 249 miesięcznie.",
     "kicker": "Ceny",
     "titleA": "Prosty cennik",
     "titleB": "Żadnych niespodzianek",
@@ -889,16 +888,16 @@
       },
       {
         "q": "Co zrobić, jeśli skończą mi się faktury nFreeie?",
-        "a": "Plan Free obejmuje 5 faktur miesięcznie i maksymalnie 5 klientów. Limit faktur resetuje się w następnym miesiącu, ale możesz też przejść na plan Start, żeby mieć nieograniczoną liczbę faktur."
+        "a": "Plan Free obejmuje nielimitowane faktury dla maksymalnie 5 klientów. Jeśli chcesz wystawiać faktury większej liczbie klientów, przejdź na plan Start."
       },
       {
         "q": "Czy moje faktury są bezpieczne?",
-        "a": "Dane są szyfrowane podczas przesyłania (TLS), dane każdego użytkownika są przechowywane oddzielnie w bazie danych, a baza danych znajduje się w UE (Frankfurt)."
+        "a": "Dane są szyfrowane podczas przesyłania (TLS), dane każdego użytkownika są przechowywane oddzielnie w bazie danych, a baza danych znajduje się w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych."
       }
     ],
     "ctaTitle": "Zacznij już dziś",
-    "ctaText": "5 faktur miesięcznie za darmo. Możesz zrezygnować w każdej chwili.",
-    "cta": "Wypróbuj za darmo →"
+    "ctaText": "Nielimitowane faktury za darmo. Możesz zrezygnować w każdej chwili.",
+    "cta": "Wypróbuj za darmo"
   },
   "recurringPage": {
     "metaTitle": "Faktury cykliczne – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Utwórz fakturę raz",
     "titleB": "Wysyłaj to co miesiąc automatycznie",
     "text": "Idealna do umów ryczałtowych, subskrypcji i powtarzających się zleceń. Skonfiguruj ją raz, a potem skup się na pracy – a nie na papierkowej robocie.",
-    "cta": "Wypróbuj za darmo →",
+    "cta": "Wypróbuj za darmo",
     "whoKicker": "Dla kogo to jest",
     "whoTitle": "Kto najbardziej na tym zyska?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "Płatne",
     "scheduled": "Zaplanowane",
     "ctaTitle": "Skonfiguruj ją już dziś",
-    "ctaText": "5 faktur miesięcznie za darmo. Faktury cykliczne znajdziesz w menu aplikacji."
+    "ctaText": "Nielimitowane faktury za darmo. Faktury cykliczne znajdziesz w menu aplikacji."
   },
   "aboutPage": {
     "metaTitle": "O nas – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "Chcesz się skontaktować?",
     "contactText": "Masz pomysł, chcesz podzielić się opinią albo współpracować z nami? Czekamy na wiadomość od Ciebie.",
-    "contactCta": "Napisz do nas →"
+    "contactCta": "Napisz do nas",
+    "trustKicker": "Kto za tym stoi",
+    "trustTitle": "Komu powierzasz swoje faktury",
+    "trustItems": [
+      {
+        "title": "Operator",
+        "text": "Fakturo prowadzi Jiří Zahrádka, IČO 29695759, Czechy. Aplikację rozwija jeden programista, więc na wiadomości odpowiada bezpośrednio ten, kto ją tworzy."
+      },
+      {
+        "title": "Gdzie są dane",
+        "text": "Baza danych działa w Supabase w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych. Transmisja jest szyfrowana, a dane każdego użytkownika są oddzielone."
+      },
+      {
+        "title": "Twoje dane zabierzesz ze sobą",
+        "text": "Faktury i klientów pobierzesz jako CSV w każdym planie, każdą fakturę jako PDF. Od planu Start także jako UBL, Xero i QuickBooks."
+      },
+      {
+        "title": "Gdyby Fakturo kończyło działalność",
+        "text": "Powiadomimy cię e-mailem co najmniej 60 dni wcześniej, a eksport będzie działał do ostatniego dnia."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Kontakt – Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Napisz do nas o czymkolwiek…",
     "consent": "Zgadzam się na przetwarzanie moich danych osobowych zgodnie z <link>polityką prywatności</link>.",
     "sending": "Wysyłanie…",
-    "send": "Wyślij wiadomość →",
+    "send": "Wyślij wiadomość",
     "sendFailed": "Nie udało się wysłać wiadomości. Spróbuj jeszcze raz.",
     "sentTitle": "Wiadomość wysłana",
     "sentText": "Odpowiemy na adres <strong>{email}</strong> tak szybko, jak to możliwe. Zazwyczaj w ciągu 24 godzin."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "Nie udało się wysłać faktury e-mailem",
     "recurringMailFailed": "Wystawiono fakturę cykliczną nr {number} ({client}), ale wysłanie jej e-mailem nie powiodło się. Wyślij ją ręcznie.",
     "userCreateFailed": "Nie udało się utworzyć twojego konta.",
-    "limitReached": "Osiągnąłeś limit {limit} faktur miesięcznie (plan Free). Przejdź na plan Start lub Pro.",
     "quotesPaid": "Oferty cenowe są częścią planów Start i Pro.",
     "foreignCurrencyPaid": "Fakturowanie w walucie obcej jest dostępne w planach Start i Pro.",
     "duplicateNumber": "Ten numer faktury jest już używany.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "Nie ma co zmieniać",
     "expenseNotFound": "Nie znaleziono wydatku",
     "unknownExport": "Nieznany typ eksportu",
-    "pohodaPro": "Eksport do formatu XML w Pohodzie jest częścią planu Pro.",
+    "pohodaPro": "Eksport do Pohody (XML) jest dostępny w planach Start i Pro.",
     "attachFile": "Załącz co najmniej jeden plik",
     "filesTooLarge": "Pliki zajmują łącznie ponad 4 MB – wyślij je proszę na adres support@fakturo.online",
     "fileUploadFailed": "Nie udało się przesłać pliku",
@@ -1138,7 +1156,9 @@
       "Podatek VAT podlegający zwrotowi"
     ],
     "yes": "tak",
-    "no": "nie"
+    "no": "nie",
+    "accountingPaid": "Eksport dla księgowej jest dostępny w planach Start i Pro.",
+    "accountantLinkPaid": "Link dla księgowej jest dostępny w planach Start i Pro."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "Wysyłanie e-maili jest wciąż w fazie testowej i działa tylko na adres właściciela konta. Domenę trzeba zweryfikować w Resend.",
     "sendFailed": "Wysyłanie nie powiodło się. Spróbuj jeszcze raz.",
     "duplicateNumber": "Ten numer faktury jest już używany. Spróbuj jeszcze raz.",
-    "saveFailed": "Nie udało się zapisać faktury. Spróbuj jeszcze raz."
+    "saveFailed": "Nie udało się zapisać faktury. Spróbuj jeszcze raz.",
+    "fieldRequired": "Wymagane do wystawienia faktury",
+    "itemRequired": "Dodaj co najmniej jedną pozycję z opisem i ceną.",
+    "incomplete": "Uzupełnij sprzedawcę, nabywcę i pozycję z ceną, zanim wystawisz fakturę. Do tego czasu możesz zapisać ją jako szkic."
   },
   "recurringForm": {
     "title": "Nowa faktura cykliczna",
@@ -1520,10 +1543,10 @@
     "title": "Przegląd",
     "planPro": "Pro plan · nieograniczona liczba faktur",
     "planStart": "Start plan · nieograniczona liczba faktur",
-    "planFree": "{count, plural, one {# faktura w tym miesiącu · plan Free} few {# faktury w tym miesiącu · plan Free} many {# faktur w tym miesiącu · plan Free} other {# faktur w tym miesiącu · plan Free}}",
+    "planFree": "{count} z {limit} klientów · Plan Free",
     "overdueAlert": "{count, plural, one {# faktura jest przeterminowana} few {# faktury są przeterminowane} many {# faktur jest przeterminowanych} other {# faktur jest przeterminowanych}}",
-    "show": "Zobacz →",
-    "showAll": "Zobacz wszystko →",
+    "show": "Zobacz",
+    "showAll": "Zobacz wszystko",
     "totalIncome": "Całkowity dochód",
     "paidCount": "{count, plural, one {# opłacona faktura} few {# opłacone faktury} many {# opłaconych faktur} other {# opłaconych faktur}}",
     "pending": "Oczekiwanie na płatność",
@@ -1712,7 +1735,7 @@
     "noClients": "Brak zapisanych klientów",
     "notFound": "Nie znaleziono",
     "companyId": "Numer identyfikacyjny firmy{id}",
-    "addToDirectory": "+ Dodaj klienta do swojej bazy →"
+    "addToDirectory": "+ Dodaj klienta do swojej bazy"
   },
   "notifications": {
     "title": "Powiadomienia",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Dodaj swojego pierwszego klienta",
     "edit": "Edytuj",
     "delete": "Usuń",
-    "invoices": "Faktury →",
+    "invoices": "Faktury",
     "editTitle": "Edytuj klienta",
     "name": "Imię i nazwisko / firma *",
     "namePlaceholder": "Firma Sp. z o.o.",
@@ -1869,17 +1892,17 @@
     "perMonth": "/miesiąc",
     "perYear": "{amount}/rok",
     "featuresStart": [
-      "Nieograniczona liczba faktur",
-      "Śledzenie wydatków",
-      "Przegląd przepływów pieniężnych",
-      "Faktury w walutach obcych"
+      "Nielimitowani klienci",
+      "Ewidencja wydatków",
+      "Przegląd cash flow",
+      "Faktury w walucie obcej",
+      "Eksport dla księgowej"
     ],
     "featuresPro": [
-      "Wszystko na stronie Start",
+      "Wszystko z planu Start",
       "Faktury cykliczne",
       "Automatyczne przypomnienia",
       "Wykresy finansowe",
-      "Eksport do formatu XML w Pohodzie",
       "Link do płatności online"
     ],
     "summary": "Fakturo {plan} · {period}",
@@ -1927,7 +1950,7 @@
     "planText": "Twój plan, odnowienie subskrypcji i faktury za Fakturo.",
     "proActive": "Pro plan „active” – nieograniczona liczba faktur + wszystkie funkcje",
     "startActive": "Start plan aktywny – nieograniczona liczba faktur",
-    "freeUsage": "Free plan · {used} / {limit} faktury w tym miesiącu",
+    "freeUsage": "Plan Free · {used} / {limit} klientów",
     "countryTitle": "Kraj i język",
     "countryText": "Obliczamy podatki i VAT na fakturach zgodnie z przepisami obowiązującymi w Twoim kraju. Wybór języka zmienia tekst wyświetlany w aplikacji.",
     "profilesTitle": "Profile nadawców",
@@ -1947,11 +1970,20 @@
     "exportClients": "Klienci (CSV)",
     "exportExpenses": "Wydatki (CSV)",
     "accountant": "Dokumenty dla księgowego",
-    "pohodaTitle": "Eksport do formatu XML w Pohodzie",
-    "pohodaUpsell": "Miesięczne zestawienia dla księgowego w formacie Pohoda XML — część planu Pro.",
-    "pohodaYear": "Rok eksportu",
     "cursorTitle": "Kursor",
-    "cursorText": "Jak wygląda kursor w aplikacji. Dotyczy tylko tej przeglądarki i tego urządzenia."
+    "cursorText": "Jak wygląda kursor w aplikacji. Dotyczy tylko tej przeglądarki i tego urządzenia.",
+    "exportYear": "Rok eksportu",
+    "accountingTitle": "Eksport do programów księgowych",
+    "accountingUpsell": "UBL, Xero, QuickBooks i link, przez który księgowa sama pobierze dokumenty — od planu Start.",
+    "accountingHintCz": "ISDOC otworzą Money, ABRA, Helios, Vario i Pohoda. UBL to europejski standard e-faktur.",
+    "accountingHintIntl": "UBL (Peppol) otwiera większość europejskich programów księgowych, np. Exact, Visma czy e-conomic.",
+    "accountantLinkTitle": "Link dla księgowej",
+    "accountantLinkText": "Księgowa pobierze przez niego faktury, eksporty i PDF bez logowania. Tylko do odczytu, a link możesz w każdej chwili unieważnić.",
+    "accountantLinkCreate": "Utwórz link",
+    "accountantLinkRenew": "Utwórz nowy",
+    "accountantLinkRevoke": "Unieważnij link",
+    "accountantLinkCopy": "Kopiuj",
+    "accountantLinkCopied": "Skopiowano"
   },
   "support": {
     "types": {
@@ -2158,8 +2190,22 @@
     "supplier": "Od (ciebie)",
     "customer": "Adresat faktury (klient)",
     "ctaTitle": "Chcesz zapisywać faktury i śledzić płatności?",
-    "ctaText": "Bezpłatna rejestracja · 5 faktur miesięcznie za darmo",
+    "ctaText": "Bezpłatna rejestracja · nielimitowane faktury za darmo",
     "generatingPdf": "Tworzenie pliku PDF…",
     "downloadFree": "Pobierz PDF za darmo"
+  },
+  "accountantPage": {
+    "metaTitle": "Dokumenty dla księgowej – Fakturo",
+    "title": "Dokumenty dla księgowej",
+    "subtitle": "{name} udostępnia Ci faktury z Fakturo. Ten link służy tylko do przeglądania i pobierania.",
+    "someone": "Użytkownik Fakturo",
+    "downloadsTitle": "Eksporty",
+    "year": "Rok",
+    "csvInvoices": "Faktury (CSV)",
+    "csvClients": "Klienci (CSV)",
+    "csvExpenses": "Wydatki (CSV)",
+    "invoicesTitle": "Wystawione faktury {year}",
+    "empty": "W tym roku nie ma wystawionych faktur.",
+    "footer": "Link jest tylko do odczytu. Właściciel konta może go w każdej chwili unieważnić."
   }
 }

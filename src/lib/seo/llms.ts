@@ -31,7 +31,7 @@ export function llmsSummary(): string {
     '- Doplnění odběratele z ARESu podle IČO, párování plateb z výpisu banky',
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
     '- Funguje v prohlížeči na počítači i v mobilu, jde nainstalovat jako aplikace',
-    '- Databáze v EU (Frankfurt), šifrovaný přenos, data každého uživatele oddělená',
+    '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',
     '',
     '## Ceník',
     '',

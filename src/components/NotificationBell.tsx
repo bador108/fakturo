@@ -130,7 +130,7 @@ export function NotificationBell() {
                           onClick={() => setOpen(false)}
                           className="text-xs text-brand hover:underline mt-1 inline-block"
                         >
-                          Zobrazit fakturu →
+                          Zobrazit fakturu
                         </Link>
                       )}
                     </div>

@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Bestätigen und anmelden",
     "twoFactorUnsupported": "Dieses Konto verwendet eine Art der Zwei-Faktor-Authentifizierung, die unsere Anmeldeseite noch nicht unterstützt. Bitte wende dich an den Support.",
     "signUpHeading": "Erstelle dein Konto",
-    "signUpSubtitle": "Free-Tarif · 5 Rechnungen pro Monat",
+    "signUpSubtitle": "Free-Tarif · unbegrenzt Rechnungen",
     "passwordPlaceholder": "Mindestens 8 Zeichen",
     "signUp": "Registrieren",
     "consent": "Mit der Registrierung stimmst du den <terms>AGB</terms> zu und nimmst die <privacy>Datenschutzerklärung</privacy> zur Kenntnis.",
@@ -161,19 +161,19 @@
   },
   "home": {
     "metaTitle": "Fakturo – Rechnung in 30 Sekunden | Rechnungs-App für Freelancer",
-    "metaDescription": "Erstelle eine Rechnung in 30 Sekunden, nicht in 30 Minuten. Fakturo überwacht Fälligkeiten und verschickt Zahlungserinnerungen für dich. 5 Rechnungen pro Monat kostenlos.",
+    "metaDescription": "Erstelle eine Rechnung in 30 Sekunden, nicht in 30 Minuten. Fakturo überwacht Fälligkeiten und verschickt Zahlungserinnerungen für dich. Unbegrenzt Rechnungen kostenlos.",
     "ogTitle": "Fakturo – Rechnung in 30 Sekunden",
     "heroTitleA": "Eine Rechnung in ",
     "heroTitleAccent": "30 Sekunden",
     "heroTitleB": "Nicht in 30 Minuten",
     "heroText": "Erstelle eine Rechnung in einer halben Minute. Fakturo behält Fälligkeiten im Blick und erinnert säumige Zahler von selbst. Für Freelancer und Selbstständige, die ihre Zeit nicht in Buchhaltungssoftware verbringen wollen.",
-    "heroCta": "Jetzt kostenlos ausprobieren →",
-    "toDashboard": "Zum Dashboard →",
-    "heroSecondary": "So funktioniert es →",
+    "heroCta": "Jetzt kostenlos ausprobieren",
+    "toDashboard": "Zum Dashboard",
+    "heroSecondary": "So funktioniert es",
     "heroBadges": [
-      "5 Rechnungen pro Monat kostenlos",
+      "Unbegrenzt Rechnungen kostenlos",
       "Jederzeit kündbar",
-      "Daten in der EU gespeichert"
+      "Daten jederzeit exportieren"
     ],
     "howKicker": "So funktioniert es",
     "howTitle": "Eine Rechnung in 30 Sekunden",
@@ -220,7 +220,7 @@
       },
       {
         "title": "Für deine Steuerberatung",
-        "text": "Monatsunterlagen mit einem Klick. CSV und PDF."
+        "text": "Exporte für UBL, Xero und QuickBooks und ein Link, über den deine Buchhaltung alles selbst lädt."
       },
       {
         "title": "QR-Zahlungen",
@@ -268,7 +268,7 @@
       },
       {
         "q": "Sind meine Daten sicher?",
-        "a": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail. Die Daten werden in der EU gespeichert."
+        "a": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail. Die Daten liegen in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt."
       },
       {
         "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
@@ -300,10 +300,10 @@
       }
     ],
     "accountantTitle": "Hast du eine Steuerberatung?",
-    "accountantText": "Monatsunterlagen mit einem Klick – CSV-Exporte und schlichte PDFs. Sie importiert sie, ohne etwas abtippen zu müssen.",
+    "accountantText": "Schick deiner Buchhaltung einen Link, und sie lädt alles selbst herunter – UBL, Xero, QuickBooks, CSV und PDF. Ohne Abtippen.",
     "trustA": "Keine Verpflichtung. Probiere es kostenlos aus und überzeug dich selbst, ob es zu dir passt – du musst niemandem aufs Wort glauben.",
     "trustB": "Und wenn nicht: Deine Daten gehören dir. Export als PDF und CSV jederzeit, mit einem Klick. Nichts hält dich fest.",
-    "trustEu": "Daten in der EU",
+    "trustEu": "Daten in Europa",
     "trustEncrypted": "Verschlüsselt bei Übertragung und Speicherung",
     "trustGdpr": "DSGVO",
     "trustImport": "Du wechselst von einer anderen App? Lade einen CSV-Export hoch, und deine Kunden und Rechnungen <strong>werden von selbst übernommen</strong>. Wenn etwas nicht klappt, übernehmen wir sie kostenlos für dich.",
@@ -311,8 +311,8 @@
     "pricingTitle": "Preise ohne Haken",
     "pricingText": "Starte kostenlos und zahle erst, wenn dir die App wirklich etwas bringt.",
     "ctaTitle": "Verschicke deine erste Rechnung in 30 Sekunden",
-    "ctaText": "5 Rechnungen pro Monat kostenlos. Keine Verpflichtung. Keine Überraschungen.",
-    "ctaButton": "Rechnung kostenlos erstellen →",
+    "ctaText": "Unbegrenzt Rechnungen kostenlos. Keine Verpflichtung. Keine Überraschungen.",
+    "ctaButton": "Rechnung kostenlos erstellen",
     "ldDescription": "Online-Rechnungen für Freelancer und kleine Unternehmen in Europa und den USA. Rechnung in 30 Sekunden, QR-Zahlungen, Zahlungsabgleich per Kontoauszug, automatische Zahlungserinnerungen, Ausgaben und wiederkehrende Rechnungen.",
     "ldSubCategory": "Rechnungsstellung"
   },
@@ -330,7 +330,7 @@
       },
       {
         "label": "Kostenloser Tarif",
-        "fakturo": "5 Rechnungen/Monat, 5 Kunden",
+        "fakturo": "unbegrenzt Rechnungen, 5 Kunden",
         "fakturoid": "bis zu 5 Kunden",
         "idoklad": "begrenzte Dokumente"
       },
@@ -347,8 +347,8 @@
         "idoklad": "ja"
       },
       {
-        "label": "Export nach Pohoda",
-        "fakturo": "im Pro-Tarif",
+        "label": "Export für die Buchhaltung",
+        "fakturo": "Pohoda, ISDOC, UBL ab Start",
         "fakturoid": "ja",
         "idoklad": "ja"
       },
@@ -408,21 +408,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Unverbindlich ausprobieren",
-      "description": "5 Rechnungen pro Monat und bis zu 5 Kunden. Genug für ein paar Aufträge oder um herauszufinden, ob Fakturo zu dir passt. Ohne Zeitlimit."
+      "description": "Unbegrenzt Rechnungen für bis zu 5 Kunden. Genug für ein paar feste Aufträge oder um herauszufinden, ob Fakturo zu dir passt. Ohne Zeitlimit."
     },
     "start": {
       "name": "Start",
       "subtitle": "Für aktive Freelancer",
-      "description": "Für alle, die regelmäßig Rechnungen stellen. Unbegrenzte Rechnungen und Kunden, Fremdwährungen, Angebote und Ausgaben mit Cashflow-Übersicht – du weißt immer, wo du stehst."
+      "description": "Für alle, die regelmäßig Rechnungen schreiben. Unbegrenzt Kunden, Fremdwährungen, Angebote, Ausgaben mit Cashflow-Übersicht und Exporte für die Buchhaltung – du weißt immer, wo du stehst."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Für Profis und Unternehmen",
-      "description": "Rechnungen im Autopilot-Modus. Wiederkehrende Rechnungen stellen sich selbst aus, Zahlungserinnerungen gehen von allein raus und deine Steuerberatung bekommt die Exporte – die App erledigt die Arbeit, du kümmerst dich ums Geschäft."
+      "description": "Rechnungen auf Autopilot. Wiederkehrende Rechnungen stellen sich selbst aus und Zahlungserinnerungen gehen von allein raus – die App arbeitet für dich."
     },
     "features": {
       "invoices": "Unbegrenzte Rechnungen",
-      "invoicesFree": "5 Rechnungen pro Monat",
       "clients": "Unbegrenzte Kunden",
       "clientsFree": "Bis zu 5 Kunden",
       "pdfEmailQr": "PDF, Versand per E-Mail und QR-Zahlung",
@@ -436,9 +435,9 @@
       "invoiceColor": "Eigene Rechnungsfarbe",
       "recurring": "Wiederkehrende Rechnungen",
       "reminders": "Automatische Zahlungserinnerungen",
-      "pohoda": "Pohoda-Export für die Steuerberatung",
       "logo": "Logo auf Rechnungen",
-      "templates": "Positionsvorlagen und mehrere Absenderprofile"
+      "templates": "Positionsvorlagen und mehrere Absenderprofile",
+      "accounting": "Exporte für Buchhaltungsprogramme und ein Link für deine Buchhaltung"
     }
   },
   "phoneDemo": {
@@ -679,7 +678,7 @@
     "newClient": "Neuer Kunde",
     "clientSearch": "Nach Kunde, Firmennummer, E-Mail suchen…",
     "companyId": "Firmen-Nr. {id}",
-    "clientInvoices": "Rechnungen →",
+    "clientInvoices": "Rechnungen",
     "clientNames": [
       "Café Novus GmbH",
       "Atelier Grün",
@@ -799,7 +798,7 @@
     "titleA": "Alles, was du für Rechnungen brauchst",
     "titleB": "Nichts Überflüssiges",
     "text": "Fakturo ist so gebaut, dass du eine Rechnung in 30 Sekunden erstellst – nicht in 30 Minuten.",
-    "cta": "Kostenlos ausprobieren →",
+    "cta": "Kostenlos ausprobieren",
     "groups": [
       {
         "title": "Rechnungen erstellen",
@@ -842,7 +841,7 @@
         "items": [
           "Monatliche Rechnungen als PDF",
           "CSV-Exporte von Rechnungen, Kunden und Ausgaben",
-          "Monatliche Einnahmenübersicht",
+          "Exporte für UBL, Xero und QuickBooks",
           "Mit oder ohne Umsatzsteuerpflicht",
           "Reverse Charge und Fremdwährungen"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Kostenlos starten",
-    "ctaText": "Registriere dich in einer Minute – mit 5 Rechnungen pro Monat kostenlos."
+    "ctaText": "Registriere dich in einer Minute – mit unbegrenzt Rechnungen kostenlos."
   },
   "pricingPage": {
     "metaTitle": "Preise – Fakturo",
-    "metaDescription": "Einfache Preise ohne Überraschungen. Free-Tarif (5 Rechnungen pro Monat), Start für 99 CZK im Monat, Pro für 249 CZK im Monat.",
+    "metaDescription": "Einfache Preise ohne Überraschungen. Free-Tarif (unbegrenzt Rechnungen für 5 Kunden), Start für 99 CZK im Monat, Pro für 249 CZK im Monat.",
     "kicker": "Preise",
     "titleA": "Einfache Preise",
     "titleB": "Keine Überraschungen",
@@ -889,16 +888,16 @@
       },
       {
         "q": "Was, wenn mir im Free-Tarif die Rechnungen ausgehen?",
-        "a": "Der Free-Tarif enthält 5 Rechnungen pro Monat und bis zu 5 Kunden. Das Rechnungslimit setzt sich im nächsten Monat zurück, oder du wechselst zu Start für unbegrenzte Rechnungen."
+        "a": "Der Free-Tarif enthält unbegrenzt Rechnungen für bis zu 5 Kunden. Wenn du mehr Kunden abrechnen willst, wechselst du zu Start."
       },
       {
         "q": "Sind meine Rechnungen sicher?",
-        "a": "Die Daten werden bei der Übertragung verschlüsselt (TLS), die Daten jedes Nutzers sind in der Datenbank getrennt, und die Datenbank läuft in der EU (Frankfurt)."
+        "a": "Die Daten werden bei der Übertragung verschlüsselt (TLS), die Daten jedes Nutzers sind in der Datenbank getrennt, und die Datenbank läuft in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt."
       }
     ],
     "ctaTitle": "Starte noch heute",
-    "ctaText": "5 Rechnungen pro Monat kostenlos. Jederzeit kündbar.",
-    "cta": "Kostenlos ausprobieren →"
+    "ctaText": "Unbegrenzt Rechnungen kostenlos. Jederzeit kündbar.",
+    "cta": "Kostenlos ausprobieren"
   },
   "recurringPage": {
     "metaTitle": "Wiederkehrende Rechnungen – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Eine Rechnung einmal erstellen",
     "titleB": "Jeden Monat automatisch versenden",
     "text": "Ideal für Retainer, Abos und Folgeaufträge. Richte es einmal ein und kümmere dich dann um deine Arbeit – nicht um den Papierkram.",
-    "cta": "Kostenlos ausprobieren →",
+    "cta": "Kostenlos ausprobieren",
     "whoKicker": "Für wen",
     "whoTitle": "Wer profitiert am meisten?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "Bezahlt",
     "scheduled": "Geplant",
     "ctaTitle": "Richte es noch heute ein",
-    "ctaText": "5 Rechnungen pro Monat kostenlos. Wiederkehrende Rechnungen findest du im Menü der App."
+    "ctaText": "Unbegrenzt Rechnungen kostenlos. Wiederkehrende Rechnungen findest du im Menü der App."
   },
   "aboutPage": {
     "metaTitle": "Über uns – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "Du möchtest dich melden?",
     "contactText": "Du hast eine Idee, Feedback oder möchtest mit uns zusammenarbeiten? Wir freuen uns, von dir zu hören.",
-    "contactCta": "Schreib uns →"
+    "contactCta": "Schreib uns",
+    "trustKicker": "Wer dahintersteht",
+    "trustTitle": "Wem du deine Rechnungen anvertraust",
+    "trustItems": [
+      {
+        "title": "Betreiber",
+        "text": "Fakturo wird von Jiří Zahrádka betrieben, IČO 29695759, Tschechien. Ein einzelner Entwickler baut die App – auf Nachrichten antwortet also direkt der, der sie entwickelt."
+      },
+      {
+        "title": "Wo die Daten liegen",
+        "text": "Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt. Die Übertragung ist verschlüsselt, die Daten jedes Nutzers sind getrennt."
+      },
+      {
+        "title": "Deine Daten nimmst du mit",
+        "text": "Rechnungen und Kunden lädst du in jedem Tarif als CSV herunter, jede Rechnung als PDF. Ab Start auch als UBL, Xero und QuickBooks."
+      },
+      {
+        "title": "Falls Fakturo eingestellt wird",
+        "text": "Wir sagen dir mindestens 60 Tage vorher per E-Mail Bescheid, und der Export funktioniert bis zum letzten Tag."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Kontakt – Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Schreib uns, was du möchtest…",
     "consent": "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der <link>Datenschutzerklärung</link> zu.",
     "sending": "Wird gesendet…",
-    "send": "Nachricht senden →",
+    "send": "Nachricht senden",
     "sendFailed": "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es noch einmal.",
     "sentTitle": "Nachricht gesendet",
     "sentText": "Wir antworten an <strong>{email}</strong>, sobald wir können. In der Regel innerhalb von 24 Stunden."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "Eine Rechnung konnte nicht per E-Mail gesendet werden",
     "recurringMailFailed": "Die wiederkehrende Rechnung Nr. {number} ({client}) wurde erstellt, aber der Versand per E-Mail ist fehlgeschlagen. Bitte sende sie manuell.",
     "userCreateFailed": "Dein Konto konnte nicht erstellt werden.",
-    "limitReached": "Du hast das Limit von {limit} Rechnungen pro Monat erreicht (Free-Tarif). Wechsle zu Start oder Pro.",
     "quotesPaid": "Angebote gehören zu den Tarifen Start und Pro.",
     "foreignCurrencyPaid": "Rechnungen in Fremdwährung gehören zu den Tarifen Start und Pro.",
     "duplicateNumber": "Du verwendest diese Rechnungsnummer bereits.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "Nichts zu ändern",
     "expenseNotFound": "Ausgabe nicht gefunden",
     "unknownExport": "Unbekannter Exporttyp",
-    "pohodaPro": "Der Pohoda-XML-Export gehört zum Pro-Tarif.",
+    "pohodaPro": "Der Pohoda-Export (XML) ist in den Tarifen Start und Pro enthalten.",
     "attachFile": "Füge mindestens eine Datei bei",
     "filesTooLarge": "Die Dateien sind zusammen größer als 4 MB – bitte sende sie per E-Mail an support@fakturo.online",
     "fileUploadFailed": "Die Datei konnte nicht hochgeladen werden",
@@ -1138,7 +1156,9 @@
       "Abziehbare Vorsteuer"
     ],
     "yes": "ja",
-    "no": "nein"
+    "no": "nein",
+    "accountingPaid": "Exporte für die Buchhaltung sind in den Tarifen Start und Pro enthalten.",
+    "accountantLinkPaid": "Der Link für die Buchhaltung ist in den Tarifen Start und Pro enthalten."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "Der E-Mail-Versand befindet sich noch im Testmodus und kann nur an die Adresse des Kontoinhabers gehen. Die Domain muss in Resend verifiziert werden.",
     "sendFailed": "Das Senden ist fehlgeschlagen. Bitte versuche es noch einmal.",
     "duplicateNumber": "Du verwendest diese Rechnungsnummer bereits. Bitte versuche es noch einmal.",
-    "saveFailed": "Die Rechnung konnte nicht gespeichert werden. Bitte versuche es noch einmal."
+    "saveFailed": "Die Rechnung konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
+    "fieldRequired": "Für die Ausstellung erforderlich",
+    "itemRequired": "Füge mindestens eine Position mit Beschreibung und Preis hinzu.",
+    "incomplete": "Ergänze Absender, Kunde und eine Position mit Preis, bevor du die Rechnung ausstellst. Bis dahin kannst du sie als Entwurf speichern."
   },
   "recurringForm": {
     "title": "Neue wiederkehrende Rechnung",
@@ -1520,10 +1543,10 @@
     "title": "Übersicht",
     "planPro": "Pro-Tarif · unbegrenzte Rechnungen",
     "planStart": "Start-Tarif · unbegrenzte Rechnungen",
-    "planFree": "{count, plural, one {# Rechnung} other {# Rechnungen}} in diesem Monat · Free-Tarif",
+    "planFree": "{count} von {limit} Kunden · Free-Tarif",
     "overdueAlert": "{count, plural, one {# Rechnung ist} other {# Rechnungen sind}} überfällig",
-    "show": "Ansehen →",
-    "showAll": "Alle ansehen →",
+    "show": "Ansehen",
+    "showAll": "Alle ansehen",
     "totalIncome": "Gesamteinnahmen",
     "paidCount": "{count, plural, one {# bezahlte Rechnung} other {# bezahlte Rechnungen}}",
     "pending": "Wartet auf Zahlung",
@@ -1712,7 +1735,7 @@
     "noClients": "Keine gespeicherten Kunden",
     "notFound": "Nicht gefunden",
     "companyId": "Firmen-Nr. {id}",
-    "addToDirectory": "+ Kunden zum Verzeichnis hinzufügen →"
+    "addToDirectory": "+ Kunden zum Verzeichnis hinzufügen"
   },
   "notifications": {
     "title": "Benachrichtigungen",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Ersten Kunden hinzufügen",
     "edit": "Bearbeiten",
     "delete": "Löschen",
-    "invoices": "Rechnungen →",
+    "invoices": "Rechnungen",
     "editTitle": "Kunde bearbeiten",
     "name": "Name / Firma *",
     "namePlaceholder": "Muster GmbH",
@@ -1869,17 +1892,17 @@
     "perMonth": "/Monat",
     "perYear": "{amount}/Jahr",
     "featuresStart": [
-      "Unbegrenzte Rechnungen",
+      "Unbegrenzt Kunden",
       "Ausgabenverwaltung",
       "Cashflow-Übersicht",
-      "Rechnungen in Fremdwährung"
+      "Rechnungen in Fremdwährung",
+      "Exporte für die Buchhaltung"
     ],
     "featuresPro": [
       "Alles aus Start",
       "Wiederkehrende Rechnungen",
       "Automatische Zahlungserinnerungen",
       "Finanzdiagramme",
-      "Pohoda-XML-Export",
       "Online-Zahlungslink"
     ],
     "summary": "Fakturo {plan} · {period}",
@@ -1927,7 +1950,7 @@
     "planText": "Dein Tarif, die Verlängerung des Abos und deine Rechnungen von Fakturo.",
     "proActive": "Pro-Tarif aktiv – unbegrenzte Rechnungen + alle Funktionen",
     "startActive": "Start-Tarif aktiv – unbegrenzte Rechnungen",
-    "freeUsage": "Free-Tarif · {used} / {limit} Rechnungen in diesem Monat",
+    "freeUsage": "Free-Tarif · {used} / {limit} Kunden",
     "countryTitle": "Land und Sprache",
     "countryText": "Steuern und Umsatzsteuer auf Rechnungen berechnen wir nach deinem Land. Die Sprache ändert die Texte der App.",
     "profilesTitle": "Absenderprofile",
@@ -1947,11 +1970,20 @@
     "exportClients": "Kunden (CSV)",
     "exportExpenses": "Ausgaben (CSV)",
     "accountant": "Unterlagen für deine Steuerberatung",
-    "pohodaTitle": "Pohoda-XML-Export",
-    "pohodaUpsell": "Monatsunterlagen für deine Steuerberatung im Pohoda-XML-Format – Teil des Pro-Tarifs.",
-    "pohodaYear": "Exportjahr",
     "cursorTitle": "Cursor",
-    "cursorText": "Wie der Cursor in der App aussieht. Gilt nur für diesen Browser und dieses Gerät."
+    "cursorText": "Wie der Cursor in der App aussieht. Gilt nur für diesen Browser und dieses Gerät.",
+    "exportYear": "Exportjahr",
+    "accountingTitle": "Exporte für Buchhaltungsprogramme",
+    "accountingUpsell": "UBL, Xero, QuickBooks und ein Link, über den deine Buchhaltung alles selbst lädt – ab dem Tarif Start.",
+    "accountingHintCz": "ISDOC öffnen Money, ABRA, Helios, Vario und Pohoda. UBL ist der europäische Standard für E-Rechnungen.",
+    "accountingHintIntl": "UBL (Peppol) öffnen die meisten europäischen Buchhaltungsprogramme, etwa Exact, Visma oder e-conomic.",
+    "accountantLinkTitle": "Link für die Buchhaltung",
+    "accountantLinkText": "Darüber lädt deine Buchhaltung Rechnungen, Exporte und PDFs ohne Anmeldung. Nur Lesezugriff – du kannst den Link jederzeit widerrufen.",
+    "accountantLinkCreate": "Link erstellen",
+    "accountantLinkRenew": "Neuen erstellen",
+    "accountantLinkRevoke": "Link widerrufen",
+    "accountantLinkCopy": "Kopieren",
+    "accountantLinkCopied": "Kopiert"
   },
   "support": {
     "types": {
@@ -2010,7 +2042,7 @@
     "supplier": "Von (du)",
     "customer": "An (Kunde)",
     "ctaTitle": "Du möchtest Rechnungen speichern und Zahlungen verfolgen?",
-    "ctaText": "Kostenlos registrieren · 5 Rechnungen pro Monat ohne Kosten",
+    "ctaText": "Kostenlos registrieren · unbegrenzt Rechnungen ohne Kosten",
     "generatingPdf": "PDF wird erstellt…",
     "downloadFree": "PDF kostenlos herunterladen"
   },
@@ -2161,5 +2193,19 @@
     "fromEmail": "Aus E-Mail · bestätigen",
     "showReceipt": "Beleg ansehen",
     "delete": "Ausgabe löschen"
+  },
+  "accountantPage": {
+    "metaTitle": "Unterlagen für die Buchhaltung – Fakturo",
+    "title": "Unterlagen für die Buchhaltung",
+    "subtitle": "{name} teilt die Rechnungen aus Fakturo mit Ihnen. Der Link dient nur zum Ansehen und Herunterladen.",
+    "someone": "Ein Fakturo-Nutzer",
+    "downloadsTitle": "Exporte",
+    "year": "Jahr",
+    "csvInvoices": "Rechnungen (CSV)",
+    "csvClients": "Kunden (CSV)",
+    "csvExpenses": "Ausgaben (CSV)",
+    "invoicesTitle": "Ausgestellte Rechnungen {year}",
+    "empty": "In diesem Jahr gibt es keine ausgestellten Rechnungen.",
+    "footer": "Der Link ist schreibgeschützt. Der Kontoinhaber kann ihn jederzeit widerrufen."
   }
 }

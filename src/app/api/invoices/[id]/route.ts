@@ -2,10 +2,11 @@ import { auth } from '@clerk/nextjs/server';
 import { NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase';
 import { getEffectivePlan } from '@/lib/stripe';
-import { isPaid } from '@/lib/plan';
+import { isPaid, getUserPlan, freeClientLimitHit, FREE_CLIENT_LIMIT } from '@/lib/plan';
 import { generateInvoiceNumber } from '@/lib/utils';
 import { getUserRegion } from '@/lib/userCountry';
 import { apiT } from '@/lib/apiLocale';
+import { parseInvoiceBody } from '@/lib/invoiceValidation';
 import type { InvoiceItemDraft } from '@/types';
 
 // GET /api/invoices/[id] - Načtení detailu faktury
@@ -46,8 +47,12 @@ export async function PUT(
 
   try {
     const t = await apiT(req);
-    const body = await req.json();
-    const { items, ...invoiceData } = body;
+    // Stejná kontrola jako při vytvoření — vystavená faktura musí být úplná
+    const parsed = parseInvoiceBody(await req.json().catch(() => null));
+    if ('error' in parsed) {
+      return NextResponse.json({ error: t(parsed.error), code: 'INVALID', fields: parsed.fields }, { status: 400 });
+    }
+    const { items, ...invoiceData } = parsed.data;
     // Jazyk dokladu jen když je vybraný (sloupec přidává migrace 13)
     if (!invoiceData.language) delete invoiceData.language;
 
@@ -64,6 +69,11 @@ export async function PUT(
 
     if (!existing) {
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
+    }
+
+    // Free: změnou odběratele se nesmí obejít limit klientů
+    if (!isPaid(await getUserPlan(userId)) && await freeClientLimitHit(userId, invoiceData as { client_name?: string; client_ico?: string }, params.id)) {
+      return NextResponse.json({ error: t('clientLimit', { limit: FREE_CLIENT_LIMIT }), code: 'START_REQUIRED' }, { status: 403 });
     }
 
     // Cizí měna = jiná než domácí měna země uživatele. Měnu, kterou faktura už má, jde upravit vždy
@@ -148,6 +158,30 @@ export async function PUT(
     const message = err instanceof Error ? err.message : 'Server error';
     return NextResponse.json({ error: message }, { status: 500 });
   }
+}
+
+// PATCH /api/invoices/[id] - Převod cenové nabídky na fakturu (vznikne koncept, vystavuje se přes PUT s kontrolou úplnosti)
+export async function PATCH(
+  _req: Request,
+  { params }: { params: { id: string } }
+) {
+  const { userId } = await auth();
+  if (!userId) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const db = createServiceClient();
+  const { data, error } = await db
+    .from('invoices')
+    .update({ invoice_type: 'faktura', status: 'draft', updated_at: new Date().toISOString() })
+    .eq('id', params.id)
+    .eq('user_id', userId)
+    .eq('invoice_type', 'nabidka')
+    .select('id');
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (!data?.length) return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
+  return NextResponse.json({ success: true, id: params.id });
 }
 
 // DELETE /api/invoices/[id] - Smazání faktury

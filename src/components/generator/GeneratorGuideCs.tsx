@@ -4,7 +4,7 @@ import { JsonLd, faqPage } from '@/components/seo/JsonLd'
 // Návod a časté otázky pod generátorem (jen česky) — stránka se samotným formulářem je pro vyhledávače „prázdná“
 // a lidé hledají „faktura online“, „pro neplátce DPH“ nebo „zálohová faktura online“.
 const FAQ: [string, string][] = [
-  ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — 5 faktur měsíčně je zdarma.'],
+  ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — ve Free plánu vystavíš neomezeně faktur pro až 5 klientů.'],
   ['Ukládáte údaje, které do generátoru vyplním?', 'Ne. Údaje se použijí jen k vytvoření PDF a nikam se neukládají. Po zavření stránky zmizí.'],
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
   ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],

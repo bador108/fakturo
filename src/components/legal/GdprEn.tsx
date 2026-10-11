@@ -53,7 +53,7 @@ export function GdprEn() {
         <p>We share your data only with trusted processors, and only to the extent necessary:</p>
         <LegalList items={[
           'Clerk Inc. — user authentication (USA, EU standard contractual clauses)',
-          'Supabase Inc. — database and storage (EU region — Frankfurt)',
+          'Supabase Inc. — database and storage (London, United Kingdom — covered by an EU adequacy decision)',
           'Stripe Inc. — payment processing (USA, EU standard contractual clauses)',
           'Vercel Inc. — web application hosting (USA, EU standard contractual clauses)',
           'Resend Inc. — sending emails and receiving receipts sent by email (USA, EU standard contractual clauses)',

@@ -75,7 +75,7 @@ export const fakturaNeplatceDph: Post = {
     {
       t: 'tip',
       title: 'Plátce i neplátce ve Fakturu',
-      text: 'U každé faktury si přepneš, jestli jsi plátce DPH, a doklad se podle toho vystaví. Začít můžeš [zdarma](/sign-up), pět faktur měsíčně je v ceně.',
+      text: 'U každé faktury si přepneš, jestli jsi plátce DPH, a doklad se podle toho vystaví. Začít můžeš [zdarma](/sign-up), neomezeně faktur je v ceně.',
     },
   ],
 }

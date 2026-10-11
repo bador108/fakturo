@@ -1,14 +1,14 @@
 // Jediný zdroj pravdy o plánech: ceník na webu, llms.txt i strukturovaná data pro vyhledávače.
-// Musí sedět s tím, co appka opravdu hlídá v kódu (FREE_TIER_LIMIT, FREE_CLIENT_LIMIT, isPaid / isPro).
+// Musí sedět s tím, co appka opravdu hlídá v kódu (FREE_CLIENT_LIMIT, isPaid / isPro).
 
 export type Tier = 'free' | 'start' | 'pro'
 export const RANK: Record<Tier, number> = { free: 0, start: 1, pro: 2 }
 
 // key = klíč překladu v plans.features (u Free varianty s omezením plans.features.<key>Free).
-// czOnly = funkce, která dává smysl jen pro české podnikatele (ARES, Pohoda) — v jiných jazycích se nenabízí.
+// czOnly = funkce, která dává smysl jen pro české podnikatele (ARES) — v jiných jazycích se nenabízí.
 // text/free zůstávají česky pro llms.txt a strukturovaná data české verze.
 export const FEATURES: { key: string; text: string; free?: string; from: Tier; czOnly?: boolean }[] = [
-  { key: 'invoices', text: 'Neomezené faktury', free: '5 faktur měsíčně', from: 'free' },
+  { key: 'invoices', text: 'Neomezené faktury', from: 'free' },
   { key: 'clients', text: 'Neomezení klienti', free: 'Až 5 klientů', from: 'free' },
   { key: 'pdfEmailQr', text: 'PDF, odeslání e-mailem a QR platba', from: 'free' },
   { key: 'clientLink', text: 'Odkaz na fakturu pro klienta', from: 'free' },
@@ -21,7 +21,7 @@ export const FEATURES: { key: string; text: string; free?: string; from: Tier; c
   { key: 'invoiceColor', text: 'Vlastní barva faktury', from: 'start' },
   { key: 'recurring', text: 'Pravidelné faktury', from: 'pro' },
   { key: 'reminders', text: 'Automatické upomínky klientům', from: 'pro' },
-  { key: 'pohoda', text: 'Export do Pohody pro účetní', from: 'pro', czOnly: true },
+  { key: 'accounting', text: 'Exporty do účetních programů a odkaz pro účetní', from: 'start' },
   { key: 'logo', text: 'Logo na faktuře', from: 'pro' },
   { key: 'templates', text: 'Šablony položek a víc profilů dodavatele', from: 'pro' },
 ]

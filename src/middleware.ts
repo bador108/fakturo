@@ -23,6 +23,10 @@ const isPublicApi = createRouteMatcher([
   '/api/ares(.*)',
   '/api/pdf/generate(.*)',
   '/api/cnb-rates(.*)',
+  // exporty stahuje i účetní přes odkaz (?ucetni=token) — přihlášení / token si ověřují samy
+  '/api/export/csv(.*)',
+  '/api/export/pohoda(.*)',
+  '/api/export/accounting(.*)',
 ])
 
 function localeOf(pathname: string): string | null {

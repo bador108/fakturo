@@ -370,7 +370,7 @@ function UseCases() {
           <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.6, maxWidth: 480 }}>{t('accountantText')}</p>
         </div>
         <Link href="/funkce" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: C.primaryDark, fontSize: 14, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-          {t('learnMore')} <span>→</span>
+          {t('learnMore')}
         </Link>
       </div>
     </section>
@@ -507,7 +507,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
                 {t('howText')}
               </p>
               <Link href="/generator" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
-                {t('learnMore')} <span style={{ color: C.primary }}>→</span>
+                {t('learnMore')}
               </Link>
             </div>
           </div>

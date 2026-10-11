@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Controleer en log in",
     "twoFactorUnsupported": "Dit account maakt gebruik van een vorm van tweestapsverificatie die onze inlogpagina nog niet ondersteunt. Neem contact op met de klantenservice.",
     "signUpHeading": "Maak je account aan",
-    "signUpSubtitle": "Free abonnement · 5 facturen per maand",
+    "signUpSubtitle": "Free-abonnement · onbeperkt facturen",
     "passwordPlaceholder": "Minimaal 8 tekens",
     "signUp": "Aanmelden",
     "consent": "Door je aan te melden ga je akkoord met de <terms>gebruiksvoorwaarden</terms> en verklaar je het <privacy>privacybeleid</privacy> te hebben gelezen en ermee akkoord te gaan.",
@@ -173,7 +173,7 @@
       },
       {
         "label": "Free plan",
-        "fakturo": "5 facturen per maand, 5 klanten",
+        "fakturo": "onbeperkt facturen, 5 klanten",
         "fakturoid": "tot 5 klanten",
         "idoklad": "beperkt aantal documenten"
       },
@@ -190,8 +190,8 @@
         "idoklad": "ja"
       },
       {
-        "label": "Exporteren naar Pohoda",
-        "fakturo": "in het ’Pro’-abonnement",
+        "label": "Export voor de boekhouding",
+        "fakturo": "Pohoda, ISDOC, UBL vanaf Start",
         "fakturoid": "ja",
         "idoklad": "ja"
       },
@@ -251,21 +251,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Probeer het vrijblijvend uit",
-      "description": "5 facturen per maand en maximaal 5 klanten. Genoeg voor een paar klussen of om te kijken of Fakturo iets voor jou is. Geen tijdslimiet."
+      "description": "Onbeperkt facturen voor maximaal 5 klanten. Genoeg voor een paar vaste opdrachten of om te ontdekken of Fakturo bij je past. Zonder tijdslimiet."
     },
     "start": {
       "name": "Start",
       "subtitle": "Voor actieve freelancers",
-      "description": "Voor iedereen die regelmatig facturen verstuurt. Onbeperkt aantal facturen en klanten, vreemde valuta, offertes en onkosten met een overzicht van je cashflow — je weet altijd precies waar je aan toe bent."
+      "description": "Voor iedereen die regelmatig factureert. Onbeperkt klanten, vreemde valuta, offertes, uitgaven met cashflowoverzicht en exports voor de boekhouding — je weet altijd waar je staat."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Voor professionals en bedrijven",
-      "description": "Factureren op de automatische piloot. Terugkerende facturen worden automatisch aangemaakt, betalingsherinneringen worden vanzelf verstuurd en je boekhouder krijgt de exportbestanden – de app doet het werk, jij doet de facturering."
+      "description": "Facturatie op de automatische piloot. Terugkerende facturen maken zichzelf aan en betalingsherinneringen gaan vanzelf de deur uit — de app werkt voor jou."
     },
     "features": {
       "invoices": "Onbeperkt aantal facturen",
-      "invoicesFree": "5 facturen per maand",
       "clients": "Onbeperkt aantal klanten",
       "clientsFree": "Maximaal 5 klanten",
       "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
@@ -279,26 +278,26 @@
       "invoiceColor": "Aangepaste factuurkleur",
       "recurring": "Terugkerende facturen",
       "reminders": "Automatische betalingsherinneringen",
-      "pohoda": "Pohoda-export voor accountants",
       "logo": "Logo op facturen",
-      "templates": "Sjablonen voor facturen en meerdere afzenderprofielen"
+      "templates": "Sjablonen voor facturen en meerdere afzenderprofielen",
+      "accounting": "Exports voor boekhoudsoftware en een link voor je boekhouder"
     }
   },
   "home": {
     "metaTitle": "Fakturo – een factuur in 30 seconden | factureren voor freelancers",
-    "metaDescription": "Maak een factuur in 30 seconden, in plaats van 30 minuten. Fakturo houdt de vervaldata bij en verstuurt betalingsherinneringen voor je. 5 facturen per maand gratis.",
+    "metaDescription": "Maak een factuur in 30 seconden, in plaats van 30 minuten. Fakturo houdt de vervaldata bij en verstuurt betalingsherinneringen voor je. Onbeperkt facturen gratis.",
     "ogTitle": "Fakturo – een factuur in 30 seconden",
     "heroTitleA": "Een factuur in ",
     "heroTitleAccent": "30 seconden",
     "heroTitleB": "Niet in 30 minuten",
     "heroText": "Maak binnen een halve minuut een factuur aan. Fakturo houdt zelf de vervaldata bij en gaat achter achterstallige betalingen aan. Voor freelancers en zelfstandigen die liever niet in boekhoudsoftware willen leven.",
-    "heroCta": "Probeer het nu gratis uit →",
-    "toDashboard": "Ga naar het dashboard →",
-    "heroSecondary": "Bekijk hoe het werkt →",
+    "heroCta": "Probeer het nu gratis uit",
+    "toDashboard": "Ga naar het dashboard",
+    "heroSecondary": "Bekijk hoe het werkt",
     "heroBadges": [
-      "5 facturen per maand gratis",
+      "Onbeperkt facturen gratis",
       "Op elk moment annuleren",
-      "Gegevens worden opgeslagen in de EU"
+      "Je gegevens altijd exporteren"
     ],
     "howKicker": "Hoe het werkt",
     "howTitle": "Een factuur in 30 seconden",
@@ -345,7 +344,7 @@
       },
       {
         "title": "Voor je accountant",
-        "text": "Maandelijkse overzichten met één klik. CSV en PDF."
+        "text": "Exports voor UBL, Xero en QuickBooks en een link waarmee je boekhouder alles zelf downloadt."
       },
       {
         "title": "QR-betalingen",
@@ -393,7 +392,7 @@
       },
       {
         "q": "Zijn mijn gegevens veilig?",
-        "a": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail. Gegevens worden opgeslagen in de EU."
+        "a": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail. Gegevens worden opgeslagen in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt."
       },
       {
         "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
@@ -425,10 +424,10 @@
       }
     ],
     "accountantTitle": "Heb je een boekhouder?",
-    "accountantText": "Maandelijkse gegevens met één klik — CSV-exporten en eenvoudige PDF’s. Je kunt ze importeren zonder iets opnieuw te hoeven typen.",
+    "accountantText": "Stuur je boekhouder een link en die downloadt alles zelf: UBL, Xero, QuickBooks, CSV en PDF. Zonder overtypen.",
     "trustA": "Geen verplichtingen. Probeer het gratis uit en kijk zelf of het bij je past — je hoeft niemand op zijn woord te geloven.",
     "trustB": "En als dat niet lukt: je gegevens zijn van jou. Exporteer ze op elk moment naar PDF en CSV, met één klik. Niets houdt je tegen.",
-    "trustEu": "Gegevens in de EU",
+    "trustEu": "Gegevens in Europa",
     "trustEncrypted": "Versleuteld tijdens verzending en opslag",
     "trustGdpr": "AVG",
     "trustImport": "Stap je over van een andere app? Upload een CSV-bestand en je klanten en facturen <strong>worden automatisch overgezet</strong>. Als er iets niet lukt, zetten we het gratis voor je over.",
@@ -436,8 +435,8 @@
     "pricingTitle": "Prijzen zonder addertjes onder het gras",
     "pricingText": "Begin gratis, betaal pas als de app echt zijn geld waard is.",
     "ctaTitle": "Stuur je eerste factuur binnen 30 seconden",
-    "ctaText": "5 facturen per maand gratis. Geen verplichtingen. Geen verrassingen.",
-    "ctaButton": "Maak gratis een factuur →",
+    "ctaText": "Onbeperkt facturen gratis. Geen verplichtingen. Geen verrassingen.",
+    "ctaButton": "Maak gratis een factuur",
     "ldDescription": "Online factureren voor freelancers en kleine bedrijven in heel Europa en de VS. Een factuur in 30 seconden, betalen via QR-code, koppelen van betalingen aan bankafschriften, automatische herinneringen, onkosten en terugkerende facturen.",
     "ldSubCategory": "Factureren"
   },
@@ -620,7 +619,7 @@
     "newClient": "Nieuwe klant",
     "clientSearch": "Zoeken op klant, bedrijfsnummer, e-mail…",
     "companyId": "Bedrijfsnummer{id}",
-    "clientInvoices": "Facturen →",
+    "clientInvoices": "Facturen",
     "clientNames": [
       "Café Novus LLC",
       "Green Atelier",
@@ -799,7 +798,7 @@
     "titleA": "Alles wat je nodig hebt om facturen te maken",
     "titleB": "Niets extra’s",
     "text": "Fakturo is zo ontworpen dat je binnen 30 seconden een factuur kunt maken — in plaats van 30 minuten.",
-    "cta": "Probeer het gratis →",
+    "cta": "Probeer het gratis",
     "groups": [
       {
         "title": "Facturen aanmaken",
@@ -842,7 +841,7 @@
         "items": [
           "Maandelijkse facturen als PDF",
           "CSV-exporten van facturen, klanten en onkosten",
-          "Maandelijks inkomensoverzicht",
+          "Exports voor UBL, Xero en QuickBooks",
           "Btw-geregistreerd of niet",
           "Verleggingsregeling en vreemde valuta"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Probeer het gratis",
-    "ctaText": "Meld je binnen een minuut aan, met 5 gratis facturen per maand."
+    "ctaText": "Meld je binnen een minuut aan, met onbeperkt gratis facturen."
   },
   "pricingPage": {
     "metaTitle": "Prijzen – Fakturo",
-    "metaDescription": "Eenvoudige prijzen zonder verrassingen. Het Free-abonnement (5 facturen per maand), Start voor ‘CZK 99’ per maand, Pro voor ‘CZK 249’ per maand.",
+    "metaDescription": "Eenvoudige prijzen zonder verrassingen. Het Free-abonnement (onbeperkt facturen voor 5 klanten), Start voor CZK 99 per maand, Pro voor CZK 249 per maand.",
     "kicker": "Prijzen",
     "titleA": "Eenvoudige prijsstelling",
     "titleB": "Geen verrassingen",
@@ -889,16 +888,16 @@
       },
       {
         "q": "Wat als mijn facturen op Free opraken?",
-        "a": "Het Free-abonnement omvat 5 facturen per maand en maximaal 5 klanten. Het factuurlimiet wordt de volgende maand weer op nul gezet, of je kunt overstappen naar Start voor een onbeperkt aantal facturen."
+        "a": "Het Free-abonnement omvat onbeperkt facturen voor maximaal 5 klanten. Wil je meer klanten factureren, dan stap je over naar Start."
       },
       {
         "q": "Zijn mijn facturen veilig?",
-        "a": "Gegevens worden tijdens de overdracht versleuteld (TLS), de gegevens van elke gebruiker worden apart bewaard in de database en de database staat in de EU (Frankfurt)."
+        "a": "Gegevens worden tijdens de overdracht versleuteld (TLS), de gegevens van elke gebruiker worden apart bewaard in de database en de database staat in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt."
       }
     ],
     "ctaTitle": "Begin vandaag nog",
-    "ctaText": "5 facturen per maand gratis. Je kunt op elk moment opzeggen.",
-    "cta": "Probeer het gratis →"
+    "ctaText": "Onbeperkt facturen gratis. Je kunt op elk moment opzeggen.",
+    "cta": "Probeer het gratis"
   },
   "recurringPage": {
     "metaTitle": "Terugkerende facturen – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Maak één keer een factuur aan",
     "titleB": "Stuur het elke maand automatisch",
     "text": "Ideaal voor vaste opdrachten, abonnementen en terugkerend werk. Stel het een keer in, en houd je daarna bezig met je werk — niet met het papierwerk.",
-    "cta": "Probeer het gratis →",
+    "cta": "Probeer het gratis",
     "whoKicker": "Voor wie is het bedoeld?",
     "whoTitle": "Voor wie is dit het meest geschikt?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "Betaald",
     "scheduled": "Gepland",
     "ctaTitle": "Stel het vandaag nog in",
-    "ctaText": "5 facturen per maand gratis. Je vindt terugkerende facturen in het app-menu."
+    "ctaText": "Onbeperkt facturen gratis. Je vindt terugkerende facturen in het app-menu."
   },
   "aboutPage": {
     "metaTitle": "Over – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "Wil je contact opnemen?",
     "contactText": "Heb je een idee, feedback of wil je met ons samenwerken? We horen graag van je.",
-    "contactCta": "Schrijf ons →"
+    "contactCta": "Schrijf ons",
+    "trustKicker": "Wie erachter zit",
+    "trustTitle": "Aan wie je je facturen toevertrouwt",
+    "trustItems": [
+      {
+        "title": "Exploitant",
+        "text": "Fakturo wordt geëxploiteerd door Jiří Zahrádka, IČO 29695759, Tsjechië. Eén ontwikkelaar bouwt de app, dus op je bericht antwoordt degene die hem bouwt."
+      },
+      {
+        "title": "Waar je gegevens staan",
+        "text": "De database draait bij Supabase in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt. Verkeer is versleuteld en de gegevens van elke gebruiker zijn gescheiden."
+      },
+      {
+        "title": "Je gegevens neem je mee",
+        "text": "Facturen en klanten download je in elk abonnement als CSV, elke factuur als pdf. Vanaf Start ook als UBL, Xero en QuickBooks."
+      },
+      {
+        "title": "Als Fakturo ooit stopt",
+        "text": "Je krijgt minstens 60 dagen van tevoren een e-mail en exporteren blijft werken tot de laatste dag."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Contact – Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Schrijf ons maar wat je wilt…",
     "consent": "Ik ga akkoord met de verwerking van mijn persoonsgegevens volgens het <link>privacybeleid</link>.",
     "sending": "Bezig met verzenden…",
-    "send": "Bericht versturen →",
+    "send": "Bericht versturen",
     "sendFailed": "Je bericht kon niet worden verzonden. Probeer het nog eens.",
     "sentTitle": "Bericht verzonden",
     "sentText": "We reageren zo snel mogelijk op <strong>{email}</strong>. Meestal binnen 24 uur."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "Een factuur kon niet via e-mail worden verstuurd",
     "recurringMailFailed": "Er is een terugkerend factuurnummer {number} ({client}) aangemaakt, maar het versturen via e-mail is mislukt. Stuur het alsjeblieft handmatig.",
     "userCreateFailed": "Je account kon niet worden aangemaakt.",
-    "limitReached": "Je hebt de limiet van {limit} facturen per maand bereikt (het Free-abonnement). Upgrade naar Start of Pro.",
     "quotesPaid": "Offertes zitten in de abonnementen Start en Pro.",
     "foreignCurrencyPaid": "Factureren in een vreemde valuta is inbegrepen bij de abonnementen Start en Pro.",
     "duplicateNumber": "Dit factuurnummer gebruik je al.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "Niets te veranderen",
     "expenseNotFound": "Uitgave niet gevonden",
     "unknownExport": "Onbekend exporttype",
-    "pohodaPro": "De XML-export van Pohoda maakt deel uit van het Pro-abonnement.",
+    "pohodaPro": "De Pohoda-export (XML) zit in de abonnementen Start en Pro.",
     "attachFile": "Voeg minstens één bestand toe",
     "filesTooLarge": "De bestanden zijn samen meer dan 4 MB groot — stuur ze alsjeblieft per e-mail naar support@fakturo.online",
     "fileUploadFailed": "Het bestand kon niet worden geüpload",
@@ -1138,7 +1156,9 @@
       "Terugvorderbare btw"
     ],
     "yes": "ja",
-    "no": "nee"
+    "no": "nee",
+    "accountingPaid": "Exports voor de boekhouding zitten in de abonnementen Start en Pro.",
+    "accountantLinkPaid": "De link voor je boekhouder zit in de abonnementen Start en Pro."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "Het versturen van e-mails zit nog in de testfase en kan alleen naar het adres van de accounteigenaar. Het domein moet worden geverifieerd in Resend.",
     "sendFailed": "Het verzenden is mislukt. Probeer het nog eens.",
     "duplicateNumber": "Dit factuurnummer wordt al gebruikt. Probeer het nog eens.",
-    "saveFailed": "De factuur kon niet worden opgeslagen. Probeer het nog eens."
+    "saveFailed": "De factuur kon niet worden opgeslagen. Probeer het nog eens.",
+    "fieldRequired": "Verplicht om de factuur te versturen",
+    "itemRequired": "Voeg minstens één regel met omschrijving en prijs toe.",
+    "incomplete": "Vul de afzender, de klant en een regel met prijs in voordat je de factuur verstuurt. Tot die tijd kun je hem als concept opslaan."
   },
   "recurringForm": {
     "title": "Nieuwe terugkerende factuur",
@@ -1520,10 +1543,10 @@
     "title": "Overzicht",
     "planPro": "Pro abonnement · onbeperkt aantal facturen",
     "planStart": "Start abonnement · onbeperkt aantal facturen",
-    "planFree": "{count, plural, one {# factuur deze maand · Free-abonnement} other {# facturen deze maand · Free-abonnement}}",
+    "planFree": "{count} van {limit} klanten · Free-abonnement",
     "overdueAlert": "{count, plural, one {# factuur is achterstallig} other {Er zijn # achterstallige facturen}}",
-    "show": "Bekijken →",
-    "showAll": "Alles bekijken →",
+    "show": "Bekijken",
+    "showAll": "Alles bekijken",
     "totalIncome": "Totaal inkomen",
     "paidCount": "{count, plural, one {# betaalde factuur} other {# betaalde facturen}}",
     "pending": "In afwachting van betaling",
@@ -1712,7 +1735,7 @@
     "noClients": "Geen opgeslagen klanten",
     "notFound": "Niet gevonden",
     "companyId": "Bedrijfs-ID{id}",
-    "addToDirectory": "+ Voeg een klant toe aan je klantenbestand →"
+    "addToDirectory": "+ Voeg een klant toe aan je klantenbestand"
   },
   "notifications": {
     "title": "Meldingen",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Voeg je eerste klant toe",
     "edit": "Bewerken",
     "delete": "Verwijderen",
-    "invoices": "Facturen →",
+    "invoices": "Facturen",
     "editTitle": "Klant bewerken",
     "name": "Naam / bedrijf *",
     "namePlaceholder": "Company Ltd",
@@ -1869,18 +1892,18 @@
     "perMonth": "/maand",
     "perYear": "{amount}/jaar",
     "featuresStart": [
-      "Onbeperkt aantal facturen",
+      "Onbeperkt klanten",
       "Uitgaven bijhouden",
-      "Overzicht van de cashflow",
-      "Facturen in vreemde valuta"
+      "Cashflowoverzicht",
+      "Facturen in vreemde valuta",
+      "Exports voor de boekhouding"
     ],
     "featuresPro": [
-      "Alles staat op Start",
+      "Alles uit Start",
       "Terugkerende facturen",
       "Automatische herinneringen",
       "Financiële grafieken",
-      "Pohoda XML-export",
-      "Link voor online betalen"
+      "Online betaallink"
     ],
     "summary": "Fakturo {plan} · {period}",
     "periodAnnual": "jaarlijks",
@@ -1927,7 +1950,7 @@
     "planText": "Je abonnement, abonnementsverlenging en facturen voor Fakturo.",
     "proActive": "Pro plan active – onbeperkt facturen + alle functies",
     "startActive": "Start plan active – onbeperkt aantal facturen",
-    "freeUsage": "Free plan · {used} / {limit} facturen deze maand",
+    "freeUsage": "Free-abonnement · {used} / {limit} klanten",
     "countryTitle": "Land en taal",
     "countryText": "We berekenen belastingen en btw op facturen op basis van je land. De taal bepaalt de tekst in de app.",
     "profilesTitle": "Profielen van afzenders",
@@ -1947,11 +1970,20 @@
     "exportClients": "Klanten (CSV)",
     "exportExpenses": "Onkosten (CSV)",
     "accountant": "Gegevens voor je boekhouder",
-    "pohodaTitle": "Pohoda XML-export",
-    "pohodaUpsell": "Maandelijkse gegevens voor je boekhouder in Pohoda XML — onderdeel van het Pro-abonnement.",
-    "pohodaYear": "Exportjaar",
     "cursorTitle": "Cursor",
-    "cursorText": "Zo ziet de cursor eruit in de app. Dit geldt alleen voor deze browser en dit apparaat."
+    "cursorText": "Zo ziet de cursor eruit in de app. Dit geldt alleen voor deze browser en dit apparaat.",
+    "exportYear": "Exportjaar",
+    "accountingTitle": "Exports voor boekhoudsoftware",
+    "accountingUpsell": "UBL, Xero, QuickBooks en een link waarmee je boekhouder alles zelf downloadt — vanaf het Start-abonnement.",
+    "accountingHintCz": "ISDOC opent in Money, ABRA, Helios, Vario en Pohoda. UBL is de Europese standaard voor e-facturen.",
+    "accountingHintIntl": "UBL (Peppol) opent in de meeste Europese boekhoudsoftware, zoals Exact, Visma of e-conomic.",
+    "accountantLinkTitle": "Link voor je boekhouder",
+    "accountantLinkText": "Je boekhouder downloadt via deze link facturen, exports en pdf’s zonder in te loggen. Alleen lezen, en je kunt hem altijd intrekken.",
+    "accountantLinkCreate": "Link maken",
+    "accountantLinkRenew": "Nieuwe maken",
+    "accountantLinkRevoke": "Link intrekken",
+    "accountantLinkCopy": "Kopiëren",
+    "accountantLinkCopied": "Gekopieerd"
   },
   "support": {
     "types": {
@@ -2158,8 +2190,22 @@
     "supplier": "Van (jij)",
     "customer": "Factureren aan (klant)",
     "ctaTitle": "Wil je facturen opslaan en betalingen bijhouden?",
-    "ctaText": "Gratis aanmelden · 5 facturen per maand helemaal gratis",
+    "ctaText": "Gratis aanmelden · onbeperkt facturen zonder kosten",
     "generatingPdf": "PDF wordt gegenereerd…",
     "downloadFree": "Download de PDF gratis"
+  },
+  "accountantPage": {
+    "metaTitle": "Stukken voor de boekhouder – Fakturo",
+    "title": "Stukken voor de boekhouder",
+    "subtitle": "{name} deelt de facturen uit Fakturo met je. Deze link is alleen om te bekijken en te downloaden.",
+    "someone": "Een Fakturo-gebruiker",
+    "downloadsTitle": "Exports",
+    "year": "Jaar",
+    "csvInvoices": "Facturen (CSV)",
+    "csvClients": "Klanten (CSV)",
+    "csvExpenses": "Uitgaven (CSV)",
+    "invoicesTitle": "Verstuurde facturen {year}",
+    "empty": "Er zijn dit jaar geen verstuurde facturen.",
+    "footer": "Deze link is alleen-lezen. De accounthouder kan hem op elk moment intrekken."
   }
 }

@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Overiť a prihlásiť sa",
     "twoFactorUnsupported": "Tento účet používa typ dvojstupňového overovania, ktorý naša prihlasovacia stránka zatiaľ nepodporuje. Prosím, kontaktujte podporu.",
     "signUpHeading": "Vytvorte si účet",
-    "signUpSubtitle": "Free balík · 5 faktúr mesačne",
+    "signUpSubtitle": "Free balík · neobmedzený počet faktúr",
     "passwordPlaceholder": "Minimálne 8 znakov",
     "signUp": "Zaregistrovať sa",
     "consent": "Registráciou súhlasíte s <terms>podmienkami používania</terms> a beriete na vedomie <privacy>zásady</privacy> <privacy>ochrany osobných údajov</privacy>.",
@@ -173,7 +173,7 @@
       },
       {
         "label": "Free plán",
-        "fakturo": "5 faktúr mesačne, 5 klientov",
+        "fakturo": "neobmedzene faktúr, 5 klientov",
         "fakturoid": "až 5 klientov",
         "idoklad": "obmedzený počet dokumentov"
       },
@@ -190,8 +190,8 @@
         "idoklad": "áno"
       },
       {
-        "label": "Export do Pohody",
-        "fakturo": "v rámci plánu „Pro“",
+        "label": "Export pre účtovníka",
+        "fakturo": "Pohoda, ISDOC, UBL od balíka „Start“",
         "fakturoid": "áno",
         "idoklad": "áno"
       },
@@ -251,21 +251,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Vyskúšajte si ju bez záväzkov",
-      "description": "5 faktúr mesačne a až 5 klientov. To stačí na niekoľko zákaziek alebo na to, aby ste zistili, či vám aplikácia Fakturo vyhovuje. Bez časového obmedzenia."
+      "description": "Neobmedzený počet faktúr pre najviac 5 klientov. Stačí na pár stálych zákaziek alebo na vyskúšanie, či vám Fakturo sedí. Bez časového limitu."
     },
     "start": {
       "name": "Start",
       "subtitle": "Pre aktívnych freelancerov",
-      "description": "Pre každého, kto pravidelne vystavuje faktúry. Neobmedzený počet faktúr a klientov, cudzie meny, cenové ponuky a výdavky s prehľadom o peňažných tokoch – vždy viete, na čom ste."
+      "description": "Pre každého, kto fakturuje pravidelne. Neobmedzený počet klientov, cudzie meny, cenové ponuky, výdavky s prehľadom cashflow a export pre účtovníka — presne viete, na čom ste."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Pre profesionálov a firmy",
-      "description": "Fakturácia na autopilote. Opakované faktúry sa vystavujú samy, upomienky na platbu sa odosielajú automaticky a váš účtovník dostáva exportované súbory – aplikácia robí prácu, vy sa venujete fakturácii."
+      "description": "Fakturácia na autopilota. Pravidelné faktúry sa vystavia samy a upomienky klientom odídu samy. Aplikácia pracuje za vás."
     },
     "features": {
       "invoices": "Neobmedzený počet faktúr",
-      "invoicesFree": "5 faktúr mesačne",
       "clients": "Neobmedzený počet klientov",
       "clientsFree": "Až 5 klientov",
       "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
@@ -279,26 +278,26 @@
       "invoiceColor": "Vlastná farba faktúry",
       "recurring": "Opakované faktúry",
       "reminders": "Automatické upomienky na platbu",
-      "pohoda": "Export do programu Pohoda pre účtovníkov",
       "logo": "Logo na faktúrach",
-      "templates": "Šablóny položiek a viacero profilov odosielateľov"
+      "templates": "Šablóny položiek a viacero profilov odosielateľov",
+      "accounting": "Exporty do účtovných programov a odkaz pre účtovníka"
     }
   },
   "home": {
     "metaTitle": "Fakturo – faktúra za 30 sekúnd | fakturácia pre freelancerov",
-    "metaDescription": "Vytvorte faktúru za 30 sekúnd, nie za 30 minút. Aplikácia Fakturo sleduje termíny splatnosti a za vás posiela upomienky na platbu. 5 faktúr mesačne zadarmo.",
+    "metaDescription": "Vytvorte faktúru za 30 sekúnd, nie za 30 minút. Aplikácia Fakturo sleduje termíny splatnosti a za vás posiela upomienky na platbu. Neobmedzený počet faktúr zadarmo.",
     "ogTitle": "Fakturo – faktúra za 30 sekúnd",
     "heroTitleA": "Faktúra za ",
     "heroTitleAccent": "30 sekúnd",
     "heroTitleB": "Nie za 30 minút",
     "heroText": "Vytvorte faktúru za pol minúty. Aplikácia „Fakturo“ sama sleduje termíny splatnosti a upomína za oneskorené platby. Pre freelancerov a živnostníkov, ktorí sa nechcú strácať v účtovnom softvéri.",
-    "heroCta": "Vyskúšajte ju teraz zadarmo →",
-    "toDashboard": "Prejsť na hlavnú obrazovku →",
-    "heroSecondary": "Pozrite si, ako to funguje →",
+    "heroCta": "Vyskúšajte ju teraz zadarmo",
+    "toDashboard": "Prejsť na hlavnú obrazovku",
+    "heroSecondary": "Pozrite si, ako to funguje",
     "heroBadges": [
-      "5 faktúr mesačne zadarmo",
+      "Neobmedzený počet faktúr zadarmo",
       "Zrušiť kedykoľvek",
-      "Údaje sú uložené v EÚ"
+      "Údaje si kedykoľvek stiahnete"
     ],
     "howKicker": "Ako to funguje",
     "howTitle": "Faktúra za 30 sekúnd",
@@ -345,7 +344,7 @@
       },
       {
         "title": "Pre vášho účtovníka",
-        "text": "Mesačné výkazy jedným kliknutím. CSV a PDF."
+        "text": "Export do UBL, Xero a QuickBooks a odkaz, cez ktorý si účtovník podklady stiahne sám."
       },
       {
         "title": "Platby prostredníctvom QR kódov",
@@ -393,7 +392,7 @@
       },
       {
         "q": "Sú moje údaje v bezpečí?",
-        "a": "Šifrovanie pri prenose aj v úložisku, súlad s nariadením GDPR a prihlasovacie kódy zasielané e-mailom. Údaje sa ukladajú v EÚ."
+        "a": "Šifrovanie pri prenose aj v úložisku, súlad s nariadením GDPR a prihlasovacie kódy zasielané e-mailom. Údaje sa ukladajú v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov."
       },
       {
         "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
@@ -425,10 +424,10 @@
       }
     ],
     "accountantTitle": "Máte účtovníka?",
-    "accountantText": "Mesačné záznamy jedným kliknutím — export do formátu CSV a jednoduché PDF súbory. Importujú ich bez toho, aby museli čokoľvek prepisovať.",
+    "accountantText": "Pošlite účtovníkovi odkaz a podklady si stiahne sám — UBL, Xero, QuickBooks, CSV aj PDF. Bez prepisovania.",
     "trustA": "Žiadne záväzky. Vyskúšajte si ju zadarmo a presvedčte sa sami, či vám vyhovuje – nemusíte veriť len slovám iných.",
     "trustB": "A ak nie: vaše údaje sú vaše. Kedykoľvek ich môžete jedným kliknutím exportovať do formátov PDF a CSV. Nič vás neobmedzuje.",
-    "trustEu": "Údaje v EÚ",
+    "trustEu": "Údaje v Európe",
     "trustEncrypted": "Šifrované počas prenosu aj v úložisku",
     "trustGdpr": "GDPR",
     "trustImport": "Prechádzate z inej aplikácie? Nahrajte export v formáte CSV a vaši klienti a faktúry <strong>sa prenesú automaticky</strong>. Ak niečo nefunguje, prenesieme to za vás bezplatne.",
@@ -436,8 +435,8 @@
     "pricingTitle": "Ceny bez háčikov",
     "pricingText": "Začnite zadarmo, platíte až vtedy, keď sa aplikácia skutočne oplatí.",
     "ctaTitle": "Odošlite svoju prvú faktúru za 30 sekúnd",
-    "ctaText": "5 faktúr mesačne zadarmo. Bez záväzkov. Bez prekvapení.",
-    "ctaButton": "Vytvorte faktúru zadarmo →",
+    "ctaText": "Neobmedzený počet faktúr zadarmo. Bez záväzkov. Bez prekvapení.",
+    "ctaButton": "Vytvorte faktúru zadarmo",
     "ldDescription": "Online fakturácia pre freelancerov a malé podniky v Európe a USA. Vystavenie faktúry za 30 sekúnd, platby prostredníctvom QR kódov, priraďovanie platieb z výpisov z bankových účtov, automatické upomienky, výdavky a opakované faktúry.",
     "ldSubCategory": "Fakturácia"
   },
@@ -620,7 +619,7 @@
     "newClient": "Nový klient",
     "clientSearch": "Vyhľadávanie podľa klienta, IČO, e-mailu…",
     "companyId": "IČO{id}",
-    "clientInvoices": "Faktúry →",
+    "clientInvoices": "Faktúry",
     "clientNames": [
       "Café Novus LLC",
       "Green Atelier",
@@ -799,7 +798,7 @@
     "titleA": "Všetko, čo potrebujete na vystavovanie faktúr",
     "titleB": "Nič navyše",
     "text": "Fakturo je navrhnutá tak, aby ste mohli vytvoriť faktúru za 30 sekúnd — nie za 30 minút.",
-    "cta": "Vyskúšajte zadarmo →",
+    "cta": "Vyskúšajte zadarmo",
     "groups": [
       {
         "title": "Vytváranie faktúr",
@@ -842,7 +841,7 @@
         "items": [
           "Mesačné faktúry vo formáte PDF",
           "Export faktúr, klientov a výdavkov do formátu CSV",
-          "Prehľad mesačných príjmov",
+          "Export do UBL, Xero a QuickBooks",
           "S registráciou na DPH alebo bez nej",
           "Mechanizmus prenesenia daňovej povinnosti a cudzie meny"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Začnite zadarmo",
-    "ctaText": "Zaregistrujte sa za minútu a získajte 5 faktúr mesačne zadarmo."
+    "ctaText": "Registrácia za minútu, neobmedzený počet faktúr zadarmo."
   },
   "pricingPage": {
     "metaTitle": "Ceny – Fakturo",
-    "metaDescription": "Jednoduché cenové podmienky bez prekvapení. Balík „Free“ (5 faktúr mesačne), „Start“ za CZK 99 mesačne, „Pro“ za CZK 249 mesačne.",
+    "metaDescription": "Jednoduché cenové podmienky bez prekvapení. Balík „Free“ (neobmedzený počet faktúr pre 5 klientov), „Start“ za CZK 99 mesačne, „Pro“ za CZK 249 mesačne.",
     "kicker": "Ceny",
     "titleA": "Jednoduché cenové podmienky",
     "titleB": "Žiadne prekvapenia",
@@ -889,16 +888,16 @@
       },
       {
         "q": "Čo ak mi na stránke Free dôjdu faktúry?",
-        "a": "Balík „Free“ zahŕňa 5 faktúr mesačne a až 5 klientov. Limit faktúr sa vynuluje nasledujúci mesiac, alebo môžete prejsť na balík „Start“ s neobmedzeným počtom faktúr."
+        "a": "Balík „Free“ zahŕňa neobmedzený počet faktúr pre najviac 5 klientov. Ak potrebujete fakturovať viacerým klientom, prejdite na balík „Start“."
       },
       {
         "q": "Sú moje faktúry v bezpečí?",
-        "a": "Dáta sú počas prenosu šifrované (TLS), údaje každého používateľa sú v databáze uchovávané oddelene a databáza beží v EÚ (Frankfurt)."
+        "a": "Dáta sú počas prenosu šifrované (TLS), údaje každého používateľa sú v databáze uchovávané oddelene a databáza beží v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov."
       }
     ],
     "ctaTitle": "Začnite ešte dnes",
-    "ctaText": "5 faktúr mesačne zadarmo. Zrušiť kedykoľvek.",
-    "cta": "Vyskúšajte zadarmo →"
+    "ctaText": "Neobmedzený počet faktúr zadarmo. Zrušiť kedykoľvek.",
+    "cta": "Vyskúšajte zadarmo"
   },
   "recurringPage": {
     "metaTitle": "Opakované faktúry – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Vytvorte faktúru jednorazovo",
     "titleB": "Odosielajte to každý mesiac automaticky",
     "text": "Ideálne pre paušálne platby, predplatné a opakované zákazky. Nastavte si to raz a potom sa venujte svojej práci – nie papierovačkám.",
-    "cta": "Vyskúšajte zadarmo →",
+    "cta": "Vyskúšajte zadarmo",
     "whoKicker": "Pre koho je určená",
     "whoTitle": "Kto z toho má najväčší úžitok?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "Platené",
     "scheduled": "Naplánované",
     "ctaTitle": "Nastavte si ju ešte dnes",
-    "ctaText": "5 faktúr mesačne zadarmo. Opakované faktúry nájdete v ponuke aplikácie."
+    "ctaText": "Neobmedzený počet faktúr zadarmo. Opakované faktúry nájdete v ponuke aplikácie."
   },
   "aboutPage": {
     "metaTitle": "O nás – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "Chcete sa s nami skontaktovať?",
     "contactText": "Máte nápad, spätnú väzbu alebo chcete s nami spolupracovať? Radi vás vypočujeme.",
-    "contactCta": "Napíšte nám →"
+    "contactCta": "Napíšte nám",
+    "trustKicker": "Kto za tým stojí",
+    "trustTitle": "Komu zverujete faktúry",
+    "trustItems": [
+      {
+        "title": "Prevádzkovateľ",
+        "text": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika. Aplikáciu vyvíja jeden vývojár, takže na správy odpovedá priamo ten, kto ju stavia."
+      },
+      {
+        "title": "Kde sú údaje",
+        "text": "Databáza beží u Supabase v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov. Prenos je šifrovaný a údaje každého používateľa sú oddelené."
+      },
+      {
+        "title": "Svoje údaje si odnesiete",
+        "text": "Faktúry a klientov stiahnete v CSV v každom balíku, každú faktúru v PDF. Od balíka „Start“ aj do UBL, Xero a QuickBooks."
+      },
+      {
+        "title": "Keby Fakturo končilo",
+        "text": "Dáme vám vedieť e-mailom najmenej 60 dní vopred a export bude fungovať až do posledného dňa."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Kontakt – Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Napíšte nám čokoľvek…",
     "consent": "Súhlasím so spracovaním mojich osobných údajov v súlade so <link>zásadami</link> <link>ochrany osobných údajov</link>.",
     "sending": "Odosielanie…",
-    "send": "Odoslať správu →",
+    "send": "Odoslať správu",
     "sendFailed": "Vaša správa sa nepodarilo odoslať. Skúste to prosím znova.",
     "sentTitle": "Správa odoslaná",
     "sentText": "Na e-mailovú adresu <strong>{email}</strong> odpovieme čo najskôr. Zvyčajne do 24 hodín."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "Faktúru nebolo možné odoslať e-mailom",
     "recurringMailFailed": "Bola vystavená opakovaná faktúra č. {number} ({client}), ale jej odoslanie e-mailom sa nepodarilo. Prosím, odošlite ju ručne.",
     "userCreateFailed": "Váš účet sa nepodarilo vytvoriť.",
-    "limitReached": "Dosiahli ste limit {limit} faktúr za mesiac (plán Free). Prejdite na plán Start alebo Pro.",
     "quotesPaid": "Cenové ponuky sú súčasťou balíkov „Start“ a „Pro“.",
     "foreignCurrencyPaid": "Fakturácia v cudzej mene je súčasťou balíkov „Start“ a „Pro“.",
     "duplicateNumber": "Toto číslo faktúry už používate.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "Nič sa nemení",
     "expenseNotFound": "Výdavok nebol nájdený",
     "unknownExport": "Neznámy typ exportu",
-    "pohodaPro": "Export do formátu XML v programe Pohoda je súčasťou plánu „Pro“.",
+    "pohodaPro": "Export do Pohody (XML) je súčasťou balíkov „Start“ a „Pro“.",
     "attachFile": "Priložte aspoň jeden súbor",
     "filesTooLarge": "Súbory majú celkovú veľkosť viac ako 4 MB – prosím, pošlite ich e-mailom na adresu support@fakturo.online",
     "fileUploadFailed": "Súbor sa nepodarilo nahrať",
@@ -1138,7 +1156,9 @@
       "Odpočítateľná DPH"
     ],
     "yes": "áno",
-    "no": "nie"
+    "no": "nie",
+    "accountingPaid": "Exporty pre účtovníka sú súčasťou balíkov „Start“ a „Pro“.",
+    "accountantLinkPaid": "Odkaz pre účtovníka je súčasťou balíkov „Start“ a „Pro“."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "Odosielanie e-mailov je stále v testovacom režime a e-maily je možné posielať iba na adresu vlastníka účtu. Doménu je potrebné overiť v aplikácii Resend.",
     "sendFailed": "Odoslanie sa nepodarilo. Skúste to prosím znova.",
     "duplicateNumber": "Toto číslo faktúry už používate. Skúste to prosím znova.",
-    "saveFailed": "Faktúru sa nepodarilo uložiť. Skúste to prosím znova."
+    "saveFailed": "Faktúru sa nepodarilo uložiť. Skúste to prosím znova.",
+    "fieldRequired": "Povinné na vystavenie faktúry",
+    "itemRequired": "Pridajte aspoň jednu položku s popisom a cenou.",
+    "incomplete": "Doplňte dodávateľa, odberateľa a položku s cenou, potom faktúru vystavte. Rozpracovanú ju môžete uložiť ako koncept."
   },
   "recurringForm": {
     "title": "Nová opakovaná faktúra",
@@ -1520,10 +1543,10 @@
     "title": "Prehľad",
     "planPro": "Pro balík · neobmedzený počet faktúr",
     "planStart": "Start balík · neobmedzený počet faktúr",
-    "planFree": "{count, plural, one {# faktúra tento mesiac · Plán „Free“} few {# faktúry tento mesiac · Plán „Free“} other {# faktúr tento mesiac · Plán „Free“}}",
+    "planFree": "{count} z {limit} klientov · Free balík",
     "overdueAlert": "{count, plural, one {# faktúra je po splatnosti} few {# faktúry sú po splatnosti} other {# faktúr je po splatnosti}}",
-    "show": "Zobraziť →",
-    "showAll": "Zobraziť všetko →",
+    "show": "Zobraziť",
+    "showAll": "Zobraziť všetko",
     "totalIncome": "Celkový príjem",
     "paidCount": "{count, plural, one {# zaplatená faktúra} few {# zaplatené faktúry} other {# zaplatených faktúr}}",
     "pending": "Čaká sa na platbu",
@@ -1712,7 +1735,7 @@
     "noClients": "Žiadni uložení klienti",
     "notFound": "Nenájdené",
     "companyId": "ID spoločnosti{id}",
-    "addToDirectory": "+ Pridať klienta do zoznamu →"
+    "addToDirectory": "+ Pridať klienta do zoznamu"
   },
   "notifications": {
     "title": "Oznámenia",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Pridajte svojho prvého klienta",
     "edit": "Upraviť",
     "delete": "Odstrániť",
-    "invoices": "Faktúry →",
+    "invoices": "Faktúry",
     "editTitle": "Upraviť klienta",
     "name": "Meno / firma *",
     "namePlaceholder": "Spoločnosť s ručením obmedzeným",
@@ -1869,18 +1892,18 @@
     "perMonth": "/mesiac",
     "perYear": "{amount}/rok",
     "featuresStart": [
-      "Neobmedzený počet faktúr",
-      "Sledovanie výdavkov",
-      "Prehľad o peňažných tokoch",
-      "Faktúry v cudzej mene"
+      "Neobmedzený počet klientov",
+      "Evidencia výdavkov",
+      "Prehľad cashflow",
+      "Faktúry v cudzej mene",
+      "Export pre účtovníka"
     ],
     "featuresPro": [
-      "Všetko nájdete na stránke Start",
+      "Všetko z balíka „Start“",
       "Opakované faktúry",
       "Automatické upomienky",
       "Finančné grafy",
-      "Export do formátu XML v programe Pohoda",
-      "Odkaz na online platbu"
+      "Online platobný odkaz"
     ],
     "summary": "Fakturo {plan} · {period}",
     "periodAnnual": "ročne",
@@ -1927,7 +1950,7 @@
     "planText": "Váš tarif, obnovenie predplatného a faktúry pre Fakturo.",
     "proActive": "Pro plán „active“ – neobmedzený počet faktúr + všetky funkcie",
     "startActive": "Start aktívny plán – neobmedzený počet faktúr",
-    "freeUsage": "Free plán · {used} / {limit} faktúry za tento mesiac",
+    "freeUsage": "Free balík · {used} / {limit} klientov",
     "countryTitle": "Krajina a jazyk",
     "countryText": "Daň a DPH na faktúrach vypočítavame podľa vašej krajiny. Zmena jazyka ovplyvňuje text v aplikácii.",
     "profilesTitle": "Profily odosielateľov",
@@ -1947,11 +1970,20 @@
     "exportClients": "Klienti (CSV)",
     "exportExpenses": "Výdavky (CSV)",
     "accountant": "Záznamy pre vášho účtovníka",
-    "pohodaTitle": "Export do formátu XML v programe Pohoda",
-    "pohodaUpsell": "Mesačné výkazy pre vášho účtovníka vo formáte Pohoda XML — súčasť balíka „Pro“.",
-    "pohodaYear": "Rok exportu",
     "cursorTitle": "Kurzor",
-    "cursorText": "Vzhľad kurzora v aplikácii. Platí iba pre tento prehliadač a toto zariadenie."
+    "cursorText": "Vzhľad kurzora v aplikácii. Platí iba pre tento prehliadač a toto zariadenie.",
+    "exportYear": "Rok exportu",
+    "accountingTitle": "Export do účtovných programov",
+    "accountingUpsell": "UBL, Xero, QuickBooks a odkaz, cez ktorý si účtovník podklady stiahne sám — od balíka „Start“.",
+    "accountingHintCz": "ISDOC načíta Money, ABRA, Helios, Vario aj Pohoda. UBL je európsky štandard pre e-faktúry.",
+    "accountingHintIntl": "UBL (Peppol) načíta väčšina európskych účtovných programov, napríklad Exact, Visma alebo e-conomic.",
+    "accountantLinkTitle": "Odkaz pre účtovníka",
+    "accountantLinkText": "Účtovník cez neho stiahne faktúry, exporty aj PDF bez prihlásenia. Môže len čítať a odkaz môžete kedykoľvek zrušiť.",
+    "accountantLinkCreate": "Vytvoriť odkaz",
+    "accountantLinkRenew": "Vytvoriť nový",
+    "accountantLinkRevoke": "Zrušiť odkaz",
+    "accountantLinkCopy": "Kopírovať",
+    "accountantLinkCopied": "Skopírované"
   },
   "support": {
     "types": {
@@ -2158,8 +2190,22 @@
     "supplier": "Od (vás)",
     "customer": "Fakturovať na (klient)",
     "ctaTitle": "Chcete ukladať faktúry a sledovať platby?",
-    "ctaText": "Bezplatná registrácia · 5 faktúr mesačne zadarmo",
+    "ctaText": "Bezplatná registrácia · neobmedzený počet faktúr zadarmo",
     "generatingPdf": "Vytváranie PDF…",
     "downloadFree": "Stiahnite si PDF zadarmo"
+  },
+  "accountantPage": {
+    "metaTitle": "Podklady pre účtovníka – Fakturo",
+    "title": "Podklady pre účtovníka",
+    "subtitle": "{name} s vami zdieľa faktúry z aplikácie Fakturo. Odkaz slúži len na čítanie a sťahovanie.",
+    "someone": "Používateľ aplikácie Fakturo",
+    "downloadsTitle": "Exporty",
+    "year": "Rok",
+    "csvInvoices": "Faktúry (CSV)",
+    "csvClients": "Klienti (CSV)",
+    "csvExpenses": "Výdavky (CSV)",
+    "invoicesTitle": "Vystavené faktúry {year}",
+    "empty": "V tomto roku nie sú žiadne vystavené faktúry.",
+    "footer": "Odkaz je len na čítanie. Majiteľ účtu ho môže kedykoľvek zrušiť."
   }
 }

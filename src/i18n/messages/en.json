@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Verify and sign in",
     "twoFactorUnsupported": "This account uses a type of two-step verification our sign-in page doesn’t support yet. Please contact support.",
     "signUpHeading": "Create your account",
-    "signUpSubtitle": "Free plan · 5 invoices a month",
+    "signUpSubtitle": "Free plan · unlimited invoices",
     "passwordPlaceholder": "At least 8 characters",
     "signUp": "Sign up",
     "consent": "By signing up you agree to the <terms>terms of service</terms> and acknowledge the <privacy>privacy policy</privacy>.",
@@ -173,7 +173,7 @@
       },
       {
         "label": "Free plan",
-        "fakturo": "5 invoices/month, 5 clients",
+        "fakturo": "unlimited invoices, 5 clients",
         "fakturoid": "up to 5 clients",
         "idoklad": "limited documents"
       },
@@ -190,8 +190,8 @@
         "idoklad": "yes"
       },
       {
-        "label": "Export to Pohoda",
-        "fakturo": "in the Pro plan",
+        "label": "Accounting export",
+        "fakturo": "Pohoda, ISDOC, UBL from Start",
         "fakturoid": "yes",
         "idoklad": "yes"
       },
@@ -251,21 +251,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Try it with no commitment",
-      "description": "5 invoices a month and up to 5 clients. Enough for a few jobs or to find out whether Fakturo suits you. No time limit."
+      "description": "Unlimited invoices for up to 5 clients. Enough for a few regular jobs or to find out whether Fakturo suits you. No time limit."
     },
     "start": {
       "name": "Start",
       "subtitle": "For active freelancers",
-      "description": "For anyone who invoices regularly. Unlimited invoices and clients, foreign currencies, quotes and expenses with a cash-flow overview — you always know where you stand."
+      "description": "For anyone who invoices regularly. Unlimited clients, foreign currencies, quotes, expenses with a cash-flow overview and accounting exports — you always know where you stand."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "For professionals and businesses",
-      "description": "Invoicing on autopilot. Recurring invoices issue themselves, payment reminders go out on their own and your accountant gets the exports — the app does the work, you do the invoicing."
+      "description": "Invoicing on autopilot. Recurring invoices issue themselves and payment reminders go out on their own — the app does the work, you do the invoicing."
     },
     "features": {
       "invoices": "Unlimited invoices",
-      "invoicesFree": "5 invoices a month",
       "clients": "Unlimited clients",
       "clientsFree": "Up to 5 clients",
       "pdfEmailQr": "PDF, email sending and QR payment",
@@ -279,26 +278,26 @@
       "invoiceColor": "Custom invoice colour",
       "recurring": "Recurring invoices",
       "reminders": "Automatic payment reminders",
-      "pohoda": "Pohoda export for accountants",
       "logo": "Logo on invoices",
-      "templates": "Item templates and multiple sender profiles"
+      "templates": "Item templates and multiple sender profiles",
+      "accounting": "Accounting software exports and an accountant link"
     }
   },
   "home": {
     "metaTitle": "Fakturo – an invoice in 30 seconds | invoicing for freelancers",
-    "metaDescription": "Create an invoice in 30 seconds, not 30 minutes. Fakturo tracks due dates and sends payment reminders for you. 5 invoices a month free.",
+    "metaDescription": "Create an invoice in 30 seconds, not 30 minutes. Fakturo tracks due dates and sends payment reminders for you. Unlimited invoices on the free plan.",
     "ogTitle": "Fakturo – an invoice in 30 seconds",
     "heroTitleA": "An invoice in ",
     "heroTitleAccent": "30 seconds",
     "heroTitleB": "Not 30 minutes",
     "heroText": "Create an invoice in half a minute. Fakturo tracks due dates and chases late payments on its own. For freelancers and the self-employed who’d rather not live in accounting software.",
-    "heroCta": "Try it now, free →",
-    "toDashboard": "Go to dashboard →",
-    "heroSecondary": "See how it works →",
+    "heroCta": "Try it now, free",
+    "toDashboard": "Go to dashboard",
+    "heroSecondary": "See how it works",
     "heroBadges": [
-      "5 invoices a month free",
+      "Unlimited invoices free",
       "Cancel anytime",
-      "Data stored in the EU"
+      "Export your data anytime"
     ],
     "howKicker": "How it works",
     "howTitle": "An invoice in 30 seconds",
@@ -345,7 +344,7 @@
       },
       {
         "title": "For your accountant",
-        "text": "Monthly records in one click. CSV and PDF."
+        "text": "UBL, Xero and QuickBooks exports, plus a link your accountant downloads everything from."
       },
       {
         "title": "QR payments",
@@ -393,7 +392,7 @@
       },
       {
         "q": "Is my data safe?",
-        "a": "Encryption in transit and at rest, GDPR and sign-in codes by email. Data is stored in the EU."
+        "a": "Encryption in transit and at rest, GDPR and sign-in codes by email. Data is stored in London (UK), which the EU recognises as providing adequate data protection."
       },
       {
         "q": "What happens to my data if I stop using the app?",
@@ -425,10 +424,10 @@
       }
     ],
     "accountantTitle": "Have an accountant?",
-    "accountantText": "Monthly records in one click — CSV exports and plain PDFs. They import them without retyping anything.",
+    "accountantText": "Send your accountant a link and they download everything themselves — UBL, Xero and QuickBooks files, CSV and PDF. No retyping.",
     "trustA": "No commitment. Try it free and see for yourself whether it suits you — no need to take anyone’s word for it.",
     "trustB": "And if it doesn’t: your data is yours. Export to PDF and CSV anytime, in one click. Nothing holds you back.",
-    "trustEu": "Data in the EU",
+    "trustEu": "Data in Europe",
     "trustEncrypted": "Encrypted in transit and at rest",
     "trustGdpr": "GDPR",
     "trustImport": "Switching from another app? Upload a CSV export and your clients and invoices <strong>move over by themselves</strong>. If something doesn’t work, we’ll move it for you free of charge.",
@@ -436,8 +435,8 @@
     "pricingTitle": "Pricing without the catch",
     "pricingText": "Start free, pay only once the app really earns its keep.",
     "ctaTitle": "Send your first invoice in 30 seconds",
-    "ctaText": "5 invoices a month free. No commitment. No surprises.",
-    "ctaButton": "Create an invoice free →",
+    "ctaText": "Unlimited invoices free. No commitment. No surprises.",
+    "ctaButton": "Create an invoice free",
     "ldDescription": "Online invoicing for freelancers and small businesses across Europe and the US. An invoice in 30 seconds, QR payments, payment matching from bank statements, automatic reminders, expenses and recurring invoices.",
     "ldSubCategory": "Invoicing"
   },
@@ -620,7 +619,7 @@
     "newClient": "New client",
     "clientSearch": "Search by client, company no., email…",
     "companyId": "Company no. {id}",
-    "clientInvoices": "Invoices →",
+    "clientInvoices": "Invoices",
     "clientNames": [
       "Café Novus LLC",
       "Green Atelier",
@@ -799,7 +798,7 @@
     "titleA": "Everything you need to invoice",
     "titleB": "Nothing extra",
     "text": "Fakturo is built so you can create an invoice in 30 seconds — not 30 minutes.",
-    "cta": "Try it free →",
+    "cta": "Try it free",
     "groups": [
       {
         "title": "Creating invoices",
@@ -842,7 +841,7 @@
         "items": [
           "Monthly invoices as PDF",
           "CSV exports of invoices, clients and expenses",
-          "Monthly income overview",
+          "UBL, Xero and QuickBooks exports",
           "VAT-registered or not",
           "Reverse charge and foreign currencies"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Start free",
-    "ctaText": "Sign up in a minute, with 5 invoices a month free."
+    "ctaText": "Sign up in a minute, with unlimited invoices free."
   },
   "pricingPage": {
     "metaTitle": "Pricing – Fakturo",
-    "metaDescription": "Simple pricing with no surprises. Free plan (5 invoices a month), Start for CZK 99 a month, Pro for CZK 249 a month.",
+    "metaDescription": "Simple pricing with no surprises. Free plan (unlimited invoices for 5 clients), Start for CZK 99 a month, Pro for CZK 249 a month.",
     "kicker": "Pricing",
     "titleA": "Simple pricing",
     "titleB": "No surprises",
@@ -889,16 +888,16 @@
       },
       {
         "q": "What if I run out of invoices on Free?",
-        "a": "The Free plan includes 5 invoices a month and up to 5 clients. The invoice limit resets next month, or you can move to Start for unlimited invoices."
+        "a": "The Free plan includes unlimited invoices for up to 5 clients. When you need to invoice more clients, move to Start."
       },
       {
         "q": "Are my invoices safe?",
-        "a": "Data is encrypted in transit (TLS), each user’s data is kept separate in the database and the database runs in the EU (Frankfurt)."
+        "a": "Data is encrypted in transit (TLS), each user’s data is kept separate in the database and the database runs in London (UK), which the EU recognises as providing adequate data protection."
       }
     ],
     "ctaTitle": "Start today",
-    "ctaText": "5 invoices a month free. Cancel anytime.",
-    "cta": "Try it free →"
+    "ctaText": "Unlimited invoices free. Cancel anytime.",
+    "cta": "Try it free"
   },
   "recurringPage": {
     "metaTitle": "Recurring invoices – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Create an invoice once",
     "titleB": "Send it every month automatically",
     "text": "Ideal for retainers, subscriptions and repeat work. Set it up once, then look after your work — not the paperwork.",
-    "cta": "Try it free →",
+    "cta": "Try it free",
     "whoKicker": "Who it’s for",
     "whoTitle": "Who gets the most out of it?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "Paid",
     "scheduled": "Scheduled",
     "ctaTitle": "Set it up today",
-    "ctaText": "5 invoices a month free. You’ll find recurring invoices in the app menu."
+    "ctaText": "Unlimited invoices free. You’ll find recurring invoices in the app menu."
   },
   "aboutPage": {
     "metaTitle": "About – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "Want to get in touch?",
     "contactText": "Have an idea, feedback or want to work with us? We’d love to hear from you.",
-    "contactCta": "Write to us →"
+    "contactCta": "Write to us",
+    "trustKicker": "Who’s behind it",
+    "trustTitle": "Who you trust with your invoices",
+    "trustItems": [
+      {
+        "title": "Operator",
+        "text": "Fakturo is run by Jiří Zahrádka, company ID 29695759, Czech Republic. One developer builds the app, so the person who answers your message is the person who builds it."
+      },
+      {
+        "title": "Where your data lives",
+        "text": "The database runs on Supabase in London (UK), which the EU recognises as providing adequate data protection. Traffic is encrypted and every user’s data is kept separate."
+      },
+      {
+        "title": "Your data goes with you",
+        "text": "Download invoices and clients as CSV on every plan, and every invoice as a PDF. From the Start plan also as UBL, Xero and QuickBooks files."
+      },
+      {
+        "title": "If Fakturo ever shuts down",
+        "text": "We’ll email you at least 60 days in advance, and export will keep working until the last day."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Contact – Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Write us anything…",
     "consent": "I agree to the processing of my personal data under the <link>privacy policy</link>.",
     "sending": "Sending…",
-    "send": "Send message →",
+    "send": "Send message",
     "sendFailed": "Your message couldn’t be sent. Please try again.",
     "sentTitle": "Message sent",
     "sentText": "We’ll reply to <strong>{email}</strong> as soon as we can. Usually within 24 hours."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "An invoice couldn’t be sent by email",
     "recurringMailFailed": "Recurring invoice no. {number} ({client}) was issued, but sending it by email failed. Please send it manually.",
     "userCreateFailed": "Your account couldn’t be created.",
-    "limitReached": "You’ve reached the limit of {limit} invoices a month (Free plan). Upgrade to Start or Pro.",
     "quotesPaid": "Quotes are part of the Start and Pro plans.",
     "foreignCurrencyPaid": "Invoicing in a foreign currency is part of the Start and Pro plans.",
     "duplicateNumber": "You already use this invoice number.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "Nothing to change",
     "expenseNotFound": "Expense not found",
     "unknownExport": "Unknown export type",
-    "pohodaPro": "Pohoda XML export is part of the Pro plan.",
+    "pohodaPro": "Pohoda (XML) export is part of the Start and Pro plans.",
     "attachFile": "Attach at least one file",
     "filesTooLarge": "The files add up to more than 4 MB — please email them to support@fakturo.online",
     "fileUploadFailed": "The file couldn’t be uploaded",
@@ -1138,7 +1156,9 @@
       "Reclaimable VAT"
     ],
     "yes": "yes",
-    "no": "no"
+    "no": "no",
+    "accountingPaid": "Accounting exports are part of the Start and Pro plans.",
+    "accountantLinkPaid": "The accountant link is part of the Start and Pro plans."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "Email sending is still in test mode and can only go to the account owner’s address. The domain needs to be verified in Resend.",
     "sendFailed": "Sending failed. Please try again.",
     "duplicateNumber": "You already use this invoice number. Please try again.",
-    "saveFailed": "The invoice couldn’t be saved. Please try again."
+    "saveFailed": "The invoice couldn’t be saved. Please try again.",
+    "fieldRequired": "Required to issue the invoice",
+    "itemRequired": "Add at least one item with a description and a price.",
+    "incomplete": "Fill in the supplier, the client and an item with a price before issuing the invoice. You can save it as a draft in the meantime."
   },
   "recurringForm": {
     "title": "New recurring invoice",
@@ -1520,10 +1543,10 @@
     "title": "Overview",
     "planPro": "Pro plan · unlimited invoices",
     "planStart": "Start plan · unlimited invoices",
-    "planFree": "{count, plural, one {# invoice} other {# invoices}} this month · Free plan",
+    "planFree": "{count} of {limit} clients · Free plan",
     "overdueAlert": "{count, plural, one {# invoice is} other {# invoices are}} overdue",
-    "show": "View →",
-    "showAll": "View all →",
+    "show": "View",
+    "showAll": "View all",
     "totalIncome": "Total income",
     "paidCount": "{count, plural, one {# paid invoice} other {# paid invoices}}",
     "pending": "Awaiting payment",
@@ -1712,7 +1735,7 @@
     "noClients": "No saved clients",
     "notFound": "Not found",
     "companyId": "Company ID {id}",
-    "addToDirectory": "+ Add a client to your directory →"
+    "addToDirectory": "+ Add a client to your directory"
   },
   "notifications": {
     "title": "Notifications",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Add your first client",
     "edit": "Edit",
     "delete": "Delete",
-    "invoices": "Invoices →",
+    "invoices": "Invoices",
     "editTitle": "Edit client",
     "name": "Name / company *",
     "namePlaceholder": "Company Ltd",
@@ -1869,17 +1892,17 @@
     "perMonth": "/mo",
     "perYear": "{amount}/year",
     "featuresStart": [
-      "Unlimited invoices",
+      "Unlimited clients",
       "Expense tracking",
       "Cash-flow overview",
-      "Foreign-currency invoices"
+      "Foreign-currency invoices",
+      "Accounting exports"
     ],
     "featuresPro": [
       "Everything in Start",
       "Recurring invoices",
       "Automatic reminders",
       "Financial charts",
-      "Pohoda XML export",
       "Online payment link"
     ],
     "summary": "Fakturo {plan} · {period}",
@@ -1927,7 +1950,7 @@
     "planText": "Your plan, subscription renewal and invoices for Fakturo.",
     "proActive": "Pro plan active – unlimited invoices + every feature",
     "startActive": "Start plan active – unlimited invoices",
-    "freeUsage": "Free plan · {used} / {limit} invoices this month",
+    "freeUsage": "Free plan · {used} / {limit} clients",
     "countryTitle": "Country and language",
     "countryText": "We calculate taxes and VAT on invoices by your country. The language changes the app’s text.",
     "profilesTitle": "Sender profiles",
@@ -1947,11 +1970,20 @@
     "exportClients": "Clients (CSV)",
     "exportExpenses": "Expenses (CSV)",
     "accountant": "Records for your accountant",
-    "pohodaTitle": "Pohoda XML export",
-    "pohodaUpsell": "Monthly records for your accountant in Pohoda XML — part of the Pro plan.",
-    "pohodaYear": "Export year",
     "cursorTitle": "Cursor",
-    "cursorText": "How the cursor looks in the app. Applies to this browser and device only."
+    "cursorText": "How the cursor looks in the app. Applies to this browser and device only.",
+    "exportYear": "Export year",
+    "accountingTitle": "Accounting software exports",
+    "accountingUpsell": "UBL, Xero, QuickBooks and a link your accountant downloads everything from — from the Start plan.",
+    "accountingHintCz": "ISDOC opens in Money, ABRA, Helios, Vario and Pohoda. UBL is the European e-invoicing standard.",
+    "accountingHintIntl": "UBL (Peppol) opens in most European accounting software, such as Exact, Visma or e-conomic.",
+    "accountantLinkTitle": "Accountant link",
+    "accountantLinkText": "Your accountant downloads invoices, exports and PDFs through it without signing in. It’s read-only and you can revoke it anytime.",
+    "accountantLinkCreate": "Create link",
+    "accountantLinkRenew": "Create a new one",
+    "accountantLinkRevoke": "Revoke link",
+    "accountantLinkCopy": "Copy",
+    "accountantLinkCopied": "Copied"
   },
   "support": {
     "types": {
@@ -2158,8 +2190,22 @@
     "supplier": "From (you)",
     "customer": "Bill to (client)",
     "ctaTitle": "Want to save invoices and track payments?",
-    "ctaText": "Free sign-up · 5 invoices a month at no cost",
+    "ctaText": "Free sign-up · unlimited invoices at no cost",
     "generatingPdf": "Generating PDF…",
     "downloadFree": "Download PDF free"
+  },
+  "accountantPage": {
+    "metaTitle": "Records for your accountant – Fakturo",
+    "title": "Records for your accountant",
+    "subtitle": "{name} is sharing their Fakturo invoices with you. This link is for viewing and downloading only.",
+    "someone": "A Fakturo user",
+    "downloadsTitle": "Exports",
+    "year": "Year",
+    "csvInvoices": "Invoices (CSV)",
+    "csvClients": "Clients (CSV)",
+    "csvExpenses": "Expenses (CSV)",
+    "invoicesTitle": "Issued invoices {year}",
+    "empty": "There are no issued invoices in this year.",
+    "footer": "This link is read-only. The account owner can revoke it at any time."
   }
 }

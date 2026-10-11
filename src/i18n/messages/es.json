@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Verifica y inicia sesión",
     "twoFactorUnsupported": "Esta cuenta usa un tipo de verificación en dos pasos que nuestra página de inicio de sesión aún no admite. Ponte en contacto con el servicio de asistencia.",
     "signUpHeading": "Crea tu cuenta",
-    "signUpSubtitle": "Free plan · 5 facturas al mes",
+    "signUpSubtitle": "Plan Free · facturas ilimitadas",
     "passwordPlaceholder": "Mínimo 8 caracteres",
     "signUp": "Regístrate",
     "consent": "Al registrarte, aceptas las <terms>condiciones del servicio</terms> y reconoces la <privacy>política de privacidad</privacy>.",
@@ -173,7 +173,7 @@
       },
       {
         "label": "Free plan",
-        "fakturo": "5 facturas al mes, 5 clientes",
+        "fakturo": "facturas ilimitadas, 5 clientes",
         "fakturoid": "hasta 5 clientes",
         "idoklad": "documentos limitados"
       },
@@ -190,8 +190,8 @@
         "idoklad": "Sí"
       },
       {
-        "label": "Exportar a Pohoda",
-        "fakturo": "en el plan Pro",
+        "label": "Exportación contable",
+        "fakturo": "Pohoda, ISDOC, UBL desde Start",
         "fakturoid": "Sí",
         "idoklad": "Sí"
       },
@@ -251,21 +251,20 @@
     "free": {
       "name": "Free",
       "subtitle": "Pruébala sin compromiso",
-      "description": "5 facturas al mes y hasta 5 clientes. Suficiente para unos cuantos trabajos o para ver si Fakturo te conviene. Sin límite de tiempo."
+      "description": "Facturas ilimitadas para un máximo de 5 clientes. Suficiente para unos cuantos encargos fijos o para comprobar si Fakturo te encaja. Sin límite de tiempo."
     },
     "start": {
       "name": "Start",
       "subtitle": "Para autónomos en activo",
-      "description": "Para cualquiera que facture con regularidad. Facturas y clientes ilimitados, divisas extranjeras, presupuestos y gastos con un resumen del flujo de caja: siempre sabrás en qué situación estás."
+      "description": "Para quien factura con regularidad. Clientes ilimitados, otras divisas, presupuestos, gastos con vista de flujo de caja y exportaciones contables: siempre sabes dónde estás."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Para profesionales y empresas",
-      "description": "Facturación en piloto automático. Las facturas periódicas se emiten solas, los recordatorios de pago se envían automáticamente y tu contable recibe los archivos de exportación: la app se encarga del trabajo, tú solo tienes que facturar."
+      "description": "Facturación en piloto automático. Las facturas recurrentes se emiten solas y los recordatorios de pago salen solos: la app trabaja por ti."
     },
     "features": {
       "invoices": "Facturas ilimitadas",
-      "invoicesFree": "5 facturas al mes",
       "clients": "Clientes ilimitados",
       "clientsFree": "Hasta 5 clientes",
       "pdfEmailQr": "PDF, envío por correo electrónico y pago mediante código QR",
@@ -279,26 +278,26 @@
       "invoiceColor": "Color personalizado de la factura",
       "recurring": "Facturas periódicas",
       "reminders": "Recordatorios de pago automáticos",
-      "pohoda": "Exportación a Pohoda para contables",
       "logo": "Logotipo en las facturas",
-      "templates": "Plantillas de artículos y varios perfiles de remitente"
+      "templates": "Plantillas de artículos y varios perfiles de remitente",
+      "accounting": "Exportaciones para programas contables y enlace para tu gestor"
     }
   },
   "home": {
     "metaTitle": "Fakturo – una factura en 30 segundos | facturación para autónomos",
-    "metaDescription": "Crea una factura en 30 segundos, no en 30 minutos. Fakturo lleva un control de las fechas de vencimiento y te envía recordatorios de pago. 5 facturas al mes gratis.",
+    "metaDescription": "Crea una factura en 30 segundos, no en 30 minutos. Fakturo lleva un control de las fechas de vencimiento y te envía recordatorios de pago. Facturas ilimitadas gratis.",
     "ogTitle": "Fakturo – una factura en 30 segundos",
     "heroTitleA": "Una factura en ",
     "heroTitleAccent": "30 segundos",
     "heroTitleB": "No en 30 minutos",
     "heroText": "Crea una factura en medio minuto. Fakturo lleva un control de las fechas de vencimiento y se encarga por sí sola de reclamar los pagos atrasados. Para autónomos y trabajadores por cuenta propia que prefieren no pasar la vida pegados a un programa de contabilidad.",
-    "heroCta": "Pruébala ahora, gratis →",
-    "toDashboard": "Ir al panel de control →",
-    "heroSecondary": "Descubre cómo funciona →",
+    "heroCta": "Pruébala ahora, gratis",
+    "toDashboard": "Ir al panel de control",
+    "heroSecondary": "Descubre cómo funciona",
     "heroBadges": [
-      "5 facturas al mes gratis",
+      "Facturas ilimitadas gratis",
       "Cancela cuando quieras",
-      "Datos almacenados en la UE"
+      "Exporta tus datos cuando quieras"
     ],
     "howKicker": "Cómo funciona",
     "howTitle": "Una factura en 30 segundos",
@@ -345,7 +344,7 @@
       },
       {
         "title": "Para tu contable",
-        "text": "Registros mensuales con un solo clic. CSV y PDF."
+        "text": "Exportaciones a UBL, Xero y QuickBooks y un enlace para que tu gestor lo descargue todo."
       },
       {
         "title": "Pagos mediante código QR",
@@ -393,7 +392,7 @@
       },
       {
         "q": "¿Están a salvo mis datos?",
-        "a": "Cifrado en tránsito y en reposo, RGPD y códigos de inicio de sesión por correo electrónico. Los datos se almacenan en la UE."
+        "a": "Cifrado en tránsito y en reposo, RGPD y códigos de inicio de sesión por correo electrónico. Los datos se almacenan en Londres (Reino Unido), al que la UE reconoce un nivel de protección adecuado."
       },
       {
         "q": "¿Qué pasa con mis datos si dejo de usar la app?",
@@ -425,10 +424,10 @@
       }
     ],
     "accountantTitle": "¿Tienes un contable?",
-    "accountantText": "Registros mensuales con un solo clic: exportaciones a CSV y archivos PDF sin formato. Los importas sin tener que volver a teclear nada.",
+    "accountantText": "Envía un enlace a tu gestor y lo descarga todo por su cuenta: UBL, Xero, QuickBooks, CSV y PDF. Sin volver a teclear nada.",
     "trustA": "Sin compromiso. Pruébala gratis y comprueba por ti mismo si te conviene; no hace falta que te fíes de lo que digan los demás.",
     "trustB": "Y si no es así: tus datos son tuyos. Exporta a PDF y CSV cuando quieras, con un solo clic. Nada te lo impide.",
-    "trustEu": "Datos en la UE",
+    "trustEu": "Datos en Europa",
     "trustEncrypted": "Cifrado tanto en tránsito como en reposo",
     "trustGdpr": "RGPD",
     "trustImport": "¿Te cambias de otra app? Sube un archivo CSV y tus clientes y facturas <strong>se transferirán solos</strong>. Si algo no funciona, nosotros nos encargaremos de transferirlo por ti sin coste alguno.",
@@ -436,8 +435,8 @@
     "pricingTitle": "Precios sin trampa alguna",
     "pricingText": "Empieza gratis y paga solo cuando la app realmente te resulte rentable.",
     "ctaTitle": "Envía tu primera factura en 30 segundos",
-    "ctaText": "5 facturas al mes gratis. Sin compromiso. Sin sorpresas.",
-    "ctaButton": "Crea una factura gratis →",
+    "ctaText": "Facturas ilimitadas gratis. Sin compromiso. Sin sorpresas.",
+    "ctaButton": "Crea una factura gratis",
     "ldDescription": "Facturación online para autónomos y pequeñas empresas de toda Europa y EE. UU. Una factura en 30 segundos, pagos mediante código QR, conciliación de pagos a partir de extractos bancarios, recordatorios automáticos, gastos y facturas periódicas.",
     "ldSubCategory": "Facturación"
   },
@@ -620,7 +619,7 @@
     "newClient": "Nuevo cliente",
     "clientSearch": "Busca por cliente, número de empresa, correo electrónico…",
     "companyId": "N.º de empresa{id}",
-    "clientInvoices": "Facturas →",
+    "clientInvoices": "Facturas",
     "clientNames": [
       "Café Novus LLC",
       "Green Atelier",
@@ -799,7 +798,7 @@
     "titleA": "Todo lo que necesitas para facturar",
     "titleB": "Nada más",
     "text": "Fakturo Está diseñada para que puedas crear una factura en 30 segundos, no en 30 minutos.",
-    "cta": "Pruébala gratis →",
+    "cta": "Pruébala gratis",
     "groups": [
       {
         "title": "Crear facturas",
@@ -842,7 +841,7 @@
         "items": [
           "Facturas mensuales en formato PDF",
           "Exportaciones en formato CSV de facturas, clientes y gastos",
-          "Resumen de ingresos mensuales",
+          "Exportaciones a UBL, Xero y QuickBooks",
           "¿Estás registrado a efectos del IVA o no?",
           "Inversión del sujeto pasivo y divisas extranjeras"
         ]
@@ -859,11 +858,11 @@
       }
     ],
     "ctaTitle": "Empieza gratis",
-    "ctaText": "Regístrate en un minuto y disfruta de 5 facturas al mes gratis."
+    "ctaText": "Regístrate en un minuto y factura sin límite gratis."
   },
   "pricingPage": {
     "metaTitle": "Precios: Fakturo",
-    "metaDescription": "Precios sencillos y sin sorpresas. Plan Free (5 facturas al mes), Start por CZK 99 al mes, Pro por CZK 249 al mes.",
+    "metaDescription": "Precios sencillos y sin sorpresas. Plan Free (facturas ilimitadas para 5 clientes), Start por CZK 99 al mes, Pro por CZK 249 al mes.",
     "kicker": "Precios",
     "titleA": "Precios sencillos",
     "titleB": "Sin sorpresas",
@@ -889,16 +888,16 @@
       },
       {
         "q": "¿Qué pasa si se me acaban las facturas en Free?",
-        "a": "El plan Free incluye 5 facturas al mes y hasta 5 clientes. El límite de facturas se restablece al mes siguiente, o puedes pasarte a Start para tener facturas ilimitadas."
+        "a": "El plan Free incluye facturas ilimitadas para un máximo de 5 clientes. Si necesitas facturar a más clientes, pásate a Start."
       },
       {
         "q": "¿Están seguras mis facturas?",
-        "a": "Los datos se cifran durante la transmisión (TLS), los datos de cada usuario se guardan por separado en la base de datos y esta se encuentra en la UE (Fráncfort)."
+        "a": "Los datos se cifran durante la transmisión (TLS), los datos de cada usuario se guardan por separado en la base de datos y esta se encuentra en Londres (Reino Unido), al que la UE reconoce un nivel de protección adecuado."
       }
     ],
     "ctaTitle": "Empieza hoy mismo",
-    "ctaText": "5 facturas al mes gratis. Cancela cuando quieras.",
-    "cta": "Pruébala gratis →"
+    "ctaText": "Facturas ilimitadas gratis. Cancela cuando quieras.",
+    "cta": "Pruébala gratis"
   },
   "recurringPage": {
     "metaTitle": "Facturas periódicas – Fakturo",
@@ -907,7 +906,7 @@
     "titleA": "Crea una factura de una vez",
     "titleB": "Envíalo cada mes automáticamente",
     "text": "Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes. Configúralo una vez y luego dedícate a tu trabajo, no al papeleo.",
-    "cta": "Pruébala gratis →",
+    "cta": "Pruébala gratis",
     "whoKicker": "A quién va dirigida",
     "whoTitle": "¿Quién le saca el máximo partido?",
     "who": [
@@ -967,7 +966,7 @@
     "paid": "De pago",
     "scheduled": "Programado",
     "ctaTitle": "Configúrala hoy mismo",
-    "ctaText": "5 facturas al mes gratis. Encontrarás las facturas recurrentes en el menú de la app."
+    "ctaText": "Facturas ilimitadas gratis. Encontrarás las facturas recurrentes en el menú de la app."
   },
   "aboutPage": {
     "metaTitle": "Acerca de – Fakturo",
@@ -998,7 +997,27 @@
     ],
     "contactTitle": "¿Quieres ponerte en contacto conmigo?",
     "contactText": "¿Tienes alguna idea, quieres darnos tu opinión o te gustaría trabajar con nosotros? Nos encantaría saber de ti.",
-    "contactCta": "Escríbenos →"
+    "contactCta": "Escríbenos",
+    "trustKicker": "Quién está detrás",
+    "trustTitle": "A quién confías tus facturas",
+    "trustItems": [
+      {
+        "title": "Responsable",
+        "text": "Fakturo lo gestiona Jiří Zahrádka, IČO 29695759, República Checa. La app la desarrolla una sola persona, así que te responde directamente quien la construye."
+      },
+      {
+        "title": "Dónde están los datos",
+        "text": "La base de datos funciona en Supabase en Londres (Reino Unido), al que la UE reconoce un nivel de protección adecuado. La transmisión está cifrada y los datos de cada usuario están separados."
+      },
+      {
+        "title": "Tus datos son tuyos",
+        "text": "Descarga facturas y clientes en CSV en todos los planes, y cada factura en PDF. Desde Start, también en UBL, Xero y QuickBooks."
+      },
+      {
+        "title": "Si Fakturo cerrara",
+        "text": "Te avisaremos por correo con al menos 60 días de antelación y la exportación funcionará hasta el último día."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Contacto: Fakturo",
@@ -1025,7 +1044,7 @@
     "messagePlaceholder": "Escríbenos lo que quieras…",
     "consent": "Acepto que se traten mis datos personales según la <link>política de privacidad</link>.",
     "sending": "Enviando…",
-    "send": "Enviar mensaje →",
+    "send": "Enviar mensaje",
     "sendFailed": "No se ha podido enviar tu mensaje. Inténtalo de nuevo.",
     "sentTitle": "Mensaje enviado",
     "sentText": "Te responderemos a <strong>{email}</strong> tan pronto como podamos. Normalmente, en un plazo de 24 horas."
@@ -1047,7 +1066,6 @@
     "recurringMailFailedTitle": "No se ha podido enviar una factura por correo electrónico",
     "recurringMailFailed": "Se ha emitido la factura periódica n.º {number} ({client}), pero no se ha podido enviar por correo electrónico. Envíala manualmente, por favor.",
     "userCreateFailed": "No se ha podido crear tu cuenta.",
-    "limitReached": "Has alcanzado el límite de facturas de «{limit}» al mes (plan Free). Cambia a Start o Pro.",
     "quotesPaid": "Los presupuestos forman parte de los planes Start y Pro.",
     "foreignCurrencyPaid": "La facturación en moneda extranjera está incluida en los planes Start y Pro.",
     "duplicateNumber": "Ya estás usando este número de factura.",
@@ -1074,7 +1092,7 @@
     "nothingToChange": "No hay que cambiar nada",
     "expenseNotFound": "No se ha encontrado el gasto",
     "unknownExport": "Tipo de exportación desconocido",
-    "pohodaPro": "La exportación a XML de Pohoda forma parte del plan Pro.",
+    "pohodaPro": "La exportación a Pohoda (XML) está incluida en los planes Start y Pro.",
     "attachFile": "Adjunta al menos un archivo",
     "filesTooLarge": "Los archivos suman más de 4 MB; por favor, envíalos por correo electrónico a support@fakturo.online",
     "fileUploadFailed": "No se ha podido subir el archivo",
@@ -1138,7 +1156,9 @@
       "IVA recuperable"
     ],
     "yes": "Sí",
-    "no": "no"
+    "no": "no",
+    "accountingPaid": "Las exportaciones contables están incluidas en los planes Start y Pro.",
+    "accountantLinkPaid": "El enlace para tu gestor está incluido en los planes Start y Pro."
   },
   "invoiceDoc": {
     "titles": {
@@ -1324,7 +1344,10 @@
     "resendTestMode": "El envío de correos electrónicos todavía está en modo de prueba y solo se puede enviar a la dirección del titular de la cuenta. Hay que verificar el dominio en «Reenviar».",
     "sendFailed": "El envío ha fallado. Inténtalo de nuevo.",
     "duplicateNumber": "Ya estás usando este número de factura. Inténtalo de nuevo.",
-    "saveFailed": "No se ha podido guardar la factura. Inténtalo de nuevo."
+    "saveFailed": "No se ha podido guardar la factura. Inténtalo de nuevo.",
+    "fieldRequired": "Obligatorio para emitir la factura",
+    "itemRequired": "Añade al menos un concepto con descripción y precio.",
+    "incomplete": "Completa el emisor, el cliente y un concepto con precio antes de emitir la factura. Mientras tanto, puedes guardarla como borrador."
   },
   "recurringForm": {
     "title": "Nueva factura periódica",
@@ -1520,10 +1543,10 @@
     "title": "Resumen",
     "planPro": "Pro plan · facturas ilimitadas",
     "planStart": "Start plan · facturas ilimitadas",
-    "planFree": "{count, plural, one {# factura este mes · Plan Free} other {# facturas este mes · Plan Free}}",
+    "planFree": "{count} de {limit} clientes · Plan Free",
     "overdueAlert": "{count, plural, one {Hay # factura vencida} other {Hay # facturas vencidas}}",
-    "show": "Ver →",
-    "showAll": "Ver todo →",
+    "show": "Ver",
+    "showAll": "Ver todo",
     "totalIncome": "Ingresos totales",
     "paidCount": "{count, plural, one {# factura pagada} other {# facturas pagadas}}",
     "pending": "A la espera de pago",
@@ -1712,7 +1735,7 @@
     "noClients": "No hay clientes guardados",
     "notFound": "No encontrado",
     "companyId": "ID de la empresa{id}",
-    "addToDirectory": "+ Añade un cliente a tu agenda →"
+    "addToDirectory": "+ Añade un cliente a tu agenda"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -1738,7 +1761,7 @@
     "addFirst": "+ Añade a tu primer cliente",
     "edit": "Editar",
     "delete": "Eliminar",
-    "invoices": "Facturas →",
+    "invoices": "Facturas",
     "editTitle": "Editar cliente",
     "name": "Nombre / empresa *",
     "namePlaceholder": "Company Ltd",
@@ -1869,18 +1892,18 @@
     "perMonth": "/mes",
     "perYear": "{amount}/año",
     "featuresStart": [
-      "Facturas ilimitadas",
+      "Clientes ilimitados",
       "Control de gastos",
-      "Resumen del flujo de caja",
-      "Facturas en moneda extranjera"
+      "Resumen de flujo de caja",
+      "Facturas en otras divisas",
+      "Exportaciones contables"
     ],
     "featuresPro": [
-      "Todo en Start",
-      "Facturas periódicas",
+      "Todo lo de Start",
+      "Facturas recurrentes",
       "Recordatorios automáticos",
       "Gráficos financieros",
-      "Exportación a XML de Pohoda",
-      "Enlace de pago online"
+      "Enlace de pago en línea"
     ],
     "summary": "Fakturo {plan} · {period}",
     "periodAnnual": "anual",
@@ -1927,7 +1950,7 @@
     "planText": "Tu plan, la renovación de la suscripción y las facturas de Fakturo.",
     "proActive": "Pro Plan Active: facturas ilimitadas + todas las funciones",
     "startActive": "Start Plan activo: facturas ilimitadas",
-    "freeUsage": "Free plan · {used} / {limit} facturas de este mes",
+    "freeUsage": "Plan Free · {used} / {limit} clientes",
     "countryTitle": "País e idioma",
     "countryText": "Calculamos los impuestos y el IVA de las facturas según tu país. El idioma cambia el texto de la app.",
     "profilesTitle": "Perfiles de remitentes",
@@ -1947,11 +1970,20 @@
     "exportClients": "Clientes (CSV)",
     "exportExpenses": "Gastos (CSV)",
     "accountant": "Documentación para tu contable",
-    "pohodaTitle": "Exportación a XML de Pohoda",
-    "pohodaUpsell": "Registros mensuales para tu contable en formato XML de Pohoda, incluidos en el plan Pro.",
-    "pohodaYear": "Año de exportación",
     "cursorTitle": "Cursor",
-    "cursorText": "Aspecto del cursor en la app. Solo se aplica a este navegador y a este dispositivo."
+    "cursorText": "Aspecto del cursor en la app. Solo se aplica a este navegador y a este dispositivo.",
+    "exportYear": "Año de exportación",
+    "accountingTitle": "Exportaciones para programas contables",
+    "accountingUpsell": "UBL, Xero, QuickBooks y un enlace para que tu gestor lo descargue todo, desde el plan Start.",
+    "accountingHintCz": "ISDOC se abre en Money, ABRA, Helios, Vario y Pohoda. UBL es el estándar europeo de factura electrónica.",
+    "accountingHintIntl": "UBL (Peppol) se abre en la mayoría de programas contables europeos, como Exact, Visma o e-conomic.",
+    "accountantLinkTitle": "Enlace para tu gestor",
+    "accountantLinkText": "Tu gestor descarga desde él facturas, exportaciones y PDF sin iniciar sesión. Solo lectura, y puedes revocarlo cuando quieras.",
+    "accountantLinkCreate": "Crear enlace",
+    "accountantLinkRenew": "Crear uno nuevo",
+    "accountantLinkRevoke": "Revocar enlace",
+    "accountantLinkCopy": "Copiar",
+    "accountantLinkCopied": "Copiado"
   },
   "support": {
     "types": {
@@ -2158,8 +2190,22 @@
     "supplier": "De (tú)",
     "customer": "Facturar a (cliente)",
     "ctaTitle": "¿Quieres guardar facturas y hacer un seguimiento de los pagos?",
-    "ctaText": "Registro gratuito · 5 facturas al mes sin coste alguno",
+    "ctaText": "Registro gratuito · facturas ilimitadas sin coste alguno",
     "generatingPdf": "Generando PDF…",
     "downloadFree": "Descarga el PDF gratis"
+  },
+  "accountantPage": {
+    "metaTitle": "Documentación para el gestor – Fakturo",
+    "title": "Documentación para el gestor",
+    "subtitle": "{name} comparte contigo sus facturas de Fakturo. Este enlace solo sirve para consultar y descargar.",
+    "someone": "Un usuario de Fakturo",
+    "downloadsTitle": "Exportaciones",
+    "year": "Año",
+    "csvInvoices": "Facturas (CSV)",
+    "csvClients": "Clientes (CSV)",
+    "csvExpenses": "Gastos (CSV)",
+    "invoicesTitle": "Facturas emitidas en {year}",
+    "empty": "No hay facturas emitidas este año.",
+    "footer": "Este enlace es de solo lectura. El titular de la cuenta puede revocarlo en cualquier momento."
   }
 }

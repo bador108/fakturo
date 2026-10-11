@@ -147,7 +147,7 @@
     "verifyAndSignIn": "Ověřit a přihlásit",
     "twoFactorUnsupported": "Tenhle účet používá dvoufázové ověření, které naše přihlášení zatím neumí. Napiš prosím podpoře.",
     "signUpHeading": "Vytvoř si účet",
-    "signUpSubtitle": "Zdarma · Bez kreditní karty",
+    "signUpSubtitle": "Zdarma · Neomezeně faktur",
     "passwordPlaceholder": "Minimálně 8 znaků",
     "signUp": "Zaregistrovat se",
     "consent": "Registrací souhlasíš s <terms>obchodními podmínkami</terms> a bereš na vědomí <privacy>zásady ochrany osobních údajů</privacy>.",
@@ -161,18 +161,18 @@
   },
   "home": {
     "metaTitle": "Faktura online zdarma pro OSVČ – Fakturo",
-    "metaDescription": "Vystav fakturu online za 30 vteřin. Faktury s QR platbou, automatické upomínky a párování plateb pro OSVČ, plátce i neplátce DPH. 5 faktur měsíčně zdarma.",
+    "metaDescription": "Vystav fakturu online za 30 vteřin. Faktury s QR platbou, automatické upomínky a párování plateb pro OSVČ, plátce i neplátce DPH. Neomezeně faktur zdarma.",
     "ogTitle": "Faktura online za 30 vteřin – Fakturo",
     "heroTitleA": "Faktura za ",
     "heroTitleAccent": "30 vteřin",
     "heroTitleB": "Ne za 30 minut",
     "heroText": "Vystavíš fakturu online za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.",
-    "heroCta": "Zkus to teď, bez karty →",
-    "toDashboard": "Přejít do dashboardu →",
-    "heroSecondary": "Podívat se, jak to funguje →",
+    "heroCta": "Zkus to teď zdarma",
+    "toDashboard": "Přejít do dashboardu",
+    "heroSecondary": "Podívat se, jak to funguje",
     "heroBadges": [
-      "Bez kreditní karty",
-      "5 faktur měsíčně zdarma",
+      "Neomezeně faktur zdarma",
+      "Data si kdykoli stáhneš",
       "Zruš kdykoliv"
     ],
     "howKicker": "Jak to funguje",
@@ -220,7 +220,7 @@
       },
       {
         "title": "Pro účetní",
-        "text": "Měsíční podklady jedním kliknutím. Pohoda XML, PDF."
+        "text": "Export do Pohody, ISDOC i UBL a odkaz, přes který si účetní podklady stáhne sama."
       },
       {
         "title": "QR platby",
@@ -244,7 +244,7 @@
       },
       {
         "q": "Fakturo je nové — proč bych mu měl věřit?",
-        "a": "Stavíme appku od nuly pro dnešní legislativu, ne pro rok 2012 — bez starého kódu, který za sebou táhne roky kompromisů. Nemusíš nám nic věřit na slovo: začneš zdarma, bez karty, a data si kdykoliv odneseš v PDF i CSV. Když ti to nesedne, nic tě nedrží."
+        "a": "Stavíme appku od nuly pro dnešní legislativu, ne pro rok 2012 — bez starého kódu, který za sebou táhne roky kompromisů. Nemusíš nám nic věřit na slovo: začneš zdarma a data si kdykoliv odneseš v PDF i CSV. Když ti to nesedne, nic tě nedrží."
       },
       {
         "q": "Funguje to s českou legislativou?",
@@ -264,7 +264,7 @@
       },
       {
         "q": "Co když mám účetní?",
-        "a": "Stáhne si měsíční podklady jedním kliknutím — XML pro Pohodu i jiné programy."
+        "a": "Pošleš jí odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA a další programy, UBL, CSV i PDF."
       },
       {
         "q": "Funguje to v EU?",
@@ -304,10 +304,10 @@
       }
     ],
     "accountantTitle": "Máš účetní?",
-    "accountantText": "Měsíční podklady jedním kliknutím — export do Pohody i obyčejné PDF/CSV. Účetní si je naimportuje bez ručního přepisování.",
-    "trustA": "Žádná kreditní karta. Žádný závazek. Vyzkoušíš to zdarma a sám uvidíš, jestli ti to sedí — nemusíš nikomu věřit na slovo.",
+    "accountantText": "Pošli účetní odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA nebo Helios, UBL, CSV i PDF. Bez ručního přepisování.",
+    "trustA": "Žádný závazek. Vyzkoušíš to zdarma a sám uvidíš, jestli ti to sedí — nemusíš nikomu věřit na slovo.",
     "trustB": "A kdyby ti to nesedlo: tvoje data jsou tvoje. Export do PDF i CSV kdykoliv, jedním kliknutím. Nic tě nedrží.",
-    "trustEu": "Data v EU",
+    "trustEu": "Data v Evropě",
     "trustEncrypted": "Šifrovaný přenos i uložení",
     "trustGdpr": "GDPR",
     "trustImport": "Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a Fakturo faktury i klienty <strong>převede samo</strong>. Když něco nepůjde, převedeme je za tebe zdarma.",
@@ -315,8 +315,8 @@
     "pricingTitle": "Ceny bez háčku",
     "pricingText": "Začni zdarma a plať, až ti appka opravdu pomůže.",
     "ctaTitle": "Vystav první fakturu za 30 vteřin",
-    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Žádný závazek. Žádné překvapení.",
-    "ctaButton": "Vystav fakturu zdarma →",
+    "ctaText": "Neomezeně faktur zdarma. Žádný závazek. Žádné překvapení.",
+    "ctaButton": "Vystav fakturu zdarma",
     "ldDescription": "Online fakturace pro OSVČ, freelancery a malé firmy v Česku. Faktura za 30 vteřin, QR platby, párování plateb z výpisu, automatické upomínky, výdaje a opakující se faktury.",
     "ldSubCategory": "Fakturace"
   },
@@ -334,7 +334,7 @@
       },
       {
         "label": "Varianta zdarma",
-        "fakturo": "5 faktur/měs, 5 klientů",
+        "fakturo": "neomezeně faktur, 5 klientů",
         "fakturoid": "do 5 klientů",
         "idoklad": "omezené doklady"
       },
@@ -351,8 +351,8 @@
         "idoklad": "ano"
       },
       {
-        "label": "Export do Pohody",
-        "fakturo": "v Pro plánu",
+        "label": "Export pro účetní",
+        "fakturo": "Pohoda, ISDOC, UBL od plánu Start",
         "fakturoid": "ano",
         "idoklad": "ano"
       },
@@ -412,21 +412,20 @@
     "free": {
       "name": "Zdarma",
       "subtitle": "Pro vyzkoušení bez závazků",
-      "description": "5 faktur měsíčně a až 5 klientů. Stačí na pár zakázek nebo na vyzkoušení, jestli ti Fakturo sedne. Žádný časový limit."
+      "description": "Neomezeně faktur pro až 5 klientů. Stačí na pár stálých zakázek nebo na vyzkoušení, jestli ti Fakturo sedne. Žádný časový limit."
     },
     "start": {
       "name": "Start",
       "subtitle": "Pro aktivní freelancery",
-      "description": "Pro každého, kdo fakturuje pravidelně. Neomezené faktury a klienti, cizí měny, cenové nabídky a výdaje s přehledem cashflow — víš přesně, na čem jsi."
+      "description": "Pro každého, kdo fakturuje pravidelně. Neomezení klienti, cizí měny, cenové nabídky, výdaje s přehledem cashflow a export pro účetní — víš přesně, na čem jsi."
     },
     "pro": {
       "name": "Pro",
       "subtitle": "Pro profesionály a firmy",
-      "description": "Fakturace na autopilot. Pravidelné faktury se vystaví samy, upomínky klientům odejdou samy a účetní dostane export do Pohody. Appka pracuje za tebe."
+      "description": "Fakturace na autopilot. Pravidelné faktury se vystaví samy a upomínky klientům odejdou samy. Appka pracuje za tebe."
     },
     "features": {
       "invoices": "Neomezené faktury",
-      "invoicesFree": "5 faktur měsíčně",
       "clients": "Neomezení klienti",
       "clientsFree": "Až 5 klientů",
       "pdfEmailQr": "PDF, odeslání e-mailem a QR platba",
@@ -440,9 +439,9 @@
       "invoiceColor": "Vlastní barva faktury",
       "recurring": "Pravidelné faktury",
       "reminders": "Automatické upomínky klientům",
-      "pohoda": "Export do Pohody pro účetní",
       "logo": "Logo na faktuře",
-      "templates": "Šablony položek a víc profilů dodavatele"
+      "templates": "Šablony položek a víc profilů dodavatele",
+      "accounting": "Exporty do účetních programů a odkaz pro účetní"
     }
   },
   "phoneDemo": {
@@ -683,7 +682,7 @@
     "newClient": "Nový klient",
     "clientSearch": "Hledat klienta, IČO, e-mail…",
     "companyId": "IČO {id}",
-    "clientInvoices": "Faktury →",
+    "clientInvoices": "Faktury",
     "clientNames": [
       "Café Novus s.r.o.",
       "Zelený ateliér",
@@ -803,7 +802,7 @@
     "titleA": "Všechno potřebné pro fakturaci",
     "titleB": "Nic navíc",
     "text": "Fakturo je postavené tak, aby vystavení faktury trvalo 30 sekund — ne 30 minut.",
-    "cta": "Vyzkoušet zdarma →",
+    "cta": "Vyzkoušet zdarma",
     "groups": [
       {
         "title": "Vystavování faktur",
@@ -844,7 +843,7 @@
         "desc": "Předej podklady účetní jedním kliknutím.",
         "items": [
           "Faktury v PDF ke stažení",
-          "Export do Pohody (XML)",
+          "Pohoda XML, ISDOC a UBL pro účetní programy",
           "Přehled příjmů po měsících",
           "Faktury pro plátce i neplátce DPH",
           "Přenesená daňová povinnost a cizí měny"
@@ -863,11 +862,11 @@
       }
     ],
     "ctaTitle": "Začni zdarma",
-    "ctaText": "Žádná platební karta, registrace za minutu."
+    "ctaText": "Registrace za minutu, neomezeně faktur zdarma."
   },
   "pricingPage": {
     "metaTitle": "Ceník – Fakturo",
-    "metaDescription": "Jednoduché ceny bez překvapení. Plán Free zdarma (5 faktur měsíčně), Start za 99 Kč měsíčně, Pro za 249 Kč měsíčně.",
+    "metaDescription": "Jednoduché ceny bez překvapení. Plán Free zdarma (neomezeně faktur pro 5 klientů), Start za 99 Kč měsíčně, Pro za 249 Kč měsíčně.",
     "kicker": "Ceník",
     "titleA": "Jednoduché ceny",
     "titleB": "Žádná překvapení",
@@ -893,16 +892,16 @@
       },
       {
         "q": "Co když na Free dojdou faktury?",
-        "a": "Free plán má 5 faktur měsíčně a až 5 klientů. Další měsíc se limit faktur obnoví, nebo přejdeš na Start s neomezenými fakturami."
+        "a": "Free plán má neomezeně faktur pro až 5 klientů. Když potřebuješ fakturovat víc klientům, přejdeš na Start."
       },
       {
         "q": "Jsou moje faktury v bezpečí?",
-        "a": "Přenos dat je šifrovaný (TLS), data každého uživatele jsou v databázi oddělená a databáze běží v EU (Frankfurt)."
+        "a": "Přenos dat je šifrovaný (TLS), data každého uživatele jsou v databázi oddělená a databáze běží v Londýně (Velká Británie), pro kterou platí rozhodnutí EU o odpovídající ochraně osobních údajů."
       }
     ],
     "ctaTitle": "Začni ještě dnes",
-    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Zruš kdykoliv.",
-    "cta": "Vyzkoušet zdarma →"
+    "ctaText": "Neomezeně faktur zdarma. Zruš kdykoliv.",
+    "cta": "Vyzkoušet zdarma"
   },
   "recurringPage": {
     "metaTitle": "Pravidelné fakturace – Fakturo",
@@ -911,7 +910,7 @@
     "titleA": "Vystav fakturu jednou",
     "titleB": "Posílej ji každý měsíc automaticky",
     "text": "Ideální pro retainery, předplatné a opakované zakázky. Jednou nastavíš, pak se staráš o práci — ne o papírování.",
-    "cta": "Vyzkoušet zdarma →",
+    "cta": "Vyzkoušet zdarma",
     "whoKicker": "Pro koho",
     "whoTitle": "Kdo z toho nejvíc získá?",
     "who": [
@@ -971,7 +970,7 @@
     "paid": "Zaplaceno",
     "scheduled": "Naplánováno",
     "ctaTitle": "Nastav si to ještě dnes",
-    "ctaText": "5 faktur měsíčně zdarma, bez kreditní karty. Pravidelné fakturace (plán Pro) najdeš v menu aplikace."
+    "ctaText": "Neomezeně faktur zdarma. Pravidelné fakturace (plán Pro) najdeš v menu aplikace."
   },
   "aboutPage": {
     "metaTitle": "O nás – Fakturo",
@@ -1002,7 +1001,27 @@
     ],
     "contactTitle": "Chceš se ozvat?",
     "contactText": "Máš nápad, zpětnou vazbu, nebo chceš spolupracovat? Budeme rádi, když se ozveš.",
-    "contactCta": "Napsat nám →"
+    "contactCta": "Napsat nám",
+    "trustKicker": "Kdo za tím stojí",
+    "trustTitle": "Komu svěřuješ faktury",
+    "trustItems": [
+      {
+        "title": "Provozovatel",
+        "text": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika. Aplikaci vyvíjí jeden vývojář, takže na zprávy odpovídá přímo ten, kdo ji staví."
+      },
+      {
+        "title": "Kde jsou data",
+        "text": "Databáze běží u Supabase v Londýně (Velká Británie), pro kterou platí rozhodnutí EU o odpovídající ochraně osobních údajů. Přenos je šifrovaný a data každého uživatele jsou oddělená."
+      },
+      {
+        "title": "Svoje data si odneseš",
+        "text": "Faktury a klienty stáhneš v CSV v každém plánu, každou fakturu v PDF. Od plánu Start i do Pohody, ISDOC, UBL, Xero a QuickBooks."
+      },
+      {
+        "title": "Kdyby Fakturo končilo",
+        "text": "Dáme ti vědět e-mailem nejméně 60 dní předem a export bude fungovat až do posledního dne."
+      }
+    ]
   },
   "contactPage": {
     "metaTitle": "Kontakt – Fakturo",
@@ -1029,7 +1048,7 @@
     "messagePlaceholder": "Napiš nám cokoliv…",
     "consent": "Souhlasím se zpracováním osobních údajů dle <link>zásad GDPR</link>.",
     "sending": "Odesílám…",
-    "send": "Odeslat zprávu →",
+    "send": "Odeslat zprávu",
     "sendFailed": "Zprávu se nepodařilo odeslat. Zkus to prosím znovu.",
     "sentTitle": "Zpráva odeslána",
     "sentText": "Ozveme se ti na <strong>{email}</strong> co nejdříve. Obvykle do 24 hodin."
@@ -1051,7 +1070,6 @@
     "recurringMailFailedTitle": "Fakturu se nepodařilo odeslat e-mailem",
     "recurringMailFailed": "Pravidelná faktura č. {number} ({client}) byla vystavena, ale automatické odeslání e-mailem selhalo. Odešli ji prosím ručně.",
     "userCreateFailed": "Nepodařilo se vytvořit uživatele.",
-    "limitReached": "Free plán má limit {limit} faktur za měsíc a ten je vyčerpaný. Přejdi na Start nebo Pro.",
     "quotesPaid": "Cenové nabídky jsou součástí plánů Start a Pro.",
     "foreignCurrencyPaid": "Fakturace v cizí měně je součástí plánů Start a Pro.",
     "duplicateNumber": "Tohle číslo faktury už používáš.",
@@ -1078,7 +1096,7 @@
     "nothingToChange": "Není co měnit",
     "expenseNotFound": "Výdaj nenalezen",
     "unknownExport": "Neznámý typ exportu",
-    "pohodaPro": "Export do Pohody (XML) je součástí Pro plánu.",
+    "pohodaPro": "Export do Pohody (XML) je součástí plánů Start a Pro.",
     "attachFile": "Přilož aspoň jeden soubor",
     "filesTooLarge": "Soubory mají dohromady víc než 4 MB — pošli je prosím e-mailem na support@fakturo.online",
     "fileUploadFailed": "Soubor se nepodařilo nahrát",
@@ -1142,7 +1160,9 @@
       "Uplatnitelné DPH"
     ],
     "yes": "ano",
-    "no": "ne"
+    "no": "ne",
+    "accountingPaid": "Exporty pro účetní jsou součástí plánů Start a Pro.",
+    "accountantLinkPaid": "Odkaz pro účetní je součástí plánů Start a Pro."
   },
   "invoiceDoc": {
     "titles": {
@@ -1328,7 +1348,10 @@
     "resendTestMode": "Odesílání e-mailů je zatím v testovacím režimu, e-mail jde poslat jen na adresu vlastníka účtu. Je potřeba ověřit doménu v Resendu.",
     "sendFailed": "Nepodařilo se odeslat. Zkus to znovu.",
     "duplicateNumber": "Tohle číslo faktury už používáš. Zkus to prosím znovu.",
-    "saveFailed": "Fakturu se nepodařilo uložit. Zkus to prosím znovu."
+    "saveFailed": "Fakturu se nepodařilo uložit. Zkus to prosím znovu.",
+    "fieldRequired": "Povinné pro vystavení faktury",
+    "itemRequired": "Přidej aspoň jednu položku s popisem a cenou.",
+    "incomplete": "Doplň dodavatele, odběratele a položku s cenou, pak fakturu vystav. Rozpracovanou ji můžeš uložit jako koncept."
   },
   "recurringForm": {
     "title": "Nová opakující se faktura",
@@ -1524,10 +1547,10 @@
     "title": "Přehled",
     "planPro": "Pro plán · neomezené faktury",
     "planStart": "Start plán · neomezené faktury",
-    "planFree": "{count, plural, one {# faktura} few {# faktury} other {# faktur}} tento měsíc · Free plán",
+    "planFree": "{count} z {limit} klientů · Free plán",
     "overdueAlert": "{count, plural, one {# faktura je} few {# faktury jsou} other {# faktur je}} po splatnosti",
-    "show": "Zobrazit →",
-    "showAll": "Zobrazit vše →",
+    "show": "Zobrazit",
+    "showAll": "Zobrazit vše",
     "totalIncome": "Celkový příjem",
     "paidCount": "{count, plural, one {# zaplacená faktura} few {# zaplacené faktury} other {# zaplacených faktur}}",
     "pending": "Čeká na platbu",
@@ -1716,7 +1739,7 @@
     "noClients": "Žádní uložení klienti",
     "notFound": "Nic nenalezeno",
     "companyId": "IČO {id}",
-    "addToDirectory": "+ Přidat klienta do adresáře →"
+    "addToDirectory": "+ Přidat klienta do adresáře"
   },
   "notifications": {
     "title": "Oznámení",
@@ -1742,7 +1765,7 @@
     "addFirst": "+ Přidat prvního klienta",
     "edit": "Upravit",
     "delete": "Smazat",
-    "invoices": "Faktury →",
+    "invoices": "Faktury",
     "editTitle": "Upravit klienta",
     "name": "Název / Jméno *",
     "namePlaceholder": "Firma s.r.o.",
@@ -1873,17 +1896,17 @@
     "perMonth": "/měs.",
     "perYear": "{amount}/rok",
     "featuresStart": [
-      "Neomezené faktury",
+      "Neomezení klienti",
       "Evidence výdajů",
       "Cashflow přehled",
-      "Faktury v cizí měně"
+      "Faktury v cizí měně",
+      "Export pro účetní"
     ],
     "featuresPro": [
       "Vše z plánu Start",
       "Opakující se faktury",
       "Automatické upomínky",
       "Finanční grafy",
-      "Export do Pohody (XML)",
       "Online platební odkaz"
     ],
     "summary": "Fakturo {plan} · {period}",
@@ -1931,7 +1954,7 @@
     "planText": "Tvůj plán, obnovení předplatného a faktury za Fakturo.",
     "proActive": "Pro plán aktivní – neomezené faktury + všechny funkce",
     "startActive": "Start plán aktivní – neomezené faktury",
-    "freeUsage": "Free plán · {used} / {limit} faktur tento měsíc",
+    "freeUsage": "Free plán · {used} / {limit} klientů",
     "countryTitle": "Země a jazyk",
     "countryText": "Podle země počítáme daně a DPH na fakturách. Jazyk mění texty aplikace.",
     "profilesTitle": "Profily dodavatele",
@@ -1951,11 +1974,20 @@
     "exportClients": "Klienti (CSV)",
     "exportExpenses": "Výdaje (CSV)",
     "accountant": "Podklady pro účetní",
-    "pohodaTitle": "Export do Pohody (XML)",
-    "pohodaUpsell": "Měsíční podklady pro účetní v XML pro Pohodu — součást Pro plánu.",
-    "pohodaYear": "Rok exportu",
     "cursorTitle": "Kurzor",
-    "cursorText": "Vzhled kurzoru v appce. Platí jen pro tento prohlížeč a zařízení."
+    "cursorText": "Vzhled kurzoru v appce. Platí jen pro tento prohlížeč a zařízení.",
+    "exportYear": "Rok exportu",
+    "accountingTitle": "Export pro účetní programy",
+    "accountingUpsell": "Pohoda, ISDOC, UBL a odkaz, přes který si účetní podklady stáhne sama — od plánu Start.",
+    "accountingHintCz": "ISDOC načte Money, ABRA, Helios, Vario i Pohoda. UBL je evropský standard pro e-faktury.",
+    "accountingHintIntl": "UBL (Peppol) načte většina evropských účetních programů, třeba Exact, Visma nebo e-conomic.",
+    "accountantLinkTitle": "Odkaz pro účetní",
+    "accountantLinkText": "Účetní přes něj stáhne faktury, exporty i PDF bez přihlášení. Může jen číst a odkaz můžeš kdykoli zrušit.",
+    "accountantLinkCreate": "Vytvořit odkaz",
+    "accountantLinkRenew": "Vytvořit nový",
+    "accountantLinkRevoke": "Zrušit odkaz",
+    "accountantLinkCopy": "Kopírovat",
+    "accountantLinkCopied": "Zkopírováno"
   },
   "support": {
     "types": {
@@ -2014,7 +2046,7 @@
     "supplier": "Dodavatel (ty)",
     "customer": "Odběratel (klient)",
     "ctaTitle": "Chceš ukládat faktury a sledovat platby?",
-    "ctaText": "Registrace zdarma · 5 faktur měsíčně bez poplatku",
+    "ctaText": "Registrace zdarma · neomezeně faktur bez poplatku",
     "generatingPdf": "Generuji PDF…",
     "downloadFree": "Stáhnout PDF zdarma"
   },
@@ -2165,5 +2197,19 @@
     "fromEmail": "Z e-mailu · potvrdit",
     "showReceipt": "Zobrazit účtenku",
     "delete": "Smazat výdaj"
+  },
+  "accountantPage": {
+    "metaTitle": "Podklady pro účetní – Fakturo",
+    "title": "Podklady pro účetní",
+    "subtitle": "{name} s vámi sdílí faktury z aplikace Fakturo. Odkaz slouží jen ke čtení a stahování.",
+    "someone": "Uživatel aplikace Fakturo",
+    "downloadsTitle": "Exporty",
+    "year": "Rok",
+    "csvInvoices": "Faktury (CSV)",
+    "csvClients": "Klienti (CSV)",
+    "csvExpenses": "Výdaje (CSV)",
+    "invoicesTitle": "Vystavené faktury {year}",
+    "empty": "V tomhle roce nejsou žádné vystavené faktury.",
+    "footer": "Odkaz je jen pro čtení. Majitel účtu ho může kdykoli zrušit."
   }
 }

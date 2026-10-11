@@ -9,7 +9,7 @@
 - PDF generation: `@react-pdf/renderer`
 - Deployed on Vercel
 
-Free tier: 5 invoices/month. Start tier: 99 Kč/month (unlimited invoices, expenses, cashflow). Pro tier: 249 Kč/month (everything + recurring invoices, reminders, Pohoda export, item templates, multiple sender profiles, price quotes, invoice logo).
+Free tier: unlimited invoices for up to 5 distinct clients (`freeClientLimitHit` in `src/lib/plan.ts`). Start tier: 99 Kč/month (unlimited clients, foreign currencies, quotes, expenses, cashflow, accounting exports — Pohoda, ISDOC, UBL/Peppol, Xero, QuickBooks — and a read-only accountant link `/ucetni/[token]`). Pro tier: 249 Kč/month (everything + recurring invoices, reminders, item templates, multiple sender profiles, invoice logo).
 
 ---
 

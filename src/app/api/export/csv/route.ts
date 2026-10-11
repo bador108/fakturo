@@ -1,4 +1,4 @@
-import { auth } from '@clerk/nextjs/server'
+import { exportUserId } from '@/lib/accountant'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getUserPlan, isPaid } from '@/lib/plan'
@@ -25,7 +25,8 @@ const num = (n: unknown) => (n === null || n === undefined ? '' : String(Number(
 // výdaje jsou součástí placených plánů stejně jako jejich evidence.
 export async function GET(req: Request) {
   const t = await apiT(req)
-  const { userId } = await auth()
+  // přihlášený uživatel, nebo účetní s odkazem (?ucetni=token)
+  const userId = await exportUserId(req)
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const type = new URL(req.url).searchParams.get('type') ?? 'invoices'

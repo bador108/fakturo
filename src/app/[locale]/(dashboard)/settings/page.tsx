@@ -1,5 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Check } from 'lucide-react'
 import { getUserRegion } from '@/lib/userCountry'
 import { CountrySettings } from '@/components/settings/CountrySettings'
@@ -13,9 +13,11 @@ import { BankStatementUpload } from '@/components/BankStatementUpload'
 import { CursorSettings } from '@/components/CursorSettings'
 import { SetPasswordCard } from '@/components/SetPasswordCard'
 import { ProUpsell } from '@/components/ProUpsell'
-import { PohodaExportButton } from '@/components/PohodaExportButton'
-import { FREE_TIER_LIMIT, getEffectivePlan } from '@/lib/stripe'
-import { isPaid, isPro } from '@/lib/plan'
+import { AccountingExport } from '@/components/AccountingExport'
+import { AccountantLink } from '@/components/AccountantLink'
+import { exportFormatsFor } from '@/lib/exportFormats'
+import { getEffectivePlan } from '@/lib/stripe'
+import { isPaid, isPro, invoicedClients, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { getSubscriptionSummary } from '@/lib/subscription'
 import { SubscriptionSettings } from '@/components/SubscriptionSettings'
 import { SettingsSection } from '@/components/settings/SettingsSection'
@@ -27,21 +29,23 @@ export default async function SettingsPage() {
   if (!userId) return null
 
   const t = await getTranslations('settingsPage')
+  const locale = await getLocale()
   const { country } = await getUserRegion(userId)
-  // Pohoda je česká účetní aplikace — export dává smysl jen pro Česko
-  const czech = country.code === 'CZ'
   const db = createServiceClient()
-  const [{ data: profiles }, { data: user }] = await Promise.all([
+  const [{ data: profiles }, { data: user }, { data: accountant }] = await Promise.all([
     db.from('sender_profiles').select('*').eq('user_id', userId).order('is_default', { ascending: false }),
-    db.from('users').select('plan, email, full_name, invoice_count_this_month, reminder_days, reminder_tone, stripe_subscription_id').eq('id', userId).single(),
+    db.from('users').select('plan, email, full_name, reminder_days, reminder_tone, stripe_subscription_id').eq('id', userId).single(),
+    // zvlášť, ať Nastavení fungují i před migrací 14 (sloupec accountant_token)
+    db.from('users').select('accountant_token').eq('id', userId).maybeSingle(),
   ])
+  const accountantToken: string | null = accountant?.accountant_token ?? null
 
   const plan = getEffectivePlan(user?.plan ?? 'free', user?.email)
   // stav předplatného bereme přímo ze Stripe, ať přepínač obnovení vždy sedí
   const subscription = isPaid(user?.plan) ? await getSubscriptionSummary(user?.stripe_subscription_id) : null
   const canBrand = plan === 'start' || plan === 'pro'
   const pro = isPro(plan)
-  const used = user?.invoice_count_this_month ?? 0
+  const used = plan === 'free' ? (await invoicedClients(userId)).size : 0
   const reminderDays: number[] = user?.reminder_days ?? DEFAULT_REMINDER_DAYS
   const reminderTone = isReminderTone(user?.reminder_tone) ? user?.reminder_tone : DEFAULT_REMINDER_TONE
   // jméno do náhledu upomínky — výchozí profil dodavatele, jinak jméno účtu
@@ -90,7 +94,7 @@ export default async function SettingsPage() {
             ) : (
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm text-zinc-600">
-                  {t('freeUsage', { used, limit: FREE_TIER_LIMIT })}
+                  {t('freeUsage', { used, limit: FREE_CLIENT_LIMIT })}
                 </p>
                 <UpgradeButton />
               </div>
@@ -137,16 +141,25 @@ export default async function SettingsPage() {
                 </a>
               ) : null)}
             </div>
-            {czech && <div className="mt-5 border-t border-slate-100 pt-5">
-              {pro ? (
+            <div className="mt-5 border-t border-slate-100 pt-5">
+              {canBrand ? (
                 <div>
                   <p className="text-xs font-medium text-slate-600 mb-2">{t('accountant')}</p>
-                  <PohodaExportButton yearLabel={t('pohodaYear')} />
+                  <AccountingExport formats={exportFormatsFor(country.code)} yearLabel={t('exportYear')} />
+                  <p className="mt-2 text-xs text-slate-400">{t(country.code === 'CZ' ? 'accountingHintCz' : 'accountingHintIntl')}</p>
+                  <AccountantLink
+                    initialToken={accountantToken}
+                    baseUrl={`${process.env.NEXT_PUBLIC_APP_URL ?? 'https://fakturo.online'}${locale === 'cs' ? '' : `/${locale}`}`}
+                    labels={{
+                      title: t('accountantLinkTitle'), text: t('accountantLinkText'), create: t('accountantLinkCreate'),
+                      renew: t('accountantLinkRenew'), revoke: t('accountantLinkRevoke'), copy: t('accountantLinkCopy'), copied: t('accountantLinkCopied'),
+                    }}
+                  />
                 </div>
               ) : (
-                <ProUpsell title={t('pohodaTitle')} description={t('pohodaUpsell')} />
+                <ProUpsell title={t('accountingTitle')} description={t('accountingUpsell')} minPlan="start" />
               )}
-            </div>}
+            </div>
           </SettingsSection>
 
           <SettingsSection id="kurzor" title={t('cursorTitle')} description={t('cursorText')}>

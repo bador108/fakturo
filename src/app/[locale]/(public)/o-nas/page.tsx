@@ -32,6 +32,7 @@ export default function ONasPage({ params: { locale } }: { params: { locale: Loc
 function Content() {
   const t = useTranslations('aboutPage')
   const principles = t.raw('principles') as { title: string; text: string }[]
+  const trust = t.raw('trustItems') as { title: string; text: string }[]
   return (
     <div style={{ background: C.bg, color: C.fg }}>
       {/* Hero */}
@@ -67,6 +68,24 @@ function Content() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      {/* Kdo za tím stojí — provozovatel, data, export, ukončení */}
+      <section style={{ ...cont, padding: '0 32px 96px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'start' }}>
+          <div>
+            <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('trustKicker')}</div>
+            <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', margin: 0, letterSpacing: -1.5 }}>{t('trustTitle')}</h2>
+          </div>
+          <dl style={{ margin: 0 }}>
+            {trust.map(item => (
+              <div key={item.title} style={{ padding: '20px 0', borderTop: `1px solid ${C.border}` }}>
+                <dt style={{ fontSize: 16, fontWeight: 700, letterSpacing: -0.2, marginBottom: 6 }}>{item.title}</dt>
+                <dd style={{ margin: 0, fontSize: 15, color: C.muted, lineHeight: 1.65 }}>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

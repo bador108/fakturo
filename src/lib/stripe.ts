@@ -34,9 +34,6 @@ export function isAppOwner(email?: string | null): boolean {
   return !!email && [OWNER_EMAIL, 'vaclav.urbanec3@gmail.com'].includes(email)
 }
 
-export const FREE_TIER_LIMIT = 5
-export const START_TIER_LIMIT = 999999 // unlimited in practice
-
 export function getPriceId(plan: 'start' | 'pro', billing: 'monthly' | 'annual'): string {
   if (plan === 'start') {
     return billing === 'annual'

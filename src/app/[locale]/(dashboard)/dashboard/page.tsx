@@ -5,7 +5,7 @@ import { createServiceClient } from '@/lib/supabase'
 import { getUserRegion } from '@/lib/userCountry'
 import { convert, getCnbRates } from '@/lib/fx'
 import { getEffectivePlan } from '@/lib/stripe'
-import { isPaid } from '@/lib/plan'
+import { isPaid, distinctClients, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { formatCurrency, formatDate } from '@/lib/utils'
 import { Plus, AlertCircle, FileText } from 'lucide-react'
 import type { Invoice, Expense } from '@/types'
@@ -65,13 +65,13 @@ export default async function DashboardPage() {
   const money = (n: number, currency: string = home.currency) => formatCurrency(n, currency, home.formatLocale)
 
   const db = createServiceClient()
-  const { data: userData } = await db.from('users').select('plan, email, invoice_count_this_month, dashboard_layout').eq('id', userId).single()
+  const { data: userData } = await db.from('users').select('plan, email, dashboard_layout').eq('id', userId).single()
   const plan = getEffectivePlan(userData?.plan ?? 'free', userData?.email)
   const paidPlan = isPaid(plan)
-  const usedThisMonth = userData?.invoice_count_this_month ?? 0
-  const planLabel = plan === 'pro' ? t('planPro') : plan === 'start' ? t('planStart') : t('planFree', { count: usedThisMonth })
 
   const { data: invData } = await db.from('invoices').select('*').eq('user_id', userId).order('issue_date', { ascending: false })
+  // Free: faktur neomezeně, počítají se odběratelé
+  const planLabel = plan === 'pro' ? t('planPro') : plan === 'start' ? t('planStart') : t('planFree', { count: distinctClients(invData ?? []).size, limit: FREE_CLIENT_LIMIT })
   const invoices = (invData ?? []) as Invoice[]
   const today = new Date().toISOString().slice(0, 10)
   // Součty v domácí měně uživatele — faktury v jiných měnách se přepočtou kurzem ČNB

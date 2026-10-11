@@ -14,6 +14,7 @@ import { ClientPicker } from '@/components/ClientPicker'
 import { useToast } from '@/components/Toast'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { calcTotals } from '@/lib/utils'
+import { invoiceIssues } from '@/lib/invoiceValidation'
 import { COUNTRY_CODES, LOCALES, LOCALE_NATIVE_NAMES, getCountry, isLocale, type Locale } from '@/lib/countries'
 import { InvoiceSummary } from './InvoiceSummary'
 import { SendInvoiceModal } from './SendInvoiceModal'
@@ -76,6 +77,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const [senderProfiles, setSenderProfiles] = useState<SenderProfile[]>([])
   const [cnbRates, setCnbRates] = useState<Record<string, number>>({})
   const [vatHint, setVatHint] = useState<Record<number, string>>({})
+  // Chybějící údaje se ukazují u polí až po pokusu o vystavení, pak se přepočítávají při psaní
+  const [showIssues, setShowIssues] = useState(false)
 
   const [form, setForm] = useState<InvoiceFormData>(() => {
     const base: InvoiceFormData = {
@@ -332,7 +335,15 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
 
   const { subtotal, vat_amount, total, vatBreakdown } = calcTotals(form.items, form.vat_payer, form.reverse_charge)
 
+  const issues = showIssues ? invoiceIssues(form) : []
+
   async function save(status: 'draft' | 'sent') {
+    // Vystavit jde jen úplnou fakturu (stejná kontrola běží i na serveru), koncept se uloží i rozpracovaný
+    if (status === 'sent' && invoiceIssues(form).length) {
+      setShowIssues(true)
+      showError(t('incomplete'))
+      return
+    }
     setSaving(true)
     try {
       // calcTotals už respektuje vat_payer/reverse_charge (DPH = 0, když neplátce nebo přenesená daňová povinnost)
@@ -346,6 +357,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       })
       if (!res.ok) {
         const err = await res.json().catch(() => null)
+        if (err?.fields) setShowIssues(true)
         showError(err?.code === 'DUPLICATE_NUMBER' ? t('duplicateNumber') : err?.error ?? t('saveFailed'))
         return
       }
@@ -515,7 +527,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
               <ClientPicker onSelect={loadClientAsSender} />
             </div>
           </div>
-          <Input label={t('name')} value={form.sender_name} onChange={e => set('sender_name', e.target.value)} />
+          <Input label={t('name')} value={form.sender_name} onChange={e => set('sender_name', e.target.value)} error={issues.includes('sender_name') ? t('fieldRequired') : undefined} />
           <Input label={t('address')} value={form.sender_address} onChange={e => set('sender_address', e.target.value)} />
           <div className="grid grid-cols-2 gap-3">
             <Input label={t('city')} value={form.sender_city} onChange={e => set('sender_city', e.target.value)} />
@@ -588,7 +600,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
               <ClientPicker onSelect={loadClient} />
             </div>
           </div>
-          <Input label={t('name')} value={form.client_name} onChange={e => set('client_name', e.target.value)} />
+          <Input label={t('name')} value={form.client_name} onChange={e => set('client_name', e.target.value)} error={issues.includes('client_name') ? t('fieldRequired') : undefined} />
           <Input label={t('address')} value={form.client_address} onChange={e => set('client_address', e.target.value)} />
           <div className="grid grid-cols-2 gap-3">
             <Input label={t('city')} value={form.client_city} onChange={e => set('client_city', e.target.value)} />
@@ -712,6 +724,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
             )}
           </div>
         ))}
+
+        {issues.includes('items') && <p className="text-xs text-red-500">{t('itemRequired')}</p>}
 
         <Button variant="ghost" size="sm" onClick={addItem} type="button">
           <Plus className="h-4 w-4" />

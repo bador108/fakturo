@@ -116,7 +116,7 @@ function GdprCs() {
           <p>Vaše data sdílíme pouze s důvěryhodnými zpracovateli v nezbytném rozsahu:</p>
           <BulletList items={[
             'Clerk Inc. — autentizace uživatelů (USA, standardní smluvní doložky EU)',
-            'Supabase Inc. — databáze a úložiště (EU region — Frankfurt)',
+            'Supabase Inc. — databáze a úložiště (Londýn, Velká Británie — země s rozhodnutím EU o odpovídající ochraně osobních údajů)',
             'Stripe Inc. — zpracování plateb (USA, standardní smluvní doložky EU)',
             'Vercel Inc. — hosting webové aplikace (USA, standardní smluvní doložky EU)',
             'Resend Inc. — odesílání e-mailů a příjem účtenek zaslaných e-mailem (USA, standardní smluvní doložky EU)',

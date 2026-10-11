@@ -101,7 +101,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
         <div style={{ padding: '32px 32px 36px', borderRadius: 18, border: `1px solid ${C.border}` }}>
           <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, lineHeight: 1.15, margin: '0 0 10px' }}>Vystav fakturu za 30 vteřin</h2>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '0 0 22px' }}>
-            Pět faktur měsíčně zdarma, bez kreditní karty. Fakturo hlídá platby a posílá upomínky za tebe.
+            Neomezeně faktur zdarma. Fakturo hlídá platby a posílá upomínky za tebe.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
@@ -109,7 +109,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.primary, color: C.bg, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
             >
-              Začít zdarma →
+              Začít zdarma
             </Link>
             <Link
               href="/generator"
@@ -135,7 +135,6 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
                 style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '16px 0', borderBottom: `1px solid ${C.border}`, textDecoration: 'none', color: C.fg }}
               >
                 <span style={{ fontSize: 17, fontWeight: 500 }}>{r.title}</span>
-                <span aria-hidden style={{ color: C.primary }}>→</span>
               </Link>
             ))}
           </div>

@@ -1,16 +1,17 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
-import { FREE_TIER_LIMIT, getEffectivePlan } from '@/lib/stripe'
-import { isPaid } from '@/lib/plan'
+import { getEffectivePlan } from '@/lib/stripe'
+import { isPaid, freeClientLimitHit, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { generateInvoiceNumber } from '@/lib/utils'
 import { regionForNewUser } from '@/lib/ensureUser'
 import { getUserRegion } from '@/lib/userCountry'
 import { apiT } from '@/lib/apiLocale'
+import { parseInvoiceBody } from '@/lib/invoiceValidation'
 import type { InvoiceFormData } from '@/types'
 
 async function ensureUser(userId: string, db: ReturnType<typeof createServiceClient>) {
-  const { data: existing } = await db.from('users').select('id, plan, email, invoice_count_this_month, invoice_count_reset_at').eq('id', userId).single()
+  const { data: existing } = await db.from('users').select('id, plan, email').eq('id', userId).single()
   if (existing) return existing
 
   // Auto-create user if missing
@@ -61,23 +62,10 @@ export async function POST(req: Request) {
 
   if (!user) return NextResponse.json({ error: t('userCreateFailed') }, { status: 500 })
 
-  // Reset counter if new month
-  const lastReset = new Date(user.invoice_count_reset_at)
-  const now = new Date()
-  let count = user.invoice_count_this_month
-  if (lastReset.getMonth() !== now.getMonth() || lastReset.getFullYear() !== now.getFullYear()) {
-    count = 0
-    await db.from('users').update({ invoice_count_this_month: 0, invoice_count_reset_at: now.toISOString() }).eq('id', userId)
-  }
-
-  if (getEffectivePlan(user.plan, user.email) === 'free' && count >= FREE_TIER_LIMIT) {
-    return NextResponse.json(
-      { error: t('limitReached', { limit: FREE_TIER_LIMIT }), code: 'LIMIT_REACHED' },
-      { status: 403 }
-    )
-  }
-
-  const body = await req.json() as InvoiceFormData & {
+  // Vystavená faktura musí mít dodavatele, odběratele a položku s cenou — jinak by spotřebovala číslo
+  const parsed = parseInvoiceBody(await req.json().catch(() => null))
+  if ('error' in parsed) return NextResponse.json({ error: t(parsed.error), code: 'INVALID', fields: parsed.fields }, { status: 400 })
+  const body = parsed.data as unknown as InvoiceFormData & {
     subtotal: number; vat_amount: number; total: number; status: string
   }
 
@@ -85,6 +73,11 @@ export async function POST(req: Request) {
 
   if (body.invoice_type === 'nabidka' && !isPaid(effectivePlan)) {
     return NextResponse.json({ error: t('quotesPaid'), code: 'START_REQUIRED' }, { status: 403 })
+  }
+
+  // Free: faktur neomezeně, odběratelů nejvýš FREE_CLIENT_LIMIT
+  if (!isPaid(effectivePlan) && await freeClientLimitHit(userId, body)) {
+    return NextResponse.json({ error: t('clientLimit', { limit: FREE_CLIENT_LIMIT }), code: 'START_REQUIRED' }, { status: 403 })
   }
 
   // Cizí měna = jiná než domácí měna země uživatele (CZK v Česku, USD v USA…)
@@ -149,8 +142,6 @@ export async function POST(req: Request) {
     const { error: itemsErr } = await db.from('invoice_items').insert(rows)
     if (itemsErr) return NextResponse.json({ error: itemsErr.message }, { status: 500 })
   }
-
-  await db.from('users').update({ invoice_count_this_month: count + 1 }).eq('id', userId)
 
   return NextResponse.json(invoice, { status: 201 })
 }

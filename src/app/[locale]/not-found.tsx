@@ -89,7 +89,7 @@ export default async function NotFound() {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 24px' }}>
                 {quickLinks.map(([href, label]) => (
                   <Link key={href} href={href} style={{ fontSize: 15, color: C.fg2, fontWeight: 500, textDecoration: 'none' }}>
-                    {t(label)} →
+                    {t(label)}
                   </Link>
                 ))}
               </div>
