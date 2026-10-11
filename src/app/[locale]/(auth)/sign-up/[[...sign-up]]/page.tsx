@@ -6,7 +6,7 @@ import { useAuth, useClerk } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import {
-  AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useLocalizedPath,
+  AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useClerkErrorMessage, useLocalizedPath,
 } from '@/components/auth/AuthParts'
 
 // Clerkův JS klient si na custom doméně občas nestihne správně dotáhnout skript
@@ -27,10 +27,7 @@ export default function SignUpPage() {
   const router = useRouter()
   const localized = useLocalizedPath()
 
-  const errMsg = (err: unknown): string => {
-    const e = err as { errors?: { message?: string; longMessage?: string }[]; message?: string }
-    return e?.errors?.[0]?.longMessage ?? e?.errors?.[0]?.message ?? e?.message ?? t('genericError')
-  }
+  const errMsg = useClerkErrorMessage()
 
   useEffect(() => {
     if (isSignedIn) router.replace('/dashboard')
@@ -63,12 +60,14 @@ export default function SignUpPage() {
   }
 
   function handleFailure(err: unknown) {
-    const msg = errMsg(err)
-    if (looksLikeStaleClientError(msg)) {
+    // Rozpoznává se podle původní anglické hlášky Clerku, ne podle přeložené
+    const raw = err as { errors?: { message?: string; longMessage?: string }[]; message?: string }
+    const original = raw?.errors?.[0]?.longMessage ?? raw?.errors?.[0]?.message ?? raw?.message ?? ''
+    if (looksLikeStaleClientError(original)) {
       setNotice(t('finishing'))
       window.setTimeout(() => window.location.reload(), 1200)
     } else {
-      setError(msg)
+      setError(errMsg(err))
     }
   }
 

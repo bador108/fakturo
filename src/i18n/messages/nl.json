@@ -157,7 +157,23 @@
     "confirm": "Bevestig en ga verder",
     "back": "Terug",
     "finishing": "Wacht even, we zijn je aanmelding aan het afronden…",
-    "verifyCheckCode": "De verificatie kon niet worden voltooid. Controleer de code."
+    "verifyCheckCode": "De verificatie kon niet worden voltooid. Controleer de code.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Er is geen account met dit e-mailadres.",
+      "form_password_incorrect": "Onjuist wachtwoord.",
+      "form_identifier_exists": "Er bestaat al een account met dit e-mailadres. Log in.",
+      "form_password_pwned": "Dit wachtwoord kwam voor in een datalek. Kies een ander wachtwoord.",
+      "form_password_length_too_short": "Het wachtwoord is te kort, er zijn minstens 8 tekens nodig.",
+      "form_password_not_strong_enough": "Het wachtwoord is te zwak. Voeg meer tekens of woorden toe.",
+      "form_code_incorrect": "De code klopt niet. Controleer hem en probeer het opnieuw.",
+      "verification_expired": "De code is verlopen. Vraag een nieuwe aan.",
+      "verification_failed": "Verificatie mislukt. Probeer het opnieuw.",
+      "too_many_requests": "Te veel pogingen. Probeer het zo meteen opnieuw.",
+      "form_param_format_invalid": "Vul een geldig e-mailadres in.",
+      "strategy_for_user_invalid": "Bij dit account log je in met Google.",
+      "session_exists": "Je bent al ingelogd.",
+      "captcha_invalid": "De botcontrole is mislukt. Laad de pagina opnieuw en probeer het nog eens."
+    }
   },
   "compare": {
     "kicker": "Vergelijk",

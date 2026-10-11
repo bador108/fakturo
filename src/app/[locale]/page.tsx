@@ -382,9 +382,10 @@ function UseCases() {
 
 function TrustBadge({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 999 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 999, maxWidth: '100%' }}>
       <span style={{ width: 28, height: 28, borderRadius: 999, background: C.primarySoft, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{icon}</span>
-      <span style={{ fontSize: 13, fontWeight: 600, color: C.fg2, whiteSpace: 'nowrap' }}>{text}</span>
+      {/* dlouhé texty (it, pl) se na mobilu musí zalomit, jinak stránka přeteče do strany */}
+      <span style={{ fontSize: 13, fontWeight: 600, color: C.fg2, minWidth: 0 }}>{text}</span>
     </div>
   )
 }

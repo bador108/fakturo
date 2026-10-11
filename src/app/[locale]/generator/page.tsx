@@ -18,9 +18,10 @@ import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate } from '@/typ
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
 
 // Prázdná faktura pro zemi návštěvníka: měna, základní sazba DPH, jednotka v jazyce stránky.
-function emptyForm(code: CountryCode, unit: string): InvoiceFormData {
+// Stránka je statická (vykreslená při buildu) — první render proto bez data (today = ''), jinak by se
+// datum z buildu neshodovalo s dnešním v prohlížeči (chyby hydratace #418/#425). Datum doplní efekt níže.
+function emptyForm(code: CountryCode, unit: string, today: string): InvoiceFormData {
   const c = COUNTRIES[code]
-  const today = todayIso()
   return {
     invoice_type: 'faktura',
     sender_name: '', sender_address: '', sender_city: '', sender_zip: '', sender_country: code,
@@ -28,7 +29,7 @@ function emptyForm(code: CountryCode, unit: string): InvoiceFormData {
     sender_logo_url: '', sender_business_registry: '', sender_web: '',
     client_name: '', client_address: '', client_city: '', client_zip: '', client_country: code, client_ico: '',
     client_dic: '', client_email: '',
-    invoice_number: `${new Date().getFullYear()}0001`, issue_date: today, duzp: today, due_date: addDays(today, 14),
+    invoice_number: today ? `${today.slice(0, 4)}0001` : '', issue_date: today, duzp: today, due_date: today ? addDays(today, 14) : '',
     variable_symbol: '', payment_method: 'bank_transfer',
     currency: c.currency, vat_payer: c.vatIdLabel !== null, reverse_charge: false, notes: '',
     items: [{ description: '', quantity: 1, unit, unit_price: 0, vat_rate: c.vatRates[0] }],
@@ -40,7 +41,7 @@ export default function GeneratorPage() {
   const tf = useTranslations('invoiceForm')
   const locale = useLocale()
   const { country, ready } = useCountry()
-  const [form, setForm] = useState<InvoiceFormData>(() => emptyForm(country, tf('defaultUnit')))
+  const [form, setForm] = useState<InvoiceFormData>(() => emptyForm(country, tf('defaultUnit'), ''))
   const [currentVatRate, setCurrentVatRate] = useState<VatRate>(COUNTRIES[country].vatRates[0])
   const [loading, setLoading] = useState(false)
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
@@ -54,7 +55,7 @@ export default function GeneratorPage() {
   useEffect(() => {
     if (!ready) return
     const params = new URLSearchParams(window.location.search)
-    const preset = emptyForm(country, tf('defaultUnit'))
+    const preset = emptyForm(country, tf('defaultUnit'), todayIso())
     if (params.get('typ') === 'zalohova') preset.invoice_type = 'zalohova'
     if (params.get('neplatce') === '1') preset.vat_payer = false
     setForm(preset)

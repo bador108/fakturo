@@ -5,7 +5,7 @@ import { useSignIn, useAuth, useClerk } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import {
-  AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useLocalizedPath,
+  AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useClerkErrorMessage, useLocalizedPath,
 } from '@/components/auth/AuthParts'
 
 type Mode = 'sign-in' | 'forgot-request' | 'forgot-verify' | '2fa-email' | '2fa-unsupported'
@@ -18,9 +18,8 @@ export default function SignInPage() {
   const router = useRouter()
   const localized = useLocalizedPath()
 
-  // Hlášky Clerku chodí anglicky; bez nich obecná hláška v jazyce stránky
-  const errMsg = (error: { message?: string; longMessage?: string } | null): string | null =>
-    error ? error.longMessage ?? error.message ?? t('genericError') : null
+  const clerkMessage = useClerkErrorMessage()
+  const errMsg = (error: unknown): string | null => (error ? clerkMessage(error) : null)
 
   useEffect(() => {
     if (isSignedIn) router.replace('/dashboard')

@@ -157,7 +157,23 @@
     "confirm": "Confirmer et continuer",
     "back": "Retour",
     "finishing": "Un instant, nous finalisons votre inscription…",
-    "verifyCheckCode": "La vérification n’a pas pu être terminée. Vérifiez le code."
+    "verifyCheckCode": "La vérification n’a pas pu être terminée. Vérifiez le code.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Aucun compte n’existe avec cette adresse e-mail.",
+      "form_password_incorrect": "Mot de passe incorrect.",
+      "form_identifier_exists": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous.",
+      "form_password_pwned": "Ce mot de passe figure dans une fuite de données. Choisissez-en un autre.",
+      "form_password_length_too_short": "Le mot de passe est trop court, il faut au moins 8 caractères.",
+      "form_password_not_strong_enough": "Le mot de passe est trop faible. Ajoutez des caractères ou des mots.",
+      "form_code_incorrect": "Ce code ne correspond pas. Vérifiez-le et réessayez.",
+      "verification_expired": "Le code a expiré. Demandez-en un nouveau.",
+      "verification_failed": "La vérification a échoué. Veuillez réessayer.",
+      "too_many_requests": "Trop de tentatives. Réessayez dans un instant.",
+      "form_param_format_invalid": "Saisissez une adresse e-mail valide.",
+      "strategy_for_user_invalid": "Ce compte se connecte avec Google.",
+      "session_exists": "Vous êtes déjà connecté.",
+      "captcha_invalid": "La vérification anti-robot a échoué. Rechargez la page et réessayez."
+    }
   },
   "home": {
     "metaTitle": "Fakturo – une facture en 30 secondes | facturation pour freelances",

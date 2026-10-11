@@ -157,7 +157,23 @@
     "confirm": "Potvrdit a pokračovat",
     "back": "Zpět",
     "finishing": "Chvilku strpení, dokončujeme registraci…",
-    "verifyCheckCode": "Ověření se nepodařilo dokončit. Zkontroluj kód."
+    "verifyCheckCode": "Ověření se nepodařilo dokončit. Zkontroluj kód.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Účet s tímto e-mailem neexistuje.",
+      "form_password_incorrect": "Nesprávné heslo.",
+      "form_identifier_exists": "Účet s tímto e-mailem už existuje. Přihlas se.",
+      "form_password_pwned": "Tohle heslo se objevilo v úniku dat. Zvol prosím jiné.",
+      "form_password_length_too_short": "Heslo je moc krátké, musí mít aspoň 8 znaků.",
+      "form_password_not_strong_enough": "Heslo je moc slabé. Přidej další znaky nebo slova.",
+      "form_code_incorrect": "Kód nesedí. Zkontroluj ho a zkus to znovu.",
+      "verification_expired": "Platnost kódu vypršela. Pošli si nový.",
+      "verification_failed": "Ověření se nepovedlo. Zkus to znovu.",
+      "too_many_requests": "Příliš mnoho pokusů. Zkus to prosím za chvíli.",
+      "form_param_format_invalid": "Zadej platný e-mail.",
+      "strategy_for_user_invalid": "K tomuto účtu se přihlašuješ přes Google.",
+      "session_exists": "Už jsi přihlášený.",
+      "captcha_invalid": "Ověření proti robotům se nepovedlo. Obnov stránku a zkus to znovu."
+    }
   },
   "home": {
     "metaTitle": "Faktura online zdarma pro OSVČ – Fakturo",

@@ -157,7 +157,23 @@
     "confirm": "Potwierdź i kontynuuj",
     "back": "Powrót",
     "finishing": "Chwileczkę, kończymy twoją rejestrację…",
-    "verifyCheckCode": "Nie udało się zakończyć weryfikacji. Sprawdź kod."
+    "verifyCheckCode": "Nie udało się zakończyć weryfikacji. Sprawdź kod.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Nie ma konta z tym adresem e-mail.",
+      "form_password_incorrect": "Nieprawidłowe hasło.",
+      "form_identifier_exists": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
+      "form_password_pwned": "To hasło pojawiło się w wycieku danych. Wybierz inne.",
+      "form_password_length_too_short": "Hasło jest za krótkie, musi mieć co najmniej 8 znaków.",
+      "form_password_not_strong_enough": "Hasło jest za słabe. Dodaj więcej znaków lub słów.",
+      "form_code_incorrect": "Kod się nie zgadza. Sprawdź go i spróbuj ponownie.",
+      "verification_expired": "Kod wygasł. Poproś o nowy.",
+      "verification_failed": "Weryfikacja się nie powiodła. Spróbuj ponownie.",
+      "too_many_requests": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
+      "form_param_format_invalid": "Podaj prawidłowy adres e-mail.",
+      "strategy_for_user_invalid": "Do tego konta logujesz się przez Google.",
+      "session_exists": "Jesteś już zalogowany.",
+      "captcha_invalid": "Weryfikacja antybotowa się nie powiodła. Odśwież stronę i spróbuj ponownie."
+    }
   },
   "compare": {
     "kicker": "Porównaj",

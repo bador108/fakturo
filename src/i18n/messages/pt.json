@@ -157,7 +157,23 @@
     "confirm": "Confirmar e continuar",
     "back": "Voltar",
     "finishing": "Espera aí, estamos a finalizar o teu registo…",
-    "verifyCheckCode": "Não foi possível concluir a verificação. Verifica o código."
+    "verifyCheckCode": "Não foi possível concluir a verificação. Verifica o código.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Não existe nenhuma conta com este e-mail.",
+      "form_password_incorrect": "Palavra-passe incorreta.",
+      "form_identifier_exists": "Já existe uma conta com este e-mail. Inicia sessão.",
+      "form_password_pwned": "Esta palavra-passe apareceu numa fuga de dados. Escolhe outra.",
+      "form_password_length_too_short": "A palavra-passe é demasiado curta, precisa de pelo menos 8 caracteres.",
+      "form_password_not_strong_enough": "A palavra-passe é demasiado fraca. Acrescenta mais caracteres ou palavras.",
+      "form_code_incorrect": "O código não corresponde. Verifica-o e tenta novamente.",
+      "verification_expired": "O código expirou. Pede um novo.",
+      "verification_failed": "A verificação falhou. Tenta novamente.",
+      "too_many_requests": "Demasiadas tentativas. Tenta novamente daqui a pouco.",
+      "form_param_format_invalid": "Introduz um e-mail válido.",
+      "strategy_for_user_invalid": "Esta conta inicia sessão com o Google.",
+      "session_exists": "Já tens sessão iniciada.",
+      "captcha_invalid": "A verificação anti-bots falhou. Recarrega a página e tenta novamente."
+    }
   },
   "compare": {
     "kicker": "Comparar",
@@ -363,7 +379,7 @@
         "a": "Sim. Sem prazo de pré-aviso. Basta um clique em «Definições» e está feito. Podes descarregar os teus dados em PDF e CSV."
       },
       {
-        "q": "Fakturo É novo — por que é que devia confiar nele?",
+        "q": "O Fakturo é novo — por que é que devia confiar nele?",
         "a": "Estamos a desenvolvê-lo do zero, de acordo com as regras atuais, sem código antigo que arraste anos de compromissos. Não precisas acreditar apenas na nossa palavra: começa com o plano gratuito e leva os teus dados contigo em PDF ou CSV quando quiseres. Se não te agradar, nada te impede de sair."
       },
       {
@@ -970,7 +986,7 @@
   },
   "aboutPage": {
     "metaTitle": "Sobre – Fakturo",
-    "metaDescription": "Fakturo É uma ferramenta moderna de faturação para freelancers. Criamos soluções de faturação para quem trabalha a sério.",
+    "metaDescription": "O Fakturo é uma ferramenta moderna de faturação para freelancers. Criamos soluções de faturação para quem trabalha a sério.",
     "kicker": "Sobre",
     "title": "A faturação como deve ser em 2026",
     "textA": "Fakturo O Fakturo surgiu da frustração. As ferramentas de faturação que já existem são demasiado complicadas, demasiado caras ou demasiado feias. Acreditamos que é possível fazer melhor.",

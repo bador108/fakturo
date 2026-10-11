@@ -17,6 +17,23 @@ export function useLocalizedPath() {
   return (href: string) => getPathname({ href, locale })
 }
 
+type ClerkErr = { code?: string; message?: string; longMessage?: string }
+
+// Hlášky Clerku chodí anglicky. Známé kódy chyb přeložíme, jinak obecná hláška v jazyce stránky
+// (anglický text Clerku jen na anglické verzi).
+export function useClerkErrorMessage() {
+  const t = useTranslations('auth')
+  const locale = useLocale()
+  return (err: unknown): string => {
+    const e = err as (ClerkErr & { errors?: ClerkErr[] }) | null
+    const first = e?.errors?.[0] ?? e
+    const key = `clerkErrors.${first?.code}` as never
+    if (first?.code && t.has(key)) return t(key)
+    if (locale === 'en') return first?.longMessage ?? first?.message ?? t('genericError')
+    return t('genericError')
+  }
+}
+
 export function GoogleIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

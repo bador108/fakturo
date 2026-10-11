@@ -157,7 +157,23 @@
     "confirm": "Confirmar y continuar",
     "back": "Atrás",
     "finishing": "Espera un momento, estamos terminando tu registro…",
-    "verifyCheckCode": "No se ha podido completar la verificación. Comprueba el código."
+    "verifyCheckCode": "No se ha podido completar la verificación. Comprueba el código.",
+    "clerkErrors": {
+      "form_identifier_not_found": "No hay ninguna cuenta con este correo.",
+      "form_password_incorrect": "Contraseña incorrecta.",
+      "form_identifier_exists": "Ya existe una cuenta con este correo. Inicia sesión.",
+      "form_password_pwned": "Esta contraseña apareció en una filtración de datos. Elige otra.",
+      "form_password_length_too_short": "La contraseña es demasiado corta, necesita al menos 8 caracteres.",
+      "form_password_not_strong_enough": "La contraseña es demasiado débil. Añade más caracteres o palabras.",
+      "form_code_incorrect": "El código no coincide. Revísalo e inténtalo de nuevo.",
+      "verification_expired": "El código ha caducado. Pide uno nuevo.",
+      "verification_failed": "La verificación ha fallado. Inténtalo de nuevo.",
+      "too_many_requests": "Demasiados intentos. Inténtalo de nuevo en un momento.",
+      "form_param_format_invalid": "Introduce un correo válido.",
+      "strategy_for_user_invalid": "Esta cuenta inicia sesión con Google.",
+      "session_exists": "Ya has iniciado sesión.",
+      "captcha_invalid": "La comprobación antibots ha fallado. Recarga la página e inténtalo de nuevo."
+    }
   },
   "compare": {
     "kicker": "Comparar",
@@ -861,7 +877,7 @@
     "ctaText": "Regístrate en un minuto y factura sin límite gratis."
   },
   "pricingPage": {
-    "metaTitle": "Precios: Fakturo",
+    "metaTitle": "Precios – Fakturo",
     "metaDescription": "Precios sencillos y sin sorpresas. Plan Free (facturas ilimitadas para 5 clientes), Start por CZK 99 al mes, Pro por CZK 249 al mes.",
     "kicker": "Precios",
     "titleA": "Precios sencillos",
@@ -1020,7 +1036,7 @@
     ]
   },
   "contactPage": {
-    "metaTitle": "Contacto: Fakturo",
+    "metaTitle": "Contacto – Fakturo",
     "metaDescription": "Escríbenos. Estaremos encantados de responder a tus preguntas, comentarios o problemas técnicos.",
     "kicker": "Contacto",
     "title": "Ponte en contacto con nosotros",
@@ -2176,7 +2192,7 @@
     "delete": "Eliminar gasto"
   },
   "generator": {
-    "metaTitle": "Generador de facturas gratis, sin necesidad de registrarte: Fakturo",
+    "metaTitle": "Generador de facturas gratis sin registro – Fakturo",
     "metaDescription": "Crea una factura online en cuestión de minutos y descárgala en formato PDF. Sin necesidad de registrarte, con el IVA correspondiente a tu país y un código QR de pago.",
     "appName": "Generador de facturas gratuito",
     "breadcrumb": "Generador de facturas",

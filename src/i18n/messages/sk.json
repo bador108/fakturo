@@ -157,7 +157,23 @@
     "confirm": "Potvrdiť a pokračovať",
     "back": "Späť",
     "finishing": "Počkajte, dokončujeme vašu registráciu…",
-    "verifyCheckCode": "Overenie sa nepodarilo dokončiť. Skontrolujte kód."
+    "verifyCheckCode": "Overenie sa nepodarilo dokončiť. Skontrolujte kód.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Účet s týmto e-mailom neexistuje.",
+      "form_password_incorrect": "Nesprávne heslo.",
+      "form_identifier_exists": "Účet s týmto e-mailom už existuje. Prihláste sa.",
+      "form_password_pwned": "Toto heslo sa objavilo v úniku dát. Zvoľte prosím iné.",
+      "form_password_length_too_short": "Heslo je príliš krátke, musí mať aspoň 8 znakov.",
+      "form_password_not_strong_enough": "Heslo je príliš slabé. Pridajte ďalšie znaky alebo slová.",
+      "form_code_incorrect": "Kód nesedí. Skontrolujte ho a skúste to znova.",
+      "verification_expired": "Platnosť kódu vypršala. Pošlite si nový.",
+      "verification_failed": "Overenie sa nepodarilo. Skúste to znova.",
+      "too_many_requests": "Príliš veľa pokusov. Skúste to prosím o chvíľu.",
+      "form_param_format_invalid": "Zadajte platný e-mail.",
+      "strategy_for_user_invalid": "K tomuto účtu sa prihlasujete cez Google.",
+      "session_exists": "Už ste prihlásený.",
+      "captcha_invalid": "Overenie proti robotom sa nepodarilo. Obnovte stránku a skúste to znova."
+    }
   },
   "compare": {
     "kicker": "Porovnať",

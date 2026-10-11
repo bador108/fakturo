@@ -74,7 +74,17 @@ const withClerk = clerkMiddleware(async (auth, req) => {
     }
   }
 
-  if (isProtectedPage(req)) await auth.protect()
+  // Nepřihlášeného vždy přesměrovat na přihlášení v jeho jazyce. auth.protect() vracel u požadavků,
+  // které nechtějí HTML (Accept */*, RSC), 404 stránku, kterou pak CDN servírovalo z cache.
+  if (isProtectedPage(req)) {
+    const { userId } = await auth()
+    if (!userId) {
+      const pathLocale = localeOf(pathname)
+      const signIn = new URL(pathLocale ? `/${pathLocale}/sign-in` : '/sign-in', req.url)
+      signIn.searchParams.set('redirect_url', req.url)
+      return NextResponse.redirect(signIn)
+    }
+  }
   return localize(req)
 })
 

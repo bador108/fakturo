@@ -54,7 +54,8 @@ function BulletList({ items }: { items: string[] }) {
 
 export default function ObchodniPodminkyPage({ params: { locale } }: { params: { locale: Locale } }) {
   setRequestLocale(locale)
-  return locale === 'cs' ? <TermsCs /> : <TermsEn />
+  // Mimo češtinu se ukazuje anglický text — čtečky a vyhledávače musí vědět, že je anglicky
+  return locale === 'cs' ? <TermsCs /> : <div lang="en"><TermsEn /></div>
 }
 
 function TermsCs() {

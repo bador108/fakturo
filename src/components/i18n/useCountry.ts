@@ -42,13 +42,17 @@ export function useCountry() {
     setChosen(code)
     window.dispatchEvent(new Event(COUNTRY_CHOSEN_EVENT))
     const target = lang ?? COUNTRIES[code].locale
-    // Přihlášenému se země uloží k účtu (daně, faktury). Nepřihlášenému API vrátí 401 — nevadí.
-    // Počkat na uložení, ať obnovená appka už počítá s novou zemí.
-    await fetch('/api/settings/country', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ country: code, locale: target }),
-    }).catch(() => {})
+    // Přihlášenému se země uloží k účtu (daně, faktury); počkat na uložení, ať obnovená appka už počítá
+    // s novou zemí. Nepřihlášenému stačí cookie — volání by jen skončilo chybou (veřejný web Clerk nenačítá,
+    // přihlášení poznáme podle jeho cookie __client_uat, „0“ = odhlášen).
+    const uat = readCookie('__client_uat')
+    if (uat && uat !== '0') {
+      await fetch('/api/settings/country', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ country: code, locale: target }),
+      }).catch(() => {})
+    }
     if (target !== locale) router.replace(pathname, { locale: target })
     else router.refresh()
   }, [locale, pathname, router])

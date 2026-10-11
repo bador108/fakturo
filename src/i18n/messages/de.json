@@ -157,7 +157,23 @@
     "confirm": "Bestätigen und fortfahren",
     "back": "Zurück",
     "finishing": "Einen Moment, wir schließen deine Registrierung ab…",
-    "verifyCheckCode": "Die Bestätigung konnte nicht abgeschlossen werden. Prüfe den Code."
+    "verifyCheckCode": "Die Bestätigung konnte nicht abgeschlossen werden. Prüfe den Code.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Zu dieser E-Mail-Adresse gibt es kein Konto.",
+      "form_password_incorrect": "Falsches Passwort.",
+      "form_identifier_exists": "Zu dieser E-Mail-Adresse gibt es bereits ein Konto. Melde dich an.",
+      "form_password_pwned": "Dieses Passwort tauchte in einem Datenleck auf. Bitte wähle ein anderes.",
+      "form_password_length_too_short": "Das Passwort ist zu kurz, es braucht mindestens 8 Zeichen.",
+      "form_password_not_strong_enough": "Das Passwort ist zu schwach. Füge weitere Zeichen oder Wörter hinzu.",
+      "form_code_incorrect": "Der Code stimmt nicht. Prüfe ihn und versuche es erneut.",
+      "verification_expired": "Der Code ist abgelaufen. Fordere einen neuen an.",
+      "verification_failed": "Die Bestätigung ist fehlgeschlagen. Bitte versuche es erneut.",
+      "too_many_requests": "Zu viele Versuche. Bitte versuche es gleich noch einmal.",
+      "form_param_format_invalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "strategy_for_user_invalid": "Bei diesem Konto meldest du dich mit Google an.",
+      "session_exists": "Du bist bereits angemeldet.",
+      "captcha_invalid": "Die Bot-Prüfung ist fehlgeschlagen. Lade die Seite neu und versuche es erneut."
+    }
   },
   "home": {
     "metaTitle": "Fakturo – Rechnung in 30 Sekunden | Rechnungs-App für Freelancer",

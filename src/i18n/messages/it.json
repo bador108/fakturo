@@ -157,7 +157,23 @@
     "confirm": "Conferma e continua",
     "back": "Indietro",
     "finishing": "Aspetta un attimo, stiamo completando la tua registrazione…",
-    "verifyCheckCode": "Non è stato possibile completare la verifica. Controlla il codice."
+    "verifyCheckCode": "Non è stato possibile completare la verifica. Controlla il codice.",
+    "clerkErrors": {
+      "form_identifier_not_found": "Non esiste un account con questa e-mail.",
+      "form_password_incorrect": "Password errata.",
+      "form_identifier_exists": "Esiste già un account con questa e-mail. Accedi.",
+      "form_password_pwned": "Questa password è comparsa in una violazione di dati. Scegline un’altra.",
+      "form_password_length_too_short": "La password è troppo corta, servono almeno 8 caratteri.",
+      "form_password_not_strong_enough": "La password è troppo debole. Aggiungi altri caratteri o parole.",
+      "form_code_incorrect": "Il codice non corrisponde. Controllalo e riprova.",
+      "verification_expired": "Il codice è scaduto. Richiedine uno nuovo.",
+      "verification_failed": "Verifica non riuscita. Riprova.",
+      "too_many_requests": "Troppi tentativi. Riprova tra poco.",
+      "form_param_format_invalid": "Inserisci un’e-mail valida.",
+      "strategy_for_user_invalid": "Questo account accede con Google.",
+      "session_exists": "Hai già effettuato l’accesso.",
+      "captcha_invalid": "Il controllo anti-bot non è riuscito. Ricarica la pagina e riprova."
+    }
   },
   "compare": {
     "kicker": "Confronta",
@@ -363,7 +379,7 @@
         "a": "Sì. Nessun periodo di preavviso. Basta un clic in Impostazioni e il gioco è fatto. Puoi scaricare i tuoi dati in formato PDF e CSV."
       },
       {
-        "q": "Fakturo È una novità: perché dovrei fidarmi?",
+        "q": "Fakturo è una novità: perché dovrei fidarmi?",
         "a": "La stiamo sviluppando da zero secondo gli standard odierni, senza codice obsoleto che si porta dietro anni di compromessi. Non devi crederci sulla parola: prova il piano gratuito e porta via i tuoi dati in formato PDF o CSV quando vuoi. Se non fa per te, niente ti trattiene."
       },
       {
@@ -797,7 +813,7 @@
     "kicker": "Funzionalità",
     "titleA": "Tutto quello che ti serve per emettere una fattura",
     "titleB": "Niente di superfluo",
-    "text": "Fakturo È pensata per permetterti di creare una fattura in 30 secondi, non in 30 minuti.",
+    "text": "Fakturo è pensata per permetterti di creare una fattura in 30 secondi, non in 30 minuti.",
     "cta": "Provala gratis",
     "groups": [
       {
@@ -970,10 +986,10 @@
   },
   "aboutPage": {
     "metaTitle": "Informazioni – Fakturo",
-    "metaDescription": "Fakturo È uno strumento moderno per la fatturazione pensato per i liberi professionisti. Creiamo soluzioni di fatturazione per chi fa un lavoro vero.",
+    "metaDescription": "Fakturo è uno strumento moderno per la fatturazione pensato per i liberi professionisti. Creiamo soluzioni di fatturazione per chi fa un lavoro vero.",
     "kicker": "Informazioni",
     "title": "La fatturazione come dovrebbe essere nel 2026",
-    "textA": "Fakturo È nata dalla frustrazione. Gli strumenti di fatturazione esistenti sono troppo complicati, troppo costosi o troppo brutti. Crediamo che si possa fare di meglio.",
+    "textA": "Fakturo è nata dalla frustrazione. Gli strumenti di fatturazione esistenti sono troppo complicati, troppo costosi o troppo brutti. Crediamo che si possa fare di meglio.",
     "textB": "Abbiamo iniziato in Repubblica Ceca e ora sviluppiamo per liberi professionisti, imprenditori individuali e piccole imprese in tutta Europa e negli Stati Uniti: persone che vogliono dedicare il minor tempo possibile alle pratiche burocratiche e il maggior tempo possibile al lavoro che amano.",
     "valuesKicker": "I nostri valori",
     "valuesTitle": "I quattro principi che seguiamo",

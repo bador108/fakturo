@@ -54,7 +54,8 @@ function BulletList({ items }: { items: string[] }) {
 
 export default function GdprPage({ params: { locale } }: { params: { locale: Locale } }) {
   setRequestLocale(locale)
-  return locale === 'cs' ? <GdprCs /> : <GdprEn />
+  // Mimo češtinu se ukazuje anglický text — čtečky a vyhledávače musí vědět, že je anglicky
+  return locale === 'cs' ? <GdprCs /> : <div lang="en"><GdprEn /></div>
 }
 
 function GdprCs() {
