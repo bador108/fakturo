@@ -31,6 +31,9 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 
 // Stránka je statická a jednou za den se přegeneruje (kvůli roku v patičce).
 export const revalidate = 86400
+// Jen jazyky z generateStaticParams v layoutu. Boti na /wp-login.php apod. (middleware cesty s tečkou
+// přeskakuje) by jinak spustili render s neplatným jazykem a next-intl by sáhl na hlavičky → 500.
+export const dynamicParams = false
 
 const C = {
   bg: '#ffffff', bgSoft: '#fafafa', bgDark: '#0c0c0e',
