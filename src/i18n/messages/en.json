@@ -79,7 +79,8 @@
     "contact": "Contact",
     "gdpr": "Privacy policy",
     "terms": "Terms of service",
-    "rights": "© {year} Fakturo. All rights reserved."
+    "rights": "© {year} Fakturo. All rights reserved.",
+    "generator": "Invoice generator"
   },
   "sidebar": {
     "groupMain": "Main",

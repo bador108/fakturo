@@ -79,7 +79,8 @@
     "contact": "Kontakt",
     "gdpr": "Datenschutzerklärung",
     "terms": "AGB",
-    "rights": "© {year} Fakturo. Alle Rechte vorbehalten."
+    "rights": "© {year} Fakturo. Alle Rechte vorbehalten.",
+    "generator": "Rechnungsgenerator"
   },
   "sidebar": {
     "groupMain": "Hauptmenü",

@@ -79,7 +79,8 @@
     "contact": "Kontakt",
     "gdpr": "Polityka prywatności",
     "terms": "Warunki korzystania z usługi",
-    "rights": "© {year} Fakturo. Wszelkie prawa zastrzeżone."
+    "rights": "© {year} Fakturo. Wszelkie prawa zastrzeżone.",
+    "generator": "Generator faktur"
   },
   "sidebar": {
     "groupMain": "Strona główna",

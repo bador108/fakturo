@@ -79,7 +79,8 @@
     "contact": "Contact",
     "gdpr": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
-    "rights": "© {year} Fakturo. Alle rechten voorbehouden."
+    "rights": "© {year} Fakturo. Alle rechten voorbehouden.",
+    "generator": "Factuurgenerator"
   },
   "sidebar": {
     "groupMain": "Hoofdpagina",

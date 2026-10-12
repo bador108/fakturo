@@ -79,7 +79,12 @@
     "contact": "Kontakt",
     "gdpr": "GDPR",
     "terms": "Obchodní podmínky",
-    "rights": "© {year} Fakturo. Všechna práva vyhrazena."
+    "rights": "© {year} Fakturo. Všechna práva vyhrazena.",
+    "generator": "Generátor faktur",
+    "guideTemplate": "Vzor faktury",
+    "guideHowTo": "Jak vystavit fakturu",
+    "guideRequirements": "Náležitosti faktury",
+    "guideCorrection": "Opravný doklad a dobropis"
   },
   "sidebar": {
     "groupMain": "Hlavní",
@@ -179,7 +184,7 @@
     "metaTitle": "Faktura online zdarma pro OSVČ – Fakturo",
     "metaDescription": "Vystav fakturu online za 30 vteřin. Faktury s QR platbou, automatické upomínky a párování plateb pro OSVČ, plátce i neplátce DPH. Neomezeně faktur zdarma.",
     "ogTitle": "Faktura online za 30 vteřin – Fakturo",
-    "heroTitleA": "Faktura za ",
+    "heroTitleA": "Faktura online za ",
     "heroTitleAccent": "30 vteřin",
     "heroTitleB": "Ne za 30 minut",
     "heroText": "Vystavíš fakturu online za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.",

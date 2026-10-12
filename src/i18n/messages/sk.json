@@ -79,7 +79,8 @@
     "contact": "Kontakt",
     "gdpr": "Zásady ochrany osobných údajov",
     "terms": "Podmienky používania",
-    "rights": "© {year} Fakturo. Všetky práva vyhradené."
+    "rights": "© {year} Fakturo. Všetky práva vyhradené.",
+    "generator": "Generátor faktúr"
   },
   "sidebar": {
     "groupMain": "Hlavná stránka",

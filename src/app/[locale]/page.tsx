@@ -447,7 +447,8 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
       sameAs: ['https://www.tiktok.com/@fakturo.online'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
     },
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fakturo', url: pageUrl, inLanguage: country.formatLocale },
+    // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fakturo', alternateName: 'fakturo.online', url: pageUrl, inLanguage: country.formatLocale },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',

@@ -7,8 +7,13 @@ import { zalohovaFaktura } from './posts/zalohova-faktura-nebo-danovy-doklad'
 import { qrPlatba } from './posts/qr-platba-na-fakture'
 import { vydajeOsvc } from './posts/vydaje-osvc-a-uctenky'
 import { pravidelnaFakturace } from './posts/pravidelna-fakturace'
+import { vzorFaktury } from './posts/vzor-faktury'
+import { jakVystavitFakturu } from './posts/jak-vystavit-fakturu'
+import { opravnyDoklad } from './posts/opravny-danovy-doklad-dobropis'
 
 export const posts: Post[] = [
+  vzorFaktury,
+  jakVystavitFakturu,
   nalezitostiFaktury,
   fakturaNeplatceDph,
   kdyStatPlatcemDph,
@@ -17,6 +22,7 @@ export const posts: Post[] = [
   qrPlatba,
   vydajeOsvc,
   pravidelnaFakturace,
+  opravnyDoklad,
 ]
 
 export function getPost(slug: string): Post | undefined {

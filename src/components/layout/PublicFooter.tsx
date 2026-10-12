@@ -16,6 +16,7 @@ const cols = [
     items: [
       { label: 'features', href: '/funkce' },
       { label: 'pricing', href: '/cenik' },
+      { label: 'generator', href: '/generator' },
       { label: 'recurring', href: '/pravidelne-fakturace' },
     ],
   },
@@ -30,6 +31,10 @@ const cols = [
   {
     title: 'help',
     items: [
+      { label: 'guideTemplate', href: '/blog/vzor-faktury' },
+      { label: 'guideHowTo', href: '/blog/jak-vystavit-fakturu' },
+      { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
+      { label: 'guideCorrection', href: '/blog/opravny-danovy-doklad-dobropis' },
       { label: 'gdpr', href: '/gdpr' },
       { label: 'terms', href: '/obchodni-podminky' },
     ],
@@ -38,7 +43,7 @@ const cols = [
 
 export function PublicFooter() {
   const t = useTranslations('footer')
-  // Blog je o českých předpisech, v jiných jazycích ho nenabízíme.
+  // Blog a návody jsou o českých předpisech, v jiných jazycích je nenabízíme.
   const locale = useLocale()
   return (
     <footer style={{ borderTop: `1px solid ${C.border}`, padding: '64px 32px 32px', maxWidth: 1280, margin: '0 auto' }}>
@@ -55,7 +60,7 @@ export function PublicFooter() {
           <div key={col.title}>
             <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(col.title)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {col.items.filter(it => it.href !== '/blog' || locale === 'cs').map(it => (
+              {col.items.filter(it => !it.href.startsWith('/blog') || locale === 'cs').map(it => (
                 <Link
                   key={it.href}
                   href={it.href}
