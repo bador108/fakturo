@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useSignedIn } from '@/lib/useSignedIn'
 import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
-import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // Stejné tokeny jako zbytek marketingu (viz page.tsx / PublicFooter) — appka
@@ -39,7 +38,6 @@ export function SiteNav() {
   const isSignedIn = useSignedIn()
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState<string | null>(null)
-  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -66,18 +64,30 @@ export function SiteNav() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  useEffect(() => { setOpen(false) }, [pathname])
+  const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
+  // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek)
+  const linkItems = (compact = false) => links.map(l => {
+    const isActive = active === l.id
+    return (
+      <Link
+        key={l.id}
+        href={l.href}
+        className={cn(
+          'shrink-0 whitespace-nowrap rounded-full py-1.5 font-medium transition-colors duration-150',
+          compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-3.5 text-sm',
+        )}
+        style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
+      >
+        {t(l.label)}
+      </Link>
+    )
+  })
 
   return (
-    <header className={cn('sticky top-0 z-40 px-3 transition-[padding-top] duration-200', open ? 'pb-2' : '')} style={{ paddingTop: scrolled ? 8 : 12 }}>
+    <header className="sticky top-0 z-40 px-3 transition-[padding-top] duration-200" style={{ paddingTop: scrolled ? 8 : 12 }}>
       <nav
         className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border backdrop-blur-md transition-shadow duration-200"
-        style={{
-          background: C.surface,
-          borderColor: C.border,
-          boxShadow: scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)',
-          padding: '6px 6px 6px 16px',
-        }}
+        style={{ background: C.surface, borderColor: C.border, boxShadow: shadow, padding: '6px 6px 6px 16px' }}
       >
         <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label={tc('homeAria')}>
           <Image src="/logo.png" alt="Fakturo" width={130} height={26} className="hidden h-6 w-auto min-[420px]:block" />
@@ -85,19 +95,7 @@ export function SiteNav() {
         </Link>
 
         <div className="hidden items-center gap-0.5 rounded-full p-1 lg:flex" style={{ background: C.pill }}>
-          {links.map(l => {
-            const isActive = active === l.id
-            return (
-              <Link
-                key={l.id}
-                href={l.href}
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150"
-                style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
-              >
-                {t(l.label)}
-              </Link>
-            )
-          })}
+          {linkItems()}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -107,69 +105,43 @@ export function SiteNav() {
           {isSignedIn ? (
             <Link
               href="/dashboard"
-              className="hidden items-center rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
+              className="inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
               style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
             >
               {t('dashboard')}
             </Link>
           ) : (
             <>
-              <Link href="/sign-in" className="hidden px-3 py-2 text-sm font-medium transition-colors duration-150 lg:inline-block" style={{ color: C.muted }}>
+              <Link href="/sign-in" className="hidden whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-150 sm:inline-block" style={{ color: C.muted }}>
                 {t('signIn')}
               </Link>
               <Link
                 href="/sign-up"
-                className="hidden items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 md:inline-flex"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
                 style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
               >
                 {t('signUp')}
               </Link>
             </>
           )}
-          <button
-            type="button"
-            onClick={() => setOpen(o => !o)}
-            aria-expanded={open}
-            aria-label={open ? tc('closeMenu') : tc('openMenu')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-150 md:hidden"
-            style={{ background: C.pill, color: C.ink }}
-          >
-            {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
-          </button>
         </div>
       </nav>
 
-      {open && (
-        <div className="mx-auto mt-2 max-w-5xl overflow-hidden rounded-2xl border md:hidden" style={{ background: C.chip, borderColor: C.border }}>
-          {links.map(l => (
-            <Link
-              key={l.id}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="flex h-11 items-center px-5 text-sm font-medium"
-              style={{ color: C.ink, borderBottom: `1px solid ${C.border}` }}
-            >
-              {t(l.label)}
+      {/* Pod lg se odkazy nevejdou vedle loga — místo hamburgeru druhý řádek, vše vidět hned.
+          Dlouhé překlady (pl, es…) se zalomí do dvou řádků, nic se neschová. Na úzkém displeji tu je i přihlášení. */}
+      <div className="mx-auto mt-2 flex max-w-5xl justify-center lg:hidden">
+        <div
+          className="flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border p-1 backdrop-blur-md"
+          style={{ background: C.surface, borderColor: C.border, boxShadow: shadow }}
+        >
+          {linkItems(true)}
+          {!isSignedIn && (
+            <Link href="/sign-in" className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:hidden" style={{ color: C.ink }}>
+              {t('signIn')}
             </Link>
-          ))}
-          <div className="flex flex-col gap-2 p-3">
-            {isSignedIn ? (
-              <Link href="/dashboard" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                {t('dashboard')}
-              </Link>
-            ) : (
-              <>
-                <Link href="/sign-in" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-medium" style={{ color: C.muted, background: C.pill }}>
-                  {t('signIn')}
-                </Link>
-                <Link href="/sign-up" onClick={() => setOpen(false)} className="flex h-11 items-center justify-center rounded-xl text-sm font-semibold text-white" style={{ background: C.primary }}>
-                  {t('signUp')}
-                </Link>
-              </>
-            )}
-          </div>
+          )}
         </div>
-      )}
+      </div>
     </header>
   )
 }
