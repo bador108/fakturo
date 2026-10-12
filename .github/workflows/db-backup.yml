@@ -1,9 +1,9 @@
 # Noční záloha databáze (Supabase free plán nemá vlastní zálohy).
 #
 # Potřebuje dva secrets v repu (Settings → Secrets and variables → Actions):
-#   SUPABASE_DB_PASSWORD  Heslo k databázi přesně tak, jak je (bez URL kódování, žádný connection string).
-#                         Host, port a uživatel jsou níž ve workflow: Session pooler, port 5432. Přímé
-#                         připojení (db.<ref>.supabase.co) je jen IPv6 a z GitHub runneru nejde.
+#   SUPABASE_DB_URL       Connection string ze Supabase → Connect → Session pooler (port 5432), tvar
+#                         postgresql://postgres.<ref>:<heslo>@aws-1-eu-west-2.pooler.supabase.com:5432/postgres.
+#                         Přímé připojení (db.<ref>.supabase.co) je jen IPv6 a z GitHub runneru nejde.
 #   BACKUP_PASSPHRASE     Dlouhé náhodné heslo (32+ znaků). Dump se jím šifruje ještě před nahráním,
 #                         protože repo je veřejné a artefakty by jinak obsahovaly data uživatelů.
 #
@@ -38,23 +38,19 @@ jobs:
 
       - name: Vytvořit šifrovaný dump
         env:
-          PGHOST: aws-1-eu-west-2.pooler.supabase.com
-          PGPORT: '5432'
-          PGUSER: postgres.xiiaunjuhcdtzygauooc
-          PGDATABASE: postgres
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           PGSSLMODE: require
-          PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
         run: |
           set -euo pipefail
-          if [ -z "$PGPASSWORD" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
-            echo "Chybí secret SUPABASE_DB_PASSWORD nebo BACKUP_PASSPHRASE" >&2
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "Chybí secret SUPABASE_DB_URL nebo BACKUP_PASSPHRASE" >&2
             exit 1
           fi
           umask 077
           printf %s "$BACKUP_PASSPHRASE" > "$RUNNER_TEMP/passphrase"
           stamp=$(date -u +%Y-%m-%d)
-          /usr/lib/postgresql/17/bin/pg_dump \
+          /usr/lib/postgresql/17/bin/pg_dump "$SUPABASE_DB_URL" \
             --schema=public --no-owner --no-privileges --format=custom \
             | gpg --batch --yes --pinentry-mode loopback \
                   --passphrase-file "$RUNNER_TEMP/passphrase" \
