@@ -797,7 +797,20 @@
     "noClientEmail": "Cette facture n’a pas d’e-mail client : aucune relance ne sera envoyée.",
     "rowSent": "Envoyée",
     "rowPlanned": "Planifiée",
-    "rowSkipped": "Non envoyée"
+    "rowSkipped": "Non envoyée",
+    "historyTitle": "Historique du document",
+    "history": {
+      "created": "Créé",
+      "updated": "Modifié",
+      "issued": "Émis",
+      "paid": "Marqué comme payé",
+      "unpaid": "Marqué comme impayé",
+      "cancelled": "Annulé par {ref}",
+      "correction": "Corrigé par {ref}",
+      "ddpp": "Reçu de paiement {ref} émis",
+      "converted": "Converti à partir d’un devis",
+      "fromBank": "depuis le relevé bancaire"
+    }
   },
   "settings": {
     "remindersWhen": "Quand envoyer les relances",
@@ -1174,14 +1187,22 @@
     "yes": "oui",
     "no": "non",
     "accountingPaid": "Les exports comptables sont inclus dans les formules Start et Pro.",
-    "accountantLinkPaid": "Le lien pour le comptable est inclus dans les formules Start et Pro."
+    "accountantLinkPaid": "Le lien pour le comptable est inclus dans les formules Start et Pro.",
+    "invoiceLocked": "Un document émis ne peut pas être modifié. Corrigez-le par un avoir ou annulez-le.",
+    "invoiceLockedDelete": "Un document émis ne peut pas être supprimé. Annulez-le ; les deux documents restent enregistrés.",
+    "correctionNotAllowed": "Un avoir ne peut être émis que pour une facture émise.",
+    "alreadyCancelled": "Ce document est déjà annulé.",
+    "stornoReason": "Annulation de la facture {number}",
+    "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
+    "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Facture",
       "zalohova": "Facture d’acompte",
       "opravny": "Avoir",
-      "nabidka": "Devis"
+      "nabidka": "Devis",
+      "ddpp": "Document fiscal pour paiement reçu"
     },
     "titlesNonPayer": {
       "faktura": "Facture",
@@ -1254,7 +1275,11 @@
       "paid": "Payée",
       "overdue": "En retard",
       "cancelled": "Annulée"
-    }
+    },
+    "correctionOf": "Concernant la facture n° {number}",
+    "ddppOf": "Concernant la facture d’acompte n° {number}",
+    "correctionReason": "Motif de la correction",
+    "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}"
   },
   "invoiceForm": {
     "vat": "TVA",
@@ -1277,7 +1302,8 @@
       "faktura": "Facture",
       "zalohova": "Facture d’acompte",
       "nabidka": "Devis",
-      "opravny": "Avoir"
+      "opravny": "Avoir",
+      "ddpp": "Document fiscal pour paiement reçu"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Numéro de facture",
@@ -1363,7 +1389,24 @@
     "saveFailed": "La facture n’a pas pu être enregistrée. Veuillez réessayer.",
     "fieldRequired": "Obligatoire pour émettre la facture",
     "itemRequired": "Ajoutez au moins une ligne avec une description et un prix.",
-    "incomplete": "Renseignez l’émetteur, le client et une ligne avec un prix avant d’émettre la facture. En attendant, vous pouvez l’enregistrer comme brouillon."
+    "incomplete": "Renseignez l’émetteur, le client et une ligne avec un prix avant d’émettre la facture. En attendant, vous pouvez l’enregistrer comme brouillon.",
+    "lock": {
+      "text": "Ce document est émis et ne peut plus être modifié. Corrigez une erreur avec un avoir ou annulez-le.",
+      "cancelled": "Ce document est annulé. Il reste enregistré mais n’est pas compté dans les recettes.",
+      "markPaid": "Marquer comme payée",
+      "markUnpaid": "Marquer comme impayée",
+      "correction": "Avoir",
+      "storno": "Annuler",
+      "stornoConfirm": "Annuler ce document ? Un avoir du montant total est émis et les deux documents restent enregistrés. Action irréversible.",
+      "ddpp": "Reçu de paiement"
+    },
+    "related": {
+      "correctionOf": "Avoir sur la facture {number}.",
+      "ddppOf": "Document fiscal pour le paiement reçu sur la facture d’acompte {number}.",
+      "open": "Ouvrir"
+    },
+    "correctionReason": "Motif de la correction",
+    "correctionReasonPlaceholder": "Ex. remise après réclamation, prix erroné, marchandise retournée"
   },
   "recurringForm": {
     "title": "Nouvelle facture récurrente",

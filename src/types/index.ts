@@ -3,7 +3,8 @@ export type VatRate = number;
 
 export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled';
 
-export type InvoiceType = 'faktura' | 'zalohova' | 'opravny' | 'nabidka';
+// ddpp = daňový doklad k přijaté platbě (k zaplacené zálohové faktuře)
+export type InvoiceType = 'faktura' | 'zalohova' | 'opravny' | 'nabidka' | 'ddpp';
 
 export type InvoiceFilter = 'all' | 'sent' | 'paid' | 'overdue' | 'draft';
 
@@ -114,6 +115,12 @@ export interface Invoice {
   accent_color?: string;
   // Jazyk dokladu (PDF, veřejný odkaz, e-mail); null = jazyk uživatele
   language?: string | null;
+  // Opravný doklad → původní faktura, DDPP → zálohová faktura (číslo uložené rovnou kvůli PDF a exportům)
+  related_invoice_id?: string | null;
+  related_invoice_number?: string | null;
+  correction_reason?: string | null;
+  // Kurz ČNB k DUZP (Kč za 1 jednotku měny) — DPH u faktury v cizí měně se uvádí i v Kč
+  exchange_rate?: number | null;
 
   created_at?: string;
   updated_at?: string;
@@ -159,6 +166,7 @@ export interface InvoiceFormData {
   items: InvoiceItemDraft[];
   accent_color?: string;
   language?: string | null;
+  correction_reason?: string;
 }
 
 export interface SenderProfile {

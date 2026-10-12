@@ -797,7 +797,20 @@
     "noClientEmail": "Táto faktúra neobsahuje e-mailovú adresu klienta, preto nebudú zasielané upomienky.",
     "rowSent": "Odoslané",
     "rowPlanned": "Naplánované",
-    "rowSkipped": "Neodoslané"
+    "rowSkipped": "Neodoslané",
+    "historyTitle": "História dokladu",
+    "history": {
+      "created": "Vytvorený",
+      "updated": "Upravený",
+      "issued": "Vystavený",
+      "paid": "Označený ako zaplatený",
+      "unpaid": "Vrátený na nezaplatený",
+      "cancelled": "Stornovaný dokladom {ref}",
+      "correction": "Opravený dokladom {ref}",
+      "ddpp": "Vystavený doklad k platbe {ref}",
+      "converted": "Prevedený z ponuky na faktúru",
+      "fromBank": "z výpisu banky"
+    }
   },
   "settings": {
     "remindersWhen": "Kedy posielať upomienky",
@@ -1174,14 +1187,22 @@
     "yes": "áno",
     "no": "nie",
     "accountingPaid": "Exporty pre účtovníka sú súčasťou balíkov „Start“ a „Pro“.",
-    "accountantLinkPaid": "Odkaz pre účtovníka je súčasťou balíkov „Start“ a „Pro“."
+    "accountantLinkPaid": "Odkaz pre účtovníka je súčasťou balíkov „Start“ a „Pro“.",
+    "invoiceLocked": "Vystavený doklad sa nedá upraviť. Opravte ho opravným dokladom alebo ho stornujte.",
+    "invoiceLockedDelete": "Vystavený doklad sa nedá zmazať. Zrušte ho stornom, oba doklady zostanú v evidencii.",
+    "correctionNotAllowed": "Opravný doklad sa dá vystaviť len k vystavenej faktúre.",
+    "alreadyCancelled": "Doklad je už stornovaný.",
+    "stornoReason": "Storno faktúry {number}",
+    "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
+    "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Daňová faktúra",
       "zalohova": "Faktúra za zálohu",
       "opravny": "Dobropis",
-      "nabidka": "Cenová ponuka"
+      "nabidka": "Cenová ponuka",
+      "ddpp": "Daňový doklad k prijatej platbe"
     },
     "titlesNonPayer": {
       "faktura": "Faktúra",
@@ -1254,7 +1275,11 @@
       "paid": "Platené",
       "overdue": "Po splatnosti",
       "cancelled": "Zrušené"
-    }
+    },
+    "correctionOf": "K faktúre č. {number}",
+    "ddppOf": "K zálohovej faktúre č. {number}",
+    "correctionReason": "Dôvod opravy",
+    "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}"
   },
   "invoiceForm": {
     "vat": "DPH",
@@ -1277,7 +1302,8 @@
       "faktura": "Faktúra",
       "zalohova": "Faktúra za zálohu",
       "nabidka": "Cenová ponuka",
-      "opravny": "Dobropis"
+      "opravny": "Dobropis",
+      "ddpp": "Daňový doklad k prijatej platbe"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Číslo faktúry",
@@ -1363,7 +1389,24 @@
     "saveFailed": "Faktúru sa nepodarilo uložiť. Skúste to prosím znova.",
     "fieldRequired": "Povinné na vystavenie faktúry",
     "itemRequired": "Pridajte aspoň jednu položku s popisom a cenou.",
-    "incomplete": "Doplňte dodávateľa, odberateľa a položku s cenou, potom faktúru vystavte. Rozpracovanú ju môžete uložiť ako koncept."
+    "incomplete": "Doplňte dodávateľa, odberateľa a položku s cenou, potom faktúru vystavte. Rozpracovanú ju môžete uložiť ako koncept.",
+    "lock": {
+      "text": "Doklad je vystavený a nedá sa upraviť. Chybu opravíte opravným dokladom, zrušíte ho stornom.",
+      "cancelled": "Doklad je stornovaný. Zostáva v evidencii, do príjmov sa nezapočítava.",
+      "markPaid": "Označiť ako zaplatenú",
+      "markUnpaid": "Vrátiť na nezaplatenú",
+      "correction": "Opravný doklad",
+      "storno": "Stornovať",
+      "stornoConfirm": "Stornovať doklad? Vznikne stornovací doklad na celú sumu a oba doklady zostanú v evidencii. Akciu nejde vrátiť.",
+      "ddpp": "Doklad k prijatej platbe"
+    },
+    "related": {
+      "correctionOf": "Opravný doklad k faktúre č. {number}.",
+      "ddppOf": "Daňový doklad k prijatej platbe k zálohovej faktúre č. {number}.",
+      "open": "Otvoriť"
+    },
+    "correctionReason": "Dôvod opravy",
+    "correctionReasonPlaceholder": "Napr. zľava po reklamácii, chybná cena, vrátený tovar"
   },
   "recurringForm": {
     "title": "Nová opakovaná faktúra",

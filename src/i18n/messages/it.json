@@ -797,7 +797,20 @@
     "noClientEmail": "Questa fattura non ha l’indirizzo e-mail del cliente, quindi non verranno inviati promemoria.",
     "rowSent": "Inviato",
     "rowPlanned": "In programma",
-    "rowSkipped": "Non inviato"
+    "rowSkipped": "Non inviato",
+    "historyTitle": "Cronologia del documento",
+    "history": {
+      "created": "Creato",
+      "updated": "Modificato",
+      "issued": "Emesso",
+      "paid": "Segnato come pagato",
+      "unpaid": "Segnato come non pagato",
+      "cancelled": "Annullato con {ref}",
+      "correction": "Corretto con {ref}",
+      "ddpp": "Emessa ricevuta di pagamento {ref}",
+      "converted": "Convertito da preventivo",
+      "fromBank": "dall’estratto conto"
+    }
   },
   "settings": {
     "remindersWhen": "Quando inviare i solleciti",
@@ -1174,14 +1187,22 @@
     "yes": "sì",
     "no": "no",
     "accountingPaid": "Le esportazioni contabili sono incluse nei piani Start e Pro.",
-    "accountantLinkPaid": "Il link per il commercialista è incluso nei piani Start e Pro."
+    "accountantLinkPaid": "Il link per il commercialista è incluso nei piani Start e Pro.",
+    "invoiceLocked": "Un documento emesso non si può modificare. Correggilo con una nota di credito oppure annullalo.",
+    "invoiceLockedDelete": "Un documento emesso non si può eliminare. Annullalo: entrambi i documenti restano registrati.",
+    "correctionNotAllowed": "Una nota di credito si può emettere solo per una fattura emessa.",
+    "alreadyCancelled": "Il documento è già annullato.",
+    "stornoReason": "Annullamento della fattura {number}",
+    "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
+    "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Fattura fiscale",
       "zalohova": "Fattura di acconto",
       "opravny": "Nota di credito",
-      "nabidka": "Preventivo"
+      "nabidka": "Preventivo",
+      "ddpp": "Documento fiscale per pagamento ricevuto"
     },
     "titlesNonPayer": {
       "faktura": "Fattura",
@@ -1254,7 +1275,11 @@
       "paid": "A pagamento",
       "overdue": "Scaduto",
       "cancelled": "Annullato"
-    }
+    },
+    "correctionOf": "Relativa alla fattura n. {number}",
+    "ddppOf": "Relativa alla fattura di acconto n. {number}",
+    "correctionReason": "Motivo della correzione",
+    "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}"
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1277,7 +1302,8 @@
       "faktura": "Fattura",
       "zalohova": "Fattura di acconto",
       "nabidka": "Preventivo",
-      "opravny": "Nota di credito"
+      "opravny": "Nota di credito",
+      "ddpp": "Documento fiscale per pagamento ricevuto"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Numero della fattura",
@@ -1363,7 +1389,24 @@
     "saveFailed": "Non è stato possibile salvare la fattura. Prova di nuovo.",
     "fieldRequired": "Obbligatorio per emettere la fattura",
     "itemRequired": "Aggiungi almeno una voce con descrizione e prezzo.",
-    "incomplete": "Compila fornitore, cliente e una voce con prezzo prima di emettere la fattura. Nel frattempo puoi salvarla come bozza."
+    "incomplete": "Compila fornitore, cliente e una voce con prezzo prima di emettere la fattura. Nel frattempo puoi salvarla come bozza.",
+    "lock": {
+      "text": "Il documento è emesso e non si può modificare. Correggi un errore con una nota di credito oppure annullalo.",
+      "cancelled": "Il documento è annullato. Resta registrato ma non conta come entrata.",
+      "markPaid": "Segna come pagata",
+      "markUnpaid": "Segna come non pagata",
+      "correction": "Nota di credito",
+      "storno": "Annulla",
+      "stornoConfirm": "Annullare il documento? Viene emessa una nota di credito per l’intero importo e entrambi i documenti restano registrati. L’azione non è reversibile.",
+      "ddpp": "Ricevuta di pagamento"
+    },
+    "related": {
+      "correctionOf": "Nota di credito relativa alla fattura {number}.",
+      "ddppOf": "Documento fiscale del pagamento ricevuto per la fattura di acconto {number}.",
+      "open": "Apri"
+    },
+    "correctionReason": "Motivo della correzione",
+    "correctionReasonPlaceholder": "Es. sconto dopo un reclamo, prezzo errato, merce resa"
   },
   "recurringForm": {
     "title": "Nuova fattura ricorrente",

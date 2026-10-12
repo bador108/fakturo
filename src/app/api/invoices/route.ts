@@ -8,7 +8,8 @@ import { regionForNewUser } from '@/lib/ensureUser'
 import { getUserRegion } from '@/lib/userCountry'
 import { apiT } from '@/lib/apiLocale'
 import { parseInvoiceBody } from '@/lib/invoiceValidation'
-import type { InvoiceFormData } from '@/types'
+import { exchangeRateForIssue, logInvoiceEvent } from '@/lib/invoiceLifecycle'
+import type { Invoice, InvoiceFormData } from '@/types'
 
 async function ensureUser(userId: string, db: ReturnType<typeof createServiceClient>) {
   const { data: existing } = await db.from('users').select('id, plan, email').eq('id', userId).single()
@@ -89,6 +90,12 @@ export async function POST(req: Request) {
   const { items, ...invoiceData } = body
   // Jazyk dokladu jen když je vybraný (sloupec přidává migrace 13)
   if (!invoiceData.language) delete invoiceData.language
+  // Opravný doklad a DDPP vznikají jen z původního dokladu (/api/invoices/[id]/correction, /ddpp)
+  if (invoiceData.invoice_type === 'opravny' || invoiceData.invoice_type === 'ddpp') {
+    return NextResponse.json({ error: t('invalidData'), code: 'INVALID' }, { status: 400 })
+  }
+  // Při vystavení kurz ČNB k DUZP pro přepočet DPH na Kč (faktura v cizí měně s českou DPH)
+  const exchange_rate = body.status === 'sent' ? await exchangeRateForIssue(invoiceData as unknown as Invoice) : null
 
   // invoice_number přišel z čísla spočítaného při načtení stránky — pokud mezitím
   // vznikla jiná faktura se stejným číslem (dvojklik, dvě otevřené záložky, souběh
@@ -101,7 +108,7 @@ export async function POST(req: Request) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const result = await db
       .from('invoices')
-      .insert({ ...invoiceData, invoice_number: attemptNumber, user_id: userId })
+      .insert({ ...invoiceData, exchange_rate, invoice_number: attemptNumber, user_id: userId })
       .select()
       .single()
     invoice = result.data
@@ -143,5 +150,6 @@ export async function POST(req: Request) {
     if (itemsErr) return NextResponse.json({ error: itemsErr.message }, { status: 500 })
   }
 
+  await logInvoiceEvent(db, invoice.id as string, userId, body.status === 'sent' ? 'issued' : 'created')
   return NextResponse.json(invoice, { status: 201 })
 }

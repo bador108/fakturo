@@ -7,7 +7,8 @@ import { generateInvoiceNumber } from '@/lib/utils';
 import { getUserRegion } from '@/lib/userCountry';
 import { apiT } from '@/lib/apiLocale';
 import { parseInvoiceBody } from '@/lib/invoiceValidation';
-import type { InvoiceItemDraft } from '@/types';
+import { exchangeRateForIssue, isLocked, logInvoiceEvent } from '@/lib/invoiceLifecycle';
+import type { Invoice, InvoiceItemDraft } from '@/types';
 
 // GET /api/invoices/[id] - Načtení detailu faktury
 export async function GET(
@@ -62,13 +63,30 @@ export async function PUT(
     // Ověření, že faktura patří přihlášenému uživateli
     const { data: existing } = await db
       .from('invoices')
-      .select('id, currency')
+      .select('id, currency, status, invoice_type, exchange_rate')
       .eq('id', params.id)
       .eq('user_id', userId)
       .single();
 
     if (!existing) {
       return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
+    }
+
+    // Vystavený doklad je uzamčený — opravuje se opravným dokladem, ruší stornem
+    if (isLocked(existing)) {
+      return NextResponse.json({ error: t('invoiceLocked'), code: 'LOCKED' }, { status: 409 });
+    }
+    // Opravný doklad a DDPP vznikají jen z původního dokladu a svůj typ si drží; běžný doklad se na ně přepnout nedá
+    const derived = existing.invoice_type === 'opravny' || existing.invoice_type === 'ddpp';
+    if (derived) invoiceData.invoice_type = existing.invoice_type;
+    else if (invoiceData.invoice_type === 'opravny' || invoiceData.invoice_type === 'ddpp') {
+      return NextResponse.json({ error: t('invalidData'), code: 'INVALID' }, { status: 400 });
+    }
+    // Při vystavení kurz ČNB k DUZP pro přepočet DPH na Kč; opravný doklad drží kurz původní faktury
+    if (invoiceData.status === 'sent') {
+      invoiceData.exchange_rate = existing.invoice_type === 'opravny'
+        ? existing.exchange_rate
+        : await exchangeRateForIssue(invoiceData as unknown as Invoice);
     }
 
     // Free: změnou odběratele se nesmí obejít limit klientů
@@ -153,6 +171,7 @@ export async function PUT(
       }
     }
 
+    await logInvoiceEvent(db, params.id, userId, invoiceData.status === 'sent' ? 'issued' : 'updated');
     return NextResponse.json({ success: true, id: params.id });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Server error';
@@ -160,33 +179,57 @@ export async function PUT(
   }
 }
 
-// PATCH /api/invoices/[id] - Převod cenové nabídky na fakturu (vznikne koncept, vystavuje se přes PUT s kontrolou úplnosti)
+// PATCH /api/invoices/[id]
+//   { invoice_type: 'faktura' } → převod cenové nabídky na fakturu (vznikne koncept, vystavuje se přes PUT)
+//   { status: 'paid' | 'sent' }  → označení vystaveného dokladu jako zaplaceného / nezaplaceného
 export async function PATCH(
-  _req: Request,
+  req: Request,
   { params }: { params: { id: string } }
 ) {
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-
+  const t = await apiT(req);
+  const body = (await req.json().catch(() => ({}))) as { invoice_type?: string; status?: string };
   const db = createServiceClient();
-  const { data, error } = await db
-    .from('invoices')
-    .update({ invoice_type: 'faktura', status: 'draft', updated_at: new Date().toISOString() })
-    .eq('id', params.id)
-    .eq('user_id', userId)
-    .eq('invoice_type', 'nabidka')
-    .select('id');
+  const now = new Date().toISOString();
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  if (!data?.length) return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
-  return NextResponse.json({ success: true, id: params.id });
+  if (body.invoice_type === 'faktura') {
+    const { data, error } = await db
+      .from('invoices')
+      .update({ invoice_type: 'faktura', status: 'draft', updated_at: now })
+      .eq('id', params.id)
+      .eq('user_id', userId)
+      .eq('invoice_type', 'nabidka')
+      .select('id');
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!data?.length) return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
+    await logInvoiceEvent(db, params.id, userId, 'converted');
+    return NextResponse.json({ success: true, id: params.id });
+  }
+
+  if (body.status === 'paid' || body.status === 'sent') {
+    // Jen vystavený, nestornovaný doklad (koncept se nejdřív vystavuje)
+    const { data, error } = await db
+      .from('invoices')
+      .update({ status: body.status, updated_at: now })
+      .eq('id', params.id)
+      .eq('user_id', userId)
+      .in('status', ['sent', 'paid'])
+      .select('id');
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!data?.length) return NextResponse.json({ error: t('invalidData') }, { status: 409 });
+    await logInvoiceEvent(db, params.id, userId, body.status === 'paid' ? 'paid' : 'unpaid');
+    return NextResponse.json({ success: true, id: params.id });
+  }
+
+  return NextResponse.json({ error: t('invalidData') }, { status: 400 });
 }
 
-// DELETE /api/invoices/[id] - Smazání faktury
+// DELETE /api/invoices/[id] - Smazání konceptu nebo cenové nabídky (vystavený doklad se jen stornuje)
 export async function DELETE(
-  _req: Request,
+  req: Request,
   { params }: { params: { id: string } }
 ) {
   const { userId } = await auth();
@@ -194,7 +237,20 @@ export async function DELETE(
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
+  const t = await apiT(req);
   const db = createServiceClient();
+
+  // Nejdřív ověřit vlastníka — dřív se položky mazaly podle id faktury bez ohledu na to, čí je
+  const { data: existing } = await db
+    .from('invoices')
+    .select('id, status, invoice_type')
+    .eq('id', params.id)
+    .eq('user_id', userId)
+    .single();
+  if (!existing) return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
+  if (isLocked(existing)) {
+    return NextResponse.json({ error: t('invoiceLockedDelete'), code: 'LOCKED' }, { status: 409 });
+  }
 
   // Smazání navázaných položek
   await db.from('invoice_items').delete().eq('invoice_id', params.id);

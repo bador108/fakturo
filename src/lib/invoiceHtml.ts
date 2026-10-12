@@ -35,7 +35,7 @@ function esc(v: unknown): string {
     .replace(/>/g, '&gt;')
 }
 
-const INVOICE_TYPES = ['faktura', 'zalohova', 'opravny', 'nabidka']
+const INVOICE_TYPES = ['faktura', 'zalohova', 'opravny', 'nabidka', 'ddpp']
 const PAYMENT_METHODS = ['bank_transfer', 'cash', 'card']
 
 interface RenderOptions {
@@ -112,6 +112,34 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
     </tbody>
   </table>` : ''
 
+  // Faktura v cizí měně s českou DPH: daň se uvádí i v Kč (§ 37 ZDPH) kurzem ČNB k DUZP
+  const rate = Number(invoice.exchange_rate)
+  const czk = (n: number) => formatCurrency(n * rate, 'CZK', formatLocale)
+  const czkRecap = (currency !== 'CZK' && invoice.vat_payer && !invoice.reverse_charge && rate > 0) ? `
+  <table class="recap-table">
+    <thead>
+      <tr><th colspan="4">${esc(t('czkRecap', { rate: new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 3 }).format(rate), currency, date: date(invoice.duzp || invoice.issue_date) }))}</th></tr>
+      <tr><th>${esc(t('recapRate', { vat }))}</th><th>${esc(t('recapBase'))}</th><th>${esc(t('recapVat', { vat }))}</th><th>${esc(t('recapTotal'))}</th></tr>
+    </thead>
+    <tbody>
+      ${vatBreakdown.map(b => `
+      <tr>
+        <td>${b.rate} %</td>
+        <td>${esc(czk(b.base))}</td>
+        <td>${esc(czk(b.vat))}</td>
+        <td>${esc(czk(b.total))}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>` : ''
+
+  // Opravný doklad uvádí původní fakturu a důvod opravy (§ 45 ZDPH), DDPP svou zálohovou fakturu
+  const relatedLine = invoice.related_invoice_number && (type === 'opravny' || type === 'ddpp')
+    ? `<div class="invoice-related">${esc(t(type === 'opravny' ? 'correctionOf' : 'ddppOf', { number: invoice.related_invoice_number }))}</div>`
+    : ''
+  const correctionNote = type === 'opravny' && invoice.correction_reason
+    ? `<p class="legal-notice">${esc(t('correctionReason'))}: ${esc(invoice.correction_reason)}</p>`
+    : ''
+
   // Souhrn jede pod tabulkou položek jako jeden světlý box rozdělený na sloupce —
   // platební údaje / mezisoučty / QR pohromadě, ať je jasné na první pohled kam a kolik poslat.
   const bankAccount = invoice.sender_iban || invoice.sender_bank || null
@@ -171,6 +199,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
   .sender-name { font-size: 19pt; font-weight: 700; color: ${accent}; letter-spacing: -0.2px; margin: 0; }
   .invoice-label { font-size: 10.5pt; font-weight: 700; color: ${accent}; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
   .invoice-number { font-size: 12pt; color: #71717A; margin-top: 1px; }
+  .invoice-related { font-size: 9pt; color: #52525B; margin-top: 3px; }
   .meta-block { text-align: right; }
   .meta-row { display: flex; gap: 14px; margin-top: 6px; justify-content: flex-end; flex-wrap: wrap; }
   .meta-item { display: flex; flex-direction: column; gap: 2px; }
@@ -237,6 +266,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
         <p class="sender-name">${esc(invoice.sender_name)}</p>
         <div class="invoice-label">${esc(title)}</div>
         <div class="invoice-number">${esc(t('numberPrefix', { number: invoice.invoice_number }))}</div>
+        ${relatedLine}
       </div>
     </div>
     <div class="meta-block">
@@ -282,7 +312,11 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
 
   ${recapTable}
 
+  ${czkRecap}
+
   ${legalNotice}
+
+  ${correctionNote}
 
   ${invoice.notes ? `
   <div class="notes-box">

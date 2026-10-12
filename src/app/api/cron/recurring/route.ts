@@ -8,6 +8,7 @@ import { renderBrandedEmail } from '@/lib/emailTemplate'
 import { invoiceEmail, prepareInvoiceDocument } from '@/lib/invoiceRender'
 import { getUserRegion } from '@/lib/userCountry'
 import { getCountry } from '@/lib/countries'
+import { exchangeRateForIssue, logInvoiceEvent } from '@/lib/invoiceLifecycle'
 import { getTranslations } from 'next-intl/server'
 import { Resend } from 'resend'
 import type { RecurringInvoice } from '@/types'
@@ -70,6 +71,8 @@ export async function GET(req: Request) {
       const invoiceNumber = generateInvoiceNumber(lastInvoice?.invoice_number)
       const dueDate = new Date(Date.now() + template.due_days * 86400000).toISOString().slice(0, 10)
       const { subtotal, vat_amount, total } = calcTotals(template.items, template.vat_rate > 0, false)
+      // Vystavuje se rovnou — u cizí měny s českou DPH kurz ČNB k DUZP pro přepočet daně na Kč
+      const exchange_rate = await exchangeRateForIssue({ currency: template.currency, vat_payer: template.vat_rate > 0, reverse_charge: false, sender_country: template.sender_country, duzp: today, issue_date: today })
 
       const { data: invoice, error: invErr } = await db
         .from('invoices')
@@ -107,6 +110,7 @@ export async function GET(req: Request) {
           total,
           vat_payer: template.vat_rate > 0,
           reverse_charge: false,
+          exchange_rate,
           notes: template.notes,
           // Sloupec language přidává migrace 13 — bez vybraného jazyka ho neposíláme vůbec
           ...(template.language ? { language: template.language } : {}),
@@ -126,6 +130,7 @@ export async function GET(req: Request) {
         vat_rate: item.vat_rate ?? template.vat_rate ?? getCountry(template.sender_country).vatRates[0],
       }))
       await db.from('invoice_items').insert(items)
+      await logInvoiceEvent(db, invoice.id, template.user_id, 'issued', { source: 'recurring' })
 
       generated++
       const { locale } = await getUserRegion(template.user_id)

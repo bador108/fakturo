@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase'
 import { InvoiceForm } from '@/components/invoice/InvoiceForm'
 import { ReminderTimeline } from '@/components/invoice/ReminderTimeline'
+import { InvoiceHistory, type InvoiceEvent } from '@/components/invoice/InvoiceHistory'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
 import { DEFAULT_REMINDER_DAYS } from '@/lib/reminderConfig'
@@ -13,9 +14,10 @@ export default async function InvoicePage({ params }: { params: { id: string } }
   if (!userId) return null
 
   const db = createServiceClient()
-  const [{ data, error }, { data: user }] = await Promise.all([
+  const [{ data, error }, { data: user }, { data: events }] = await Promise.all([
     db.from('invoices').select('*, invoice_items(*)').eq('id', params.id).eq('user_id', userId).single(),
     db.from('users').select('plan, email, reminder_days, country').eq('id', userId).single(),
+    db.from('invoice_events').select('action, detail, created_at').eq('invoice_id', params.id).eq('user_id', userId).order('created_at'),
   ])
 
   if (error || !data) notFound()
@@ -74,6 +76,7 @@ export default async function InvoicePage({ params }: { params: { id: string } }
     notes: invoice.notes ?? '',
     accent_color: invoice.accent_color ?? '#0c0c0e',
     language: invoice.language ?? null,
+    correction_reason: invoice.correction_reason ?? '',
     items: invoice.invoice_items.map(item => ({
       id: item.id,
       description: item.description,
@@ -91,7 +94,9 @@ export default async function InvoicePage({ params }: { params: { id: string } }
       nextInvoiceNumber={invoice.invoice_number}
       defaultValues={defaultValues}
       plan={plan}
-      aside={reminders}
+      status={invoice.status}
+      related={invoice.related_invoice_id && invoice.related_invoice_number ? { id: invoice.related_invoice_id, number: invoice.related_invoice_number } : null}
+      aside={<>{reminders}<InvoiceHistory events={(events ?? []) as InvoiceEvent[]} country={user?.country ?? null} /></>}
     />
   )
 }

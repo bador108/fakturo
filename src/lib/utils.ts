@@ -153,7 +153,8 @@ export function calcTotals(
   });
 
   const vatBreakdown: VatBreakdownItem[] = Object.entries(breakdownMap)
-    .filter((entry) => entry[1].base > 0)
+    // nenulový základ — opravný doklad (storno) má základy záporné a rozpis DPH potřebuje taky
+    .filter((entry) => entry[1].base !== 0)
     .map(([rate, data]) => ({
       rate: Number(rate) as VatRate,
       base: data.base,

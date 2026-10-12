@@ -797,7 +797,20 @@
     "noClientEmail": "This invoice has no client email, so reminders won’t be sent.",
     "rowSent": "Sent",
     "rowPlanned": "Scheduled",
-    "rowSkipped": "Not sent"
+    "rowSkipped": "Not sent",
+    "historyTitle": "Document history",
+    "history": {
+      "created": "Created",
+      "updated": "Edited",
+      "issued": "Issued",
+      "paid": "Marked as paid",
+      "unpaid": "Marked as unpaid",
+      "cancelled": "Cancelled by {ref}",
+      "correction": "Corrected by {ref}",
+      "ddpp": "Payment receipt {ref} issued",
+      "converted": "Converted from a quote",
+      "fromBank": "from the bank statement"
+    }
   },
   "settings": {
     "remindersWhen": "When to send reminders",
@@ -1174,14 +1187,22 @@
     "yes": "yes",
     "no": "no",
     "accountingPaid": "Accounting exports are part of the Start and Pro plans.",
-    "accountantLinkPaid": "The accountant link is part of the Start and Pro plans."
+    "accountantLinkPaid": "The accountant link is part of the Start and Pro plans.",
+    "invoiceLocked": "An issued document can’t be edited. Correct it with a credit note or cancel it.",
+    "invoiceLockedDelete": "An issued document can’t be deleted. Cancel it instead; both documents stay on record.",
+    "correctionNotAllowed": "A credit note can only be issued for an issued invoice.",
+    "alreadyCancelled": "This document is already cancelled.",
+    "stornoReason": "Cancellation of invoice {number}",
+    "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
+    "ddppNeedsPaid": "Mark the advance invoice as paid first."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Tax invoice",
       "zalohova": "Deposit invoice",
       "opravny": "Credit note",
-      "nabidka": "Quote"
+      "nabidka": "Quote",
+      "ddpp": "Tax document for a payment received"
     },
     "titlesNonPayer": {
       "faktura": "Invoice",
@@ -1254,7 +1275,11 @@
       "paid": "Paid",
       "overdue": "Overdue",
       "cancelled": "Cancelled"
-    }
+    },
+    "correctionOf": "For invoice no. {number}",
+    "ddppOf": "For advance invoice no. {number}",
+    "correctionReason": "Reason for correction",
+    "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}"
   },
   "invoiceForm": {
     "vat": "VAT",
@@ -1277,7 +1302,8 @@
       "faktura": "Invoice",
       "zalohova": "Deposit invoice",
       "nabidka": "Quote",
-      "opravny": "Credit note"
+      "opravny": "Credit note",
+      "ddpp": "Tax document for a payment received"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Invoice number",
@@ -1363,7 +1389,24 @@
     "saveFailed": "The invoice couldn’t be saved. Please try again.",
     "fieldRequired": "Required to issue the invoice",
     "itemRequired": "Add at least one item with a description and a price.",
-    "incomplete": "Fill in the supplier, the client and an item with a price before issuing the invoice. You can save it as a draft in the meantime."
+    "incomplete": "Fill in the supplier, the client and an item with a price before issuing the invoice. You can save it as a draft in the meantime.",
+    "lock": {
+      "text": "This document has been issued and can’t be edited. Fix a mistake with a credit note, or cancel it.",
+      "cancelled": "This document is cancelled. It stays on record but isn’t counted as income.",
+      "markPaid": "Mark as paid",
+      "markUnpaid": "Mark as unpaid",
+      "correction": "Credit note",
+      "storno": "Cancel document",
+      "stornoConfirm": "Cancel this document? A credit note for the full amount is issued and both documents stay on record. This can’t be undone.",
+      "ddpp": "Payment receipt"
+    },
+    "related": {
+      "correctionOf": "Credit note for invoice {number}.",
+      "ddppOf": "Tax document for the payment received on advance invoice {number}.",
+      "open": "Open"
+    },
+    "correctionReason": "Reason for correction",
+    "correctionReasonPlaceholder": "E.g. discount after a complaint, wrong price, returned goods"
   },
   "recurringForm": {
     "title": "New recurring invoice",

@@ -18,15 +18,15 @@ export async function GET(req: Request) {
   if (!isPaid(await getUserPlan(userId))) return NextResponse.json({ error: t('accountingPaid'), code: 'START_REQUIRED' }, { status: 403 })
 
   const year = Number(url.searchParams.get('year')) || new Date().getFullYear()
-  // Koncepty, nabídky a zálohové faktury nejsou daňové doklady. Opravné doklady umí z formátů jen ISDOC.
-  const types = format === 'isdoc' ? ['faktura', 'opravny'] : ['faktura']
+  // Koncepty, nabídky a zálohové faktury nejsou daňové doklady. Opravné doklady a DDPP umí z formátů jen ISDOC.
+  const types = format === 'isdoc' ? ['faktura', 'opravny', 'ddpp'] : ['faktura']
   const db = createServiceClient()
   const { data, error } = await db
     .from('invoices')
     .select('*, invoice_items(*)')
     .eq('user_id', userId)
     .in('invoice_type', types)
-    .in('status', ['sent', 'paid', 'overdue'])
+    .in('status', ['sent', 'paid', 'overdue', 'cancelled'])
     .gte('issue_date', `${year}-01-01`)
     .lte('issue_date', `${year}-12-31`)
     .order('issue_date', { ascending: true })

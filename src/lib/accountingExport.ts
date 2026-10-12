@@ -59,7 +59,7 @@ export function isdocXml(inv: ExportInvoice): string {
 
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<Invoice xmlns="http://isdoc.cz/namespace/2013" version="6.0.2">'
-    + `<DocumentType>${inv.invoice_type === 'opravny' ? 2 : 1}</DocumentType><ID>${xml(inv.invoice_number)}</ID><UUID>${randomUUID().toUpperCase()}</UUID>`
+    + `<DocumentType>${inv.invoice_type === 'opravny' ? 2 : inv.invoice_type === 'ddpp' ? 5 : 1}</DocumentType><ID>${xml(inv.invoice_number)}</ID><UUID>${randomUUID().toUpperCase()}</UUID>`
     + `<IssuingSystem>Fakturo</IssuingSystem><IssueDate>${day(inv.issue_date)}</IssueDate><TaxPointDate>${day(inv.duzp || inv.issue_date)}</TaxPointDate>`
     + `<VATApplicable>${inv.vat_payer ? 'true' : 'false'}</VATApplicable><ElectronicPossibilityAgreementReference></ElectronicPossibilityAgreementReference>`
     + `${inv.notes ? `<Note>${xml(inv.notes)}</Note>` : ''}<LocalCurrencyCode>${xml(inv.currency)}</LocalCurrencyCode><CurrRate>1</CurrRate><RefCurrRate>1</RefCurrRate>`

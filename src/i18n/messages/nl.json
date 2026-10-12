@@ -797,7 +797,20 @@
     "noClientEmail": "Op deze factuur staat geen e-mailadres van de klant, dus er worden geen herinneringen verstuurd.",
     "rowSent": "Verzonden",
     "rowPlanned": "Gepland",
-    "rowSkipped": "Niet verzonden"
+    "rowSkipped": "Niet verzonden",
+    "historyTitle": "Geschiedenis van het document",
+    "history": {
+      "created": "Aangemaakt",
+      "updated": "Bewerkt",
+      "issued": "Uitgereikt",
+      "paid": "Gemarkeerd als betaald",
+      "unpaid": "Gemarkeerd als onbetaald",
+      "cancelled": "Geannuleerd met {ref}",
+      "correction": "Gecorrigeerd met {ref}",
+      "ddpp": "Betalingsbewijs {ref} uitgereikt",
+      "converted": "Omgezet vanuit offerte",
+      "fromBank": "uit het bankafschrift"
+    }
   },
   "settings": {
     "remindersWhen": "Wanneer moet je herinneringen versturen?",
@@ -1174,14 +1187,22 @@
     "yes": "ja",
     "no": "nee",
     "accountingPaid": "Exports voor de boekhouding zitten in de abonnementen Start en Pro.",
-    "accountantLinkPaid": "De link voor je boekhouder zit in de abonnementen Start en Pro."
+    "accountantLinkPaid": "De link voor je boekhouder zit in de abonnementen Start en Pro.",
+    "invoiceLocked": "Een uitgereikt document kan niet worden bewerkt. Corrigeer het met een creditnota of annuleer het.",
+    "invoiceLockedDelete": "Een uitgereikt document kan niet worden verwijderd. Annuleer het; beide documenten blijven geregistreerd.",
+    "correctionNotAllowed": "Een creditnota kan alleen bij een uitgereikte factuur worden gemaakt.",
+    "alreadyCancelled": "Dit document is al geannuleerd.",
+    "stornoReason": "Annulering van factuur {number}",
+    "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
+    "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Fiscale factuur",
       "zalohova": "Aanbetalingsfactuur",
       "opravny": "Creditnota",
-      "nabidka": "Offerte"
+      "nabidka": "Offerte",
+      "ddpp": "Fiscaal document voor ontvangen betaling"
     },
     "titlesNonPayer": {
       "faktura": "Factuur",
@@ -1254,7 +1275,11 @@
       "paid": "Betaald",
       "overdue": "Achterstallig",
       "cancelled": "Geannuleerd"
-    }
+    },
+    "correctionOf": "Bij factuur nr. {number}",
+    "ddppOf": "Bij voorschotfactuur nr. {number}",
+    "correctionReason": "Reden van correctie",
+    "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}"
   },
   "invoiceForm": {
     "vat": "BTW",
@@ -1277,7 +1302,8 @@
       "faktura": "Factuur",
       "zalohova": "Aanbetalingsfactuur",
       "nabidka": "Offerte",
-      "opravny": "Creditnota"
+      "opravny": "Creditnota",
+      "ddpp": "Fiscaal document voor ontvangen betaling"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Factuurnummer",
@@ -1363,7 +1389,24 @@
     "saveFailed": "De factuur kon niet worden opgeslagen. Probeer het nog eens.",
     "fieldRequired": "Verplicht om de factuur te versturen",
     "itemRequired": "Voeg minstens één regel met omschrijving en prijs toe.",
-    "incomplete": "Vul de afzender, de klant en een regel met prijs in voordat je de factuur verstuurt. Tot die tijd kun je hem als concept opslaan."
+    "incomplete": "Vul de afzender, de klant en een regel met prijs in voordat je de factuur verstuurt. Tot die tijd kun je hem als concept opslaan.",
+    "lock": {
+      "text": "Dit document is uitgereikt en kan niet meer worden bewerkt. Herstel een fout met een creditnota of annuleer het.",
+      "cancelled": "Dit document is geannuleerd. Het blijft geregistreerd maar telt niet als omzet.",
+      "markPaid": "Markeren als betaald",
+      "markUnpaid": "Markeren als onbetaald",
+      "correction": "Creditnota",
+      "storno": "Annuleren",
+      "stornoConfirm": "Document annuleren? Er wordt een creditnota voor het volledige bedrag uitgereikt en beide documenten blijven geregistreerd. Dit kan niet ongedaan worden.",
+      "ddpp": "Betalingsbewijs"
+    },
+    "related": {
+      "correctionOf": "Creditnota bij factuur {number}.",
+      "ddppOf": "Fiscaal document voor de ontvangen betaling bij voorschotfactuur {number}.",
+      "open": "Openen"
+    },
+    "correctionReason": "Reden van correctie",
+    "correctionReasonPlaceholder": "Bijv. korting na een klacht, verkeerde prijs, geretourneerde goederen"
   },
   "recurringForm": {
     "title": "Nieuwe terugkerende factuur",

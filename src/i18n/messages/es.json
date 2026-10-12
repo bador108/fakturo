@@ -797,7 +797,20 @@
     "noClientEmail": "Esta factura no tiene el correo electrónico del cliente, así que no se enviarán recordatorios.",
     "rowSent": "Enviado",
     "rowPlanned": "Programado",
-    "rowSkipped": "No enviado"
+    "rowSkipped": "No enviado",
+    "historyTitle": "Historial del documento",
+    "history": {
+      "created": "Creado",
+      "updated": "Editado",
+      "issued": "Emitido",
+      "paid": "Marcado como pagado",
+      "unpaid": "Marcado como no pagado",
+      "cancelled": "Anulado con {ref}",
+      "correction": "Rectificado con {ref}",
+      "ddpp": "Recibo de pago {ref} emitido",
+      "converted": "Convertido desde un presupuesto",
+      "fromBank": "desde el extracto bancario"
+    }
   },
   "settings": {
     "remindersWhen": "Cuándo enviar recordatorios",
@@ -1174,14 +1187,22 @@
     "yes": "Sí",
     "no": "no",
     "accountingPaid": "Las exportaciones contables están incluidas en los planes Start y Pro.",
-    "accountantLinkPaid": "El enlace para tu gestor está incluido en los planes Start y Pro."
+    "accountantLinkPaid": "El enlace para tu gestor está incluido en los planes Start y Pro.",
+    "invoiceLocked": "Un documento emitido no se puede editar. Corrígelo con una factura rectificativa o anúlalo.",
+    "invoiceLockedDelete": "Un documento emitido no se puede eliminar. Anúlalo; ambos documentos quedan registrados.",
+    "correctionNotAllowed": "Solo se puede emitir una factura rectificativa de una factura emitida.",
+    "alreadyCancelled": "El documento ya está anulado.",
+    "stornoReason": "Anulación de la factura {number}",
+    "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
+    "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Factura fiscal",
       "zalohova": "Factura de depósito",
       "opravny": "Nota de crédito",
-      "nabidka": "Presupuesto"
+      "nabidka": "Presupuesto",
+      "ddpp": "Documento fiscal de pago recibido"
     },
     "titlesNonPayer": {
       "faktura": "Factura",
@@ -1254,7 +1275,11 @@
       "paid": "De pago",
       "overdue": "Vencido",
       "cancelled": "Cancelado"
-    }
+    },
+    "correctionOf": "Relativa a la factura n.º {number}",
+    "ddppOf": "Relativa a la factura de anticipo n.º {number}",
+    "correctionReason": "Motivo de la rectificación",
+    "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}"
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1277,7 +1302,8 @@
       "faktura": "Factura",
       "zalohova": "Factura de depósito",
       "nabidka": "Presupuesto",
-      "opravny": "Nota de crédito"
+      "opravny": "Nota de crédito",
+      "ddpp": "Documento fiscal de pago recibido"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Número de factura",
@@ -1363,7 +1389,24 @@
     "saveFailed": "No se ha podido guardar la factura. Inténtalo de nuevo.",
     "fieldRequired": "Obligatorio para emitir la factura",
     "itemRequired": "Añade al menos un concepto con descripción y precio.",
-    "incomplete": "Completa el emisor, el cliente y un concepto con precio antes de emitir la factura. Mientras tanto, puedes guardarla como borrador."
+    "incomplete": "Completa el emisor, el cliente y un concepto con precio antes de emitir la factura. Mientras tanto, puedes guardarla como borrador.",
+    "lock": {
+      "text": "El documento ya está emitido y no se puede editar. Corrige un error con una factura rectificativa o anúlalo.",
+      "cancelled": "El documento está anulado. Sigue registrado, pero no cuenta como ingreso.",
+      "markPaid": "Marcar como pagada",
+      "markUnpaid": "Marcar como no pagada",
+      "correction": "Factura rectificativa",
+      "storno": "Anular",
+      "stornoConfirm": "¿Anular el documento? Se emite una factura rectificativa por el importe total y ambos documentos quedan registrados. No se puede deshacer.",
+      "ddpp": "Recibo de pago"
+    },
+    "related": {
+      "correctionOf": "Factura rectificativa de la factura {number}.",
+      "ddppOf": "Documento fiscal del pago recibido de la factura de anticipo {number}.",
+      "open": "Abrir"
+    },
+    "correctionReason": "Motivo de la rectificación",
+    "correctionReasonPlaceholder": "P. ej. descuento tras una reclamación, precio erróneo, devolución"
   },
   "recurringForm": {
     "title": "Nueva factura periódica",

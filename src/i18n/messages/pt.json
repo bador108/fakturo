@@ -797,7 +797,20 @@
     "noClientEmail": "Esta fatura não tem o e-mail do cliente, por isso não serão enviados lembretes.",
     "rowSent": "Enviado",
     "rowPlanned": "Agendado",
-    "rowSkipped": "Não enviado"
+    "rowSkipped": "Não enviado",
+    "historyTitle": "Histórico do documento",
+    "history": {
+      "created": "Criado",
+      "updated": "Editado",
+      "issued": "Emitido",
+      "paid": "Marcado como pago",
+      "unpaid": "Marcado como não pago",
+      "cancelled": "Anulado por {ref}",
+      "correction": "Corrigido por {ref}",
+      "ddpp": "Recibo de pagamento {ref} emitido",
+      "converted": "Convertido de orçamento",
+      "fromBank": "a partir do extrato bancário"
+    }
   },
   "settings": {
     "remindersWhen": "Quando enviar lembretes",
@@ -1174,14 +1187,22 @@
     "yes": "sim",
     "no": "não",
     "accountingPaid": "As exportações contabilísticas estão incluídas nos planos Start e Pro.",
-    "accountantLinkPaid": "O link para o contabilista está incluído nos planos Start e Pro."
+    "accountantLinkPaid": "O link para o contabilista está incluído nos planos Start e Pro.",
+    "invoiceLocked": "Um documento emitido não pode ser editado. Corrige-o com uma nota de crédito ou anula-o.",
+    "invoiceLockedDelete": "Um documento emitido não pode ser apagado. Anula-o; ambos os documentos ficam registados.",
+    "correctionNotAllowed": "Só é possível emitir nota de crédito para uma fatura emitida.",
+    "alreadyCancelled": "O documento já está anulado.",
+    "stornoReason": "Anulação da fatura {number}",
+    "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
+    "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Fatura fiscal",
       "zalohova": "Fatura de depósito",
       "opravny": "Nota de crédito",
-      "nabidka": "Orçamento"
+      "nabidka": "Orçamento",
+      "ddpp": "Documento fiscal de pagamento recebido"
     },
     "titlesNonPayer": {
       "faktura": "Fatura",
@@ -1254,7 +1275,11 @@
       "paid": "Pago",
       "overdue": "Em atraso",
       "cancelled": "Cancelado"
-    }
+    },
+    "correctionOf": "Referente à fatura n.º {number}",
+    "ddppOf": "Referente à fatura de adiantamento n.º {number}",
+    "correctionReason": "Motivo da correção",
+    "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}"
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1277,7 +1302,8 @@
       "faktura": "Fatura",
       "zalohova": "Fatura de depósito",
       "nabidka": "Orçamento",
-      "opravny": "Nota de crédito"
+      "opravny": "Nota de crédito",
+      "ddpp": "Documento fiscal de pagamento recebido"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Número da fatura",
@@ -1363,7 +1389,24 @@
     "saveFailed": "Não foi possível guardar a fatura. Tenta novamente.",
     "fieldRequired": "Obrigatório para emitir a fatura",
     "itemRequired": "Adiciona pelo menos um item com descrição e preço.",
-    "incomplete": "Preenche o emissor, o cliente e um item com preço antes de emitires a fatura. Entretanto, podes guardá-la como rascunho."
+    "incomplete": "Preenche o emissor, o cliente e um item com preço antes de emitires a fatura. Entretanto, podes guardá-la como rascunho.",
+    "lock": {
+      "text": "O documento já foi emitido e não pode ser editado. Corrige um erro com uma nota de crédito ou anula-o.",
+      "cancelled": "O documento está anulado. Continua registado, mas não conta como receita.",
+      "markPaid": "Marcar como paga",
+      "markUnpaid": "Marcar como não paga",
+      "correction": "Nota de crédito",
+      "storno": "Anular",
+      "stornoConfirm": "Anular o documento? É emitida uma nota de crédito pelo valor total e ambos os documentos ficam registados. Esta ação não pode ser revertida.",
+      "ddpp": "Recibo de pagamento"
+    },
+    "related": {
+      "correctionOf": "Nota de crédito da fatura {number}.",
+      "ddppOf": "Documento fiscal do pagamento recebido da fatura de adiantamento {number}.",
+      "open": "Abrir"
+    },
+    "correctionReason": "Motivo da correção",
+    "correctionReasonPlaceholder": "Ex.: desconto após reclamação, preço errado, mercadoria devolvida"
   },
   "recurringForm": {
     "title": "Nova fatura recorrente",

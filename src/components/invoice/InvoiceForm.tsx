@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useMemo, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert } from 'lucide-react'
-import { useRouter } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
@@ -18,8 +18,9 @@ import { invoiceIssues } from '@/lib/invoiceValidation'
 import { COUNTRY_CODES, LOCALES, LOCALE_NATIVE_NAMES, getCountry, isLocale, type Locale } from '@/lib/countries'
 import { InvoiceSummary } from './InvoiceSummary'
 import { SendInvoiceModal } from './SendInvoiceModal'
+import { InvoiceLockBanner } from './InvoiceLockBanner'
 import { useInvoiceCountry } from './useInvoiceCountry'
-import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, SenderProfile, Client } from '@/types'
+import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, InvoiceStatus, SenderProfile, Client } from '@/types'
 
 interface InvoiceFormProps {
   defaultValues?: Partial<InvoiceFormData>
@@ -29,6 +30,10 @@ interface InvoiceFormProps {
   plan?: string
   /** panel pod hlavičkou (např. časová osa upomínek u odeslané faktury) */
   aside?: ReactNode
+  /** stav uloženého dokladu — vystavený je uzamčený */
+  status?: InvoiceStatus
+  /** původní doklad u opravného dokladu / zálohová faktura u DDPP */
+  related?: { id: string; number: string } | null
 }
 
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
@@ -48,7 +53,7 @@ function adaptToSender(f: InvoiceFormData, code: string, allowCurrency: (c: Curr
   }
 }
 
-export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', aside }: InvoiceFormProps) {
+export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', aside, status = 'draft', related = null }: InvoiceFormProps) {
   const t = useTranslations('invoiceForm')
   const tCountry = useTranslations('country')
   const locale = useLocale() as Locale
@@ -394,6 +399,9 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const paidLabel = (label: string, allowed: boolean) => (allowed ? label : t('paidSuffix', { label }))
   const showSupplyDate = form.vat_payer || sender.code === 'CZ'
   const eInvoicing = sender.eInvoicing
+  // Vystavený daňový doklad je uzamčený — opravy jen opravným dokladem, zrušení stornem (nabídka zůstává upravitelná)
+  const locked = !!invoiceId && status !== 'draft' && form.invoice_type !== 'nabidka'
+  const derivedType = form.invoice_type === 'opravny' || form.invoice_type === 'ddpp'
 
   return (
     <div className="max-w-page space-y-6">
@@ -438,14 +446,18 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
               )}
             </>
           )}
-          <Button variant="secondary" size="sm" onClick={() => save('draft')} loading={saving}>
-            <Save className="h-4 w-4" />
-            {t('saveDraft')}
-          </Button>
-          <Button size="sm" onClick={() => save('sent')} loading={saving}>
-            <Send className="h-4 w-4" />
-            {t('send')}
-          </Button>
+          {!locked && (
+            <>
+              <Button variant="secondary" size="sm" onClick={() => save('draft')} loading={saving}>
+                <Save className="h-4 w-4" />
+                {t('saveDraft')}
+              </Button>
+              <Button size="sm" onClick={() => save('sent')} loading={saving}>
+                <Send className="h-4 w-4" />
+                {t('send')}
+              </Button>
+            </>
+          )}
         </div>
       </div>
 
@@ -461,6 +473,18 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         </div>
       )}
 
+      {locked && invoiceId && (
+        <InvoiceLockBanner invoiceId={invoiceId} status={status} invoiceType={form.invoice_type} vatPayer={form.vat_payer} />
+      )}
+      {related && (
+        <p className="text-sm text-slate-500">
+          {t(form.invoice_type === 'ddpp' ? 'related.ddppOf' : 'related.correctionOf', { number: related.number })}{' '}
+          <Link href={`/invoices/${related.id}`} className="font-medium text-slate-900 underline-offset-2 hover:underline">{t('related.open')}</Link>
+        </p>
+      )}
+
+      {/* Uzamčený doklad: všechna pole jen pro čtení (fieldset disabled vypne i tlačítka uvnitř) */}
+      <fieldset disabled={locked} className="m-0 min-w-0 border-0 p-0">
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
       {/* flex + gap místo space-y: skrytý blok pro mobil pak nenechá nad formulářem mezeru. */}
       <div className="min-w-0 flex flex-col gap-6">
@@ -468,11 +492,17 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
 
       {/* Meta row */}
       <div className="grid grid-cols-2 md:grid-cols-4 min-[1800px]:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
-        <Select label={t('docType')} value={form.invoice_type} onChange={e => set('invoice_type', e.target.value as InvoiceType)}>
-          <option value="faktura">{t('types.faktura')}</option>
-          <option value="zalohova">{t('types.zalohova')}</option>
-          <option value="nabidka" disabled={!isPaidPlan}>{paidLabel(t('types.nabidka'), isPaidPlan)}</option>
-          <option value="opravny">{t('types.opravny')}</option>
+        {/* Opravný doklad a DDPP vznikají jen z původního dokladu, ručně se na ně přepnout nedá */}
+        <Select label={t('docType')} value={form.invoice_type} disabled={derivedType} onChange={e => set('invoice_type', e.target.value as InvoiceType)}>
+          {derivedType ? (
+            <option value={form.invoice_type}>{t(`types.${form.invoice_type}`)}</option>
+          ) : (
+            <>
+              <option value="faktura">{t('types.faktura')}</option>
+              <option value="zalohova">{t('types.zalohova')}</option>
+              <option value="nabidka" disabled={!isPaidPlan}>{paidLabel(t('types.nabidka'), isPaidPlan)}</option>
+            </>
+          )}
         </Select>
         <Input label={t('invoiceNumber')} value={form.invoice_number} onChange={e => set('invoice_number', e.target.value)} />
         <Select label={t('currency')} value={form.currency} onChange={e => set('currency', e.target.value as Currency)}>
@@ -498,6 +528,13 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           <option value="">{t('languageDefault', { language: LOCALE_NATIVE_NAMES[locale] })}</option>
           {LOCALES.map(l => <option key={l} value={l}>{LOCALE_NATIVE_NAMES[l]}</option>)}
         </Select>
+        {form.invoice_type === 'opravny' && (
+          <div className="col-span-2 md:col-span-4 min-[1800px]:col-span-5">
+            <Input label={t('correctionReason')} placeholder={t('correctionReasonPlaceholder')} value={form.correction_reason ?? ''}
+              onChange={e => set('correction_reason', e.target.value)}
+              error={issues.includes('correction_reason') ? t('fieldRequired') : undefined} />
+          </div>
+        )}
       </div>
 
       {/* Sender + Client */}
@@ -775,13 +812,14 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         {aside}
       </aside>
       </div>
+      </fieldset>
 
       {sendModal && invoiceId && (
         <SendInvoiceModal invoiceId={invoiceId} defaultEmail={form.client_email || ''} onClose={() => setSendModal(false)} />
       )}
 
       {/* Bottom actions */}
-      <div className="flex justify-end gap-3 pb-8">
+      {!locked && <div className="flex justify-end gap-3 pb-8">
         <Button variant="secondary" onClick={() => save('draft')} loading={saving}>
           <Save className="h-4 w-4" />
           {t('saveDraft')}
@@ -790,7 +828,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           <Send className="h-4 w-4" />
           {t('saveAndSend')}
         </Button>
-      </div>
+      </div>}
     </div>
   )
 }

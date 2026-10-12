@@ -797,7 +797,20 @@
     "noClientEmail": "Na tej fakturze nie ma adresu e-mail klienta, więc przypomnienia nie będą wysyłane.",
     "rowSent": "Wysłano",
     "rowPlanned": "Zaplanowane",
-    "rowSkipped": "Nie wysłano"
+    "rowSkipped": "Nie wysłano",
+    "historyTitle": "Historia dokumentu",
+    "history": {
+      "created": "Utworzony",
+      "updated": "Edytowany",
+      "issued": "Wystawiony",
+      "paid": "Oznaczony jako opłacony",
+      "unpaid": "Oznaczony jako nieopłacony",
+      "cancelled": "Stornowany dokumentem {ref}",
+      "correction": "Skorygowany dokumentem {ref}",
+      "ddpp": "Wystawiono dokument wpłaty {ref}",
+      "converted": "Przekształcony z oferty",
+      "fromBank": "z wyciągu bankowego"
+    }
   },
   "settings": {
     "remindersWhen": "Kiedy wysyłać przypomnienia",
@@ -1174,14 +1187,22 @@
     "yes": "tak",
     "no": "nie",
     "accountingPaid": "Eksport dla księgowej jest dostępny w planach Start i Pro.",
-    "accountantLinkPaid": "Link dla księgowej jest dostępny w planach Start i Pro."
+    "accountantLinkPaid": "Link dla księgowej jest dostępny w planach Start i Pro.",
+    "invoiceLocked": "Wystawionego dokumentu nie można edytować. Popraw go fakturą korygującą albo go stornuj.",
+    "invoiceLockedDelete": "Wystawionego dokumentu nie można usunąć. Stornuj go; oba dokumenty zostaną w ewidencji.",
+    "correctionNotAllowed": "Fakturę korygującą można wystawić tylko do wystawionej faktury.",
+    "alreadyCancelled": "Dokument jest już stornowany.",
+    "stornoReason": "Storno faktury {number}",
+    "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
+    "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Faktura podatkowa",
       "zalohova": "Faktura zaliczkowa",
       "opravny": "Nota kredytowa",
-      "nabidka": "Oferta"
+      "nabidka": "Oferta",
+      "ddpp": "Dokument podatkowy do otrzymanej płatności"
     },
     "titlesNonPayer": {
       "faktura": "Faktura",
@@ -1254,7 +1275,11 @@
       "paid": "Płatne",
       "overdue": "Przeterminowane",
       "cancelled": "Anulowano"
-    }
+    },
+    "correctionOf": "Do faktury nr {number}",
+    "ddppOf": "Do faktury zaliczkowej nr {number}",
+    "correctionReason": "Przyczyna korekty",
+    "czkRecap": "VAT w CZK · kurs ČNB {rate} CZK/{currency} z dnia {date}"
   },
   "invoiceForm": {
     "vat": "VAT",
@@ -1277,7 +1302,8 @@
       "faktura": "Faktura",
       "zalohova": "Faktura zaliczkowa",
       "nabidka": "Oferta",
-      "opravny": "Nota kredytowa"
+      "opravny": "Nota kredytowa",
+      "ddpp": "Dokument podatkowy do otrzymanej płatności"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Numer faktury",
@@ -1363,7 +1389,24 @@
     "saveFailed": "Nie udało się zapisać faktury. Spróbuj jeszcze raz.",
     "fieldRequired": "Wymagane do wystawienia faktury",
     "itemRequired": "Dodaj co najmniej jedną pozycję z opisem i ceną.",
-    "incomplete": "Uzupełnij sprzedawcę, nabywcę i pozycję z ceną, zanim wystawisz fakturę. Do tego czasu możesz zapisać ją jako szkic."
+    "incomplete": "Uzupełnij sprzedawcę, nabywcę i pozycję z ceną, zanim wystawisz fakturę. Do tego czasu możesz zapisać ją jako szkic.",
+    "lock": {
+      "text": "Dokument jest wystawiony i nie można go edytować. Błąd poprawisz fakturą korygującą, a dokument anulujesz stornem.",
+      "cancelled": "Dokument jest stornowany. Pozostaje w ewidencji, ale nie liczy się do przychodów.",
+      "markPaid": "Oznacz jako opłaconą",
+      "markUnpaid": "Oznacz jako nieopłaconą",
+      "correction": "Faktura korygująca",
+      "storno": "Stornuj",
+      "stornoConfirm": "Stornować dokument? Powstanie faktura korygująca na całą kwotę, a oba dokumenty zostaną w ewidencji. Tej operacji nie można cofnąć.",
+      "ddpp": "Dokument wpłaty"
+    },
+    "related": {
+      "correctionOf": "Faktura korygująca do faktury nr {number}.",
+      "ddppOf": "Dokument podatkowy do otrzymanej płatności do faktury zaliczkowej nr {number}.",
+      "open": "Otwórz"
+    },
+    "correctionReason": "Przyczyna korekty",
+    "correctionReasonPlaceholder": "Np. rabat po reklamacji, błędna cena, zwrot towaru"
   },
   "recurringForm": {
     "title": "Nowa faktura cykliczna",

@@ -72,7 +72,7 @@ export default async function PublicInvoicePage({ params }: { params: { token: s
   const clientIds = ctx.idLabels('client')
   const typeLabel = invoice.invoice_type === 'faktura' || invoice.invoice_type === 'opravny'
     ? t(`titlesNonPayer.${invoice.invoice_type}`)
-    : t(`titles.${invoice.invoice_type === 'zalohova' ? 'zalohova' : 'nabidka'}`)
+    : t(`titles.${invoice.invoice_type === 'zalohova' || invoice.invoice_type === 'ddpp' ? invoice.invoice_type : 'nabidka'}`)
   const statusLabels = Object.fromEntries(STATUSES.map(s => [s, t(`status.${s}`)])) as Record<InvoiceStatus, string>
 
   const isOffer = invoice.invoice_type === 'nabidka'

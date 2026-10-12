@@ -19,7 +19,8 @@ async function loadTaxData(userId: string, year: number, currency: string): Prom
     db.from('expenses').select('amount, currency').eq('user_id', userId).gte('date', from).lte('date', to),
   ])
 
-  const invoiceRows = (invoices ?? []).filter(i => i.invoice_type === 'faktura')
+  // Faktury a opravné doklady (záporné částky); stornovaný pár má stav cancelled a do součtů nevstupuje
+  const invoiceRows = (invoices ?? []).filter(i => i.invoice_type === 'faktura' || i.invoice_type === 'opravny')
   const home = invoiceRows.filter(i => (i.currency ?? 'CZK') === currency)
   const sum = (rows: { subtotal: number }[]) => rows.reduce((acc, r) => acc + Number(r.subtotal ?? 0), 0)
   const paidRows = home.filter(i => i.status === 'paid')

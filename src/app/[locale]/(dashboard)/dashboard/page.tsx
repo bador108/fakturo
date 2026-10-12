@@ -72,7 +72,10 @@ export default async function DashboardPage() {
   const { data: invData } = await db.from('invoices').select('*').eq('user_id', userId).order('issue_date', { ascending: false })
   // Free: faktur neomezeně, počítají se odběratelé
   const planLabel = plan === 'pro' ? t('planPro') : plan === 'start' ? t('planStart') : t('planFree', { count: distinctClients(invData ?? []).size, limit: FREE_CLIENT_LIMIT })
-  const invoices = (invData ?? []) as Invoice[]
+  const allInvoices = (invData ?? []) as Invoice[]
+  // Do částek se nepočítají nabídky (nejsou fakturace) ani DDPP (platbu už nese zálohová faktura);
+  // stornovaný pár (faktura + stornovací doklad) má stav cancelled a vypadne sám
+  const invoices = allInvoices.filter(i => i.invoice_type !== 'nabidka' && i.invoice_type !== 'ddpp')
   const today = new Date().toISOString().slice(0, 10)
   // Součty v domácí měně uživatele — faktury v jiných měnách se přepočtou kurzem ČNB
   const rates = await getCnbRates()
@@ -104,7 +107,7 @@ export default async function DashboardPage() {
       revenue: invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.total), i.currency), 0),
       pending: invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + toHome(Number(i.total), i.currency), 0),
     }
-    const recent = invoices.slice(0, 8)
+    const recent = allInvoices.slice(0, 8)
 
     return (
       <div className="space-y-8 max-w-page">

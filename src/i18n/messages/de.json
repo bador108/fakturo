@@ -797,7 +797,20 @@
     "noClientEmail": "Diese Rechnung hat keine Kunden-E-Mail, deshalb werden keine Erinnerungen gesendet.",
     "rowSent": "Gesendet",
     "rowPlanned": "Geplant",
-    "rowSkipped": "Nicht gesendet"
+    "rowSkipped": "Nicht gesendet",
+    "historyTitle": "Verlauf des Belegs",
+    "history": {
+      "created": "Erstellt",
+      "updated": "Bearbeitet",
+      "issued": "Ausgestellt",
+      "paid": "Als bezahlt markiert",
+      "unpaid": "Als unbezahlt markiert",
+      "cancelled": "Storniert durch {ref}",
+      "correction": "Korrigiert durch {ref}",
+      "ddpp": "Zahlungsbeleg {ref} ausgestellt",
+      "converted": "Aus Angebot umgewandelt",
+      "fromBank": "aus dem Kontoauszug"
+    }
   },
   "settings": {
     "remindersWhen": "Wann Erinnerungen gesendet werden",
@@ -1174,14 +1187,22 @@
     "yes": "ja",
     "no": "nein",
     "accountingPaid": "Exporte für die Buchhaltung sind in den Tarifen Start und Pro enthalten.",
-    "accountantLinkPaid": "Der Link für die Buchhaltung ist in den Tarifen Start und Pro enthalten."
+    "accountantLinkPaid": "Der Link für die Buchhaltung ist in den Tarifen Start und Pro enthalten.",
+    "invoiceLocked": "Ein ausgestellter Beleg kann nicht bearbeitet werden. Korrigiere ihn mit einer Rechnungskorrektur oder storniere ihn.",
+    "invoiceLockedDelete": "Ein ausgestellter Beleg kann nicht gelöscht werden. Storniere ihn, beide Belege bleiben erfasst.",
+    "correctionNotAllowed": "Eine Rechnungskorrektur ist nur zu einer ausgestellten Rechnung möglich.",
+    "alreadyCancelled": "Der Beleg ist bereits storniert.",
+    "stornoReason": "Storno der Rechnung {number}",
+    "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
+    "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt."
   },
   "invoiceDoc": {
     "titles": {
       "faktura": "Rechnung",
       "zalohova": "Anzahlungsrechnung",
       "opravny": "Gutschrift",
-      "nabidka": "Angebot"
+      "nabidka": "Angebot",
+      "ddpp": "Steuerbeleg über erhaltene Zahlung"
     },
     "titlesNonPayer": {
       "faktura": "Rechnung",
@@ -1254,7 +1275,11 @@
       "paid": "Bezahlt",
       "overdue": "Überfällig",
       "cancelled": "Storniert"
-    }
+    },
+    "correctionOf": "Zur Rechnung Nr. {number}",
+    "ddppOf": "Zur Abschlagsrechnung Nr. {number}",
+    "correctionReason": "Grund der Korrektur",
+    "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}"
   },
   "invoiceForm": {
     "vat": "USt.",
@@ -1277,7 +1302,8 @@
       "faktura": "Rechnung",
       "zalohova": "Anzahlungsrechnung",
       "nabidka": "Angebot",
-      "opravny": "Gutschrift"
+      "opravny": "Gutschrift",
+      "ddpp": "Steuerbeleg über erhaltene Zahlung"
     },
     "paidSuffix": "{label} (Start)",
     "invoiceNumber": "Rechnungsnummer",
@@ -1363,7 +1389,24 @@
     "saveFailed": "Die Rechnung konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
     "fieldRequired": "Für die Ausstellung erforderlich",
     "itemRequired": "Füge mindestens eine Position mit Beschreibung und Preis hinzu.",
-    "incomplete": "Ergänze Absender, Kunde und eine Position mit Preis, bevor du die Rechnung ausstellst. Bis dahin kannst du sie als Entwurf speichern."
+    "incomplete": "Ergänze Absender, Kunde und eine Position mit Preis, bevor du die Rechnung ausstellst. Bis dahin kannst du sie als Entwurf speichern.",
+    "lock": {
+      "text": "Der Beleg ist ausgestellt und kann nicht mehr bearbeitet werden. Fehler korrigierst du mit einer Rechnungskorrektur, aufheben kannst du ihn per Storno.",
+      "cancelled": "Der Beleg ist storniert. Er bleibt erfasst, zählt aber nicht als Einnahme.",
+      "markPaid": "Als bezahlt markieren",
+      "markUnpaid": "Als unbezahlt markieren",
+      "correction": "Rechnungskorrektur",
+      "storno": "Stornieren",
+      "stornoConfirm": "Beleg stornieren? Es entsteht eine Stornorechnung über den vollen Betrag, beide Belege bleiben erfasst. Das lässt sich nicht rückgängig machen.",
+      "ddpp": "Zahlungsbeleg"
+    },
+    "related": {
+      "correctionOf": "Rechnungskorrektur zur Rechnung {number}.",
+      "ddppOf": "Steuerbeleg über die erhaltene Zahlung zur Abschlagsrechnung {number}.",
+      "open": "Öffnen"
+    },
+    "correctionReason": "Grund der Korrektur",
+    "correctionReasonPlaceholder": "Z. B. Rabatt nach Reklamation, falscher Preis, Rücksendung"
   },
   "recurringForm": {
     "title": "Neue wiederkehrende Rechnung",
