@@ -822,7 +822,7 @@
     "saveFailed": "Échec de l’enregistrement."
   },
   "featuresPage": {
-    "metaTitle": "Fonctionnalités – Fakturo",
+    "metaTitle": "Logiciel de facturation : paiement QR, relances et exports – Fakturo",
     "metaDescription": "Tout ce qu’il faut pour une facturation professionnelle. Des factures en 30 secondes, le rapprochement des paiements depuis les relevés bancaires, les factures récurrentes et des exports pour votre comptable.",
     "kicker": "Fonctionnalités",
     "titleA": "Tout ce qu’il faut pour facturer",
@@ -891,7 +891,7 @@
     "ctaText": "Inscrivez-vous en une minute, avec des factures illimitées gratuites."
   },
   "pricingPage": {
-    "metaTitle": "Tarifs – Fakturo",
+    "metaTitle": "Tarifs du logiciel de facturation : gratuit, Start et Pro – Fakturo",
     "metaDescription": "Des tarifs simples, sans surprise. Formule gratuite (factures illimitées pour 5 clients), Start à 99 CZK par mois, Pro à 249 CZK par mois.",
     "kicker": "Tarifs",
     "titleA": "Des tarifs simples",
@@ -930,7 +930,7 @@
     "cta": "Essayer gratuitement"
   },
   "recurringPage": {
-    "metaTitle": "Factures récurrentes – Fakturo",
+    "metaTitle": "Factures récurrentes : facturation automatique chaque mois – Fakturo",
     "metaDescription": "Créez une facture une fois. Envoyez-la chaque mois automatiquement. Idéal pour les forfaits, les abonnements et les missions répétées.",
     "badge": "Inclus dans la formule Pro",
     "titleA": "Créez une facture une fois",

@@ -3,11 +3,13 @@ import type { Post } from '../types'
 export const qrPlatba: Post = {
   slug: 'qr-platba-na-fakture',
   title: 'QR platba na faktuře',
+  seoTitle: 'QR platba na faktuře: jak funguje a jak ji vytvořit zdarma – Fakturo',
   description:
     'Jak funguje QR platba, co v kódu je, proč se vyplatí dát ji na každou fakturu a na co si dát pozor, aby platba dorazila správně.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  related: ['upominka-nezaplacena-faktura', 'nalezitosti-faktury', 'pravidelna-fakturace'],
+  updated: '2026-10-13',
+  related: ['upominka-nezaplacena-faktura', 'cislovani-faktur', 'splatnost-faktury'],
   blocks: [
     {
       t: 'p',
@@ -41,7 +43,7 @@ export const qrPlatba: Post = {
     { t: 'h2', text: 'Proč záleží na variabilním symbolu' },
     {
       t: 'p',
-      text: 'Bez něj se platba u tebe objeví jen jako částka od neznámého odesílatele. Když má každá faktura svůj symbol, poznáš z výpisu hned, kdo zaplatil co. Souvisí to i s upomínkami. Pokud platby správně přiřadíš, nemusíš zbytečně upomínat ty, kdo už zaplatili, jak popisuje článek [Jak napsat upomínku za nezaplacenou fakturu](/blog/upominka-nezaplacena-faktura).',
+      text: 'Bez něj se platba u tebe objeví jen jako částka od neznámého odesílatele. Když má každá faktura svůj symbol, poznáš z výpisu hned, kdo zaplatil co. Nejjednodušší je použít jako symbol číslo faktury, víc v článku [variabilní symbol](/blog/variabilni-symbol). Souvisí to i s upomínkami. Pokud platby správně přiřadíš, nemusíš zbytečně upomínat ty, kdo už zaplatili, jak popisuje článek [Jak napsat upomínku za nezaplacenou fakturu](/blog/upominka-nezaplacena-faktura).',
     },
     {
       t: 'tip',

@@ -2,17 +2,31 @@ import type { Post } from '../types'
 
 export const vzorFaktury: Post = {
   slug: 'vzor-faktury',
-  title: 'Vzor faktury ke stažení zdarma',
-  seoTitle: 'Vzor faktury 2026 ke stažení zdarma (PDF): plátce, neplátce i zálohová – Fakturo',
+  title: 'Vzor faktury ke stažení zdarma (PDF, Word, Excel)',
+  seoTitle: 'Vzor faktury 2026 ke stažení zdarma: PDF, Word i Excel – Fakturo',
   description:
-    'Tři vzory faktur v PDF ke stažení zdarma: faktura neplátce DPH, faktura plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',
+    'Vzory faktur zdarma v PDF, Wordu a Excelu: faktura neplátce DPH, plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  related: ['nalezitosti-faktury', 'jak-vystavit-fakturu', 'faktura-neplatce-dph'],
+  updated: '2026-10-13',
+  related: ['faktura-excel-word', 'nalezitosti-faktury', 'jak-vystavit-fakturu'],
   blocks: [
     {
       t: 'p',
-      text: 'Hledáš vzor faktury, podle kterého vystavíš vlastní? Níže jsou tři doklady, které OSVČ potřebuje nejčastěji. Každý si stáhneš v PDF a vidíš na něm, kam patří který údaj. Rychlejší než přepisovat vzor je vyplnit [generátor faktur](/generator), který z tvých údajů rovnou udělá hotové PDF.',
+      text: 'Hledáš vzor faktury, podle kterého vystavíš vlastní? Níže jsou doklady, které OSVČ potřebuje nejčastěji, v PDF i jako šablona ve Wordu a Excelu. Rychlejší než přepisovat vzor je vyplnit [generátor faktur](/generator), který z tvých údajů rovnou udělá hotové PDF.',
+    },
+    {
+      t: 'downloads',
+      title: 'Vzory faktur ke stažení zdarma',
+      items: [
+        { href: '/blog/vzory/vzor-faktury-neplatce-dph.xlsx', label: 'Faktura neplátce DPH – šablona v Excelu se vzorci', format: 'Excel' },
+        { href: '/blog/vzory/vzor-faktury-platce-dph.xlsx', label: 'Faktura plátce DPH – šablona v Excelu, DPH se spočítá samo', format: 'Excel' },
+        { href: '/blog/vzory/vzor-faktury-neplatce-dph.docx', label: 'Faktura neplátce DPH – šablona ve Wordu', format: 'Word' },
+        { href: '/blog/vzory/vzor-faktury-platce-dph.docx', label: 'Faktura plátce DPH – šablona ve Wordu', format: 'Word' },
+        { href: '/blog/vzory/vzor-faktura-neplatce-dph.pdf', label: 'Faktura neplátce DPH – vzor v PDF', format: 'PDF' },
+        { href: '/blog/vzory/vzor-faktura-platce-dph.pdf', label: 'Faktura plátce DPH – vzor v PDF', format: 'PDF' },
+        { href: '/blog/vzory/vzor-zalohova-faktura.pdf', label: 'Zálohová faktura – vzor v PDF', format: 'PDF' },
+      ],
     },
     { t: 'h2', text: 'Vzor faktury pro neplátce DPH' },
     {
@@ -62,8 +76,8 @@ export const vzorFaktury: Post = {
       items: [
         'Nahoru napiš své jméno nebo obchodní firmu, adresu a IČO. Plátce DPH přidá DIČ.',
         'Doplň odběratele: název, adresu, IČO a DIČ, pokud ho má.',
-        'Přiděl fakturě číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál.',
-        'Vyplň datum vystavení a splatnosti. Plátce DPH přidá DUZP.',
+        'Přiděl fakturě číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).',
+        'Vyplň datum vystavení a splatnosti. Plátce DPH přidá [DUZP](/blog/duzp-datum-zdanitelneho-plneni).',
         'Rozepiš položky: co fakturuješ, kolik kusů nebo hodin a za kolik.',
         'Sečti částku k úhradě a uveď číslo účtu a variabilní symbol, obvykle stejný jako číslo faktury.',
       ],
@@ -71,12 +85,13 @@ export const vzorFaktury: Post = {
     { t: 'h2', text: 'Vzor ve Wordu nebo Excelu' },
     {
       t: 'p',
-      text: 'Šablona ve Wordu nebo Excelu funguje, jen všechno hlídáš sám. Nejčastěji se v ní objeví součet, který nesedí s položkami, číslo faktury, které už jednou bylo, nebo stará adresa klienta zkopírovaná z minulé faktury. Online nástroj dopočítá součty i DPH, načte údaje firmy z ARESu podle IČO a čísla přiděluje sám.',
+      text: 'Šablona ve Wordu nebo Excelu funguje, jen všechno hlídáš sám. Excelová verze nahoře aspoň sama sečte položky a spočítá DPH, ve Wordu počítáš ručně. Nejčastěji se v šablonách objeví součet, který nesedí s položkami, číslo faktury, které už jednou bylo, nebo stará adresa klienta zkopírovaná z minulé faktury. Jak šablony vyplnit a uložit do PDF, popisuje článek [faktura v Excelu a Wordu](/blog/faktura-excel-word). Online nástroj dopočítá součty i DPH, načte údaje firmy z ARESu podle IČO a čísla přiděluje sám.',
     },
     {
       t: 'faq',
       items: [
         { q: 'Můžu vzory faktur používat zdarma?', a: 'Ano. Stáhni si je, uprav a používej, jak potřebuješ.' },
+        { q: 'Kde stáhnu vzor faktury ve Wordu nebo Excelu?', a: 'Nahoře v tomto článku. Excelová šablona sama sečte položky a u plátce DPH spočítá rekapitulaci DPH podle sazeb.' },
         { q: 'Musí mít faktura razítko nebo podpis?', a: 'Ne. Zákon razítko ani podpis nevyžaduje. Faktura poslaná e-mailem v PDF je plnohodnotná.' },
         { q: 'Jaký vzor faktury použít jako OSVČ bez DPH?', a: 'Vzor pro neplátce DPH. Nesmí na něm být vyčíslená DPH, jinak bys ji mohl muset odvést. Víc v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph).' },
         { q: 'Jak vystavit fakturu podle vzoru online?', a: 'Otevři [generátor faktur](/generator), vyplň IČO dodavatele a odběratele, přidej položky a stáhni PDF. Bez registrace a zdarma.' },

@@ -822,7 +822,7 @@
     "saveFailed": "Nepodarilo sa uložiť."
   },
   "featuresPage": {
-    "metaTitle": "Funkcie – Fakturo",
+    "metaTitle": "Funkcie fakturačného programu: QR platby, upomienky, exporty – Fakturo",
     "metaDescription": "Všetko, čo potrebujete na profesionálnu fakturáciu. Faktúry za 30 sekúnd, priraďovanie platieb z výpisov z bankových účtov, opakované faktúry a exporty pre vášho účtovníka.",
     "kicker": "Funkcie",
     "titleA": "Všetko, čo potrebujete na vystavovanie faktúr",
@@ -891,7 +891,7 @@
     "ctaText": "Registrácia za minútu, neobmedzený počet faktúr zadarmo."
   },
   "pricingPage": {
-    "metaTitle": "Ceny – Fakturo",
+    "metaTitle": "Cenník online fakturácie: zadarmo, Start a Pro – Fakturo",
     "metaDescription": "Jednoduché cenové podmienky bez prekvapení. Balík „Free“ (neobmedzený počet faktúr pre 5 klientov), „Start“ za CZK 99 mesačne, „Pro“ za CZK 249 mesačne.",
     "kicker": "Ceny",
     "titleA": "Jednoduché cenové podmienky",
@@ -930,7 +930,7 @@
     "cta": "Vyskúšajte zadarmo"
   },
   "recurringPage": {
-    "metaTitle": "Opakované faktúry – Fakturo",
+    "metaTitle": "Opakované faktúry: automatická fakturácia každý mesiac – Fakturo",
     "metaDescription": "Vytvorte faktúru raz. Posielajte ju každý mesiac automaticky. Ideálne pre paušálne platby, predplatné a opakované práce.",
     "badge": "Súčasť balíka „Pro“",
     "titleA": "Vytvorte faktúru jednorazovo",

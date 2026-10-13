@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { useLocale, useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { alternates, localeCountry, localizedPath } from '@/i18n/seo'
+import { OG_IMAGE, alternates, localeCountry, localizedPath } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { demoAmount, formatMoney } from '@/lib/money'
 import { PricingSection } from '@/components/PricingSection'
@@ -12,6 +12,7 @@ import { AuthLink } from '@/components/home/HomeAuthLinks'
 import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
 import { BotcraftWidget } from '@/components/BotcraftWidget'
+import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
 import { Reveal } from '@/components/Reveal'
@@ -25,7 +26,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: t('metaTitle'),
     description: t('metaDescription'),
     alternates: alternates(locale, '/'),
-    openGraph: { title: t('ogTitle'), description: t('metaDescription'), url: localizedPath(locale, '/') },
+    openGraph: { title: t('ogTitle'), description: t('metaDescription'), url: localizedPath(locale, '/'), siteName: 'Fakturo', type: 'website', images: [OG_IMAGE] },
   }
 }
 
@@ -537,6 +538,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
         </section>
       </Reveal>
       <Reveal><FAQ /></Reveal>
+      {locale === 'cs' && <HomeGuidesCs />}
       <Reveal><CTA /></Reveal>
       </main>
       <PublicFooter />

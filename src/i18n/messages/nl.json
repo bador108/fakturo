@@ -822,7 +822,7 @@
     "saveFailed": "Kon niet opslaan."
   },
   "featuresPage": {
-    "metaTitle": "Functies – Fakturo",
+    "metaTitle": "Factuursoftware: QR-betalingen, herinneringen en exports – Fakturo",
     "metaDescription": "Alles wat je nodig hebt voor professionele facturering. Facturen binnen 30 seconden, koppeling van betalingen aan bankafschriften, terugkerende facturen en exportmogelijkheden voor je boekhouder.",
     "kicker": "Functies",
     "titleA": "Alles wat je nodig hebt om facturen te maken",
@@ -891,7 +891,7 @@
     "ctaText": "Meld je binnen een minuut aan, met onbeperkt gratis facturen."
   },
   "pricingPage": {
-    "metaTitle": "Prijzen – Fakturo",
+    "metaTitle": "Prijzen factuursoftware: gratis, Start en Pro – Fakturo",
     "metaDescription": "Eenvoudige prijzen zonder verrassingen. Het Free-abonnement (onbeperkt facturen voor 5 klanten), Start voor CZK 99 per maand, Pro voor CZK 249 per maand.",
     "kicker": "Prijzen",
     "titleA": "Eenvoudige prijsstelling",
@@ -930,7 +930,7 @@
     "cta": "Probeer het gratis"
   },
   "recurringPage": {
-    "metaTitle": "Terugkerende facturen – Fakturo",
+    "metaTitle": "Terugkerende facturen: elke maand automatisch factureren – Fakturo",
     "metaDescription": "Maak één keer een factuur aan. Verstuur die elke maand automatisch. Ideaal voor vaste opdrachten, abonnementen en terugkerend werk.",
     "badge": "Onderdeel van het Pro-abonnement",
     "titleA": "Maak één keer een factuur aan",

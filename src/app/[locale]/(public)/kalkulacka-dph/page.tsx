@@ -1,0 +1,178 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
+import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
+import { VatCalculator } from '@/components/tools/VatCalculator'
+import { OG_IMAGE } from '@/i18n/seo'
+import { formatKc, vatFromNet } from '@/lib/vat'
+
+// Kalkulačka počítá s českými sazbami DPH, proto existuje jen česky (jako blog).
+
+const URL = 'https://fakturo.online/kalkulacka-dph'
+const TITLE = 'Kalkulačka DPH 2026: výpočet DPH 21 % a 12 % online – Fakturo'
+const DESCRIPTION =
+  'Spočítej DPH online zdarma. Kalkulačka převede cenu bez DPH na cenu s DPH a obráceně pro sazby 21 %, 12 % i vlastní. Se vzorcem, příklady a tabulkou.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
+  openGraph: { title: 'Kalkulačka DPH 2026', description: DESCRIPTION, url: URL, type: 'website', locale: 'cs_CZ', siteName: 'Fakturo', images: [OG_IMAGE] },
+}
+
+const FAQ: [string, string][] = [
+  ['Jak vypočítat cenu s DPH?', 'Cenu bez DPH vynásob číslem 1,21 při sazbě 21 %, nebo číslem 1,12 při sazbě 12 %. Z 10 000 Kč bez DPH vyjde 12 100 Kč s DPH.'],
+  ['Jak vypočítat cenu bez DPH z ceny s DPH?', 'Cenu s DPH vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Z 12 100 Kč s DPH vyjde 10 000 Kč bez DPH.'],
+  ['Jak spočítat DPH z ceny s DPH?', 'DPH = cena s DPH × sazba / (100 + sazba). Při sazbě 21 % je to cena × 21 / 121, z 12 100 Kč tedy 2 100 Kč. Dřívější koeficient 0,1736 se od dubna 2019 nepoužívá.'],
+  ['Jaké jsou sazby DPH v roce 2026?', 'Základní sazba 21 % a snížená sazba 12 %. Dvě snížené sazby 10 % a 15 % se v roce 2024 sloučily do jedné.'],
+  ['Kolik je DPH z 1 000 Kč?', 'Při sazbě 21 % je DPH z 1 000 Kč bez DPH 210 Kč a cena s DPH 1 210 Kč. Při sazbě 12 % je DPH 120 Kč a cena s DPH 1 120 Kč.'],
+  ['Musím počítat DPH, když nejsem plátce?', 'Ne. Neplátce DPH na faktuře neuvádí a nesmí ji vyčíslit. Fakturuje jen jednu cenu bez DPH.'],
+]
+
+const EXAMPLES = [1_000, 5_000, 10_000, 20_000, 50_000, 100_000]
+
+const C = { fg: '#0c0c0e', fg2: '#1f1f23', muted: '#6b7280', border: '#ececef', primary: '#15803d', soft: '#fafafa' }
+const h2 = { fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '56px 0 16px' } as const
+const body = { fontSize: 17, lineHeight: 1.75, color: C.fg2, margin: '0 0 16px' } as const
+const link = { color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 } as const
+const th = { textAlign: 'right', padding: '10px 12px', fontWeight: 600, color: C.fg, borderBottom: `1px solid ${C.border}`, whiteSpace: 'nowrap' } as const
+const td = { textAlign: 'right', padding: '10px 12px', borderBottom: `1px solid ${C.border}`, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } as const
+
+export default function VatCalculatorPage({ params: { locale } }: { params: { locale: string } }) {
+  if (locale !== 'cs') notFound()
+  setRequestLocale(locale)
+
+  const appJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Kalkulačka DPH',
+    url: URL,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'cs',
+    isAccessibleForFree: true,
+    description: DESCRIPTION,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
+    provider: { '@id': 'https://fakturo.online/#organization' },
+  }
+
+  return (
+    <div style={{ background: '#ffffff', color: C.fg }}>
+      <JsonLd data={appJsonLd} />
+      <JsonLd data={breadcrumbs([{ name: 'Kalkulačka DPH', path: '/kalkulacka-dph' }])} />
+      <JsonLd data={faqPage(FAQ)} />
+
+      <section style={{ maxWidth: 1000, margin: '0 auto', padding: '88px 16px 0' }}>
+        <div style={{ maxWidth: 720 }}>
+          <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>Nástroj zdarma</div>
+          <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.3rem, 5vw, 4rem)', lineHeight: 1.04, letterSpacing: -2.5, margin: '0 0 20px' }}>
+            Kalkulačka DPH
+          </h1>
+          <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 36px' }}>
+            Výpočet DPH online z ceny bez DPH i z ceny s DPH. Pro sazby 21 % a 12 % platné v roce 2026 i pro jakoukoli jinou sazbu.
+          </p>
+        </div>
+        <VatCalculator />
+      </section>
+
+      <article style={{ maxWidth: 760, margin: '0 auto', padding: '16px 16px 40px' }}>
+        <h2 style={h2}>Jak se počítá DPH</h2>
+        <p style={body}>
+          <strong>Z ceny bez DPH:</strong> DPH = cena bez DPH × sazba / 100. Cena s DPH je součet obou. Příklad: 10 000 Kč × 21 / 100 = 2 100 Kč DPH, cena s DPH je 12 100 Kč.
+        </p>
+        <p style={body}>
+          <strong>Z ceny s DPH:</strong> DPH = cena s DPH × sazba / (100 + sazba). Příklad: 12 100 Kč × 21 / 121 = 2 100 Kč DPH, cena bez DPH je 10 000 Kč. Tenhle vzorec platí od dubna 2019, kdy se přestal používat zaokrouhlený koeficient 0,1736, se kterým výsledek občas o pár haléřů nesouhlasil.
+        </p>
+        <p style={body}>
+          DPH se na faktuře uvádí s přesností na haléře a u faktury s více položkami se počítá zvlášť pro každou sazbu. Co všechno musí faktura plátce obsahovat, popisuje článek <Link href="/blog/nalezitosti-faktury" style={link}>náležitosti faktury</Link>.
+        </p>
+
+        <h2 style={h2}>Sazby DPH v roce 2026</h2>
+        <ul style={{ ...body, paddingLeft: 22, listStyle: 'disc', display: 'grid', gap: 6 }}>
+          <li><strong>21 %</strong> – základní sazba pro většinu zboží a služeb, včetně práce většiny freelancerů a řemeslníků</li>
+          <li><strong>12 %</strong> – snížená sazba, například pro potraviny, ubytování, léky, vodné a stočné nebo veřejnou dopravu</li>
+          <li><strong>bez DPH</strong> – plnění osvobozená od daně, faktury neplátců a <Link href="/blog/prenesena-danova-povinnost" style={link}>přenesená daňová povinnost</Link>, kdy daň přiznává odběratel</li>
+        </ul>
+
+        <h2 style={h2}>Tabulka: ceny bez DPH a s DPH</h2>
+        <div style={{ overflowX: 'auto', border: `1px solid ${C.border}`, borderRadius: 14 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: C.fg2 }}>
+            <caption style={{ captionSide: 'bottom', textAlign: 'left', padding: '10px 12px', fontSize: 13, color: C.muted }}>
+              Výpočet DPH pro běžné částky při sazbách 21 % a 12 %.
+            </caption>
+            <thead style={{ background: C.soft }}>
+              <tr>
+                <th scope="col" style={th}>Bez DPH</th>
+                <th scope="col" style={th}>DPH 21 %</th>
+                <th scope="col" style={th}>S DPH 21 %</th>
+                <th scope="col" style={th}>DPH 12 %</th>
+                <th scope="col" style={th}>S DPH 12 %</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EXAMPLES.map(net => {
+                const a = vatFromNet(net, 21)
+                const b = vatFromNet(net, 12)
+                return (
+                  <tr key={net}>
+                    <th scope="row" style={{ ...td, fontWeight: 600, color: C.fg }}>{formatKc(net, true)}</th>
+                    <td style={td}>{formatKc(a.vat, true)}</td>
+                    <td style={td}>{formatKc(a.gross, true)}</td>
+                    <td style={td}>{formatKc(b.vat, true)}</td>
+                    <td style={td}>{formatKc(b.gross, true)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style={h2}>Když nejsi plátce DPH</h2>
+        <p style={body}>
+          Neplátce DPH neúčtuje a na faktuře ji vyčíslit nesmí, jinak by ji mohl muset odvést. Jak vypadá jeho faktura, ukazuje <Link href="/blog/faktura-neplatce-dph" style={link}>vzor faktury pro neplátce DPH</Link>. Plátcem se OSVČ musí stát, když obrat za kalendářní rok přesáhne 2 000 000 Kč, viz <Link href="/blog/kdy-se-stat-platcem-dph" style={link}>kdy se stát plátcem DPH</Link>.
+        </p>
+        <p style={body}>
+          Fakturuješ v eurech? Plátce musí DPH uvést i v korunách podle kurzu ČNB, viz <Link href="/blog/faktura-v-eurech" style={link}>faktura v cizí měně</Link>.
+        </p>
+
+        <section style={{ margin: '56px 0 8px' }}>
+          <h2 style={{ ...h2, margin: '0 0 16px' }}>Časté otázky</h2>
+          <div style={{ borderTop: `1px solid ${C.border}` }}>
+            {FAQ.map(([q, a]) => (
+              <div key={q} style={{ padding: '18px 0', borderBottom: `1px solid ${C.border}` }}>
+                <h3 style={{ fontSize: 18, fontWeight: 600, color: C.fg, margin: '0 0 6px', lineHeight: 1.4 }}>{q}</h3>
+                <p style={{ ...body, fontSize: 16, margin: 0 }}>{a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      <section style={{ maxWidth: 760, margin: '0 auto', padding: '16px 16px 112px' }}>
+        <div style={{ padding: '32px 28px 36px', borderRadius: 18, border: `1px solid ${C.border}` }}>
+          <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, lineHeight: 1.15, margin: '0 0 10px' }}>DPH na faktuře spočítá Fakturo</h2>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '0 0 22px' }}>
+            Zadáš položky a sazby a Fakturo rozepíše základ a DPH po sazbách, přidá QR platbu a pohlídá splatnost.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+            <Link
+              href="/generator"
+              className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
+              style={{ background: C.primary, color: '#ffffff', padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
+            >
+              Vystavit fakturu zdarma
+            </Link>
+            <Link
+              href="/sign-up"
+              className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
+              style={{ background: '#ffffff', color: C.fg2, padding: '12px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', border: `1px solid ${C.border}` }}
+            >
+              Založit účet
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

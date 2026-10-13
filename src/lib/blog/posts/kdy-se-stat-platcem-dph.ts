@@ -8,8 +8,8 @@ export const kdyStatPlatcemDph: Post = {
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-10-05',
-  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'zalohova-faktura-nebo-danovy-doklad'],
+  updated: '2026-10-13',
+  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
   blocks: [
     {
       t: 'p',
@@ -33,7 +33,7 @@ export const kdyStatPlatcemDph: Post = {
     { t: 'h2', text: 'Dobrovolná registrace' },
     {
       t: 'p',
-      text: 'Plátcem se můžeš stát i dřív, dobrovolně. Dává to smysl, když fakturuješ hlavně firmám, které jsou samy plátci, nebo když pořizuješ drahé vybavení a chceš z něj odečíst DPH. Počítej ale s tím, že přibude přiznání k DPH a kontrolní hlášení.',
+      text: 'Plátcem se můžeš stát i dřív, dobrovolně. Dává to smysl, když fakturuješ hlavně firmám, které jsou samy plátci, nebo když pořizuješ drahé vybavení a chceš z něj odečíst DPH. Počítej ale s tím, že přibude přiznání k DPH a kontrolní hlášení. A plátce DPH už nemůže být v [paušálním režimu](/blog/pausalni-dan-2026).',
     },
     { t: 'h2', text: 'Co se změní na fakturách' },
     {
@@ -52,7 +52,7 @@ export const kdyStatPlatcemDph: Post = {
     { t: 'h2', text: 'Identifikovaná osoba' },
     {
       t: 'p',
-      text: 'Pokud nejsi plátce, ale kupuješ služby nebo zboží z jiné země EU, například reklamu nebo software, můžeš se stát takzvanou identifikovanou osobou. Není to totéž co plátce, řeší se tím jen DPH u těchto zahraničních nákupů. Podrobnosti ověř u finančního úřadu.',
+      text: 'Pokud nejsi plátce, ale kupuješ služby nebo zboží z jiné země EU, například reklamu nebo software, můžeš se stát takzvanou identifikovanou osobou. Identifikovanou osobou se stáváš také ve chvíli, kdy poskytneš službu firmě v jiném státě EU, viz [faktura do zahraničí](/blog/faktura-do-zahranici). Není to totéž co plátce, řeší se tím jen DPH u těchto zahraničních obchodů. Podrobnosti ověř u finančního úřadu.',
     },
     {
       t: 'faq',

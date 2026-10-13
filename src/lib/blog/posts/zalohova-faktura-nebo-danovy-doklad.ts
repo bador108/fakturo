@@ -8,8 +8,8 @@ export const zalohovaFaktura: Post = {
     'Co je zálohová faktura, čím se liší od daňového dokladu a co dělat po přijetí zálohy jako plátce i neplátce DPH. Se vzorem ke stažení a online generátorem zdarma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-05',
-  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'kdy-se-stat-platcem-dph'],
+  updated: '2026-10-13',
+  related: ['proforma-faktura', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
   blocks: [
     {
       t: 'p',
@@ -18,7 +18,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co je zálohová faktura' },
     {
       t: 'p',
-      text: 'Zálohová faktura, které se říká také proforma, je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
+      text: 'Zálohová faktura, které se říká také [proforma](/blog/proforma-faktura), je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
     },
     {
       t: 'figure',
@@ -36,7 +36,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co je daňový doklad' },
     {
       t: 'p',
-      text: 'Daňový doklad je doklad podle zákona o DPH. Nejčastěji je to běžná faktura plátce DPH s náležitostmi, které popisuje článek [Náležitosti faktury](/blog/nalezitosti-faktury). Na jeho základě si odběratel, který je plátcem, uplatní odpočet DPH.',
+      text: '[Daňový doklad](/blog/danovy-doklad) je doklad podle zákona o DPH. Nejčastěji je to běžná faktura plátce DPH s náležitostmi, které popisuje článek [Náležitosti faktury](/blog/nalezitosti-faktury). Na jeho základě si odběratel, který je plátcem, uplatní odpočet DPH.',
     },
     { t: 'h2', text: 'Co dělat po přijetí zálohy jako plátce DPH' },
     {

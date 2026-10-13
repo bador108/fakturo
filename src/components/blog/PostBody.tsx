@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { Block } from '@/lib/blog/types'
+import { anchorId } from '@/lib/blog'
 import { CopyTemplate } from './CopyTemplate'
 
 const C = {
@@ -31,6 +32,32 @@ function Inline({ text }: { text: string }) {
 
 const bodyText = { fontSize: 17, lineHeight: 1.75, color: C.fg2 } as const
 
+export const FAQ_ID = 'caste-otazky'
+
+const FORMAT_COLOR = { PDF: '#b91c1c', Word: '#1d4ed8', Excel: '#15803d' } as const
+
+// Obsah článku: nadpisy sekcí jako odkazy na kotvy. Vyhledávače z nich umí udělat odkazy „Přejít na“ ve výsledcích.
+export function PostToc({ blocks }: { blocks: Block[] }) {
+  const items = blocks.flatMap(b => {
+    if (b.t === 'h2') return [{ id: anchorId(b.text), text: b.text }]
+    if (b.t === 'faq') return [{ id: FAQ_ID, text: 'Časté otázky' }]
+    return []
+  })
+  if (items.length < 4) return null
+  return (
+    <nav aria-label="Obsah článku" style={{ margin: '0 0 40px', padding: '20px 24px', borderRadius: 14, background: C.soft, border: `1px solid ${C.border}` }}>
+      <div style={{ fontSize: 13, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1, color: C.muted, marginBottom: 10 }}>V článku</div>
+      <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
+        {items.map(item => (
+          <li key={item.id}>
+            <a href={`#${item.id}`} style={{ fontSize: 15, lineHeight: 1.5, color: C.fg2, textDecoration: 'none' }}>{item.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
 export function PostBody({ blocks }: { blocks: Block[] }) {
   return (
     <div>
@@ -38,7 +65,7 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
         switch (block.t) {
           case 'h2':
             return (
-              <h2 key={i} style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '48px 0 16px' }}>
+              <h2 key={i} id={anchorId(block.text)} style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '48px 0 16px', scrollMarginTop: 96 }}>
                 {block.text}
               </h2>
             )
@@ -113,10 +140,32 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
             )
           case 'template':
             return <CopyTemplate key={i} title={block.title} text={block.text} />
+          case 'downloads':
+            return (
+              <aside key={i} style={{ margin: '8px 0 32px', padding: '20px 22px', borderRadius: 14, border: `1px solid ${C.border}`, background: C.soft }}>
+                <div style={{ fontSize: 16, fontWeight: 600, color: C.fg, marginBottom: 12 }}>{block.title}</div>
+                <div style={{ display: 'grid', gap: 8 }}>
+                  {block.items.map(item => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      download
+                      style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 10, background: '#fff', border: `1px solid ${C.border}`, color: C.fg2, textDecoration: 'none', fontSize: 15 }}
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: '#fff', background: FORMAT_COLOR[item.format], borderRadius: 6, padding: '3px 0', width: 52, flexShrink: 0, textAlign: 'center' }}>
+                        {item.format.toUpperCase()}
+                      </span>
+                      <span style={{ flex: 1 }}>{item.label}</span>
+                      <span aria-hidden style={{ color: C.primary, fontWeight: 600 }}>Stáhnout</span>
+                    </a>
+                  ))}
+                </div>
+              </aside>
+            )
           case 'faq':
             return (
               <section key={i} style={{ margin: '48px 0 8px' }}>
-                <h2 style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '0 0 16px' }}>Časté otázky</h2>
+                <h2 id={FAQ_ID} style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '0 0 16px', scrollMarginTop: 96 }}>Časté otázky</h2>
                 <div style={{ borderTop: `1px solid ${C.border}` }}>
                   {block.items.map((item, j) => (
                     <div key={j} style={{ padding: '18px 0', borderBottom: `1px solid ${C.border}` }}>

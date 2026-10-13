@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
-import { PostBody } from '@/components/blog/PostBody'
-import { JsonLd, faqPage } from '@/components/seo/JsonLd'
-import { posts, getPost, readingMinutes, formatBlogDate } from '@/lib/blog'
+import { PostBody, PostToc } from '@/components/blog/PostBody'
+import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
+import { OG_IMAGE } from '@/i18n/seo'
+import { posts, getPost, readingMinutes, formatBlogDate, lastModified, wordCount, anchorId } from '@/lib/blog'
 
 const BASE = 'https://fakturo.online'
 
@@ -28,8 +29,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: post.description,
       url,
       type: 'article',
+      locale: 'cs_CZ',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
       publishedTime: post.published,
-      modifiedTime: post.updated ?? post.published,
+      modifiedTime: lastModified(post),
+      section: post.category,
     },
   }
 }
@@ -46,40 +51,37 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
   const url = `${BASE}/blog/${post.slug}`
   const related = post.related.map(getPost).filter((p): p is NonNullable<typeof p> => Boolean(p))
   const faq = post.blocks.flatMap(b => (b.t === 'faq' ? b.items : []))
+  // Obrázek článku: první ukázka dokladu, jinak sdílený obrázek webu (Google ho u článků chce)
+  const figure = post.blocks.find(b => b.t === 'figure')
+  const image = figure && figure.t === 'figure' ? `${BASE}${figure.src}` : `${BASE}/opengraph-image.png`
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
     description: post.description,
+    image,
     datePublished: post.published,
-    dateModified: post.updated ?? post.published,
+    dateModified: lastModified(post),
     inLanguage: 'cs',
+    articleSection: post.category,
+    wordCount: wordCount(post),
     mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'Fakturo', url: BASE },
-    publisher: { '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/logo.png` } },
-  }
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Fakturo', item: BASE },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog` },
-      { '@type': 'ListItem', position: 3, name: post.title, item: url },
-    ],
+    publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
   }
 
   return (
     <div style={{ background: C.bg, color: C.fg }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbs([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])} />
       {faq.length > 0 && <JsonLd data={faqPage(faq.map(i => [i.q.replace(/\*\*/g, ''), i.a.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')]))} />}
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '72px 24px 40px' }}>
         <nav aria-label="Drobečková navigace" style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>
           <Link href="/blog" style={{ color: C.muted, textDecoration: 'none' }}>Blog</Link>
           <span aria-hidden style={{ margin: '0 8px' }}>/</span>
-          <span>{post.category}</span>
+          <Link href={`/blog#${anchorId(post.category)}`} style={{ color: C.muted, textDecoration: 'none' }}>{post.category}</Link>
         </nav>
 
         <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.1rem, 4.6vw, 3.4rem)', lineHeight: 1.05, letterSpacing: -2, margin: '0 0 20px' }}>
@@ -87,9 +89,10 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
         </h1>
         <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 20px' }}>{post.description}</p>
         <div style={{ fontSize: 14, color: C.muted, paddingBottom: 32, marginBottom: 40, borderBottom: `1px solid ${C.border}` }}>
-          {formatBlogDate(post.updated ?? post.published)} · {readingMinutes(post)} min čtení
+          {post.updated ? 'Aktualizováno' : 'Publikováno'} <time dateTime={lastModified(post)}>{formatBlogDate(lastModified(post))}</time> · {readingMinutes(post)} min čtení
         </div>
 
+        <PostToc blocks={post.blocks} />
         <PostBody blocks={post.blocks} />
 
         <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '40px 0 0' }}>
@@ -132,9 +135,10 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
               <Link
                 key={r.slug}
                 href={`/blog/${r.slug}`}
-                style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '16px 0', borderBottom: `1px solid ${C.border}`, textDecoration: 'none', color: C.fg }}
+                style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '16px 0', borderBottom: `1px solid ${C.border}`, textDecoration: 'none', color: C.fg }}
               >
                 <span style={{ fontSize: 17, fontWeight: 500 }}>{r.title}</span>
+                <span style={{ fontSize: 14, lineHeight: 1.55, color: C.muted }}>{r.description}</span>
               </Link>
             ))}
           </div>

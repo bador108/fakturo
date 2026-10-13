@@ -45,6 +45,7 @@ export function llmsSummary(): string {
     `- [Ceník](${BASE}/cenik): plány Zdarma, Start a Pro a časté otázky`,
     `- [Pravidelné fakturace](${BASE}/pravidelne-fakturace): opakující se faktury, které se vystaví a odešlou samy`,
     `- [Generátor faktur zdarma](${BASE}/generator): vytvoření faktury v PDF bez registrace`,
+    `- [Kalkulačka DPH](${BASE}/kalkulacka-dph): výpočet ceny s DPH a bez DPH pro sazby 21 % a 12 %`,
     `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
     `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,
     '',
@@ -75,6 +76,7 @@ function blockToMarkdown(b: Block): string {
     case 'template': return `**${b.title}:**\n\n> ${b.text.split('\n').join('\n> ')}`
     case 'figure': return `![${b.alt}](${b.src})${b.pdf ? ` — [vzor v PDF](${b.pdf})` : ''}`
     case 'faq': return b.items.map(i => `**${i.q}** ${i.a}`).join('\n\n')
+    case 'downloads': return [`**${b.title}:**`, ...b.items.map(i => `- [${i.label} (${i.format})](${i.href})`)].join('\n')
   }
 }
 

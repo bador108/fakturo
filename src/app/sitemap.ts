@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { posts } from '@/lib/blog'
+import { posts, lastModified } from '@/lib/blog'
 import { LOCALES, type Locale } from '@/lib/countries'
 import { localizedPath } from '@/i18n/seo'
 
@@ -33,16 +33,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   })
 
-  // Blog je jen česky
+  // Blog a kalkulačka DPH jsou jen česky
+  const newest = posts.map(lastModified).sort().at(-1)
   const articles = [
-    { url: `${BASE_URL}/blog`, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/blog`, lastModified: newest ? new Date(newest) : undefined, changeFrequency: 'weekly' as const, priority: 0.7 },
     ...posts.map(post => ({
       url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified: new Date(post.updated ?? post.published),
+      lastModified: new Date(lastModified(post)),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
   ]
+  const tools = [{ url: `${BASE_URL}/kalkulacka-dph`, changeFrequency: 'yearly' as const, priority: 0.8 }]
 
-  return [...pages, ...articles]
+  return [...pages, ...tools, ...articles]
 }

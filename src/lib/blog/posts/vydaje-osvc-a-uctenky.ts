@@ -3,11 +3,13 @@ import type { Post } from '../types'
 export const vydajeOsvc: Post = {
   slug: 'vydaje-osvc-a-uctenky',
   title: 'Výdaje OSVČ a jak si pohlídat účtenky',
+  seoTitle: 'Výdaje OSVČ: výdajový paušál, nebo skutečné výdaje a účtenky – Fakturo',
   description:
     'Co jsou daňové výdaje OSVČ, rozdíl mezi skutečnými výdaji a výdajovým paušálem a jak uchovat účtenky, aby ti nevybledl termopapír.',
   category: 'Výdaje',
   published: '2026-09-21',
-  related: ['nalezitosti-faktury', 'pravidelna-fakturace', 'kdy-se-stat-platcem-dph'],
+  updated: '2026-10-13',
+  related: ['pausalni-dan-2026', 'nalezitosti-faktury', 'kdy-se-stat-platcem-dph'],
   blocks: [
     {
       t: 'p',
@@ -16,7 +18,7 @@ export const vydajeOsvc: Post = {
     { t: 'h2', text: 'Skutečné výdaje nebo paušál' },
     {
       t: 'p',
-      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Která varianta se ti víc vyplatí, spočítej na svých číslech, nebo se zeptej účetní.',
+      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Která varianta se ti víc vyplatí, spočítej na svých číslech, nebo se zeptej účetní. Třetí možností je [paušální daň](/blog/pausalni-dan-2026), kdy neřešíš výdaje ani daňové přiznání.',
     },
     { t: 'h2', text: 'Co je daňový výdaj' },
     {
