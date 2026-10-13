@@ -8,8 +8,8 @@ export const nalezitostiFaktury: Post = {
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-05',
-  related: ['faktura-neplatce-dph', 'kdy-se-stat-platcem-dph', 'qr-platba-na-fakture'],
+  updated: '2026-10-13',
+  related: ['faktura-neplatce-dph', 'duzp-datum-zdanitelneho-plneni', 'cislovani-faktur'],
   blocks: [
     {
       t: 'p',
@@ -48,7 +48,7 @@ export const nalezitostiFaktury: Post = {
       t: 'ul',
       items: [
         '**DIČ** dodavatele a také odběratele, pokud je plátcem',
-        '**Datum uskutečnění zdanitelného plnění** (DUZP), tedy den, kdy jsi službu dodal nebo zboží předal',
+        '**Datum uskutečnění zdanitelného plnění** ([DUZP](/blog/duzp-datum-zdanitelneho-plneni)), tedy den, kdy jsi službu dodal nebo zboží předal',
         '**Množství a jednotková cena** bez DPH',
         '**Základ daně** zvlášť pro každou sazbu DPH',
         '**Sazba DPH** a výše daně v korunách',
@@ -66,7 +66,7 @@ export const nalezitostiFaktury: Post = {
     },
     {
       t: 'p',
-      text: 'V Česku jsou od roku 2024 dvě sazby DPH: základní **21 %** a snížená **12 %**. Faktura s více položkami může mít obě, DPH se pak rozepisuje zvlášť pro každou sazbu. Plátce musí daňový doklad vystavit **do 15 dnů** od uskutečnění plnění nebo od přijetí platby.',
+      text: 'V Česku jsou od roku 2024 dvě sazby DPH: základní **21 %** a snížená **12 %**. Faktura s více položkami může mít obě, DPH se pak rozepisuje zvlášť pro každou sazbu. Částky si rychle ověříš v [kalkulačce DPH](/kalkulacka-dph). Plátce musí daňový doklad vystavit **do 15 dnů** od uskutečnění plnění nebo od přijetí platby.',
     },
     { t: 'h2', text: 'Zjednodušený daňový doklad' },
     {
@@ -95,7 +95,7 @@ export const nalezitostiFaktury: Post = {
         { q: 'Jaké náležitosti musí mít faktura neplátce DPH?', a: 'Dodavatele a odběratele s adresou a IČO, číslo faktury, datum vystavení a splatnosti, popis plnění, částku k úhradě a platební údaje. DPH ani DUZP na ní být nemusí.' },
         { q: 'Musí být na faktuře razítko nebo podpis?', a: 'Ne. Razítko povinné není a zákon o DPH podpis nevyžaduje. Faktura v PDF poslaná e-mailem je plnohodnotná.' },
         { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano. Elektronická faktura je rovnocenná papírové, pokud s ní odběratel souhlasí. Většina firem to tak dnes chce.' },
-        { q: 'Jak číslovat faktury?', a: 'Číslo musí být jedinečné a řada by měla jít průběžně za sebou. Běžné je spojení roku a pořadí, například 2026001, 2026002 a tak dál.' },
+        { q: 'Jak číslovat faktury?', a: 'Číslo musí být jedinečné a řada by měla jít průběžně za sebou. Běžné je spojení roku a pořadí, například 2026001, 2026002 a tak dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).' },
         { q: 'Do kdy musí plátce vystavit daňový doklad?', a: 'Do 15 dnů od uskutečnění zdanitelného plnění nebo od přijetí platby, podle toho, co nastane dřív.' },
       ],
     },

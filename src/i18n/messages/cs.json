@@ -84,7 +84,9 @@
     "guideTemplate": "Vzor faktury",
     "guideHowTo": "Jak vystavit fakturu",
     "guideRequirements": "Náležitosti faktury",
-    "guideCorrection": "Opravný doklad a dobropis"
+    "guideCorrection": "Opravný doklad a dobropis",
+    "guideAbroad": "Faktura do zahraničí",
+    "vatCalculator": "Kalkulačka DPH"
   },
   "sidebar": {
     "groupMain": "Hlavní",
@@ -830,8 +832,8 @@
     "saveFailed": "Nepodařilo se uložit."
   },
   "featuresPage": {
-    "metaTitle": "Funkce – Fakturo",
-    "metaDescription": "Vše, co potřebuješ pro profesionální fakturaci. Faktury za 30 sekund, párování plateb z výpisu banky, opakované fakturace a export pro účetní.",
+    "metaTitle": "Funkce online fakturace: QR platby, upomínky, párování plateb a exporty – Fakturo",
+    "metaDescription": "Online fakturace pro OSVČ a malé firmy: faktura za 30 vteřin, QR platby, párování plateb z výpisu banky, automatické upomínky, pravidelné faktury a exporty pro účetní.",
     "kicker": "Funkce",
     "titleA": "Všechno potřebné pro fakturaci",
     "titleB": "Nic navíc",
@@ -899,7 +901,7 @@
     "ctaText": "Registrace za minutu, neomezeně faktur zdarma."
   },
   "pricingPage": {
-    "metaTitle": "Ceník – Fakturo",
+    "metaTitle": "Ceník online fakturace: zdarma, Start za 99 Kč a Pro za 249 Kč – Fakturo",
     "metaDescription": "Jednoduché ceny bez překvapení. Plán Free zdarma (neomezeně faktur pro 5 klientů), Start za 99 Kč měsíčně, Pro za 249 Kč měsíčně.",
     "kicker": "Ceník",
     "titleA": "Jednoduché ceny",
@@ -938,7 +940,7 @@
     "cta": "Vyzkoušet zdarma"
   },
   "recurringPage": {
-    "metaTitle": "Pravidelné fakturace – Fakturo",
+    "metaTitle": "Pravidelná fakturace: opakované faktury automaticky každý měsíc – Fakturo",
     "metaDescription": "Vystav fakturu jednou. Posílej ji každý měsíc automaticky. Ideální pro retainery, předplatné a opakované zakázky.",
     "badge": "Součást Pro plánu",
     "titleA": "Vystav fakturu jednou",
@@ -1007,7 +1009,7 @@
     "ctaText": "Neomezeně faktur zdarma. Pravidelné fakturace (plán Pro) najdeš v menu aplikace."
   },
   "aboutPage": {
-    "metaTitle": "O nás – Fakturo",
+    "metaTitle": "O nás – česká online fakturace pro OSVČ | Fakturo",
     "metaDescription": "Fakturo je moderní fakturační nástroj pro českou realitu. Stavíme fakturaci pro lidi, kteří dělají skutečnou práci.",
     "kicker": "O nás",
     "title": "Takhle má vypadat fakturace v roce 2026",
@@ -1058,7 +1060,7 @@
     ]
   },
   "contactPage": {
-    "metaTitle": "Kontakt – Fakturo",
+    "metaTitle": "Kontakt a podpora – Fakturo",
     "metaDescription": "Napiš nám. Rádi odpovíme na dotazy, zpětnou vazbu nebo technické problémy.",
     "kicker": "Kontakt",
     "title": "Ozvi se nám",

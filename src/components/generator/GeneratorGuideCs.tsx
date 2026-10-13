@@ -38,6 +38,13 @@ export function GeneratorGuideCs() {
             Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <a className={a} href="/generator?typ=zalohova">otevřít generátor se zálohovou fakturou</a>.
             Rozdíl oproti daňovému dokladu vysvětluje článek <Link className={a} href="/blog/zalohova-faktura-nebo-danovy-doklad">zálohová faktura nebo daňový doklad</Link>.
           </p>
+          <h2 className={`${h2} pt-4`}>Faktura do zahraničí a v eurech</h2>
+          <p className={p}>
+            Měnu faktury přepneš nahoře ve formuláři. Co napsat na fakturu pro firmu z EU a kdy se použije reverse charge, popisuje
+            článek <Link className={a} href="/blog/faktura-do-zahranici">faktura do zahraničí</Link>, přepočet DPH kurzem ČNB
+            článek <Link className={a} href="/blog/faktura-v-eurech">faktura v eurech</Link>. Cenu s DPH a bez DPH rychle spočítáš
+            v <Link className={a} href="/kalkulacka-dph">kalkulačce DPH</Link>.
+          </p>
         </div>
         <div>
           <h2 className={h2}>Časté otázky</h2>
@@ -51,6 +58,7 @@ export function GeneratorGuideCs() {
           </div>
           <p className={`${p} pt-2`}>
             Co všechno musí faktura obsahovat, popisuje článek <Link className={a} href="/blog/nalezitosti-faktury">náležitosti faktury</Link>.
+            Jak faktury číslovat a jakou dát splatnost, najdeš v článcích <Link className={a} href="/blog/cislovani-faktur">číslování faktur</Link> a <Link className={a} href="/blog/splatnost-faktury">splatnost faktury</Link>.
           </p>
         </div>
       </div>

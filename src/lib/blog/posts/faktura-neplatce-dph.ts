@@ -8,7 +8,7 @@ export const fakturaNeplatceDph: Post = {
     'Jak vypadá faktura, když nejsi plátce DPH. Vzor ke stažení v PDF, co na ni napsat, co na ní být nesmí a jak ji vystavit online zdarma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-05',
+  updated: '2026-10-13',
   related: ['nalezitosti-faktury', 'kdy-se-stat-platcem-dph', 'zalohova-faktura-nebo-danovy-doklad'],
   blocks: [
     {
@@ -60,7 +60,7 @@ export const fakturaNeplatceDph: Post = {
     { t: 'h2', text: 'Kdy se z neplátce stane plátce' },
     {
       t: 'p',
-      text: 'Když tvůj obrat za kalendářní rok přesáhne zákonný limit, musíš se stát plátcem. Podrobně to popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Od té chvíle se mění i podoba tvých faktur, viz [náležitosti faktury](/blog/nalezitosti-faktury).',
+      text: 'Když tvůj obrat za kalendářní rok přesáhne zákonný limit, musíš se stát plátcem. Podrobně to popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Od té chvíle se mění i podoba tvých faktur, viz [náležitosti faktury](/blog/nalezitosti-faktury). Pozor také na služby pro firmy z jiných států EU. Kvůli nim se z neplátce stává identifikovaná osoba, i když plátcem DPH není, viz [faktura do zahraničí](/blog/faktura-do-zahranici).',
     },
     {
       t: 'faq',

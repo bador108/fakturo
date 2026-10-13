@@ -8,6 +8,7 @@ export const vzorFaktury: Post = {
     'Tři vzory faktur v PDF ke stažení zdarma: faktura neplátce DPH, faktura plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',
   category: 'Základy fakturace',
   published: '2026-10-12',
+  updated: '2026-10-13',
   related: ['nalezitosti-faktury', 'jak-vystavit-fakturu', 'faktura-neplatce-dph'],
   blocks: [
     {
@@ -62,8 +63,8 @@ export const vzorFaktury: Post = {
       items: [
         'Nahoru napiš své jméno nebo obchodní firmu, adresu a IČO. Plátce DPH přidá DIČ.',
         'Doplň odběratele: název, adresu, IČO a DIČ, pokud ho má.',
-        'Přiděl fakturě číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál.',
-        'Vyplň datum vystavení a splatnosti. Plátce DPH přidá DUZP.',
+        'Přiděl fakturě číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).',
+        'Vyplň datum vystavení a splatnosti. Plátce DPH přidá [DUZP](/blog/duzp-datum-zdanitelneho-plneni).',
         'Rozepiš položky: co fakturuješ, kolik kusů nebo hodin a za kolik.',
         'Sečti částku k úhradě a uveď číslo účtu a variabilní symbol, obvykle stejný jako číslo faktury.',
       ],

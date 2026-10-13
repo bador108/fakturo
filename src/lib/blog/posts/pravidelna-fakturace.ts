@@ -3,10 +3,12 @@ import type { Post } from '../types'
 export const pravidelnaFakturace: Post = {
   slug: 'pravidelna-fakturace',
   title: 'Pravidelná fakturace a jak ji zautomatizovat',
+  seoTitle: 'Pravidelná fakturace: jak automatizovat opakované faktury – Fakturo',
   description:
     'Kdy se vyplatí opakované faktury, na co si dát pozor a jak nastavit pravidelnou fakturaci krok za krokem, aby se odesílala sama.',
   category: 'Automatizace',
   published: '2026-09-21',
+  updated: '2026-10-13',
   related: ['upominka-nezaplacena-faktura', 'qr-platba-na-fakture', 'nalezitosti-faktury'],
   blocks: [
     {
@@ -29,7 +31,7 @@ export const pravidelnaFakturace: Post = {
       t: 'ul',
       items: [
         'Když se částka mění, faktura se sama nezmění. Změnu musíš do šablony zapsat',
-        'Plátce DPH musí mít správné datum uskutečnění zdanitelného plnění, viz [náležitosti faktury](/blog/nalezitosti-faktury)',
+        'Plátce DPH musí mít správné datum uskutečnění zdanitelného plnění, u měsíčního paušálu obvykle poslední den měsíce, viz [DUZP](/blog/duzp-datum-zdanitelneho-plneni)',
         'Každá faktura potřebuje vlastní číslo a variabilní symbol',
         'Smlouva s klientem by měla pravidelnou fakturaci a její termíny zmiňovat',
       ],

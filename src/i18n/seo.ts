@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { LOCALES, LOCALE_DEFAULT_COUNTRY, getCountry, type Locale } from '@/lib/countries'
 
+// Stránka s vlastním openGraph přepíše ten z layoutu celý, i s obrázkem ze souboru opengraph-image.png.
+// Takové stránky proto obrázek pro sdílení přidávají ručně.
+export const OG_IMAGE = { url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Fakturo – online fakturace pro OSVČ' }
+
 // Adresa stránky v daném jazyce: čeština bez prefixu, ostatní /en/…
 export function localizedPath(locale: Locale, path: string): string {
   if (locale === 'cs') return path

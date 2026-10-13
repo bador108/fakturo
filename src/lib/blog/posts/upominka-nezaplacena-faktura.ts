@@ -8,8 +8,8 @@ export const upominkaNezaplacenaFaktura: Post = {
     'Kdy poslat první upomínku, co v ní má být a co dělat, když klient dál nereaguje. Tři vzory ke zkopírování: první upomínka, druhá upomínka a předžalobní výzva.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-10-05',
-  related: ['nalezitosti-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
+  updated: '2026-10-13',
+  related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
   blocks: [
     {
       t: 'p',
@@ -59,7 +59,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Úrok z prodlení' },
     {
       t: 'p',
-      text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí plus osm procentních bodů ročně**. Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
+      text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí, ve kterém prodlení začalo, plus osm procentních bodů ročně**. Pro prodlení, které začalo ve druhém pololetí 2026, je to **11,75 % ročně**, v prvním pololetí to bylo 11,50 %. Příklad výpočtu najdeš v článku [splatnost faktury](/blog/splatnost-faktury). Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
     },
     { t: 'h2', text: 'Když klient dál nereaguje' },
     {

@@ -822,7 +822,7 @@
     "saveFailed": "No se ha podido guardar."
   },
   "featuresPage": {
-    "metaTitle": "Funcionalidades – Fakturo",
+    "metaTitle": "Programa de facturación: pagos QR, recordatorios y exportaciones – Fakturo",
     "metaDescription": "Todo lo que necesitas para facturar como un profesional. Facturas en 30 segundos, conciliación de pagos a partir de extractos bancarios, facturas periódicas y exportaciones para tu contable.",
     "kicker": "Características",
     "titleA": "Todo lo que necesitas para facturar",
@@ -891,7 +891,7 @@
     "ctaText": "Regístrate en un minuto y factura sin límite gratis."
   },
   "pricingPage": {
-    "metaTitle": "Precios – Fakturo",
+    "metaTitle": "Precios del programa de facturación: plan gratis, Start y Pro – Fakturo",
     "metaDescription": "Precios sencillos y sin sorpresas. Plan Free (facturas ilimitadas para 5 clientes), Start por CZK 99 al mes, Pro por CZK 249 al mes.",
     "kicker": "Precios",
     "titleA": "Precios sencillos",
@@ -930,7 +930,7 @@
     "cta": "Pruébala gratis"
   },
   "recurringPage": {
-    "metaTitle": "Facturas periódicas – Fakturo",
+    "metaTitle": "Facturas periódicas: facturación automática cada mes – Fakturo",
     "metaDescription": "Crea una factura una vez. Envíala cada mes automáticamente. Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes.",
     "badge": "Parte del plan Pro",
     "titleA": "Crea una factura de una vez",

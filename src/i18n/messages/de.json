@@ -822,7 +822,7 @@
     "saveFailed": "Speichern fehlgeschlagen."
   },
   "featuresPage": {
-    "metaTitle": "Funktionen – Fakturo",
+    "metaTitle": "Funktionen der Rechnungssoftware: QR-Zahlung, Mahnungen, Exporte – Fakturo",
     "metaDescription": "Alles, was du für professionelle Rechnungen brauchst. Rechnungen in 30 Sekunden, Zahlungsabgleich per Kontoauszug, wiederkehrende Rechnungen und Exporte für deine Steuerberatung.",
     "kicker": "Funktionen",
     "titleA": "Alles, was du für Rechnungen brauchst",
@@ -891,7 +891,7 @@
     "ctaText": "Registriere dich in einer Minute – mit unbegrenzt Rechnungen kostenlos."
   },
   "pricingPage": {
-    "metaTitle": "Preise – Fakturo",
+    "metaTitle": "Preise der Rechnungssoftware: kostenloser Tarif, Start und Pro – Fakturo",
     "metaDescription": "Einfache Preise ohne Überraschungen. Free-Tarif (unbegrenzt Rechnungen für 5 Kunden), Start für 99 CZK im Monat, Pro für 249 CZK im Monat.",
     "kicker": "Preise",
     "titleA": "Einfache Preise",
@@ -930,7 +930,7 @@
     "cta": "Kostenlos ausprobieren"
   },
   "recurringPage": {
-    "metaTitle": "Wiederkehrende Rechnungen – Fakturo",
+    "metaTitle": "Wiederkehrende Rechnungen: jeden Monat automatisch – Fakturo",
     "metaDescription": "Erstelle eine Rechnung einmal und versende sie jeden Monat automatisch. Ideal für Retainer, Abos und Folgeaufträge.",
     "badge": "Teil des Pro-Tarifs",
     "titleA": "Eine Rechnung einmal erstellen",

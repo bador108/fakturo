@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { useLocale, useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { alternates, localeCountry, localizedPath } from '@/i18n/seo'
+import { OG_IMAGE, alternates, localeCountry, localizedPath } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { demoAmount, formatMoney } from '@/lib/money'
 import { PricingSection } from '@/components/PricingSection'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: t('metaTitle'),
     description: t('metaDescription'),
     alternates: alternates(locale, '/'),
-    openGraph: { title: t('ogTitle'), description: t('metaDescription'), url: localizedPath(locale, '/') },
+    openGraph: { title: t('ogTitle'), description: t('metaDescription'), url: localizedPath(locale, '/'), siteName: 'Fakturo', type: 'website', images: [OG_IMAGE] },
   }
 }
 

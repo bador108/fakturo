@@ -10,19 +10,42 @@ import { pravidelnaFakturace } from './posts/pravidelna-fakturace'
 import { vzorFaktury } from './posts/vzor-faktury'
 import { jakVystavitFakturu } from './posts/jak-vystavit-fakturu'
 import { opravnyDoklad } from './posts/opravny-danovy-doklad-dobropis'
+import { fakturaDoZahranici } from './posts/faktura-do-zahranici'
+import { prenesenaDanovaPovinnost } from './posts/prenesena-danova-povinnost'
+import { splatnostFaktury } from './posts/splatnost-faktury'
+import { cislovaniFaktur } from './posts/cislovani-faktur'
+import { duzp } from './posts/duzp-datum-zdanitelneho-plneni'
+import { proformaFaktura } from './posts/proforma-faktura'
+import { cenovaNabidka } from './posts/cenova-nabidka-vzor'
+import { pausalniDan2026 } from './posts/pausalni-dan-2026'
+import { fakturaVEurech } from './posts/faktura-v-eurech'
+import { elektronickaFaktura } from './posts/elektronicka-faktura-isdoc'
+import { fakturacniProgram } from './posts/fakturacni-program-pro-osvc'
 
+// Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
   vzorFaktury,
   jakVystavitFakturu,
   nalezitostiFaktury,
   fakturaNeplatceDph,
-  kdyStatPlatcemDph,
-  upominkaNezaplacenaFaktura,
+  cislovaniFaktur,
+  proformaFaktura,
   zalohovaFaktura,
-  qrPlatba,
-  vydajeOsvc,
-  pravidelnaFakturace,
+  fakturacniProgram,
+  elektronickaFaktura,
+  kdyStatPlatcemDph,
+  fakturaDoZahranici,
+  prenesenaDanovaPovinnost,
+  duzp,
+  fakturaVEurech,
   opravnyDoklad,
+  splatnostFaktury,
+  upominkaNezaplacenaFaktura,
+  qrPlatba,
+  cenovaNabidka,
+  pravidelnaFakturace,
+  pausalniDan2026,
+  vydajeOsvc,
 ]
 
 export function getPost(slug: string): Post | undefined {
@@ -33,8 +56,33 @@ function stripInline(text: string): string {
   return text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 }
 
-export function readingMinutes(post: Post): number {
-  const words = post.blocks
+// Pořadí kategorií na blogu. Kategorie, která tu chybí, se zařadí na konec.
+const CATEGORY_ORDER = ['Základy fakturace', 'DPH', 'Platby a upomínky', 'Zakázky a klienti', 'Automatizace', 'Daně a odvody', 'Výdaje']
+
+export function postsByCategory(): { category: string; posts: Post[] }[] {
+  const categories = Array.from(new Set(posts.map(p => p.category)))
+  const rank = (c: string) => (CATEGORY_ORDER.includes(c) ? CATEGORY_ORDER.indexOf(c) : CATEGORY_ORDER.length)
+  return categories
+    .sort((a, b) => rank(a) - rank(b))
+    .map(category => ({ category, posts: posts.filter(p => p.category === category) }))
+}
+
+// Kotva pro nadpis nebo kategorii: „Co je DUZP?“ → co-je-duzp
+export function anchorId(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export function lastModified(post: Post): string {
+  return post.updated ?? post.published
+}
+
+export function wordCount(post: Post): number {
+  return post.blocks
     .map(b => {
       if (b.t === 'ul' || b.t === 'ol') return b.items.join(' ')
       if (b.t === 'tip' || b.t === 'template') return `${b.title} ${b.text}`
@@ -46,7 +94,10 @@ export function readingMinutes(post: Post): number {
     .join(' ')
     .split(/\s+/)
     .filter(Boolean).length
-  return Math.max(2, Math.round(words / 190))
+}
+
+export function readingMinutes(post: Post): number {
+  return Math.max(2, Math.round(wordCount(post) / 190))
 }
 
 const MONTHS = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince']

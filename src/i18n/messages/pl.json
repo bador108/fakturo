@@ -822,7 +822,7 @@
     "saveFailed": "Nie udało się zapisać."
   },
   "featuresPage": {
-    "metaTitle": "Funkcje – Fakturo",
+    "metaTitle": "Funkcje programu do faktur: płatności QR, przypomnienia, eksport – Fakturo",
     "metaDescription": "Wszystko, czego potrzebujesz do profesjonalnego fakturowania. Faktury w 30 sekund, dopasowywanie płatności z wyciągów bankowych, faktury cykliczne i eksporty dla księgowego.",
     "kicker": "Funkcje",
     "titleA": "Wszystko, czego potrzebujesz do wystawiania faktur",
@@ -891,7 +891,7 @@
     "ctaText": "Zarejestruj się w minutę i wystawiaj nielimitowane faktury za darmo."
   },
   "pricingPage": {
-    "metaTitle": "Ceny – Fakturo",
+    "metaTitle": "Cennik programu do faktur: plan darmowy, Start i Pro – Fakturo",
     "metaDescription": "Prosty cennik bez żadnych niespodzianek. Plan Free (nielimitowane faktury dla 5 klientów), Start za CZK 99 miesięcznie, Pro za CZK 249 miesięcznie.",
     "kicker": "Ceny",
     "titleA": "Prosty cennik",
@@ -930,7 +930,7 @@
     "cta": "Wypróbuj za darmo"
   },
   "recurringPage": {
-    "metaTitle": "Faktury cykliczne – Fakturo",
+    "metaTitle": "Faktury cykliczne: automatyczne fakturowanie co miesiąc – Fakturo",
     "metaDescription": "Wystaw fakturę tylko raz. Wysyłaj ją co miesiąc automatycznie. Idealne rozwiązanie w przypadku umów ryczałtowych, subskrypcji i powtarzających się zleceń.",
     "badge": "Część planu Pro",
     "titleA": "Utwórz fakturę raz",

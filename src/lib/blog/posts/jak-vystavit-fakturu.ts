@@ -8,6 +8,7 @@ export const jakVystavitFakturu: Post = {
     'Jak vystavit první fakturu jako OSVČ. Co potřebuješ, jak fakturu vyplnit a očíslovat, kdy ji poslat, jakou dát splatnost a jak dlouho faktury schovávat.',
   category: 'Základy fakturace',
   published: '2026-10-12',
+  updated: '2026-10-13',
   related: ['vzor-faktury', 'nalezitosti-faktury', 'qr-platba-na-fakture'],
   blocks: [
     {
@@ -39,17 +40,17 @@ export const jakVystavitFakturu: Post = {
     { t: 'h2', text: 'Číslování faktur' },
     {
       t: 'p',
-      text: 'Formát si zvolíš sám, třeba 20260001 nebo 2026-001. Důležité je, aby se čísla neopakovala a šla po sobě. Vystavenou fakturu proto nemaž, ani když se zakázka zruší. Místo toho vystav [opravný doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis), aby v řadě nevznikla díra.',
+      text: 'Formát si zvolíš sám, třeba 20260001 nebo 2026-001. Důležité je, aby se čísla neopakovala a šla po sobě. Formáty, víc řad a vztah k variabilnímu symbolu rozebírá článek [číslování faktur](/blog/cislovani-faktur). Vystavenou fakturu proto nemaž, ani když se zakázka zruší. Místo toho vystav [opravný doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis), aby v řadě nevznikla díra.',
     },
     { t: 'h2', text: 'Kdy fakturu vystavit' },
     {
       t: 'p',
-      text: 'Plátce DPH musí daňový doklad vystavit do 15 dnů ode dne uskutečnění zdanitelného plnění nebo přijetí platby. Neplátci zákon lhůtu nedává, ale čím dřív fakturu pošleš, tím dřív dostaneš zaplaceno. Nejlepší je vystavit ji hned po dodání práce.',
+      text: 'Plátce DPH musí daňový doklad vystavit do 15 dnů ode dne uskutečnění zdanitelného plnění ([DUZP](/blog/duzp-datum-zdanitelneho-plneni)) nebo přijetí platby. Neplátci zákon lhůtu nedává, ale čím dřív fakturu pošleš, tím dřív dostaneš zaplaceno. Nejlepší je vystavit ji hned po dodání práce.',
     },
     { t: 'h2', text: 'Splatnost faktury' },
     {
       t: 'p',
-      text: 'Splatnost si domluvíš s klientem, nejčastěji je 14 dní. Mezi podnikateli může být delší než 60 dní jen tehdy, když to není vůči dodavateli hrubě nespravedlivé. Když klient nezaplatí včas, pošli [upomínku](/blog/upominka-nezaplacena-faktura).',
+      text: 'Splatnost si domluvíš s klientem, nejčastěji je 14 dní. Když ji nesjednáte, platí mezi podnikateli zákonných 30 dní. Delší než 60 dní může být jen tehdy, když to není vůči dodavateli hrubě nespravedlivé. Podrobnosti i aktuální úrok z prodlení najdeš v článku [splatnost faktury](/blog/splatnost-faktury). Když klient nezaplatí včas, pošli [upomínku](/blog/upominka-nezaplacena-faktura).',
     },
     { t: 'h2', text: 'Jak fakturu poslat' },
     {
@@ -66,7 +67,7 @@ export const jakVystavitFakturu: Post = {
       items: [
         { q: 'Kolik stojí vystavit fakturu?', a: 'Nic. V [generátoru faktur](/generator) vystavíš fakturu zdarma a bez registrace.' },
         { q: 'Musí být faktura podepsaná?', a: 'Ne. Podpis ani razítko nejsou povinné, faktura v PDF poslaná e-mailem je v pořádku.' },
-        { q: 'Můžu fakturu vystavit v eurech?', a: 'Ano. Plátce DPH ale musí uvést DPH i v korunách, přepočtenou kurzem ČNB. Fakturo to na faktuře doplní samo.' },
+        { q: 'Můžu fakturu vystavit v eurech?', a: 'Ano. Plátce DPH ale musí uvést DPH i v korunách, přepočtenou kurzem ČNB. Fakturo to na faktuře doplní samo. Víc v článku [faktura v eurech](/blog/faktura-v-eurech).' },
         { q: 'Co když na faktuře udělám chybu?', a: 'Vystavenou fakturu nepřepisuj. Vystav [opravný daňový doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis), který na původní fakturu odkáže.' },
         { q: 'Co musí faktura obsahovat?', a: 'Kompletní seznam povinných údajů najdeš v článku [náležitosti faktury](/blog/nalezitosti-faktury).' },
       ],
