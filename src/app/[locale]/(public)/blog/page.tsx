@@ -29,7 +29,7 @@ const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 const TOOLS = [
   { href: '/generator', title: 'Generátor faktur zdarma', text: 'Faktura v PDF bez registrace, pro plátce i neplátce DPH, s QR platbou.' },
   { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena bez DPH na cenu s DPH a obráceně, sazby 21 % a 12 %.' },
-  { href: '/blog/vzor-faktury', title: 'Vzory faktur v PDF', text: 'Faktura plátce, neplátce DPH a zálohová faktura ke stažení.' },
+  { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Faktura plátce i neplátce DPH v PDF, Wordu a Excelu.' },
 ]
 
 export default function BlogIndexPage({ params: { locale } }: { params: { locale: string } }) {

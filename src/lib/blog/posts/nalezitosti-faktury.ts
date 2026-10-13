@@ -13,7 +13,7 @@ export const nalezitostiFaktury: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Faktura je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Plátce DPH si navíc bez správného dokladu nemůže uplatnit odpočet daně.',
+      text: '[Faktura](/blog/co-je-faktura) je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Plátce DPH si navíc bez správného dokladu nemůže uplatnit odpočet daně.',
     },
     { t: 'h2', text: 'Co musí být na každé faktuře' },
     {
@@ -26,7 +26,7 @@ export const nalezitostiFaktury: Post = {
         '**Datum splatnosti**',
         '**Předmět plnění** – co přesně fakturuješ, tedy popis práce nebo zboží',
         '**Částka k úhradě**',
-        '**Způsob platby** – číslo účtu a variabilní symbol',
+        '**Způsob platby** – číslo účtu a [variabilní symbol](/blog/variabilni-symbol)',
       ],
     },
     {
@@ -71,7 +71,7 @@ export const nalezitostiFaktury: Post = {
     { t: 'h2', text: 'Zjednodušený daňový doklad' },
     {
       t: 'p',
-      text: 'Když celková částka včetně DPH nepřesáhne **10 000 Kč**, může plátce vystavit zjednodušený daňový doklad. Nemusí na něm být údaje o odběrateli a stačí cena včetně daně. Typicky jde o účtenky z obchodu nebo pokladny.',
+      text: 'Když celková částka včetně DPH nepřesáhne **10 000 Kč**, může plátce vystavit zjednodušený daňový doklad. Nemusí na něm být údaje o odběrateli a stačí cena včetně daně. Typicky jde o účtenky z obchodu nebo pokladny. Další druhy daňových dokladů popisuje článek [daňový doklad](/blog/danovy-doklad).',
     },
     { t: 'h2', text: 'Jak poznáš, jestli je dodavatel plátce' },
     {

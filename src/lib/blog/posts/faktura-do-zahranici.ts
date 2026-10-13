@@ -8,6 +8,7 @@ export const fakturaDoZahranici: Post = {
     'Jak vystavit fakturu do zahraničí jako plátce i neplátce DPH. Faktura do EU s reverse charge, služby mimo EU, ověření DIČ ve VIES a co napsat na fakturu.',
   category: 'DPH',
   published: '2026-10-13',
+  updated: '2026-10-13',
   related: ['prenesena-danova-povinnost', 'faktura-v-eurech', 'kdy-se-stat-platcem-dph'],
   blocks: [
     {
@@ -65,7 +66,7 @@ export const fakturaDoZahranici: Post = {
     { t: 'h2', text: 'V jaké měně a jazyce' },
     {
       t: 'p',
-      text: 'Měnu si domluvíš s klientem, nejčastěji eura. Plátce DPH ale musí na daňovém dokladu uvést daň i v korunách, přepočtenou kurzem ČNB. Podrobně to popisuje článek [Faktura v eurech a jiné cizí měně](/blog/faktura-v-eurech). Fakturu můžeš vystavit dvojjazyčně, třeba česky a anglicky. Finanční úřad si u cizojazyčného dokladu může vyžádat překlad.',
+      text: 'Měnu si domluvíš s klientem, nejčastěji eura. Plátce DPH ale musí na daňovém dokladu uvést daň i v korunách, přepočtenou kurzem ČNB. Podrobně to popisuje článek [Faktura v eurech a jiné cizí měně](/blog/faktura-v-eurech). Fakturu můžeš vystavit dvojjazyčně, třeba česky a anglicky, překlady pojmů najdeš v článku [faktura v angličtině](/blog/faktura-anglicky). Finanční úřad si u cizojazyčného dokladu může vyžádat překlad.',
     },
     { t: 'h2', text: 'Co napsat na fakturu do EU' },
     {

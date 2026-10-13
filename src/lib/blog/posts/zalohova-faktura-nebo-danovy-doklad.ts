@@ -36,7 +36,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co je daňový doklad' },
     {
       t: 'p',
-      text: 'Daňový doklad je doklad podle zákona o DPH. Nejčastěji je to běžná faktura plátce DPH s náležitostmi, které popisuje článek [Náležitosti faktury](/blog/nalezitosti-faktury). Na jeho základě si odběratel, který je plátcem, uplatní odpočet DPH.',
+      text: '[Daňový doklad](/blog/danovy-doklad) je doklad podle zákona o DPH. Nejčastěji je to běžná faktura plátce DPH s náležitostmi, které popisuje článek [Náležitosti faktury](/blog/nalezitosti-faktury). Na jeho základě si odběratel, který je plátcem, uplatní odpočet DPH.',
     },
     { t: 'h2', text: 'Co dělat po přijetí zálohy jako plátce DPH' },
     {

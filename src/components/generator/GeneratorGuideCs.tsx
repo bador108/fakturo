@@ -8,6 +8,7 @@ const FAQ: [string, string][] = [
   ['Ukládáte údaje, které do generátoru vyplním?', 'Ne. Údaje se použijí jen k vytvoření PDF a nikam se neukládají. Po zavření stránky zmizí.'],
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
   ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],
+  ['Můžu fakturu vyplnit ve Wordu nebo Excelu?', 'Můžeš. Šablony faktury ve Wordu a v Excelu pro plátce i neplátce DPH jsou ke stažení zdarma u článku Vzor faktury. V generátoru je to ale rychlejší: součty a DPH se spočítají samy a faktura dostane QR kód pro platbu.'],
   ['Jak funguje QR platba na faktuře?', 'Když vyplníš číslo účtu (IBAN), faktura dostane QR kód s účtem, částkou a variabilním symbolem. Klient ho naskenuje v bankovní aplikaci a nic nepřepisuje.'],
 ]
 
@@ -37,6 +38,12 @@ export function GeneratorGuideCs() {
           <p className={p}>
             Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <a className={a} href="/generator?typ=zalohova">otevřít generátor se zálohovou fakturou</a>.
             Rozdíl oproti daňovému dokladu vysvětluje článek <Link className={a} href="/blog/zalohova-faktura-nebo-danovy-doklad">zálohová faktura nebo daňový doklad</Link>.
+          </p>
+          <h2 className={`${h2} pt-4`}>Vzor faktury ve Wordu a Excelu</h2>
+          <p className={p}>
+            Radši vyplňuješ šablonu? <Link className={a} href="/blog/vzor-faktury">Vzory faktur</Link> si stáhneš v PDF, Wordu i Excelu, jak je vyplnit,
+            popisuje článek <Link className={a} href="/blog/faktura-excel-word">faktura v Excelu a Wordu</Link>. Co je faktura a jaké jsou její druhy,
+            najdeš v článku <Link className={a} href="/blog/co-je-faktura">co je faktura</Link>.
           </p>
           <h2 className={`${h2} pt-4`}>Faktura do zahraničí a v eurech</h2>
           <p className={p}>

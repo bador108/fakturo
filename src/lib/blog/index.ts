@@ -21,9 +21,19 @@ import { pausalniDan2026 } from './posts/pausalni-dan-2026'
 import { fakturaVEurech } from './posts/faktura-v-eurech'
 import { elektronickaFaktura } from './posts/elektronicka-faktura-isdoc'
 import { fakturacniProgram } from './posts/fakturacni-program-pro-osvc'
+import { coJeFaktura } from './posts/co-je-faktura'
+import { fakturaExcelWord } from './posts/faktura-excel-word'
+import { variabilniSymbol } from './posts/variabilni-symbol'
+import { danovyDoklad } from './posts/danovy-doklad'
+import { fakturaBezDph } from './posts/faktura-bez-dph'
+import { fakturaAnglicky } from './posts/faktura-anglicky'
+import { poslatFakturuEmailem } from './posts/jak-poslat-fakturu-emailem'
+import { fakturaVMobilu } from './posts/faktura-v-mobilu'
+import { fakturaFyzickeOsobe } from './posts/faktura-fyzicke-osobe'
 
 // Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
+  coJeFaktura,
   vzorFaktury,
   jakVystavitFakturu,
   nalezitostiFaktury,
@@ -31,18 +41,26 @@ export const posts: Post[] = [
   cislovaniFaktur,
   proformaFaktura,
   zalohovaFaktura,
-  fakturacniProgram,
   elektronickaFaktura,
+  fakturaExcelWord,
+  fakturaVMobilu,
+  fakturacniProgram,
   kdyStatPlatcemDph,
+  danovyDoklad,
+  fakturaBezDph,
   fakturaDoZahranici,
   prenesenaDanovaPovinnost,
   duzp,
   fakturaVEurech,
   opravnyDoklad,
   splatnostFaktury,
+  variabilniSymbol,
+  poslatFakturuEmailem,
   upominkaNezaplacenaFaktura,
   qrPlatba,
   cenovaNabidka,
+  fakturaFyzickeOsobe,
+  fakturaAnglicky,
   pravidelnaFakturace,
   pausalniDan2026,
   vydajeOsvc,
@@ -57,7 +75,7 @@ function stripInline(text: string): string {
 }
 
 // Pořadí kategorií na blogu. Kategorie, která tu chybí, se zařadí na konec.
-const CATEGORY_ORDER = ['Základy fakturace', 'DPH', 'Platby a upomínky', 'Zakázky a klienti', 'Automatizace', 'Daně a odvody', 'Výdaje']
+const CATEGORY_ORDER = ['Základy fakturace', 'Šablony a nástroje', 'DPH', 'Platby a upomínky', 'Zakázky a klienti', 'Automatizace', 'Daně a odvody', 'Výdaje']
 
 export function postsByCategory(): { category: string; posts: Post[] }[] {
   const categories = Array.from(new Set(posts.map(p => p.category)))
@@ -88,6 +106,7 @@ export function wordCount(post: Post): number {
       if (b.t === 'tip' || b.t === 'template') return `${b.title} ${b.text}`
       if (b.t === 'faq') return b.items.map(i => `${i.q} ${i.a}`).join(' ')
       if (b.t === 'figure') return b.caption ?? ''
+      if (b.t === 'downloads') return `${b.title} ${b.items.map(i => i.label).join(' ')}`
       return b.text
     })
     .map(stripInline)

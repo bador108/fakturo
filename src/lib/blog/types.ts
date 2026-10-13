@@ -9,6 +9,8 @@ export type Block =
   | { t: 'figure'; src: string; width: number; height: number; alt: string; caption?: string; pdf?: string }
   // Vzor textu ke zkopírování (upomínka apod.)
   | { t: 'template'; title: string; text: string }
+  // Soubory ke stažení (šablony ve Wordu, Excelu, PDF) z public/
+  | { t: 'downloads'; title: string; items: { href: string; label: string; format: 'PDF' | 'Word' | 'Excel' }[] }
   // Časté otázky — vykreslí se jako sekce a zároveň jako FAQPage pro vyhledávače
   | { t: 'faq'; items: { q: string; a: string }[] }
 

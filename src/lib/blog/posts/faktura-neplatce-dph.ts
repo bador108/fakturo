@@ -45,7 +45,7 @@ export const fakturaNeplatceDph: Post = {
     { t: 'h2', text: 'Co na ní být nesmí' },
     {
       t: 'p',
-      text: 'Neplátce nesmí na dokladu vyčíslit DPH. Kdyby to udělal, může být povinen tu daň odvést státu, i když ji od klienta nikdy nevybral. Na faktuře neplátce proto nehledej žádný řádek s DPH ani nadpis „daňový doklad“.',
+      text: 'Neplátce nesmí na dokladu vyčíslit DPH. Kdyby to udělal, může být povinen tu daň odvést státu, i když ji od klienta nikdy nevybral. Na faktuře neplátce proto nehledej žádný řádek s DPH ani nadpis „daňový doklad“. Další situace, kdy se fakturuje bez DPH, shrnuje článek [faktura bez DPH](/blog/faktura-bez-dph).',
     },
     { t: 'h2', text: 'Poznámku o neplátci napsat můžeš' },
     {

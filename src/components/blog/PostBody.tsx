@@ -34,6 +34,8 @@ const bodyText = { fontSize: 17, lineHeight: 1.75, color: C.fg2 } as const
 
 export const FAQ_ID = 'caste-otazky'
 
+const FORMAT_COLOR = { PDF: '#b91c1c', Word: '#1d4ed8', Excel: '#15803d' } as const
+
 // Obsah článku: nadpisy sekcí jako odkazy na kotvy. Vyhledávače z nich umí udělat odkazy „Přejít na“ ve výsledcích.
 export function PostToc({ blocks }: { blocks: Block[] }) {
   const items = blocks.flatMap(b => {
@@ -138,6 +140,28 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
             )
           case 'template':
             return <CopyTemplate key={i} title={block.title} text={block.text} />
+          case 'downloads':
+            return (
+              <aside key={i} style={{ margin: '8px 0 32px', padding: '20px 22px', borderRadius: 14, border: `1px solid ${C.border}`, background: C.soft }}>
+                <div style={{ fontSize: 16, fontWeight: 600, color: C.fg, marginBottom: 12 }}>{block.title}</div>
+                <div style={{ display: 'grid', gap: 8 }}>
+                  {block.items.map(item => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      download
+                      style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderRadius: 10, background: '#fff', border: `1px solid ${C.border}`, color: C.fg2, textDecoration: 'none', fontSize: 15 }}
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.5, color: '#fff', background: FORMAT_COLOR[item.format], borderRadius: 6, padding: '3px 0', width: 52, flexShrink: 0, textAlign: 'center' }}>
+                        {item.format.toUpperCase()}
+                      </span>
+                      <span style={{ flex: 1 }}>{item.label}</span>
+                      <span aria-hidden style={{ color: C.primary, fontWeight: 600 }}>Stáhnout</span>
+                    </a>
+                  ))}
+                </div>
+              </aside>
+            )
           case 'faq':
             return (
               <section key={i} style={{ margin: '48px 0 8px' }}>

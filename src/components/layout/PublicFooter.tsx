@@ -31,10 +31,10 @@ const cols = [
   {
     title: 'help',
     items: [
+      { label: 'guideWhat', href: '/blog/co-je-faktura' },
       { label: 'guideTemplate', href: '/blog/vzor-faktury' },
       { label: 'guideHowTo', href: '/blog/jak-vystavit-fakturu' },
       { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
-      { label: 'guideCorrection', href: '/blog/opravny-danovy-doklad-dobropis' },
       { label: 'guideAbroad', href: '/blog/faktura-do-zahranici' },
       { label: 'vatCalculator', href: '/kalkulacka-dph' },
       { label: 'gdpr', href: '/gdpr' },

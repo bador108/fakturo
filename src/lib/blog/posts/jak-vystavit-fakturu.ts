@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const jakVystavitFakturu: Post = {
   slug: 'jak-vystavit-fakturu',
   title: 'Jak vystavit fakturu krok za krokem',
-  seoTitle: 'Jak vystavit fakturu jako OSVČ: návod krok za krokem (2026) – Fakturo',
+  seoTitle: 'Jak vystavit fakturu (i online zdarma): návod krok za krokem 2026 – Fakturo',
   description:
     'Jak vystavit první fakturu jako OSVČ. Co potřebuješ, jak fakturu vyplnit a očíslovat, kdy ji poslat, jakou dát splatnost a jak dlouho faktury schovávat.',
   category: 'Základy fakturace',
@@ -29,7 +29,7 @@ export const jakVystavitFakturu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři [generátor faktur](/generator) nebo [vzor faktury](/blog/vzor-faktury).',
+        'Otevři [generátor faktur](/generator), nebo si stáhni [vzor faktury](/blog/vzor-faktury) v PDF, [Wordu nebo Excelu](/blog/faktura-excel-word).',
         'Vyplň své údaje: jméno, adresu a IČO. Plátce DPH doplní DIČ.',
         'Zadej IČO odběratele. V generátoru se název a adresa doplní z ARESu samy.',
         'Dej faktuře číslo z vlastní číselné řady a vyplň datum vystavení a splatnosti.',
@@ -55,7 +55,7 @@ export const jakVystavitFakturu: Post = {
     { t: 'h2', text: 'Jak fakturu poslat' },
     {
       t: 'p',
-      text: 'Stačí PDF e-mailem. Razítko ani podpis zákon nevyžaduje. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
+      text: 'Stačí PDF e-mailem, vzor průvodního textu najdeš v článku [jak poslat fakturu e-mailem](/blog/jak-poslat-fakturu-emailem). Razítko ani podpis zákon nevyžaduje. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
     },
     { t: 'h2', text: 'Jak dlouho faktury schovávat' },
     {

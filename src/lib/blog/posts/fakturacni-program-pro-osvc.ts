@@ -6,7 +6,7 @@ export const fakturacniProgram: Post = {
   seoTitle: 'Fakturační program pro OSVČ 2026: jak vybrat a co má umět – Fakturo',
   description:
     'Podle čeho vybrat fakturační program nebo online fakturaci: náležitosti, DPH, QR platby, upomínky, export pro účetní, bezpečnost dat a cena.',
-  category: 'Základy fakturace',
+  category: 'Šablony a nástroje',
   published: '2026-10-13',
   related: ['jak-vystavit-fakturu', 'elektronicka-faktura-isdoc', 'pausalni-dan-2026'],
   blocks: [
