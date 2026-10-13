@@ -19,7 +19,7 @@ export const fakturaVEurech: Post = {
       t: 'p',
       text: 'Neplátce může mít celou fakturu v eurech a žádnou částku v korunách uvádět nemusí. Příjem si ale do daňové evidence zapíše v korunách. Přepočte ho kurzem ČNB ke dni přijetí platby, nebo jednotným kurzem, který vyhlašuje Generální finanční ředitelství za celý rok. Zvolený způsob používej po celý rok stejně.',
     },
-    { t: 'h2', text: 'Plátce DPH: daň vždy i v korunách' },
+    { t: 'h2', text: 'Plátce DPH uvádí daň i v korunách' },
     {
       t: 'p',
       text: 'Plátce může mít položky a celkovou částku v cizí měně, ale **výši DPH musí na daňovém dokladu uvést i v korunách**. Pro přepočet použije kurz ČNB platný ke dni, kdy vznikla povinnost přiznat daň, obvykle k [DUZP](/blog/duzp-datum-zdanitelneho-plneni). Na faktuře je dobré uvést i použitý kurz.',

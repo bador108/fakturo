@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const fakturaExcelWord: Post = {
   slug: 'faktura-excel-word',
-  title: 'Faktura v Excelu a Wordu: šablona zdarma ke stažení',
+  title: 'Faktura v Excelu a Wordu se šablonou zdarma',
   seoTitle: 'Faktura v Excelu a Wordu: šablona zdarma ke stažení (2026) – Fakturo',
   description:
     'Šablona faktury v Excelu se vzorci a ve Wordu ke stažení zdarma, pro plátce i neplátce DPH. Jak ji vyplnit, uložit do PDF a kdy je rychlejší faktura online.',
@@ -77,7 +77,7 @@ export const fakturaExcelWord: Post = {
         'Neplátce, který v šabloně nechal vyčíslenou DPH',
       ],
     },
-    { t: 'h2', text: 'Excel, nebo faktura online?' },
+    { t: 'h2', text: 'Excel nebo faktura online' },
     {
       t: 'p',
       text: 'Šablona stačí na pár faktur ročně. Jakmile fakturuješ pravidelně, vyplatí se online nástroj. Údaje o firmě doplní podle IČO, čísla přidělí sám, přidá na fakturu QR platbu a hlídá, kdo zaplatil. Jednorázovou fakturu vystavíš v [generátoru faktur](/generator) zdarma a bez registrace.',

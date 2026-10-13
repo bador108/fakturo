@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const danovyDoklad: Post = {
   slug: 'danovy-doklad',
-  title: 'Daňový doklad: co to je a čím se liší od faktury',
+  title: 'Daňový doklad a čím se liší od faktury',
   seoTitle: 'Daňový doklad: co to je, náležitosti, druhy a rozdíl oproti faktuře – Fakturo',
   description:
     'Co je daňový doklad podle zákona o DPH, kdo ho vystavuje, jaké má náležitosti a lhůty a jaké jsou druhy: zjednodušený, souhrnný nebo daňový doklad k přijaté platbě.',
@@ -14,7 +14,7 @@ export const danovyDoklad: Post = {
       t: 'p',
       text: '**Daňový doklad** je doklad podle zákona o DPH, na jehož základě plátce přizná daň a odběratel si ji může odečíst. Slovo faktura používáme v běžné řeči, daňový doklad je pojem ze zákona. Faktura plátce DPH je daňovým dokladem, faktura neplátce ne.',
     },
-    { t: 'h2', text: 'Faktura, nebo daňový doklad?' },
+    { t: 'h2', text: 'Faktura nebo daňový doklad' },
     {
       t: 'ul',
       items: [

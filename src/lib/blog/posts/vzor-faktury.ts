@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const vzorFaktury: Post = {
   slug: 'vzor-faktury',
-  title: 'Vzor faktury ke stažení zdarma (PDF, Word, Excel)',
+  title: 'Vzor faktury ke stažení v PDF i ve Wordu a Excelu',
   seoTitle: 'Vzor faktury 2026 ke stažení zdarma: PDF, Word i Excel – Fakturo',
   description:
     'Vzory faktur zdarma v PDF, Wordu a Excelu: faktura neplátce DPH, plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',

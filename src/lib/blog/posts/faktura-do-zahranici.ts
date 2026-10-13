@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const fakturaDoZahranici: Post = {
   slug: 'faktura-do-zahranici',
-  title: 'Faktura do zahraničí: do EU, na Slovensko i mimo EU',
+  title: 'Faktura do zahraničí v EU i mimo EU',
   seoTitle: 'Faktura do zahraničí: do EU i mimo EU, reverse charge a vzor – Fakturo',
   description:
     'Jak vystavit fakturu do zahraničí jako plátce i neplátce DPH. Faktura do EU s reverse charge, služby mimo EU, ověření DIČ ve VIES a co napsat na fakturu.',
@@ -15,7 +15,7 @@ export const fakturaDoZahranici: Post = {
       t: 'p',
       text: 'Fakturuješ klientovi ze Slovenska, Německa nebo USA? Postup závisí na třech věcech: jestli je odběratel firma, nebo soukromá osoba, jestli sídlí v EU a jestli dodáváš službu, nebo zboží. Tenhle článek se věnuje nejčastějšímu případu freelancerů, tedy **službám pro firmy**.',
     },
-    { t: 'h2', text: 'Tři otázky, které rozhodují' },
+    { t: 'h2', text: 'Tři rozhodující otázky' },
     {
       t: 'ol',
       items: [
@@ -24,7 +24,7 @@ export const fakturaDoZahranici: Post = {
         '**Je to služba, nebo zboží?** U zboží rozhoduje, kam fyzicky putuje, a potřebuješ doklad o přepravě.',
       ],
     },
-    { t: 'h2', text: 'Služba firmě v EU, když jsi plátce DPH' },
+    { t: 'h2', text: 'Služba firmě v EU pro plátce DPH' },
     {
       t: 'p',
       text: 'U většiny služeb pro firmy je místo plnění tam, kde sídlí odběratel. Českou DPH proto neúčtuješ a daň v zemi odběratele přizná on. Tomu se říká **reverse charge**, česky [přenesení daňové povinnosti](/blog/prenesena-danova-povinnost).',
@@ -39,7 +39,7 @@ export const fakturaDoZahranici: Post = {
         'Plnění uveď v přiznání k DPH a v **souhrnném hlášení**, které se podává do 25. dne následujícího měsíce.',
       ],
     },
-    { t: 'h2', text: 'Služba firmě v EU, když jsi neplátce' },
+    { t: 'h2', text: 'Služba firmě v EU pro neplátce' },
     {
       t: 'p',
       text: 'Tady se dělá nejvíc chyb. Neplátce, který poskytne službu firmě z jiného státu EU, se tím dnem stává **identifikovanou osobou**. Musí se do 15 dnů přihlásit k registraci na finančním úřadu a za měsíce, kdy takovou službu poskytl, podávat souhrnné hlášení.',

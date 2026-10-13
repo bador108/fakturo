@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const coJeFaktura: Post = {
   slug: 'co-je-faktura',
-  title: 'Faktura: co to je, druhy faktur a jak ji vystavit',
+  title: 'Co je faktura a jaké jsou její druhy',
   seoTitle: 'Faktura: co to je, co musí obsahovat a jak ji vystavit online – Fakturo',
   description:
     'Co je faktura, kdo ji vystavuje, jaké jsou druhy faktur a co na ní musí být. Přehled pro OSVČ a malé firmy s odkazy na vzory faktur a návody.',
@@ -52,7 +52,7 @@ export const coJeFaktura: Post = {
       t: 'p',
       text: '**Vydaná faktura** je ta, kterou vystavíš ty svému klientovi. Je to tvůj příjem. **Přijatá faktura** je ta, kterou dostaneš od dodavatele, třeba za software nebo služby. Je to tvůj výdaj. Obě si eviduješ, OSVČ v daňové evidenci nebo účetnictví a plátce DPH navíc v evidenci pro DPH.',
     },
-    { t: 'h2', text: 'Faktura, nebo účtenka?' },
+    { t: 'h2', text: 'Faktura nebo účtenka' },
     {
       t: 'p',
       text: 'Účtenku dostaneš v obchodě, když platíš hned na místě. Zákazník na ní obvykle uvedený není. Faktura se vystavuje konkrétnímu odběrateli a většinou se platí až později, převodem do data splatnosti. Firmy proto chtějí fakturu, ze které poznají, komu a za co platí.',

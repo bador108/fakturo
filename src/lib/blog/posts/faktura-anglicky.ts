@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const fakturaAnglicky: Post = {
   slug: 'faktura-anglicky',
-  title: 'Faktura v angličtině: vzor a slovník pojmů',
+  title: 'Faktura v angličtině se vzorem a slovníkem pojmů',
   seoTitle: 'Faktura anglicky: vzor a překlad pojmů (invoice, VAT, due date) – Fakturo',
   description:
     'Jak se řekne faktura anglicky a jak přeložit údaje na faktuře: dodavatel, odběratel, DUZP, splatnost, DPH. Slovník pojmů a vzorové texty pro zahraniční klienty.',
@@ -14,7 +14,7 @@ export const fakturaAnglicky: Post = {
       t: 'p',
       text: 'Faktura se anglicky řekne **invoice**. Faktura plátce DPH, tedy daňový doklad, je **tax invoice** nebo **VAT invoice**. Když fakturuješ zahraničnímu klientovi, nejjednodušší je dvojjazyčná faktura, česky a anglicky. Česky kvůli finančnímu úřadu, anglicky kvůli klientovi.',
     },
-    { t: 'h2', text: 'Slovník: údaje na faktuře' },
+    { t: 'h2', text: 'Slovník údajů na faktuře' },
     {
       t: 'ul',
       items: [

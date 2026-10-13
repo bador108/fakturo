@@ -73,7 +73,7 @@ export const nalezitostiFaktury: Post = {
       t: 'p',
       text: 'Když celková částka včetně DPH nepřesáhne **10 000 Kč**, může plátce vystavit zjednodušený daňový doklad. Nemusí na něm být údaje o odběrateli a stačí cena včetně daně. Typicky jde o účtenky z obchodu nebo pokladny. Další druhy daňových dokladů popisuje článek [daňový doklad](/blog/danovy-doklad).',
     },
-    { t: 'h2', text: 'Jak poznáš, jestli je dodavatel plátce' },
+    { t: 'h2', text: 'Jak poznat plátce DPH' },
     {
       t: 'p',
       text: 'Stav plátce DPH je veřejný. Zkontroluješ ho v registru plátců DPH na webu Finanční správy. Je to důležité hlavně tehdy, když si chceš z faktury odečíst DPH. U nespolehlivého plátce navíc můžeš za jeho daň ručit.',

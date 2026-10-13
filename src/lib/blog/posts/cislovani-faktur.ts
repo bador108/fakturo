@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const cislovaniFaktur: Post = {
   slug: 'cislovani-faktur',
-  title: 'Číslování faktur: jak nastavit číselnou řadu',
+  title: 'Číslování faktur a jak nastavit číselnou řadu',
   seoTitle: 'Číslování faktur: pravidla, číselná řada a vzory formátů – Fakturo',
   description:
     'Jak číslovat faktury, jaký formát čísla zvolit, jestli smí být v řadě mezera, jak číslovat zálohy a dobropisy a jak to souvisí s variabilním symbolem.',
@@ -45,7 +45,7 @@ export const cislovaniFaktur: Post = {
       t: 'p',
       text: 'Samostatné řady se hodí pro různé typy dokladů. Běžné je mít jednu řadu pro faktury, druhou pro [zálohové faktury](/blog/zalohova-faktura-nebo-danovy-doklad) a třetí pro dobropisy, například 20260001, 30260001 a 90260001. Čísla v různých řadách se nesmějí překrývat, ať zůstane každý doklad jedinečný.',
     },
-    { t: 'h2', text: 'Nový rok, nová řada' },
+    { t: 'h2', text: 'Nový rok a nová řada' },
     {
       t: 'p',
       text: 'Začít v lednu novou řadu, třeba 20270001, zákon nevyžaduje, ale je to přehledné. Pokud rok v čísle nemáš, prostě pokračuješ dál. Hlavně neměň formát uprostřed roku, účetní by ti nepoděkovala.',

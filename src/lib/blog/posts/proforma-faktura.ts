@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const proformaFaktura: Post = {
   slug: 'proforma-faktura',
-  title: 'Proforma faktura: co to je a kdy ji použít',
+  title: 'Proforma faktura a kdy ji použít',
   seoTitle: 'Proforma faktura: co to je, vzor a rozdíl oproti zálohové faktuře – Fakturo',
   description:
     'Co je proforma faktura, čím se liší od zálohové faktury a daňového dokladu, jestli se z ní platí DPH a jak ji vystavit online zdarma.',
@@ -24,7 +24,7 @@ export const proformaFaktura: Post = {
       t: 'p',
       text: 'Při vývozu zboží mimo EU se proforma faktura používá jako předběžný doklad. Odběratel podle ní vyřizuje dovozní povolení nebo akreditiv a celníci z ní vidí hodnotu zásilky, třeba u vzorků zdarma. Platba podle ní proběhnout nemusí.',
     },
-    { t: 'h2', text: 'Proforma, zálohová faktura a nabídka' },
+    { t: 'h2', text: 'Proforma oproti zálohové faktuře a nabídce' },
     {
       t: 'ul',
       items: [

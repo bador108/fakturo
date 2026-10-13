@@ -24,7 +24,7 @@ export function HomeGuidesCs() {
           </h2>
         </div>
         <Link href="/blog" style={{ fontSize: 15, fontWeight: 600, color: C.primary, textDecoration: 'none' }}>
-          Všechny návody →
+          Všechny návody
         </Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

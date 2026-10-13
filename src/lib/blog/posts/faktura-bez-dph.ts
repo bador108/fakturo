@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const fakturaBezDph: Post = {
   slug: 'faktura-bez-dph',
-  title: 'Faktura bez DPH: kdy se vystavuje a co na ni napsat',
+  title: 'Kdy se vystavuje faktura bez DPH a co na ni napsat',
   seoTitle: 'Faktura bez DPH: kdy ji vystavit a co na ni napsat (2026) – Fakturo',
   description:
     'Kdy se vystavuje faktura bez DPH: neplátce, přenesená daňová povinnost, služby do zahraničí a plnění osvobozená od daně. Co přesně na fakturu napsat v každém případě.',

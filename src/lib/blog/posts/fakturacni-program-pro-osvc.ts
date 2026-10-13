@@ -14,7 +14,7 @@ export const fakturacniProgram: Post = {
       t: 'p',
       text: 'Fakturu jde vystavit i ve Wordu, ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program ti hlídá čísla faktur, DPH, splatnost i platby. Tady je, podle čeho vybírat. Píšeme ho jako tvůrci Fakturo, ale checklist platí pro jakýkoli nástroj.',
     },
-    { t: 'h2', text: 'Online, nebo instalovaný program' },
+    { t: 'h2', text: 'Online nebo instalovaný program' },
     {
       t: 'p',
       text: 'Dnes převládá **online fakturace** v prohlížeči. Nic neinstaluješ, data máš na počítači i v mobilu a aktualizace sazeb DPH nebo legislativy přichází sama. Instalovaný program dává smysl, když nechceš mít data v cloudu nebo už používáš účetní software, který fakturaci obsahuje.',
@@ -54,7 +54,7 @@ export const fakturacniProgram: Post = {
         '**Podpora** – jestli se máš komu ozvat česky, když něco nefunguje',
       ],
     },
-    { t: 'h2', text: 'Fakturační program, nebo účetnictví?' },
+    { t: 'h2', text: 'Fakturační program nebo účetnictví' },
     {
       t: 'p',
       text: 'Fakturační program vystavuje faktury, hlídá platby a dává přehled o příjmech. Pro OSVČ s daňovou evidencí, výdajovým paušálem nebo v [paušálním režimu](/blog/pausalni-dan-2026) to obvykle stačí. Kdo vede podvojné účetnictví, třeba s.r.o., potřebuje navíc účetní program nebo účetní. Fakturační program jí pak předá data exportem.',

@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const cenovaNabidka: Post = {
   slug: 'cenova-nabidka-vzor',
-  title: 'Cenová nabídka: vzor a jak ji napsat',
+  title: 'Cenová nabídka se vzorem a jak ji napsat',
   seoTitle: 'Cenová nabídka: vzor ke zkopírování a jak ji napsat – Fakturo',
   description:
     'Co má obsahovat cenová nabídka, jestli je závazná, jak dlouho platí a jak ji nacenit. Vzor nabídky i průvodního e-mailu ke zkopírování.',

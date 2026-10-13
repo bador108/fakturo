@@ -95,7 +95,7 @@ export default function VatCalculatorPage({ params: { locale } }: { params: { lo
           <li><strong>bez DPH</strong> – plnění osvobozená od daně, faktury neplátců a <Link href="/blog/prenesena-danova-povinnost" style={link}>přenesená daňová povinnost</Link>, kdy daň přiznává odběratel</li>
         </ul>
 
-        <h2 style={h2}>Tabulka: ceny bez DPH a s DPH</h2>
+        <h2 style={h2}>Tabulka cen bez DPH a s DPH</h2>
         <div style={{ overflowX: 'auto', border: `1px solid ${C.border}`, borderRadius: 14 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, color: C.fg2 }}>
             <caption style={{ captionSide: 'bottom', textAlign: 'left', padding: '10px 12px', fontSize: 13, color: C.muted }}>

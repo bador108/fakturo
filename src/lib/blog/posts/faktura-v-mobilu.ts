@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const fakturaVMobilu: Post = {
   slug: 'faktura-v-mobilu',
-  title: 'Faktura v mobilu: jak vystavit fakturu z telefonu',
+  title: 'Jak vystavit fakturu z mobilu',
   seoTitle: 'Faktura v mobilu: jak vystavit fakturu z telefonu (aplikace zdarma) – Fakturo',
   description:
     'Jak vystavit fakturu v mobilu přímo u klienta: co má umět aplikace na fakturaci, jak ji nainstalovat na Android i iPhone a jak klient zaplatí přes QR kód.',
@@ -14,7 +14,7 @@ export const fakturaVMobilu: Post = {
       t: 'p',
       text: 'Řemeslník dokončí práci u zákazníka, grafik odevzdá návrh na schůzce, lektor skončí kurz. Ve všech případech je nejlepší vystavit fakturu hned, ne večer u počítače. S mobilem to jde za minutu.',
     },
-    { t: 'h2', text: 'Aplikace, nebo web?' },
+    { t: 'h2', text: 'Aplikace nebo web' },
     {
       t: 'p',
       text: 'Fakturovat v telefonu můžeš přes aplikaci z obchodu, nebo přes webovou aplikaci v prohlížeči. Moderní webové aplikace jdou **nainstalovat na plochu** a chovají se jako běžná aplikace, jen je nemusíš stahovat z obchodu a nezabírají místo. Faktury máš pak stejné v mobilu i na počítači.',

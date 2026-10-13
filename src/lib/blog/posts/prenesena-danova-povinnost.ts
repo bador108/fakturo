@@ -2,7 +2,7 @@ import type { Post } from '../types'
 
 export const prenesenaDanovaPovinnost: Post = {
   slug: 'prenesena-danova-povinnost',
-  title: 'Přenesená daňová povinnost: kdy fakturovat bez DPH',
+  title: 'Přenesená daňová povinnost a kdy fakturovat bez DPH',
   seoTitle: 'Přenesená daňová povinnost (reverse charge): kdy a jak fakturovat – Fakturo',
   description:
     'Co je přenesená daňová povinnost, kdy ji použít u stavebních prací a faktur do EU, co musí být na faktuře a jak daň přizná odběratel. S příkladem.',
@@ -24,7 +24,7 @@ export const prenesenaDanovaPovinnost: Post = {
         '**Další vybrané zboží a služby**, které vyjmenovává zákon o DPH a nařízení vlády, třeba povolenky na emise nebo u některého zboží dodávky nad 100 000 Kč',
       ],
     },
-    { t: 'h2', text: 'Stavební práce: nejčastější případ v Česku' },
+    { t: 'h2', text: 'Stavební práce jako nejčastější případ' },
     {
       t: 'p',
       text: 'Řemeslníci a stavební firmy se s přenesenou daňovou povinností potkávají nejčastěji. Týká se prací, které spadají do **oddílů 41 až 43 klasifikace CZ-CPA**, tedy stavebních a montážních prací, instalací, elektrikářských, instalatérských nebo dokončovacích prací. Podmínkou je, že **odběratel je plátce DPH** a práci kupuje pro svou ekonomickou činnost.',

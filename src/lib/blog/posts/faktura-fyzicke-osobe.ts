@@ -14,7 +14,7 @@ export const fakturaFyzickeOsobe: Post = {
       t: 'p',
       text: 'Ne každý zákazník je firma. Řemeslník opravuje koupelnu v bytě, fotograf fotí svatbu, lektor učí angličtinu. Zákazník je soukromá osoba bez IČO, a přesto po tobě často chce fakturu. Vystavíš ji skoro stejně jako firmě.',
     },
-    { t: 'h2', text: 'Fyzická osoba, nebo podnikatel?' },
+    { t: 'h2', text: 'Fyzická osoba nebo podnikatel' },
     {
       t: 'p',
       text: '**Fyzická osoba podnikatel** (OSVČ) má IČO a fakturuješ jí jako firmě. **Soukromá osoba** bez IČO je spotřebitel. Rozhoduje, jestli od tebe kupuje pro své podnikání, nebo pro sebe.',
@@ -58,7 +58,7 @@ export const fakturaFyzickeOsobe: Post = {
         'Elektronická evidence tržeb je od roku 2023 zrušená, nic dalšího evidovat nemusíš',
       ],
     },
-    { t: 'h2', text: 'Faktura, nebo účtenka?' },
+    { t: 'h2', text: 'Faktura nebo účtenka' },
     {
       t: 'p',
       text: 'U drobných prodejů zaplacených na místě obvykle stačí účtenka nebo příjmový doklad. Fakturu se vyplatí vystavit, když zákazník platí převodem, když jde o větší zakázku nebo když ji výslovně chce, třeba kvůli záruce nebo pojišťovně.',
