@@ -28,12 +28,16 @@ const NAV_LINKS = [
   { id: 'faq', href: '/#faq', label: 'faq' },
 ] as const
 
+const MD_LABEL_CHARS = 46
+
 export function SiteNav() {
   const t = useTranslations('nav')
   const tc = useTranslations('common')
   const locale = useLocale()
   // Srovnání s českými konkurenty je jen v české verzi webu.
   const links = NAV_LINKS.filter(l => l.id !== 'srovnani' || locale === 'cs')
+  // Krátké překlady se vejdou do lišty už od md (malé okno na PC), dlouhé (es, pl…) až od lg — pod tím je druhý řádek.
+  const fitsMd = [...links.map(l => t(l.label)), t('signIn'), t('signUp')].join('').length <= MD_LABEL_CHARS
   const pathname = usePathname()
   const isSignedIn = useSignedIn()
   const [scrolled, setScrolled] = useState(false)
@@ -65,7 +69,8 @@ export function SiteNav() {
   }, [pathname])
 
   const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
-  // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek)
+  // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek);
+  // v liště je písmo menší jen pod lg, aby se odkazy vešly i do malého okna
   const linkItems = (compact = false) => links.map(l => {
     const isActive = active === l.id
     return (
@@ -74,7 +79,7 @@ export function SiteNav() {
         href={l.href}
         className={cn(
           'shrink-0 whitespace-nowrap rounded-full py-1.5 font-medium transition-colors duration-150',
-          compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-3.5 text-sm',
+          compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-2.5 text-[13px] lg:px-3.5 lg:text-sm',
         )}
         style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
       >
@@ -94,7 +99,7 @@ export function SiteNav() {
           <Image src="/icon.png" alt="Fakturo" width={28} height={28} className="h-7 w-7 min-[420px]:hidden" />
         </Link>
 
-        <div className="hidden items-center gap-0.5 rounded-full p-1 lg:flex" style={{ background: C.pill }}>
+        <div className={cn('hidden items-center gap-0.5 rounded-full p-1', fitsMd ? 'md:flex' : 'lg:flex')} style={{ background: C.pill }}>
           {linkItems()}
         </div>
 
@@ -127,9 +132,9 @@ export function SiteNav() {
         </div>
       </nav>
 
-      {/* Pod lg se odkazy nevejdou vedle loga — místo hamburgeru druhý řádek, vše vidět hned.
+      {/* Když se odkazy nevejdou vedle loga — místo hamburgeru druhý řádek, vše vidět hned.
           Dlouhé překlady (pl, es…) se zalomí do dvou řádků, nic se neschová. Na úzkém displeji tu je i přihlášení. */}
-      <div className="mx-auto mt-2 flex max-w-5xl justify-center lg:hidden">
+      <div className={cn('mx-auto mt-2 flex max-w-5xl justify-center', fitsMd ? 'md:hidden' : 'lg:hidden')}>
         <div
           className="flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border p-1 backdrop-blur-md"
           style={{ background: C.surface, borderColor: C.border, boxShadow: shadow }}
