@@ -164,3 +164,16 @@
   .launcher { transition: none; }
   .launcher:hover { transform: none; }
 }
+.reply { max-width: 78%; min-width: 0; }
+.reply .bubble { max-width: 100%; }
+.citations { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; font-size: 11px; line-height: 16px; }
+.citations a { color: #426953; text-decoration: underline; overflow-wrap: anywhere; }
+.draftCard { margin-top: 8px; padding: 12px; border: 1px solid #a7f3d0; border-radius: 14px; font-size: 12px; }
+.draftCard p { margin: 8px 0; color: #64748b; font-size: 11px; line-height: 16px; }
+.appWidget .launcher { bottom: 96px; }
+.appWidget .panel { bottom: 192px; height: min(640px, calc(100dvh - 224px)); }
+@media (max-width: 600px) {
+ .appWidget .launcher { bottom: 84px; }
+ .appWidget .panel { bottom: 168px; height: min(640px, calc(100dvh - 184px)); }
+}
+@media print { .launcher, .panel { display: none; } }

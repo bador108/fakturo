@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "assistant:knowledge": "node scripts/generate-faktik-knowledge.mjs",
+    "test:assistant": "node scripts/test-assistant.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",

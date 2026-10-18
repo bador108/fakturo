@@ -11,6 +11,7 @@ import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
 import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
 import { CountryChooser } from '@/components/i18n/CountryChooser'
+import { FaktikMount } from '@/components/assistant/FaktikMount'
 import '../globals.css'
 
 const dmSans = DM_Sans({ subsets: ['latin', 'latin-ext'], variable: '--font-dm-sans', display: 'swap' })
@@ -65,6 +66,7 @@ export default async function LocaleLayout({ children, params: { locale } }: { c
           <CountryChooser />
           <SiteAnalytics />
           <ServiceWorkerRegister />
+          <FaktikMount locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

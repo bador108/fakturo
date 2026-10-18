@@ -21,6 +21,7 @@ const isPublicApi = createRouteMatcher([
   '/api/clerk(.*)',
   '/api/stripe/webhook(.*)',
   '/api/ares(.*)',
+  '/api/assistant/chat',
   '/api/pdf/generate(.*)',
   '/api/cnb-rates(.*)',
   // exporty stahuje i účetní přes odkaz (?ucetni=token) — přihlášení / token si ověřují samy
@@ -90,6 +91,11 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const { pathname } = req.nextUrl
+  // Basic knowledge help works anonymously without a Clerk handshake. Authenticated
+  // assistant requests still use verified Clerk middleware before account tools.
+  if (pathname === '/api/assistant/chat' && !req.cookies.get('__session')?.value && !req.headers.get('authorization')) {
+    return NextResponse.next()
+  }
   const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req)
   // Neznámé adresy se nechrání — ať se ukáže skutečná 404 stránka, ne přesměrování na přihlášení.
   return needsClerk ? withClerk(req, ev) : localize(req)

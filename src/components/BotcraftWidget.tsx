@@ -5,29 +5,32 @@ import Image from 'next/image'
 import { X, Send, Loader2 } from 'lucide-react'
 import { FakturoAvatar } from '@/components/assistant/FakturoAvatar'
 import styles from './BotcraftWidget.module.css'
-
-const BOTCRAFT_API = 'https://botcraft.vercel.app/api/chat'
-const BOTCRAFT_PUBLIC_API = 'https://botcraft.vercel.app/api/public/chatbots'
-const WELCOME = 'Ahoj! Jsem Faktík, tvůj parťák z Faktura. S čím ti dnes pomůžu?'
-const DEFAULT_QUESTION = 'Jak vystavit fakturu?'
+import { assistantCopy } from '@/lib/assistant/copy'
+import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
+import type { AssistantLocale, InvoiceDraft, Citation } from '@/lib/assistant/types'
 
 interface Message {
   role: 'user' | 'assistant'
   content: string
+  draft?: InvoiceDraft
+  citations?: Citation[]
 }
 
 interface Props {
-  botId: string
+  botId?: string
+  locale?: AssistantLocale
+  inApp?: boolean
 }
 
 function AvatarIcon({ size }: { size: number }) {
   return <Image src="/assistant/faktik.svg" alt="" width={size} height={size} />
 }
 
-export function BotcraftWidget({ botId }: Props) {
+export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
+  const copy = assistantCopy(locale)
   const [open, setOpen] = useState(false)
-  const [suggestedQuestions, setSuggestedQuestions] = useState([DEFAULT_QUESTION])
-  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: WELCOME }])
+  const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question])
+  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: copy.welcome }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
@@ -35,19 +38,9 @@ export function BotcraftWidget({ botId }: Props) {
   const launcherRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetch(`${BOTCRAFT_PUBLIC_API}/${botId}`, { signal: controller.signal })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => {
-        if (!Array.isArray(data?.suggested_questions) || controller.signal.aborted) return
-        const questions: string[] = data.suggested_questions.filter(
-          (question: unknown): question is string => typeof question === 'string' && !!question.trim()
-        )
-        setSuggestedQuestions(Array.from(new Set([DEFAULT_QUESTION, ...questions])).slice(0, 4))
-      })
-      .catch(() => { /* The reference greeting and question also work without remote settings. */ })
-    return () => controller.abort()
-  }, [botId])
+    setSuggestedQuestions([copy.question])
+    setMessages([{ role: 'assistant', content: copy.welcome }])
+  }, [copy.question, copy.welcome])
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -71,38 +64,48 @@ export function BotcraftWidget({ botId }: Props) {
     setLoading(true)
 
     try {
-      const response = await fetch(BOTCRAFT_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ botId, messages: newMessages, domain: window.location.hostname }),
+      const response = await fetch('/api/assistant/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale, messages: newMessages.slice(-10).map(({role,content}) => ({role,content})) }),
       })
-      if (!response.ok || !response.body) {
-        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: 'Něco se pokazilo. Zkus to znovu.' }])
+      const result = await response.json()
+      if (!response.ok) {
+        const message = result.code === 'NOT_READY' ? copy.notReady : result.code === 'RATE_LIMIT' ? copy.rateLimit : result.code === 'SEARCH_UNAVAILABLE' ? copy.searchUnavailable : copy.error
+        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message }])
         return
       }
-      const reader = response.body.getReader()
-      const decoder = new TextDecoder()
-      let full = ''
-      while (true) {
-        const { done, value } = await reader.read()
-        full += decoder.decode(value, { stream: !done })
-        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: full }])
-        if (done) break
-      }
+      if (typeof result.answer !== 'string' || !result.answer.trim()) throw new Error('Invalid assistant response')
+      const citations: Citation[] = Array.isArray(result.citations) ? result.citations.filter((item: Citation) => {
+        try { return typeof item.title === 'string' && new URL(item.url).protocol === 'https:' } catch { return false }
+      }).slice(0,6) : []
+      const draft = parseInvoiceDraft(result.draft) ?? undefined
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, draft }])
     } catch {
-      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: 'Připojení se nepovedlo. Zkus to znovu.' }])
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error }])
     } finally {
       setLoading(false)
     }
   }
 
+  function reviewDraft(draft: InvoiceDraft) {
+    const event = new CustomEvent(DRAFT_EVENT, { detail: draft, cancelable: true })
+    // An editable invoice/generator consumes the event only after the user clicks Review.
+    if (!window.dispatchEvent(event)) { close(); return }
+    try {
+      savePendingDraft(draft)
+      window.location.assign(`${locale === 'cs' ? '' : `/${locale}`}/generator?faktikDraft=1`)
+    } catch {
+      setMessages(previous => [...previous, { role: 'assistant', content: copy.draftError }])
+    }
+  }
+
   return (
-    <>
+    <div className={inApp ? styles.appWidget : undefined}>
       <button
         ref={launcherRef}
         type="button"
         onClick={() => open ? close() : setOpen(true)}
-        aria-label={open ? 'Zavřít Faktíka' : 'Otevřít Faktíka'}
+        aria-label={open ? copy.close : copy.open}
         aria-expanded={open}
         aria-controls="fakturo-ai-panel"
         className={styles.launcher}
@@ -127,9 +130,9 @@ export function BotcraftWidget({ botId }: Props) {
             <div className={styles.headerIcon}><AvatarIcon size={34} /></div>
             <div>
               <p id="faktik-name" className={styles.name}>Faktík</p>
-              <p className={styles.subtitle}>Tvůj parťák z Faktura</p>
+              <p className={styles.subtitle}>{copy.subtitle}</p>
             </div>
-            <button type="button" onClick={close} aria-label="Zavřít Faktíka" className={styles.close}>
+            <button type="button" onClick={close} aria-label={copy.close} className={styles.close}>
               <X size={18} />
             </button>
           </div>
@@ -138,21 +141,31 @@ export function BotcraftWidget({ botId }: Props) {
             <div className={styles.panelAvatar}>
               <FakturoAvatar animation={loading ? 'thinking' : 'idle'} />
             </div>
-            <p className={styles.motto}>Méně papírování. Více času pro tebe.</p>
+            <p className={styles.motto}>{copy.motto}</p>
           </div>
 
           <div className={styles.messages} aria-live="polite" aria-busy={loading}>
             {messages.map((message, index) => (
               <div key={index} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
                 {message.role === 'assistant' && <div className={styles.messageIcon}><AvatarIcon size={26} /></div>}
-                <div className={`${styles.bubble} ${message.role === 'user' ? styles.userBubble : ''}`}>
+                <div className={styles.reply}><div className={`${styles.bubble} ${message.role === 'user' ? styles.userBubble : ''}`}>
                   {message.content || (loading && index === messages.length - 1 ? (
-                    <span className="flex items-center gap-1" role="status" aria-label="Faktík přemýšlí">
+                    <span className="flex items-center gap-1" role="status" aria-label={copy.thinking}>
                       <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" />
                       <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                       <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                     </span>
                   ) : '')}
+                </div>
+                {!!message.citations?.length && <div className={styles.citations} aria-label={copy.sources}>
+                  {message.citations.map(citation => <a key={citation.url} href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a>)}
+                </div>}
+                {message.draft && <div className={styles.draftCard}>
+                  <strong>{copy.draftTitle}</strong><div>{message.draft.client_name}</div>
+                  {message.draft.items.map((item, itemIndex) => <div key={itemIndex}>{item.description} · {item.quantity} × {new Intl.NumberFormat(locale,{style:'currency',currency:message.draft!.currency}).format(item.unit_price)}</div>)}
+                  <p>{copy.reviewNote}</p>
+                  <button type="button" className={styles.question} onClick={()=>reviewDraft(message.draft!)}>{copy.review}</button>
+                </div>}
                 </div>
               </div>
             ))}
@@ -175,17 +188,18 @@ export function BotcraftWidget({ botId }: Props) {
               <input
                 ref={inputRef}
                 type="text"
+                maxLength={6000}
                 value={input}
                 onChange={event => setInput(event.target.value)}
                 onKeyDown={event => {
                   if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) send()
                 }}
-                placeholder="Napiš mi…"
-                aria-label="Zpráva pro Faktíka"
+                placeholder={copy.placeholder}
+                aria-label={copy.input}
                 disabled={loading}
                 className={styles.input}
               />
-              <button type="button" onClick={send} aria-label="Odeslat zprávu" disabled={!input.trim() || loading} className={styles.send}>
+              <button type="button" onClick={send} aria-label={copy.send} disabled={!input.trim() || loading} className={styles.send}>
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
               </button>
             </div>
@@ -193,6 +207,6 @@ export function BotcraftWidget({ botId }: Props) {
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }

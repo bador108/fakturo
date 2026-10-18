@@ -20,6 +20,8 @@ import { InvoiceSummary } from './InvoiceSummary'
 import { SendInvoiceModal } from './SendInvoiceModal'
 import { InvoiceLockBanner } from './InvoiceLockBanner'
 import { useInvoiceCountry } from './useInvoiceCountry'
+import { DRAFT_EVENT, applyInvoiceDraft, parseInvoiceDraft } from '@/lib/assistant/draft'
+import { assistantCopy } from '@/lib/assistant/copy'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, InvoiceStatus, SenderProfile, Client } from '@/types'
 
 interface InvoiceFormProps {
@@ -84,6 +86,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const [vatHint, setVatHint] = useState<Record<number, string>>({})
   // Chybějící údaje se ukazují u polí až po pokusu o vystavení, pak se přepočítávají při psaní
   const [showIssues, setShowIssues] = useState(false)
+  const [assistantDraftApplied, setAssistantDraftApplied] = useState(false)
 
   const [form, setForm] = useState<InvoiceFormData>(() => {
     const base: InvoiceFormData = {
@@ -118,6 +121,26 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const { sender, hasVat, vatName, vatRates, senderIds, clientIds, regionName } = rules
   const [currentVatRate, setCurrentVatRate] = useState<VatRate>(form.items[0]?.vat_rate ?? vatRates[0])
   const docLocale: Locale = isLocale(form.language) ? form.language : locale
+  const locked = !!invoiceId && status !== 'draft' && form.invoice_type !== 'nabidka'
+
+  useEffect(() => {
+    const receive = (event: Event) => {
+      const draft = parseInvoiceDraft((event as CustomEvent).detail)
+      if (!draft || locked) return
+      // A free account must retain the same currency restrictions as manual entry.
+      if (!currencyAllowed(draft.currency)) {
+        event.preventDefault()
+        showError(t('paidSuffix', { label: draft.currency }))
+        return
+      }
+      event.preventDefault()
+      setForm(f => applyInvoiceDraft(f, draft, t('defaultUnit')))
+      if (draft.items[0]?.vat_rate !== null) setCurrentVatRate(draft.items[0].vat_rate)
+      setAssistantDraftApplied(true)
+    }
+    window.addEventListener(DRAFT_EVENT, receive)
+    return () => window.removeEventListener(DRAFT_EVENT, receive)
+  }, [locked, currencyAllowed, t, showError])
 
   useEffect(() => {
     fetch('/api/sender-profiles')
@@ -400,7 +423,6 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const showSupplyDate = form.vat_payer || sender.code === 'CZ'
   const eInvoicing = sender.eInvoicing
   // Vystavený daňový doklad je uzamčený — opravy jen opravným dokladem, zrušení stornem (nabídka zůstává upravitelná)
-  const locked = !!invoiceId && status !== 'draft' && form.invoice_type !== 'nabidka'
   const derivedType = form.invoice_type === 'opravny' || form.invoice_type === 'ddpp'
 
   return (
@@ -460,6 +482,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           )}
         </div>
       </div>
+
+      {assistantDraftApplied && <p role="status" className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{assistantCopy(locale).draftApplied}</p>}
 
       {/* Povinná e-fakturace v zemi dodavatele — PDF tam samo nestačí, řekneme to rovnou */}
       {eInvoicing && (

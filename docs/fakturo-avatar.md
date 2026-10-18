@@ -26,24 +26,103 @@ Statické ikony a počáteční obrázek používají `public/assistant/faktik.s
 vykreslený ze stejné definice. Živý controller se při zavření zničí.
 Renderer respektuje omezený pohyb v nastavení systému.
 
-Připojení na Botcraft i tvar požadavku `{ botId, messages, domain }` zůstávají
-zachované. Úvodní zpráva a vzhled jsou pevně podle předlohy; konfigurace Botcraftu
-může doplnit doporučené otázky. Načtení konfigurace nepřepíše rozepsaný rozhovor.
-Escape zavře panel a vrátí zaměření na spouštěcí tlačítko. Po dokončení odpovědi
-se zaměření vrátí na vstup až po jeho opětovném povolení.
+Faktík komunikuje se stejnou doménou přes `POST /api/assistant/chat`.
+Botcraft se už nepoužívá. Widget se zobrazuje ve všech deseti jazycích, na veřejném
+webu i v aplikaci. Přihlášení, sdílené faktury a účetní odkazy widget nezobrazují.
+V aplikaci je tlačítko posunuté nad existující kontakt podpory.
+
+## Znalosti a modely
+
+Jeden soubor `src/lib/assistant/knowledge.json` obsahuje podklady z překladů
+CS, EN, DE, FR, ES, IT, PL, NL, PT, SK a kanonický ceník ze `src/lib/pricing.ts`.
+Ukázkoví zákazníci z produktových dem jsou vyloučení. Překlady rozhraní jsou
+podklady o produktu, nikoliv skutečná zákaznická data. Soubor zůstává na serveru.
+
+- `npm run assistant:knowledge` obnoví podklady. Zachová ruční záznamy v `custom`.
+- Ruční doplnění: `{"locale":"cs","title":"Název","text":"Ověřený obsah","url":"https://fakturo.online/funkce"}`.
+- Stejný záznam přidej v dalších jazycích pod jejich `locale`. Chybějící `locale`
+  je společný podklad; model odpoví jazykem aktuálního webu.
+- Přesné FAQ a doporučený základní návod se vyřizují bez placeného API.
+- Volný dotaz používá model a až pět vybraných pasáží + skutečný ceník. Do znalostního
+  souboru nepatří klíče ani údaje konkrétních zákazníků.
+
+Pokud je nastavený `NVIDIA_API_KEY`, chat používá NVIDIA. Jinak může použít
+`GEMINI_API_KEY`. Model NVIDIA lze změnit přes `NVIDIA_CHAT_MODEL`; výchozí je
+`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` podle zadání uživatele.
+
+NVIDIA chat nemá implicitní přístup k internetu. Volitelné ověřené hledání používá
+Gemini Google Search grounding (`GEMINI_API_KEY`, `GEMINI_MODEL`, výchozí
+`gemini-3.1-flash-lite`). Bez této konfigurace se zobrazí jasná zpráva o nedostupném
+hledání. Hledání dostane samostatný krátký dotaz, nikoliv celý rozhovor a zákaznické
+záznamy; odpověď vyžaduje skutečné zdrojové odkazy. Dostupnost konkrétních modelů
+pro daný účet je nutné ověřit po nastavení klíčů.
+
+## Návrhy faktur a přístup k účtu
+
+Model smí požádat o veřejné údaje z ARES nebo o omezený přehled vlastních klientů
+či faktur. Identitu ověřuje Clerk na serveru; model ani tělo požadavku nemohou
+vybrat uživatelské ID. Každý databázový dotaz filtruje `user_id`, počet záznamů
+je omezený. Součty různých měn se nesčítají jako jedna částka.
+
+Návrh obsahuje jen odběratele, měnu a položky. Klíče, vlastnictví, bankovní údaje
+dodavatele, stav dokladu a příkazy k odeslání nejsou povolené. Neznámé DPH zůstává
+v návrhu `null` a editor zachová svůj výchozí údaj k ruční kontrole.
+
+Po kliknutí na **Zkontrolovat a doplnit** se návrh přenese do otevřeného
+upravitelného editoru. Respektuje uzamčení vystavených dokladů i omezení měn
+plánu. Mimo editor se otevře generátor; přenos přes `sessionStorage` je jednorázový,
+platí 30 minut a po načtení se smaže. Při změně zákazníka se vyčistí staré adresní
+údaje, které návrh neobsahuje. Faktík nemá žádný nástroj k uložení, vystavení,
+platbě, odeslání nebo smazání dokladu. Editor ukáže výzvu ke kontrole.
+
+## Čtení fotek účtenek
+
+`POST /api/expenses/recognize` vyžaduje ověřené přihlášení, placený plán a kvótu.
+Přijímá binární JPEG/PNG/WEBP do 3 MB s kontrolou hlavičky. Nelze mu předat
+libovolnou URL k načtení. Prohlížeč fotku před odesláním zmenší na max. 1800 px
+na delší straně a převede na JPEG. Model nastavuje `NVIDIA_VISION_MODEL`, výchozí
+je stejný Nemotron Omni.
+
+Rozpoznání spouští tlačítko ve formuláři, u kterého je informace o zpracování
+fotky službou NVIDIA. Ani otevření staršího výdaje samo neposílá uloženou fotku
+modelu. Při nedostupnosti API zůstává původní lokální Tesseract (čeština/angličtina).
+PDF/HEIC nemají nově implementované serverové vision čtení; jejich dosavadní
+nahrávání se nemění.
+
+Odpověď obsahuje původní text, dodavatele, datum vystavení/nákupu, celkovou částku
+a měnu. Neznámé nebo nečitelné údaje zůstávají prázdné; nerozpoznaná měna
+nepřepíše měnu formuláře. Finanční hodnoty a názvy se nepřekládají a částky se
+nedopočítávají. Samostatný překladový model se nezapojuje: chat odpovídá jazykem
+webu a OCR zachovává původní dokument. Předvyplnění nepřepisuje ručně vyplněná
+pole. Rozpoznání nic neukládá; výdaj se uloží až původním tlačítkem.
+
+## Nastavení provozu
+
+1. V Supabase SQL Editoru aplikuj `supabase/migration16.sql`. Zavádí atomickou
+   hodinovou kvótu identity a denní společný limit. Funkci smí volat jen
+   `service_role`. Neuchovává rozhovory ani doklady.
+2. V zabezpečených proměnných projektu (produkce i požadované preview prostředí)
+   nastav nový `NVIDIA_API_KEY`. Nepoužívej prefix `NEXT_PUBLIC_`. Volitelně nastav
+   `NVIDIA_CHAT_MODEL`, `NVIDIA_VISION_MODEL`, `FAKTIK_DAILY_LIMIT` (výchozí 200).
+   Používají se také stávající Clerk a Supabase serverové proměnné aplikace.
+3. Pro webové hledání volitelně přidej Gemini konfiguraci výše.
+4. Znovu nasaď projekt. Cloudové proměnné Codexu nejsou proměnné Vercelu.
+5. Ověř skutečný dotaz a vzorovou účtenku, včetně nepřihlášené relace a jiného účtu.
+   Bez kvóty/klíče rozšířené API skončí řízenou chybou; základní FAQ fungují dál.
+
+Klíče patří jen do bezpečného nastavení. Klíč sdílený v konverzaci nahraď.
+NVIDIA transport má pevný HTTPS host, časový limit a omezený výstup; skrytý
+reasoning se nikde nezobrazuje. Odpovědi API mají `Cache-Control: no-store`.
 
 ## Ověření
 
-18. října 2026: TypeScript a Next.js lint. Prohlížečové kontroly skutečné homepage
-ve velikostech 1440 × 1000, 390 × 844 a 360 × 640: výchozí identita a barvy,
-animace, doporučená otázka, čekání na odpověď, kontrakt požadavku, zobrazení
-odpovědi, Escape, vrácení zaměření, úklid controlleru a umístění panelu bez přetečení.
-Samostatně ověřen omezený pohyb. Backend vracel simulované testovací odpovědi;
-reálná dostupnost Botcraftu nebyla tímto testem ověřena.
-
-Náhledy a kontrolní skript jsou v `/workspace/avatar-research/faktik-review/`.
-Odmítnutá předchozí varianta Nova je zálohovaná mimo checkout v
-`/workspace/avatar-research/rejected-nova/`.
+`npm run test:assistant`: 15 testů přímých znalostí, izolace účtů, serverových
+klíčů, validace návrhů a vision, kvót, podloženého hledání a limitů těla požadavků.
+Modely/databáze jsou v této sadě simulované. TypeScript: `npx tsc --noEmit`;
+lint: `npm run lint`. Prohlížečové kontroly zahrnují desktop, mobil, nízký displej,
+omezený pohyb, skutečnou cestu základního FAQ a předání návrhu do generátoru.
+Reálný NVIDIA/Gemini účet ani produkční migrace zatím v cloudu ověřené nejsou:
+chybí bezpečně nakonfigurované klíče a síťové nastavení není publikované.
 
 ## Zdrojový kód z druhého účtu — dosud nepřevzatý
 

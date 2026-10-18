@@ -1,10 +1,12 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Receipt, Plus, Trash2, X, Sparkles, Camera, Paperclip, Pencil, Mail } from 'lucide-react'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { readReceiptFile } from '@/lib/receiptOcr'
+import { receiptVisionCopy } from '@/lib/ai/receipt-copy'
+import type { AssistantLocale } from '@/lib/assistant/types'
 import { CopyButton } from '@/components/CopyButton'
 import { ProUpsell } from '@/components/ProUpsell'
 import { ErrorState, ListSkeleton } from '@/components/ui/states'
@@ -43,6 +45,7 @@ async function shrinkImage(file: File): Promise<File> {
 
 export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   const t = useTranslations('expenses')
+  const visionCopy = receiptVisionCopy(useLocale() as AssistantLocale)
   const tCat = useTranslations('expenseCategories')
   const tc = useTranslations('common')
   const { money, date, country } = useFormat()
@@ -126,8 +129,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
     })
     setParseNote(null)
     setShowForm(true)
-    // Fotku z e-mailu server nečte (OCR běží jen v prohlížeči), tak ji přečteme až tady, když výdaj někdo otevře.
-    if (e.source === 'email' && e.needs_review && !(Number(e.amount) > 0) && e.receipt_url) void readStoredReceipt(e)
+    // Cloud recognition starts only from the explicit Read button, never on opening a record.
   }
 
   async function confirmExpense(id: string) {
@@ -155,7 +157,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
     }
   }
 
-  // Čtení běží přímo v prohlížeči (Tesseract) — fotka účtenky se kvůli tomu nikam neposílá.
+  // NVIDIA vision with a local Tesseract fallback. The form explains where the photo goes.
   // Vyplní jen pole, která uživatel ještě sám nezměnil.
   async function readReceipt(file: File) {
     const run = ++ocrRun.current
@@ -171,7 +173,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         vendor: f.vendor || p.vendor || '',
         amount: f.amount || (p.amount !== null ? String(p.amount) : ''),
         date: f.date === today && p.date ? p.date : f.date,
-        currency: f.currency === 'CZK' ? p.currency : f.currency,
+        currency: p.currencyDetected !== false && f.currency === country.currency ? p.currency : f.currency,
         category: f.category === 'ostatni' ? (p.category as ExpenseCategory) : f.category,
       }))
       setOcr({ state: p.amount === null && !p.vendor ? 'failed' : 'done', progress: 1 })
@@ -202,7 +204,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         vendor: f.vendor === (e.vendor ?? '') ? (p.vendor ?? f.vendor) : f.vendor,
         amount: f.amount || (p.amount !== null ? String(p.amount) : ''),
         date: f.date === e.date && p.date ? p.date : f.date,
-        currency: f.currency === e.currency ? p.currency : f.currency,
+        currency: p.currencyDetected !== false && f.currency === e.currency ? p.currency : f.currency,
         category: f.category === 'ostatni' ? (p.category as ExpenseCategory) : f.category,
       }))
       setOcr({ state: p.amount === null && !p.vendor ? 'failed' : 'done', progress: 1 })
@@ -214,9 +216,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   function onReceiptPicked(file: File | null) {
     setReceiptFile(file)
     if (!file) { clearReceipt(); return }
-    const readable = file.type.startsWith('image/') && file.type !== 'image/heic' && file.type !== 'image/heif'
-    if (readable) void readReceipt(file)
-    else setOcr({ state: 'idle', progress: 0 })
+    setOcr({ state: 'idle', progress: 0 })
   }
 
   async function saveExpense() {
@@ -509,6 +509,15 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
             </div>
             )}
 
+            {((receiptFile?.type.startsWith('image/') && !/^image\/hei[cf]$/.test(receiptFile.type)) || (editingId && expenses.some(e => e.id === editingId && e.receipt_url && !/\.(pdf|heic|heif)(?:\?|$)/i.test(e.receipt_url)))) && (
+              <div className="space-y-2">
+                <p className="text-xs text-slate-500">{visionCopy.notice}</p>
+                <button type="button" disabled={ocr.state === 'reading'} className="text-sm font-medium text-brand disabled:opacity-50" onClick={() => {
+                  if (receiptFile) void readReceipt(receiptFile)
+                  else { const expense = expenses.find(e => e.id === editingId); if (expense) void readStoredReceipt(expense) }
+                }}>{visionCopy.read}</button>
+              </div>
+            )}
             {ocr.state === 'reading' && (
               <p className="text-xs text-slate-500">
                 {t('ocrReading')}{ocr.progress > 0 ? ` ${Math.round(ocr.progress * 100)} %` : ''}

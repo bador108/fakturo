@@ -18,13 +18,13 @@ async function drawScaled(file: File): Promise<HTMLCanvasElement> {
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = 'high'
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  bitmap.close()
   return canvas
 }
 
-// Přečte fotku účtenky přímo v prohlížeči (Tesseract, čeština + angličtina) — obrázek se
-// kvůli tomu nikam neposílá. Nejdřív jen zvětší (malé obrázky se čtou nejlíp takhle), a když
+// Záloha bez API: Tesseract, čeština + angličtina. Nejdřív jen zvětší, a když
 // se nepodaří najít částku, zkusí ještě druhý průchod s ostrým černobílým kontrastem.
-export async function readReceiptFile(file: File, onProgress: (progress: number) => void): Promise<ParsedReceipt> {
+async function readReceiptLocally(file: File, onProgress: (progress: number) => void): Promise<ParsedReceipt> {
   const { createWorker } = await import('tesseract.js')
   const worker = await createWorker('ces+eng', 1, {
     logger: m => {
@@ -49,4 +49,31 @@ export async function readReceiptFile(file: File, onProgress: (progress: number)
   } finally {
     await worker.terminate()
   }
+}
+
+export type ReadReceiptResult = ParsedReceipt & { currencyDetected?: boolean }
+// Explicitly started from the receipt form. No key or arbitrary image URL reaches the browser.
+export async function readReceiptFile(file: File, onProgress: (progress: number) => void): Promise<ReadReceiptResult> {
+  try {
+    const bitmap = await createImageBitmap(file)
+    const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+    canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    bitmap.close()
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85))
+    if (!blob || blob.size > 3 * 1024 * 1024) throw new Error('Image too large')
+    onProgress(0.1)
+    const response = await fetch('/api/expenses/recognize', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, signal: AbortSignal.timeout(50_000) })
+    if (response.ok) {
+      const data = await response.json()
+      if (data.receipt && typeof data.currencyDetected === 'boolean' && (data.receipt.amount === null || typeof data.receipt.amount === 'number')) {
+        onProgress(1)
+        return { ...data.receipt, currencyDetected: data.currencyDetected }
+      }
+    }
+  } catch { /* Keep the existing local reader usable when the server/model is unavailable. */ }
+  onProgress(0)
+  return readReceiptLocally(file, onProgress)
 }

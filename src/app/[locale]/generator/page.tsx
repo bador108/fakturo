@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, FileDown, Search } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
@@ -14,6 +14,9 @@ import { useInvoiceCountry } from '@/components/invoice/useInvoiceCountry'
 import { calcTotals, formatCurrency } from '@/lib/utils'
 import { COUNTRIES, type CountryCode } from '@/lib/countries'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate } from '@/types'
+import { DRAFT_EVENT, applyInvoiceDraft, consumePendingDraft, parseInvoiceDraft } from '@/lib/assistant/draft'
+import { assistantCopy } from '@/lib/assistant/copy'
+import type { AssistantLocale } from '@/lib/assistant/types'
 
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
 
@@ -39,11 +42,13 @@ function emptyForm(code: CountryCode, unit: string, today: string): InvoiceFormD
 export default function GeneratorPage() {
   const t = useTranslations('generator')
   const tf = useTranslations('invoiceForm')
-  const locale = useLocale()
+  const locale = useLocale() as AssistantLocale
   const { country, ready } = useCountry()
   const [form, setForm] = useState<InvoiceFormData>(() => emptyForm(country, tf('defaultUnit'), ''))
   const [currentVatRate, setCurrentVatRate] = useState<VatRate>(COUNTRIES[country].vatRates[0])
   const [loading, setLoading] = useState(false)
+  const [assistantDraftApplied, setAssistantDraftApplied] = useState(false)
+  const initializedCountry = useRef<string | null>(null)
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
   const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
   const { showError } = useToast()
@@ -53,14 +58,36 @@ export default function GeneratorPage() {
   // Země z cookie je známá až v prohlížeči — prázdný formulář přizpůsobit jí.
   // Odkazy z článků můžou rovnou předvolit typ dokladu (?typ=zalohova) nebo neplátce DPH (?neplatce=1).
   useEffect(() => {
-    if (!ready) return
+    if (!ready || initializedCountry.current === country) return
+    initializedCountry.current = country
     const params = new URLSearchParams(window.location.search)
     const preset = emptyForm(country, tf('defaultUnit'), todayIso())
     if (params.get('typ') === 'zalohova') preset.invoice_type = 'zalohova'
     if (params.get('neplatce') === '1') preset.vat_payer = false
-    setForm(preset)
-    setCurrentVatRate(COUNTRIES[country].vatRates[0])
+    const draft = params.get('faktikDraft') === '1' ? consumePendingDraft() : null
+    setForm(draft ? applyInvoiceDraft(preset, draft, tf('defaultUnit')) : preset)
+    setCurrentVatRate(draft?.items[0]?.vat_rate ?? COUNTRIES[country].vatRates[0])
+    setAssistantDraftApplied(!!draft)
+    if (params.has('faktikDraft')) {
+      params.delete('faktikDraft')
+      const query = params.toString()
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`)
+    }
   }, [ready, country, tf])
+
+  useEffect(() => {
+    if (!ready) return
+    const receive = (event: Event) => {
+      const draft = parseInvoiceDraft((event as CustomEvent).detail)
+      if (!draft) return
+      event.preventDefault()
+      setForm(f => applyInvoiceDraft(f, draft, tf('defaultUnit')))
+      if (draft.items[0]?.vat_rate !== null) setCurrentVatRate(draft.items[0].vat_rate)
+      setAssistantDraftApplied(true)
+    }
+    window.addEventListener(DRAFT_EVENT, receive)
+    return () => window.removeEventListener(DRAFT_EVENT, receive)
+  }, [ready, tf])
 
   const set = useCallback(<K extends keyof InvoiceFormData>(key: K, value: InvoiceFormData[K]) => {
     setForm(f => ({ ...f, [key]: value }))
@@ -169,6 +196,7 @@ export default function GeneratorPage() {
           </button>
         </div>
 
+        {assistantDraftApplied && <p role="status" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">{assistantCopy(locale).draftApplied}</p>}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-5 bg-white rounded-xl border border-slate-100 shadow-sm">
           <Select label={tf('docType')} value={form.invoice_type} onChange={e => set('invoice_type', e.target.value as InvoiceFormData['invoice_type'])}>
             <option value="faktura">{tf('types.faktura')}</option>

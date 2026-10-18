@@ -11,7 +11,6 @@ import { PricingSection } from '@/components/PricingSection'
 import { AuthLink } from '@/components/home/HomeAuthLinks'
 import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
-import { BotcraftWidget } from '@/components/BotcraftWidget'
 import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
@@ -542,7 +541,6 @@ export default async function HomePage({ params: { locale } }: { params: { local
       <Reveal><CTA /></Reveal>
       </main>
       <PublicFooter />
-      {locale === 'cs' && <BotcraftWidget botId="59438a4b-6478-4993-b935-081e4a7d5aea" />}
       </div>
     </div>
     </IntlScope>
