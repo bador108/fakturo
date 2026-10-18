@@ -4,18 +4,19 @@
   bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 10000;
   display: grid;
-  width: 56px;
-  height: 56px;
-  padding: 12px;
+  width: 48px;
+  height: 48px;
+  padding: 2px;
   place-items: center;
   color: #334155;
   background: linear-gradient(135deg, #ffffff, #eaf8e7);
   border: 1px solid #e2f0e8;
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: 0 14px 35px rgb(21 128 61 / 12%);
   cursor: pointer;
   transition: transform 180ms ease;
 }
+.launcherFace { display: grid; width: 100%; height: 100%; place-items: center; }
 .launcher:hover { transform: translateY(-2px); }
 .launcher:focus-visible, .close:focus-visible, .question:focus-visible, .send:focus-visible {
   outline: 2px solid #15803d;
@@ -24,7 +25,7 @@
 .panel {
   position: fixed;
   right: 20px;
-  bottom: max(88px, calc(env(safe-area-inset-bottom) + 72px));
+  bottom: max(80px, calc(env(safe-area-inset-bottom) + 60px));
   z-index: 9998;
   display: flex;
   flex-direction: column;
@@ -38,14 +39,16 @@
   box-shadow: 0 24px 64px rgb(32 65 47 / 18%);
   font-size: 14px;
   line-height: 1.6;
+  transform-origin: bottom right;
 }
 .header {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 12px;
-  height: 60px;
-  padding: 12px 16px;
+  gap: 8px;
+  height: 100px;
+  padding: 6px 12px 6px 6px;
+  background: linear-gradient(120deg, #f0fdf4, #ffffff);
   border-bottom: 1px solid #f1f5f9;
 }
 .headerIcon, .messageIcon {
@@ -56,12 +59,13 @@
   background: #ecfdf5;
   border-radius: 14px;
 }
-.headerIcon { width: 36px; height: 36px; }
+.headerIcon { width: 88px; height: 88px; background: transparent; }
 .name { margin: 0; color: #0f172a; font-size: 14px; font-weight: 650; line-height: 20px; }
 .subtitle { margin: 0; color: #64748b; font-size: 12px; line-height: 18px; }
 .close {
   display: grid;
   width: 28px;
+  flex-shrink: 0;
   height: 28px;
   margin-left: auto;
   padding: 4px;
@@ -81,7 +85,18 @@
 }
 .messageRow { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
 .userRow { justify-content: flex-end; }
-.messageIcon { width: 22px; height: 22px; margin-top: 3px; }
+.messageIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 3px;
+  background: #e5f4e9;
+  border: 1px solid #d3e8da;
+  border-radius: 50%;
+}
+.messagePortrait { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bubble {
   max-width: 78%;
   padding: 10px 14px;
@@ -93,7 +108,7 @@
   line-height: 22px;
 }
 .userBubble { color: #ffffff; background: #15803d; border-radius: 18px 18px 0; }
-.questions { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 32px; }
+.questions { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 44px; }
 .question {
   padding: 5px 12px;
   color: #334155;
@@ -138,12 +153,13 @@
 }
 .send:disabled { opacity: 0.4; cursor: default; }
 @media (max-width: 600px) {
-  .launcher { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 17px; }
-  .panel { right: 12px; bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px)); width: min(344px, calc(100vw - 24px)); height: min(480px, calc(100dvh - 92px)); }
+  .launcher { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 15px; }
+  .panel { right: 12px; bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px)); width: min(344px, calc(100vw - 24px)); height: min(480px, calc(100dvh - 84px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .launcher { transition: none; }
   .launcher:hover { transform: none; }
+  .panel :global(.animate-bounce), .panel :global(.animate-spin) { animation: none; }
 }
 .reply { max-width: 78%; min-width: 0; }
 .reply .bubble { max-width: 100%; }
@@ -152,10 +168,10 @@
 .draftCard { margin-top: 8px; padding: 12px; border: 1px solid #a7f3d0; border-radius: 14px; font-size: 12px; }
 .draftCard p { margin: 8px 0; color: #64748b; font-size: 11px; line-height: 16px; }
 .appWidget .launcher { bottom: 96px; }
-.appWidget .panel { bottom: 164px; height: min(480px, calc(100dvh - 180px)); }
+.appWidget .panel { bottom: 156px; height: min(480px, calc(100dvh - 172px)); }
 @media (max-width: 600px) {
  .appWidget .launcher { bottom: 84px; }
- .appWidget .panel { bottom: 148px; height: min(480px, calc(100dvh - 164px)); }
+ .appWidget .panel { bottom: 140px; height: min(480px, calc(100dvh - 156px)); }
 }
 @media print { .launcher, .panel { display: none; } }
 

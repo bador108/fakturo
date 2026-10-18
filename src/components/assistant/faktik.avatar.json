@@ -1003,18 +1003,54 @@
         "group": "Cycle de vie"
       }
     },
+    "greeting": {
+      "playbackMode": "once",
+      "steps": [
+        {
+          "expression": "small-attentive",
+          "holdMs": 200,
+          "transitionMs": 300,
+          "transition": "smooth"
+        },
+        {
+          "expression": "upward-side-glance",
+          "holdMs": 250,
+          "transitionMs": 350,
+          "transition": "smooth"
+        },
+        {
+          "expression": "playful-right",
+          "holdMs": 250,
+          "transitionMs": 350,
+          "transition": "smooth"
+        },
+        {
+          "expression": "small-attentive",
+          "holdMs": 200,
+          "transitionMs": 350,
+          "transition": "smooth"
+        }
+      ],
+      "blink": {
+        "enabled": true,
+        "initialDelayMs": 1200,
+        "minIntervalMs": 2400,
+        "maxIntervalMs": 4000,
+        "durationMs": 220
+      }
+    },
     "idle": {
       "playbackMode": "loop",
       "steps": [
         {
           "expression": "upward-side-glance",
-          "holdMs": 5200,
+          "holdMs": 2400,
           "transitionMs": 500,
           "transition": "smooth"
         },
         {
           "expression": "curious-left",
-          "holdMs": 5200,
+          "holdMs": 2400,
           "transitionMs": 500,
           "transition": "smooth"
         }
@@ -1784,6 +1820,7 @@
   "animationOrder": [
     "sleeping",
     "waking",
+    "greeting",
     "idle",
     "listening",
     "thinking",

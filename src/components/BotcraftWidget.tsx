@@ -2,7 +2,10 @@
 
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
+import { AnimatePresence, motion } from 'framer-motion'
 import { X, Send, Loader2 } from 'lucide-react'
+import { FakturoAvatar } from './assistant/FakturoAvatar'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 import styles from './BotcraftWidget.module.css'
 import { assistantCopy } from '@/lib/assistant/copy'
 import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
@@ -22,12 +25,9 @@ interface Props {
   inApp?: boolean
 }
 
-function AvatarIcon({ size }: { size: number }) {
-  return <Image src="/assistant/fakturo-mark.png" alt="" width={size} height={size} />
-}
-
 export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const copy = assistantCopy(locale)
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)') !== false
   const [open, setOpen] = useState(false)
   const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question, copy.pricingQuestion, copy.helpQuestion])
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: copy.welcome }])
@@ -45,8 +45,8 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
 
   useEffect(() => {
     if (!loading && messages.at(-1)?.role === 'assistant' && messages.at(-1)?.content) lastReplyRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
-    else bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, loading])
+    else bottomRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [messages, loading, reducedMotion])
 
   useEffect(() => {
     if (open && !loading) inputRef.current?.focus()
@@ -115,15 +115,31 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
         aria-controls="fakturo-ai-panel"
         className={styles.launcher}
       >
-        {open ? <X size={22} /> : <AvatarIcon size={30} />}
+        <AnimatePresence initial={false} mode="wait">
+          <motion.span
+            key={open ? 'close' : 'faktik'}
+            className={styles.launcherFace}
+            initial={{ opacity: 0, rotate: reducedMotion ? 0 : -25, scale: reducedMotion ? 1 : 0.8 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: reducedMotion ? 0 : 25, scale: reducedMotion ? 1 : 0.8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.12 }}
+          >
+            {open ? <X size={20} /> : <FakturoAvatar animated={false} />}
+          </motion.span>
+        </AnimatePresence>
       </button>
 
+      <AnimatePresence>
       {open && (
-        <div
+        <motion.div
           id="fakturo-ai-panel"
           role="dialog"
           aria-labelledby="faktik-name"
           className={styles.panel}
+          initial={{ opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 18, scale: reducedMotion ? 1 : 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: reducedMotion ? 0 : 12, scale: reducedMotion ? 1 : 0.97, transition: { duration: reducedMotion ? 0 : 0.16 } }}
+          transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
           onKeyDown={event => {
             if (event.key === 'Escape') {
               event.stopPropagation()
@@ -132,7 +148,9 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
           }}
         >
           <div className={styles.header}>
-            <div className={styles.headerIcon}><AvatarIcon size={23} /></div>
+            <div className={styles.headerIcon}>
+              <FakturoAvatar animation={loading ? 'thinking' : input.trim() ? 'listening' : 'idle'} />
+            </div>
             <div>
               <p id="faktik-name" className={styles.name}>Faktík</p>
               <p className={styles.subtitle}>{copy.subtitle}</p>
@@ -145,7 +163,11 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
           <div className={styles.messages} aria-live="polite" aria-busy={loading}>
             {messages.map((message, index) => (
               <div key={index} ref={index === messages.length-1 ? lastReplyRef : undefined} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
-                {message.role === 'assistant' && <div className={styles.messageIcon}><AvatarIcon size={16} /></div>}
+                {message.role === 'assistant' && (
+                  <div className={styles.messageIcon}>
+                    <Image className={styles.messagePortrait} src="/assistant/faktik-profile.png" alt="" width={34} height={34} sizes="34px" />
+                  </div>
+                )}
                 <div className={styles.reply}><div className={`${styles.bubble} ${message.role === 'user' ? styles.userBubble : ''}`}>
                   {message.content || (loading && index === messages.length - 1 ? (
                     <span className="flex items-center gap-1" role="status" aria-label={copy.thinking}>
@@ -205,8 +227,9 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   )
 }

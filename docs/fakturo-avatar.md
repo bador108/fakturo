@@ -1,14 +1,17 @@
 # Faktík — kompaktní podpora
 
-Aktuální chat používá symbol Faktura z `public/icon.png`, servírovaný jako
-`public/assistant/fakturo-mark.png`. Samostatná cesta předchází existující kolizi
-`/icon.png` mezi public assetem a Next metadata route. Plovoucí tlačítko, hlavička
-i značky zpráv používají stejný symbol.
+Plovoucí tlačítko a hlavička používají černého Faktíka, upravený
+model Cloudee z Avatar Lab. Statické ikony používají `public/assistant/faktik.svg`;
+hlavička načítá avatarový renderer až po otevření chatu. Model v hlavičce reaguje
+na psaní (`listening`) a čekání na odpověď (`thinking`), jinak používá `idle`.
+Po otevření chatu nejdřív krátce pozdraví (`greeting`) a potom přejde do `idle`.
+Jemné pohupování začíná hned při otevření, i během načítání rendereru.
+Profilovky u odpovědí používají samostatný portrét `public/assistant/faktik-profile.png`
+s velkýma očima dál od sebe, aby byl obličej čitelný i v malé kruhové ikoně.
 
-Panel má maximálně 344 × 480 px, spouštěcí tlačítko 56 px (na mobilu 52 px).
-Respektuje rozměry displeje a bezpečné okraje. Velká sekce s maskotem byla
-odstraněná na žádost uživatele. Historické zdroje maskota Cloudee, atribuce a
-licence zůstávají v repozitáři; aktivní widget už avatarový renderer neimportuje.
+Panel má maximálně 344 × 480 px, spouštěcí tlačítko 48 px (na mobilu 44 px).
+Respektuje rozměry displeje a bezpečné okraje. Otevření i zavření panelu a změna
+ikony jsou animované. Při omezeném pohybu jsou přechody okamžité a avatar statický.
 
 Ovládání zachovává Escape, návrat zaměření, čekání na odpověď a omezený pohyb.
 Po přijetí celé odpovědi se ukáže její začátek. Odkazy na ceník, registraci a
