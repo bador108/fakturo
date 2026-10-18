@@ -1,10 +1,15 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { MessageCircle, X, Send, Loader2, Bot } from 'lucide-react'
+import Image from 'next/image'
+import { X, Send, Loader2 } from 'lucide-react'
+import { FakturoAvatar } from '@/components/assistant/FakturoAvatar'
+import styles from './BotcraftWidget.module.css'
 
 const BOTCRAFT_API = 'https://botcraft.vercel.app/api/chat'
 const BOTCRAFT_PUBLIC_API = 'https://botcraft.vercel.app/api/public/chatbots'
+const WELCOME = 'Ahoj! Jsem Faktík, tvůj parťák z Faktura. S čím ti dnes pomůžu?'
+const DEFAULT_QUESTION = 'Jak vystavit fakturu?'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -15,29 +20,33 @@ interface Props {
   botId: string
 }
 
+function AvatarIcon({ size }: { size: number }) {
+  return <Image src="/assistant/faktik.svg" alt="" width={size} height={size} />
+}
+
 export function BotcraftWidget({ botId }: Props) {
   const [open, setOpen] = useState(false)
-  const [theme, setTheme] = useState<string | null>(null)
-  const [suggestedQuestions, setSuggestedQuestions] = useState<string[]>([])
-  const [messages, setMessages] = useState<Message[]>([])
+  const [suggestedQuestions, setSuggestedQuestions] = useState([DEFAULT_QUESTION])
+  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: WELCOME }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const launcherRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    fetch(`${BOTCRAFT_PUBLIC_API}/${botId}`)
-      .then(r => r.ok ? r.json() : null)
+    const controller = new AbortController()
+    fetch(`${BOTCRAFT_PUBLIC_API}/${botId}`, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : null)
       .then(data => {
-        if (!data) return
-        if (data.theme_color) setTheme(data.theme_color)
-        if (data.suggested_questions?.length) setSuggestedQuestions(data.suggested_questions)
-        const welcome = data.welcome_message || 'Ahoj! Jak ti mohu pomoci?'
-        setMessages([{ role: 'assistant', content: welcome }])
+        if (!Array.isArray(data?.suggested_questions) || controller.signal.aborted) return
+        const questions: string[] = data.suggested_questions.filter(
+          (question: unknown): question is string => typeof question === 'string' && !!question.trim()
+        )
+        setSuggestedQuestions(Array.from(new Set([DEFAULT_QUESTION, ...questions])).slice(0, 4))
       })
-      .catch(() => {
-        setMessages([{ role: 'assistant', content: 'Ahoj! Jak ti mohu pomoci?' }])
-      })
+      .catch(() => { /* The reference greeting and question also work without remote settings. */ })
+    return () => controller.abort()
   }, [botId])
 
   useEffect(() => {
@@ -45,111 +54,101 @@ export function BotcraftWidget({ botId }: Props) {
   }, [messages])
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 100)
-  }, [open])
+    if (open && !loading) inputRef.current?.focus()
+  }, [open, loading])
+
+  function close() {
+    setOpen(false)
+    launcherRef.current?.focus({ preventScroll: true })
+  }
 
   async function send() {
     const text = input.trim()
     if (!text || loading) return
-
     const newMessages: Message[] = [...messages, { role: 'user', content: text }]
-    setMessages(newMessages)
+    setMessages([...newMessages, { role: 'assistant', content: '' }])
     setInput('')
     setLoading(true)
-    setMessages(prev => [...prev, { role: 'assistant', content: '' }])
 
     try {
-      const res = await fetch(BOTCRAFT_API, {
+      const response = await fetch(BOTCRAFT_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ botId, messages: newMessages, domain: window.location.hostname }),
       })
-
-      if (!res.ok) {
-        setMessages(prev => [...prev.slice(0, -1), { role: 'assistant', content: 'Něco se pokazilo, zkuste to znovu.' }])
+      if (!response.ok || !response.body) {
+        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: 'Něco se pokazilo. Zkus to znovu.' }])
         return
       }
-
-      const reader = res.body!.getReader()
+      const reader = response.body.getReader()
       const decoder = new TextDecoder()
       let full = ''
       while (true) {
         const { done, value } = await reader.read()
+        full += decoder.decode(value, { stream: !done })
+        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: full }])
         if (done) break
-        full += decoder.decode(value, { stream: true })
-        setMessages(prev => [...prev.slice(0, -1), { role: 'assistant', content: full }])
       }
     } catch {
-      setMessages(prev => [...prev.slice(0, -1), { role: 'assistant', content: 'Chyba připojení, zkuste to znovu.' }])
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: 'Připojení se nepovedlo. Zkus to znovu.' }])
     } finally {
       setLoading(false)
-      inputRef.current?.focus()
     }
   }
 
   return (
     <>
-      {/* Toggle button — hidden when chat is open, hidden until color loaded */}
-      {!open && theme && (
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="AI Asistent"
-          className="fixed bottom-5 right-5 z-[9999] h-14 w-14 rounded-full border-none text-white flex items-center justify-center shadow-xl transition-colors"
-          style={{ background: theme, boxShadow: `0 4px 20px ${theme}70` }}
-        >
-          <MessageCircle className="h-6 w-6" />
-        </button>
-      )}
+      <button
+        ref={launcherRef}
+        type="button"
+        onClick={() => open ? close() : setOpen(true)}
+        aria-label={open ? 'Zavřít Faktíka' : 'Otevřít Faktíka'}
+        aria-expanded={open}
+        aria-controls="fakturo-ai-panel"
+        className={styles.launcher}
+      >
+        {open ? <X size={26} /> : <AvatarIcon size={48} />}
+      </button>
 
-      {/* Close button — same position as toggle, visible on desktop when chat open */}
-      {open && theme && (
-        <button
-          onClick={() => setOpen(false)}
-          aria-label="Zavřít"
-          className="fixed bottom-5 right-5 z-[10000] h-14 w-14 rounded-full border-none text-white hidden md:flex items-center justify-center shadow-xl"
-          style={{ background: theme }}
-        >
-          <X className="h-6 w-6" />
-        </button>
-      )}
-
-      {/* Chat panel */}
       {open && (
         <div
-          className="fixed z-[9998] flex flex-col bg-white shadow-2xl
-            inset-0
-            md:inset-auto md:bottom-24 md:right-5 md:w-96 md:h-[560px] md:rounded-2xl md:border md:border-slate-100"
+          id="fakturo-ai-panel"
+          role="dialog"
+          aria-labelledby="faktik-name"
+          className={styles.panel}
+          onKeyDown={event => {
+            if (event.key === 'Escape') {
+              event.stopPropagation()
+              close()
+            }
+          }}
         >
-          {/* Header */}
-          <div className="flex items-center gap-3 px-4 py-3 shrink-0 rounded-t-2xl" style={{ background: theme ?? '#0c0c0e' }}>
-            <div className="h-8 w-8 bg-white/20 rounded-full flex items-center justify-center"><Bot className="h-4 w-4 text-white" /></div>
+          <div className={styles.header}>
+            <div className={styles.headerIcon}><AvatarIcon size={34} /></div>
             <div>
-              <p className="font-semibold text-white text-sm leading-tight">Fakturo AI</p>
-              <p className="text-xs text-white/70">Powered by AI</p>
+              <p id="faktik-name" className={styles.name}>Faktík</p>
+              <p className={styles.subtitle}>Tvůj parťák z Faktura</p>
             </div>
-            <button onClick={() => setOpen(false)} className="ml-auto text-white/70 hover:text-white">
-              <X className="h-5 w-5" />
+            <button type="button" onClick={close} aria-label="Zavřít Faktíka" className={styles.close}>
+              <X size={18} />
             </button>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-            {messages.map((msg, i) => (
-              <div key={i} className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                {msg.role === 'assistant' && (
-                  <div className="h-7 w-7 rounded-full flex items-center justify-center shrink-0 mt-0.5" style={{ background: (theme ?? '#0c0c0e') + '20' }}>
-                    <Bot className="h-3.5 w-3.5" style={{ color: theme ?? '#0c0c0e' }} />
-                  </div>
-                )}
-                <div
-                  className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words ${
-                    msg.role === 'user' ? 'text-white rounded-br-sm' : 'bg-gray-100 text-gray-800 rounded-bl-sm'
-                  }`}
-                  style={msg.role === 'user' ? { background: theme ?? '#0c0c0e' } : undefined}
-                >
-                  {msg.content || (loading && i === messages.length - 1 ? (
-                    <span className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+          <div className={styles.avatarStage}>
+            <div className={styles.panelAvatar}>
+              <FakturoAvatar animation={loading ? 'thinking' : 'idle'} />
+            </div>
+            <p className={styles.motto}>Méně papírování. Více času pro tebe.</p>
+          </div>
+
+          <div className={styles.messages} aria-live="polite" aria-busy={loading}>
+            {messages.map((message, index) => (
+              <div key={index} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
+                {message.role === 'assistant' && <div className={styles.messageIcon}><AvatarIcon size={26} /></div>}
+                <div className={`${styles.bubble} ${message.role === 'user' ? styles.userBubble : ''}`}>
+                  {message.content || (loading && index === messages.length - 1 ? (
+                    <span className="flex items-center gap-1" role="status" aria-label="Faktík přemýšlí">
+                      <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" />
                       <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                       <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                     </span>
@@ -158,46 +157,39 @@ export function BotcraftWidget({ botId }: Props) {
               </div>
             ))}
 
-            {/* Suggested questions — jen po welcome zprávě, před prvním user inputem */}
-            {messages.length === 1 && suggestedQuestions.length > 0 && !loading && (
-              <div className="flex flex-wrap gap-2 pl-9">
-                {suggestedQuestions.map((q, i) => (
-                  <button
-                    key={i}
-                    onClick={() => { setInput(q); setTimeout(() => inputRef.current?.focus(), 0) }}
-                    className="px-3 py-1.5 rounded-full text-xs border border-gray-200 bg-white text-gray-700 hover:border-gray-400 hover:text-gray-900 transition-colors text-left"
-                  >
-                    {q}
-                  </button>
+            {messages.length === 1 && !loading && (
+              <div className={styles.questions}>
+                {suggestedQuestions.map(question => (
+                  <button key={question} type="button" className={styles.question} onClick={() => {
+                    setInput(question)
+                    inputRef.current?.focus()
+                  }}>{question}</button>
                 ))}
               </div>
             )}
-
             <div ref={bottomRef} />
           </div>
 
-          {/* Input */}
-          <div className="px-3 py-3 border-t border-gray-100 shrink-0">
-            <div className="flex gap-2 items-center">
+          <div className={styles.composer}>
+            <div className={styles.inputRow}>
               <input
                 ref={inputRef}
                 type="text"
                 value={input}
-                onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && !e.shiftKey && send()}
-                placeholder="Napište zprávu..."
+                onChange={event => setInput(event.target.value)}
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) send()
+                }}
+                placeholder="Napiš mi…"
+                aria-label="Zpráva pro Faktíka"
                 disabled={loading}
-                className="flex-1 px-3.5 py-2.5 rounded-full border border-gray-200 text-sm bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-soft placeholder:text-gray-400 disabled:opacity-50"
+                className={styles.input}
               />
-              <button
-                onClick={send}
-                disabled={!input.trim() || loading}
-                className="h-9 w-9 rounded-full flex items-center justify-center transition disabled:opacity-40 shrink-0 text-white"
-                style={{ background: theme ?? '#0c0c0e' }}
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              <button type="button" onClick={send} aria-label="Odeslat zprávu" disabled={!input.trim() || loading} className={styles.send}>
+                {loading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
               </button>
             </div>
+            <a className={styles.credit} href="https://github.com/smontlouis/bible-strong-avatar-lab" target="_blank" rel="noreferrer">Avatar Lab · AGPL 3.0</a>
           </div>
         </div>
       )}

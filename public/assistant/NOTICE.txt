@@ -1,0 +1,21 @@
+Faktík avatar (Cloudee) — Bible Strong Avatar Lab
+Copyright: Stéphane Montlouis-Calixte and contributors
+License: GNU Affero General Public License v3.0 (AGPL-3.0-only)
+License text: /assistant/AGPL-3.0.txt
+
+Original project and corresponding source:
+https://github.com/smontlouis/bible-strong-avatar-lab
+Definition source revision: 79fe9ba06e4874b11394b8e8a3f2c493c9d197ba
+Definition exported from: src/features/studio/defaultStudioDocument.json
+Original character: Cloudee; original geometry, eyes, expressions and animations.
+Reference customization: name Faktík, body #171b1b, eyes #ffffff.
+
+Renderer: @bible-strong/avatar-web 0.1.0
+Core: @bible-strong/avatar-core 0.1.0
+Published packages, including their license notices:
+https://www.npmjs.com/package/@bible-strong/avatar-web/v/0.1.0
+https://www.npmjs.com/package/@bible-strong/avatar-core/v/0.1.0
+
+Fakturo integration: React lifecycle wrapper, chat-state animation selection,
+responsive placement and a static SVG fallback rendered from the same definition.
+The original avatar geometry and runtime have not been redrawn or modified.

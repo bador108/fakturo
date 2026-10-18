@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",
+    "@bible-strong/avatar-web": "0.1.0",
     "@clerk/nextjs": "^7.0.12",
     "@sparticuz/chromium": "^153.0.0",
     "@stripe/stripe-js": "^9.1.0",
