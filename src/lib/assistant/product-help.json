@@ -1,0 +1,543 @@
+{
+  "cs": {
+    "pricing": [
+      "cenik",
+      "ceny",
+      "cena",
+      "tarify",
+      "kolik stoji fakturo",
+      "jake jsou ceny",
+      "kolik se plati",
+      "kolik to stoji",
+      "kolik stoji"
+    ],
+    "annual": [
+      "rocne",
+      "a rocne",
+      "za rok",
+      "a za rok",
+      "rocni platba",
+      "rocni predplatne"
+    ],
+    "free": [
+      "zdarma",
+      "free",
+      "je to zdarma",
+      "co je zdarma",
+      "co je ve free",
+      "co je v tarifu zdarma"
+    ],
+    "overview": [
+      "co umis",
+      "co umi fakturo",
+      "funkce",
+      "napoveda",
+      "pomoc",
+      "s cim mi pomuzes"
+    ],
+    "guide": [
+      "jak vystavit fakturu",
+      "jak vystavim fakturu",
+      "jak vytvorit fakturu",
+      "jak vystavit fakturu online",
+      "jak na fakturu",
+      "generator",
+      "generator faktur",
+      "bez registrace",
+      "faktura bez registrace"
+    ],
+    "hello": [
+      "ahoj",
+      "dobry den",
+      "cau"
+    ],
+    "guideAnswer": "Jednu fakturu vytvoříš i bez registrace:\n1. V generátoru vyplň svoje údaje a odběratele. U české firmy můžeš údaje doplnit přes IČO.\n2. Přidej položky, ceny, splatnost a platební údaje. Zkontroluj DPH podle své situace.\n3. Stáhni PDF a pošli ho klientovi.\n\nChceš faktury ukládat a odesílat rovnou z Faktura? Založ si zdarma účet.",
+    "overviewAnswer": "Poradím ti s vystavením faktury, ceníkem a funkcemi Faktura. Co teď potřebuješ vyřešit?",
+    "annualNote": "Při roční platbě zaplatíš celý rok předem.",
+    "pricingIntro": "Vybrat si můžeš ze tří tarifů:",
+    "pricingLink": "Zobrazit celý ceník",
+    "featuresLink": "Prohlédnout funkce",
+    "generatorLink": "Otevřít generátor",
+    "registerLink": "Začít zdarma",
+    "matching": [
+      "párování plateb",
+      "jak spárovat platby",
+      "jak funguje párování plateb",
+      "výpis z banky"
+    ]
+  },
+  "en": {
+    "pricing": [
+      "pricing",
+      "prices",
+      "price",
+      "plans",
+      "how much does fakturo cost",
+      "how much is it",
+      "how much does it cost",
+      "how much"
+    ],
+    "annual": [
+      "yearly",
+      "annually",
+      "per year",
+      "and yearly",
+      "and annually",
+      "annual billing"
+    ],
+    "free": [
+      "free",
+      "is it free",
+      "what is included for free",
+      "free plan"
+    ],
+    "overview": [
+      "what can you do",
+      "what does fakturo do",
+      "features",
+      "help",
+      "what can you help with"
+    ],
+    "guide": [
+      "how do i create an invoice",
+      "how to create an invoice",
+      "how to make an invoice",
+      "invoice generator",
+      "generator",
+      "without registration",
+      "without signing up"
+    ],
+    "hello": [
+      "hello",
+      "hi",
+      "hey"
+    ],
+    "guideAnswer": "You can create a one-off invoice without signing up:\n1. Open the generator and enter your details and your customer’s details.\n2. Add the items, prices, due date and payment details. Check the tax settings for your situation.\n3. Download the PDF and send it to your customer.\n\nWant to save invoices and send them from Fakturo? Create a free account.",
+    "overviewAnswer": "I can help with creating an invoice, pricing and Fakturo features. What would you like to do?",
+    "annualNote": "Annual billing is paid for the whole year upfront.",
+    "pricingIntro": "You can choose from three plans:",
+    "pricingLink": "See full pricing",
+    "featuresLink": "Explore features",
+    "generatorLink": "Open generator",
+    "registerLink": "Start free",
+    "matching": [
+      "payment matching",
+      "how to match payments",
+      "bank statement"
+    ]
+  },
+  "de": {
+    "pricing": [
+      "preise",
+      "preis",
+      "preisliste",
+      "tarife",
+      "was kostet fakturo",
+      "wie viel kostet es",
+      "kosten"
+    ],
+    "annual": [
+      "jahrlich",
+      "jahrliche zahlung",
+      "pro jahr",
+      "und jahrlich"
+    ],
+    "free": [
+      "kostenlos",
+      "gratis",
+      "ist es kostenlos",
+      "kostenloser tarif"
+    ],
+    "overview": [
+      "was kannst du",
+      "was kann fakturo",
+      "funktionen",
+      "hilfe"
+    ],
+    "guide": [
+      "wie erstelle ich eine rechnung",
+      "rechnung erstellen",
+      "rechnungsgenerator",
+      "generator",
+      "ohne registrierung"
+    ],
+    "hello": [
+      "hallo",
+      "hi",
+      "guten tag"
+    ],
+    "guideAnswer": "Eine einzelne Rechnung erstellst du auch ohne Registrierung:\n1. Öffne den Generator und trage deine Daten und die Kundendaten ein.\n2. Ergänze Positionen, Preise, Fälligkeit und Zahlungsdaten. Prüfe die Steuereinstellungen für deinen Fall.\n3. Lade das PDF herunter und sende es deinem Kunden.\n\nMöchtest du Rechnungen speichern und direkt aus Fakturo versenden? Erstelle ein kostenloses Konto.",
+    "overviewAnswer": "Ich helfe dir bei Rechnungen, Preisen und den Funktionen von Fakturo. Was möchtest du erledigen?",
+    "annualNote": "Bei jährlicher Zahlung wird das ganze Jahr im Voraus bezahlt.",
+    "pricingIntro": "Du kannst zwischen drei Tarifen wählen:",
+    "pricingLink": "Alle Preise ansehen",
+    "featuresLink": "Funktionen ansehen",
+    "generatorLink": "Generator öffnen",
+    "registerLink": "Kostenlos starten",
+    "matching": [
+      "zahlungen zuordnen",
+      "zahlungsabgleich",
+      "kontoauszug"
+    ]
+  },
+  "fr": {
+    "pricing": [
+      "tarifs",
+      "prix",
+      "tarif",
+      "combien coute fakturo",
+      "combien ca coute"
+    ],
+    "annual": [
+      "annuellement",
+      "par an",
+      "et par an",
+      "paiement annuel"
+    ],
+    "free": [
+      "gratuit",
+      "est ce gratuit",
+      "offre gratuite"
+    ],
+    "overview": [
+      "que peux tu faire",
+      "que fait fakturo",
+      "fonctionnalites",
+      "aide"
+    ],
+    "guide": [
+      "comment creer une facture",
+      "creer une facture",
+      "generateur de factures",
+      "generateur",
+      "sans inscription"
+    ],
+    "hello": [
+      "bonjour",
+      "salut"
+    ],
+    "guideAnswer": "Tu peux créer une facture ponctuelle sans inscription :\n1. Ouvre le générateur et saisis tes coordonnées et celles de ton client.\n2. Ajoute les lignes, les prix, l’échéance et les coordonnées de paiement. Vérifie les taxes selon ta situation.\n3. Télécharge le PDF et envoie-le à ton client.\n\nTu veux enregistrer tes factures et les envoyer depuis Fakturo ? Crée un compte gratuit.",
+    "overviewAnswer": "Je peux t’aider à créer une facture et à comprendre les tarifs et les fonctions de Fakturo. Que souhaites-tu faire ?",
+    "annualNote": "La facturation annuelle se règle pour toute l’année à l’avance.",
+    "pricingIntro": "Tu peux choisir parmi trois offres :",
+    "pricingLink": "Voir tous les tarifs",
+    "featuresLink": "Voir les fonctions",
+    "generatorLink": "Ouvrir le générateur",
+    "registerLink": "Commencer gratuitement",
+    "matching": [
+      "rapprochement des paiements",
+      "releve bancaire"
+    ]
+  },
+  "es": {
+    "pricing": [
+      "precios",
+      "precio",
+      "tarifas",
+      "planes",
+      "cuanto cuesta fakturo",
+      "cuanto cuesta"
+    ],
+    "annual": [
+      "anualmente",
+      "al ano",
+      "y al ano",
+      "pago anual"
+    ],
+    "free": [
+      "gratis",
+      "gratuito",
+      "es gratis",
+      "plan gratuito"
+    ],
+    "overview": [
+      "que puedes hacer",
+      "que hace fakturo",
+      "funciones",
+      "ayuda"
+    ],
+    "guide": [
+      "como creo una factura",
+      "como crear una factura",
+      "crear factura",
+      "generador de facturas",
+      "generador",
+      "sin registro"
+    ],
+    "hello": [
+      "hola",
+      "buenos dias"
+    ],
+    "guideAnswer": "Puedes crear una factura puntual sin registrarte:\n1. Abre el generador e introduce tus datos y los de tu cliente.\n2. Añade los conceptos, precios, vencimiento y datos de pago. Revisa los impuestos según tu situación.\n3. Descarga el PDF y envíaselo al cliente.\n\n¿Quieres guardar facturas y enviarlas desde Fakturo? Crea una cuenta gratuita.",
+    "overviewAnswer": "Puedo ayudarte a crear una factura y entender los precios y las funciones de Fakturo. ¿Qué necesitas hacer?",
+    "annualNote": "El pago anual se abona por todo el año por adelantado.",
+    "pricingIntro": "Puedes elegir entre tres planes:",
+    "pricingLink": "Ver todos los precios",
+    "featuresLink": "Ver funciones",
+    "generatorLink": "Abrir generador",
+    "registerLink": "Empezar gratis",
+    "matching": [
+      "conciliacion de pagos",
+      "extracto bancario"
+    ]
+  },
+  "it": {
+    "pricing": [
+      "prezzi",
+      "prezzo",
+      "tariffe",
+      "piani",
+      "quanto costa fakturo",
+      "quanto costa"
+    ],
+    "annual": [
+      "annualmente",
+      "all anno",
+      "e all anno",
+      "pagamento annuale"
+    ],
+    "free": [
+      "gratis",
+      "gratuito",
+      "e gratis",
+      "piano gratuito"
+    ],
+    "overview": [
+      "cosa puoi fare",
+      "cosa fa fakturo",
+      "funzioni",
+      "aiuto"
+    ],
+    "guide": [
+      "come creo una fattura",
+      "come creare una fattura",
+      "creare fattura",
+      "generatore di fatture",
+      "generatore",
+      "senza registrazione"
+    ],
+    "hello": [
+      "ciao",
+      "buongiorno"
+    ],
+    "guideAnswer": "Puoi creare una fattura occasionale senza registrarti:\n1. Apri il generatore e inserisci i tuoi dati e quelli del cliente.\n2. Aggiungi voci, prezzi, scadenza e dati di pagamento. Controlla le imposte in base alla tua situazione.\n3. Scarica il PDF e invialo al cliente.\n\nVuoi salvare le fatture e inviarle da Fakturo? Crea un account gratuito.",
+    "overviewAnswer": "Ti aiuto a creare fatture e a capire prezzi e funzioni di Fakturo. Di cosa hai bisogno?",
+    "annualNote": "Il pagamento annuale copre tutto l’anno in anticipo.",
+    "pricingIntro": "Puoi scegliere tra tre piani:",
+    "pricingLink": "Vedi tutti i prezzi",
+    "featuresLink": "Esplora le funzioni",
+    "generatorLink": "Apri il generatore",
+    "registerLink": "Inizia gratis",
+    "matching": [
+      "riconciliazione pagamenti",
+      "estratto conto"
+    ]
+  },
+  "pl": {
+    "pricing": [
+      "cennik",
+      "ceny",
+      "cena",
+      "plany",
+      "ile kosztuje fakturo",
+      "ile to kosztuje"
+    ],
+    "annual": [
+      "rocznie",
+      "za rok",
+      "a rocznie",
+      "platnosc roczna"
+    ],
+    "free": [
+      "za darmo",
+      "darmowy",
+      "czy to darmowe",
+      "darmowy plan"
+    ],
+    "overview": [
+      "co potrafisz",
+      "co potrafi fakturo",
+      "funkcje",
+      "pomoc"
+    ],
+    "guide": [
+      "jak wystawic fakture",
+      "jak utworzyc fakture",
+      "generator faktur",
+      "generator",
+      "bez rejestracji"
+    ],
+    "hello": [
+      "czesc",
+      "dzien dobry",
+      "hej"
+    ],
+    "guideAnswer": "Jednorazową fakturę utworzysz bez rejestracji:\n1. Otwórz generator i wpisz swoje dane oraz dane klienta.\n2. Dodaj pozycje, ceny, termin i dane płatności. Sprawdź podatki odpowiednio do swojej sytuacji.\n3. Pobierz PDF i wyślij go klientowi.\n\nChcesz zapisywać faktury i wysyłać je z Fakturo? Załóż darmowe konto.",
+    "overviewAnswer": "Pomogę ci wystawić fakturę i poznać ceny oraz funkcje Fakturo. Co chcesz zrobić?",
+    "annualNote": "Opłatę roczną płacisz za cały rok z góry.",
+    "pricingIntro": "Do wyboru masz trzy plany:",
+    "pricingLink": "Zobacz cały cennik",
+    "featuresLink": "Zobacz funkcje",
+    "generatorLink": "Otwórz generator",
+    "registerLink": "Zacznij za darmo",
+    "matching": [
+      "dopasowanie platnosci",
+      "wyciag bankowy"
+    ]
+  },
+  "nl": {
+    "pricing": [
+      "prijzen",
+      "prijs",
+      "prijslijst",
+      "abonnementen",
+      "wat kost fakturo",
+      "hoeveel kost het"
+    ],
+    "annual": [
+      "jaarlijks",
+      "per jaar",
+      "en jaarlijks",
+      "jaarlijkse betaling"
+    ],
+    "free": [
+      "gratis",
+      "is het gratis",
+      "gratis abonnement"
+    ],
+    "overview": [
+      "wat kun je",
+      "wat doet fakturo",
+      "functies",
+      "hulp"
+    ],
+    "guide": [
+      "hoe maak ik een factuur",
+      "factuur maken",
+      "factuurgenerator",
+      "generator",
+      "zonder registratie"
+    ],
+    "hello": [
+      "hallo",
+      "hoi"
+    ],
+    "guideAnswer": "Een losse factuur maak je zonder registratie:\n1. Open de generator en vul jouw gegevens en die van je klant in.\n2. Voeg regels, prijzen, vervaldatum en betaalgegevens toe. Controleer de belastinginstellingen voor jouw situatie.\n3. Download de PDF en stuur die naar je klant.\n\nWil je facturen bewaren en vanuit Fakturo versturen? Maak een gratis account.",
+    "overviewAnswer": "Ik help je met facturen maken, prijzen en de functies van Fakturo. Wat wil je doen?",
+    "annualNote": "Bij jaarlijkse betaling betaal je het hele jaar vooruit.",
+    "pricingIntro": "Je kunt kiezen uit drie abonnementen:",
+    "pricingLink": "Bekijk alle prijzen",
+    "featuresLink": "Bekijk functies",
+    "generatorLink": "Open generator",
+    "registerLink": "Begin gratis",
+    "matching": [
+      "betalingen koppelen",
+      "bankafschrift"
+    ]
+  },
+  "pt": {
+    "pricing": [
+      "precos",
+      "preco",
+      "precario",
+      "planos",
+      "quanto custa o fakturo",
+      "quanto custa"
+    ],
+    "annual": [
+      "anualmente",
+      "por ano",
+      "e por ano",
+      "pagamento anual"
+    ],
+    "free": [
+      "gratis",
+      "gratuito",
+      "e gratis",
+      "plano gratuito"
+    ],
+    "overview": [
+      "o que podes fazer",
+      "o que faz o fakturo",
+      "funcionalidades",
+      "ajuda"
+    ],
+    "guide": [
+      "como criar uma fatura",
+      "criar fatura",
+      "gerador de faturas",
+      "gerador",
+      "sem registo"
+    ],
+    "hello": [
+      "ola",
+      "bom dia"
+    ],
+    "guideAnswer": "Podes criar uma fatura pontual sem registo:\n1. Abre o gerador e preenche os teus dados e os do cliente.\n2. Adiciona os itens, preços, vencimento e dados de pagamento. Confere os impostos de acordo com a tua situação.\n3. Descarrega o PDF e envia-o ao cliente.\n\nQueres guardar faturas e enviá-las pelo Fakturo? Cria uma conta gratuita.",
+    "overviewAnswer": "Posso ajudar com a criação de faturas, preços e funções do Fakturo. O que precisas de fazer?",
+    "annualNote": "O pagamento anual é feito para o ano inteiro, antecipadamente.",
+    "pricingIntro": "Podes escolher entre três planos:",
+    "pricingLink": "Ver todos os preços",
+    "featuresLink": "Ver funções",
+    "generatorLink": "Abrir gerador",
+    "registerLink": "Começar grátis",
+    "matching": [
+      "conciliacao de pagamentos",
+      "extrato bancario"
+    ]
+  },
+  "sk": {
+    "pricing": [
+      "cennik",
+      "ceny",
+      "cena",
+      "tarify",
+      "kolko stoji fakturo",
+      "kolko to stoji"
+    ],
+    "annual": [
+      "rocne",
+      "za rok",
+      "a rocne",
+      "rocna platba"
+    ],
+    "free": [
+      "zadarmo",
+      "zdarma",
+      "je to zadarmo",
+      "bezplatny plan"
+    ],
+    "overview": [
+      "co vies",
+      "co dokazes",
+      "co vie fakturo",
+      "funkcie",
+      "pomoc"
+    ],
+    "guide": [
+      "ako vystavit fakturu",
+      "ako vytvorit fakturu",
+      "generator faktur",
+      "generator",
+      "bez registracie"
+    ],
+    "hello": [
+      "ahoj",
+      "dobry den",
+      "cau"
+    ],
+    "guideAnswer": "Jednorazovú faktúru vytvoríš aj bez registrácie:\n1. Otvor generátor a vyplň svoje údaje a odberateľa.\n2. Pridaj položky, ceny, splatnosť a platobné údaje. Skontroluj DPH podľa svojej situácie.\n3. Stiahni PDF a pošli ho klientovi.\n\nChceš faktúry ukladať a posielať priamo z Faktura? Založ si účet zadarmo.",
+    "overviewAnswer": "Poradím ti s vystavením faktúry, cenníkom a funkciami Faktura. Čo potrebuješ vyriešiť?",
+    "annualNote": "Pri ročnej platbe zaplatíš celý rok vopred.",
+    "pricingIntro": "Vybrať si môžeš z troch plánov:",
+    "pricingLink": "Zobraziť celý cenník",
+    "featuresLink": "Pozrieť funkcie",
+    "generatorLink": "Otvoriť generátor",
+    "registerLink": "Začať zadarmo",
+    "matching": [
+      "parovanie platieb",
+      "ako sparovat platby",
+      "vypis z banky"
+    ]
+  }
+}

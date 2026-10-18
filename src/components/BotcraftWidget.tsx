@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import { X, Send, Loader2 } from 'lucide-react'
-import { FakturoAvatar } from '@/components/assistant/FakturoAvatar'
 import styles from './BotcraftWidget.module.css'
 import { assistantCopy } from '@/lib/assistant/copy'
 import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
@@ -14,6 +13,7 @@ interface Message {
   content: string
   draft?: InvoiceDraft
   citations?: Citation[]
+  actions?: Citation[]
 }
 
 interface Props {
@@ -23,28 +23,30 @@ interface Props {
 }
 
 function AvatarIcon({ size }: { size: number }) {
-  return <Image src="/assistant/faktik.svg" alt="" width={size} height={size} />
+  return <Image src="/assistant/fakturo-mark.png" alt="" width={size} height={size} />
 }
 
 export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const copy = assistantCopy(locale)
   const [open, setOpen] = useState(false)
-  const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question])
+  const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question, copy.pricingQuestion, copy.helpQuestion])
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: copy.welcome }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const lastReplyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const launcherRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    setSuggestedQuestions([copy.question])
+    setSuggestedQuestions([copy.question, copy.pricingQuestion, copy.helpQuestion])
     setMessages([{ role: 'assistant', content: copy.welcome }])
-  }, [copy.question, copy.welcome])
+  }, [copy.question, copy.welcome, copy.pricingQuestion, copy.helpQuestion])
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages])
+    if (!loading && messages.at(-1)?.role === 'assistant' && messages.at(-1)?.content) lastReplyRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
+    else bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, loading])
 
   useEffect(() => {
     if (open && !loading) inputRef.current?.focus()
@@ -70,7 +72,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
       })
       const result = await response.json()
       if (!response.ok) {
-        const message = result.code === 'NOT_READY' ? copy.notReady : result.code === 'RATE_LIMIT' ? copy.rateLimit : result.code === 'SEARCH_UNAVAILABLE' ? copy.searchUnavailable : copy.error
+        const message = ['NOT_READY','MODEL_NOT_CONFIGURED','MIGRATION_REQUIRED','QUOTA_UNAVAILABLE'].includes(result.code) ? copy.unavailable : result.code === 'RATE_LIMIT' ? copy.rateLimit : result.code === 'SEARCH_UNAVAILABLE' ? copy.searchUnavailable : copy.error
         setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message }])
         return
       }
@@ -79,7 +81,10 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
         try { return typeof item.title === 'string' && new URL(item.url).protocol === 'https:' } catch { return false }
       }).slice(0,6) : []
       const draft = parseInvoiceDraft(result.draft) ?? undefined
-      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, draft }])
+      const actions: Citation[] = Array.isArray(result.actions) ? result.actions.filter((item: Citation) => {
+        try { const url = new URL(item.url); return typeof item.title === 'string' && url.origin === 'https://fakturo.online' && !url.username && !url.password } catch { return false }
+      }).slice(0,3) : []
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, actions, draft }])
     } catch {
       setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error }])
     } finally {
@@ -110,7 +115,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
         aria-controls="fakturo-ai-panel"
         className={styles.launcher}
       >
-        {open ? <X size={26} /> : <AvatarIcon size={48} />}
+        {open ? <X size={22} /> : <AvatarIcon size={30} />}
       </button>
 
       {open && (
@@ -127,7 +132,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
           }}
         >
           <div className={styles.header}>
-            <div className={styles.headerIcon}><AvatarIcon size={34} /></div>
+            <div className={styles.headerIcon}><AvatarIcon size={23} /></div>
             <div>
               <p id="faktik-name" className={styles.name}>Faktík</p>
               <p className={styles.subtitle}>{copy.subtitle}</p>
@@ -137,17 +142,10 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
             </button>
           </div>
 
-          <div className={styles.avatarStage}>
-            <div className={styles.panelAvatar}>
-              <FakturoAvatar animation={loading ? 'thinking' : 'idle'} />
-            </div>
-            <p className={styles.motto}>{copy.motto}</p>
-          </div>
-
           <div className={styles.messages} aria-live="polite" aria-busy={loading}>
             {messages.map((message, index) => (
-              <div key={index} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
-                {message.role === 'assistant' && <div className={styles.messageIcon}><AvatarIcon size={26} /></div>}
+              <div key={index} ref={index === messages.length-1 ? lastReplyRef : undefined} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
+                {message.role === 'assistant' && <div className={styles.messageIcon}><AvatarIcon size={16} /></div>}
                 <div className={styles.reply}><div className={`${styles.bubble} ${message.role === 'user' ? styles.userBubble : ''}`}>
                   {message.content || (loading && index === messages.length - 1 ? (
                     <span className="flex items-center gap-1" role="status" aria-label={copy.thinking}>
@@ -157,8 +155,11 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                     </span>
                   ) : '')}
                 </div>
+                {!!message.actions?.length && <div className={styles.actions}>
+                  {message.actions.map(action => <a className={styles.question} key={action.url} href={action.url}>{action.title}</a>)}
+                </div>}
                 {!!message.citations?.length && <div className={styles.citations} aria-label={copy.sources}>
-                  {message.citations.map(citation => <a key={citation.url} href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a>)}
+                  {message.citations.filter(c => !message.actions?.some(a => a.url === c.url)).map(citation => <a key={citation.url} href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a>)}
                 </div>}
                 {message.draft && <div className={styles.draftCard}>
                   <strong>{copy.draftTitle}</strong><div>{message.draft.client_name}</div>
@@ -203,7 +204,6 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
               </button>
             </div>
-            <a className={styles.credit} href="https://github.com/smontlouis/bible-strong-avatar-lab" target="_blank" rel="noreferrer">Avatar Lab · AGPL 3.0</a>
           </div>
         </div>
       )}

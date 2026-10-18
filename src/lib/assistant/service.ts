@@ -22,9 +22,9 @@ export interface AssistantDependencies {
 }
 export async function answerAssistant(input: ReturnType<typeof parseAssistantRequest>, deps:AssistantDependencies):Promise<AssistantReply> {
  const question=input.messages.at(-1)!.content
- const direct=directKnowledgeAnswer(question,input.locale)
+ const direct=directKnowledgeAnswer(question,input.locale,input.messages)
  if(direct)return direct
- if(!deps.config)throw new AssistantError('NOT_READY',503)
+ if(!deps.config)throw new AssistantError('MODEL_NOT_CONFIGURED',503)
  if(!await deps.consumeQuota())throw new AssistantError('RATE_LIMIT',429)
  const retrieved=retrieveKnowledge(question,input.locale)
  const context={knowledge:retrieved,pricing:pricingKnowledge}

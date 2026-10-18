@@ -1,35 +1,18 @@
-# Faktík — widget podle dodané předlohy
+# Faktík — kompaktní podpora
 
-Faktík používá původní geometrii modelu **Cloudee** z
-[Bible Strong Avatar Lab](https://github.com/smontlouis/bible-strong-avatar-lab),
-revize `79fe9ba06e4874b11394b8e8a3f2c493c9d197ba`.
-Název, černá barva těla `#171b1b` a bílé oči odpovídají obrázku dodanému uživatelem.
-Nejde o nově překreslený tvar ani o převzetí nedostupného kódu z jiného účtu.
+Aktuální chat používá symbol Faktura z `public/icon.png`, servírovaný jako
+`public/assistant/fakturo-mark.png`. Samostatná cesta předchází existující kolizi
+`/icon.png` mezi public assetem a Next metadata route. Plovoucí tlačítko, hlavička
+i značky zpráv používají stejný symbol.
 
-## Rozhraní
+Panel má maximálně 344 × 480 px, spouštěcí tlačítko 56 px (na mobilu 52 px).
+Respektuje rozměry displeje a bezpečné okraje. Velká sekce s maskotem byla
+odstraněná na žádost uživatele. Historické zdroje maskota Cloudee, atribuce a
+licence zůstávají v repozitáři; aktivní widget už avatarový renderer neimportuje.
 
-- Světlá hlavička „Faktík / Tvůj parťák z Faktura“.
-- Avatar je uvnitř panelu na jemném žlutozeleném pozadí.
-- Motto „Méně papírování. Více času pro tebe.“
-- Mintová uvítací zpráva a tlačítko „Jak vystavit fakturu?“.
-- Pole „Napiš mi…“, odeslání a odkaz „Avatar Lab · AGPL 3.0“.
-- Desktop: šířka 384 px, výška 640 px, 20 px od pravého okraje a 116 px zdola.
-- Na menších obrazovkách se panel zmenšuje podle dostupné výšky a šířky.
-
-## Implementace
-
-`src/components/assistant/faktik.avatar.json` zachovává původní tělo Cloudee,
-oči, výrazy a animace. `FakturoAvatar.tsx` na klientovi načítá
-`@bible-strong/avatar-web@0.1.0`, který funguje se stávajícím Reactem 18.
-Při čekání na odpověď používá `thinking`, jinak `idle`.
-Statické ikony a počáteční obrázek používají `public/assistant/faktik.svg`,
-vykreslený ze stejné definice. Živý controller se při zavření zničí.
-Renderer respektuje omezený pohyb v nastavení systému.
-
-Faktík komunikuje se stejnou doménou přes `POST /api/assistant/chat`.
-Botcraft se už nepoužívá. Widget se zobrazuje ve všech deseti jazycích, na veřejném
-webu i v aplikaci. Přihlášení, sdílené faktury a účetní odkazy widget nezobrazují.
-V aplikaci je tlačítko posunuté nad existující kontakt podpory.
+Ovládání zachovává Escape, návrat zaměření, čekání na odpověď a omezený pohyb.
+Po přijetí celé odpovědi se ukáže její začátek. Odkazy na ceník, registraci a
+generátor jsou samostatné prokliknutelné akce.
 
 ## Znalosti a modely
 
@@ -42,7 +25,7 @@ podklady o produktu, nikoliv skutečná zákaznická data. Soubor zůstává na 
 - Ruční doplnění: `{"locale":"cs","title":"Název","text":"Ověřený obsah","url":"https://fakturo.online/funkce"}`.
 - Stejný záznam přidej v dalších jazycích pod jejich `locale`. Chybějící `locale`
   je společný podklad; model odpoví jazykem aktuálního webu.
-- Přesné FAQ a doporučený základní návod se vyřizují bez placeného API.
+- Základní návody, ceník, roční ceny, jednotlivé tarify, párování plateb a běžné FAQ se vyřizují bez placeného API. Ceny čtou přímo aktuální `src/lib/pricing.ts`; podklady v `src/lib/assistant/product-help.json` obsahují lokalizované návody a formulace dotazů. Návod není závislý na pořadí FAQ.
 - Volný dotaz používá model a až pět vybraných pasáží + skutečný ceník. Do znalostního
   souboru nepatří klíče ani údaje konkrétních zákazníků.
 
@@ -108,7 +91,7 @@ pole. Rozpoznání nic neukládá; výdaj se uloží až původním tlačítkem.
 3. Pro webové hledání volitelně přidej Gemini konfiguraci výše.
 4. Znovu nasaď projekt. Cloudové proměnné Codexu nejsou proměnné Vercelu.
 5. Ověř skutečný dotaz a vzorovou účtenku, včetně nepřihlášené relace a jiného účtu.
-   Bez kvóty/klíče rozšířené API skončí řízenou chybou; základní FAQ fungují dál.
+   Bez klíče API vrací `MODEL_NOT_CONFIGURED`, při chybějící RPC funkci `MIGRATION_REQUIRED`, při jiné chybě kvóty `QUOTA_UNAVAILABLE`. Rozlišení neodhaluje hodnoty klíčů. Základní znalosti fungují dál. Uživateli se nezobrazuje stará hláška o připravované rozšířené pomoci.
 
 Klíče patří jen do bezpečného nastavení. Klíč sdílený v konverzaci nahraď.
 NVIDIA transport má pevný HTTPS host, časový limit a omezený výstup; skrytý
@@ -116,7 +99,7 @@ reasoning se nikde nezobrazuje. Odpovědi API mají `Cache-Control: no-store`.
 
 ## Ověření
 
-`npm run test:assistant`: 15 testů přímých znalostí, izolace účtů, serverových
+`npm run test:assistant`: 18 testů přímých znalostí, izolace účtů, serverových
 klíčů, validace návrhů a vision, kvót, podloženého hledání a limitů těla požadavků.
 Modely/databáze jsou v této sadě simulované. TypeScript: `npx tsc --noEmit`;
 lint: `npm run lint`. Prohlížečové kontroly zahrnují desktop, mobil, nízký displej,

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { AssistantError } from './gemini'
 import type { ModelAction } from './types'
 export async function consumeQuota(identity: string, getDb = async () => (await import('@/lib/supabase')).createServiceClient()): Promise<boolean> {
+  try {
   const db = await getDb()
   const dayLimit = Number(process.env.FAKTIK_DAILY_LIMIT ?? 200)
   const { data, error } = await db.rpc('consume_faktik_quota', {
@@ -10,8 +11,13 @@ export async function consumeQuota(identity: string, getDb = async () => (await 
     p_day_limit: Number.isInteger(dayLimit) && dayLimit >= 1 && dayLimit <= 10000 ? dayLimit : 200,
   })
   // Missing migration/database access must never make a paid public API unlimited.
-  if (error || typeof data !== 'boolean') throw new AssistantError('NOT_READY', 503)
+  if (error?.code === 'PGRST202' || error?.code === '42883') throw new AssistantError('MIGRATION_REQUIRED', 503)
+  if (error || typeof data !== 'boolean') throw new AssistantError('QUOTA_UNAVAILABLE', 503)
   return data
+  } catch (error) {
+    if (error instanceof AssistantError) throw error
+    throw new AssistantError('QUOTA_UNAVAILABLE', 503)
+  }
 }
 export async function lookupCompany(ico: string): Promise<unknown> {
   if (!/^\d{6,8}$/.test(ico)) throw new AssistantError('INVALID_REQUEST', 400)

@@ -2,7 +2,7 @@ import { parseInvoiceDraft } from './draft'
 import { safeCitation } from './knowledge'
 import type { AssistantLocale, AssistantMessage, Citation, ModelAction } from './types'
 export class AssistantError extends Error {
-  constructor(public code: 'NOT_READY' | 'RATE_LIMIT' | 'PROVIDER_ERROR' | 'INVALID_REQUEST' | 'SEARCH_UNAVAILABLE', public status: number) { super(code) }
+  constructor(public code: 'NOT_READY' | 'MODEL_NOT_CONFIGURED' | 'MIGRATION_REQUIRED' | 'QUOTA_UNAVAILABLE' | 'RATE_LIMIT' | 'PROVIDER_ERROR' | 'INVALID_REQUEST' | 'SEARCH_UNAVAILABLE', public status: number) { super(code) }
 }
 export interface GeminiConfig { apiKey: string; model: string; fetcher?: typeof fetch }
 const draftSchema = { type:'OBJECT', properties:{ client_name:{type:'STRING'},client_ico:{type:'STRING'},client_dic:{type:'STRING'},client_address:{type:'STRING'},client_city:{type:'STRING'},client_zip:{type:'STRING'},client_email:{type:'STRING'},currency:{type:'STRING',enum:['CZK','EUR','USD','GBP','PLN']},vat_payer:{type:'BOOLEAN',nullable:true},items:{type:'ARRAY',maxItems:20,items:{type:'OBJECT',properties:{description:{type:'STRING'},quantity:{type:'NUMBER'},unit:{type:'STRING'},unit_price:{type:'NUMBER'},vat_rate:{type:'NUMBER',nullable:true}},required:['description','quantity','unit_price']}}},required:['client_name','currency','items'] }

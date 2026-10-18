@@ -19,6 +19,7 @@ export interface AssistantReply {
   answer: string
   source: 'knowledge' | 'gemini' | 'nvidia'
   citations: Citation[]
+  actions?: Citation[]
   draft?: InvoiceDraft
 }
 export type ModelAction = {

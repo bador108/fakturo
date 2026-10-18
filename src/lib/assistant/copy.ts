@@ -23,7 +23,20 @@ const searchMessages: Record<AssistantLocale, string> = {
  pt: 'A pesquisa na internet ainda não está ligada. Não consigo verificar informações atuais. Posso ajudar com o Fakturo e os rascunhos de fatura.',
  sk: 'Vyhľadávanie na internete teraz nie je pripojené. Aktuálne informácie ti preto nemôžem overiť. S Fakturom a návrhom faktúry ti pomôžem ďalej.',
 }
+const extra: Record<AssistantLocale, [string,string,string]> = {
+ cs: ['Ceník','Co umíš?','S tímhle dotazem ti teď nedokážu spolehlivě pomoct. Můžu ti ale ukázat ceník nebo postup vystavení faktury.'],
+ en: ['Pricing','What can you do?','I cannot reliably help with that request right now. I can still show you pricing or guide you through creating an invoice.'],
+ de: ['Preise','Was kannst du?','Bei dieser Anfrage kann ich gerade nicht zuverlässig helfen. Ich kann dir aber die Preise oder die Schritte zur Rechnung zeigen.'],
+ fr: ['Tarifs','Que peux-tu faire ?','Je ne peux pas répondre de façon fiable à cette demande pour le moment. Je peux te montrer les tarifs ou les étapes pour créer une facture.'],
+ es: ['Precios','¿Qué puedes hacer?','Ahora no puedo ayudarte de forma fiable con esa consulta. Puedo mostrarte los precios o cómo crear una factura.'],
+ it: ['Prezzi','Cosa puoi fare?','Al momento non posso aiutarti in modo affidabile con questa richiesta. Posso mostrarti i prezzi o come creare una fattura.'],
+ pl: ['Cennik','Co potrafisz?','Teraz nie mogę rzetelnie pomóc w tej sprawie. Mogę pokazać cennik lub sposób wystawienia faktury.'],
+ nl: ['Prijzen','Wat kun je?','Ik kan nu niet betrouwbaar helpen met die vraag. Ik kan wel de prijzen of de stappen voor een factuur laten zien.'],
+ pt: ['Preços','O que podes fazer?','Neste momento não consigo ajudar de forma fiável com esse pedido. Posso mostrar os preços ou os passos para criar uma fatura.'],
+ sk: ['Cenník','Čo vieš?','S touto otázkou ti teraz nedokážem spoľahlivo pomôcť. Môžem ti však ukázať cenník alebo postup vystavenia faktúry.'],
+}
 export function assistantCopy(locale: AssistantLocale) {
  const [subtitle,motto,welcome,question,placeholder,open,close,input,send,thinking,notReady,error,rateLimit,draftTitle,review,reviewNote,sources,signIn,draftApplied,draftError] = rows[locale]
- return { subtitle,motto,welcome,question,placeholder,open,close,input,send,thinking,notReady,error,rateLimit,draftTitle,review,reviewNote,sources,signIn,draftApplied,draftError,searchUnavailable:searchMessages[locale] }
+ const [pricingQuestion,helpQuestion,unavailable] = extra[locale]
+ return { subtitle,motto,welcome,question,placeholder,open,close,input,send,thinking,notReady,error,rateLimit,draftTitle,review,reviewNote,sources,signIn,draftApplied,draftError,searchUnavailable:searchMessages[locale],pricingQuestion,helpQuestion,unavailable }
 }

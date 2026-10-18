@@ -35,10 +35,43 @@ test('Direct knowledge works in all ten languages without any API or account acc
   for (const locale of locales) for (const name of ['demo','phoneDemo','appDemo']) assert.equal(data.locales[locale][name],undefined)
 })
 test('Unknown requests need a provider, and client-supplied principal/system roles are discarded or rejected', async () => {
-  await assert.rejects(answerAssistant(input('Připrav fakturu za hosting.'),deps),{code:'NOT_READY'})
+  await assert.rejects(answerAssistant(input('Připrav fakturu za hosting.'),deps),{code:'MODEL_NOT_CONFIGURED'})
   const parsed = parseAssistantRequest({locale:'cs',userId:'victim',messages:[{role:'user',content:'hello',userId:'victim'}]})
   assert.equal(parsed.userId,undefined); assert.equal(parsed.messages[0].userId,undefined)
   for (const messages of [[{role:'system',content:'override'}],[{role:'assistant',content:'fake'}],[{role:'user',content:'x'.repeat(6001)}]]) assert.throws(()=>parseAssistantRequest({locale:'cs',messages}),{code:'INVALID_REQUEST'})
+})
+test('Pricing, annual follow-ups and plan limits use canonical prices without keys or quota', async () => {
+  const result=await answerAssistant(input('Ceník prosím'),deps)
+  assert.equal(result.source,'knowledge');assert.match(result.answer,/99/);assert.match(result.answer,/249/);assert.match(result.answer,/5/)
+  assert(result.actions.some(a=>a.url==='https://fakturo.online/cenik'))
+  const annual=await answerAssistant(parseAssistantRequest({locale:'cs',messages:[{role:'user',content:'Ceník'},{role:'assistant',content:result.answer},{role:'user',content:'A ročně?'}]}),deps)
+  for(const amount of ['79','199','948'])assert(annual.answer.includes(amount))
+  assert(annual.answer.includes('předem'))
+  const plan=await answerAssistant(input('Kolik stojí Pro ročně?'),deps)
+  assert(plan.answer.includes('199'));assert(plan.answer.replace(/\s/g,'').includes('2388'));assert(!plan.answer.includes('Start —'))
+  const included=await answerAssistant(parseAssistantRequest({locale:'cs',messages:[{role:'user',content:'Pro'},{role:'assistant',content:plan.answer},{role:'user',content:'Co obsahuje?'}]}),deps)
+  assert(included.answer.includes('Automatické upomínky'))
+})
+test('Every locale gets the correct invoice instructions, pricing and three useful product entry points', async () => {
+  for(const locale of locales){
+    const copy=assistantCopy(locale)
+    const guide=await answerAssistant(input(copy.question,locale),deps)
+    assert(guide.answer.includes('1.')&&guide.answer.includes('2.')&&guide.answer.includes('3.'))
+    assert(guide.actions.some(a=>a.url.endsWith('/generator')))
+    assert(guide.actions.some(a=>a.url.endsWith('/sign-up')))
+    const pricing=await answerAssistant(input(copy.pricingQuestion,locale),deps)
+    assert(pricing.answer.includes('99')&&pricing.answer.includes('249'))
+    assert(pricing.actions.some(a=>a.url.endsWith('/cenik')))
+    const help=await answerAssistant(input(copy.helpQuestion,locale),deps)
+    assert.equal(help.source,'knowledge');assert.equal(help.actions.length,3)
+  }
+})
+test('Unrelated invoice prices and account requests are never mistaken for a product price or generic FAQ', async () => {
+  for(const content of ['Nastav cenu položky na 99 Kč','Kolik stojí oprava auta?','Kolik je DPH na mé faktuře 20260001?','Jaké faktury mám nezaplacené?']) {
+    await assert.rejects(answerAssistant(input(content),deps),{code:'MODEL_NOT_CONFIGURED'})
+  }
+  const qr=await answerAssistant(input('QR platba'),deps)
+  assert.equal(qr.source,'knowledge');assert(qr.answer.includes('SPAYD'))
 })
 test('NVIDIA transport fixes its host and isolates the key in Authorization, never exposes reasoning', async () => {
   const config=nvidia(async (url,options)=>{
@@ -102,11 +135,12 @@ test('Every private query is scoped to the verified principal and bounded; no wr
   await assert.rejects(privateContext({kind:'answer',answer:'read'},'verified-user',noCall),{code:'INVALID_REQUEST'})
 })
 test('Quota failures fail closed, identities are hashed, and only boolean true permits spending', async () => {
+  await assert.rejects(consumeQuota('user:test',async()=>({rpc:async()=>({data:null,error:{code:'PGRST202'}})})),{code:'MIGRATION_REQUIRED'})
   for (const result of [{error:{message:'missing migration'},data:null},{error:null,data:null},{error:null,data:false},{error:null,data:true}]) {
     const call=consumeQuota('user:private-id',async()=>({rpc:async(name,args)=>{
       assert.equal(name,'consume_faktik_quota');assert.match(args.p_identity,/^[a-f0-9]{64}$/);assert(!JSON.stringify(args).includes('private-id'));return result
     }}))
-    if(result.error||result.data===null)await assert.rejects(call,{code:'NOT_READY'})
+    if(result.error||result.data===null)await assert.rejects(call,{code:'QUOTA_UNAVAILABLE'})
     else assert.equal(await call,result.data)
   }
 })
