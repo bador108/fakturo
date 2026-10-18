@@ -29,6 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json(reply,{headers:{'Cache-Control':'no-store'}})
   } catch(error) {
     const known=error instanceof AssistantError
+    if (!known || error.status >= 500) console.error('Faktík chat unavailable', { code: known ? error.code : 'PROVIDER_ERROR' })
     return NextResponse.json({code:known?error.code:'PROVIDER_ERROR'},{status:known?error.status:502,headers:{'Cache-Control':'no-store'}})
   }
 }

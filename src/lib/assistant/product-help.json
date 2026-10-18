@@ -1,5 +1,16 @@
 {
   "cs": {
+    "about": [
+      "Co je Fakturo?",
+      "Co je to Fakturo?",
+      "Co to je Fakturo?",
+      "Jak funguje Fakturo?",
+      "K čemu je Fakturo?",
+      "Řekni mi něco o Fakturu",
+      "Fakturo",
+      "Fakturo online"
+    ],
+    "aboutAnswer": "Fakturo je online aplikace pro vystavování a správu faktur pro živnostníky a malé firmy. Vytvoříš v ní faktury, stáhneš PDF, eviduješ klienty a sleduješ platby. Jednu fakturu si můžeš vyzkoušet v generátoru bez registrace; pro ukládání dokladů si založíš účet. Chceš ukázat, jak vystavit první fakturu?",
     "pricing": [
       "cenik",
       "ceny",
@@ -67,6 +78,14 @@
     ]
   },
   "en": {
+    "about": [
+      "What is Fakturo?",
+      "What is Fakturo online?",
+      "How does Fakturo work?",
+      "Tell me about Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo is an online invoicing app for freelancers and small businesses. You can create invoices, download PDFs, manage customers and track payments. Try the public invoice generator without signing up; create an account to save your invoices. Would you like help creating your first invoice?",
     "pricing": [
       "pricing",
       "prices",
@@ -127,6 +146,13 @@
     ]
   },
   "de": {
+    "about": [
+      "Was ist Fakturo?",
+      "Wie funktioniert Fakturo?",
+      "Erzähl mir etwas über Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo ist eine Online-App für Rechnungen für Selbstständige und kleine Unternehmen. Du kannst Rechnungen erstellen, als PDF herunterladen, Kunden verwalten und Zahlungen im Blick behalten. Den Rechnungsgenerator kannst du ohne Anmeldung ausprobieren; zum Speichern brauchst du ein Konto. Soll ich dir bei deiner ersten Rechnung helfen?",
     "pricing": [
       "preise",
       "preis",
@@ -181,6 +207,14 @@
     ]
   },
   "fr": {
+    "about": [
+      "Qu’est-ce que Fakturo ?",
+      "C’est quoi Fakturo ?",
+      "Comment fonctionne Fakturo ?",
+      "Parle-moi de Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo est une application de facturation en ligne pour les indépendants et les petites entreprises. Tu peux créer des factures, télécharger les PDF, gérer tes clients et suivre les paiements. Essaie le générateur sans inscription ; pour enregistrer tes factures, crée un compte. Tu veux de l’aide pour ta première facture ?",
     "pricing": [
       "tarifs",
       "prix",
@@ -230,6 +264,13 @@
     ]
   },
   "es": {
+    "about": [
+      "¿Qué es Fakturo?",
+      "¿Cómo funciona Fakturo?",
+      "Háblame de Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo es una aplicación de facturación en línea para autónomos y pequeñas empresas. Puedes crear facturas, descargar archivos PDF, gestionar clientes y seguir los pagos. Prueba el generador sin registrarte; para guardar las facturas, crea una cuenta. ¿Quieres ayuda con tu primera factura?",
     "pricing": [
       "precios",
       "precio",
@@ -282,6 +323,14 @@
     ]
   },
   "it": {
+    "about": [
+      "Che cos’è Fakturo?",
+      "Cos’è Fakturo?",
+      "Come funziona Fakturo?",
+      "Parlami di Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo è un’app di fatturazione online per professionisti e piccole imprese. Puoi creare fatture, scaricare PDF, gestire clienti e tenere traccia dei pagamenti. Prova il generatore senza registrarti; per salvare le fatture, crea un account. Vuoi una mano con la tua prima fattura?",
     "pricing": [
       "prezzi",
       "prezzo",
@@ -334,6 +383,14 @@
     ]
   },
   "pl": {
+    "about": [
+      "Co to jest Fakturo?",
+      "Czym jest Fakturo?",
+      "Jak działa Fakturo?",
+      "Opowiedz mi o Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo to aplikacja do fakturowania online dla freelancerów i małych firm. Możesz wystawiać faktury, pobierać pliki PDF, zarządzać klientami i śledzić płatności. Wypróbuj generator bez rejestracji; do zapisywania faktur potrzebujesz konta. Pomóc ci wystawić pierwszą fakturę?",
     "pricing": [
       "cennik",
       "ceny",
@@ -386,6 +443,13 @@
     ]
   },
   "nl": {
+    "about": [
+      "Wat is Fakturo?",
+      "Hoe werkt Fakturo?",
+      "Vertel me over Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo is een online facturatie-app voor zelfstandigen en kleine bedrijven. Je kunt facturen maken, pdf’s downloaden, klanten beheren en betalingen bijhouden. Probeer de generator zonder registratie; maak een account om facturen op te slaan. Wil je hulp met je eerste factuur?",
     "pricing": [
       "prijzen",
       "prijs",
@@ -436,6 +500,14 @@
     ]
   },
   "pt": {
+    "about": [
+      "O que é o Fakturo?",
+      "O que é Fakturo?",
+      "Como funciona o Fakturo?",
+      "Fala-me do Fakturo",
+      "Fakturo"
+    ],
+    "aboutAnswer": "O Fakturo é uma aplicação de faturação online para trabalhadores independentes e pequenas empresas. Podes criar faturas, descarregar PDF, gerir clientes e acompanhar pagamentos. Experimenta o gerador sem registo; para guardar faturas, cria uma conta. Queres ajuda com a tua primeira fatura?",
     "pricing": [
       "precos",
       "preco",
@@ -487,6 +559,15 @@
     ]
   },
   "sk": {
+    "about": [
+      "Čo je Fakturo?",
+      "Čo je to Fakturo?",
+      "Ako funguje Fakturo?",
+      "Na čo je Fakturo?",
+      "Povedz mi niečo o Fakture",
+      "Fakturo"
+    ],
+    "aboutAnswer": "Fakturo je online aplikácia na vystavovanie a správu faktúr pre živnostníkov a malé firmy. Vytvoríš v nej faktúry, stiahneš PDF, eviduješ klientov a sleduješ platby. Jednu faktúru si môžeš vyskúšať v generátore bez registrácie; na ukladanie dokladov si založíš účet. Chceš ukázať, ako vystaviť prvú faktúru?",
     "pricing": [
       "cennik",
       "ceny",

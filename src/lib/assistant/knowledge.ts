@@ -11,7 +11,7 @@ const cache = new Map<AssistantLocale, Chunk[]>()
 export function knowledgeChunks(locale: AssistantLocale): Chunk[] {
   const cached = cache.get(locale)
   if (cached) return cached
-  const chunks: Chunk[] = []
+  const chunks: Chunk[] = [{ title: 'Fakturo', text: help[locale].aboutAnswer, url: href(locale, '/') }]
   function walk(value: unknown, key: string, namespace: string) {
     if (/placeholder|example|sample/i.test(key)) return
     if (Array.isArray(value)) { value.forEach((v, index) => walk(v, `${key}.${index}`, namespace)); return }
@@ -39,7 +39,7 @@ export function safeCitation(url: unknown): string | null {
 const tiers = ['free', 'start', 'pro'] as const
 function productAnswer(question: string, locale: AssistantLocale, messages: AssistantMessage[]): AssistantReply | null {
   const copy = help[locale], labels = data.locales[locale].plans
-  const clean = (text: string) => normalize(text).replace(/\b(prosim|please|bitte|merci|por favor|per favore|prosze|alsjeblieft)\b/g, '').trim()
+  const clean = (text: string) => normalize(text).replace(/\b(prosim|please|bitte|merci|por favor|per favore|prosze|alsjeblieft)\b/g, '').replace(/\s+/g, ' ').trim()
   const key = clean(question)
   const matches = (phrases: string[], value = key) => phrases.some(phrase => clean(phrase) === value)
   const action = (title: string, route: string) => ({ title, url: href(locale, route) })
@@ -47,6 +47,7 @@ function productAnswer(question: string, locale: AssistantLocale, messages: Assi
   const pricingAction = action(copy.pricingLink, '/cenik')
   const signupAction = action(copy.registerLink, '/sign-up')
   const generatorAction = action(copy.generatorLink, '/generator')
+  if (matches(copy.about)) return reply(copy.aboutAnswer, [generatorAction, action(copy.featuresLink, '/funkce')])
   if (matches(copy.guide) || key === clean(assistantCopy(locale).question)) return reply(copy.guideAnswer, [generatorAction, signupAction])
   if (matches(copy.overview)) return reply(copy.overviewAnswer, [generatorAction, pricingAction, action(copy.featuresLink, '/funkce')])
   if (matches(copy.hello)) return reply(assistantCopy(locale).welcome, [generatorAction, pricingAction])
@@ -102,3 +103,6 @@ export function retrieveKnowledge(question: string, locale: AssistantLocale): Ch
   }).sort((a,b)=>b.score-a.score||a.order-b.order).slice(0,5).map(row=>row.chunk)
 }
 export const pricingKnowledge = { currency: 'CZK', plans: PRICES, features: FEATURES }
+export function productKnowledge(locale: AssistantLocale) {
+  return { name: 'Fakturo', description: help[locale].aboutAnswer, assistant: 'Faktík', website: href(locale, '/') }
+}

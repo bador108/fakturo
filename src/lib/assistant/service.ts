@@ -1,5 +1,5 @@
 import { ASSISTANT_LOCALES, type AssistantLocale, type AssistantMessage, type AssistantReply, type ModelAction } from './types'
-import { directKnowledgeAnswer, retrieveKnowledge, pricingKnowledge } from './knowledge'
+import { directKnowledgeAnswer, retrieveKnowledge, pricingKnowledge, productKnowledge } from './knowledge'
 import { AssistantError, generateAction, searchWeb, type AssistantConfig } from './model'
 export { AssistantError }
 export function parseAssistantRequest(value: unknown): {locale:AssistantLocale;messages:AssistantMessage[]} {
@@ -27,7 +27,7 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
  if(!deps.config)throw new AssistantError('MODEL_NOT_CONFIGURED',503)
  if(!await deps.consumeQuota())throw new AssistantError('RATE_LIMIT',429)
  const retrieved=retrieveKnowledge(question,input.locale)
- const context={knowledge:retrieved,pricing:pricingKnowledge}
+ const context={product:productKnowledge(input.locale),knowledge:retrieved,pricing:pricingKnowledge}
  let action=await generateAction(deps.config,input.messages,input.locale,context)
  if(action.kind==='search_web')return {source:deps.config.provider,...await searchWeb(deps.config,action.query!,input.locale)}
  if(['lookup_company','find_customer','list_invoices'].includes(action.kind)) {

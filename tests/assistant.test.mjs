@@ -34,6 +34,24 @@ test('Direct knowledge works in all ten languages without any API or account acc
   const data = load('assistant/knowledge.json')
   for (const locale of locales) for (const name of ['demo','phoneDemo','appDemo']) assert.equal(data.locales[locale][name],undefined)
 })
+test('What is Fakturo has a useful localized answer even without AI, quota or database access', async () => {
+  const questions = ['Co je Fakturo?', 'What is Fakturo?', 'Was ist Fakturo?', 'Qu’est-ce que Fakturo ?', '¿Qué es Fakturo?', 'Cos’è Fakturo?', 'Co to jest Fakturo?', 'Wat is Fakturo?', 'O que é o Fakturo?', 'Čo je Fakturo?']
+  for (const [index, locale] of locales.entries()) {
+    const result = await answerAssistant(input(questions[index], locale), { ...deps, config: nvidia(noCall) })
+    assert.equal(result.source, 'knowledge')
+    assert(result.answer.includes('Fakturo') && result.answer.length > 150)
+    assert(result.actions.some(a => a.url.endsWith('/generator')))
+    assert(result.actions.some(a => a.url.endsWith('/funkce')))
+    assert(!result.answer.includes(assistantCopy(locale).unavailable))
+  }
+  for (const question of ['Co je to FAKTURO?!', 'Co prosím je Fakturo?', 'Řekni mi něco o Fakturu.']) {
+    const result = await answerAssistant(input(question), deps)
+    assert.match(result.answer, /online aplikace/)
+    assert.match(result.answer, /živnostníky a malé firmy/)
+    assert.match(result.answer, /bez registrace/)
+  }
+  await assert.rejects(answerAssistant(input('Co je Fakturo a kolik mi dluží moji klienti?'), deps), { code: 'MODEL_NOT_CONFIGURED' })
+})
 test('Unknown requests need a provider, and client-supplied principal/system roles are discarded or rejected', async () => {
   await assert.rejects(answerAssistant(input('Připrav fakturu za hosting.'),deps),{code:'MODEL_NOT_CONFIGURED'})
   const parsed = parseAssistantRequest({locale:'cs',userId:'victim',messages:[{role:'user',content:'hello',userId:'victim'}]})
@@ -85,6 +103,50 @@ test('NVIDIA transport fixes its host and isolates the key in Authorization, nev
   })
   const result=await answerAssistant(input('Jak si vyberu tarif?'),{...deps,config,consumeQuota:async()=>true})
   assert.equal(result.source,'nvidia'); assert(!JSON.stringify(result).includes('INTERNAL REASONING'))
+})
+test('Gemini handles conversational follow-ups with product context and keeps keys and thoughts out of replies', async () => {
+  let quotaCalls = 0, providerCalls = 0
+  const config = { provider: 'gemini', apiKey: 'test-only-gemini-key', model: 'gemini-test-model', fetcher: async (url, options) => {
+    providerCalls++
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-test-model:generateContent')
+    assert.equal(options.headers['x-goog-api-key'], 'test-only-gemini-key')
+    assert(!options.body.includes('test-only-gemini-key'))
+    const body = JSON.parse(options.body)
+    const payload = JSON.parse(body.contents[0].parts[0].text)
+    assert.equal(payload.context.product.name, 'Fakturo')
+    assert.match(payload.context.product.description, /online aplikace/)
+    assert.equal(payload.messages.length, 3)
+    assert.equal(payload.context.pricing.plans.start.monthly, 99)
+    assert.equal(body.generationConfig.responseMimeType, 'application/json')
+    assert(body.generationConfig.maxOutputTokens >= 4096)
+    assert(options.signal)
+    return new Response(JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [
+      { text: 'INTERNAL THOUGHTS', thought: true },
+      { text: JSON.stringify({ kind: 'answer', answer: 'Jasně, klienty můžeš ve Fakturu evidovat a používat jejich údaje při vytváření faktur.' }) },
+    ] } }] }))
+  } }
+  const request = parseAssistantRequest({ locale: 'cs', messages: [
+    { role: 'user', content: 'Co je Fakturo?' },
+    { role: 'assistant', content: 'Fakturo je online fakturační aplikace.' },
+    { role: 'user', content: 'A pomůže mi to i s evidencí klientů?' },
+  ] })
+  const result = await answerAssistant(request, { ...deps, config, consumeQuota: async () => { quotaCalls++; return true } })
+  assert.equal(result.source, 'gemini'); assert.match(result.answer, /klienty můžeš/)
+  assert(!JSON.stringify(result).includes('INTERNAL THOUGHTS'))
+  assert.equal(quotaCalls, 1); assert.equal(providerCalls, 1)
+})
+test('Gemini reports configuration and quota failures honestly and rejects incomplete replies', async t => {
+  const logs = []
+  t.mock.method(console, 'error', (...args) => logs.push(args))
+  for (const [status, code] of [[401, 'NOT_READY'], [403, 'NOT_READY'], [404, 'NOT_READY'], [429, 'RATE_LIMIT'], [500, 'PROVIDER_ERROR']]) {
+    const config = { provider: 'gemini', apiKey: 'test-only-gemini-secret', model: 'gemini-test-model', fetcher: async () => new Response('Private upstream error details', { status }) }
+    await assert.rejects(answerAssistant(input('Pomůžeš mi vybrat postup pro moje podnikání?'), { ...deps, config, consumeQuota: async () => true }), { code })
+  }
+  assert(logs.length === 5)
+  assert(!JSON.stringify(logs).includes('test-only-gemini-secret'))
+  assert(!JSON.stringify(logs).includes('Private upstream error details'))
+  const config = { provider: 'gemini', apiKey: 'test-only-gemini-key', model: 'gemini-test-model', fetcher: async () => new Response(JSON.stringify({ candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: '{"kind":"answer","answer":"partial"}' }] } }] })) }
+  await assert.rejects(answerAssistant(input('Pomůžeš mi vybrat postup pro moje podnikání?'), { ...deps, config, consumeQuota: async () => true }), { code: 'PROVIDER_ERROR' })
 })
 test('Model responses are validated and quota exhaustion prevents all model calls', async () => {
   await assert.rejects(answerAssistant(input('Jiný dotaz'),{...deps,config:nvidia(noCall),consumeQuota:async()=>false}),{code:'RATE_LIMIT'})
@@ -193,12 +255,19 @@ test('Origin uses the public Host behind Next proxies, rejects foreign/null orig
     process.env.NODE_ENV='production';assert(!isSameOriginRequest(request('http://fakturo.online')))
   }finally{if(saved===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=saved}
 })
-test('Provider configuration prioritizes NVIDIA and never requires keys for static knowledge', () => {
-  const keys=['NVIDIA_API_KEY','NVIDIA_CHAT_MODEL','GEMINI_API_KEY','GEMINI_MODEL'];const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]))
+test('Chat prioritizes Gemini, accepts Google API key naming and retains NVIDIA when Gemini is absent', () => {
+  const keys=['NVIDIA_API_KEY','NVIDIA_CHAT_MODEL','GEMINI_API_KEY','GOOGLE_API_KEY','GEMINI_MODEL'];const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]))
   try {
     for(const key of keys)delete process.env[key]
     assert.equal(assistantConfig(),null)
+    process.env.NVIDIA_API_KEY='test-only-nvidia';assert.equal(assistantConfig().provider,'nvidia')
     process.env.GEMINI_API_KEY='test-only-gemini';assert.equal(assistantConfig().provider,'gemini')
-    process.env.NVIDIA_API_KEY='test-only-nvidia';assert.equal(assistantConfig().provider,'nvidia');assert(assistantConfig().searchConfig)
+    process.env.GOOGLE_API_KEY='  test-only-google  ';assert.equal(assistantConfig().apiKey,'test-only-gemini')
+    delete process.env.GEMINI_API_KEY
+    assert.equal(assistantConfig().provider,'gemini');assert.equal(assistantConfig().apiKey,'test-only-google')
+    process.env.GEMINI_MODEL='  custom-gemini-model  ';assert.equal(assistantConfig().model,'custom-gemini-model')
+    process.env.GEMINI_MODEL=' ';assert.equal(assistantConfig().model,'gemini-3.1-flash-lite')
+    delete process.env.GOOGLE_API_KEY
+    assert.equal(assistantConfig().provider,'nvidia')
   } finally { for(const key of keys) if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key] }
 })

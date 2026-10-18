@@ -24,16 +24,16 @@ const searchMessages: Record<AssistantLocale, string> = {
  sk: 'Vyhľadávanie na internete teraz nie je pripojené. Aktuálne informácie ti preto nemôžem overiť. S Fakturom a návrhom faktúry ti pomôžem ďalej.',
 }
 const extra: Record<AssistantLocale, [string,string,string]> = {
- cs: ['Ceník','Co umíš?','S tímhle dotazem ti teď nedokážu spolehlivě pomoct. Můžu ti ale ukázat ceník nebo postup vystavení faktury.'],
- en: ['Pricing','What can you do?','I cannot reliably help with that request right now. I can still show you pricing or guide you through creating an invoice.'],
- de: ['Preise','Was kannst du?','Bei dieser Anfrage kann ich gerade nicht zuverlässig helfen. Ich kann dir aber die Preise oder die Schritte zur Rechnung zeigen.'],
- fr: ['Tarifs','Que peux-tu faire ?','Je ne peux pas répondre de façon fiable à cette demande pour le moment. Je peux te montrer les tarifs ou les étapes pour créer une facture.'],
- es: ['Precios','¿Qué puedes hacer?','Ahora no puedo ayudarte de forma fiable con esa consulta. Puedo mostrarte los precios o cómo crear una factura.'],
- it: ['Prezzi','Cosa puoi fare?','Al momento non posso aiutarti in modo affidabile con questa richiesta. Posso mostrarti i prezzi o come creare una fattura.'],
- pl: ['Cennik','Co potrafisz?','Teraz nie mogę rzetelnie pomóc w tej sprawie. Mogę pokazać cennik lub sposób wystawienia faktury.'],
- nl: ['Prijzen','Wat kun je?','Ik kan nu niet betrouwbaar helpen met die vraag. Ik kan wel de prijzen of de stappen voor een factuur laten zien.'],
- pt: ['Preços','O que podes fazer?','Neste momento não consigo ajudar de forma fiável com esse pedido. Posso mostrar os preços ou os passos para criar uma fatura.'],
- sk: ['Cenník','Čo vieš?','S touto otázkou ti teraz nedokážem spoľahlivo pomôcť. Môžem ti však ukázať cenník alebo postup vystavenia faktúry.'],
+ cs: ['Ceník','Co umíš?','AI připojení je teď nedostupné. Základní informace o Fakturu ti můžu nabídnout i tak. Zkus prosím svůj dotaz za chvíli znovu.'],
+ en: ['Pricing','What can you do?','The AI connection is currently unavailable. I can still help with basic information about Fakturo. Please try your question again shortly.'],
+ de: ['Preise','Was kannst du?','Die KI-Verbindung ist gerade nicht verfügbar. Grundlegende Informationen zu Fakturo kann ich dir trotzdem geben. Versuch deine Frage gleich noch einmal.'],
+ fr: ['Tarifs','Que peux-tu faire ?','La connexion à l’IA est indisponible pour le moment. Je peux quand même répondre aux questions de base sur Fakturo. Réessaie ta question dans un instant.'],
+ es: ['Precios','¿Qué puedes hacer?','La conexión con la IA no está disponible ahora. Puedo seguir ayudándote con información básica sobre Fakturo. Vuelve a intentarlo en un momento.'],
+ it: ['Prezzi','Cosa puoi fare?','La connessione all’IA non è disponibile al momento. Posso comunque aiutarti con le informazioni di base su Fakturo. Riprova la domanda tra poco.'],
+ pl: ['Cennik','Co potrafisz?','Połączenie z AI jest teraz niedostępne. Nadal mogę pomóc z podstawowymi informacjami o Fakturo. Spróbuj ponownie za chwilę.'],
+ nl: ['Prijzen','Wat kun je?','De AI-verbinding is momenteel niet beschikbaar. Ik kan je wel helpen met basisinformatie over Fakturo. Probeer je vraag zo nog eens.'],
+ pt: ['Preços','O que podes fazer?','A ligação à IA está indisponível neste momento. Posso ajudar com informações básicas sobre o Fakturo. Tenta a tua pergunta novamente dentro de instantes.'],
+ sk: ['Cenník','Čo vieš?','AI pripojenie je teraz nedostupné. Základné informácie o Fakture ti môžem ponúknuť aj tak. Skús svoju otázku o chvíľu znova.'],
 }
 export function assistantCopy(locale: AssistantLocale) {
  const [subtitle,motto,welcome,question,placeholder,open,close,input,send,thinking,notReady,error,rateLimit,draftTitle,review,reviewNote,sources,signIn,draftApplied,draftError] = rows[locale]

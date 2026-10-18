@@ -29,13 +29,19 @@ podklady o produktu, nikoliv skutečná zákaznická data. Soubor zůstává na 
 - Ruční doplnění: `{"locale":"cs","title":"Název","text":"Ověřený obsah","url":"https://fakturo.online/funkce"}`.
 - Stejný záznam přidej v dalších jazycích pod jejich `locale`. Chybějící `locale`
   je společný podklad; model odpoví jazykem aktuálního webu.
-- Základní návody, ceník, roční ceny, jednotlivé tarify, párování plateb a běžné FAQ se vyřizují bez placeného API. Ceny čtou přímo aktuální `src/lib/pricing.ts`; podklady v `src/lib/assistant/product-help.json` obsahují lokalizované návody a formulace dotazů. Návod není závislý na pořadí FAQ.
+- Představení Faktura (např. „Co je Fakturo?“), základní návody, ceník, roční ceny, jednotlivé tarify, párování plateb a běžné FAQ se vyřizují bez placeného API. Ceny čtou přímo aktuální `src/lib/pricing.ts`; podklady v `src/lib/assistant/product-help.json` obsahují lokalizované návody a formulace dotazů. Návod není závislý na pořadí FAQ.
 - Volný dotaz používá model a až pět vybraných pasáží + skutečný ceník. Do znalostního
   souboru nepatří klíče ani údaje konkrétních zákazníků.
 
-Pokud je nastavený `NVIDIA_API_KEY`, chat používá NVIDIA. Jinak může použít
-`GEMINI_API_KEY`. Model NVIDIA lze změnit přes `NVIDIA_CHAT_MODEL`; výchozí je
-`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` podle zadání uživatele.
+Pokud je nastavený `GEMINI_API_KEY` (nebo `GOOGLE_API_KEY`), chat používá Gemini,
+i když je zároveň přítomný `NVIDIA_API_KEY` pro rozpoznávání účtenek. Model určuje
+`GEMINI_MODEL`, výchozí je `gemini-3.1-flash-lite`. Proměnné musí být dostupné
+ve Vercelu v prostředí Production; po změně proměnných je potřeba nové nasazení.
+Bez Gemini klíče může chat nadále použít NVIDIA (`NVIDIA_API_KEY`,
+`NVIDIA_CHAT_MODEL`, výchozí `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`).
+Každý požadavek modelu dostane základní popis produktu, aktuální ceník, vybrané
+podklady a historii rozhovoru. Chyby připojení se nevydávají za neznalost tématu;
+HTTP stav chyby Gemini je dohledatelný v serverových logách bez klíčů a obsahu chatu.
 
 NVIDIA chat nemá implicitní přístup k internetu. Volitelné ověřené hledání používá
 Gemini Google Search grounding (`GEMINI_API_KEY`, `GEMINI_MODEL`, výchozí
