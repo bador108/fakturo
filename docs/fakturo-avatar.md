@@ -1,8 +1,9 @@
 # Faktík — kompaktní podpora
 
 Plovoucí tlačítko a hlavička používají černého Faktíka, upravený
-model Cloudee z Avatar Lab. Statické ikony používají `public/assistant/faktik.svg`;
-hlavička načítá avatarový renderer až po otevření chatu. Model v hlavičce reaguje
+model Cloudee z Avatar Lab. Tlačítko přehrává animaci Cloudeeho už před otevřením
+chatu; hlavička používá stejný renderer po otevření. Statický fallback při načítání
+a omezeném pohybu používá `public/assistant/faktik.svg`. Model v hlavičce reaguje
 na psaní (`listening`) a čekání na odpověď (`thinking`), jinak používá `idle`.
 Po otevření chatu nejdřív krátce pozdraví (`greeting`) a potom přejde do `idle`.
 Jemné pohupování začíná hned při otevření, i během načítání rendereru.

@@ -124,7 +124,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
             exit={{ opacity: 0, rotate: reducedMotion ? 0 : 25, scale: reducedMotion ? 1 : 0.8 }}
             transition={{ duration: reducedMotion ? 0 : 0.12 }}
           >
-            {open ? <X size={20} /> : <FakturoAvatar animated={false} />}
+            {open ? <X size={20} /> : <FakturoAvatar />}
           </motion.span>
         </AnimatePresence>
       </button>
