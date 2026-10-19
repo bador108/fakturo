@@ -10,6 +10,9 @@ import { ToastProvider } from '@/components/Toast'
 import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
 import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
+import { PwaLaunchScreen } from '@/components/pwa/PwaLaunchScreen'
+import { PWA_LAUNCH_CSS } from '@/components/pwa/launch-style'
+import { startupImages } from '@/components/pwa/startup-images'
 import { CountryChooser } from '@/components/i18n/CountryChooser'
 import { FaktikMount } from '@/components/assistant/FaktikMount'
 import '../globals.css'
@@ -34,7 +37,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       google: process.env.GOOGLE_SITE_VERIFICATION,
       other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
     },
-    appleWebApp: { capable: true, title: 'Fakturo', statusBarStyle: 'default' },
+    appleWebApp: { capable: true, title: 'Fakturo', statusBarStyle: 'default', startupImage: startupImages },
     icons: { icon: '/icon.png', apple: '/icons/apple-touch-icon.png' },
     openGraph: { siteName: 'Fakturo', locale: og, type: 'website' },
     twitter: { card: 'summary_large_image' },
@@ -58,9 +61,11 @@ export default async function LocaleLayout({ children, params: { locale } }: { c
   return (
     // Clerk je jen v layoutech appky a přihlášení (AppClerkProvider) — veřejný web ho nenačítá.
     <html lang={locale}>
+      <head><style dangerouslySetInnerHTML={{ __html: PWA_LAUNCH_CSS }} /></head>
       <body className={`${dmSans.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
         {/* Každá skupina stránek si přidává vlastní překlady; sem patří jen to, co je všude. */}
         <NextIntlClientProvider messages={pick(messages, ['common', 'country', 'consent', 'support'])}>
+          <PwaLaunchScreen />
           <CursorPreferenceLoader />
           <ToastProvider>{children}</ToastProvider>
           <CountryChooser />
