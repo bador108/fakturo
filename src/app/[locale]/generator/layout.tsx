@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { GeneratorGuideCs } from '@/components/generator/GeneratorGuideCs'
-import { alternates } from '@/i18n/seo'
+import { alternates, localizedPath } from '@/i18n/seo'
 import { isLocale, type Locale } from '@/lib/countries'
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
@@ -30,13 +30,13 @@ export default async function GeneratorLayout({ children, params }: { children: 
     inLanguage: locale,
     isAccessibleForFree: true,
     description: t('metaDescription'),
-    offers: { '@type': 'Offer', price: '0' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
     provider: { '@id': 'https://fakturo.online/#organization' },
   }
   return (
     <IntlScope namespaces={['generator', 'invoiceForm']}>
       <JsonLd data={jsonLd} />
-      <JsonLd data={breadcrumbs([{ name: t('breadcrumb'), path: '/generator' }])} />
+      <JsonLd data={breadcrumbs([{ name: t('breadcrumb'), path: localizedPath(locale, '/generator') }])} />
       {children}
       {locale === 'cs' && <GeneratorGuideCs />}
     </IntlScope>

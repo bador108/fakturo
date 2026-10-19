@@ -48,6 +48,15 @@ function CenikContent({ locale }: { locale: Locale }) {
 
       <PricingSection />
 
+      {locale === 'cs' && (
+        <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+            Potřebuješ jen jednu fakturu? <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur zdarma</Link> funguje bez registrace.
+            {' '}Pro pravidelné používání si vyber účet výše. Co umí navíc, najdeš v <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>přehledu funkcí</Link>.
+          </p>
+        </div>
+      )}
+
       {/* FAQ */}
       <section style={{ ...cont, padding: '96px 32px', maxWidth: 880 }}>
         <div style={{ textAlign: 'center', marginBottom: 48 }}>

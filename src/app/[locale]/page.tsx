@@ -11,6 +11,7 @@ import { PricingSection } from '@/components/PricingSection'
 import { AuthLink } from '@/components/home/HomeAuthLinks'
 import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
@@ -273,6 +274,7 @@ function FeatureGrid() {
 
 function FAQ() {
   const t = useTranslations('home')
+  const locale = useLocale()
   const items = t.raw('faq') as { q: string; a: string }[]
   return (
     <section id="faq" style={{ ...cont, padding: '32px 32px 80px', maxWidth: 880 }}>
@@ -288,6 +290,13 @@ function FAQ() {
           <div style={{ fontSize: 15, color: C.muted, marginTop: 12, lineHeight: 1.6, maxWidth: 700 }}>{a}</div>
         </details>
       ))}
+      {locale === 'cs' && (
+        <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
+          Vyzkoušej <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
+          {' '}prohlédni si <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
+          {' '}nebo <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
+        </p>
+      )}
     </section>
   )
 }
@@ -448,7 +457,7 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
     },
     // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fakturo', alternateName: 'fakturo.online', url: pageUrl, inLanguage: country.formatLocale },
+    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://fakturo.online/#website', name: 'Fakturo', alternateName: 'fakturo.online', url: 'https://fakturo.online/', inLanguage: country.formatLocale, publisher: { '@id': 'https://fakturo.online/#organization' } },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -492,14 +501,14 @@ export default async function HomePage({ params: { locale } }: { params: { local
     <div style={pageStyle}>
       <div style={meshBg} />
       {jsonLd(locale, key => t(key as 'ldDescription'), faq).map((ld, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <JsonLd key={i} data={ld} />
       ))}
       <div style={{ position: 'relative', zIndex: 1 }}>
       <SiteNav />
       <main>
       <Hero />
       <Reveal>
-        <section style={{ ...cont, padding: '80px 32px' }}>
+        <section style={{ ...cont, padding: '80px 32px', overflowX: 'clip' }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16" style={{ alignItems: 'end', marginBottom: 56 }}>
             <div>
               <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('howKicker')}</div>

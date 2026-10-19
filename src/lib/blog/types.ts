@@ -14,6 +14,12 @@ export type Block =
   // Časté otázky — vykreslí se jako sekce a zároveň jako FAQPage pro vyhledávače
   | { t: 'faq'; items: { q: string; a: string }[] }
 
+export interface ArticleSource {
+  title: string
+  url: string
+  detail: string
+}
+
 export interface Post {
   slug: string
   title: string
@@ -25,4 +31,6 @@ export interface Post {
   updated?: string
   blocks: Block[]
   related: string[]
+  // Citace předpisu není potvrzením odborné kontroly článku.
+  sources?: ArticleSource[]
 }

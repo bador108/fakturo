@@ -3,6 +3,9 @@ import Link from 'next/link'
 // Návody a nástroje pod častými otázkami na české úvodní stránce. Úvodní stránka je nejsilnější stránka webu,
 // odkazy z ní pomáhají průvodcům a kalkulačce ve vyhledávání. Blog je jen česky, proto i tahle sekce.
 const GUIDES = [
+  { href: '/generator', title: 'Generátor faktur online zdarma', text: 'Jednorázová faktura bez registrace, PDF a QR platba s vyplněným IBANem.' },
+  { href: '/blog/upominka-nezaplacena-faktura', title: 'Upomínka nezaplacené faktury', text: 'Tři vzory ke zkopírování: první upomínka, druhá upomínka a podklad výzvy.' },
+  { href: '/blog/zalohova-faktura-nebo-danovy-doklad', title: 'Zálohová faktura: vzor a postup', text: 'Vzor ke stažení, online generátor a rozdíl oproti daňovému dokladu.' },
   { href: '/blog/co-je-faktura', title: 'Co je faktura', text: 'Druhy faktur, kdo je vystavuje a co na nich musí být.' },
   { href: '/blog/vzor-faktury', title: 'Vzor faktury zdarma', text: 'Ke stažení v PDF, Wordu i Excelu pro plátce i neplátce DPH.' },
   { href: '/blog/jak-vystavit-fakturu', title: 'Jak vystavit fakturu', text: 'Postup krok za krokem od čísla faktury po splatnost.' },
@@ -20,7 +23,7 @@ export function HomeGuidesCs() {
         <div>
           <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 12 }}>Průvodci</div>
           <h2 id="pruvodci" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.1, margin: 0 }}>
-            Návody k fakturaci a vzory faktur
+            Generátor, návody a vzory faktur
           </h2>
         </div>
         <Link href="/blog" style={{ fontSize: 15, fontWeight: 600, color: C.primary, textDecoration: 'none' }}>

@@ -184,16 +184,16 @@
     }
   },
   "home": {
-    "metaTitle": "Faktura online zdarma | Online fakturace pro OSVČ – Fakturo",
-    "metaDescription": "Faktura online za 30 vteřin. Online fakturace pro OSVČ: faktury s QR platbou, upomínky a párování plateb, pro plátce i neplátce DPH. Neomezeně faktur zdarma.",
-    "ogTitle": "Faktura online za 30 vteřin – Fakturo",
+    "metaTitle": "Faktura online zdarma s QR platbou | Fakturo",
+    "metaDescription": "Faktura online zdarma pro OSVČ. Generátor bez registrace, PDF a QR platba. Pro pravidelnou fakturaci máš účet zdarma až pro 5 klientů.",
+    "ogTitle": "Faktura online zdarma s QR platbou | Fakturo",
     "heroTitleA": "Faktura online za ",
     "heroTitleAccent": "30 vteřin",
     "heroTitleB": "Ne za 30 minut",
-    "heroText": "Vystavíš fakturu online za půl minutu. Systém sám hlídá splatnost a posílá upomínky. Pro OSVČ a freelancery, kteří nechtějí trávit čas v účetním systému.",
+    "heroText": "Jednu fakturu vytvoříš v generátoru bez registrace. Doplníš údaje, položky a stáhneš PDF. Pro pravidelnou online fakturaci máš účet zdarma až pro 5 klientů.",
     "heroCta": "Zkus to teď zdarma",
     "toDashboard": "Přejít do dashboardu",
-    "heroSecondary": "Podívat se, jak to funguje",
+    "heroSecondary": "Vystavit fakturu bez registrace",
     "heroBadges": [
       "Neomezeně faktur zdarma",
       "Data si kdykoli stáhneš",
@@ -260,7 +260,7 @@
     "faq": [
       {
         "q": "Jak vystavit fakturu online?",
-        "a": "Zaregistruješ se zdarma, zadáš IČO odběratele (zbytek doplní ARES), přidáš položky a fakturu odešleš e-mailem i s QR platbou. Celé to zabere zhruba 30 vteřin. Jednorázovou fakturu bez registrace vytvoříš v generátoru faktur."
+        "a": "Jednorázově otevři generátor bez registrace. Vyplň dodavatele a odběratele, zadej IČO a spusť vyhledání v ARES. Přidej položky, zkontroluj částku a stáhni PDF. S vyplněným IBANem obsahuje i QR platbu. V přihlášeném účtu si uložíš klienty a faktury odešleš přímo e-mailem."
       },
       {
         "q": "Je fakturace online zdarma?",
@@ -845,12 +845,12 @@
     "saveFailed": "Nepodařilo se uložit."
   },
   "featuresPage": {
-    "metaTitle": "Funkce online fakturace: QR platby, upomínky, párování plateb a exporty – Fakturo",
-    "metaDescription": "Online fakturace pro OSVČ a malé firmy: faktura za 30 vteřin, QR platby, párování plateb z výpisu banky, automatické upomínky, pravidelné faktury a exporty pro účetní.",
+    "metaTitle": "Online fakturace pro OSVČ: funkce Fakturo",
+    "metaDescription": "Objev funkce Fakturo: faktury s QR platbou, doplnění podle IČO, párování plateb z výpisu, Faktík a exporty pro účetní. Porovnej tarify nebo zkus generátor zdarma.",
     "kicker": "Funkce",
-    "titleA": "Všechno potřebné pro fakturaci",
-    "titleB": "Nic navíc",
-    "text": "Fakturo je postavené tak, aby vystavení faktury trvalo 30 sekund — ne 30 minut.",
+    "titleA": "Online fakturace pro OSVČ",
+    "titleB": "Od vystavení po zaplacení",
+    "text": "Doplň firmu podle IČO, vystav fakturu s QR platbou a sleduj úhrady. Návrh faktury si připravíš i s Faktíkem. Funkce si vybereš podle tarifu.",
     "cta": "Vyzkoušet zdarma",
     "groups": [
       {
@@ -908,18 +908,28 @@
           "Oznámení o fakturách po splatnosti",
           "Funguje na iOS i Androidu"
         ]
+      },
+      {
+        "title": "Faktík: návrh faktury v chatu",
+        "desc": "Napiš zadání a zkontroluj návrh před uložením.",
+        "items": [
+          "Klient, položky a cena ze zadání v chatu",
+          "Doplňující otázky na chybějící údaje",
+          "Kontrola návrhu před změnou",
+          "Uložení konceptu do účtu až po tvém potvrzení"
+        ]
       }
     ],
     "ctaTitle": "Začni zdarma",
     "ctaText": "Registrace za minutu, neomezeně faktur zdarma."
   },
   "pricingPage": {
-    "metaTitle": "Ceník online fakturace: zdarma, Start za 99 Kč a Pro za 249 Kč – Fakturo",
-    "metaDescription": "Jednoduché ceny bez překvapení. Plán Free zdarma (neomezeně faktur pro 5 klientů), Start za 99 Kč měsíčně, Pro za 249 Kč měsíčně.",
+    "metaTitle": "Ceník Fakturo: zdarma, Start 99 Kč, Pro 249 Kč měsíčně",
+    "metaDescription": "Porovnej tarify Fakturo: Free zdarma pro až 5 klientů, Start 99 Kč a Pro 249 Kč měsíčně. Jednu fakturu vyzkoušíš v generátoru bez registrace.",
     "kicker": "Ceník",
-    "titleA": "Jednoduché ceny",
-    "titleB": "Žádná překvapení",
-    "text": "Plať měsíčně, zruš kdykoliv. Bez závazků. Začni zdarma.",
+    "titleA": "Ceník online fakturace",
+    "titleB": "Začni zdarma",
+    "text": "Free pro až 5 klientů zdarma. Start za 99 Kč a Pro za 249 Kč měsíčně. Placené předplatné můžeš kdykoliv zrušit.",
     "faqKicker": "FAQ",
     "faqTitle": "Časté otázky",
     "faq": [
@@ -2111,14 +2121,14 @@
     "step2": "2. Vyber „Přidat na plochu“"
   },
   "generator": {
-    "metaTitle": "Generátor faktur zdarma – faktura online bez registrace v PDF | Fakturo",
-    "metaDescription": "Vystav fakturu online zdarma a stáhni ji v PDF. Pro plátce i neplátce DPH, i zálohovou fakturu. Bez registrace, s QR platbou a doplněním firmy z ARESu.",
+    "metaTitle": "Generátor faktur online zdarma bez registrace | Fakturo",
+    "metaDescription": "Vytvoř fakturu online zdarma bez registrace. Doplň firmu podle IČO, přidej položky a stáhni PDF. S vyplněným IBANem získáš i QR platbu.",
     "appName": "Generátor faktur zdarma",
     "breadcrumb": "Generátor faktur",
     "badge": "Generátor zdarma · bez registrace",
     "signUp": "Registrace zdarma",
-    "title": "Generátor faktur zdarma",
-    "subtitle": "Vytvoř fakturu bez registrace · PDF ke stažení zdarma",
+    "title": "Generátor faktur online zdarma",
+    "subtitle": "Faktura bez registrace · PDF ke stažení · QR platba s vyplněným IBANem",
     "generating": "Generuji…",
     "download": "Stáhnout PDF",
     "pdfFailed": "Chyba při generování PDF",

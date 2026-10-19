@@ -2,18 +2,18 @@ import type { Post } from '../types'
 
 export const upominkaNezaplacenaFaktura: Post = {
   slug: 'upominka-nezaplacena-faktura',
-  title: 'Jak napsat upomínku za nezaplacenou fakturu',
-  seoTitle: 'Upomínka nezaplacené faktury: vzor a jak ji napsat – Fakturo',
+  title: 'Upomínka nezaplacené faktury: 3 vzory ke zkopírování',
+  seoTitle: 'Upomínka nezaplacené faktury: 3 vzory zdarma – Fakturo',
   description:
-    'Kdy poslat první upomínku, co v ní má být a co dělat, když klient dál nereaguje. Tři vzory ke zkopírování: první upomínka, druhá upomínka a předžalobní výzva.',
+    'Hledáš vzor upomínky? Zkopíruj první nebo druhou upomínku a podklad předžalobní výzvy. Doplň číslo faktury, částku, splatnost a platební údaje.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
   blocks: [
     {
       t: 'p',
-      text: 'Většina opožděných plateb není zlý úmysl, klient na fakturu prostě zapomněl. Proto začni věcně a klidně. Tvrdší tón si nech na později, kdyby první zprávy nezabraly. Níže najdeš tři vzory, které stačí zkopírovat a doplnit.',
+      text: 'Upomínka nezaplacené faktury má klientovi připomenout číslo dokladu, částku a termín úhrady. Začni stručně a věcně. Rovnou přejdi na [vzor první upomínky](#vzor-prvni-upominky), [druhou upomínku](#vzor-druhe-upominky) nebo [podklad předžalobní výzvy](#vzor-predzalobni-vyzvy). Texty si zkopíruj zdarma a uprav podle skutečné pohledávky.',
     },
     { t: 'h2', text: 'Kdy poslat první upomínku' },
     {
@@ -54,12 +54,12 @@ export const upominkaNezaplacenaFaktura: Post = {
     {
       t: 'template',
       title: 'Předžalobní výzva',
-      text: 'Předžalobní výzva k zaplacení\n\nVážená paní, vážený pane,\n\nvyzýváme vás k úhradě dlužné částky 15 730 Kč z faktury č. 2026/042, splatné 14. 9. 2026, spolu se zákonným úrokem z prodlení. Částku uhraďte nejpozději do 7 dnů od doručení této výzvy na účet 123456789/0800, variabilní symbol 2026042.\n\nPokud pohledávku v této lhůtě neuhradíte, podáme návrh na vydání platebního rozkazu u příslušného soudu. Náklady řízení včetně soudního poplatku pak ponesete vy.\n\nVýzvu zasíláme podle § 142a zákona č. 99/1963 Sb., občanský soudní řád.\n\nV Praze dne 6. 10. 2026\nJana Nováková, IČO 12345678',
+      text: 'Předžalobní výzva k zaplacení\n\nVážená paní, vážený pane,\n\nvyzýváme vás k úhradě dlužné částky 15 730 Kč z faktury č. 2026/042, splatné 14. 9. 2026, spolu se zákonným úrokem z prodlení. Částku uhraďte nejpozději do 7 dnů od doručení této výzvy na účet 123456789/0800, variabilní symbol 2026042.\n\nPokud pohledávku v této lhůtě neuhradíte, podáme návrh na vydání platebního rozkazu u příslušného soudu. V řízení můžeme uplatnit také náhradu nákladů; o jejím přiznání rozhodne soud.\n\nVýzvu zasíláme podle § 142a zákona č. 99/1963 Sb., občanský soudní řád.\n\nV Praze dne 6. 10. 2026\nJana Nováková, IČO 12345678',
     },
     { t: 'h2', text: 'Úrok z prodlení' },
     {
       t: 'p',
-      text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí, ve kterém prodlení začalo, plus osm procentních bodů ročně**. Pro prodlení, které začalo ve druhém pololetí 2026, je to **11,75 % ročně**, v prvním pololetí to bylo 11,50 %. Příklad výpočtu najdeš v článku [splatnost faktury](/blog/splatnost-faktury). Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
+      text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí, ve kterém prodlení začalo, plus osm procentních bodů ročně**. Konkrétní repo sazbu ověř u ČNB pro první den příslušného pololetí. Nepoužívej automaticky aktuální sazbu nebo číslo ze staršího vzoru. Obecný postup popisuje článek [splatnost faktury](/blog/splatnost-faktury). Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
     },
     { t: 'h2', text: 'Když klient dál nereaguje' },
     {
@@ -78,7 +78,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Jak si upomínky ulehčit' },
     {
       t: 'p',
-      text: 'Nejlepší upomínka je ta, kterou nemusíš psát. Po splatnosti se navíc dostane méně faktur, když je na nich [QR platba](/blog/qr-platba-na-fakture) a správný variabilní symbol.',
+      text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/generator). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
     },
     {
       t: 'faq',

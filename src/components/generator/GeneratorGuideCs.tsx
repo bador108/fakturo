@@ -22,9 +22,15 @@ export function GeneratorGuideCs() {
       <JsonLd data={faqPage(FAQ)} />
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
         <div className="space-y-4">
-          <h2 className={h2}>Jak vystavit fakturu online</h2>
+          <h2 className={h2}>Faktura online zdarma bez registrace</h2>
+          <p className={p}>
+            Pro jednu fakturu nepotřebuješ účet ani šablonu. Vyplň formulář nahoře, zkontroluj údaje a stáhni PDF.
+            Pro opakované používání najdeš <Link className={a} href="/">online fakturaci Fakturo</Link>,
+            {' '}<Link className={a} href="/funkce">přehled funkcí</Link> a <Link className={a} href="/cenik">ceny tarifů</Link>.
+          </p>
+          <h2 className={`${h2} pt-4`}>Jak vystavit fakturu online</h2>
           <ol className={`${p} list-decimal pl-5 space-y-2`}>
-            <li>Vyplň své IČO a IČO odběratele — název a adresa se doplní z registru ARES.</li>
+            <li>Vyplň své IČO a IČO odběratele a spusť vyhledání v ARES. Načtený název a adresu zkontroluj.</li>
             <li>Nech zaškrtnuté Plátce DPH, nebo ho odškrtni, pokud plátcem nejsi.</li>
             <li>Přidej položky s množstvím a cenou, součty se spočítají samy.</li>
             <li>Stáhni fakturu v PDF. S vyplněným IBAN bude mít i QR kód pro platbu.</li>
@@ -63,6 +69,9 @@ export function GeneratorGuideCs() {
               </div>
             ))}
           </div>
+          <p className={`${p} pt-2`}>
+            Chceš mít klienty a doklady uložené? <Link className={a} href="/sign-up">Založ si účet zdarma</Link> a po kontrole přenes rozpracovanou fakturu z generátoru.
+          </p>
           <p className={`${p} pt-2`}>
             Co všechno musí faktura obsahovat, popisuje článek <Link className={a} href="/blog/nalezitosti-faktury">náležitosti faktury</Link>.
             Jak faktury číslovat a jakou dát splatnost, najdeš v článcích <Link className={a} href="/blog/cislovani-faktur">číslování faktur</Link> a <Link className={a} href="/blog/splatnost-faktury">splatnost faktury</Link>.

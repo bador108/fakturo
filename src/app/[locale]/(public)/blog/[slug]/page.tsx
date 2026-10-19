@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
+import { ArticleSources } from '@/components/blog/ArticleSources'
 import { PostBody, PostToc } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
@@ -66,6 +67,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
     inLanguage: 'cs',
     articleSection: post.category,
     wordCount: wordCount(post),
+    citation: post.sources?.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })),
     mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'Fakturo', url: BASE },
     publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
@@ -94,6 +96,7 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
 
         <PostToc blocks={post.blocks} />
         <PostBody blocks={post.blocks} />
+        {post.sources && <ArticleSources sources={post.sources} />}
 
         <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '40px 0 0' }}>
           Článek je obecný přehled a nenahrazuje daňové ani právní poradenství. Předpisy se mění, ve své konkrétní situaci si informace ověř na webu Finanční správy nebo u účetní či daňového poradce.
@@ -102,24 +105,24 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
 
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '16px 24px 32px' }}>
         <div style={{ padding: '32px 32px 36px', borderRadius: 18, border: `1px solid ${C.border}` }}>
-          <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, lineHeight: 1.15, margin: '0 0 10px' }}>Vystav fakturu za 30 vteřin</h2>
+          <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, lineHeight: 1.15, margin: '0 0 10px' }}>Vystav fakturu online zdarma</h2>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '0 0 22px' }}>
-            Neomezeně faktur zdarma. Fakturo hlídá platby a posílá upomínky za tebe.
+            Jednorázově v generátoru bez registrace. V účtu máš ve Free plánu neomezeně faktur až pro 5 klientů. Automatické upomínky jsou v Pro.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
-              href="/sign-up"
+              href="/generator"
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.primary, color: C.bg, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
             >
-              Začít zdarma
+              Vyzkoušej zdarma
             </Link>
             <Link
-              href="/generator"
+              href="/sign-up"
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.bg, color: C.fg2, padding: '12px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', border: `1px solid ${C.border}` }}
             >
-              Vyzkoušet generátor
+              Založit účet zdarma
             </Link>
           </div>
         </div>
