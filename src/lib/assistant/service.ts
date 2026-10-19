@@ -2,7 +2,7 @@ import { ASSISTANT_LOCALES, type AssistantLocale, type AssistantMessage, type As
 import { directKnowledgeAnswer, pricingKnowledge, productKnowledge } from './knowledge'
 import { retrieveAssistantKnowledge } from './retrieval'
 import { AssistantError, generateAction, searchWeb, type AssistantConfig } from './model'
-import { invoiceIntake } from './intake'
+import { expenseIntake, invoiceIntake } from './intake'
 import { appLink, taskCopy, type AppTask, type TaskConfirmation } from './tasks'
 import { parseAppTask } from './task-validation'
 import { TaskError } from './task-server'
@@ -10,11 +10,14 @@ import { InvoiceContextError } from './invoice-context'
 import { invoiceCopy } from './invoice-copy'
 import type { InvoiceDraft } from './types'
 import { clientListRequest, clientListReply } from './client-list'
+import { expenseHistoryQuestion, invoiceTaxQuestion } from './progressive'
+import { ASSISTANT_MAX_MESSAGES } from './history-limits'
+import { parseInvoiceDraft } from './draft'
 export { AssistantError }
 export function parseAssistantRequest(value: unknown): {locale:AssistantLocale;messages:AssistantMessage[]} {
  if(!value||typeof value!=='object')throw new AssistantError('INVALID_REQUEST',400)
  const raw=value as Record<string,unknown>
- if(!ASSISTANT_LOCALES.includes(raw.locale as AssistantLocale)||!Array.isArray(raw.messages)||raw.messages.length<1||raw.messages.length>10)throw new AssistantError('INVALID_REQUEST',400)
+ if(!ASSISTANT_LOCALES.includes(raw.locale as AssistantLocale)||!Array.isArray(raw.messages)||raw.messages.length<1||raw.messages.length>ASSISTANT_MAX_MESSAGES)throw new AssistantError('INVALID_REQUEST',400)
  const messages:AssistantMessage[]=raw.messages.map(item=>{
   if(!item||typeof item!=='object'||!['user','assistant'].includes(item.role)||typeof item.content!=='string'||!item.content.trim()||item.content.length>6000)throw new AssistantError('INVALID_REQUEST',400)
   return {role:item.role,content:item.content.trim()}
@@ -36,7 +39,7 @@ export interface AssistantDependencies {
 export async function answerAssistant(input: ReturnType<typeof parseAssistantRequest>, deps:AssistantDependencies):Promise<AssistantReply> {
  const deadline=Date.now()+55_000
  const question=input.messages.at(-1)!.content
- const intake=invoiceIntake(question,input.locale,input.messages)
+ const intake=invoiceIntake(question,input.locale,input.messages)??expenseIntake(question,input.locale,input.messages)
  if(intake)return intake
  const listRequest=clientListRequest(question, input.messages)
  if(listRequest&&deps.getSession&&deps.readAccount) {
@@ -80,6 +83,13 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
   }
   if(action.kind==='navigate')return {answer:action.answer,source:configured.provider,citations:[],actions:[appLink(input.locale,action.page!,action.id)]}
   if(action.kind==='propose_action') {
+   const missing=expenseHistoryQuestion(action.task!,input.messages,input.locale)
+   if(missing)return {answer:missing,source:configured.provider,citations:[]}
+   if(session.authenticated&&action.task?.operation==='create_invoice_draft') {
+    const draft=parseInvoiceDraft(action.task.payload)
+    const question=draft&&invoiceTaxQuestion(draft,input.messages,input.locale)
+    if(question&&draft)return {answer:question,source:configured.provider,citations:[],draft,draftInAccount:true,draftScope:session.draftScope}
+   }
    if(!deps.prepareTask)return {answer:taskCopy(input.locale).failed,source:configured.provider,citations:[]}
    try {
     const confirmation=await deps.prepareTask(action.task!,input.locale,input.messages)
@@ -99,7 +109,8 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
   if(draft&&session.authenticated) {
    try {
     if(deps.resolveInvoice)draft=await deps.resolveInvoice(draft)
-    if(draft.vat_payer===null||(draft.vat_payer&&draft.items.some(item=>item.vat_rate===null)))return {answer:invoiceCopy(input.locale).tax,source:configured.provider,citations:[],draft,draftInAccount:true,draftScope:session.draftScope}
+    const taxQuestion=invoiceTaxQuestion(draft,input.messages,input.locale)
+    if(taxQuestion)return {answer:taxQuestion,source:configured.provider,citations:[],draft,draftInAccount:true,draftScope:session.draftScope}
     const task=parseAppTask({operation:'create_invoice_draft',payload:draft})
     if(!task)throw new TaskError('INVALID_TASK')
     if(deps.prepareTask)confirmation=await deps.prepareTask(task,input.locale,input.messages)??undefined

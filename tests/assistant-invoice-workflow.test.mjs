@@ -14,6 +14,7 @@ const { prepareTask, claimTask } = runtime.load('assistant/task-server.js')
 const { verifyTask } = runtime.load('assistant/task-token.js')
 const { answerAssistant, parseAssistantRequest } = runtime.load('assistant/service.js')
 const { invoiceCopy } = runtime.load('assistant/invoice-copy.js')
+const { progressQuestion } = runtime.load('assistant/progress-copy.js')
 const { appLink } = runtime.load('assistant/tasks.js')
 const owner = 'account-a', other = 'account-b'
 const clientId = '11111111-1111-4111-8111-111111111111'
@@ -123,8 +124,8 @@ test('A sole nondefault sender is usable, multiple nondefault senders and absent
 test('Unknown VAT produces the explicit follow-up and keeps resolved invoice details without a save confirmation', async () => {
   const fixture = database({ clients: [contact()], sender_profiles: [sender()] })
   for (const tax of [{ vat_payer: null }, { vat_payer: true, items: [{ description: 'Konzultace', quantity: 1, unit: 'h', unit_price: 5000, vat_rate: null }] }]) {
-    const result = await answerAssistant(input('Pro ABC s.r.o. za konzultace 5000 Kč.'), assistantDependencies(fixture, draft(tax), { prepareTask: noCall }))
-    assert.equal(result.answer, invoiceCopy('cs').tax)
+    const result = await answerAssistant(input('Pro ABC s.r.o. za konzultace 5000 Kč.' + (tax.vat_payer === true ? ' Jsem plátce DPH.' : '')), assistantDependencies(fixture, draft(tax), { prepareTask: noCall }))
+    assert.equal(result.answer, progressQuestion('cs', tax.vat_payer === null ? 'invoice_tax_status' : 'invoice_tax_rates'))
     assert.equal(result.draft.client_id, clientId); assert.equal(result.draft.client_address, 'Vlastní 10')
     assert.equal(result.draftInAccount, true); assert.equal(result.draftScope, 'account-a-scope')
     assert.equal(result.confirmation, undefined)

@@ -8,6 +8,30 @@ neblokuje nový požadavek. Již zadaný klient, položky, částka a DPH se př
 modelu a nezahodí se opakováním úvodních otázek. Při dalších krocích model dostává ověřený
 stav přihlášení ze serveru, nikoliv z tvrzení v chatu.
 
+Faktík se ptá na jeden chybějící údaj v každé odpovědi. U faktury začne klientem,
+pokračuje popisem položek, množstvím/částkou, měnou a údaji o DPH. Známé údaje
+z historie, zvoleného klienta a zobrazeného konceptu používá dál. Neúplný návrh
+modelu vyvolá otázku na další údaj, nikoliv obecnou chybu nebo smyšlenou hodnotu.
+U výdaje začne dodavatelem a doplní účel, částku, měnu a datum. Měnu ani datum
+nepřebírá pouze z výchozího nastavení aplikace; volitelný popis lze přeskočit.
+
+## Dočasná paměť chatu
+
+Zavření chatu, přechod mezi stránkami a obnovení stránky zachovají konverzaci
+i rozepsanou zprávu. Paměť patří ověřenému účtu a aktuální záložce (`sessionStorage`),
+platí dvě hodiny od poslední aktivity a lze ji vymazat tlačítkem **Nový chat**.
+Načtení historie ani pravidelná kontrola přihlášení tuto dobu neprodlužují.
+Přepnutí nebo odhlášení účtu paměť vymaže; při dočasné chybě ověření je historie
+skrytá a může se obnovit až po ověření stejného účtu. Prohlížeč může obnovit
+sessionStorage při obnovení záložky, proto se doba platnosti ověřuje vždy.
+
+Paměť je omezená na 40 zpráv a 150 tisíc znaků včetně návrhů. Model dostává
+nejvýše 24 posledních zpráv do 19 tisíc znaků. Potvrzovací tokeny se modelu
+neposílají. Čekající potvrzení nadále podléhá serverové platnosti 10 minut,
+vlastnictví a ochraně před opakováním. Dokončené, zrušené a nejisté akce se po
+otevření znovu nenabízejí; jejich token se odstraní. Po obnovení stránky během
+probíhající změny se vyžádá kontrola výsledku v aplikaci, změna se neopakuje.
+
 ## Faktura
 
 1. Uživatel zadá odběratele, položky, částku a měnu. Server vždy ověří klienta
@@ -86,7 +110,8 @@ Klíč se odvozuje ze stávajícího `CLERK_SECRET_KEY`, případně serverovéh
 expiraci, vlastnictví, tarif a aktuální stav záznamu. Před změnou atomicky vloží
 unikátní hash operace do existující soukromé tabulky `faktik_usage` z migrace 16.
 Stejnou kartu tak nelze použít podruhé ani přes jinou instanci Vercelu.
-Tokeny se neposílají modelu a neukládají se rozhovory.
+Tokeny se neposílají modelu a rozhovory se neukládají do databáze; dočasná
+paměť záložky je popsaná výše.
 
 Operaci provede konkrétní existující handler Faktura. Tím zůstávají zachované
 kontroly tarifu, číslování, uzamčení dokladů a původní odesílání PDF. Příjemce

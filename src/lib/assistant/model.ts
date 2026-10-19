@@ -22,7 +22,7 @@ export async function generateAction(config: AssistantConfig, messages: Assistan
         { role: 'system', content: `${actionInstructions(locale, final)}\nJSON output contract (schema): ${JSON.stringify(jsonSchema(responseSchema))}\nYou have no browser or implicit access to the internet. Only the explicit backend tools can return external facts.${attempt ? '\nThe previous reply was not a valid action. Return a JSON object with kind and answer. If details are missing, use kind=answer and ask for them; do not emit a partial draft or an invalid operation.' : ''}` },
         { role: 'user', content: JSON.stringify({ messages, context }) },
       ])
-      try { return parseModelAction(parseJsonOutput(output)) } catch {
+      try { return parseModelAction(parseJsonOutput(output), locale) } catch {
         if (attempt === 1) throw new AssistantError('PROVIDER_ERROR',502,{reason:'INVALID_OUTPUT'})
       }
     }

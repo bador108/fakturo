@@ -17,7 +17,7 @@ export class ConversationSession {
   private status: ConversationSessionStatus = 'unverified'
   private pending: Promise<ConversationLease | null> | undefined
 
-  constructor(private read: () => Promise<string | null>, private reset: () => void, private changed: (status: ConversationSessionStatus) => void) {}
+  constructor(private read: () => Promise<string | null>, private reset: (reason: 'account_changed' | 'unavailable' | 'forgotten') => void, private changed: (status: ConversationSessionStatus) => void) {}
 
   get generation(): number { return this.version }
   lease(): ConversationLease | null { return this.status === 'ready' && this.scope !== undefined ? { scope: this.scope, generation: this.version } : null }
@@ -34,7 +34,7 @@ export class ConversationSession {
     this.version++
     this.scope = undefined
     this.invalidate()
-    this.reset()
+    this.reset('forgotten')
   }
 
   refresh(): Promise<ConversationLease | null> {
@@ -44,7 +44,7 @@ export class ConversationSession {
       try {
         const next = await Promise.resolve().then(() => this.read())
         if (request !== this.request) return null
-        if (this.scope !== undefined && this.scope !== next) { this.version++; this.reset() }
+        if (this.scope !== undefined && this.scope !== next) { this.version++; this.reset('account_changed') }
         this.scope = next
         this.status = 'ready'
         this.changed(this.status)
@@ -54,7 +54,7 @@ export class ConversationSession {
         this.version++
         this.scope = undefined
         this.status = 'unavailable'
-        this.reset()
+        this.reset('unavailable')
         this.changed(this.status)
         return null
       } finally {

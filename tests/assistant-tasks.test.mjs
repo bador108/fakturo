@@ -60,7 +60,7 @@ test('Invoice commands start a real intake in ten languages without signup advic
   }
   const messages = [{ role: 'user', content: 'Vytvoř mi fakturu' }, { role: 'assistant', content: 'Komu fakturuješ?' }]
   const followup = await answerAssistant(input('Jsem zaregistrovaný chci abys mi vytvořil fakturu', messages), dependencies)
-  assert.match(followup.answer, /Komu fakturuješ/); assert(!/registr|generátor/.test(followup.answer))
+  assert.match(followup.answer, /Komu ji vystavujeme/); assert(!/registr|generátor/.test(followup.answer))
   await assert.rejects(answerAssistant(input('Vytvoř mi fakturu', [{ role: 'user', content: 'Pro ABC za konzultaci 5000 CZK.' }]), dependencies), { code: 'MODEL_NOT_CONFIGURED' })
 })
 

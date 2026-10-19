@@ -192,7 +192,7 @@ test('Old Vercel overrides use Omni for invoice conversations and skip retired r
     }
     const deps = { config: { ...configured, fetcher }, consumeQuota: async () => { quota++; return true }, lookupCompany: async () => { throw Error('Unexpected lookup') }, privateContext: async () => { throw Error('Unexpected account access') }, signInMessage: 'Sign in' }
     const first = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }] }), deps)
-    assert.match(first.answer, /Komu fakturuješ/); assert.equal(first.draft, undefined)
+    assert.match(first.answer, /Komu ji vystavujeme/); assert.equal(first.draft, undefined)
     assert.equal(calls, 0); assert.equal(quota, 0)
     const second = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }, { role: 'assistant', content: first.answer }, { role: 'user', content: 'Pro ABC za konzultaci 5000 CZK.' }] }), deps)
     assert.equal(second.draft.client_name, 'ABC'); assert.equal(second.draft.items[0].vat_rate, null)

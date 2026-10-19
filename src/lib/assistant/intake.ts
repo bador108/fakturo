@@ -1,6 +1,7 @@
 import type { AssistantLocale, AssistantMessage, AssistantReply } from './types'
 import { directKnowledgeAnswer, normalize } from './knowledge'
 import { taskTitle } from './tasks'
+import { progressQuestion } from './progress-copy'
 
 const clean = (text: string) => normalize(text).replace(/ł/g, 'l')
 const words = (text: string) => clean(text).split(' ')
@@ -20,6 +21,9 @@ const grammars: Grammar[] = [
   { nouns: 'faktura fakturu faktury', verbs: 'vytvor vytvorit vytvoris vytvoril vytvorila vystav vystavit vystavis vystavil vystavila priprav pripravit pripravis pripravil pripravila sprav spravit spravis spravil potrebujem potreboval potrebovala chcem chcel chcela', filler: 'mi ma mna pre prosim ta vas by si ste som mozes mozete mohol mohla mohli jednu novu dalsiu inu prihlaseny prihlasena zaregistrovany zaregistrovana' },
 ].map(grammar => ({ ...grammar, nouns: clean(grammar.nouns), verbs: clean(grammar.verbs), filler: clean(grammar.filler) }))
 const compiled = grammars.map(grammar => ({ ...grammar, nouns: new Set(words(grammar.nouns)), verbs: new Set(words(grammar.verbs)), allowed: new Set(words(`${grammar.nouns} ${grammar.verbs} ${grammar.filler}`)) }))
+const expenseNouns = ['vydaj naklad', 'expense', 'ausgabe', 'depense', 'gasto', 'spesa', 'wydatek', 'uitgave', 'despesa', 'vydavok']
+const expenseVerbs = ['pridej pridat pridas zaznamenej zaznamenat zapis zapsat zaeviduj uloz ulozit', 'add record log enter', 'hinzufugen erfassen trage ein', 'ajoute ajouter enregistre enregistrer', 'anade anadir registra registrar agrega agregar un', 'aggiungi aggiungere registra registrare inserisci', 'dodaj dodac zapisz zapisac', 'voeg toevoegen registreer registreren toe', 'adiciona adicionar regista registar registra registrar', 'pridaj pridat zaznamenaj zaznamenat zapis zapisat uloz ulozit']
+const expenses = grammars.map((grammar, index) => ({ nouns: new Set(words(expenseNouns[index])), verbs: new Set(words(`${grammar.verbs} ${expenseVerbs[index]}`)), allowed: new Set(words(`${expenseNouns[index]} ${grammar.verbs} ${expenseVerbs[index]} ${grammar.filler}`)), special: grammar.special }))
 const greetings = ['dobry den', 'dobry vecer', 'dobre rano', 'good morning', 'good afternoon', 'good evening', 'guten tag', 'guten morgen', 'buenos dias', 'buon giorno', 'dzien dobry', 'bom dia', 'boa tarde', 'boa noite', 'ahoj', 'cau', 'zdravim', 'nazdar', 'hello', 'hi', 'hey', 'hallo', 'bonjour', 'salut', 'hola', 'buongiorno', 'ciao', 'czesc', 'hej', 'hoi', 'goedemorgen', 'goedendag', 'ola'].map(clean)
 function requestText(text: string): string {
   let value = clean(text)
@@ -33,10 +37,10 @@ function requestText(text: string): string {
 const instructional = (text: string) => /^(jak|how|what|wie|was|comment|pourquoi|como|come|hoe|wat|ako|kde|where|wo|gdzie)\b/.test(text)
 const negative = (text: string) => /\b(not|never|nicht|pas|non|nie|niet|nao|nechci|nechcem|nevystavuj|nevytvarej)\b/.test(text)
 const notCreation = (text: string) => instructional(text) || negative(text)
-function creationRequest(text: string, bare: boolean): boolean {
+function creationRequest(text: string, bare: boolean, expense = false): boolean {
   const value = requestText(text), tokens = value.split(' ')
   if (!value || value.length > 300 || notCreation(value) || (bare && /\d|@|[€$£]/.test(text))) return false
-  return compiled.some(grammar => tokens.some(token => grammar.nouns.has(token)) && (tokens.some(token => grammar.verbs.has(token)) || grammar.special?.test(value)) && (!bare || tokens.every(token => grammar.allowed.has(token))))
+  return (expense ? expenses : compiled).some(grammar => tokens.some(token => grammar.nouns.has(token)) && (tokens.some(token => grammar.verbs.has(token)) || grammar.special?.test(value)) && (!bare || tokens.every(token => grammar.allowed.has(token))))
 }
 const freshRequest = (text: string) => /\b(novou|nova|dalsi|jinou|new|another|neue|andere|nouvelle|autre|nueva|otra|nuova|altra|nowa|kolejna|inna|nieuwe|outra|novu|dalsiu|inu)\b/.test(requestText(text))
 const introductions = new Set(['jsem prihlaseny', 'jsem uz prihlaseny', 'jsem zaregistrovany', 'jsem registrovany', 'i am logged in', 'i m logged in', 'i am registered', 'ich bin angemeldet', 'ich bin registriert', 'je suis connecte', 'je suis inscrit', 'estoy registrado', 'he iniciado sesion', 'sono registrato', 'jestem zalogowany', 'jestem zarejestrowany', 'ik ben ingelogd', 'ik ben geregistreerd', 'estou registado', 'estou registrado', 'som prihlaseny', 'som zaregistrovany'].map(clean))
@@ -66,20 +70,28 @@ function activeInvoice(messages: AssistantMessage[], locale: AssistantLocale): b
   }
   return concrete
 }
-const questions: Record<AssistantLocale, string> = {
- cs: 'Jasně, připravím ti návrh faktury. Komu fakturuješ, za co a za jakou částku? Přidej prosím měnu; údaje klienta můžeme dohledat podle názvu nebo IČO.',
- en: 'Sure, I’ll prepare an invoice draft. Who is it for, what are you billing, and what is the amount and currency? We can look up the customer by name or company ID.',
- de: 'Klar, ich bereite einen Rechnungsentwurf vor. Für wen ist die Rechnung, wofür und über welchen Betrag in welcher Währung? Den Kunden können wir über Namen oder Firmennummer suchen.',
- fr: 'Bien sûr, je vais préparer un brouillon de facture. Pour quel client, quelle prestation, quel montant et quelle devise ? Nous pouvons rechercher le client par nom ou identifiant d’entreprise.',
- es: 'Claro, prepararé un borrador de factura. ¿Para qué cliente, por qué concepto y con qué importe y moneda? Podemos buscar al cliente por nombre o identificador de empresa.',
- it: 'Certo, preparo una bozza di fattura. Per quale cliente, per quale servizio e con quale importo e valuta? Possiamo cercare il cliente per nome o identificativo aziendale.',
- pl: 'Jasne, przygotuję projekt faktury. Dla kogo, za co i na jaką kwotę oraz w jakiej walucie? Klienta możemy znaleźć po nazwie lub numerze firmy.',
- nl: 'Zeker, ik bereid een conceptfactuur voor. Voor wie is de factuur, waarvoor en voor welk bedrag en in welke valuta? We kunnen de klant zoeken op naam of bedrijfsnummer.',
- pt: 'Claro, vou preparar um rascunho de fatura. Para que cliente, por que serviço e com que valor e moeda? Podemos procurar o cliente pelo nome ou identificador da empresa.',
- sk: 'Jasné, pripravím ti návrh faktúry. Komu fakturuješ, za čo a za akú sumu? Pridaj prosím menu; údaje klienta môžeme vyhľadať podľa názvu alebo IČO.',
-}
+const questions = Object.fromEntries(['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk'].map(locale => [locale, progressQuestion(locale as AssistantLocale, 'invoice_recipient')])) as Record<AssistantLocale, string>
 export function invoiceIntake(question: string, locale: AssistantLocale, messages: AssistantMessage[]): AssistantReply | null {
   if (!creationRequest(question, true)) return null
   if (!freshRequest(question) && activeInvoice(messages.slice(0, -1), locale)) return null
   return { answer: questions[locale], source: 'knowledge', citations: [] }
+}
+export function expenseIntake(question: string, locale: AssistantLocale, messages: AssistantMessage[]): AssistantReply | null {
+  if (!creationRequest(question, true, true)) return null
+  let started = false, concrete = false
+  for (const message of messages.slice(0, -1)) {
+    if (message.role === 'assistant') {
+      const confirmation = message.content.match(/Displayed change \((unconfirmed|completed after confirmation)\): ([^\n]+)/)
+      if (confirmation?.[2] === taskTitle(locale, 'create_expense')) { started = confirmation[1] === 'unconfirmed'; concrete = started }
+      else if (message.content === progressQuestion(locale, 'expense_vendor')) started = true
+      continue
+    }
+    if (creationRequest(message.content, true, true)) { started = true; if (freshRequest(message.content)) concrete = false; continue }
+    if (creationRequest(message.content, true)) { started = false; concrete = false; continue }
+    const text = requestText(message.content)
+    if (!text || introductions.has(text) || instructional(text) || directKnowledgeAnswer(message.content, locale)) continue
+    if (started || creationRequest(message.content, false, true)) { started = true; concrete = true }
+  }
+  if (concrete && !freshRequest(question)) return null
+  return { answer: progressQuestion(locale, 'expense_vendor'), source: 'knowledge', citations: [] }
 }
