@@ -174,11 +174,11 @@
 .citations a { color: #426953; text-decoration: underline; overflow-wrap: anywhere; }
 .draftCard { margin-top: 8px; padding: 12px; border: 1px solid #a7f3d0; border-radius: 14px; font-size: 12px; }
 .draftCard p { margin: 8px 0; color: #64748b; font-size: 11px; line-height: 16px; }
-.appWidget .launcher { bottom: 96px; }
-.appWidget .panel { bottom: 156px; height: min(480px, calc(100dvh - 172px)); }
+.appWidget .launcher { bottom: max(20px, env(safe-area-inset-bottom)); }
+.appWidget .panel { bottom: max(80px, calc(env(safe-area-inset-bottom) + 60px)); height: min(480px, calc(100dvh - 112px)); }
 @media (max-width: 600px) {
- .appWidget .launcher { bottom: 84px; }
- .appWidget .panel { bottom: 140px; height: min(480px, calc(100dvh - 156px)); }
+ .appWidget .launcher { bottom: max(12px, env(safe-area-inset-bottom)); }
+ .appWidget .panel { bottom: max(68px, calc(env(safe-area-inset-bottom) + 56px)); height: min(480px, calc(100dvh - 84px)); }
 }
 @media print { .launcher, .panel { display: none; } }
 
