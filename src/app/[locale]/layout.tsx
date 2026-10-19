@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children, params: { locale } }: { c
     <html lang={locale}>
       <body className={`${dmSans.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
         {/* Každá skupina stránek si přidává vlastní překlady; sem patří jen to, co je všude. */}
-        <NextIntlClientProvider messages={pick(messages, ['common', 'country', 'consent'])}>
+        <NextIntlClientProvider messages={pick(messages, ['common', 'country', 'consent', 'support'])}>
           <CursorPreferenceLoader />
           <ToastProvider>{children}</ToastProvider>
           <CountryChooser />

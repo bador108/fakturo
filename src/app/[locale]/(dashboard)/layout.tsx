@@ -5,7 +5,6 @@ import { IntlScope } from '@/components/i18n/IntlScope'
 import { APP_NAMESPACES } from '@/i18n/scopes'
 import { Sidebar } from '@/components/Sidebar'
 import { AppClerkProvider } from '@/components/auth/AppClerkProvider'
-import { SupportButton } from '@/components/SupportButton'
 import { TopbarAccount } from '@/components/TopbarAccount'
 import { createServiceClient } from '@/lib/supabase'
 import { isAdmin, getEffectivePlan } from '@/lib/stripe'
@@ -49,7 +48,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </div>
         {children}
       </main>
-      <SupportButton />
     </div>
     </AppClerkProvider>
     </AppCountryProvider>

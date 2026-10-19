@@ -15,6 +15,10 @@ Respektuje rozměry displeje a bezpečné okraje. Otevření i zavření panelu 
 ikony jsou animované. Při omezeném pohybu jsou přechody okamžité a avatar statický.
 
 Ovládání zachovává Escape, návrat zaměření, čekání na odpověď a omezený pohyb.
+Dashboard i další přihlášené stránky mají pouze jednu plovoucí ikonku Faktíka.
+Společné okno má záložky Faktík a Podpora; druhá zachovává formuláře pro podporu,
+nápady a zpětnou vazbu přes `/api/support`. Přepínání záložek zachovává rozepsané
+zprávy i konverzaci. Veřejný web nadále otevírá přímo chat bez záložek podpory.
 Po přijetí celé odpovědi se ukáže její začátek. Odkazy na ceník, registraci a
 generátor jsou samostatné prokliknutelné akce.
 

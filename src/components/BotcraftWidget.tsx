@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, Send, Loader2 } from 'lucide-react'
 import { FakturoAvatar } from './assistant/FakturoAvatar'
+import { FaktikTabs, type FaktikView } from './assistant/FaktikTabs'
+import { SupportPanel } from './assistant/SupportPanel'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import styles from './BotcraftWidget.module.css'
 import { assistantCopy } from '@/lib/assistant/copy'
@@ -29,6 +31,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const copy = assistantCopy(locale)
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)') !== false
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState<FaktikView>('chat')
   const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question, copy.pricingQuestion, copy.helpQuestion])
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: copy.welcome }])
   const [input, setInput] = useState('')
@@ -44,12 +47,13 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   }, [copy.question, copy.welcome, copy.pricingQuestion, copy.helpQuestion])
 
   useEffect(() => {
+    if (view !== 'chat') return
     if (!loading && messages.at(-1)?.role === 'assistant' && messages.at(-1)?.content) lastReplyRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
     else bottomRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
-  }, [messages, loading, reducedMotion])
+  }, [messages, loading, reducedMotion, view])
 
   useEffect(() => {
-    if (open && !loading) inputRef.current?.focus()
+    if (open && !loading && !inputRef.current?.closest('[hidden]')) inputRef.current?.focus()
   }, [open, loading])
 
   function close() {
@@ -160,6 +164,8 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
             </button>
           </div>
 
+          {inApp && <FaktikTabs active={view} onChange={setView} />}
+          <div id="faktik-chat-view" role={inApp ? 'tabpanel' : undefined} aria-labelledby={inApp ? 'faktik-chat-tab' : undefined} hidden={view !== 'chat'} className={styles.chatView}>
           <div className={styles.messages} aria-live="polite" aria-busy={loading}>
             {messages.map((message, index) => (
               <div key={index} ref={index === messages.length-1 ? lastReplyRef : undefined} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
@@ -227,6 +233,10 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
               </button>
             </div>
           </div>
+          </div>
+          {inApp && <div id="faktik-support-view" role="tabpanel" aria-labelledby="faktik-support-tab" hidden={view !== 'support'} className={styles.supportView}>
+            <SupportPanel />
+          </div>}
         </motion.div>
       )}
       </AnimatePresence>
