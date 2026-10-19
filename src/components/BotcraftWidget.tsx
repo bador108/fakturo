@@ -9,7 +9,7 @@ import { FaktikTabs, type FaktikView } from './assistant/FaktikTabs'
 import { SupportPanel } from './assistant/SupportPanel'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import styles from './BotcraftWidget.module.css'
-import { assistantCopy } from '@/lib/assistant/copy'
+import { assistantCopy, assistantErrorMessage } from '@/lib/assistant/copy'
 import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
 import type { AssistantLocale, InvoiceDraft, Citation } from '@/lib/assistant/types'
 
@@ -76,7 +76,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
       })
       const result = await response.json()
       if (!response.ok) {
-        const message = ['NOT_READY','MODEL_NOT_CONFIGURED','MIGRATION_REQUIRED','QUOTA_UNAVAILABLE'].includes(result.code) ? copy.unavailable : result.code === 'RATE_LIMIT' ? copy.rateLimit : result.code === 'SEARCH_UNAVAILABLE' ? copy.searchUnavailable : copy.error
+        const message = assistantErrorMessage(locale, result.code)
         setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message }])
         return
       }

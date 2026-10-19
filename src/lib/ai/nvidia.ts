@@ -24,7 +24,8 @@ export async function completeNvidia(config: NvidiaConfig, messages: NvidiaMessa
     }, 30_000)
     const choice = (data.choices as { finish_reason?: string; message?: { content?: unknown } }[] | undefined)?.[0]
     // Never display reasoning_content; truncated output must not prefill financial data.
-    if (choice?.finish_reason !== 'stop' || typeof choice?.message?.content !== 'string' || !choice.message.content.trim()) throw new NvidiaError('PROVIDER_ERROR')
+    if (choice?.finish_reason === 'length') throw new NvidiaError('PROVIDER_ERROR', { reason: 'INCOMPLETE_OUTPUT' })
+    if (choice?.finish_reason !== 'stop' || typeof choice?.message?.content !== 'string' || !choice.message.content.trim()) throw new NvidiaError('PROVIDER_ERROR', { reason: 'INVALID_OUTPUT' })
     return choice.message.content.trim()
   } catch (error) {
     if (error instanceof NvidiaError) throw error

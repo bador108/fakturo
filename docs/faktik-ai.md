@@ -81,6 +81,9 @@ poskytovatele a indexu pro aktuální jazyk. Tlačítko kontroly volá každou z
 rolí s malými zkušebními daty a umělým ukázkovým dokladem. Výsledky rozlišují
 chybějící konfiguraci/přístup, limit a chybu poskytovatele. Supabase je vykázaná
 samostatně, aby se chyba migrace nezaměňovala s nefunkčním AI modelem.
+U selhání modelu správce vidí také HTTP stav nebo rozlišení timeoutu,
+síťové chyby, neplatné odpovědi a uříznutého výstupu; kontrola ukáže i dobu volání.
+Text chyby od poskytovatele, konverzace ani klíč se do výsledku nepřenášejí.
 
 Stránka a POST `/api/assistant/diagnostics` jsou pouze pro přihlášeného správce
 s ověřeným primárním e-mailem. Diagnostika nepřenáší zákaznické doklady a nevrací
@@ -95,6 +98,19 @@ CLI kontroluje jen poskytovatele, databázovou funkci je nutné ověřit v aplik
 nebo nedostupný transport. Logy obsahují pouze model a stav, nikoliv klíč,
 konverzaci nebo dokument. Při neúspěšné diagnostice ověř také nasazený commit a
 dostupnost konkrétního modelu v NVIDIA účtu.
+
+Chat rozlišuje chyby nastavení místo jedné obecné výzvy ke zkoušení později:
+
+| Kód odpovědi `/api/assistant/chat` | Co ověřit |
+| --- | --- |
+| `MODEL_NOT_CONFIGURED` | Vybraný `FAKTIK_CHAT_PROVIDER` a jeho API klíč v prostředí nasazení |
+| `NOT_READY` | Přístup k nastavenému modelu, správný název modelu a platný klíč |
+| `MIGRATION_REQUIRED` | Funkci `consume_faktik_quota` z migrace 16 ve správném Supabase projektu |
+| `QUOTA_UNAVAILABLE` | Serverové připojení k Supabase a oprávnění volat funkci limitů |
+
+Z chybového kódu samotného nelze ověřit stav produkce. Výsledek kontroly modelů
+a Supabase v administraci je potřeba vyhodnotit odděleně. Chyby limitů se
+neobcházejí přímým voláním modelu.
 
 Gemini zůstává volitelným poskytovatelem ověřeného webového hledání přes Google
 Search (`GEMINI_API_KEY`, případně `GOOGLE_API_KEY`). NVIDIA chat bez tohoto

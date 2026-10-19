@@ -5,7 +5,7 @@ import path from 'node:path'
 const require = createRequire(import.meta.url)
 const load = name => require(path.join(process.env.FAKTIK_TEST_BUILD, name))
 const { answerAssistant, parseAssistantRequest } = load('assistant/service.js')
-const { assistantCopy } = load('assistant/copy.js')
+const { assistantCopy, assistantErrorMessage } = load('assistant/copy.js')
 const { knowledgeChunks, pricingKnowledge, safeCitation } = load('assistant/knowledge.js')
 const { parseInvoiceDraft, applyInvoiceDraft, savePendingDraft, consumePendingDraft } = load('assistant/draft.js')
 const { privateContext, consumeQuota } = load('assistant/server-tools.js')
@@ -22,6 +22,22 @@ const deps = { config:null, consumeQuota:noCall, lookupCompany:noCall, privateCo
 const response = content => new Response(JSON.stringify({ choices:[{finish_reason:'stop',message:{content:typeof content==='string'?content:JSON.stringify(content),reasoning_content:'INTERNAL REASONING'}}] }), {status:200})
 const nvidia = fetcher => ({ provider:'nvidia', apiKey:'test-only-nvidia-key', model:'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', fetcher })
 const rawDraft = {client_name:'Testovací klient',currency:'EUR',vat_payer:null,items:[{description:'Web',quantity:2,unit:'h',unit_price:125.5,vat_rate:null}]}
+
+test('Configuration, model access, missing migration and quota failures stay distinct in every language', () => {
+  for (const locale of locales) {
+    const codes = ['MODEL_NOT_CONFIGURED', 'NOT_READY', 'MIGRATION_REQUIRED', 'QUOTA_UNAVAILABLE']
+    const messages = codes.map(code => assistantErrorMessage(locale, code))
+    assert.equal(new Set(messages).size, codes.length)
+    assert(messages.every(message => message !== assistantCopy(locale).unavailable))
+    assert.equal(assistantErrorMessage(locale, 'RATE_LIMIT'), assistantCopy(locale).rateLimit)
+    assert.equal(assistantErrorMessage(locale, 'SEARCH_UNAVAILABLE'), assistantCopy(locale).searchUnavailable)
+    for (const untrusted of ['secret provider response', null, { key: 'secret' }]) assert.equal(assistantErrorMessage(locale, untrusted), assistantCopy(locale).error)
+  }
+  assert.match(assistantErrorMessage('cs', 'MODEL_NOT_CONFIGURED'), /nemá nastavené/)
+  assert.match(assistantErrorMessage('cs', 'NOT_READY'), /nepovolil přístup/)
+  assert.match(assistantErrorMessage('cs', 'MIGRATION_REQUIRED'), /Nastavení limitů AI není dokončené/)
+  assert.match(assistantErrorMessage('cs', 'QUOTA_UNAVAILABLE'), /ověřit limit/)
+})
 
 test('Direct knowledge works in all ten languages without any API or account access', async () => {
   for (const locale of locales) {
