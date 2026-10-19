@@ -274,14 +274,19 @@ test('Origin uses the public Host behind Next proxies, rejects foreign/null orig
     process.env.NODE_ENV='production';assert(!isSameOriginRequest(request('http://fakturo.online')))
   }finally{if(saved===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=saved}
 })
-test('Chat explicitly defaults to NVIDIA Nano; Gemini is selected only by configuration', () => {
+test('Chat defaults to the working Omni model and migrates the retired Nano override; Gemini remains explicit', () => {
   const keys=['NVIDIA_API_KEY','NVIDIA_CHAT_MODEL','GEMINI_API_KEY','GOOGLE_API_KEY','GEMINI_MODEL','FAKTIK_CHAT_PROVIDER','FAKTIK_RETRIEVAL'];const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]))
   try {
     for(const key of keys)delete process.env[key]
     assert.equal(assistantConfig(),null)
     process.env.NVIDIA_API_KEY='test-only-nvidia';assert.equal(assistantConfig().provider,'nvidia')
-    assert.equal(assistantConfig().model,'nvidia/nemotron-3-nano-30b-a3b')
-    assert(assistantConfig().retrieval)
+    assert.equal(assistantConfig().model,'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning')
+    assert.equal(assistantConfig().retrieval,undefined)
+    process.env.NVIDIA_CHAT_MODEL=' nvidia/nemotron-3-nano-30b-a3b '
+    assert.equal(assistantConfig().model,'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning')
+    process.env.NVIDIA_CHAT_MODEL='nvidia/custom-available-chat'
+    assert.equal(assistantConfig().model,'nvidia/custom-available-chat')
+    delete process.env.NVIDIA_CHAT_MODEL
     process.env.GEMINI_API_KEY='test-only-gemini';assert.equal(assistantConfig().provider,'nvidia')
     assert.equal(assistantConfig().searchConfig.apiKey,'test-only-gemini')
     process.env.FAKTIK_CHAT_PROVIDER='gemini';assert.equal(assistantConfig().provider,'gemini')

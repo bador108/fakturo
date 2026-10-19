@@ -6,7 +6,8 @@ import fs from 'node:fs'
 
 const require = createRequire(import.meta.url)
 const load = name => require(path.join(process.env.FAKTIK_TEST_BUILD, name))
-const { NVIDIA_MODELS } = load('ai/config.js')
+const { NVIDIA_MODELS, nvidiaRoleConfig, nvidiaRetrievalConfig } = load('ai/config.js')
+const { assistantConfig } = load('assistant/config.js')
 const { embedNvidia, rerankNvidia } = load('ai/nvidia-retrieval.js')
 const { buildKnowledgeIndex, validKnowledgeIndex, rankEmbeddings } = load('assistant/retrieval-index.js')
 const { knowledgeChunks } = load('assistant/knowledge.js')
@@ -20,6 +21,8 @@ const config = (model, fetcher) => ({ apiKey: 'test-only-secret', model, fetcher
 const image = new Uint8Array(fs.readFileSync('tests/fixtures/nvidia-document.png'))
 const blocks = [{ type: 'Title', text: 'Fakturo Test Shop' }, { type: 'Table', text: '| Item | Total |\n| Service | CZK 123.45 |' }]
 const layoutResponse = args => ({ choices: [{ finish_reason: 'tool_calls', message: { tool_calls: [{ function: { name: 'markdown_bbox', arguments: JSON.stringify(args) } }] } }] })
+// Exercise optional retrieval transports independently of retired production defaults.
+const probeModels = { ...NVIDIA_MODELS, embedding: 'nvidia/test-embed', rerank: 'nvidia/test-rerank' }
 
 test('Embedding contract fixes the endpoint, preserves result order and rejects malformed vectors', async () => {
   const result = await embedNvidia(config(NVIDIA_MODELS.embedding, async (url, options) => {
@@ -129,26 +132,27 @@ test('Nemotron Parse accepts only its expected data tool output and never execut
 })
 test('Diagnostics isolate all five model roles, return no keys and detect individual failures', async t => {
   t.mock.method(console, 'error', () => {})
-  const configure = role => config(NVIDIA_MODELS[role], async (_url, options) => {
+  const configure = role => config(probeModels[role], async (_url, options) => {
     const body = JSON.parse(options.body)
     if (role === 'embedding') return json({ data: [{ index: 0, embedding: [1, 0] }] })
     if (role === 'rerank') return json({ rankings: [{ index: 0, logit: 1 }, { index: 1, logit: 0 }] })
     if (role === 'parse') return json(layoutResponse(blocks))
     const output = role === 'chat' ? { ok: true } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }
-    assert.equal(body.model, NVIDIA_MODELS[role])
+    assert.equal(body.model, probeModels[role])
     return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(output) } }] })
   })
   const checks = await checkNvidiaModels(image, configure)
   assert.equal(checks.length, 5); assert(checks.every(c => c.status === 'OK'))
   assert(!JSON.stringify(checks).includes('test-only-secret'))
-  const failed = await checkNvidiaModels(image, role => role === 'embedding' ? config(NVIDIA_MODELS.embedding, async () => new Response('', { status: 429 })) : null)
+  const failed = await checkNvidiaModels(image, role => role === 'embedding' ? config(probeModels.embedding, async () => new Response('', { status: 429 })) : null)
   assert.equal(failed.find(c => c.role === 'embedding').status, 'RATE_LIMIT')
-  assert(failed.filter(c => c.role !== 'embedding').every(c => c.status === 'NOT_READY'))
+  assert(failed.filter(c => !['embedding', 'rerank'].includes(c.role)).every(c => c.status === 'NOT_READY'))
+  assert.equal(failed.find(c => c.role === 'rerank').status, 'RETIRED')
 })
 
 test('Owner diagnostics distinguish HTTP errors, timeouts, network failures and invalid output without leaking provider content', async t => {
   t.mock.method(console, 'error', () => {})
-  const report = await checkNvidiaModels(image, role => config(NVIDIA_MODELS[role], async () => {
+  const report = await checkNvidiaModels(image, role => config(probeModels[role], async () => {
     if (role === 'chat') return new Response('secret API key and conversation must never be returned', { status: 400 })
     if (role === 'vision') throw new DOMException('secret provider details', 'TimeoutError')
     if (role === 'embedding') throw new TypeError('secret network details')
@@ -164,4 +168,52 @@ test('Owner diagnostics distinguish HTTP errors, timeouts, network failures and 
   assert(report.every(check => typeof check.durationMs === 'number' && check.durationMs >= 0))
   assert(!JSON.stringify(report).includes('secret'))
   await assert.rejects(completeNvidia(config(NVIDIA_MODELS.chat, async () => json({ choices: [{ finish_reason: 'length', message: { content: '{"ok":' } }] })), []), error => error.code === 'PROVIDER_ERROR' && error.details.reason === 'INCOMPLETE_OUTPUT')
+})
+
+test('Old Vercel overrides use Omni for invoice conversations and skip retired retrieval roles without bypassing quota', async () => {
+  const keys = ['NVIDIA_API_KEY', 'FAKTIK_CHAT_PROVIDER', 'NVIDIA_CHAT_MODEL', 'NVIDIA_EMBEDDING_MODEL', 'NVIDIA_RERANK_MODEL', 'NVIDIA_VISION_MODEL', 'NVIDIA_PARSE_MODEL', 'FAKTIK_RETRIEVAL']
+  const saved = Object.fromEntries(keys.map(key => [key, process.env[key]]))
+  try {
+    for (const key of keys) delete process.env[key]
+    Object.assign(process.env, {
+      NVIDIA_API_KEY: 'test-only-secret', FAKTIK_CHAT_PROVIDER: 'nvidia', FAKTIK_RETRIEVAL: 'hybrid',
+      NVIDIA_CHAT_MODEL: 'nvidia/nemotron-3-nano-30b-a3b',
+      NVIDIA_EMBEDDING_MODEL: 'nvidia/llama-nemotron-embed-1b-v2', NVIDIA_RERANK_MODEL: 'nvidia/llama-nemotron-rerank-1b-v2',
+    })
+    assert.equal(nvidiaRetrievalConfig(), undefined)
+    let calls = 0, quota = 0
+    const configured = assistantConfig()
+    const draft = { client_name: 'ABC', currency: 'CZK', vat_payer: null, items: [{ description: 'Konzultace', quantity: 1, unit_price: 5000, vat_rate: null }] }
+    const fetcher = async (url, options) => {
+      calls++
+      assert.equal(url, 'https://integrate.api.nvidia.com/v1/chat/completions')
+      assert.equal(JSON.parse(options.body).model, NVIDIA_MODELS.vision)
+      return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(calls === 1 ? { kind: 'answer', answer: 'Jasně. Pro koho má faktura být a za co ji vystavuješ?' } : { kind: 'prepare_invoice', answer: 'Návrh je připravený ke kontrole.', draft }) } }] })
+    }
+    const deps = { config: { ...configured, fetcher }, consumeQuota: async () => { quota++; return true }, lookupCompany: async () => { throw Error('Unexpected lookup') }, privateContext: async () => { throw Error('Unexpected account access') }, signInMessage: 'Sign in' }
+    const first = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }] }), deps)
+    assert.match(first.answer, /Pro koho/); assert.equal(first.draft, undefined)
+    const second = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }, { role: 'assistant', content: first.answer }, { role: 'user', content: 'Pro ABC za konzultaci 5000 CZK.' }] }), deps)
+    assert.equal(second.draft.client_name, 'ABC'); assert.equal(second.draft.items[0].vat_rate, null)
+    assert.equal(calls, 2); assert.equal(quota, 2)
+    const probed = []
+    const report = await checkNvidiaModels(image, role => {
+      const selected = nvidiaRoleConfig(role)
+      return selected ? { ...selected, fetcher: async () => {
+        probed.push(role)
+        if (role === 'parse') return json(layoutResponse(blocks))
+        return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(role === 'chat' ? { ok: true } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }) } }] })
+      } } : null
+    })
+    assert.deepEqual(probed.sort(), ['chat', 'parse', 'vision'])
+    assert(report.filter(item => ['embedding', 'rerank'].includes(item.role)).every(item => item.status === 'RETIRED'))
+    process.env.NVIDIA_EMBEDDING_MODEL = probeModels.embedding; process.env.NVIDIA_RERANK_MODEL = probeModels.rerank
+    assert(nvidiaRetrievalConfig())
+    process.env.FAKTIK_RETRIEVAL = 'local'; assert.equal(nvidiaRetrievalConfig(), undefined)
+  } finally { for (const key of keys) if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key] }
+})
+
+test('HTTP 410 is identified as a retired model rather than a transient provider error', async t => {
+  t.mock.method(console, 'error', () => {})
+  await assert.rejects(completeNvidia(config('nvidia/other-retired-model', async () => new Response('private upstream body', { status: 410 })), []), error => error.code === 'NOT_READY' && error.details.httpStatus === 410 && error.details.reason === 'MODEL_RETIRED')
 })

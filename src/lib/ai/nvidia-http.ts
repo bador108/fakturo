@@ -19,7 +19,7 @@ export async function nvidiaRequest(config: NvidiaConfig, url: string, body: unk
     received = true
     if (!response.ok) {
       console.error('Faktík NVIDIA request failed', { model: config.model, status: response.status })
-      throw new NvidiaError(response.status === 429 ? 'RATE_LIMIT' : [401, 403, 404].includes(response.status) ? 'NOT_READY' : 'PROVIDER_ERROR', { httpStatus: response.status, reason: 'HTTP_ERROR' })
+      throw new NvidiaError(response.status === 429 ? 'RATE_LIMIT' : [401, 403, 404, 410].includes(response.status) ? 'NOT_READY' : 'PROVIDER_ERROR', { httpStatus: response.status, reason: response.status === 410 ? 'MODEL_RETIRED' : 'HTTP_ERROR' })
     }
     const data: unknown = await response.json()
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw new NvidiaError('PROVIDER_ERROR', { reason: 'INVALID_RESPONSE' })

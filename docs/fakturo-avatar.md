@@ -37,8 +37,8 @@ podklady o produktu, nikoliv skutečná zákaznická data. Soubor zůstává na 
 - Volný dotaz používá model a až pět vybraných pasáží + skutečný ceník. Do znalostního
   souboru nepatří klíče ani údaje konkrétních zákazníků.
 
-Faktík nyní používá výslovné role NVIDIA: Nano pro chat a návrhy faktur,
-Omni pro snímky dokladů, Embed + Rerank pro vyhledávání v podkladech a Parse
+Faktík nyní používá výslovné role NVIDIA: Omni pro chat, návrhy faktur
+a snímky dokladů, místní hledání v podkladech a Parse
 pro podrobné čtení struktury složitých dokladů. Výchozí poskytovatel chatu je
 NVIDIA; Gemini se použije pro chat jen při `FAKTIK_CHAT_PROVIDER=gemini`.
 Přehled modelů, proměnné, indexace a správcovská kontrola připojení jsou popsané
