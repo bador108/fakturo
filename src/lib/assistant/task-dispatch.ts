@@ -37,16 +37,19 @@ export async function dispatchTask(task: AppTask, original: Request): Promise<Re
       const { auth } = await import('@clerk/nextjs/server')
       const { createServiceClient } = await import('../supabase')
       const { generateInvoiceNumber } = await import('../utils')
+      const { invoiceSender } = await import('./invoice-context')
       const { userId } = await auth()
       if (!userId) return Response.json({ code: 'UNAUTHORIZED' }, { status: 401 })
       const db = createServiceClient()
       const [profile, last] = await Promise.all([
-        db.from('sender_profiles').select('*').eq('user_id', userId).eq('is_default', true).maybeSingle(),
+        invoiceSender(userId),
         db.from('invoices').select('invoice_number').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
       ])
-      if (profile.error || last.error || !profile.data?.name) return Response.json({ code: 'INVALID' }, { status: 409 })
-      const p = profile.data
-      const body = { invoice_type: 'faktura', status: 'draft', invoice_number: generateInvoiceNumber(last.data?.invoice_number), sender_name: p.name, sender_address: p.address ?? '', sender_city: p.city ?? '', sender_zip: p.zip ?? '', sender_country: p.country, sender_ico: p.ico ?? '', sender_dic: p.dic ?? '', sender_bank: p.bank_account ?? '', sender_iban: p.iban ?? '', sender_email: p.email ?? '', sender_phone: p.phone ?? '', client_country: p.country, payment_method: 'bank_transfer', reverse_charge: false, ...task.payload }
+      if (last.error || !profile.name) return Response.json({ code: 'INVALID' }, { status: 409 })
+      const p = profile
+      const invoicePayload = { ...task.payload }
+      delete invoicePayload.client_id
+      const body = { invoice_type: 'faktura', status: 'draft', invoice_number: generateInvoiceNumber(last.data?.invoice_number), sender_name: p.name, sender_address: p.address ?? '', sender_city: p.city ?? '', sender_zip: p.zip ?? '', sender_country: p.country, sender_ico: p.ico ?? '', sender_dic: p.dic ?? '', sender_bank: p.bank_account ?? '', sender_iban: p.iban ?? '', sender_email: p.email ?? '', sender_phone: p.phone ?? '', payment_method: 'bank_transfer', reverse_charge: false, ...invoicePayload }
       return (await import('../../app/api/invoices/route')).POST(request('/api/invoices', 'POST', body))
     }
   }

@@ -16,6 +16,7 @@ import type { AssistantLocale, InvoiceDraft, Citation } from '@/lib/assistant/ty
 import { taskCopy } from '@/lib/assistant/task-copy'
 import type { TaskConfirmation } from '@/lib/assistant/tasks'
 import { conversationHistory } from '@/lib/assistant/conversation'
+import { ConversationSession, readConversationScope, type ConversationSessionStatus } from '@/lib/assistant/session'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -46,6 +47,26 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', content: copy.welcome }])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [sessionStatus, setSessionStatus] = useState<ConversationSessionStatus>('unverified')
+  const messagesRef = useRef(messages)
+  messagesRef.current = messages
+  const currentRequest = useRef(0)
+  const requestAbort = useRef<AbortController | null>(null)
+  const mounted = useRef(true)
+  const welcome = useRef(copy.welcome)
+  welcome.current = copy.welcome
+  const sessionRef = useRef<ConversationSession | null>(null)
+  if (!sessionRef.current) sessionRef.current = new ConversationSession(readConversationScope, () => {
+    currentRequest.current++
+    requestAbort.current?.abort()
+    if (!mounted.current) return
+    const initial: Message[] = [{ role: 'assistant', content: welcome.current }]
+    messagesRef.current = initial
+    setMessages(initial)
+    setInput('')
+    setLoading(false)
+  }, status => { if (mounted.current) setSessionStatus(status) })
+  const session = sessionRef.current
   const bottomRef = useRef<HTMLDivElement>(null)
   const lastReplyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -55,6 +76,33 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
     setSuggestedQuestions([copy.question, copy.pricingQuestion, copy.helpQuestion])
     setMessages([{ role: 'assistant', content: copy.welcome }])
   }, [copy.question, copy.welcome, copy.pricingQuestion, copy.helpQuestion])
+
+  useEffect(() => {
+    mounted.current = true
+    const requestEpoch = currentRequest
+    return () => { mounted.current = false; requestEpoch.current++; requestAbort.current?.abort(); session.invalidate() }
+  }, [session])
+
+  useEffect(() => {
+    if (!open) return
+    session.invalidate()
+    void session.refresh()
+    const verify = () => { if (document.visibilityState !== 'hidden') void session.refresh() }
+    const visibility = () => { session.invalidate(); verify() }
+    const hide = () => session.invalidate()
+    window.addEventListener('focus', verify)
+    window.addEventListener('blur', hide)
+    window.addEventListener('pageshow', verify)
+    document.addEventListener('visibilitychange', visibility)
+    const timer = window.setInterval(verify, 15000)
+    return () => {
+      window.removeEventListener('focus', verify)
+      window.removeEventListener('blur', hide)
+      window.removeEventListener('pageshow', verify)
+      document.removeEventListener('visibilitychange', visibility)
+      window.clearInterval(timer)
+    }
+  }, [open, session])
 
   useEffect(() => {
     if (view !== 'chat') return
@@ -74,17 +122,28 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   async function send() {
     const text = input.trim()
     if (!text || loading) return
-    const newMessages: Message[] = [...messages, { role: 'user', content: text }]
-    setMessages([...newMessages, { role: 'assistant', content: '' }])
-    setInput('')
+    const request = ++currentRequest.current
+    const generation = session.generation
     setLoading(true)
-
     try {
+      // Check cookies again before forwarding any conversation. A change of account clears it.
+      const lease = await session.refresh()
+      if (!lease || lease.generation !== generation || request !== currentRequest.current) return
+      const newMessages: Message[] = [...messagesRef.current, { role: 'user', content: text }]
+      setMessages([...newMessages, { role: 'assistant', content: '' }])
+      setInput('')
+      const controller = new AbortController()
+      requestAbort.current = controller
       const response = await fetch('/api/assistant/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-faktik-conversation-scope': lease.scope ?? 'anonymous' },
         body: JSON.stringify({ locale, messages: conversationHistory(newMessages) }),
+        signal: controller.signal,
       })
       const result = await response.json()
+      if (request !== currentRequest.current || !mounted.current) return
+      if (result.code === 'SESSION_CHANGED') { session.forget(); await session.refresh(); return }
+      await session.refresh()
+      if (request !== currentRequest.current || !session.matches(lease) || !mounted.current) return
       if (!response.ok) {
         const message = assistantErrorMessage(locale, result.code)
         setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message, failed: true }])
@@ -103,9 +162,9 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
       const draftScope = typeof result.draftScope === 'string' && /^[a-f0-9]{64}$/.test(result.draftScope) ? result.draftScope : undefined
       setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, actions, draft, confirmation, draftInAccount: result.draftInAccount === true, draftScope }])
     } catch {
-      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error, failed: true }])
+      if (request === currentRequest.current && mounted.current && session.lease()) setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error, failed: true }])
     } finally {
-      setLoading(false)
+      if (request === currentRequest.current && mounted.current) setLoading(false)
     }
   }
 
@@ -181,6 +240,8 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
           {inApp && <FaktikTabs active={view} onChange={setView} />}
           <div id="faktik-chat-view" role={inApp ? 'tabpanel' : undefined} aria-labelledby={inApp ? 'faktik-chat-tab' : undefined} hidden={view !== 'chat'} className={styles.chatView}>
           <div className={styles.messages} aria-live="polite" aria-busy={loading}>
+            {sessionStatus !== 'ready' && <div className={styles.messageRow}><div className={styles.bubble}>{sessionStatus === 'unavailable' ? copy.error : copy.welcome}</div></div>}
+            <div hidden={sessionStatus !== 'ready'}>
             {messages.map((message, index) => (
               <div key={index} ref={index === messages.length-1 ? lastReplyRef : undefined} className={`${styles.messageRow} ${message.role === 'user' ? styles.userRow : ''}`}>
                 {message.role === 'assistant' && (
@@ -203,20 +264,21 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                 {!!message.citations?.length && <div className={styles.citations} aria-label={copy.sources}>
                   {message.citations.filter(c => !message.actions?.some(a => a.url === c.url)).map(citation => <a key={citation.url} href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a>)}
                 </div>}
-                {message.draft && <div className={styles.draftCard}>
+                {message.draft && !message.confirmation && <div className={styles.draftCard}>
                   <strong>{copy.draftTitle}</strong><div>{message.draft.client_name}</div>
                   {message.draft.items.map((item, itemIndex) => <div key={itemIndex}>{item.description} · {item.quantity} × {new Intl.NumberFormat(locale,{style:'currency',currency:message.draft!.currency}).format(item.unit_price)}</div>)}
                   <p>{message.savedDraftUrl ? taskCopy(locale).done : copy.reviewNote}</p>
                   <button type="button" className={styles.question} onClick={()=>message.savedDraftUrl ? window.location.assign(message.savedDraftUrl) : reviewDraft(message.draft!,message.draftInAccount,message.draftScope)}>{copy.review}</button>
                 </div>}
-                {message.confirmation && <TaskConfirmationCard confirmation={message.confirmation} locale={locale} onDone={action => {
+                {message.confirmation && <TaskConfirmationCard confirmation={message.confirmation} locale={locale} session={session} onDone={action => {
+                  if (!mounted.current) return
                   setMessages(previous => [...previous.map((item, itemIndex) => itemIndex === index ? { ...item, completed: true, ...(item.draft && action && /\/invoices\/[0-9a-f-]{36}$/.test(action.url) ? { savedDraftUrl: action.url } : {}) } : item), { role: 'assistant', content: `${message.confirmation!.title}: ${taskCopy(locale).done}`, actions: action ? [action] : [] }])
                 }} />}
                 </div>
               </div>
             ))}
 
-            {messages.length === 1 && !loading && (
+            {messages.length === 1 && !loading && sessionStatus === 'ready' && (
               <div className={styles.questions}>
                 {suggestedQuestions.map(question => (
                   <button key={question} type="button" className={styles.question} onClick={() => {
@@ -226,6 +288,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                 ))}
               </div>
             )}
+            </div>
             <div ref={bottomRef} />
           </div>
 
@@ -235,17 +298,17 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                 ref={inputRef}
                 type="text"
                 maxLength={6000}
-                value={input}
+                value={sessionStatus === 'ready' ? input : ''}
                 onChange={event => setInput(event.target.value)}
                 onKeyDown={event => {
                   if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) send()
                 }}
                 placeholder={copy.placeholder}
                 aria-label={copy.input}
-                disabled={loading}
+                disabled={loading || sessionStatus !== 'ready'}
                 className={styles.input}
               />
-              <button type="button" onClick={send} aria-label={copy.send} disabled={!input.trim() || loading} className={styles.send}>
+              <button type="button" onClick={send} aria-label={copy.send} disabled={!input.trim() || loading || sessionStatus !== 'ready'} className={styles.send}>
                 {loading ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
               </button>
             </div>

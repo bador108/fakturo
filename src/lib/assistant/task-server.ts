@@ -3,6 +3,8 @@ import { signTask, type SignedTask } from './task-token'
 import { parseAppTask } from './task-validation'
 import { taskTitle, taskPayloadLines, type AppTask, type TaskConfirmation, type AppPage } from './tasks'
 import type { AssistantLocale, AssistantMessage } from './types'
+import { invoiceSender, resolveInvoiceCustomer } from './invoice-context'
+import { parseInvoiceDraft } from './draft'
 
 const getDatabase = async () => (await import('@/lib/supabase')).createServiceClient()
 const getPlan = async (userId: string) => (await import('@/lib/plan')).getUserPlan(userId)
@@ -37,11 +39,11 @@ export async function authorizeTask(task: AppTask, userId: string, deps: TaskSer
   if (!task.id && !['set_reminders', 'create_invoice_draft'].includes(task.operation)) return null
   const db = await (deps.getDb ?? getDatabase)()
   if (task.operation === 'create_invoice_draft') {
-    const { data, error } = await db.from(table).select(fields).eq('user_id', userId).eq('is_default', true).maybeSingle()
-    if (error) throw new TaskError('DATABASE_UNAVAILABLE', 503)
-    const row = data as unknown as Record<string, unknown> | null
-    if (!row?.name) throw new TaskError('INVALID_TASK', 409)
-    return row
+    const profile = await invoiceSender(userId, deps.getDb ?? getDatabase)
+    const parsed = parseInvoiceDraft(task.payload)
+    if (!parsed) throw new TaskError('INVALID_TASK')
+    const { customer } = await resolveInvoiceCustomer(parsed, userId, deps.getDb ?? getDatabase)
+    return { ...profile, client_snapshot: customer }
   }
   const query = db.from(table).select(fields).eq('id', task.operation === 'set_reminders' ? userId : task.id!)
   const { data, error } = await (table === 'users' ? query : query.eq('user_id', userId)).maybeSingle()
@@ -60,12 +62,18 @@ export async function prepareTask(value: unknown, userId: string | null, locale:
   const task = parseAppTask(value)
   if (!task) throw new TaskError('INVALID_TASK')
   if (task.operation === 'create_invoice_draft') {
+    const draft = parseInvoiceDraft(task.payload)
+    if (!draft) throw new TaskError('INVALID_TASK')
+    const resolved = await resolveInvoiceCustomer(draft, userId, deps.getDb ?? getDatabase)
+    for (const key of ['client_id', 'client_name', 'client_ico', 'client_dic', 'client_address', 'client_city', 'client_zip', 'client_country', 'client_email']) delete task.payload[key]
+    const enriched = parseAppTask({ ...task, payload: { ...task.payload, ...resolved.draft } })
+    if (!enriched) throw new TaskError('INVALID_TASK')
+    task.payload = enriched.payload
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(new Date())
     task.payload.issue_date ??= today
     task.payload.due_date ??= new Date(new Date(`${today}T12:00:00Z`).getTime() + 14 * 86400000).toISOString().slice(0, 10)
   }
   const row = await authorizeTask(task, userId, deps)
-  if (task.operation === 'create_invoice_draft' && typeof row?.country === 'string') task.payload.client_country ??= row.country
   if (task.operation === 'send_invoice' && row?.client_email !== task.payload.email && !messages.some(message => message.role === 'user' && message.content.includes(String(task.payload.email)))) throw new TaskError('INVALID_TASK')
   const lines: string[] = []
   if (row) {

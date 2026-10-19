@@ -9,6 +9,7 @@ import { isSameOriginRequest } from '@/lib/ai/origin'
 import { readAccount } from '@/lib/assistant/account-tools'
 import { prepareTask } from '@/lib/assistant/task-server'
 import { createHash } from 'node:crypto'
+import { resolveInvoiceCustomer } from '@/lib/assistant/invoice-context'
 export const runtime = 'nodejs'
 export const maxDuration = 60
 export async function POST(req: Request) {
@@ -22,6 +23,12 @@ export async function POST(req: Request) {
     const input=parseAssistantRequest(json)
     let principal:Promise<string|null>|undefined
     const userId=()=>principal??(principal=auth().then(session=>session.userId).catch(()=>null))
+    const conversationScope=req.headers.get('x-faktik-conversation-scope')
+    if(conversationScope!==null) {
+      const id=await userId()
+      const actual=id?createHash('sha256').update(id).digest('hex'):'anonymous'
+      if(conversationScope!==actual)return NextResponse.json({code:'SESSION_CHANGED'},{status:409,headers:{'Cache-Control':'no-store'}})
+    }
     const reply=await answerAssistant(input,{
       config:assistantConfig(),
       consumeQuota:async()=>consumeQuota((await userId())?`user:${await userId()}`:`ip:${req.headers.get('x-real-ip')??req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()??'unknown'}`),
@@ -31,6 +38,7 @@ export async function POST(req: Request) {
       getSession:async()=>{const id=await userId();return {authenticated:!!id,...(id?{draftScope:createHash('sha256').update(id).digest('hex')}:{})}},
       readAccount:async action=>readAccount(action,await userId()),
       prepareTask:async(task,locale,messages)=>prepareTask(task,await userId(),locale,messages),
+      resolveInvoice:async draft=>{const id=await userId();if(!id)throw new AssistantError('INVALID_REQUEST',401);return (await resolveInvoiceCustomer(draft,id)).draft},
     })
     return NextResponse.json(reply,{headers:{'Cache-Control':'no-store'}})
   } catch(error) {

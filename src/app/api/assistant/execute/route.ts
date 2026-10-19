@@ -6,6 +6,7 @@ import { verifyTask } from '@/lib/assistant/task-token'
 import { claimTask, TaskError, taskTarget } from '@/lib/assistant/task-server'
 import { dispatchTask } from '@/lib/assistant/task-dispatch'
 import { appLink, validRecordId } from '@/lib/assistant/tasks'
+import { InvoiceContextError } from '@/lib/assistant/invoice-context'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -37,6 +38,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, action: appLink(signed.locale, page, id) }, { headers })
   } catch (error) {
     if (error instanceof TaskError) return fail(error.code, error.status)
+    if (error instanceof InvoiceContextError) return fail(error.code, error.code === 'INVOICE_DATABASE_UNAVAILABLE' ? 503 : 409)
     console.error('Faktík confirmation unavailable')
     return fail('TASK_FAILED', 503)
   }

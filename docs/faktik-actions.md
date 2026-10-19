@@ -7,17 +7,22 @@ stav přihlášení ze serveru, nikoliv z tvrzení v chatu.
 
 ## Faktura
 
-1. Uživatel zadá odběratele, položky, částku a měnu. Faktík může dohledat
-   uloženého klienta nebo českou firmu v ARES a doptá se na chybějící údaje.
-2. Vrátí kontrolovatelný návrh. Neznámé plátcovství a sazby DPH zůstávají `null`.
+1. Uživatel zadá odběratele, položky, částku a měnu. Server vždy ověří klienta
+   v přihlášeném účtu podle jeho ID, IČO nebo názvu. Uložené kontaktní údaje
+   mají přednost před modelovým odhadem. Při více shodách se vyžádá upřesnění;
+   nový klient potřebuje IČO nebo adresu. Českou firmu lze dohledat v ARES.
+2. Vrátí kontrolovatelný návrh. Neznámé plátcovství a sazby DPH zůstávají `null`
+   a vyvolají konkrétní doplňující otázku, nikoliv tvrzení o dokončené faktuře.
 3. **Zkontrolovat a doplnit** otevře přihlášenému uživateli `/invoices/new`
    s jeho profilem dodavatele. Veřejný návštěvník pokračuje do generátoru.
    Předání návrhu přes sessionStorage je jednorázové, na 30 minut a u účtu
    vázané na jeho identitu. Návrh se nevnucuje do již otevřené jiné faktury.
-4. Má-li přihlášený uživatel výchozí profil dodavatele a výslovně uvedené údaje
+4. Má-li přihlášený uživatel výchozí (nebo jediný) profil dodavatele a výslovně uvedené údaje
    o DPH, může rovnou potvrdit uložení **konceptu** v chatu. Před potvrzením se
    zobrazí odběratel, položky, částky, měna, DPH a data. Neznámé DPH tento krok
-   nepovolí; zůstává kontrola v editoru. U neplátce jsou sazby nula.
+   nepovolí; lze je doplnit v další zprávě nebo v editoru. U neplátce jsou sazby nula.
+   Chybějící dodavatel vyvolá vysvětlení a odkaz do nastavení. U platného návrhu
+   má uložení jedinou potvrzovací kartu, bez konkurenčního tlačítka nového editoru.
 5. Po uložení odkaz vede na vytvořený koncept, aby další kontrola nevytvářela
    duplicitní novou fakturu. Vystavení a právní kontrola zůstávají v editoru.
 
@@ -40,6 +45,16 @@ Podporuje aktuální/předchozí měsíc, rok a vše. Při více než 1000 zázn
 částkový souhrn označený jako neúplný. Výdaje respektují Start/Pro, pravidelné
 faktury a šablony Pro.
 
+Běžné příkazy k výpisu vlastních klientů jsou v deseti jazycích obsloužené
+přímo z backendu bez volání jazykového modelu. „Další klienti“ načte následující
+stránku. Řazení je stabilní podle názvu a ID, počet výsledků odpovídá filtru;
+nástroj pro klienty podporuje `offset` a vrací `next_offset`.
+
+Chat se při změně účtu vymaže. Před posláním historie a po přijetí odpovědi se
+ověří identita session; vrácení do záložky nejprve skryje starou historii.
+Hlavička `x-faktik-conversation-scope` slouží jako podmínka identity konverzace,
+nikoliv jako přihlášení. Při neshodě se vrací `SESSION_CHANGED` bez volání modelu.
+
 ## Změny po potvrzení
 
 Pevný seznam 19 operací zahrnuje:
@@ -59,7 +74,8 @@ platby. Při více shodách má vyjasnit konkrétní záznam před návrhem změ
 
 Každá změna musí projít kartou **Potvrdit změnu**. Textové „ano“ není volání
 exekučního endpointu. Návrh má HMAC podpis, uživatele, náhodný identifikátor,
-platnost 10 minut a otisk aktuálního cílového záznamu. Po změně cíle se odmítne.
+platnost 10 minut a otisk aktuálního cílového záznamu. U nové faktury otisk zahrnuje
+i vybraného uloženého klienta a dodavatele. Po změně cíle se odmítne.
 Klíč se odvozuje ze stávajícího `CLERK_SECRET_KEY`, případně serverového
 `SUPABASE_SERVICE_ROLE_KEY`; není potřeba nový klíč ani další migrace.
 
@@ -81,3 +97,28 @@ potvrzením, podpisy, expiraci, souběžné použití jedné karty, chybné čá
 adresáty a dispatch všech operací. Používá simulované modely a databázi.
 Kontrola chatu v `/settings/ai` nyní testuje skutečný kontrakt odpovědi asistenta
 s přihlášeným kontextem, nikoliv jen jednoduché `{"ok":true}`.
+
+## Volba postupu a bezplatný začátek
+
+Implementace používá stávající NVIDIA API a nepřidává placenou službu ani závislost
+na agentním frameworku. Model řeší porozumění volnému zadání; autorizace,
+výběr uloženého klienta, potvrzení a zápis jsou pevně řízené serverem.
+Bezplatné kredity/kvóty poskytovatele nejsou garance neomezeného provozu.
+
+Ověřené oficiální zdroje pro tento postup:
+
+- [Vercel AI SDK: agents vs. workflows](https://github.com/vercel/ai/blob/main/content/docs/03-agents/01-overview.mdx)
+  doporučuje explicitní workflow pro opakovatelné výsledky; agent je nedeterministický.
+- [Vercel: omezení počtu kroků](https://github.com/vercel/ai/blob/main/content/docs/03-agents/04-loop-control.mdx)
+  odpovídá omezené smyčce asistenta a rozpočtu volání.
+- [Google GenAI: function calling](https://github.com/googleapis/python-genai#function-calling)
+  odděluje modelový požadavek na nástroj, jeho provedení aplikací a výsledek.
+- [NVIDIA Omni: hostovaný příklad](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/usage-cookbook/Nemotron-3-Nano-Omni/doc-intelligence-with-parse)
+  dokládá současné rozhraní a bezplatný Developer účet; ne neomezenou produkční kvótu.
+
+Další kandidát pro řízené porovnání je
+[`nvidia/nemotron-3.5-lightning-30b-a3b`](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/usage-cookbook/Nemotron-3.5-Lightning/OpenScaffoldingResources),
+jehož oficiální příklad dokumentuje nativní nástroje na hostovaném endpointu.
+Dokud není ověřený s produkčním klíčem, jeho dostupnost, čeština a latence,
+nenahrazuje automaticky fungující Omni. Gemini zůstává výslovnou alternativou;
+žádná změna poskytovatele ani předávání dat mezi nimi se neprovádí skrytě.

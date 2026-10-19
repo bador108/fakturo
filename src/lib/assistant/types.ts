@@ -4,6 +4,7 @@ export type AssistantCurrency = 'CZK' | 'EUR' | 'USD' | 'GBP' | 'PLN'
 export interface AssistantMessage { role: 'user' | 'assistant'; content: string }
 export interface Citation { title: string; url: string }
 export interface InvoiceDraft {
+  client_id?: string
   client_name: string
   client_ico?: string
   client_dic?: string
@@ -37,6 +38,7 @@ export type ModelAction = {
   page?: AppPage
   id?: string
   period?: 'this_month' | 'last_month' | 'this_year' | 'all'
+  offset?: number
   task?: AppTask
 }
 import type { AppArea, AppPage, AppTask, TaskConfirmation } from './tasks'

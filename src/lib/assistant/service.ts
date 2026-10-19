@@ -6,6 +6,10 @@ import { invoiceIntake } from './intake'
 import { appLink, taskCopy, type AppTask, type TaskConfirmation } from './tasks'
 import { parseAppTask } from './task-validation'
 import { TaskError } from './task-server'
+import { InvoiceContextError } from './invoice-context'
+import { invoiceCopy } from './invoice-copy'
+import type { InvoiceDraft } from './types'
+import { clientListRequest, clientListReply } from './client-list'
 export { AssistantError }
 export function parseAssistantRequest(value: unknown): {locale:AssistantLocale;messages:AssistantMessage[]} {
  if(!value||typeof value!=='object')throw new AssistantError('INVALID_REQUEST',400)
@@ -27,12 +31,21 @@ export interface AssistantDependencies {
  getSession?: ()=>Promise<{ authenticated: boolean; draftScope?: string }>
  readAccount?: (action:ModelAction)=>Promise<unknown|null>
  prepareTask?: (task:AppTask, locale:AssistantLocale, messages:AssistantMessage[])=>Promise<TaskConfirmation|null>
+ resolveInvoice?: (draft:InvoiceDraft)=>Promise<InvoiceDraft>
 }
 export async function answerAssistant(input: ReturnType<typeof parseAssistantRequest>, deps:AssistantDependencies):Promise<AssistantReply> {
  const deadline=Date.now()+55_000
  const question=input.messages.at(-1)!.content
  const intake=invoiceIntake(question,input.locale,input.messages)
  if(intake)return intake
+ const listRequest=clientListRequest(question, input.messages)
+ if(listRequest&&deps.getSession&&deps.readAccount) {
+  const session=await deps.getSession()
+  if(!session.authenticated)return {answer:deps.signInMessage,source:'knowledge',citations:[],actions:[appLink(input.locale,'clients')]}
+  if(!await deps.consumeQuota())throw new AssistantError('RATE_LIMIT',429)
+  try {return clientListReply(await deps.readAccount({kind:'read_account',answer:'',area:'clients',offset:listRequest.offset}),input.locale)}
+  catch(error){if(!(error instanceof TaskError))throw error;return {answer:invoiceCopy(input.locale).unavailable,source:'knowledge',citations:[]}}
+ }
  const direct=directKnowledgeAnswer(question,input.locale,input.messages)
  if(direct)return direct
  if(!deps.config)throw new AssistantError('MODEL_NOT_CONFIGURED',503)
@@ -48,6 +61,11 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
  const context={product:productKnowledge(input.locale),knowledge:retrieved,pricing:pricingKnowledge,session:{authenticated:session.authenticated}}
  const tools:{kind:string;data:unknown}[]=[]
  const signIn=():AssistantReply=>({answer:deps.signInMessage,source:configured.provider,citations:[],actions:[{title:deps.signInMessage,url:`https://fakturo.online${input.locale==='cs'?'':`/${input.locale}`}/sign-in`}]})
+ const invoiceProblem=(error:InvoiceContextError,draft?:InvoiceDraft):AssistantReply=>{
+  const copy=invoiceCopy(input.locale)
+  const answer=error.code==='AMBIGUOUS_CLIENT'?`${copy.ambiguous}\n\n${error.candidates.map(row=>[row.name,row.ico,row.city].filter(Boolean).join(' · ')).join('\n')}`:error.code==='CLIENT_NOT_FOUND'?copy.customer:error.code==='SENDER_REQUIRED'?copy.sender:copy.unavailable
+  return {answer,source:configured.provider,citations:[],...(error.code==='SENDER_REQUIRED'?{actions:[appLink(input.locale,'sender_profiles')]}:{}),...(draft?{draft,draftInAccount:true,draftScope:session.draftScope}:{})}
+ }
  for(let step=0;step<3;step++) {
   const action=await generateAction(modelConfig(),input.messages,input.locale,{...context,...(tools.length?{tool:tools.at(-1),tools}:{})},step===2)
   if(action.kind==='search_web')return {source:configured.provider,...await searchWeb(modelConfig(),action.query!,input.locale)}
@@ -68,6 +86,7 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
     if(!confirmation)return signIn()
     return {answer:taskCopy(input.locale).review,source:configured.provider,citations:[],confirmation}
    } catch(error) {
+    if(error instanceof InvoiceContextError)return invoiceProblem(error)
     if(!(error instanceof TaskError))throw error
     tools.push({kind:'propose_action',data:{error:error.code,note:'The change was not executed. Resolve the missing record/details or plan; never claim success.'}})
     if(step<2)continue
@@ -75,12 +94,22 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
    }
   }
   if(action.kind!=='answer'&&action.kind!=='prepare_invoice')throw new AssistantError('PROVIDER_ERROR',502)
+  let draft=action.draft
   let confirmation:TaskConfirmation|undefined
-  if(action.draft&&session.authenticated&&deps.prepareTask) {
-   const task=parseAppTask({operation:'create_invoice_draft',payload:action.draft})
-   if(task)try {confirmation=await deps.prepareTask(task,input.locale,input.messages)??undefined}catch(error){if(!(error instanceof TaskError))throw error}
+  if(draft&&session.authenticated) {
+   try {
+    if(deps.resolveInvoice)draft=await deps.resolveInvoice(draft)
+    if(draft.vat_payer===null||(draft.vat_payer&&draft.items.some(item=>item.vat_rate===null)))return {answer:invoiceCopy(input.locale).tax,source:configured.provider,citations:[],draft,draftInAccount:true,draftScope:session.draftScope}
+    const task=parseAppTask({operation:'create_invoice_draft',payload:draft})
+    if(!task)throw new TaskError('INVALID_TASK')
+    if(deps.prepareTask)confirmation=await deps.prepareTask(task,input.locale,input.messages)??undefined
+   }catch(error){
+    if(error instanceof InvoiceContextError)return invoiceProblem(error,draft)
+    if(!(error instanceof TaskError))throw error
+    return {answer:taskCopy(input.locale).failed,source:configured.provider,citations:[],draft,draftInAccount:true,draftScope:session.draftScope}
+   }
   }
-  return {answer:action.answer,source:configured.provider,citations:[],...(action.draft?{draft:action.draft,draftInAccount:session.authenticated,draftScope:session.draftScope}:{}),...(confirmation?{confirmation}:{})}
+  return {answer:confirmation?taskCopy(input.locale).review:action.answer,source:configured.provider,citations:[],...(draft?{draft,draftInAccount:session.authenticated,draftScope:session.draftScope}:{}),...(confirmation?{confirmation}:{})}
  }
  throw new AssistantError('PROVIDER_ERROR',502)
 }

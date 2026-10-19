@@ -170,7 +170,7 @@ test('Complete account conversation reads a real record and proposes its change 
 
 test('Invoice drafts keep the authenticated editor and can offer an actual save only with explicit tax details', async () => {
   const profile = { id, user_id: 'owner', is_default: true, name: 'My business', country: 'CZ', iban: 'ORIGINAL-ACCOUNT' }
-  const fixture = database({ sender_profiles: [profile] })
+  const fixture = database({ sender_profiles: [profile], clients: [{ id, user_id: 'owner', name: 'ABC', country: 'CZ' }] })
   const draft = { client_name: 'ABC', currency: 'CZK', vat_payer: false, items: [{ description: 'Consulting', quantity: 1, unit: 'h', unit_price: 5000, vat_rate: null }] }
   const result = await answerAssistant(input('Pro ABC za konzultaci 5000 CZK, nejsem plátce.'), {
     ...dependencies, config: model(async () => json({ kind: 'prepare_invoice', answer: 'Návrh ke kontrole.', draft })), consumeQuota: async () => true,
@@ -241,6 +241,7 @@ test('All confirmed operations dispatch to fixed existing handlers and invoice c
       return chain
     } }) },
     '../utils': { generateInvoiceNumber: () => '20260002' },
+    './invoice-context': { invoiceSender: async () => profile },
   }
   const compiled = ts.transpileModule(fs.readFileSync('src/lib/assistant/task-dispatch.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
   const exports = {}

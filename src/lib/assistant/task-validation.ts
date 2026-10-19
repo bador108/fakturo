@@ -11,7 +11,7 @@ const fields: Record<TaskOperation, string[]> = {
   mark_invoice_paid: [], mark_invoice_unpaid: [], copy_invoice: [], delete_invoice: [], send_invoice: ['email'],
   pause_recurring: [], resume_recurring: [], delete_recurring: [],
   create_template: ['name', 'description', 'unit', 'unit_price'], delete_template: [], set_reminders: ['reminder_days', 'reminder_tone'],
-  create_invoice_draft: invoiceFields, update_invoice: invoiceFields,
+  create_invoice_draft: [...invoiceFields, 'client_id'], update_invoice: invoiceFields,
 }
 const creates: TaskOperation[] = ['create_client', 'create_expense', 'create_template', 'set_reminders', 'create_invoice_draft']
 export function parseAppTask(value: unknown): AppTask | null {
@@ -26,7 +26,10 @@ export function parseAppTask(value: unknown): AppTask | null {
   if (Object.keys(input).some(key => !fields[operation].includes(key))) return null
   const payload: AppTask['payload'] = {}
   for (const [key, value] of Object.entries(input)) {
-    if (['amount', 'unit_price'].includes(key)) {
+    if (key === 'client_id') {
+      if (!validRecordId(value)) return null
+      payload[key] = value
+    } else if (['amount', 'unit_price'].includes(key)) {
       if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1e10) return null
       payload[key] = value
     } else if (key === 'vat_claimable' || key === 'vat_payer') {

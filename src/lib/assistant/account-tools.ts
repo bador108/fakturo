@@ -5,6 +5,8 @@ import { TaskError } from './task-server'
 const getDatabase = async () => (await import('@/lib/supabase')).createServiceClient()
 const getPlan = async (userId: string) => (await import('@/lib/plan')).getUserPlan(userId)
 interface Dependencies { getDb?: typeof getDatabase; getPlan?: typeof getPlan }
+const CLIENT_PAGE_SIZE = 25
+const MAX_CLIENT_OFFSET = 10_000
 const areas = {
   invoices: { table: 'invoices', fields: 'id,invoice_number,client_name,client_email,status,issue_date,due_date,total,currency,invoice_type', order: 'issue_date', search: 'client_name' },
   clients: { table: 'clients', fields: 'id,name,ico,dic,address,city,zip,country,email,phone', order: 'name', search: 'name' },
@@ -22,6 +24,9 @@ export function periodStart(period: ModelAction['period'], now = new Date()): st
 export async function readAccount(action: ModelAction, userId: string | null, deps: Dependencies = {}): Promise<unknown | null> {
   if (!userId) return null
   if (!action.area || !APP_AREAS.includes(action.area)) throw new TaskError('INVALID_TASK')
+  const clientListing = action.area === 'clients' && !action.id
+  const offset = action.offset ?? 0
+  if (!Number.isInteger(offset) || offset < 0 || offset > MAX_CLIENT_OFFSET || (offset !== 0 && !clientListing)) throw new TaskError('INVALID_TASK')
   const db = await (deps.getDb ?? getDatabase)()
   const plan = await (deps.getPlan ?? getPlan)(userId)
   if (action.area === 'expenses' && !['start', 'pro'].includes(plan)) return { error: 'START_REQUIRED', area: action.area }
@@ -75,7 +80,15 @@ export async function readAccount(action: ModelAction, userId: string | null, de
     query = query.gte(date, start)
     if (action.period === 'last_month') query = query.lt(date, periodStart('this_month')!)
   }
-  const { data, error, count } = await query.order(spec.order, { ascending: action.area === 'clients' || action.area === 'templates' }).limit(25)
+  query = query.order(spec.order, { ascending: action.area === 'clients' || action.area === 'templates' })
+  if (action.area === 'clients') query = query.order('id', { ascending: true })
+  const { data, error, count } = await (clientListing && offset > 0 ? query.range(offset, offset + CLIENT_PAGE_SIZE - 1) : query.limit(CLIENT_PAGE_SIZE))
   if (error) throw new TaskError('DATABASE_UNAVAILABLE', 503)
+  if (clientListing) {
+    const records = data ?? []
+    const truncated = typeof count === 'number' ? offset + records.length < count : records.length === CLIENT_PAGE_SIZE
+    const nextOffset = offset + CLIENT_PAGE_SIZE
+    return { area: action.area, records, count, offset, next_offset: truncated && nextOffset <= MAX_CLIENT_OFFSET ? nextOffset : null, truncated, limit: CLIENT_PAGE_SIZE }
+  }
   return { area: action.area, records: data ?? [], count, truncated: typeof count === 'number' && count > (data?.length ?? 0), limit: 25 }
 }

@@ -18,6 +18,10 @@ export function parseInvoiceDraft(value: unknown): InvoiceDraft | null {
     items.push({ description: text(item.description, 500), quantity, unit: text(item.unit, 20), unit_price: price, vat_rate: typeof vat === 'number' ? vat : null })
   }
   const draft: InvoiceDraft = { client_name: text(data.client_name, 200), currency: data.currency as AssistantCurrency, vat_payer: typeof data.vat_payer === 'boolean' ? data.vat_payer : null, items }
+  if (data.client_id !== undefined) {
+    if (typeof data.client_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.client_id)) return null
+    draft.client_id = data.client_id
+  }
   if (data.client_country !== undefined) {
     if (!COUNTRY_CODES.includes(data.client_country as typeof COUNTRY_CODES[number])) return null
     draft.client_country = data.client_country as string
@@ -26,7 +30,8 @@ export function parseInvoiceDraft(value: unknown): InvoiceDraft | null {
     const value = text(data[key], key === 'client_address' ? 300 : 200)
     if (value) draft[key] = value
   }
-  // Supplier, ownership, status, IDs and send/save flags are never accepted from a model.
+  // client_id is only an untrusted reference, resolved against the authenticated account on the server.
+  // Supplier, ownership, invoice IDs, status and send/save flags are never accepted from a model.
   return draft
 }
 export const DRAFT_EVENT = 'faktik:invoice-draft'
