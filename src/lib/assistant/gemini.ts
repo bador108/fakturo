@@ -4,7 +4,7 @@ import type { AssistantLocale, AssistantMessage, Citation, ModelAction } from '.
 export class AssistantError extends Error {
   constructor(public code: 'NOT_READY' | 'MODEL_NOT_CONFIGURED' | 'MIGRATION_REQUIRED' | 'QUOTA_UNAVAILABLE' | 'RATE_LIMIT' | 'PROVIDER_ERROR' | 'INVALID_REQUEST' | 'SEARCH_UNAVAILABLE', public status: number) { super(code) }
 }
-export interface GeminiConfig { apiKey: string; model: string; fetcher?: typeof fetch }
+export interface GeminiConfig { apiKey: string; model: string; fetcher?: typeof fetch; timeoutMs?: number }
 const draftSchema = { type:'OBJECT', properties:{ client_name:{type:'STRING'},client_ico:{type:'STRING'},client_dic:{type:'STRING'},client_address:{type:'STRING'},client_city:{type:'STRING'},client_zip:{type:'STRING'},client_email:{type:'STRING'},currency:{type:'STRING',enum:['CZK','EUR','USD','GBP','PLN']},vat_payer:{type:'BOOLEAN',nullable:true},items:{type:'ARRAY',maxItems:20,items:{type:'OBJECT',properties:{description:{type:'STRING'},quantity:{type:'NUMBER'},unit:{type:'STRING'},unit_price:{type:'NUMBER'},vat_rate:{type:'NUMBER',nullable:true}},required:['description','quantity','unit_price']}}},required:['client_name','currency','items'] }
 export const responseSchema = {type:'OBJECT',properties:{kind:{type:'STRING',enum:['answer','prepare_invoice','search_web','lookup_company','find_customer','list_invoices']},answer:{type:'STRING'},query:{type:'STRING'},ico:{type:'STRING'},status:{type:'STRING',enum:['all','unpaid','overdue','paid']},draft:draftSchema},required:['kind','answer']}
 export const names: Record<AssistantLocale,string> = {cs:'Czech',en:'English',de:'German',fr:'French',es:'Spanish',it:'Italian',pl:'Polish',nl:'Dutch',pt:'Portuguese',sk:'Slovak'}
@@ -13,7 +13,7 @@ async function callGemini(config: GeminiConfig, body: Record<string, unknown>): 
   try {
     const response = await (config.fetcher ?? fetch)(`https://generativelanguage.googleapis.com/v1beta/models/${config.model}:generateContent`, {
       method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':config.apiKey},
-      body:JSON.stringify(body),signal:AbortSignal.timeout(20_000),cache:'no-store',
+      body:JSON.stringify(body),signal:AbortSignal.timeout(Math.max(1,Math.min(20_000,config.timeoutMs??20_000))),cache:'no-store',
     })
     if (!response.ok) {
       console.error('Faktík Gemini request failed', { status: response.status, model: config.model })

@@ -1,10 +1,13 @@
-import { NVIDIA_OMNI_MODEL } from '../ai/nvidia'
+import { nvidiaRoleConfig, nvidiaRetrievalConfig } from '../ai/config'
 import type { AssistantConfig } from './model'
 
-// Read only on the server. Chat uses Gemini when available; receipt OCR keeps its own NVIDIA configuration.
+// Explicit role selection: a Gemini key never silently replaces the NVIDIA chat model.
 export function assistantConfig(): AssistantConfig | null {
   const geminiKey = process.env.GEMINI_API_KEY?.trim() || process.env.GOOGLE_API_KEY?.trim()
-  if (geminiKey) return { provider: 'gemini', apiKey: geminiKey, model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite' }
-  const nvidiaKey = process.env.NVIDIA_API_KEY?.trim()
-  return nvidiaKey ? { provider: 'nvidia', apiKey: nvidiaKey, model: process.env.NVIDIA_CHAT_MODEL?.trim() || NVIDIA_OMNI_MODEL } : null
+  const gemini = geminiKey ? { apiKey: geminiKey, model: process.env.GEMINI_MODEL?.trim() || 'gemini-3.1-flash-lite' } : undefined
+  const provider = process.env.FAKTIK_CHAT_PROVIDER?.trim() || 'nvidia'
+  if (provider === 'gemini') return gemini ? { provider, ...gemini, retrieval: nvidiaRetrievalConfig() } : null
+  if (provider !== 'nvidia') return null
+  const nvidia = nvidiaRoleConfig('chat')
+  return nvidia ? { provider, ...nvidia, searchConfig: gemini, retrieval: nvidiaRetrievalConfig() } : null
 }

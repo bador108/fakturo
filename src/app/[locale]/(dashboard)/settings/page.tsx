@@ -16,6 +16,8 @@ import { ProUpsell } from '@/components/ProUpsell'
 import { AccountingExport } from '@/components/AccountingExport'
 import { AccountantLink } from '@/components/AccountantLink'
 import { exportFormatsFor } from '@/lib/exportFormats'
+import { Link } from '@/i18n/navigation'
+import { isAdmin } from '@/lib/stripe'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid, isPro, invoicedClients, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { getSubscriptionSummary } from '@/lib/subscription'
@@ -67,6 +69,7 @@ export default async function SettingsPage() {
       <div className="mb-8">
         <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
         <p className="mt-0.5 text-sm text-slate-400">{t('subtitle')}</p>
+        {isAdmin(user?.email) && <Link href="/settings/ai" className="mt-3 inline-block text-sm font-medium text-emerald-700">Připojení Faktíka a kontrola AI</Link>}
       </div>
 
       {/* Karta pro nastavení hesla (jen u účtů přes Google); když se nevykreslí, obal zmizí. */}

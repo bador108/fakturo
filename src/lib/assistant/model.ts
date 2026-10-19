@@ -2,8 +2,9 @@ import { completeNvidia, parseJsonOutput, NvidiaError, type NvidiaConfig } from 
 import { actionInstructions, AssistantError, generateAction as generateGeminiAction, groundedSearch, responseSchema, type GeminiConfig } from './gemini'
 import { parseModelAction } from './gemini'
 import type { AssistantLocale, AssistantMessage, ModelAction } from './types'
+import type { NvidiaRetrievalConfig } from '../ai/nvidia-retrieval'
 
-export type AssistantConfig = (GeminiConfig & { provider: 'gemini' }) | (NvidiaConfig & { provider: 'nvidia'; searchConfig?: GeminiConfig })
+export type AssistantConfig = ((GeminiConfig & { provider: 'gemini' }) | (NvidiaConfig & { provider: 'nvidia'; searchConfig?: GeminiConfig })) & { retrieval?: NvidiaRetrievalConfig }
 export async function generateAction(config: AssistantConfig, messages: AssistantMessage[], locale: AssistantLocale, context: unknown, final = false): Promise<ModelAction> {
   if (config.provider === 'gemini') return generateGeminiAction(config, messages, locale, context, final)
   try {
@@ -22,6 +23,6 @@ export async function searchWeb(config: AssistantConfig, query: string, locale: 
   const searchConfig = config.provider === 'gemini' ? config : config.searchConfig
   // NVIDIA chat completions do not provide Google grounding. Never invent a searched answer.
   if (!searchConfig) throw new AssistantError('SEARCH_UNAVAILABLE', 503)
-  return groundedSearch(searchConfig, query, locale)
+  return groundedSearch({ ...searchConfig, timeoutMs: config.timeoutMs }, query, locale)
 }
 export { AssistantError }

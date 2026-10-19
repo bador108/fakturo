@@ -98,6 +98,9 @@ test('NVIDIA transport fixes its host and isolates the key in Authorization, nev
     const body=JSON.parse(options.body)
     assert(!options.body.includes('test-only-nvidia-key'))
     assert.equal(body.stream,false); assert.equal(body.max_tokens,4096)
+    assert.deepEqual(body.chat_template_kwargs,{enable_thinking:false})
+    assert.deepEqual(body.response_format,{type:'json_object'})
+    assert.equal(body.reasoning_budget,undefined)
     assert(body.messages[0].content.includes('Czech'))
     assert(options.signal); return response({kind:'answer',answer:'Ve Fakturu si vybereš tarif.'})
   })
@@ -153,7 +156,7 @@ test('Model responses are validated and quota exhaustion prevents all model call
   for (const content of ['not json',{kind:'delete_invoice',answer:'Done'},{kind:'prepare_invoice',answer:'Done',draft:{...rawDraft,items:[{...rawDraft.items[0],unit_price:-1}]}}]) {
     await assert.rejects(answerAssistant(input('Jiný dotaz'),{...deps,config:nvidia(async()=>response(content)),consumeQuota:async()=>true}),{code:'PROVIDER_ERROR'})
   }
-  await assert.rejects(completeNvidia(nvidia(async()=>new Response('secret provider details',{status:401})),[]),{code:'PROVIDER_ERROR'})
+  await assert.rejects(completeNvidia(nvidia(async()=>new Response('secret provider details',{status:401})),[]),{code:'NOT_READY'})
   await assert.rejects(completeNvidia(nvidia(async()=>new Response('',{status:429})),[]),{code:'RATE_LIMIT'})
   await assert.rejects(completeNvidia(nvidia(async()=>new Response(JSON.stringify({choices:[{finish_reason:'length',message:{content:'partial'}}]}))),[]),{code:'PROVIDER_ERROR'})
 })
@@ -255,19 +258,27 @@ test('Origin uses the public Host behind Next proxies, rejects foreign/null orig
     process.env.NODE_ENV='production';assert(!isSameOriginRequest(request('http://fakturo.online')))
   }finally{if(saved===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=saved}
 })
-test('Chat prioritizes Gemini, accepts Google API key naming and retains NVIDIA when Gemini is absent', () => {
-  const keys=['NVIDIA_API_KEY','NVIDIA_CHAT_MODEL','GEMINI_API_KEY','GOOGLE_API_KEY','GEMINI_MODEL'];const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]))
+test('Chat explicitly defaults to NVIDIA Nano; Gemini is selected only by configuration', () => {
+  const keys=['NVIDIA_API_KEY','NVIDIA_CHAT_MODEL','GEMINI_API_KEY','GOOGLE_API_KEY','GEMINI_MODEL','FAKTIK_CHAT_PROVIDER','FAKTIK_RETRIEVAL'];const saved=Object.fromEntries(keys.map(k=>[k,process.env[k]]))
   try {
     for(const key of keys)delete process.env[key]
     assert.equal(assistantConfig(),null)
     process.env.NVIDIA_API_KEY='test-only-nvidia';assert.equal(assistantConfig().provider,'nvidia')
-    process.env.GEMINI_API_KEY='test-only-gemini';assert.equal(assistantConfig().provider,'gemini')
+    assert.equal(assistantConfig().model,'nvidia/nemotron-3-nano-30b-a3b')
+    assert(assistantConfig().retrieval)
+    process.env.GEMINI_API_KEY='test-only-gemini';assert.equal(assistantConfig().provider,'nvidia')
+    assert.equal(assistantConfig().searchConfig.apiKey,'test-only-gemini')
+    process.env.FAKTIK_CHAT_PROVIDER='gemini';assert.equal(assistantConfig().provider,'gemini')
     process.env.GOOGLE_API_KEY='  test-only-google  ';assert.equal(assistantConfig().apiKey,'test-only-gemini')
     delete process.env.GEMINI_API_KEY
     assert.equal(assistantConfig().provider,'gemini');assert.equal(assistantConfig().apiKey,'test-only-google')
     process.env.GEMINI_MODEL='  custom-gemini-model  ';assert.equal(assistantConfig().model,'custom-gemini-model')
     process.env.GEMINI_MODEL=' ';assert.equal(assistantConfig().model,'gemini-3.1-flash-lite')
     delete process.env.GOOGLE_API_KEY
+    assert.equal(assistantConfig(),null)
+    process.env.FAKTIK_CHAT_PROVIDER='nvidia'
     assert.equal(assistantConfig().provider,'nvidia')
+    process.env.FAKTIK_RETRIEVAL='local';assert.equal(assistantConfig().retrieval,undefined)
+    process.env.FAKTIK_CHAT_PROVIDER='invalid';assert.equal(assistantConfig(),null)
   } finally { for(const key of keys) if(saved[key]===undefined)delete process.env[key];else process.env[key]=saved[key] }
 })

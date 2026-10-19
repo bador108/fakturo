@@ -3,7 +3,7 @@ import { assistantCopy } from './copy'
 import help from './product-help.json'
 import { PRICES, FEATURES } from '../pricing'
 import type { AssistantLocale, AssistantReply, AssistantMessage } from './types'
-interface Chunk { title: string; text: string; url: string; question?: string }
+export interface Chunk { title: string; text: string; url: string; question?: string }
 export const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(new RegExp('[^\\p{L}\\p{N}]+', 'gu'), ' ').trim()
 const routeFor = (namespace: string) => ({ featuresPage:'/funkce',pricingPage:'/cenik',plans:'/cenik',aboutPage:'/o-nas',contactPage:'/kontakt',generator:'/generator',recurringPage:'/pravidelne-fakturace',invoiceForm:'/generator',settings:'/settings',settingsPage:'/settings',bankUpload:'/invoices',importPage:'/import',accountantPage:'/cenik' }[namespace] ?? '/')
 const href = (locale: AssistantLocale, route: string) => `https://fakturo.online${locale === 'cs' ? '' : `/${locale}`}${route === '/' ? '' : route}`
@@ -94,13 +94,13 @@ export function directKnowledgeAnswer(question: string, locale: AssistantLocale,
   const match = exact ?? fuzzy
   return match ? { answer: match.text, source: 'knowledge', citations: [{ title: match.title, url: match.url }] } : null
 }
-export function retrieveKnowledge(question: string, locale: AssistantLocale): Chunk[] {
+export function retrieveKnowledge(question: string, locale: AssistantLocale, limit = 5): Chunk[] {
   const terms = Array.from(new Set(normalize(question).split(' ').filter(t=>t.length > 2)))
   return knowledgeChunks(locale).map((chunk, order)=>{
     const title = normalize(chunk.title), body = normalize(chunk.text)
     const score = terms.reduce((n,t)=>n+(title.includes(t)?4:0)+(body.includes(t)?1:0),0)
     return { chunk, score, order }
-  }).sort((a,b)=>b.score-a.score||a.order-b.order).slice(0,5).map(row=>row.chunk)
+  }).sort((a,b)=>b.score-a.score||a.order-b.order).slice(0,limit).map(row=>row.chunk)
 }
 export const pricingKnowledge = { currency: 'CZK', plans: PRICES, features: FEATURES }
 export function productKnowledge(locale: AssistantLocale) {

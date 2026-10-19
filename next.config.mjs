@@ -28,6 +28,9 @@ const nextConfig = {
     // netahá binárku Chromia (bin/) — musí se přidat explicitně, jinak
     // chromium.executablePath() spadne s "input directory does not exist".
     outputFileTracingIncludes: {
+      '/api/assistant/diagnostics': ['./tests/fixtures/nvidia-document.png'],
+      '/**/settings/ai': ['./.faktik-index/**/*.json.gz'],
+      '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
       '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
       '/api/invoices/[id]/send/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
     },

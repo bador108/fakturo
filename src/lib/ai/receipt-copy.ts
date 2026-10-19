@@ -11,4 +11,9 @@ const rows: Record<AssistantLocale, [string, string]> = {
   pt: ['O reconhecimento envia a foto para a NVIDIA. Se não estiver disponível, tentamos no navegador. Confere os dados antes de guardar.', 'Ler dados da foto'],
   sk: ['Pri rozpoznaní sa fotka odošle službe NVIDIA. Keď nie je dostupná, skúsime čítanie v prehliadači. Údaje pred uložením skontroluj.', 'Prečítať údaje z fotky'],
 }
-export function receiptVisionCopy(locale: AssistantLocale) { const [notice, read] = rows[locale] ?? rows.cs; return { notice, read } }
+const layoutLabels: Record<AssistantLocale, string> = {
+  cs: 'Podrobně přečíst složitý doklad', en: 'Read a complex document in detail', de: 'Komplexen Beleg detailliert lesen',
+  fr: 'Lire un document complexe en détail', es: 'Leer un documento complejo en detalle', it: 'Leggi un documento complesso in dettaglio',
+  pl: 'Odczytaj szczegóły złożonego dokumentu', nl: 'Complex document gedetailleerd lezen', pt: 'Ler um documento complexo em detalhe', sk: 'Podrobne prečítať zložitý doklad',
+}
+export function receiptVisionCopy(locale: AssistantLocale) { const [notice, read] = rows[locale] ?? rows.cs; return { notice, read, readLayout: layoutLabels[locale] ?? layoutLabels.cs } }

@@ -37,16 +37,12 @@ podklady o produktu, nikoliv skutečná zákaznická data. Soubor zůstává na 
 - Volný dotaz používá model a až pět vybraných pasáží + skutečný ceník. Do znalostního
   souboru nepatří klíče ani údaje konkrétních zákazníků.
 
-Pokud je nastavený `GEMINI_API_KEY` (nebo `GOOGLE_API_KEY`), chat používá Gemini,
-i když je zároveň přítomný `NVIDIA_API_KEY` pro rozpoznávání účtenek. Model určuje
-`GEMINI_MODEL`, výchozí je `gemini-3.1-flash-lite`. Proměnné musí být dostupné
-ve Vercelu v prostředí Production; po změně proměnných je potřeba nové nasazení.
-Bez Gemini klíče může chat nadále použít NVIDIA (`NVIDIA_API_KEY`,
-`NVIDIA_CHAT_MODEL`, výchozí `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`).
-Každý požadavek modelu dostane základní popis produktu, aktuální ceník, vybrané
-podklady a historii rozhovoru. Chyby připojení se nevydávají za neznalost tématu;
-HTTP stav chyby Gemini je dohledatelný v serverových logách bez klíčů a obsahu chatu.
-
+Faktík nyní používá výslovné role NVIDIA: Nano pro chat a návrhy faktur,
+Omni pro snímky dokladů, Embed + Rerank pro vyhledávání v podkladech a Parse
+pro podrobné čtení struktury složitých dokladů. Výchozí poskytovatel chatu je
+NVIDIA; Gemini se použije pro chat jen při `FAKTIK_CHAT_PROVIDER=gemini`.
+Přehled modelů, proměnné, indexace a správcovská kontrola připojení jsou popsané
+v [faktik-ai.md](faktik-ai.md).
 NVIDIA chat nemá implicitní přístup k internetu. Volitelné ověřené hledání používá
 Gemini Google Search grounding (`GEMINI_API_KEY`, `GEMINI_MODEL`, výchozí
 `gemini-3.1-flash-lite`). Bez této konfigurace se zobrazí jasná zpráva o nedostupném

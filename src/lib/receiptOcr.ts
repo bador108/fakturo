@@ -53,7 +53,7 @@ async function readReceiptLocally(file: File, onProgress: (progress: number) => 
 
 export type ReadReceiptResult = ParsedReceipt & { currencyDetected?: boolean }
 // Explicitly started from the receipt form. No key or arbitrary image URL reaches the browser.
-export async function readReceiptFile(file: File, onProgress: (progress: number) => void): Promise<ReadReceiptResult> {
+export async function readReceiptFile(file: File, onProgress: (progress: number) => void, layout = false): Promise<ReadReceiptResult> {
   try {
     const bitmap = await createImageBitmap(file)
     const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height))
@@ -65,7 +65,7 @@ export async function readReceiptFile(file: File, onProgress: (progress: number)
     const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85))
     if (!blob || blob.size > 3 * 1024 * 1024) throw new Error('Image too large')
     onProgress(0.1)
-    const response = await fetch('/api/expenses/recognize', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob, signal: AbortSignal.timeout(50_000) })
+    const response = await fetch('/api/expenses/recognize', { method: 'POST', headers: { 'Content-Type': blob.type, 'x-faktik-reader': layout ? 'layout' : 'vision' }, body: blob, signal: AbortSignal.timeout(50_000) })
     if (response.ok) {
       const data = await response.json()
       if (data.receipt && typeof data.currencyDetected === 'boolean' && (data.receipt.amount === null || typeof data.receipt.amount === 'number')) {

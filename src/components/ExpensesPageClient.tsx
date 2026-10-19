@@ -159,13 +159,13 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
 
   // NVIDIA vision with a local Tesseract fallback. The form explains where the photo goes.
   // Vyplní jen pole, která uživatel ještě sám nezměnil.
-  async function readReceipt(file: File) {
+  async function readReceipt(file: File, layout = false) {
     const run = ++ocrRun.current
     setOcr({ state: 'reading', progress: 0 })
     try {
       const p = await readReceiptFile(file, progress => {
         if (ocrRun.current === run) setOcr({ state: 'reading', progress })
-      })
+      }, layout)
       if (ocrRun.current !== run) return
 
       setForm(f => ({
@@ -184,7 +184,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
 
   // Stejné čtení pro fotku, která už je uložená (přišla e-mailem). Co uživatel mezitím sám změnil, se nepřepisuje;
   // dodavatel z e-mailu je jen odesílatel zprávy, takže ho nahradí ten z účtenky.
-  async function readStoredReceipt(e: Expense) {
+  async function readStoredReceipt(e: Expense, layout = false) {
     const run = ++ocrRun.current
     setOcr({ state: 'reading', progress: 0 })
     try {
@@ -196,7 +196,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       }
       const p = await readReceiptFile(new File([blob], 'uctenka', { type: blob.type }), progress => {
         if (ocrRun.current === run) setOcr({ state: 'reading', progress })
-      })
+      }, layout)
       if (ocrRun.current !== run) return
 
       setForm(f => ({
@@ -516,6 +516,10 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
                   if (receiptFile) void readReceipt(receiptFile)
                   else { const expense = expenses.find(e => e.id === editingId); if (expense) void readStoredReceipt(expense) }
                 }}>{visionCopy.read}</button>
+                <button type="button" disabled={ocr.state === 'reading'} className="block text-sm font-medium text-brand disabled:opacity-50" onClick={() => {
+                  if (receiptFile) void readReceipt(receiptFile, true)
+                  else { const expense = expenses.find(e => e.id === editingId); if (expense) void readStoredReceipt(expense, true) }
+                }}>{visionCopy.readLayout}</button>
               </div>
             )}
             {ocr.state === 'reading' && (
