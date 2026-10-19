@@ -43,7 +43,17 @@ export async function POST(req: Request) {
     return NextResponse.json(reply,{headers:{'Cache-Control':'no-store'}})
   } catch(error) {
     const known=error instanceof AssistantError
-    if (!known || error.status >= 500) console.error('Faktík chat unavailable', { code: known ? error.code : 'PROVIDER_ERROR' })
+    if (!known || error.status >= 500) {
+      const details=known?error.details:undefined
+      const httpStatus=details?.httpStatus
+      const reason=details?.reason
+      const safeReason=reason&&['HTTP_ERROR','MODEL_RETIRED','TIMEOUT','NETWORK_ERROR','INVALID_RESPONSE','INCOMPLETE_OUTPUT','INVALID_OUTPUT'].includes(reason)?reason:undefined
+      console.error('Faktík chat unavailable', {
+        code:known?error.code:'PROVIDER_ERROR',
+        ...(safeReason?{reason:safeReason}:{}),
+        ...(typeof httpStatus==='number'&&Number.isInteger(httpStatus)&&httpStatus>=100&&httpStatus<=599?{httpStatus}:{}),
+      })
+    }
     return NextResponse.json({code:known?error.code:'PROVIDER_ERROR'},{status:known?error.status:502,headers:{'Cache-Control':'no-store'}})
   }
 }

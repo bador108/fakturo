@@ -24,7 +24,7 @@ export async function checkNvidiaModels(image: Uint8Array, configure: (role: Nvi
     if (!config || isRetiredNvidiaModel(config.model)) return inactiveModel(role, config?.model)
     try {
       if (role === 'chat') {
-        const action = await generateAction({ ...config, provider: 'nvidia' }, [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }], 'cs', { session: { authenticated: true }, product: productKnowledge('cs'), pricing: pricingKnowledge, knowledge: [] }, true)
+        const action = await generateAction({ ...config, provider: 'nvidia' }, [{ role: 'user', content: 'Čau vystavíš mi fakturu?' }], 'cs', { session: { authenticated: true }, product: productKnowledge('cs'), pricing: pricingKnowledge, knowledge: [] }, true)
         if (action.kind !== 'answer') throw new NvidiaError('PROVIDER_ERROR', { reason: 'INVALID_OUTPUT' })
       } else if (role === 'embedding') await embedNvidia(config, ['Fakturo invoice generator'], 'query')
       else if (role === 'rerank') await rerankNvidia(config, 'invoice', ['Fakturo creates invoices.', 'This document describes weather.'])

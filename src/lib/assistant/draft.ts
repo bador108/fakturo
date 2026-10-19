@@ -18,11 +18,11 @@ export function parseInvoiceDraft(value: unknown): InvoiceDraft | null {
     items.push({ description: text(item.description, 500), quantity, unit: text(item.unit, 20), unit_price: price, vat_rate: typeof vat === 'number' ? vat : null })
   }
   const draft: InvoiceDraft = { client_name: text(data.client_name, 200), currency: data.currency as AssistantCurrency, vat_payer: typeof data.vat_payer === 'boolean' ? data.vat_payer : null, items }
-  if (data.client_id !== undefined) {
+  if (data.client_id !== undefined && data.client_id !== null && data.client_id !== '') {
     if (typeof data.client_id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.client_id)) return null
     draft.client_id = data.client_id
   }
-  if (data.client_country !== undefined) {
+  if (data.client_country !== undefined && data.client_country !== null && data.client_country !== '') {
     if (!COUNTRY_CODES.includes(data.client_country as typeof COUNTRY_CODES[number])) return null
     draft.client_country = data.client_country as string
   }

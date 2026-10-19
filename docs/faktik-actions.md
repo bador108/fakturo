@@ -2,7 +2,10 @@
 
 Faktík rozlišuje návod od příkazu. „Vytvoř mi fakturu“ začne sběrem údajů;
 nevrací obecné FAQ o generátoru. Tato úvodní odpověď funguje bez modelového
-volání ve všech deseti jazycích. Při dalších krocích model dostává ověřený
+volání ve všech deseti jazycích, včetně běžných zdvořilých otázek a pozdravů
+například „Čau vystavíš mi fakturu?“. Předchozí pozdrav nebo produktová otázka
+neblokuje nový požadavek. Již zadaný klient, položky, částka a DPH se předají
+modelu a nezahodí se opakováním úvodních otázek. Při dalších krocích model dostává ověřený
 stav přihlášení ze serveru, nikoliv z tvrzení v chatu.
 
 ## Faktura
@@ -96,7 +99,11 @@ nejistý výsledek není hlášený jako úspěch a nevede k automatickému opak
 potvrzením, podpisy, expiraci, souběžné použití jedné karty, chybné částky, DPH,
 adresáty a dispatch všech operací. Používá simulované modely a databázi.
 Kontrola chatu v `/settings/ai` nyní testuje skutečný kontrakt odpovědi asistenta
-s přihlášeným kontextem, nikoliv jen jednoduché `{"ok":true}`.
+s přihlášeným kontextem a přirozenou otázkou ze screenshotu, nikoliv jen jednoduché `{"ok":true}`.
+Prázdné nepoužité reference v odpovědi modelu se považují za chybějící; neplatná
+neprázdná ID, částky, daně a operace nadále neprojdou validací. Chyby chatu se
+logují jako kód, bezpečný typ chyby a případný HTTP stav, bez textu konverzace
+nebo odpovědi poskytovatele. Správce ve Vercelu vidí v nastavení AI také nasazený commit.
 
 ## Volba postupu a bezplatný začátek
 

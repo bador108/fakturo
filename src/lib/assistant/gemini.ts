@@ -53,11 +53,11 @@ export function parseModelAction(value: unknown): ModelAction {
   }
   if((action.kind==='search_web'||action.kind==='find_customer')&&!action.query)throw new AssistantError('PROVIDER_ERROR',502)
   if(action.kind==='lookup_company'&&!action.ico)throw new AssistantError('PROVIDER_ERROR',502)
-  if (raw.id !== undefined) { if (!validRecordId(raw.id)) throw new AssistantError('PROVIDER_ERROR',502); action.id = raw.id }
+  if (['read_account', 'navigate'].includes(action.kind) && raw.id !== undefined && raw.id !== null && raw.id !== '') { if (!validRecordId(raw.id)) throw new AssistantError('PROVIDER_ERROR',502); action.id = raw.id }
   if (APP_AREAS.includes(raw.area as ModelAction['area'] & string)) action.area = raw.area as ModelAction['area']
   if (APP_PAGES.includes(raw.page as ModelAction['page'] & string)) action.page = raw.page as ModelAction['page']
   if (['this_month','last_month','this_year','all'].includes(String(raw.period))) action.period = raw.period as ModelAction['period']
-  if (raw.offset !== undefined) { if (!Number.isInteger(raw.offset) || Number(raw.offset) < 0 || Number(raw.offset) > 10000) throw new AssistantError('PROVIDER_ERROR',502); action.offset = Number(raw.offset) }
+  if (action.kind === 'read_account' && raw.offset !== undefined && raw.offset !== null && raw.offset !== '') { if (!Number.isInteger(raw.offset) || Number(raw.offset) < 0 || Number(raw.offset) > 10000) throw new AssistantError('PROVIDER_ERROR',502); action.offset = Number(raw.offset) }
   if (action.kind === 'read_account' && !action.area) throw new AssistantError('PROVIDER_ERROR',502)
   if (action.kind === 'navigate' && !action.page) throw new AssistantError('PROVIDER_ERROR',502)
   if (action.kind === 'propose_action') {
