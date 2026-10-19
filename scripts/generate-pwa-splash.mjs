@@ -28,7 +28,9 @@ if (!executablePath) {
   }
 }
 
-const icon = `data:image/png;base64,${(await readFile(path.join(root, 'public/icons/icon-512.png'))).toString('base64')}`
+const markPaths = JSON.parse(await readFile(path.join(root, 'src/components/pwa/intro-mark.json'), 'utf8'))
+const markSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g fill="#0c0c0e">${markPaths.map(d => `<path d="${d}"/>`).join('')}</g></svg>`
+const icon = `data:image/svg+xml;base64,${Buffer.from(markSvg).toString('base64')}`
 const output = path.join(root, 'public/splash')
 await mkdir(output, { recursive: true })
 const catalog = []
@@ -55,19 +57,15 @@ try {
         ctx.scale(scale, scale)
         ctx.fillStyle = '#fffcf6'
         ctx.fillRect(0, 0, width, height)
-        const top = Math.round(height * 0.46 - 73)
-        ctx.save()
-        ctx.beginPath()
-        ctx.roundRect(width / 2 - 44, top, 88, 88, 22)
-        ctx.clip()
-        ctx.drawImage(window.launchIcon, width / 2 - 44, top, 88, 88)
-        ctx.restore()
+        // Match the assembled state of the in-app intro before its motion starts.
+        const top = height * 0.46 - 150
+        ctx.drawImage(window.launchIcon, width / 2 - 122, top, 244, 244)
         ctx.fillStyle = '#0c0c0e'
-        ctx.font = '700 30px Arial, Helvetica, sans-serif'
-        ctx.letterSpacing = '-1px'
+        ctx.font = '700 43px Arial, Helvetica, sans-serif'
+        ctx.letterSpacing = '-2.1px'
         ctx.textAlign = 'center'
         ctx.textBaseline = 'top'
-        ctx.fillText('Fakturo', width / 2, top + 110)
+        ctx.fillText('Fakturo', width / 2, top + 215)
         return canvas.toDataURL('image/png').split(',')[1]
       }, { width, height, scale })
       const png = compressPng(Buffer.from(data, 'base64'))
