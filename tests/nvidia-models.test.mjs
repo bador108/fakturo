@@ -137,7 +137,7 @@ test('Diagnostics isolate all five model roles, return no keys and detect indivi
     if (role === 'embedding') return json({ data: [{ index: 0, embedding: [1, 0] }] })
     if (role === 'rerank') return json({ rankings: [{ index: 0, logit: 1 }, { index: 1, logit: 0 }] })
     if (role === 'parse') return json(layoutResponse(blocks))
-    const output = role === 'chat' ? { ok: true } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }
+    const output = role === 'chat' ? { kind: 'answer', answer: 'Komu fakturuješ a za co?' } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }
     assert.equal(body.model, probeModels[role])
     return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(output) } }] })
   })
@@ -188,21 +188,22 @@ test('Old Vercel overrides use Omni for invoice conversations and skip retired r
       calls++
       assert.equal(url, 'https://integrate.api.nvidia.com/v1/chat/completions')
       assert.equal(JSON.parse(options.body).model, NVIDIA_MODELS.vision)
-      return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(calls === 1 ? { kind: 'answer', answer: 'Jasně. Pro koho má faktura být a za co ji vystavuješ?' } : { kind: 'prepare_invoice', answer: 'Návrh je připravený ke kontrole.', draft }) } }] })
+      return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ kind: 'prepare_invoice', answer: 'Návrh je připravený ke kontrole.', draft }) } }] })
     }
     const deps = { config: { ...configured, fetcher }, consumeQuota: async () => { quota++; return true }, lookupCompany: async () => { throw Error('Unexpected lookup') }, privateContext: async () => { throw Error('Unexpected account access') }, signInMessage: 'Sign in' }
     const first = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }] }), deps)
-    assert.match(first.answer, /Pro koho/); assert.equal(first.draft, undefined)
+    assert.match(first.answer, /Komu fakturuješ/); assert.equal(first.draft, undefined)
+    assert.equal(calls, 0); assert.equal(quota, 0)
     const second = await answerAssistant(parseAssistantRequest({ locale: 'cs', messages: [{ role: 'user', content: 'Vytvoř mi fakturu prosím' }, { role: 'assistant', content: first.answer }, { role: 'user', content: 'Pro ABC za konzultaci 5000 CZK.' }] }), deps)
     assert.equal(second.draft.client_name, 'ABC'); assert.equal(second.draft.items[0].vat_rate, null)
-    assert.equal(calls, 2); assert.equal(quota, 2)
+    assert.equal(calls, 1); assert.equal(quota, 1)
     const probed = []
     const report = await checkNvidiaModels(image, role => {
       const selected = nvidiaRoleConfig(role)
       return selected ? { ...selected, fetcher: async () => {
         probed.push(role)
         if (role === 'parse') return json(layoutResponse(blocks))
-        return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(role === 'chat' ? { ok: true } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }) } }] })
+        return json({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(role === 'chat' ? { kind: 'answer', answer: 'Komu fakturuješ a za co?' } : { text: 'Test Shop CZK 123.45', vendor: 'Test Shop', amount: 123.45, date: null, currency: 'CZK' }) } }] })
       } } : null
     })
     assert.deepEqual(probed.sort(), ['chat', 'parse', 'vision'])

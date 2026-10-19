@@ -86,7 +86,8 @@ export function directKnowledgeAnswer(question: string, locale: AssistantLocale,
   const stop = new Set(['jak','jake','jaky','jsem','jsou','fakturo','faktura','faktury','funguje','muzu','what','does','fakturo','work','with','have','your','this','that','como','comment','kann','eine','avec'])
   const terms = key.split(' ').filter(t => !stop.has(t) && (t.length>3 || ['qr','dph','vat','iva','tva'].includes(t)))
   const isPrivate = /\d|@|\b(moje|moji|muj|my|mine|meine|mes|mis|mie|mojeho)\b/.test(key)
-  const fuzzy = !isPrivate && (terms.length >= 2 || ['qr','dph','vat','iva','tva','mwst'].includes(key)) ? chunks.filter(c=>c.question).map(chunk => {
+  const helpQuestion = /^(jak|co|proc|kde|kdy|muzu|mohu|how|what|where|when|can|wie|was|wo|kann|comment|pourquoi|ou|puis|como|que|donde|puedo|come|cosa|posso|jak|czy|gdzie|hoe|wat|waar|kan|como|posso|ako|mozem)\b/.test(key)
+  const fuzzy = !isPrivate && ((helpQuestion && terms.length >= 2) || ['qr','qr platba','qr payment','dph','vat','iva','tva','mwst'].includes(key)) ? chunks.filter(c=>c.question).map(chunk => {
     const words = normalize(chunk.question!).split(' ')
     const score = terms.filter(term => words.some(word => term===word || (term.length>4 && word.length>4 && term.slice(0,4)===word.slice(0,4)))).length / terms.length
     return {chunk,score}

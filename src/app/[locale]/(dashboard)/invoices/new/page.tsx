@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { auth } from '@clerk/nextjs/server'
 import { createServiceClient } from '@/lib/supabase'
 import { generateInvoiceNumber } from '@/lib/utils'
@@ -45,6 +46,7 @@ export default async function NewInvoicePage() {
       nextInvoiceNumber={nextNumber}
       defaultValues={defaultValues}
       plan={plan}
+      assistantScope={createHash('sha256').update(userId).digest('hex')}
     />
   )
 }

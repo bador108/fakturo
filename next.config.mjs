@@ -29,6 +29,7 @@ const nextConfig = {
     // chromium.executablePath() spadne s "input directory does not exist".
     outputFileTracingIncludes: {
       '/api/assistant/diagnostics': ['./tests/fixtures/nvidia-document.png'],
+      '/api/assistant/execute': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
       '/**/settings/ai': ['./.faktik-index/**/*.json.gz'],
       '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
       '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],

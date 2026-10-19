@@ -9,7 +9,8 @@ export interface NvidiaMessage {
 }
 export function parseJsonOutput(text: string): unknown {
   // Accept a single JSON object, optionally fenced; never execute generated text.
-  return JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''))
+  const final = text.trim().replace(/^<think\b[^>]*>[\s\S]*?<\/think>\s*/i, '')
+  return JSON.parse(final.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''))
 }
 export async function completeNvidia(config: NvidiaConfig, messages: NvidiaMessage[], maxTokens = 4096): Promise<string> {
   try {
@@ -20,7 +21,8 @@ export async function completeNvidia(config: NvidiaConfig, messages: NvidiaMessa
       : [{ role: 'system', content: direct }, ...messages]
     const data = await nvidiaRequest(config, NVIDIA_CHAT_URL, {
       model: config.model, messages: prepared, stream: false, max_tokens: maxTokens,
-      chat_template_kwargs: { enable_thinking: false }, response_format: { type: 'json_object' }, temperature: 0.2, top_p: 0.95,
+      chat_template_kwargs: { enable_thinking: false }, response_format: { type: 'json_object' }, temperature: 0.2,
+      ...(config.model === NVIDIA_OMNI_MODEL ? { top_k: 1 } : { top_p: 0.95 }),
     }, 30_000)
     const choice = (data.choices as { finish_reason?: string; message?: { content?: unknown } }[] | undefined)?.[0]
     // Never display reasoning_content; truncated output must not prefill financial data.

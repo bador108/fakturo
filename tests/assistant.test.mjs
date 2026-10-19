@@ -192,6 +192,9 @@ test('Pending drafts are single-use, expire and reject tampered data', () => {
   const store=new Map(); globalThis.window={};globalThis.sessionStorage={setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k)??null,removeItem:k=>store.delete(k)}
   try {
     savePendingDraft(rawDraft);assert(consumePendingDraft());assert.equal(consumePendingDraft(),null)
+    savePendingDraft(rawDraft,'owner-a');assert.equal(consumePendingDraft('owner-b'),null)
+    savePendingDraft(rawDraft,'owner-a');assert.equal(consumePendingDraft(),null)
+    savePendingDraft(rawDraft,'owner-a');assert(consumePendingDraft('owner-a'))
     savePendingDraft(rawDraft);const key=[...store.keys()][0];const saved=JSON.parse(store.get(key));store.set(key,JSON.stringify({...saved,expires:Date.now()-1}));assert.equal(consumePendingDraft(),null)
     store.set(key,'{broken');assert.equal(consumePendingDraft(),null)
   } finally { delete globalThis.window; delete globalThis.sessionStorage }

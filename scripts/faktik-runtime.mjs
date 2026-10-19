@@ -22,7 +22,7 @@ export function assistantRuntime() {
         compile(`src/lib/${folder}/${name}`, path.join(directory, folder, name.replace(/\.ts$/, '.js')))
       }
     }
-    for (const name of ['pricing', 'expenseCategory']) compile(`src/lib/${name}.ts`, path.join(directory, `${name}.js`))
+    for (const name of ['pricing', 'expenseCategory', 'countries']) compile(`src/lib/${name}.ts`, path.join(directory, `${name}.js`))
   } catch (error) { fs.rmSync(directory, { recursive: true, force: true }); throw error }
   return { load: name => require(path.join(directory, name)), cleanup: () => fs.rmSync(directory, { recursive: true, force: true }) }
 }

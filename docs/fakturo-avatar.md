@@ -61,12 +61,15 @@ Návrh obsahuje jen odběratele, měnu a položky. Klíče, vlastnictví, bankov
 dodavatele, stav dokladu a příkazy k odeslání nejsou povolené. Neznámé DPH zůstává
 v návrhu `null` a editor zachová svůj výchozí údaj k ruční kontrole.
 
-Po kliknutí na **Zkontrolovat a doplnit** se návrh přenese do otevřeného
-upravitelného editoru. Respektuje uzamčení vystavených dokladů i omezení měn
-plánu. Mimo editor se otevře generátor; přenos přes `sessionStorage` je jednorázový,
-platí 30 minut a po načtení se smaže. Při změně zákazníka se vyčistí staré adresní
-údaje, které návrh neobsahuje. Faktík nemá žádný nástroj k uložení, vystavení,
-platbě, odeslání nebo smazání dokladu. Editor ukáže výzvu ke kontrole.
+Po kliknutí na **Zkontrolovat a doplnit** se přihlášenému uživateli otevře nový
+koncept v účtu, veřejnému návštěvníkovi generátor. Přenos přes `sessionStorage`
+je jednorázový, platí 30 minut a u účtu je vázaný na jeho identitu. Při změně
+zákazníka se vyčistí staré adresní údaje, které návrh neobsahuje.
+
+Faktík také nabízí čtení dalších částí účtu a konkrétní změny přes potvrzovací
+karty. Uložení konceptu vyžaduje známé údaje o DPH; změny se provádějí pouze po
+potvrzení přes původní API s ověřeným vlastníkem. Přesný rozsah, ochranu před
+opakovaným provedením a omezení popisuje [faktik-actions.md](faktik-actions.md).
 
 ## Čtení fotek účtenek
 

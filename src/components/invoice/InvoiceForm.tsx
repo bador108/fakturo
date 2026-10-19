@@ -20,7 +20,7 @@ import { InvoiceSummary } from './InvoiceSummary'
 import { SendInvoiceModal } from './SendInvoiceModal'
 import { InvoiceLockBanner } from './InvoiceLockBanner'
 import { useInvoiceCountry } from './useInvoiceCountry'
-import { DRAFT_EVENT, applyInvoiceDraft, parseInvoiceDraft } from '@/lib/assistant/draft'
+import { DRAFT_EVENT, applyInvoiceDraft, parseInvoiceDraft, consumePendingDraft } from '@/lib/assistant/draft'
 import { assistantCopy } from '@/lib/assistant/copy'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, InvoiceStatus, SenderProfile, Client } from '@/types'
 
@@ -30,6 +30,7 @@ interface InvoiceFormProps {
   publicToken?: string
   nextInvoiceNumber: string
   plan?: string
+  assistantScope?: string
   /** panel pod hlavičkou (např. časová osa upomínek u odeslané faktury) */
   aside?: ReactNode
   /** stav uloženého dokladu — vystavený je uzamčený */
@@ -55,7 +56,7 @@ function adaptToSender(f: InvoiceFormData, code: string, allowCurrency: (c: Curr
   }
 }
 
-export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', aside, status = 'draft', related = null }: InvoiceFormProps) {
+export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', assistantScope, aside, status = 'draft', related = null }: InvoiceFormProps) {
   const t = useTranslations('invoiceForm')
   const tCountry = useTranslations('country')
   const locale = useLocale() as Locale
@@ -125,6 +126,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
 
   useEffect(() => {
     const receive = (event: Event) => {
+      if (assistantScope && (event as CustomEvent).detail?.assistant_scope !== assistantScope) return
       const draft = parseInvoiceDraft((event as CustomEvent).detail)
       if (!draft || locked) return
       // A free account must retain the same currency restrictions as manual entry.
@@ -139,8 +141,15 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       setAssistantDraftApplied(true)
     }
     window.addEventListener(DRAFT_EVENT, receive)
+    if (!invoiceId && new URLSearchParams(window.location.search).get('faktikDraft') === '1') {
+      const draft = consumePendingDraft(assistantScope)
+      if (draft) receive(new CustomEvent(DRAFT_EVENT, { detail: { ...draft, assistant_scope: assistantScope }, cancelable: true }))
+      const url = new URL(window.location.href)
+      url.searchParams.delete('faktikDraft')
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+    }
     return () => window.removeEventListener(DRAFT_EVENT, receive)
-  }, [locked, currencyAllowed, t, showError])
+  }, [locked, currencyAllowed, t, showError, invoiceId, assistantScope])
 
   useEffect(() => {
     fetch('/api/sender-profiles')

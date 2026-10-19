@@ -6,6 +6,9 @@ import { assistantCopy } from '@/lib/assistant/copy'
 import { assistantConfig } from '@/lib/assistant/config'
 import { readBoundedBody } from '@/lib/ai/body'
 import { isSameOriginRequest } from '@/lib/ai/origin'
+import { readAccount } from '@/lib/assistant/account-tools'
+import { prepareTask } from '@/lib/assistant/task-server'
+import { createHash } from 'node:crypto'
 export const runtime = 'nodejs'
 export const maxDuration = 60
 export async function POST(req: Request) {
@@ -25,6 +28,9 @@ export async function POST(req: Request) {
       lookupCompany,
       privateContext:async action=>privateContext(action,await userId()),
       signInMessage:assistantCopy(input.locale).signIn,
+      getSession:async()=>{const id=await userId();return {authenticated:!!id,...(id?{draftScope:createHash('sha256').update(id).digest('hex')}:{})}},
+      readAccount:async action=>readAccount(action,await userId()),
+      prepareTask:async(task,locale,messages)=>prepareTask(task,await userId(),locale,messages),
     })
     return NextResponse.json(reply,{headers:{'Cache-Control':'no-store'}})
   } catch(error) {

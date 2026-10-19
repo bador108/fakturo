@@ -1,4 +1,5 @@
 import type { InvoiceDraft, AssistantCurrency } from './types'
+import { COUNTRY_CODES } from '../countries'
 const currencies: AssistantCurrency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
 const text = (value: unknown, max: number) => typeof value === 'string' ? value.trim().slice(0, max) : ''
 const object = (value: unknown): Record<string, unknown> | null => value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null
@@ -17,6 +18,10 @@ export function parseInvoiceDraft(value: unknown): InvoiceDraft | null {
     items.push({ description: text(item.description, 500), quantity, unit: text(item.unit, 20), unit_price: price, vat_rate: typeof vat === 'number' ? vat : null })
   }
   const draft: InvoiceDraft = { client_name: text(data.client_name, 200), currency: data.currency as AssistantCurrency, vat_payer: typeof data.vat_payer === 'boolean' ? data.vat_payer : null, items }
+  if (data.client_country !== undefined) {
+    if (!COUNTRY_CODES.includes(data.client_country as typeof COUNTRY_CODES[number])) return null
+    draft.client_country = data.client_country as string
+  }
   for (const key of ['client_ico', 'client_dic', 'client_address', 'client_city', 'client_zip', 'client_email'] as const) {
     const value = text(data[key], key === 'client_address' ? 300 : 200)
     if (value) draft[key] = value
@@ -26,17 +31,17 @@ export function parseInvoiceDraft(value: unknown): InvoiceDraft | null {
 }
 export const DRAFT_EVENT = 'faktik:invoice-draft'
 const STORAGE_KEY = 'faktik:invoice-draft:v1'
-export function savePendingDraft(draft: InvoiceDraft): void {
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ draft, expires: Date.now() + 30 * 60_000 }))
+export function savePendingDraft(draft: InvoiceDraft, scope?: string): void {
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ draft, scope, expires: Date.now() + 30 * 60_000 }))
 }
-export function consumePendingDraft(): InvoiceDraft | null {
+export function consumePendingDraft(scope?: string): InvoiceDraft | null {
   if (typeof window === 'undefined') return null
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
     sessionStorage.removeItem(STORAGE_KEY)
     if (!raw) return null
     const value = JSON.parse(raw)
-    if (typeof value.expires !== 'number' || value.expires < Date.now()) return null
+    if (typeof value.expires !== 'number' || value.expires < Date.now() || value.scope !== scope) return null
     return parseInvoiceDraft(value.draft)
   } catch { return null }
 }
@@ -47,9 +52,9 @@ type FormFields = {
 }
 export function applyInvoiceDraft<T extends FormFields>(form: T, draft: InvoiceDraft, defaultUnit: string): T {
   const client: Record<string, string> = {}
-  for (const key of ['client_name','client_ico','client_dic','client_address','client_city','client_zip','client_email'] as const) {
+  for (const key of ['client_name','client_ico','client_dic','client_address','client_city','client_zip','client_email','client_country'] as const) {
     if (draft[key]) client[key] = draft[key]!
-    else if (draft.client_name !== form.client_name) client[key] = ''
+    else if (draft.client_name !== form.client_name && key !== 'client_country') client[key] = ''
   }
   return {
     ...form, ...client, currency: draft.currency,

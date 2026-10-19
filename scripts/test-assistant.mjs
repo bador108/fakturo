@@ -16,7 +16,7 @@ try {
       fs.writeFileSync(path.join(build,dir,name.replace(/\.ts$/,'.js')), ts.transpileModule(fs.readFileSync(source,'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText)
     }
   }
-  for (const name of ['expenseCategory','pricing']) fs.writeFileSync(path.join(build,`${name}.js`), ts.transpileModule(fs.readFileSync(`src/lib/${name}.ts`,'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)
-  const result = spawnSync(process.execPath, ['--test','tests/assistant.test.mjs','tests/nvidia-models.test.mjs','tests/ai-diagnostics-access.test.mjs'], { stdio: 'inherit', env: { ...process.env, FAKTIK_TEST_BUILD: build } })
+  for (const name of ['expenseCategory','pricing','countries']) fs.writeFileSync(path.join(build,`${name}.js`), ts.transpileModule(fs.readFileSync(`src/lib/${name}.ts`,'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)
+  const result = spawnSync(process.execPath, ['--test','tests/assistant.test.mjs','tests/nvidia-models.test.mjs','tests/ai-diagnostics-access.test.mjs','tests/assistant-tasks.test.mjs'], { stdio: 'inherit', env: { ...process.env, FAKTIK_TEST_BUILD: build } })
   process.exitCode = result.status ?? 1
 } finally { fs.rmSync(build, { recursive: true, force: true }) }

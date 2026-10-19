@@ -7,11 +7,15 @@ import { X, Send, Loader2 } from 'lucide-react'
 import { FakturoAvatar } from './assistant/FakturoAvatar'
 import { FaktikTabs, type FaktikView } from './assistant/FaktikTabs'
 import { SupportPanel } from './assistant/SupportPanel'
+import { TaskConfirmationCard } from './assistant/TaskConfirmationCard'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import styles from './BotcraftWidget.module.css'
 import { assistantCopy, assistantErrorMessage } from '@/lib/assistant/copy'
 import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
 import type { AssistantLocale, InvoiceDraft, Citation } from '@/lib/assistant/types'
+import { taskCopy } from '@/lib/assistant/task-copy'
+import type { TaskConfirmation } from '@/lib/assistant/tasks'
+import { conversationHistory } from '@/lib/assistant/conversation'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -19,6 +23,12 @@ interface Message {
   draft?: InvoiceDraft
   citations?: Citation[]
   actions?: Citation[]
+  confirmation?: TaskConfirmation
+  draftInAccount?: boolean
+  draftScope?: string
+  failed?: boolean
+  completed?: boolean
+  savedDraftUrl?: string
 }
 
 interface Props {
@@ -72,12 +82,12 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
     try {
       const response = await fetch('/api/assistant/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ locale, messages: newMessages.slice(-10).map(({role,content}) => ({role,content})) }),
+        body: JSON.stringify({ locale, messages: conversationHistory(newMessages) }),
       })
       const result = await response.json()
       if (!response.ok) {
         const message = assistantErrorMessage(locale, result.code)
-        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message }])
+        setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: message, failed: true }])
         return
       }
       if (typeof result.answer !== 'string' || !result.answer.trim()) throw new Error('Invalid assistant response')
@@ -85,24 +95,28 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
         try { return typeof item.title === 'string' && new URL(item.url).protocol === 'https:' } catch { return false }
       }).slice(0,6) : []
       const draft = parseInvoiceDraft(result.draft) ?? undefined
+      const candidate = result.confirmation
+      const confirmation: TaskConfirmation | undefined = candidate && typeof candidate.token === 'string' && candidate.token.length <= 32000 && typeof candidate.title === 'string' && candidate.title.length <= 200 && Array.isArray(candidate.lines) && candidate.lines.length <= 60 && candidate.lines.every((line: unknown) => typeof line === 'string' && line.length <= 1200) ? candidate : undefined
       const actions: Citation[] = Array.isArray(result.actions) ? result.actions.filter((item: Citation) => {
         try { const url = new URL(item.url); return typeof item.title === 'string' && url.origin === 'https://fakturo.online' && !url.username && !url.password } catch { return false }
       }).slice(0,3) : []
-      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, actions, draft }])
+      const draftScope = typeof result.draftScope === 'string' && /^[a-f0-9]{64}$/.test(result.draftScope) ? result.draftScope : undefined
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: result.answer, citations, actions, draft, confirmation, draftInAccount: result.draftInAccount === true, draftScope }])
     } catch {
-      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error }])
+      setMessages(previous => [...previous.slice(0, -1), { role: 'assistant', content: copy.error, failed: true }])
     } finally {
       setLoading(false)
     }
   }
 
-  function reviewDraft(draft: InvoiceDraft) {
-    const event = new CustomEvent(DRAFT_EVENT, { detail: draft, cancelable: true })
+  function reviewDraft(draft: InvoiceDraft, inAccount = false, scope?: string) {
+    const event = new CustomEvent(DRAFT_EVENT, { detail: { ...draft, assistant_scope: scope }, cancelable: true })
     // An editable invoice/generator consumes the event only after the user clicks Review.
-    if (!window.dispatchEvent(event)) { close(); return }
+    const destination = inAccount ? '/invoices/new' : '/generator'
+    if (window.location.pathname.endsWith(destination) && !window.dispatchEvent(event)) { close(); return }
     try {
-      savePendingDraft(draft)
-      window.location.assign(`${locale === 'cs' ? '' : `/${locale}`}/generator?faktikDraft=1`)
+      savePendingDraft(draft, scope)
+      window.location.assign(`${locale === 'cs' ? '' : `/${locale}`}${destination}?faktikDraft=1`)
     } catch {
       setMessages(previous => [...previous, { role: 'assistant', content: copy.draftError }])
     }
@@ -192,9 +206,12 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
                 {message.draft && <div className={styles.draftCard}>
                   <strong>{copy.draftTitle}</strong><div>{message.draft.client_name}</div>
                   {message.draft.items.map((item, itemIndex) => <div key={itemIndex}>{item.description} · {item.quantity} × {new Intl.NumberFormat(locale,{style:'currency',currency:message.draft!.currency}).format(item.unit_price)}</div>)}
-                  <p>{copy.reviewNote}</p>
-                  <button type="button" className={styles.question} onClick={()=>reviewDraft(message.draft!)}>{copy.review}</button>
+                  <p>{message.savedDraftUrl ? taskCopy(locale).done : copy.reviewNote}</p>
+                  <button type="button" className={styles.question} onClick={()=>message.savedDraftUrl ? window.location.assign(message.savedDraftUrl) : reviewDraft(message.draft!,message.draftInAccount,message.draftScope)}>{copy.review}</button>
                 </div>}
+                {message.confirmation && <TaskConfirmationCard confirmation={message.confirmation} locale={locale} onDone={action => {
+                  setMessages(previous => [...previous.map((item, itemIndex) => itemIndex === index ? { ...item, completed: true, ...(item.draft && action && /\/invoices\/[0-9a-f-]{36}$/.test(action.url) ? { savedDraftUrl: action.url } : {}) } : item), { role: 'assistant', content: `${message.confirmation!.title}: ${taskCopy(locale).done}`, actions: action ? [action] : [] }])
+                }} />}
                 </div>
               </div>
             ))}

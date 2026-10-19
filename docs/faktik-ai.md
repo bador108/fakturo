@@ -3,6 +3,9 @@
 Modely běží v hostovaném NVIDIA API. Fakturo používá serverové požadavky;
 váhy modelů ani API klíče se neposílají do prohlížeče.
 
+Konverzační příprava faktur, nástroje pro účet a potvrzované změny jsou popsané
+v [faktik-actions.md](faktik-actions.md).
+
 | Role | Výchozí model | Použití |
 | --- | --- | --- |
 | Chat | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Rozhovor, doplňující otázky, návrhy faktur a povolené nástroje |
