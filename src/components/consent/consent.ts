@@ -7,7 +7,7 @@ export const CONSENT_MAX_AGE = 180 * 24 * 60 * 60
 export type Consent = 'granted' | 'denied'
 
 export function readConsent(): Consent | null {
-  const m = document.cookie.match(new RegExp(`(?:^|; )${CONSENT_COOKIE}=(granted|denied)`))
+  const m = document.cookie.match(new RegExp(`(?:^|;\\s*)${CONSENT_COOKIE}=(granted|denied)(?:;|$)`))
   return m ? (m[1] as Consent) : null
 }
 
@@ -29,4 +29,7 @@ export function clearAnalyticsCookies() {
 }
 
 // Stránky, které se do analytiky nesmí dostat: veřejný odkaz na fakturu obsahuje přístupový token.
-export const isPrivatePath = (path: string) => path.startsWith('/f/')
+export function isPrivatePath(path: string): boolean {
+  try { path = decodeURIComponent(path.split(/[?#]/, 1)[0]).replace(/\/{2,}/g, '/') } catch { return true }
+  return /^\/(?:cs\/|en\/|de\/|fr\/|es\/|it\/|pl\/|nl\/|pt\/|sk\/)?(?:f|ucetni)(?:\/|$)/.test(path)
+}

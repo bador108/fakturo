@@ -4,6 +4,8 @@ import { useState, useEffect, type FormEvent } from 'react'
 import { useSignIn, useAuth, useClerk } from '@clerk/nextjs'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
+import { authReturnHref } from '@/lib/auth/return-to'
+import { useAuthReturnTo } from '@/components/auth/useAuthReturnTo'
 import {
   AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useClerkErrorMessage, useLocalizedPath,
 } from '@/components/auth/AuthParts'
@@ -17,13 +19,14 @@ export default function SignInPage() {
   const clerk = useClerk()
   const router = useRouter()
   const localized = useLocalizedPath()
+  const returnTo = useAuthReturnTo()
 
   const clerkMessage = useClerkErrorMessage()
   const errMsg = (error: unknown): string | null => (error ? clerkMessage(error) : null)
 
   useEffect(() => {
-    if (isSignedIn) router.replace('/dashboard')
-  }, [isSignedIn, router])
+    if (isSignedIn && returnTo) router.replace(returnTo)
+  }, [isSignedIn, returnTo, router])
 
   const [mode, setMode] = useState<Mode>('sign-in')
   const [email, setEmail] = useState('')
@@ -45,8 +48,8 @@ export default function SignInPage() {
       // bylo nespolehlivé (viz commit historie).
       await clerk.client.signIn.authenticateWithRedirect({
         strategy: 'oauth_google',
-        redirectUrl: localized('/sign-in/sso-callback'),
-        redirectUrlComplete: localized('/dashboard'),
+        redirectUrl: localized(authReturnHref('/sign-in/sso-callback', returnTo ?? '/dashboard')),
+        redirectUrlComplete: localized(returnTo ?? '/dashboard'),
         oidcPrompt: 'select_account',
       })
       // Úspěch = stránka se přesměruje na Google, loading zůstává dokud se to nestane.
@@ -72,7 +75,7 @@ export default function SignInPage() {
       }
       if (signIn.status === 'complete') {
         await signIn.finalize()
-        router.push('/dashboard')
+        router.push(returnTo ?? '/dashboard')
       } else if (signIn.status === 'needs_second_factor') {
         const factors = signIn.supportedSecondFactors ?? []
         if (factors.some(f => f.strategy === 'email_code')) {
@@ -109,7 +112,7 @@ export default function SignInPage() {
       }
       if (signIn.status === 'complete') {
         await signIn.finalize()
-        router.push('/dashboard')
+        router.push(returnTo ?? '/dashboard')
       } else {
         setError(t('verifyFailed'))
       }
@@ -160,7 +163,7 @@ export default function SignInPage() {
       }
       if (signIn.status === 'complete') {
         await signIn.finalize()
-        router.push('/dashboard')
+        router.push(returnTo ?? '/dashboard')
       } else {
         setError(t('resetFailed'))
       }
@@ -211,7 +214,7 @@ export default function SignInPage() {
           </form>
           <p className="text-center text-sm text-slate-400 mt-6">
             {t('noAccount')}{' '}
-            <Link href="/sign-up" className="text-slate-900 hover:underline font-medium">
+            <Link href={authReturnHref('/sign-up', returnTo ?? '/dashboard')} className="text-slate-900 hover:underline font-medium">
               {t('signUpFree')}
             </Link>
           </p>

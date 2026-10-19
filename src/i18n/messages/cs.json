@@ -272,7 +272,7 @@
       },
       {
         "q": "Můžu vystavit fakturu online bez registrace?",
-        "a": "Ano, v generátoru faktur. Vyplníš údaje, stáhneš PDF s QR platbou a nic se neukládá. Účet se hodí, až budeš chtít faktury ukládat, posílat klientům a hlídat platby."
+        "a": "Ano, v generátoru faktur. Vyplníš údaje a stáhneš PDF s QR platbou. Rozepsané údaje zůstávají v tomto prohlížeči na 24 hodin a můžeš je kdykoliv vymazat. Po přihlášení můžeš fakturu přenést do účtu, zkontrolovat a uložit."
       },
       {
         "q": "Můžu zrušit kdykoliv?",

@@ -1,10 +1,14 @@
 'use client'
 
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { useSignUp } from '@clerk/nextjs/legacy'
 import { useAuth, useClerk } from '@clerk/nextjs'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
+import { authReturnHref } from '@/lib/auth/return-to'
+import { useAuthReturnTo } from '@/components/auth/useAuthReturnTo'
+import { trackSignUpCompleted } from '@/lib/analytics/product-events'
+import type { Locale } from '@/lib/countries'
 import {
   AuthHeading, AuthShell, CodeInput, FieldLabel, GoogleButton, PasswordInput, SubmitButton, inputClass, useClerkErrorMessage, useLocalizedPath,
 } from '@/components/auth/AuthParts'
@@ -21,17 +25,20 @@ function looksLikeStaleClientError(message: string): boolean {
 
 export default function SignUpPage() {
   const t = useTranslations('auth')
+  const locale = useLocale() as Locale
   const { isLoaded, signUp, setActive } = useSignUp()
   const { isSignedIn } = useAuth()
   const clerk = useClerk()
   const router = useRouter()
   const localized = useLocalizedPath()
+  const returnTo = useAuthReturnTo()
 
   const errMsg = useClerkErrorMessage()
+  const finishing = useRef(false)
 
   useEffect(() => {
-    if (isSignedIn) router.replace('/dashboard')
-  }, [isSignedIn, router])
+    if (isSignedIn && returnTo && !finishing.current) router.replace(returnTo)
+  }, [isSignedIn, returnTo, router])
 
   const [pendingVerification, setPendingVerification] = useState(false)
   const [email, setEmail] = useState('')
@@ -42,14 +49,21 @@ export default function SignUpPage() {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
+  useEffect(() => {
+    if (isLoaded && signUp.status === 'missing_requirements' && signUp.unverifiedFields.includes('email_address') && signUp.emailAddress) {
+      setEmail(signUp.emailAddress)
+      setPendingVerification(true)
+    }
+  }, [isLoaded, signUp])
+
   async function handleGoogle() {
     setError(null)
     setGoogleLoading(true)
     try {
       await clerk.client.signUp.authenticateWithRedirect({
         strategy: 'oauth_google',
-        redirectUrl: localized('/sign-in/sso-callback'),
-        redirectUrlComplete: localized('/dashboard'),
+        redirectUrl: localized(authReturnHref('/sign-in/sso-callback', returnTo ?? '/dashboard')),
+        redirectUrlComplete: localized(returnTo ?? '/dashboard'),
         oidcPrompt: 'select_account',
       })
     } catch (err) {
@@ -96,10 +110,12 @@ export default function SignUpPage() {
     setError(null)
     setNotice(null)
     try {
+      finishing.current = true
       const result = await signUp.attemptEmailAddressVerification({ code })
       if (result.status === 'complete') {
         await setActive({ session: result.createdSessionId })
-        router.push('/dashboard')
+        if (result.createdUserId) await trackSignUpCompleted(result.createdUserId, { method: 'email', locale })
+        router.push(returnTo ?? '/dashboard')
       } else {
         setError(t('verifyCheckCode'))
       }
@@ -107,6 +123,7 @@ export default function SignUpPage() {
       console.error('Verification failed:', err)
       handleFailure(err)
     } finally {
+      finishing.current = false
       setLoading(false)
     }
   }
@@ -155,7 +172,7 @@ export default function SignUpPage() {
           </p>
           <p className="text-center text-sm text-slate-400 mt-6">
             {t('haveAccount')}{' '}
-            <Link href="/sign-in" className="text-slate-900 hover:underline font-medium">
+            <Link href={authReturnHref('/sign-in', returnTo ?? '/dashboard')} className="text-slate-900 hover:underline font-medium">
               {t('signInLink')}
             </Link>
           </p>

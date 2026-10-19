@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { auth } from '@clerk/nextjs/server'
 import { notFound } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase'
@@ -89,6 +90,7 @@ export default async function InvoicePage({ params }: { params: { id: string } }
 
   return (
     <InvoiceForm
+      assistantScope={createHash('sha256').update(userId).digest('hex')}
       invoiceId={invoice.id}
       publicToken={invoice.public_token}
       nextInvoiceNumber={invoice.invoice_number}

@@ -4,8 +4,9 @@ import { createServiceClient } from '@/lib/supabase'
 import { generateInvoiceNumber } from '@/lib/utils'
 import { InvoiceForm } from '@/components/invoice/InvoiceForm'
 import { getEffectivePlan } from '@/lib/stripe'
+import { isInvoiceTransferId } from '@/lib/auth/return-to'
 
-export default async function NewInvoicePage() {
+export default async function NewInvoicePage({ searchParams }: { searchParams: { generatorTransfer?: string | string[] } }) {
   const { userId } = await auth()
   if (!userId) return null
 
@@ -44,6 +45,7 @@ export default async function NewInvoicePage() {
   return (
     <InvoiceForm
       nextInvoiceNumber={nextNumber}
+      generatorTransferId={isInvoiceTransferId(searchParams.generatorTransfer) ? searchParams.generatorTransfer : undefined}
       defaultValues={defaultValues}
       plan={plan}
       assistantScope={createHash('sha256').update(userId).digest('hex')}

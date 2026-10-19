@@ -3,6 +3,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server
 import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { COUNTRIES, COUNTRY_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode } from '@/lib/countries'
+import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
 
@@ -72,7 +73,8 @@ const withClerk = clerkMiddleware(async (auth, req) => {
     const { userId } = await auth()
     if (userId) {
       const pathLocale = localeOf(pathname)
-      return NextResponse.redirect(new URL(pathLocale ? `/${pathLocale}/dashboard` : '/dashboard', req.url))
+      const target = safeAuthReturnTo(req.nextUrl.searchParams.get('returnTo'))
+      return NextResponse.redirect(new URL(pathLocale ? `/${pathLocale}${target}` : target, req.url))
     }
   }
 
@@ -84,6 +86,8 @@ const withClerk = clerkMiddleware(async (auth, req) => {
       const pathLocale = localeOf(pathname)
       const signIn = new URL(pathLocale ? `/${pathLocale}/sign-in` : '/sign-in', req.url)
       signIn.searchParams.set('redirect_url', req.url)
+      const target = safeAuthReturnTo(`${pathname}${req.nextUrl.search}`)
+      if (target !== '/dashboard') signIn.searchParams.set('returnTo', target)
       return NextResponse.redirect(signIn)
     }
   }

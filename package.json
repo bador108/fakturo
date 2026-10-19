@@ -11,7 +11,8 @@
     "assistant:knowledge": "node scripts/generate-faktik-knowledge.mjs",
     "assistant:index": "node scripts/build-faktik-index.mjs --required",
     "ai:check": "node scripts/check-faktik-ai.mjs",
-    "test:assistant": "node scripts/test-assistant.mjs"
+    "test:assistant": "node scripts/test-assistant.mjs",
+    "test:product": "node --test tests/forms-cache.test.mjs tests/generator-handoff.test.mjs tests/generator-session.test.mjs tests/onboarding.test.mjs tests/product-analytics.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.88.0",

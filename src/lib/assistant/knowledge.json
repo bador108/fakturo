@@ -383,7 +383,7 @@
           },
           {
             "q": "Můžu vystavit fakturu online bez registrace?",
-            "a": "Ano, v generátoru faktur. Vyplníš údaje, stáhneš PDF s QR platbou a nic se neukládá. Účet se hodí, až budeš chtít faktury ukládat, posílat klientům a hlídat platby."
+            "a": "Ano, v generátoru faktur. Vyplníš údaje a stáhneš PDF s QR platbou. Rozepsané údaje zůstávají v tomto prohlížeči na 24 hodin a můžeš je kdykoliv vymazat. Po přihlášení můžeš fakturu přenést do účtu, zkontrolovat a uložit."
           },
           {
             "q": "Můžu zrušit kdykoliv?",
@@ -1926,7 +1926,7 @@
         "breadcrumb": "Generátor faktur",
         "badge": "Generátor zdarma · bez registrace",
         "signUp": "Registrace zdarma",
-        "title": "Generátor faktur online zdarma",
+        "title": "Generátor faktur zdarma",
         "subtitle": "Vytvoř fakturu bez registrace · PDF ke stažení zdarma",
         "generating": "Generuji…",
         "download": "Stáhnout PDF",

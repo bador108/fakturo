@@ -20,6 +20,8 @@ import { ConversationSession, readConversationScope, type ConversationSessionSta
 
 import { CHAT_MAX_MESSAGES, CHAT_MEMORY_TTL, clearChatMemory, loadChatMemory, newChatMessage, saveChatMemory, type ChatMessage as Message, type ConfirmationState } from '@/lib/assistant/chat-memory'
 import { memoryCopy } from '@/lib/assistant/memory-copy'
+import { FAKTIK_ONBOARDING_EVENT, onboardingStepFromEvent, type OnboardingStep } from '@/lib/onboarding'
+import { onboardingCopy } from '@/lib/onboarding-copy'
 
 interface Props {
   botId?: string
@@ -36,6 +38,9 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const [messages, setMessagesState] = useState<Message[]>(() => [newChatMessage('assistant', copy.welcome)])
   const setMessages = useCallback((update: Message[] | ((previous: Message[]) => Message[])) => setMessagesState(previous => (typeof update === 'function' ? update(previous) : update).slice(-CHAT_MAX_MESSAGES)), [])
   const [input, setInput] = useState('')
+  const composerValue = useRef(input)
+  composerValue.current = input
+  const pendingOnboarding = useRef<OnboardingStep | null>(null)
   const [loading, setLoading] = useState(false)
   const [sessionStatus, setSessionStatus] = useState<ConversationSessionStatus>('unverified')
   const messagesRef = useRef(messages)
@@ -58,6 +63,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
     messagesRef.current = initial
     setMessages(initial)
     setInput('')
+    composerValue.current = ''
     setLoading(false)
   }
   if (!sessionRef.current) sessionRef.current = new ConversationSession(readConversationScope, reason => {
@@ -77,6 +83,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
           messagesRef.current = restored
           setMessages(restored)
           setInput(cached.input)
+          composerValue.current = cached.input
         }
       } else if (now - memory.current.activityAt >= CHAT_MEMORY_TTL) {
         clearChatMemory()
@@ -97,6 +104,35 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   }, [copy.question, copy.pricingQuestion, copy.helpQuestion])
 
   useEffect(() => { if (!inApp) setView('chat') }, [inApp])
+
+  useEffect(() => {
+    if (!inApp) return
+    const showGuide = (event: Event) => {
+      const step = onboardingStepFromEvent((event as CustomEvent<unknown>).detail)
+      if (!step) return
+      pendingOnboarding.current = step
+      setView('chat')
+      session.invalidate()
+      setOpen(true)
+      void session.refresh()
+    }
+    window.addEventListener(FAKTIK_ONBOARDING_EVENT, showGuide)
+    return () => window.removeEventListener(FAKTIK_ONBOARDING_EVENT, showGuide)
+  }, [inApp, session])
+
+  useEffect(() => {
+    const step = pendingOnboarding.current
+    if (!step || !open || sessionStatus !== 'ready') return
+    pendingOnboarding.current = null
+    // The dashboard sends a fixed intent, never customer data. Wait for fresh
+    // account verification and preserve any restored/unsent work in the chat.
+    if (!session.lease()?.scope || sendInFlight.current || composerValue.current.trim()) return
+    const content = onboardingCopy(locale).guide[step]
+    const prefix = locale === 'cs' ? '' : `/${locale}`
+    touchMemory()
+    setMessages(previous => previous.at(-1)?.content === content ? previous : [...previous, newChatMessage('assistant', content, step === 'supplier' ? { actions: [{ title: onboardingCopy(locale).supplierAction, url: `https://fakturo.online${prefix}/settings#dodavatel` }] } : {})])
+    inputRef.current?.focus()
+  }, [locale, open, sessionStatus, session, setMessages])
 
   useEffect(() => {
     const lease = session.lease()

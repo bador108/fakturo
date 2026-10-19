@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { createHash } from 'node:crypto'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { createServiceClient } from '@/lib/supabase'
@@ -12,6 +13,8 @@ import type { Invoice, Expense } from '@/types'
 import { FinanceDashboardGrid } from '@/components/FinanceDashboardGrid'
 import { ProUpsell } from '@/components/ProUpsell'
 import { StatusBadge } from '@/components/ui/badge'
+import { FirstInvoiceGuide } from '@/components/onboarding/FirstInvoiceGuide'
+import { supplierOnboardingProgress } from '@/lib/onboarding'
 
 interface MonthRow {
   month: string
@@ -73,6 +76,16 @@ export default async function DashboardPage() {
   // Free: faktur neomezeně, počítají se odběratelé
   const planLabel = plan === 'pro' ? t('planPro') : plan === 'start' ? t('planStart') : t('planFree', { count: distinctClients(invData ?? []).size, limit: FREE_CLIENT_LIMIT })
   const allInvoices = (invData ?? []) as Invoice[]
+  // Reuse the existing invoice query. Profile readiness never leaves the server as
+  // names, addresses or banking details; the guide receives only boolean steps.
+  const hasInvoice = allInvoices.some(invoice => invoice.invoice_type !== 'nabidka' && invoice.invoice_type !== 'ddpp')
+  const [{ data: onboardingProfiles, error: profileError }, { count: savedClientCount, error: clientError }] = await Promise.all([
+    hasInvoice ? Promise.resolve({ data: [], error: null }) : db.from('sender_profiles').select('name,address,city,zip,bank_account,iban').eq('user_id', userId).order('is_default', { ascending: false }).order('id', { ascending: true }).limit(1),
+    db.from('clients').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+  ])
+  const onboarding = invData && !profileError && !clientError ? (
+    <FirstInvoiceGuide scope={createHash('sha256').update(userId).digest('hex')} locale={locale} progress={{ ...supplierOnboardingProgress(onboardingProfiles?.[0] ?? null), client: (savedClientCount ?? 0) > 0, invoice: hasInvoice }} />
+  ) : null
   // Do částek se nepočítají nabídky (nejsou fakturace) ani DDPP (platbu už nese zálohová faktura);
   // stornovaný pár (faktura + stornovací doklad) má stav cancelled a vypadne sám
   const invoices = allInvoices.filter(i => i.invoice_type !== 'nabidka' && i.invoice_type !== 'ddpp')
@@ -112,6 +125,7 @@ export default async function DashboardPage() {
     return (
       <div className="space-y-8 max-w-page">
         {header}
+        {onboarding}
         {overdueAlert}
 
         {/* Jedno velké číslo (příjem), zbytek tichý. */}
@@ -186,10 +200,7 @@ export default async function DashboardPage() {
     )
   }
 
-  const [{ data: expData }, { count: clientCount }] = await Promise.all([
-    db.from('expenses').select('*').eq('user_id', userId).order('date', { ascending: false }),
-    db.from('clients').select('*', { count: 'exact', head: true }).eq('user_id', userId),
-  ])
+  const { data: expData } = await db.from('expenses').select('*').eq('user_id', userId).order('date', { ascending: false })
   const expenses = (expData ?? []) as Expense[]
 
 
@@ -286,6 +297,7 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6 max-w-page">
       {header}
+      {onboarding}
       {overdueAlert}
 
       <FinanceDashboardGrid
@@ -297,7 +309,7 @@ export default async function DashboardPage() {
           totalPendingAndOverdue: totalPending + totalOverdue,
           avgInvoiceValue,
           marginPct,
-          clientCount: clientCount ?? 0,
+          clientCount: savedClientCount ?? 0,
         }}
         chartMonths={chartMonths}
         catSlices={catSlices}

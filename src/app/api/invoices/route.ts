@@ -151,5 +151,14 @@ export async function POST(req: Request) {
   }
 
   await logInvoiceEvent(db, invoice.id as string, userId, body.status === 'sent' ? 'issued' : 'created')
-  return NextResponse.json(invoice, { status: 201 })
+  // Only response metadata is exposed; the account scope always comes from auth().
+  // A failed analytics lookup must never turn a successfully saved invoice into an error.
+  let isFirstInvoice = false
+  try {
+    const { data: first, error } = await db.from('invoices').select('id')
+      .eq('user_id', userId).order('created_at', { ascending: true }).order('id', { ascending: true })
+      .limit(1).maybeSingle()
+    isFirstInvoice = !error && first?.id === invoice.id
+  } catch { /* Saving succeeded; analytics is best effort. */ }
+  return NextResponse.json({ ...invoice, isFirstInvoice }, { status: 201 })
 }

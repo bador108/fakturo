@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, FileDown, Search } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { Input } from '@/components/ui/input'
 import { Select } from '@/components/ui/select'
 import { DatePicker } from '@/components/ui/date-picker'
@@ -17,6 +17,11 @@ import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate } from '@/typ
 import { DRAFT_EVENT, applyInvoiceDraft, consumePendingDraft, parseInvoiceDraft } from '@/lib/assistant/draft'
 import { assistantCopy } from '@/lib/assistant/copy'
 import type { AssistantLocale } from '@/lib/assistant/types'
+import { authReturnHref, invoiceTransferTarget } from '@/lib/auth/return-to'
+import { clearGeneratorDraft, createInvoiceTransfer, readGeneratorDraft, saveGeneratorDraft } from '@/lib/forms/invoice-transfer'
+import { generatorCopy } from '@/lib/forms/generator-copy'
+import { useGeneratorSession } from '@/lib/forms/use-generator-session'
+import { trackProductEvent } from '@/lib/analytics/product-events'
 
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
 
@@ -49,6 +54,27 @@ export default function GeneratorPage() {
   const [loading, setLoading] = useState(false)
   const [assistantDraftApplied, setAssistantDraftApplied] = useState(false)
   const initializedCountry = useRef<string | null>(null)
+  const initializedScope = useRef<string | null | undefined>(undefined)
+  const dirty = useRef(false)
+  const skipSave = useRef(false)
+  const currentForm = useRef(form)
+  currentForm.current = form
+  const started = useRef(false)
+  const [restored, setRestored] = useState(false)
+  const [cacheFailed, setCacheFailed] = useState(false)
+  const [transferring, setTransferring] = useState(false)
+  const router = useRouter()
+  const copy = generatorCopy(locale)
+  const session = useGeneratorSession(() => {
+    dirty.current = false
+    initializedCountry.current = null
+    initializedScope.current = undefined
+    setAssistantDraftApplied(false)
+    setRestored(false)
+    setAresLoading(null)
+    setAresError(null)
+    setForm(emptyForm(country, tf('defaultUnit'), todayIso()))
+  })
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
   const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
   const { showError } = useToast()
@@ -58,69 +84,128 @@ export default function GeneratorPage() {
   // Země z cookie je známá až v prohlížeči — prázdný formulář přizpůsobit jí.
   // Odkazy z článků můžou rovnou předvolit typ dokladu (?typ=zalohova) nebo neplátce DPH (?neplatce=1).
   useEffect(() => {
-    if (!ready || initializedCountry.current === country) return
+    if (!ready || session.status !== 'ready' || session.scope === undefined || (initializedCountry.current === country && initializedScope.current === session.scope)) return
     initializedCountry.current = country
+    initializedScope.current = session.scope
     const params = new URLSearchParams(window.location.search)
     const preset = emptyForm(country, tf('defaultUnit'), todayIso())
     if (params.get('typ') === 'zalohova') preset.invoice_type = 'zalohova'
     if (params.get('neplatce') === '1') preset.vat_payer = false
-    const draft = params.get('faktikDraft') === '1' ? consumePendingDraft() : null
-    setForm(draft ? applyInvoiceDraft(preset, draft, tf('defaultUnit')) : preset)
-    setCurrentVatRate(draft?.items[0]?.vat_rate ?? COUNTRIES[country].vatRates[0])
+    const draft = params.get('faktikDraft') === '1' ? consumePendingDraft(session.scope ?? undefined) : null
+    const cached = readGeneratorDraft(session.scope)
+    const next = draft ? applyInvoiceDraft(preset, draft, tf('defaultUnit')) : cached ?? preset
+    dirty.current = !!draft || !!cached
+    skipSave.current = !!draft || !!cached
+    currentForm.current = next
+    setForm(next)
+    setCurrentVatRate(next.items[0]?.vat_rate ?? COUNTRIES[country].vatRates[0])
+    setRestored(!draft && !!cached)
     setAssistantDraftApplied(!!draft)
     if (params.has('faktikDraft')) {
       params.delete('faktikDraft')
       const query = params.toString()
       window.history.replaceState(window.history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`)
     }
-  }, [ready, country, tf])
+  }, [ready, country, tf, session.status, session.scope])
 
   useEffect(() => {
-    if (!ready) return
+    if (!ready || session.status !== 'ready') return
     const receive = (event: Event) => {
+      if ((event as CustomEvent).detail?.assistant_scope !== (session.scope ?? undefined)) return
       const draft = parseInvoiceDraft((event as CustomEvent).detail)
       if (!draft) return
       event.preventDefault()
+      dirty.current = true
       setForm(f => applyInvoiceDraft(f, draft, tf('defaultUnit')))
       if (draft.items[0]?.vat_rate !== null) setCurrentVatRate(draft.items[0].vat_rate)
       setAssistantDraftApplied(true)
     }
     window.addEventListener(DRAFT_EVENT, receive)
     return () => window.removeEventListener(DRAFT_EVENT, receive)
-  }, [ready, tf])
+  }, [ready, tf, session.status, session.scope])
 
-  const set = useCallback(<K extends keyof InvoiceFormData>(key: K, value: InvoiceFormData[K]) => {
-    setForm(f => ({ ...f, [key]: value }))
+  useEffect(() => {
+    if (!dirty.current || session.status !== 'ready' || session.scope === undefined || initializedScope.current !== session.scope) return
+    if (skipSave.current) { skipSave.current = false; return }
+    setCacheFailed(!saveGeneratorDraft(form, session.scope))
+  }, [form, session.scope, session.status])
+
+  useEffect(() => {
+    const flush = () => {
+      // Flush only to the last verified account's key, including while a return
+      // from the background is being verified. This never restores unverified data.
+      if (dirty.current && session.scope !== undefined && initializedScope.current === session.scope) saveGeneratorDraft(currentForm.current, session.scope)
+    }
+    const hidden = () => { if (document.visibilityState === 'hidden') flush() }
+    window.addEventListener('pagehide', flush)
+    window.addEventListener('blur', flush)
+    document.addEventListener('visibilitychange', hidden)
+    return () => {
+      window.removeEventListener('pagehide', flush)
+      window.removeEventListener('blur', flush)
+      document.removeEventListener('visibilitychange', hidden)
+    }
+  }, [session.scope])
+
+  useEffect(() => {
+    const resume = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        // An imported source may have been cleared while this page was frozen
+        // in the browser's back/forward cache. Re-read storage after verification.
+        initializedCountry.current = null
+        dirty.current = false
+      }
+    }
+    window.addEventListener('pageshow', resume)
+    return () => window.removeEventListener('pageshow', resume)
   }, [])
 
+  const markEdited = useCallback(() => {
+    dirty.current = true
+    if (!started.current) {
+      started.current = true
+      trackProductEvent('generator_started', { locale })
+    }
+  }, [locale])
+
+  const set = useCallback(<K extends keyof InvoiceFormData>(key: K, value: InvoiceFormData[K]) => {
+    markEdited()
+    setForm(f => ({ ...f, [key]: value }))
+  }, [markEdited])
+
   const setItem = useCallback((index: number, field: keyof InvoiceItemDraft, value: string | number) => {
+    markEdited()
     setForm(f => {
       const items = f.items.map((item, i) =>
         i === index ? { ...item, [field]: field === 'description' || field === 'unit' ? value : Number(value) } : item
       )
       return { ...f, items }
     })
-  }, [])
+  }, [markEdited])
 
   function applyVatRateToAllItems(rate: VatRate) {
+    markEdited()
     setCurrentVatRate(rate)
     setForm(f => ({ ...f, items: f.items.map(item => ({ ...item, vat_rate: rate })) }))
   }
 
-  const addItem = () => setForm(f => ({ ...f, items: [...f.items, { description: '', quantity: 1, unit: tf('defaultUnit'), unit_price: 0, vat_rate: currentVatRate }] }))
-  const removeItem = (i: number) => setForm(f => ({ ...f, items: f.items.filter((_, idx) => idx !== i) }))
+  const addItem = () => { markEdited(); setForm(f => ({ ...f, items: [...f.items, { description: '', quantity: 1, unit: tf('defaultUnit'), unit_price: 0, vat_rate: currentVatRate }] })) }
+  const removeItem = (i: number) => { markEdited(); setForm(f => ({ ...f, items: f.items.filter((_, idx) => idx !== i) })) }
 
   const { subtotal, total, vatBreakdown } = calcTotals(form.items, form.vat_payer, form.reverse_charge)
 
   async function lookupAres(type: 'sender' | 'client') {
     const ico = type === 'sender' ? form.sender_ico : form.client_ico
     if (!ico) return
+    const requestScope = initializedScope.current
+    markEdited()
     setAresLoading(type)
     setAresError(null)
     try {
       const res = await fetch(`/api/ares?ico=${encodeURIComponent(ico)}`)
       if (!res.ok) { setAresError(type); return }
       const data = await res.json()
+      if (initializedScope.current !== requestScope) return
       if (type === 'sender') {
         setForm(f => ({ ...f, sender_name: data.name || f.sender_name, sender_address: data.address || f.sender_address, sender_city: data.city || f.sender_city, sender_zip: data.zip || f.sender_zip, sender_dic: data.dic || f.sender_dic }))
       } else {
@@ -131,6 +216,7 @@ export default function GeneratorPage() {
   }
 
   async function downloadPdf() {
+    const requestScope = initializedScope.current
     setLoading(true)
     try {
       // Jazyk PDF = jazyk stránky
@@ -145,6 +231,7 @@ export default function GeneratorPage() {
         return
       }
       const blob = await res.blob()
+      if (initializedScope.current !== requestScope) return
       const fileName = res.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] ?? `${form.invoice_number}.pdf`
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
@@ -152,9 +239,39 @@ export default function GeneratorPage() {
       a.download = fileName
       a.click()
       URL.revokeObjectURL(url)
+      trackProductEvent('generator_pdf_downloaded', { locale, invoice_type: form.invoice_type === 'zalohova' ? 'zalohova' : 'faktura' })
     } finally {
       setLoading(false)
     }
+  }
+
+  async function continueInAccount() {
+    if (transferring) return
+    setTransferring(true)
+    try {
+      const verifiedScope = await session.verify()
+      // A focus/account change can invalidate the form while verification is pending.
+      if (initializedScope.current !== verifiedScope) { showError(copy.sessionFailed); return }
+      if (!saveGeneratorDraft(form, verifiedScope)) { showError(copy.storageFailed); return }
+      const id = createInvoiceTransfer({ ...form, language: locale }, verifiedScope)
+      if (!id) { showError(copy.storageFailed); return }
+      trackProductEvent('generator_transfer_started', { locale })
+      const target = invoiceTransferTarget(id)
+      router.push(verifiedScope ? target : authReturnHref('/sign-up', target))
+    } catch { showError(copy.sessionFailed) }
+    finally { setTransferring(false) }
+  }
+
+  function forgetDraft() {
+    if (session.scope === undefined || session.status !== 'ready') return
+    clearGeneratorDraft(session.scope)
+    dirty.current = false
+    setRestored(false)
+    setAssistantDraftApplied(false)
+    setCacheFailed(false)
+    const reset = emptyForm(country, tf('defaultUnit'), todayIso())
+    setCurrentVatRate(reset.items[0].vat_rate)
+    setForm(reset)
   }
 
   const aresButton = (type: 'sender' | 'client', ico: string) => (
@@ -173,14 +290,16 @@ export default function GeneratorPage() {
           <Link href="/" className="text-lg font-bold text-brand tracking-tight">Fakturo</Link>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline text-sm text-slate-500">{t('badge')}</span>
-            <Link href="/sign-up" className="text-sm bg-brand text-white px-3 py-1.5 rounded-lg hover:bg-brand-dark transition font-medium">
-              {t('signUp')}
-            </Link>
+            <button type="button" onClick={continueInAccount} disabled={transferring || session.status !== 'ready'} className="text-sm bg-brand text-white px-3 py-1.5 rounded-lg hover:bg-brand-dark transition font-medium disabled:opacity-50">
+              {copy.continue}
+            </button>
           </div>
         </div>
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
+        {session.status === 'unavailable' && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-700"><p>{copy.sessionFailed}</p><button type="button" onClick={() => { void session.verify().catch(() => {}) }} className="mt-2 text-brand underline">{copy.continue}</button></div>}
+        <fieldset disabled={session.status !== 'ready'} className="min-w-0 space-y-6" style={session.status !== 'ready' ? { visibility: 'hidden' } : undefined}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
@@ -194,6 +313,13 @@ export default function GeneratorPage() {
             <FileDown className="h-4 w-4" />
             {loading ? t('generating') : t('download')}
           </button>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500 space-y-2">
+          <p>{copy.localDraft}</p>
+          {restored && <p role="status" className="text-brand">{copy.restored}</p>}
+          {cacheFailed && <p role="alert" className="text-amber-700">{copy.storageFailed}</p>}
+          <button type="button" onClick={forgetDraft} className="text-slate-600 underline underline-offset-2">{copy.clear}</button>
         </div>
 
         {assistantDraftApplied && <p role="status" className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600">{assistantCopy(locale).draftApplied}</p>}
@@ -318,11 +444,11 @@ export default function GeneratorPage() {
         <div className="bg-brand-soft border border-brand-soft rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-semibold text-slate-900">{t('ctaTitle')}</p>
-            <p className="text-sm text-brand mt-1">{t('ctaText')}</p>
+            <p className="text-sm text-brand mt-1">{copy.transferNote}</p>
           </div>
-          <Link href="/sign-up" className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm">
-            {t('signUp')}
-          </Link>
+          <button type="button" onClick={continueInAccount} disabled={transferring} className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm disabled:opacity-50">
+            {copy.continue}
+          </button>
         </div>
 
         <div className="pb-8 flex justify-center">
@@ -335,6 +461,7 @@ export default function GeneratorPage() {
             {loading ? t('generatingPdf') : t('downloadFree')}
           </button>
         </div>
+        </fieldset>
       </main>
     </div>
   )

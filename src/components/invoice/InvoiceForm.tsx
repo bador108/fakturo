@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect, useMemo, type ReactNode } from 'react'
+import { useState, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
@@ -22,6 +22,13 @@ import { InvoiceLockBanner } from './InvoiceLockBanner'
 import { useInvoiceCountry } from './useInvoiceCountry'
 import { DRAFT_EVENT, applyInvoiceDraft, parseInvoiceDraft, consumePendingDraft } from '@/lib/assistant/draft'
 import { assistantCopy } from '@/lib/assistant/copy'
+import { browserFormStorage, clearFormCache, formFingerprint, readFormCache, sanitizeInvoiceFormData, saveFormCache } from '@/lib/forms/form-cache'
+import { useAccountFormSession } from '@/lib/forms/use-account-form-session'
+import { formDraftCopy } from '@/lib/forms/form-copy'
+import { LocalDraftNotice, type LocalDraftNoticeState } from '@/components/forms/LocalDraftNotice'
+import { claimInvoiceTransfer, completeInvoiceTransfer } from '@/lib/forms/invoice-transfer'
+import { generatorCopy } from '@/lib/forms/generator-copy'
+import { trackProductEvent } from '@/lib/analytics/product-events'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, InvoiceStatus, SenderProfile, Client } from '@/types'
 
 interface InvoiceFormProps {
@@ -31,6 +38,7 @@ interface InvoiceFormProps {
   nextInvoiceNumber: string
   plan?: string
   assistantScope?: string
+  generatorTransferId?: string
   /** panel pod hlavičkou (např. časová osa upomínek u odeslané faktury) */
   aside?: ReactNode
   /** stav uloženého dokladu — vystavený je uzamčený */
@@ -56,7 +64,7 @@ function adaptToSender(f: InvoiceFormData, code: string, allowCurrency: (c: Curr
   }
 }
 
-export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', assistantScope, aside, status = 'draft', related = null }: InvoiceFormProps) {
+export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoiceNumber, plan = 'free', assistantScope, generatorTransferId, aside, status = 'draft', related = null }: InvoiceFormProps) {
   const t = useTranslations('invoiceForm')
   const tCountry = useTranslations('country')
   const locale = useLocale() as Locale
@@ -124,7 +132,111 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const docLocale: Locale = isLocale(form.language) ? form.language : locale
   const locked = !!invoiceId && status !== 'draft' && form.invoice_type !== 'nabidka'
 
+  const initialForm = useRef(form)
+  const latestForm = useRef(form)
+  latestForm.current = form
+  const baseline = useMemo(() => invoiceId ? formFingerprint(sanitizeInvoiceFormData({ ...initialForm.current, ...defaultValues })) : '', [invoiceId, defaultValues])
+  const cacheRecord = `invoice:${invoiceId ?? 'new'}`
+  const cacheInitialized = useRef(false)
+  const assistantPriority = useRef(false)
+  const source = useRef<'invoice_form' | 'generator' | 'faktik'>('invoice_form')
+  const persisted = useRef<string | null>(null)
+  const savingComplete = useRef(false)
+  const savingLock = useRef(false)
+  const persistenceGeneration = useRef(0)
+  const [draftNotice, setDraftNotice] = useState<LocalDraftNoticeState>(null)
+  const [transferNotice, setTransferNotice] = useState<'transferred' | 'invalidTransfer' | 'planRestriction' | null>(null)
+  const session = useAccountFormSession(assistantScope, () => {
+    if (assistantScope) clearFormCache(browserFormStorage(), assistantScope, cacheRecord)
+    setForm(initialForm.current)
+    setSenderProfiles([])
+    setSendModal(false)
+    setAssistantDraftApplied(false)
+    setDraftNotice(null)
+    setTransferNotice(null)
+    cacheInitialized.current = false
+  })
+  const persist = useCallback((value: InvoiceFormData) => {
+    if (!assistantScope || locked || !session.canPersist() || savingComplete.current || !cacheInitialized.current) return false
+    const fingerprint = formFingerprint(value)
+    if (fingerprint === formFingerprint(initialForm.current)) {
+      if (persisted.current !== null) { clearFormCache(browserFormStorage(), assistantScope, cacheRecord); persisted.current = null; setDraftNotice(null) }
+      return true
+    }
+    if (fingerprint === persisted.current) return true
+    const saved = saveFormCache(browserFormStorage(), assistantScope, cacheRecord, baseline, value, sanitizeInvoiceFormData, Date.now(), source.current)
+    if (saved) persisted.current = fingerprint
+    setDraftNotice(previous => saved ? previous === 'restored' ? previous : 'saved' : 'unavailable')
+    return saved
+  }, [assistantScope, locked, cacheRecord, baseline, session])
+
   useEffect(() => {
+    if (session.status !== 'ready' || cacheInitialized.current || !assistantScope || locked) return
+    cacheInitialized.current = true
+    // A fresh assistant command wins over an older local or generator draft.
+    const incomingAssistant = new URLSearchParams(window.location.search).get('faktikDraft') === '1'
+    if (assistantPriority.current || incomingAssistant) return
+    if (generatorTransferId && !invoiceId) {
+      const transferred = claimInvoiceTransfer(generatorTransferId, assistantScope)
+      if (transferred) {
+        if (!currencyAllowed(transferred.currency) || (transferred.invoice_type === 'nabidka' && !isPaidPlan)) {
+          setTransferNotice('planRestriction')
+          return
+        }
+        setForm(transferred)
+        setCurrentVatRate(transferred.items[0]?.vat_rate ?? currentVatRate)
+        source.current = 'generator'
+        setTransferNotice('transferred')
+        if (saveFormCache(browserFormStorage(), assistantScope, cacheRecord, baseline, transferred, sanitizeInvoiceFormData, Date.now(), 'generator')) {
+          persisted.current = formFingerprint(transferred)
+          completeInvoiceTransfer(generatorTransferId, assistantScope)
+          const url = new URL(window.location.href)
+          url.searchParams.delete('generatorTransfer')
+          window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+          setDraftNotice('restored')
+        } else setDraftNotice('unavailable')
+        return
+      }
+      // A successful previous import can already be in this account's cache.
+      setTransferNotice('invalidTransfer')
+    }
+    const cached = readFormCache(browserFormStorage(), assistantScope, cacheRecord, baseline, sanitizeInvoiceFormData)
+    if (cached?.state === 'conflict') { setDraftNotice('conflict'); return }
+    if (!cached) return
+    if (!currencyAllowed(cached.value.currency) || (cached.value.invoice_type === 'nabidka' && !isPaidPlan)) { setTransferNotice('planRestriction'); return }
+    source.current = cached.source ?? 'invoice_form'
+    setForm(cached.value)
+    setCurrentVatRate(cached.value.items[0]?.vat_rate ?? currentVatRate)
+    persisted.current = formFingerprint(cached.value)
+    if (generatorTransferId) { source.current = 'generator'; setTransferNotice('transferred') }
+    setDraftNotice('restored')
+  }, [session.status, assistantScope, locked, generatorTransferId, invoiceId, currencyAllowed, isPaidPlan, cacheRecord, baseline, currentVatRate])
+
+  useEffect(() => {
+    if (session.status !== 'ready' || !cacheInitialized.current || locked) return
+    const epoch = persistenceGeneration.current
+    const flush = () => { if (epoch === persistenceGeneration.current) persist(latestForm.current) }
+    const timer = window.setTimeout(flush, 300)
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', flush)
+    return () => { clearTimeout(timer); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', flush); flush() }
+  }, [form, persist, locked, session.status])
+
+  function discardLocalDraft() {
+    persistenceGeneration.current++
+    if (assistantScope) clearFormCache(browserFormStorage(), assistantScope, cacheRecord)
+    setForm(initialForm.current)
+    setCurrentVatRate(initialForm.current.items[0]?.vat_rate ?? currentVatRate)
+    persisted.current = null
+    setDraftNotice(null)
+    setTransferNotice(null)
+    setAssistantDraftApplied(false)
+    assistantPriority.current = false
+    source.current = 'invoice_form'
+  }
+
+  useEffect(() => {
+    if (session.status !== 'ready') return
     const receive = (event: Event) => {
       if (assistantScope && (event as CustomEvent).detail?.assistant_scope !== assistantScope) return
       const draft = parseInvoiceDraft((event as CustomEvent).detail)
@@ -136,6 +248,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         return
       }
       event.preventDefault()
+      assistantPriority.current = true
+      source.current = 'faktik'
       setForm(f => applyInvoiceDraft(f, draft, t('defaultUnit')))
       if (draft.items[0]?.vat_rate !== null) setCurrentVatRate(draft.items[0].vat_rate)
       setAssistantDraftApplied(true)
@@ -149,18 +263,21 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
     }
     return () => window.removeEventListener(DRAFT_EVENT, receive)
-  }, [locked, currencyAllowed, t, showError, invoiceId, assistantScope])
+  }, [locked, currencyAllowed, t, showError, invoiceId, assistantScope, session.status])
 
   useEffect(() => {
+    if (session.status !== 'ready') return
+    let active = true
     fetch('/api/sender-profiles')
       .then(r => r.json())
-      .then(d => { if (Array.isArray(d)) setSenderProfiles(d) })
+      .then(d => { if (active && session.ready() && Array.isArray(d)) setSenderProfiles(d) })
       .catch(() => {})
     fetch('/api/cnb-rates')
       .then(r => r.json())
-      .then(d => { if (d && typeof d === 'object') setCnbRates(d) })
+      .then(d => { if (active && d && typeof d === 'object') setCnbRates(d) })
       .catch(() => {})
-  }, [])
+    return () => { active = false }
+  }, [session])
 
   // Země seřazené podle názvu v jazyce rozhraní; neznámý kód z uložených dat zůstane v nabídce
   const countryOptions = useMemo(
@@ -267,13 +384,14 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   }
 
   async function copyInvoice() {
-    if (!invoiceId) return
+    if (!invoiceId || !await session.verify()) return
+    const generation = session.generation.current
     setCopying(true)
     try {
       const res = await fetch(`/api/invoices/${invoiceId}/copy`, { method: 'POST' })
       if (res.ok) {
         const data = await res.json()
-        router.push(`/invoices/${data.id}`)
+        if (session.ready() && generation === session.generation.current) router.push(`/invoices/${data.id}`)
       }
     } finally {
       setCopying(false)
@@ -281,7 +399,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   }
 
   async function convertToInvoice() {
-    if (!invoiceId) return
+    if (!invoiceId || !await session.verify()) return
+    const generation = session.generation.current
     setConverting(true)
     try {
       const res = await fetch(`/api/invoices/${invoiceId}`, {
@@ -289,7 +408,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ invoice_type: 'faktura', status: 'draft' }),
       })
-      if (res.ok) {
+      if (res.ok && session.ready() && generation === session.generation.current) {
         setForm(f => ({ ...f, invoice_type: 'faktura' }))
         router.refresh()
       }
@@ -299,6 +418,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   }
 
   async function lookupAres(type: 'sender' | 'client') {
+    const generation = session.generation.current
     const ico = type === 'sender' ? form.sender_ico : form.client_ico
     if (!ico) return
     setAresLoading(type)
@@ -307,6 +427,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       const res = await fetch(`/api/ares?ico=${encodeURIComponent(ico)}`)
       if (!res.ok) { setAresError(type); return }
       const data = await res.json()
+      if (!session.ready() || generation !== session.generation.current) return
       if (type === 'sender') {
         setForm(f => ({
           ...f,
@@ -354,6 +475,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
 
   // Návrh sazby podle popisu umí jen česká pravidla (0 / 12 / 21 %)
   async function suggestVatRate(index: number, description: string) {
+    const generation = session.generation.current
     if (!description.trim() || !form.vat_payer || sender.code !== 'CZ') return
     try {
       const res = await fetch('/api/vat-suggest', {
@@ -363,6 +485,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       })
       if (!res.ok) return
       const data = await res.json() as { vat_rate: VatRate; reason?: string }
+      if (!session.ready() || generation !== session.generation.current) return
       setItem(index, 'vat_rate', data.vat_rate)
       setVatHint(h => ({ ...h, [index]: data.reason ?? '' }))
     } catch {
@@ -375,10 +498,15 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const issues = showIssues ? invoiceIssues(form) : []
 
   async function save(status: 'draft' | 'sent') {
+    if (savingLock.current) return
+    savingLock.current = true
+    if (!await session.verify()) { savingLock.current = false; return }
+    const generation = session.generation.current
     // Vystavit jde jen úplnou fakturu (stejná kontrola běží i na serveru), koncept se uloží i rozpracovaný
     if (status === 'sent' && invoiceIssues(form).length) {
       setShowIssues(true)
       showError(t('incomplete'))
+      savingLock.current = false
       return
     }
     setSaving(true)
@@ -399,8 +527,19 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         return
       }
       const data = await res.json()
+      if (!session.ready() || generation !== session.generation.current) return
+      savingComplete.current = true
+      if (assistantScope) {
+        clearFormCache(browserFormStorage(), assistantScope, cacheRecord)
+        if (generatorTransferId) completeInvoiceTransfer(generatorTransferId, assistantScope)
+      }
+      trackProductEvent('invoice_saved', { action: invoiceId ? 'update' : 'create', invoice_type: form.invoice_type, status, locale, source: source.current })
+      if (!invoiceId && data.isFirstInvoice === true) trackProductEvent('first_invoice_saved', { source: source.current, locale })
       router.push(`/invoices/${data.id}`)
+    } catch {
+      if (session.ready() && generation === session.generation.current) showError(t('saveFailed'))
     } finally {
+      savingLock.current = false
       setSaving(false)
     }
   }
@@ -433,6 +572,11 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const eInvoicing = sender.eInvoicing
   // Vystavený daňový doklad je uzamčený — opravy jen opravným dokladem, zrušení stornem (nabídka zůstává upravitelná)
   const derivedType = form.invoice_type === 'opravny' || form.invoice_type === 'ddpp'
+
+  if (session.status !== 'ready') {
+    const copy = formDraftCopy(locale)
+    return <div role="status" className="rounded-2xl border border-slate-100 bg-white p-6 text-sm text-slate-600">{session.status === 'changed' ? copy.accountChanged : session.status === 'unavailable' ? copy.unavailable : copy.verifying}</div>
+  }
 
   return (
     <div className="max-w-page space-y-6">
@@ -492,6 +636,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
         </div>
       </div>
 
+      {!locked && <LocalDraftNotice locale={locale} state={draftNotice} onDiscard={discardLocalDraft} />}
+      {transferNotice && <p role="status" className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-slate-600">{generatorCopy(locale)[transferNotice]}</p>}
       {assistantDraftApplied && <p role="status" className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{assistantCopy(locale).draftApplied}</p>}
 
       {/* Povinná e-fakturace v zemi dodavatele — PDF tam samo nestačí, řekneme to rovnou */}

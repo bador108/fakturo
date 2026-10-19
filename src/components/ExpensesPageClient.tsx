@@ -1,11 +1,15 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Receipt, Plus, Trash2, X, Sparkles, Camera, Paperclip, Pencil, Mail } from 'lucide-react'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { readReceiptFile } from '@/lib/receiptOcr'
 import { receiptVisionCopy } from '@/lib/ai/receipt-copy'
+import { browserFormStorage, clearFormCache, formFingerprint, readFormCache, sanitizeExpenseWorkspace, saveFormCache, type ExpenseWorkspace } from '@/lib/forms/form-cache'
+import { useAccountFormSession } from '@/lib/forms/use-account-form-session'
+import { formDraftCopy } from '@/lib/forms/form-copy'
+import { LocalDraftNotice, type LocalDraftNoticeState } from '@/components/forms/LocalDraftNotice'
 import type { AssistantLocale } from '@/lib/assistant/types'
 import { CopyButton } from '@/components/CopyButton'
 import { ProUpsell } from '@/components/ProUpsell'
@@ -43,15 +47,16 @@ async function shrinkImage(file: File): Promise<File> {
   }
 }
 
-export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
+export function ExpensesPageClient({ isPaidPlan, accountScope }: { isPaidPlan: boolean; accountScope: string }) {
   const t = useTranslations('expenses')
-  const visionCopy = receiptVisionCopy(useLocale() as AssistantLocale)
+  const locale = useLocale() as AssistantLocale
+  const visionCopy = receiptVisionCopy(locale)
   const tCat = useTranslations('expenseCategories')
   const tc = useTranslations('common')
   const { money, date, country } = useFormat()
   const categories = CATEGORY_KEYS.map(key => ({ key: key as ExpenseCategory, label: tCat(key) }))
   // Nový výdaj v domácí měně uživatele
-  const blankForm = { ...emptyForm, currency: country.currency }
+  const blankForm = useMemo(() => ({ ...emptyForm, currency: country.currency }), [country.currency])
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [receiptFile, setReceiptFile] = useState<File | null>(null)
   const [receiptPreview, setReceiptPreview] = useState<string | null>(null)
@@ -68,28 +73,161 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [inboxAddress, setInboxAddress] = useState<string | null>(null)
 
+  const [editBase, setEditBase] = useState('')
+  const [receiptReselect, setReceiptReselect] = useState(false)
+  const [draftNotice, setDraftNotice] = useState<LocalDraftNoticeState>(null)
+  const cacheInitialized = useRef(false)
+  const savingComplete = useRef(false)
+  const savingLock = useRef(false)
+  const parsingLock = useRef(false)
+  const persistenceGeneration = useRef(0)
+  const workRun = useRef(0)
+  const expensesVersion = useRef(0)
+  const persisted = useRef<string | null>(null)
+  const session = useAccountFormSession(accountScope, () => {
+    clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
+    clearFormCache(browserFormStorage(), accountScope, `expense:${editingId ?? 'new'}`)
+    workRun.current++
+    ocrRun.current++
+    setForm(blankForm)
+    setExpenses([])
+    setInboxAddress(null)
+    setQuickText('')
+    setShowForm(false)
+    setEditingId(null)
+    setReceiptFile(null)
+    setReceiptReselect(false)
+    setDraftNotice(null)
+    cacheInitialized.current = false
+  })
+  const workspace: ExpenseWorkspace = useMemo(() => ({ form, quickText, showForm, editingId, editBase, receiptAttached: !!receiptFile || receiptReselect }), [form, quickText, showForm, editingId, editBase, receiptFile, receiptReselect])
+  const latestWorkspace = useRef(workspace)
+  latestWorkspace.current = workspace
+  const fingerprintExpense = useCallback((expense: Expense) => formFingerprint({ date: expense.date, vendor: expense.vendor ?? '', description: expense.description ?? '', amount: Number(expense.amount) > 0 ? String(expense.amount) : '', currency: expense.currency, category: expense.category, vat_claimable: Boolean(expense.vat_claimable), updated_at: expense.updated_at }), [])
+  const restoreWorkspace = useCallback((value: ExpenseWorkspace) => {
+    workRun.current++
+    ocrRun.current++
+    setForm(value.form)
+    setQuickText(value.quickText)
+    setShowForm(value.showForm)
+    setEditingId(value.editingId)
+    setEditBase(value.editBase)
+    setReceiptFile(null)
+    setReceiptReselect(value.receiptAttached)
+    setParseNote(null)
+    setDraftNotice('restored')
+  }, [])
+  const persist = useCallback((value: ExpenseWorkspace) => {
+    if (!isPaidPlan || !session.canPersist() || !cacheInitialized.current || savingComplete.current) return false
+    const original = expenses.find(row => row.id === value.editingId)
+    const baseForm = original ? { date: original.date, vendor: original.vendor ?? '', description: original.description ?? '', amount: Number(original.amount) > 0 ? String(original.amount) : '', currency: original.currency, category: original.category, vat_claimable: Boolean(original.vat_claimable) } : blankForm
+    const meaningful = !!value.quickText || value.receiptAttached || formFingerprint(value.form) !== formFingerprint(baseForm)
+    if (!meaningful) {
+      if (persisted.current !== null) {
+        clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
+        clearFormCache(browserFormStorage(), accountScope, `expense:${value.editingId ?? 'new'}`)
+        persisted.current = null
+        setDraftNotice(previous => previous === 'saved' || previous === 'restored' ? null : previous)
+      }
+      return true
+    }
+    const fingerprint = formFingerprint(value)
+    if (fingerprint === persisted.current) return true
+    const storage = browserFormStorage()
+    const saved = saveFormCache(storage, accountScope, 'expense:workspace', '', value, sanitizeExpenseWorkspace)
+      && saveFormCache(storage, accountScope, `expense:${value.editingId ?? 'new'}`, value.editBase, value, sanitizeExpenseWorkspace)
+    if (saved) persisted.current = fingerprint
+    setDraftNotice(previous => saved ? previous === 'restored' ? previous : 'saved' : 'unavailable')
+    return saved
+  }, [accountScope, isPaidPlan, session, expenses, blankForm])
+
+  useEffect(() => {
+    if (session.status !== 'ready' || !isPaidPlan || loading || failed || cacheInitialized.current) return
+    cacheInitialized.current = true
+    const cached = readFormCache(browserFormStorage(), accountScope, 'expense:workspace', '', sanitizeExpenseWorkspace)
+    if (!cached || cached.state !== 'restored') return
+    if (cached.value.editingId) {
+      const expense = expenses.find(row => row.id === cached.value.editingId)
+      if (!expense || cached.value.editBase !== fingerprintExpense(expense)) {
+        clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
+        clearFormCache(browserFormStorage(), accountScope, `expense:${cached.value.editingId}`)
+        setDraftNotice('conflict')
+        return
+      }
+    }
+    restoreWorkspace(cached.value)
+    persisted.current = formFingerprint(cached.value)
+  }, [session.status, isPaidPlan, loading, failed, accountScope, expenses, fingerprintExpense, restoreWorkspace])
+
+  useEffect(() => {
+    if (session.status !== 'ready' || !cacheInitialized.current) return
+    const epoch = persistenceGeneration.current
+    const flush = () => { if (epoch === persistenceGeneration.current) persist(latestWorkspace.current) }
+    const timer = window.setTimeout(flush, 300)
+    window.addEventListener('pagehide', flush)
+    document.addEventListener('visibilitychange', flush)
+    return () => { clearTimeout(timer); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', flush); flush() }
+  }, [workspace, persist, session.status])
+
+  function discardLocalDraft() {
+    persistenceGeneration.current++
+    clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
+    clearFormCache(browserFormStorage(), accountScope, `expense:${editingId ?? 'new'}`)
+    workRun.current++
+    clearReceipt()
+    const expense = expenses.find(row => row.id === editingId)
+    const reset = expense ? { date: expense.date, vendor: expense.vendor ?? '', description: expense.description ?? '', amount: Number(expense.amount) > 0 ? String(expense.amount) : '', currency: expense.currency as Currency, category: expense.category, vat_claimable: Boolean(expense.vat_claimable) } : blankForm
+    setForm(reset)
+    setQuickText('')
+    setReceiptReselect(false)
+    setDraftNotice(null)
+    persisted.current = formFingerprint({ form: reset, quickText: '', showForm, editingId, editBase, receiptAttached: false })
+  }
+
+  function openNew() {
+    persist(workspace)
+    const cached = readFormCache(browserFormStorage(), accountScope, 'expense:new', '', sanitizeExpenseWorkspace)
+    if (cached?.state === 'restored' && !cached.value.editingId) restoreWorkspace({ ...cached.value, showForm: true })
+    else {
+      workRun.current++
+      clearReceipt()
+      setEditingId(null)
+      setEditBase('')
+      setForm(blankForm)
+      setReceiptReselect(false)
+      setShowForm(true)
+      setDraftNotice(null)
+    }
+    savingComplete.current = false
+    persisted.current = null
+  }
+
   // Chyba se ukáže jen při prvním načtení — obnovování na pozadí potichu zkusí příště znovu.
   const loadExpenses = useCallback(async (initial = false) => {
     if (initial) { setLoading(true); setFailed(false) }
+    const generation = session.generation.current
+    const version = expensesVersion.current
     try {
       const res = await fetch('/api/expenses')
       if (!res.ok) throw new Error(String(res.status))
       const d = await res.json()
-      if (Array.isArray(d)) setExpenses(d)
+      if (session.ready() && generation === session.generation.current && version === expensesVersion.current && Array.isArray(d)) setExpenses(d)
     } catch {
-      if (initial) setFailed(true)
+      if (initial && session.ready()) setFailed(true)
     }
-    if (initial) setLoading(false)
-  }, [])
+    if (initial && session.ready()) setLoading(false)
+  }, [session])
 
   useEffect(() => {
     if (!isPaidPlan) { setLoading(false); return }
-    loadExpenses(true)
-  }, [isPaidPlan, loadExpenses])
+    if (session.status !== 'ready') return
+    const initial = !cacheInitialized.current
+    void loadExpenses(initial)
+  }, [isPaidPlan, loadExpenses, session.status])
 
   // Výdaje z e-mailu přibývají na pozadí, proto se seznam obnoví při návratu na kartu a každých 20 s.
   useEffect(() => {
-    if (!isPaidPlan) return
+    if (!isPaidPlan || session.status !== 'ready') return
     const refresh = () => { if (document.visibilityState === 'visible') loadExpenses() }
     const timer = setInterval(refresh, 20000)
     document.addEventListener('visibilitychange', refresh)
@@ -97,7 +235,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       clearInterval(timer)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [isPaidPlan, loadExpenses])
+  }, [isPaidPlan, loadExpenses, session.status])
 
   useEffect(() => {
     if (!receiptFile || !receiptFile.type.startsWith('image/')) { setReceiptPreview(null); return }
@@ -107,38 +245,54 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   }, [receiptFile])
 
   useEffect(() => {
-    if (!isPaidPlan) return
+    if (!isPaidPlan || session.status !== 'ready') return
+    let active = true
     fetch('/api/expenses/inbox')
       .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (d?.address) setInboxAddress(d.address) })
+      .then(d => { if (active && session.ready() && d?.address) setInboxAddress(d.address) })
       .catch(() => {})
-  }, [isPaidPlan])
+    return () => { active = false }
+  }, [isPaidPlan, session])
 
   async function regenerateInbox() {
+    if (!await session.verify()) return
+    const generation = session.generation.current
     if (!window.confirm(t('confirmRegenerate'))) return
     const res = await fetch('/api/expenses/inbox', { method: 'POST' })
     const d = await res.json().catch(() => null)
-    if (res.ok && d?.address) setInboxAddress(d.address)
+    if (session.ready() && generation === session.generation.current && res.ok && d?.address) setInboxAddress(d.address)
   }
 
   function openEdit(e: Expense) {
+    persist(workspace)
+    const base = fingerprintExpense(e)
+    const cached = readFormCache(browserFormStorage(), accountScope, `expense:${e.id}`, base, sanitizeExpenseWorkspace)
+    savingComplete.current = false
+    persisted.current = null
+    if (cached?.state === 'restored' && cached.value.editingId === e.id) { restoreWorkspace({ ...cached.value, showForm: true }); return }
+    workRun.current++
+    clearReceipt()
     setEditingId(e.id)
+    setEditBase(base)
     setForm({
       date: e.date, vendor: e.vendor ?? '', description: e.description ?? '', amount: Number(e.amount) > 0 ? String(e.amount) : '',
       currency: e.currency as Currency, category: e.category, vat_claimable: Boolean(e.vat_claimable),
     })
+    setReceiptReselect(false)
+    setDraftNotice(cached?.state === 'conflict' ? 'conflict' : null)
     setParseNote(null)
     setShowForm(true)
-    // Cloud recognition starts only from the explicit Read button, never on opening a record.
   }
 
   async function confirmExpense(id: string) {
+    if (!await session.verify()) return
+    const generation = session.generation.current
     const res = await fetch(`/api/expenses/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ needs_review: false }),
     })
-    if (res.ok) setExpenses(prev => prev.map(e => (e.id === id ? { ...e, needs_review: false } : e)))
+    if (session.ready() && generation === session.generation.current && res.ok) { expensesVersion.current++; setExpenses(prev => prev.map(e => (e.id === id ? { ...e, needs_review: false } : e))) }
   }
 
   function clearReceipt() {
@@ -148,13 +302,11 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
   }
 
   function closeForm() {
+    workRun.current++
     setShowForm(false)
     setParseNote(null)
     clearReceipt()
-    if (editingId) {
-      setEditingId(null)
-      setForm(blankForm)
-    }
+    if (receiptFile && !savingComplete.current) setReceiptReselect(true)
   }
 
   // NVIDIA vision with a local Tesseract fallback. The form explains where the photo goes.
@@ -166,7 +318,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       const p = await readReceiptFile(file, progress => {
         if (ocrRun.current === run) setOcr({ state: 'reading', progress })
       }, layout)
-      if (ocrRun.current !== run) return
+      if (ocrRun.current !== run || !session.ready()) return
 
       setForm(f => ({
         ...f,
@@ -190,6 +342,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
     try {
       const res = await fetch(`/api/expenses/${e.id}/receipt`)
       const blob = res.ok ? await res.blob() : null
+      if (ocrRun.current !== run || !session.ready()) return
       if (!blob || !blob.type.startsWith('image/') || /hei[cf]/.test(blob.type)) {
         if (ocrRun.current === run) setOcr({ state: 'idle', progress: 0 })
         return
@@ -197,7 +350,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       const p = await readReceiptFile(new File([blob], 'uctenka', { type: blob.type }), progress => {
         if (ocrRun.current === run) setOcr({ state: 'reading', progress })
       }, layout)
-      if (ocrRun.current !== run) return
+      if (ocrRun.current !== run || !session.ready()) return
 
       setForm(f => ({
         ...f,
@@ -215,13 +368,27 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
 
   function onReceiptPicked(file: File | null) {
     setReceiptFile(file)
+    if (file) setReceiptReselect(false)
     if (!file) { clearReceipt(); return }
     setOcr({ state: 'idle', progress: 0 })
   }
 
   async function saveExpense() {
-    if (!form.vendor || !form.amount) return
+    if (!form.vendor || !form.amount || savingLock.current) return
+    savingLock.current = true
+    if (!await session.verify()) { savingLock.current = false; return }
+    const generation = session.generation.current
+    const run = workRun.current
     setSaving(true)
+    const saved = () => {
+      savingComplete.current = true
+      expensesVersion.current++
+      clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
+      clearFormCache(browserFormStorage(), accountScope, `expense:${editingId ?? 'new'}`)
+      setDraftNotice(null)
+      setReceiptReselect(false)
+      setQuickText('')
+    }
     try {
       if (editingId) {
         const res = await fetch(`/api/expenses/${editingId}`, {
@@ -234,8 +401,13 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
           setParseNote(updated.error ?? t('saveFailed'))
           return
         }
+        if (!session.ready() || generation !== session.generation.current || run !== workRun.current) return
+        saved()
         setExpenses(prev => prev.map(e => (e.id === editingId ? updated : e)))
         closeForm()
+        setEditingId(null)
+        setEditBase('')
+        setForm(blankForm)
         return
       }
 
@@ -252,6 +424,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         receiptPath = upData.path as string
       }
 
+      if (!session.ready() || generation !== session.generation.current || run !== workRun.current) return
       const res = await fetch('/api/expenses', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -262,16 +435,27 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         setParseNote(data.error ?? t('saveFailed'))
         return
       }
+      if (!session.ready() || generation !== session.generation.current || run !== workRun.current) return
+      saved()
       setExpenses(prev => [data, ...prev])
       closeForm()
       setForm(blankForm)
+    } catch {
+      if (session.ready()) setParseNote(t('saveFailed'))
     } finally {
+      savingLock.current = false
       setSaving(false)
     }
   }
 
   async function parseQuickEntry() {
-    if (!quickText.trim()) return
+    if (!quickText.trim() || parsingLock.current) return
+    parsingLock.current = true
+    if (!await session.verify()) { parsingLock.current = false; return }
+    savingComplete.current = false
+    const run = ++workRun.current
+    const generation = session.generation.current
+    const typedText = quickText
     setParsing(true)
     setParseNote(null)
     try {
@@ -288,25 +472,34 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
       const parsed = await res.json() as {
         amount: number | null; currency: Currency; date: string; category: ExpenseCategory; vendor: string; description: string
       }
-      setForm({
-        date: parsed.date,
-        vendor: parsed.vendor,
-        description: parsed.description,
-        amount: parsed.amount !== null ? String(parsed.amount) : '',
-        currency: parsed.currency,
-        category: parsed.category,
-        vat_claimable: false,
-      })
+      if (!session.ready() || run !== workRun.current || generation !== session.generation.current) return
+      setForm(f => ({
+        ...f,
+        date: f.date === today ? parsed.date : f.date,
+        vendor: f.vendor || parsed.vendor,
+        description: f.description || parsed.description,
+        amount: f.amount || (parsed.amount !== null ? String(parsed.amount) : ''),
+        currency: f.currency === country.currency ? parsed.currency : f.currency,
+        category: f.category === 'ostatni' ? parsed.category : f.category,
+      }))
       setParseNote(parsed.amount === null ? t('amountMissing') : null)
       setShowForm(true)
-      setQuickText('')
+      setQuickText(current => current === typedText ? '' : current)
+    } catch {
+      if (session.ready() && run === workRun.current) setParseNote(t('parseFailed'))
     } finally {
+      parsingLock.current = false
       setParsing(false)
     }
   }
 
   async function deleteExpense(id: string) {
-    await fetch(`/api/expenses/${id}`, { method: 'DELETE' })
+    if (!await session.verify()) return
+    const generation = session.generation.current
+    const response = await fetch(`/api/expenses/${id}`, { method: 'DELETE' })
+    if (!response.ok || !session.ready() || generation !== session.generation.current) return
+    clearFormCache(browserFormStorage(), accountScope, `expense:${id}`)
+    expensesVersion.current++
     setExpenses(prev => prev.filter(e => e.id !== id))
   }
 
@@ -331,6 +524,11 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
     )
   }
 
+  if (session.status !== 'ready') {
+    const copy = formDraftCopy(locale)
+    return <div role="status" className="rounded-2xl border border-slate-100 bg-white p-6 text-sm text-slate-600">{session.status === 'changed' ? copy.accountChanged : session.status === 'unavailable' ? copy.unavailable : copy.verifying}</div>
+  }
+
   return (
     <div className="space-y-6 max-w-page">
       <div className="flex items-center justify-between">
@@ -339,13 +537,15 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
           <p className="text-sm text-slate-400 mt-0.5">{t('subtitle')}</p>
         </div>
         <button
-          onClick={() => setShowForm(true)}
+          onClick={openNew}
           className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft"
         >
           <Plus className="h-4 w-4" />
           {t('add')}
         </button>
       </div>
+
+      {!showForm && <LocalDraftNotice locale={locale} state={draftNotice} onDiscard={discardLocalDraft} receipt={receiptReselect} />}
 
       {/* Na širokém monitoru e-mailová schránka a rychlé zadání vedle sebe. */}
       <div className={`grid grid-cols-1 gap-4 ${inboxAddress ? 'lg:grid-cols-2 lg:items-start' : ''}`}>
@@ -377,7 +577,7 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
         <div className="flex gap-2">
           <textarea
             value={quickText}
-            onChange={e => setQuickText(e.target.value)}
+            onChange={e => { savingComplete.current = false; setQuickText(e.target.value) }}
             onKeyDown={e => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault()
@@ -421,6 +621,8 @@ export function ExpensesPageClient({ isPaidPlan }: { isPaidPlan: boolean }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            <LocalDraftNotice locale={locale} state={draftNotice} onDiscard={discardLocalDraft} receipt={!!receiptFile || receiptReselect} />
 
             {parseNote && (
               <p className="text-xs text-amber-600 bg-amber-50 rounded-lg px-3 py-2">{parseNote}</p>

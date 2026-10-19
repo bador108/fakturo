@@ -7,16 +7,15 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { COUNTRY_CHOSEN_EVENT, readCookie } from '@/components/i18n/useCountry'
 import { COUNTRY_COOKIE } from '@/lib/countries'
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/next'
+import { GA_ID, analyticsPath, trackAnalyticsPageView } from '@/lib/analytics/product-events'
 import {
   OPEN_COOKIE_SETTINGS, clearAnalyticsCookies, isPrivatePath, readConsent, writeConsent, type Consent,
 } from './consent'
 
-// ID měření je veřejné (stojí v kódu každé stránky), proto může být přímo tady; env ho jen přepíše.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-9EVBD9KGW0'
-
-// Token z veřejného odkazu na fakturu se nesmí dostat do statistik.
-function redact(event: BeforeSendEvent): BeforeSendEvent {
-  return { ...event, url: event.url.replace(/\/f\/[^/?#]+/, '/f/[token]') }
+// No document tokens, customer names, IDs, search parameters or hashes in analytics.
+function redact(event: BeforeSendEvent): BeforeSendEvent | null {
+  const path = analyticsPath(event.url)
+  return path ? { ...event, url: `https://fakturo.online${path}` } : null
 }
 
 // Měření návštěvnosti: Vercel Web Analytics (bez cookies) běží vždy, Google Analytics jen se souhlasem.
@@ -56,16 +55,17 @@ export function SiteAnalytics() {
 
   const privatePage = isPrivatePath(pathname)
 
+  useEffect(() => {
+    if (consent === 'granted' && !privatePage) trackAnalyticsPageView()
+  }, [consent, pathname, privatePage])
+
   return (
     <>
-      <Analytics beforeSend={redact} />
+      {!privatePage && <Analytics beforeSend={redact} />}
 
       {GA_ID && consent === 'granted' && !privatePage && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');`}
-          </Script>
         </>
       )}
 

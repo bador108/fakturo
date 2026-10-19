@@ -5,7 +5,7 @@ import { JsonLd, faqPage } from '@/components/seo/JsonLd'
 // a lidé hledají „faktura online“, „pro neplátce DPH“ nebo „zálohová faktura online“.
 const FAQ: [string, string][] = [
   ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — ve Free plánu vystavíš neomezeně faktur pro až 5 klientů.'],
-  ['Ukládáte údaje, které do generátoru vyplním?', 'Ne. Údaje se použijí jen k vytvoření PDF a nikam se neukládají. Po zavření stránky zmizí.'],
+  ['Ukládáte údaje, které do generátoru vyplním?', 'Rozepsané údaje zůstávají dočasně v tomto prohlížeči na 24 hodin, abys je neztratil při obnovení stránky. Můžeš je kdykoliv vymazat tlačítkem ve formuláři. Pro vytvoření PDF se odešlou ke zpracování; do účtu se faktura uloží až po přihlášení, kontrole a potvrzení uložení.'],
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
   ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],
   ['Můžu fakturu vyplnit ve Wordu nebo Excelu?', 'Můžeš. Šablony faktury ve Wordu a v Excelu pro plátce i neplátce DPH jsou ke stažení zdarma u článku Vzor faktury. V generátoru je to ale rychlejší: součty a DPH se spočítají samy a faktura dostane QR kód pro platbu.'],
