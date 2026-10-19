@@ -11,11 +11,11 @@ export function JsonLd({ data }: { data: object }) {
 
 const BASE = 'https://fakturo.online'
 
-export function breadcrumbs(items: { name: string; path: string }[]) {
+export function breadcrumbs(items: { name: string; path: string }[], homePath = '/') {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: 'Fakturo', path: '/' }, ...items].map((item, i) => ({
+    itemListElement: [{ name: 'Fakturo', path: homePath }, ...items].map((item, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,

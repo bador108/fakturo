@@ -56,6 +56,9 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
   const figure = post.blocks.find(b => b.t === 'figure')
   const image = figure && figure.t === 'figure' ? `${BASE}${figure.src}` : `${BASE}/opengraph-image.png`
 
+  const howTo = post.howTo ? post.blocks.find(b => b.t === 'ol') : undefined
+  const plainText = (text: string) => text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -76,6 +79,11 @@ export default function BlogPostPage({ params }: { params: { slug: string; local
   return (
     <div style={{ background: C.bg, color: C.fg }}>
       <JsonLd data={articleJsonLd} />
+      {howTo?.t === 'ol' && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'HowTo',
+        name: post.title, description: post.description, url, inLanguage: 'cs',
+        step: howTo.items.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text: plainText(text) })),
+      }} />}
+
       <JsonLd data={breadcrumbs([{ name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])} />
       {faq.length > 0 && <JsonLd data={faqPage(faq.map(i => [i.q.replace(/\*\*/g, ''), i.a.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')]))} />}
 

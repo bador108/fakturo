@@ -24,7 +24,7 @@ export function GeneratorGuideCs() {
         <div className="space-y-4">
           <h2 className={h2}>Faktura online zdarma bez registrace</h2>
           <p className={p}>
-            Pro jednu fakturu nepotřebuješ účet ani šablonu. Vyplň formulář nahoře, zkontroluj údaje a stáhni PDF.
+            Podrobný <Link className={a} href="/generator-faktur">návod ke generátoru faktur</Link> ti pomůže s prvním dokladem. Pro jednu fakturu nepotřebuješ účet ani šablonu. Vyplň formulář nahoře, zkontroluj údaje a stáhni PDF.
             Pro opakované používání najdeš <Link className={a} href="/">online fakturaci Fakturo</Link>,
             {' '}<Link className={a} href="/funkce">přehled funkcí</Link> a <Link className={a} href="/cenik">ceny tarifů</Link>.
           </p>

@@ -33,4 +33,5 @@ export interface Post {
   related: string[]
   // Citace předpisu není potvrzením odborné kontroly článku.
   sources?: ArticleSource[]
+  howTo?: boolean
 }

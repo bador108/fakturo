@@ -1,19 +1,21 @@
 import type { Post } from '../types'
+import { VAT_ADVANCES } from '../sources'
 
 export const zalohovaFaktura: Post = {
   slug: 'zalohova-faktura-nebo-danovy-doklad',
-  title: 'Zálohová faktura a rozdíl oproti daňovému dokladu',
-  seoTitle: 'Zálohová faktura: vzor ke stažení a rozdíl oproti daňovému dokladu – Fakturo',
+  title: 'Zálohová faktura: vzor a rozdíl oproti daňovému dokladu',
+  seoTitle: 'Zálohová faktura: vzor PDF a vystavení zdarma – Fakturo',
   description:
-    'Co je zálohová faktura, čím se liší od daňového dokladu a co dělat po přijetí zálohy jako plátce i neplátce DPH. Se vzorem ke stažení a online generátorem zdarma.',
+    'Stáhni vzor zálohové faktury v PDF nebo ji vytvoř online zdarma bez registrace. Přehled rozdílu oproti daňovému dokladu a kroků po přijetí zálohy.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['proforma-faktura', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
+  sources: [VAT_ADVANCES],
   blocks: [
     {
       t: 'p',
-      text: 'Zálohová faktura a daňový doklad se pletou skoro všem. Vypadají podobně, ale mají jiný účel i jiné důsledky pro DPH. Rozdíl je důležitý hlavně pro plátce.',
+      text: 'Zálohová faktura je výzva k platbě předem, ne daňový doklad. Potřebuješ ji vystavit? Otevři [generátor zálohové faktury zdarma](/generator?typ=zalohova) nebo si stáhni [vzor v PDF](/blog/vzory/vzor-zalohova-faktura.pdf). Níže najdeš rozdíl mezi zálohou, dokladem k přijaté platbě a konečnou fakturou.',
     },
     { t: 'h2', text: 'Co je zálohová faktura' },
     {
@@ -41,7 +43,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co dělat po přijetí zálohy jako plátce DPH' },
     {
       t: 'p',
-      text: 'Plátce DPH odvádí daň už z přijaté zálohy, ne až po dodání. Za přijatou platbu proto musí do **15 dnů** vystavit daňový doklad k přijaté platbě. Teprve potom vystavuje závěrečnou fakturu za celé plnění, ve které se záloha odečte.',
+      text: 'U běžného tuzemského zdanitelného plnění může plátci vzniknout povinnost přiznat daň už přijetím zálohy. Podle § 20a zákona o DPH záleží na tom, zda je budoucí plnění dostatečně určité. Je-li splněna povinnost vystavit doklad podle § 28, vystavíš daňový doklad k přijaté platbě zpravidla do **15 dnů**. Přeshraniční a osvobozená plnění mohou mít odlišný režim. Na konečné faktuře pak zohledníš přijatou zálohu a už přiznanou daň.',
     },
     { t: 'h2', text: 'Co dělat jako neplátce' },
     {
@@ -60,14 +62,14 @@ export const zalohovaFaktura: Post = {
     },
     {
       t: 'p',
-      text: 'Pokud jsi plátce DPH, přibude mezi druhým a třetím krokem ještě daňový doklad k přijaté platbě.',
+      text: 'Příklad ukazuje neplátce. U plátce zohledni DPH a podle podmínek § 20a a § 28 zákona o DPH také doklad k přijaté platbě.',
     },
     {
       t: 'faq',
       items: [
         { q: 'Je zálohová faktura daňový doklad?', a: 'Ne. Je to jen výzva k platbě. Daňovým dokladem je až doklad k přijaté platbě (u plátce DPH) nebo konečná faktura.' },
-        { q: 'Musí být na zálohové faktuře DPH?', a: 'Nemusí. Daň vzniká až přijetím platby, takže plátce ji řeší na daňovém dokladu k přijaté platbě. Na zálohové faktuře ji může uvést jen informativně.' },
-        { q: 'Musí neplátce vystavit doklad k přijaté záloze?', a: 'Ne. Neplátce zálohu jen odečte na konečné faktuře. Doklad k přijaté platbě se týká plátců DPH.' },
+        { q: 'Musí být na zálohové faktuře DPH?', a: 'Zálohová faktura je výzva k platbě, nikoli daňový doklad. Při přijetí zálohy plátce posoudí vznik povinnosti přiznat daň podle § 20a zákona o DPH. Záleží mimo jiné na dostatečné určitosti budoucího plnění.' },
+        { q: 'Musí neplátce vystavit doklad k přijaté záloze?', a: 'Daňový doklad k přijaté platbě podle zákona o DPH běžný tuzemský neplátce nevystavuje. Přijatou zálohu ale musí zachytit ve své evidenci. Povinnost potvrdit přijetí platby nebo vystavit jiný doklad záleží na situaci a smlouvě.' },
         { q: 'Jak se záloha odečte na konečné faktuře?', a: 'Na konečnou fakturu napíšeš celou cenu a pod ni zaplacenou zálohu se záporným znaménkem. K úhradě pak zůstane jen rozdíl.' },
         { q: 'Kde vystavím zálohovou fakturu online zdarma?', a: 'V [generátoru faktur](/generator?typ=zalohova), kde zvolíš typ dokladu Zálohová faktura a stáhneš PDF bez registrace.' },
       ],

@@ -12,6 +12,7 @@ import { AuthLink } from '@/components/home/HomeAuthLinks'
 import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { ProductLinks } from '@/components/seo/ProductLinks'
 import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
@@ -547,6 +548,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
       </Reveal>
       <Reveal><FAQ /></Reveal>
       {locale === 'cs' && <HomeGuidesCs />}
+      <ProductLinks locale={locale} />
       <Reveal><CTA /></Reveal>
       </main>
       <PublicFooter />

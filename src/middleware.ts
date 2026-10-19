@@ -3,6 +3,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server
 import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { COUNTRIES, COUNTRY_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode } from '@/lib/countries'
+import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
@@ -40,12 +41,28 @@ function localeOf(pathname: string): string | null {
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl
+  const pageLocale = localeOf(pathname)
+  const barePath = pageLocale ? pathname.slice(pageLocale.length + 1) || '/' : pathname
+  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph'
+  const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
+  // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
+  // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.
+  if (czechGuide && pageLocale && pageLocale !== DEFAULT_LOCALE) {
+    const url = req.nextUrl.clone()
+    url.pathname = barePath
+    return NextResponse.redirect(url)
+  }
+  if (landing && pageLocale && !LANDING_LOCALES.some(locale => locale === pageLocale)) {
+    const url = req.nextUrl.clone()
+    url.pathname = `/en${barePath}`
+    return NextResponse.redirect(url)
+  }
   // Adresa bez jazyka + vybraná země s jiným jazykem → přesměrovat do jejího jazyka.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
   const country = req.cookies.get(COUNTRY_COOKIE)?.value
-  if (!localeOf(pathname) && isCountryCode(country) && !pathname.startsWith('/f/')) {
+  if (!pageLocale && !czechGuide && isCountryCode(country) && !pathname.startsWith('/f/')) {
     const wanted = COUNTRIES[country].locale
-    if (wanted !== DEFAULT_LOCALE) {
+    if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
       return NextResponse.redirect(url)

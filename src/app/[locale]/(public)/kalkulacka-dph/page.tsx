@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
+import { ArticleSources } from '@/components/blog/ArticleSources'
+import { VAT_RATES } from '@/lib/blog/sources'
 import { VatCalculator } from '@/components/tools/VatCalculator'
 import { OG_IMAGE } from '@/i18n/seo'
 import { formatKc, vatFromNet } from '@/lib/vat'
@@ -10,7 +12,7 @@ import { formatKc, vatFromNet } from '@/lib/vat'
 // Kalkulačka počítá s českými sazbami DPH, proto existuje jen česky (jako blog).
 
 const URL = 'https://fakturo.online/kalkulacka-dph'
-const TITLE = 'Kalkulačka DPH 2026: výpočet DPH 21 % a 12 % online – Fakturo'
+const TITLE = 'Kalkulačka DPH 2026: výpočet 21 % a 12 % zdarma – Fakturo'
 const DESCRIPTION =
   'Spočítej DPH online zdarma. Kalkulačka převede cenu bez DPH na cenu s DPH a obráceně pro sazby 21 %, 12 % i vlastní. Se vzorcem, příklady a tabulkou.'
 
@@ -67,13 +69,16 @@ export default function VatCalculatorPage({ params: { locale } }: { params: { lo
         <div style={{ maxWidth: 720 }}>
           <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>Nástroj zdarma</div>
           <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.3rem, 5vw, 4rem)', lineHeight: 1.04, letterSpacing: -2.5, margin: '0 0 20px' }}>
-            Kalkulačka DPH
+            Kalkulačka DPH 2026
           </h1>
           <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 36px' }}>
             Výpočet DPH online z ceny bez DPH i z ceny s DPH. Pro sazby 21 % a 12 % platné v roce 2026 i pro jakoukoli jinou sazbu.
           </p>
         </div>
         <VatCalculator />
+        <p style={{ ...body, fontSize: 16, margin: '20px 0 0' }}>
+          Máš částku spočítanou? <Link href="/generator" style={link}>Vystav fakturu zdarma v generátoru</Link>. Přidej položky, sazbu a stáhni PDF bez registrace.
+        </p>
       </section>
 
       <article style={{ maxWidth: 760, margin: '0 auto', padding: '16px 16px 40px' }}>
@@ -92,7 +97,9 @@ export default function VatCalculatorPage({ params: { locale } }: { params: { lo
         <ul style={{ ...body, paddingLeft: 22, listStyle: 'disc', display: 'grid', gap: 6 }}>
           <li><strong>21 %</strong> – základní sazba pro většinu zboží a služeb, včetně práce většiny freelancerů a řemeslníků</li>
           <li><strong>12 %</strong> – snížená sazba, například pro potraviny, ubytování, léky, vodné a stočné nebo veřejnou dopravu</li>
-          <li><strong>bez DPH</strong> – plnění osvobozená od daně, faktury neplátců a <Link href="/blog/prenesena-danova-povinnost" style={link}>přenesená daňová povinnost</Link>, kdy daň přiznává odběratel</li>
+          <li><strong>Neplátce DPH</strong> – u běžného tuzemského plnění daň nevyčísluje. Nejde o sazbu DPH.</li>
+          <li><strong>Osvobozené plnění</strong> – samostatný režim podle zákona o DPH. Nárok na odpočet záleží na druhu osvobození.</li>
+          <li><strong>Přenesená daňová povinnost</strong> – daň za splnění zákonných podmínek přiznává odběratel. Není to osvobození ani nulová sazba. Více v článku <Link href="/blog/prenesena-danova-povinnost" style={link}>reverse charge</Link>.</li>
         </ul>
 
         <h2 style={h2}>Tabulka cen bez DPH a s DPH</h2>
@@ -130,10 +137,10 @@ export default function VatCalculatorPage({ params: { locale } }: { params: { lo
 
         <h2 style={h2}>Když nejsi plátce DPH</h2>
         <p style={body}>
-          Neplátce DPH neúčtuje a na faktuře ji vyčíslit nesmí, jinak by ji mohl muset odvést. Jak vypadá jeho faktura, ukazuje <Link href="/blog/faktura-neplatce-dph" style={link}>vzor faktury pro neplátce DPH</Link>. Plátcem se OSVČ musí stát, když obrat za kalendářní rok přesáhne 2 000 000 Kč, viz <Link href="/blog/kdy-se-stat-platcem-dph" style={link}>kdy se stát plátcem DPH</Link>.
+          Neplátce DPH neúčtuje a na faktuře ji vyčíslit nesmí, jinak by ji mohl muset odvést. Jak vypadá jeho faktura, ukazuje <Link href="/blog/faktura-neplatce-dph" style={link}>vzor faktury pro neplátce DPH</Link>. Pro povinné plátcovství se sleduje obrat v tuzemsku za kalendářní rok a dva limity: 2 000 000 Kč a 2 536 500 Kč. Liší se okamžikem vzniku plátcovství, viz <Link href="/blog/kdy-se-stat-platcem-dph" style={link}>kdy se stát plátcem DPH</Link>.
         </p>
         <p style={body}>
-          Fakturuješ v eurech? Plátce musí DPH uvést i v korunách podle kurzu ČNB, viz <Link href="/blog/faktura-v-eurech" style={link}>faktura v cizí měně</Link>.
+          Fakturuješ v eurech? Plátce uvádí výši daně i v české měně. Postup přepočtu a kurz ČNB popisuje <Link href="/blog/faktura-v-eurech" style={link}>faktura v cizí měně</Link>.
         </p>
 
         <section style={{ margin: '56px 0 8px' }}>
@@ -147,13 +154,14 @@ export default function VatCalculatorPage({ params: { locale } }: { params: { lo
             ))}
           </div>
         </section>
+        <ArticleSources sources={[VAT_RATES]} />
       </article>
 
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '16px 16px 112px' }}>
         <div style={{ padding: '32px 28px 36px', borderRadius: 18, border: `1px solid ${C.border}` }}>
           <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, lineHeight: 1.15, margin: '0 0 10px' }}>DPH na faktuře spočítá Fakturo</h2>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '0 0 22px' }}>
-            Zadáš položky a sazby a Fakturo rozepíše základ a DPH po sazbách, přidá QR platbu a pohlídá splatnost.
+            Zadáš položky a sazby a generátor rozepíše základ a DPH po sazbách. S vyplněným IBAN přidá QR platbu. Hotové PDF si stáhneš bez registrace.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link

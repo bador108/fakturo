@@ -1,3 +1,6 @@
+import { fakturaZdarmaSrovnani } from './posts/faktura-online-zdarma-srovnani-2026'
+import { parovaniPlateb } from './posts/parovani-plateb-z-bankovniho-vypisu'
+import { poslatFakturuUcetni } from './posts/jak-poslat-fakturu-ucetni'
 import type { Post } from './types'
 import { nalezitostiFaktury } from './posts/nalezitosti-faktury'
 import { fakturaNeplatceDph } from './posts/faktura-neplatce-dph'
@@ -33,6 +36,9 @@ import { fakturaFyzickeOsobe } from './posts/faktura-fyzicke-osobe'
 
 // Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
+  fakturaZdarmaSrovnani,
+  parovaniPlateb,
+  poslatFakturuUcetni,
   coJeFaktura,
   vzorFaktury,
   jakVystavitFakturu,

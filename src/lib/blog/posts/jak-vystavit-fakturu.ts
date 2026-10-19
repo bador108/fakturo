@@ -1,19 +1,22 @@
 import type { Post } from '../types'
+import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT } from '../sources'
 
 export const jakVystavitFakturu: Post = {
   slug: 'jak-vystavit-fakturu',
-  title: 'Jak vystavit fakturu krok za krokem',
-  seoTitle: 'Jak vystavit fakturu (i online zdarma): návod krok za krokem 2026 – Fakturo',
+  title: 'Jak vystavit fakturu online: návod pro OSVČ',
+  seoTitle: 'Jak vystavit fakturu online zdarma: návod pro OSVČ – Fakturo',
   description:
-    'Jak vystavit první fakturu jako OSVČ. Co potřebuješ, jak fakturu vyplnit a očíslovat, kdy ji poslat, jakou dát splatnost a jak dlouho faktury schovávat.',
+    'Vystav první fakturu online zdarma a bez registrace. Postup pro OSVČ: údaje podle IČO, položky, kontrola částky a stažení PDF s QR platbou.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['vzor-faktury', 'nalezitosti-faktury', 'qr-platba-na-fakture'],
+  howTo: true,
+  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT],
   blocks: [
     {
       t: 'p',
-      text: 'První faktura vypadá složitě, ale zabere pár minut. Stačí vědět, jaké údaje na ni patří a jestli jsi plátce DPH. Tady je celý postup od prázdného papíru po zaplacení.',
+      text: 'Fakturu online vystavíš v [generátoru faktur zdarma](/generator) bez registrace. Připrav si údaje dodavatele a odběratele, popis práce, cenu a účet. Níže projdeš celý postup až po stažení PDF. Nejdřív si ujasni, jestli jsi plátce DPH.',
     },
     { t: 'h2', text: 'Co potřebuješ než začneš' },
     {
@@ -31,7 +34,7 @@ export const jakVystavitFakturu: Post = {
       items: [
         'Otevři [generátor faktur](/generator), nebo si stáhni [vzor faktury](/blog/vzor-faktury) v PDF, [Wordu nebo Excelu](/blog/faktura-excel-word).',
         'Vyplň své údaje: jméno, adresu a IČO. Plátce DPH doplní DIČ.',
-        'Zadej IČO odběratele. V generátoru se název a adresa doplní z ARESu samy.',
+        'Zadej IČO odběratele a klikni na vyhledání v ARES. Načtený název a adresu zkontroluj.',
         'Dej faktuře číslo z vlastní číselné řady a vyplň datum vystavení a splatnosti.',
         'Přidej položky. Popiš, co jsi dodal, množství a cenu za jednotku.',
         'Zkontroluj částku k úhradě, číslo účtu a variabilní symbol a ulož fakturu jako PDF.',
@@ -40,12 +43,12 @@ export const jakVystavitFakturu: Post = {
     { t: 'h2', text: 'Číslování faktur' },
     {
       t: 'p',
-      text: 'Formát si zvolíš sám, třeba 20260001 nebo 2026-001. Důležité je, aby se čísla neopakovala a šla po sobě. Formáty, víc řad a vztah k variabilnímu symbolu rozebírá článek [číslování faktur](/blog/cislovani-faktur). Vystavenou fakturu proto nemaž, ani když se zakázka zruší. Místo toho vystav [opravný doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis), aby v řadě nevznikla díra.',
+      text: 'Formát si zvolíš sám, třeba 20260001 nebo 2026-001. Důležité je, aby se čísla neopakovala a šla po sobě. Formáty, víc řad a vztah k variabilnímu symbolu rozebírá článek [číslování faktur](/blog/cislovani-faktur). Vystavené doklady a provedené změny uchovej dohledatelné. Při zrušení zakázky záleží na tom, zda už došlo k plnění, platbě a přiznání daně. Postup opravy ověř podle situace; přehled najdeš v článku [opravný doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis).',
     },
     { t: 'h2', text: 'Kdy fakturu vystavit' },
     {
       t: 'p',
-      text: 'Plátce DPH musí daňový doklad vystavit do 15 dnů ode dne uskutečnění zdanitelného plnění ([DUZP](/blog/duzp-datum-zdanitelneho-plneni)) nebo přijetí platby. Neplátci zákon lhůtu nedává, ale čím dřív fakturu pošleš, tím dřív dostaneš zaplaceno. Nejlepší je vystavit ji hned po dodání práce.',
+      text: 'U běžného tuzemského plnění musí plátce DPH vystavit daňový doklad do 15 dnů od vzniku povinnosti přiznat daň nebo plnění. U záloh záleží i na tom, zda vznikla povinnost přiznat daň z přijaté částky. Přeshraniční plnění mají zvláštní pravidla. Podrobnosti najdeš v § 28 zákona o DPH a v článku o [DUZP](/blog/duzp-datum-zdanitelneho-plneni). U neplátce se tato lhůta ze zákona o DPH běžně nepoužije; domluv si předání dokladu s klientem.',
     },
     { t: 'h2', text: 'Splatnost faktury' },
     {
@@ -55,20 +58,20 @@ export const jakVystavitFakturu: Post = {
     { t: 'h2', text: 'Jak fakturu poslat' },
     {
       t: 'p',
-      text: 'Stačí PDF e-mailem, vzor průvodního textu najdeš v článku [jak poslat fakturu e-mailem](/blog/jak-poslat-fakturu-emailem). Razítko ani podpis zákon nevyžaduje. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
+      text: 'Stačí PDF e-mailem, vzor průvodního textu najdeš v článku [jak poslat fakturu e-mailem](/blog/jak-poslat-fakturu-emailem). Zákon o DPH nevyžaduje podpis na daňovém dokladu. U účetních dokladů ale může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí jít o podpis na zákaznickém PDF. Razítko obecně povinné není. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
     },
     { t: 'h2', text: 'Jak dlouho faktury schovávat' },
     {
       t: 'p',
-      text: 'Plátce DPH musí daňové doklady uchovávat 10 let od konce roku, ve kterém se plnění uskutečnilo. Neplátce je potřebuje aspoň po dobu, kdy může finanční úřad daň z příjmů doměřit, což jsou obvykle 3 roky od podání přiznání a lhůta se může prodloužit. Nejjednodušší je mít všechny faktury uložené 10 let.',
+      text: 'Plátce DPH musí daňové doklady uchovávat 10 let od konce zdaňovacího období, ve kterém se plnění uskutečnilo. U neplátce záleží na vedené evidenci. Účetní doklady se podle zákona o účetnictví běžně uchovávají 5 let; daňovou evidenci je nutné uchovat po dobu, po kterou neuplynula lhůta pro stanovení daně. Její základní délka je 3 roky od lhůty pro podání řádného daňového tvrzení a může se prodloužit. Konkrétní dobu si ověř s účetní podle své situace.',
     },
     {
       t: 'faq',
       items: [
         { q: 'Kolik stojí vystavit fakturu?', a: 'Nic. V [generátoru faktur](/generator) vystavíš fakturu zdarma a bez registrace.' },
-        { q: 'Musí být faktura podepsaná?', a: 'Ne. Podpis ani razítko nejsou povinné, faktura v PDF poslaná e-mailem je v pořádku.' },
+        { q: 'Musí být faktura podepsaná?', a: 'Zákon o DPH podpis na daňovém dokladu nevyžaduje a razítko obecně povinné není. Účetní doklad může vyžadovat podpisový záznam podle § 11 zákona o účetnictví, který nemusí být vytištěný na zákaznickém PDF.' },
         { q: 'Můžu fakturu vystavit v eurech?', a: 'Ano. Plátce DPH ale musí uvést DPH i v korunách, přepočtenou kurzem ČNB. Fakturo to na faktuře doplní samo. Víc v článku [faktura v eurech](/blog/faktura-v-eurech).' },
-        { q: 'Co když na faktuře udělám chybu?', a: 'Vystavenou fakturu nepřepisuj. Vystav [opravný daňový doklad nebo dobropis](/blog/opravny-danovy-doklad-dobropis), který na původní fakturu odkáže.' },
+        { q: 'Co když na faktuře udělám chybu?', a: 'Záleží na chybě a stavu dokladu. Koncept opravíš před vystavením. U vystaveného dokladu zachovej dohledatelnost změn; ne každá oprava vyžaduje dobropis. Změnu ceny, plnění nebo DPH posuď podle konkrétní situace, viz [opravný daňový doklad](/blog/opravny-danovy-doklad-dobropis).' },
         { q: 'Co musí faktura obsahovat?', a: 'Kompletní seznam povinných údajů najdeš v článku [náležitosti faktury](/blog/nalezitosti-faktury).' },
       ],
     },

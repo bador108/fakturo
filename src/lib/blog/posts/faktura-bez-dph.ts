@@ -1,18 +1,21 @@
 import type { Post } from '../types'
+import { VAT_WITHOUT_TAX } from '../sources'
 
 export const fakturaBezDph: Post = {
   slug: 'faktura-bez-dph',
-  title: 'Kdy se vystavuje faktura bez DPH a co na ni napsat',
-  seoTitle: 'Faktura bez DPH: kdy ji vystavit a co na ni napsat (2026) – Fakturo',
+  title: 'Faktura bez DPH: kdy ji vystavit a co na ni napsat',
+  seoTitle: 'Faktura bez DPH: pravidla, texty a vzor 2026 – Fakturo',
   description:
     'Kdy se vystavuje faktura bez DPH: neplátce, přenesená daňová povinnost, služby do zahraničí a plnění osvobozená od daně. Co přesně na fakturu napsat v každém případě.',
   category: 'DPH',
   published: '2026-10-13',
+  updated: '2026-10-19',
   related: ['faktura-neplatce-dph', 'prenesena-danova-povinnost', 'faktura-do-zahranici'],
+  sources: [VAT_WITHOUT_TAX],
   blocks: [
     {
       t: 'p',
-      text: 'Faktura bez DPH není nic neobvyklého. Vystavuje ji každý neplátce, ale i plátce v několika situacích. Podstatné je, aby z faktury bylo jasné, **proč na ní DPH není**. Tady jsou všechny běžné případy a texty, které na fakturu patří.',
+      text: 'Faktura bez DPH může znamenat fakturu neplátce, přenesenou daňovou povinnost nebo osvobozené plnění. Nejde o jeden společný režim. Pokud jsi neplátce a fakturuješ běžné tuzemské plnění, vyzkoušej [generátor faktury bez DPH zdarma](/generator?neplatce=1). Pro ostatní situace si nejdřív ověř důvod neúčtování daně a potřebný text níže.',
     },
     { t: 'h2', text: 'Neplátce DPH' },
     {

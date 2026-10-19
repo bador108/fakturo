@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
+import { planOffers, SOFTWARE_ID, SITE_URL, ORGANIZATION_ID } from '@/lib/seo/product'
 import { PricingSection } from '@/components/PricingSection'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 
@@ -33,6 +34,10 @@ function CenikContent({ locale }: { locale: Locale }) {
   const faqItems = (t.raw('faq') as { q: string; a: string }[]).map(({ q, a }) => [q, a] as [string, string])
   return (
     <div style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SOFTWARE_ID,
+        name: 'Fakturo', url: `${SITE_URL}${localizedPath(locale, '/')}`, applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web', inLanguage: locale, offers: planOffers(locale), provider: { '@id': ORGANIZATION_ID },
+      }} />
       <JsonLd data={faqPage(faqItems)} />
       <JsonLd data={breadcrumbs([{ name: t('kicker'), path: localizedPath(locale, '/cenik') }])} />
       {/* Hero */}

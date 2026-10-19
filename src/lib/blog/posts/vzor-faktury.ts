@@ -1,15 +1,17 @@
 import type { Post } from '../types'
+import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE } from '../sources'
 
 export const vzorFaktury: Post = {
   slug: 'vzor-faktury',
-  title: 'Vzor faktury ke stažení v PDF i ve Wordu a Excelu',
-  seoTitle: 'Vzor faktury 2026 ke stažení zdarma: PDF, Word i Excel – Fakturo',
+  title: 'Vzor faktury 2026: PDF, Word a Excel ke stažení',
+  seoTitle: 'Vzor faktury 2026 zdarma: PDF, Word a Excel – Fakturo',
   description:
     'Vzory faktur zdarma v PDF, Wordu a Excelu: faktura neplátce DPH, plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['faktura-excel-word', 'nalezitosti-faktury', 'jak-vystavit-fakturu'],
+  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
       t: 'p',
@@ -76,7 +78,7 @@ export const vzorFaktury: Post = {
       items: [
         'Nahoru napiš své jméno nebo obchodní firmu, adresu a IČO. Plátce DPH přidá DIČ.',
         'Doplň odběratele: název, adresu, IČO a DIČ, pokud ho má.',
-        'Přiděl fakturě číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).',
+        'Přiděl faktuře číslo, které navazuje na předchozí, třeba 20260001, 20260002 a dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).',
         'Vyplň datum vystavení a splatnosti. Plátce DPH přidá [DUZP](/blog/duzp-datum-zdanitelneho-plneni).',
         'Rozepiš položky: co fakturuješ, kolik kusů nebo hodin a za kolik.',
         'Sečti částku k úhradě a uveď číslo účtu a variabilní symbol, obvykle stejný jako číslo faktury.',
@@ -85,14 +87,14 @@ export const vzorFaktury: Post = {
     { t: 'h2', text: 'Vzor ve Wordu nebo Excelu' },
     {
       t: 'p',
-      text: 'Šablona ve Wordu nebo Excelu funguje, jen všechno hlídáš sám. Excelová verze nahoře aspoň sama sečte položky a spočítá DPH, ve Wordu počítáš ručně. Nejčastěji se v šablonách objeví součet, který nesedí s položkami, číslo faktury, které už jednou bylo, nebo stará adresa klienta zkopírovaná z minulé faktury. Jak šablony vyplnit a uložit do PDF, popisuje článek [faktura v Excelu a Wordu](/blog/faktura-excel-word). Online nástroj dopočítá součty i DPH, načte údaje firmy z ARESu podle IČO a čísla přiděluje sám.',
+      text: 'Šablona ve Wordu nebo Excelu funguje, jen všechno hlídáš sám. Excelová verze nahoře aspoň sama sečte položky a spočítá DPH, ve Wordu počítáš ručně. Nejčastěji se v šablonách objeví součet, který nesedí s položkami, číslo faktury, které už jednou bylo, nebo stará adresa klienta zkopírovaná z minulé faktury. Jak šablony vyplnit a uložit do PDF, popisuje článek [faktura v Excelu a Wordu](/blog/faktura-excel-word). [Online generátor faktur](/generator) dopočítá součty i DPH a umožní načíst údaje firmy z ARES podle IČO. Číslo v generátoru zkontroluj podle své řady. V přihlášeném účtu se čísla přidělují automaticky.',
     },
     {
       t: 'faq',
       items: [
         { q: 'Můžu vzory faktur používat zdarma?', a: 'Ano. Stáhni si je, uprav a používej, jak potřebuješ.' },
         { q: 'Kde stáhnu vzor faktury ve Wordu nebo Excelu?', a: 'Nahoře v tomto článku. Excelová šablona sama sečte položky a u plátce DPH spočítá rekapitulaci DPH podle sazeb.' },
-        { q: 'Musí mít faktura razítko nebo podpis?', a: 'Ne. Zákon razítko ani podpis nevyžaduje. Faktura poslaná e-mailem v PDF je plnohodnotná.' },
+        { q: 'Musí mít faktura razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. U účetního dokladu může být nutný podpisový záznam podle § 11 zákona o účetnictví, který nemusí být na zákaznickém PDF.' },
         { q: 'Jaký vzor faktury použít jako OSVČ bez DPH?', a: 'Vzor pro neplátce DPH. Nesmí na něm být vyčíslená DPH, jinak bys ji mohl muset odvést. Víc v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph).' },
         { q: 'Jak vystavit fakturu podle vzoru online?', a: 'Otevři [generátor faktur](/generator), vyplň IČO dodavatele a odběratele, přidej položky a stáhni PDF. Bez registrace a zdarma.' },
         { q: 'Co všechno musí faktura obsahovat?', a: 'Povinné údaje pro plátce i neplátce shrnuje článek [náležitosti faktury](/blog/nalezitosti-faktury).' },

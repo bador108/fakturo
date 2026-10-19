@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { LANDING_SLUGS, LANDING_LOCALES } from '@/lib/seo/landing-pages'
 import { posts, lastModified } from '@/lib/blog'
 import { LOCALES, type Locale } from '@/lib/countries'
 import { localizedPath } from '@/i18n/seo'
@@ -9,6 +10,7 @@ type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Si
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
+  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES })),
   { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES },
   { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
   { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },

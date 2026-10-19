@@ -3,21 +3,22 @@ import type { Post } from '../types'
 export const fakturaVMobilu: Post = {
   slug: 'faktura-v-mobilu',
   title: 'Jak vystavit fakturu z mobilu',
-  seoTitle: 'Faktura v mobilu: jak vystavit fakturu z telefonu (aplikace zdarma) – Fakturo',
+  seoTitle: 'Faktura z mobilu zdarma: postup a QR platba – Fakturo',
   description:
     'Jak vystavit fakturu v mobilu přímo u klienta: co má umět aplikace na fakturaci, jak ji nainstalovat na Android i iPhone a jak klient zaplatí přes QR kód.',
   category: 'Šablony a nástroje',
   published: '2026-10-13',
+  updated: '2026-10-19',
   related: ['fakturacni-program-pro-osvc', 'qr-platba-na-fakture', 'jak-poslat-fakturu-emailem'],
   blocks: [
     {
       t: 'p',
-      text: 'Řemeslník dokončí práci u zákazníka, grafik odevzdá návrh na schůzce, lektor skončí kurz. Ve všech případech je nejlepší vystavit fakturu hned, ne večer u počítače. S mobilem to jde za minutu.',
+      text: 'Řemeslník dokončí práci u zákazníka, grafik odevzdá návrh na schůzce, lektor skončí kurz. Ve všech případech je nejlepší vystavit fakturu hned, ne večer u počítače. Jednorázovou fakturu vytvoříš v [generátoru faktur z mobilu](/generator) bez registrace. Vyplníš údaje, zkontroluješ částku a stáhneš PDF.',
     },
     { t: 'h2', text: 'Aplikace nebo web' },
     {
       t: 'p',
-      text: 'Fakturovat v telefonu můžeš přes aplikaci z obchodu, nebo přes webovou aplikaci v prohlížeči. Moderní webové aplikace jdou **nainstalovat na plochu** a chovají se jako běžná aplikace, jen je nemusíš stahovat z obchodu a nezabírají místo. Faktury máš pak stejné v mobilu i na počítači.',
+      text: 'Fakturovat v telefonu můžeš přes aplikaci z obchodu, nebo přes webovou aplikaci v prohlížeči. Moderní webové aplikace jdou **nainstalovat na plochu** a chovají se jako běžná aplikace, jen je nemusíš stahovat z obchodu. I webová aplikace může v telefonu ukládat data a zabírat místo. Faktury máš pak stejné v mobilu i na počítači.',
     },
     { t: 'h2', text: 'Co má umět aplikace na faktury v mobilu' },
     {
@@ -35,11 +36,11 @@ export const fakturaVMobilu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři aplikaci a zvol novou fakturu.',
-        'Vyber klienta, nebo zadej jeho IČO a údaje se doplní samy.',
+        'Otevři [generátor faktur](/generator), nebo v přihlášeném účtu zvol novou fakturu.',
+        'V účtu vyber uloženého klienta. V generátoru zadej IČO a spusť vyhledání v ARES.',
         'Přidej položky. Uložené šablony ušetří psaní.',
         'Zkontroluj datum splatnosti a částku.',
-        'Pošli fakturu e-mailem, nebo klientovi ukaž QR kód a nech ho zaplatit hned.',
+        'V generátoru stáhni PDF a pošli ho klientovi z telefonu. S vyplněným IBAN bude obsahovat QR platbu. Přímé odeslání z Faktura máš v přihlášeném účtu.',
       ],
     },
     { t: 'h2', text: 'Jak klient zaplatí' },

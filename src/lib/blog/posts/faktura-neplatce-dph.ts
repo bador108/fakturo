@@ -1,19 +1,21 @@
 import type { Post } from '../types'
+import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE } from '../sources'
 
 export const fakturaNeplatceDph: Post = {
   slug: 'faktura-neplatce-dph',
-  title: 'Faktura pro neplátce DPH se vzorem ke stažení',
-  seoTitle: 'Faktura pro neplátce DPH: vzor ke stažení (PDF) i online zdarma – Fakturo',
+  title: 'Faktura neplátce DPH: vzor a vystavení online',
+  seoTitle: 'Faktura neplátce DPH: vzor PDF a online zdarma – Fakturo',
   description:
     'Jak vypadá faktura, když nejsi plátce DPH. Vzor ke stažení v PDF, co na ni napsat, co na ní být nesmí a jak ji vystavit online zdarma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['nalezitosti-faktury', 'kdy-se-stat-platcem-dph', 'zalohova-faktura-nebo-danovy-doklad'],
+  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
       t: 'p',
-      text: 'Pokud nejsi plátce DPH, je fakturace jednodušší. Nepočítáš daň a nerozepisuješ sazby. Pořád ale musí být z faktury jasné, kdo komu co fakturuje a kolik má zaplatit. Takhle vypadá hotová faktura neplátce:',
+      text: 'Faktura neplátce DPH neobsahuje vyčíslenou daň. Potřebuješ vlastní doklad? Otevři [generátor faktury pro neplátce zdarma](/generator?neplatce=1), doplň údaje a stáhni PDF bez registrace. Níže najdeš vzor a vysvětlení, co na fakturu patří.',
     },
     {
       t: 'figure',
@@ -40,7 +42,7 @@ export const fakturaNeplatceDph: Post = {
     },
     {
       t: 'p',
-      text: 'Datum uskutečnění zdanitelného plnění (DUZP) neplátce uvádět nemusí, je to údaj z daňového dokladu plátce. Pokud ho na faktuře máš, nevadí to, slouží jako datum dodání.',
+      text: 'Na běžné tuzemské faktuře neplátce se DUZP podle zákona o DPH nevyžaduje. Datum dodání ale může být důležité pro tvou evidenci nebo účetnictví. Splatnost, účet a variabilní symbol pomáhají s platbou; nejde o univerzální zákonné náležitosti každé faktury. Na obchodní listině uveď i údaj o zápisu v příslušném rejstříku nebo evidenci podle § 435 občanského zákoníku.',
     },
     { t: 'h2', text: 'Co na ní být nesmí' },
     {
@@ -55,7 +57,7 @@ export const fakturaNeplatceDph: Post = {
     { t: 'h2', text: 'Jak ji vystavit online zdarma' },
     {
       t: 'p',
-      text: 'Nemusíš nic instalovat ani se registrovat. Otevři [generátor faktury pro neplátce DPH](/generator?neplatce=1), doplň IČO (údaje se načtou z ARESu), přidej položky a stáhni PDF. S vyplněným číslem účtu bude mít faktura i QR kód pro platbu.',
+      text: 'Nemusíš nic instalovat ani se registrovat. Otevři [generátor faktury pro neplátce DPH](/generator?neplatce=1), doplň IČO a spusť vyhledání v ARES, přidej položky a stáhni PDF. S vyplněným IBANem bude mít faktura i QR kód pro platbu.',
     },
     { t: 'h2', text: 'Kdy se z neplátce stane plátce' },
     {
@@ -68,7 +70,7 @@ export const fakturaNeplatceDph: Post = {
         { q: 'Musí faktura neplátce obsahovat DIČ?', a: 'Ne. DIČ může mít i neplátce, ale na faktuře ho uvádět nemusí. Pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH.' },
         { q: 'Musí neplátce psát na fakturu, že není plátce DPH?', a: 'Zákon to nevyžaduje, ale je to dobrý zvyk. Odběratel hned ví, proč na faktuře žádná DPH není.' },
         { q: 'Musí být na faktuře neplátce datum zdanitelného plnění?', a: 'Ne, DUZP patří na daňový doklad plátce DPH. Neplátce ho může uvést jako datum dodání, ale nemusí.' },
-        { q: 'Můžu fakturu neplátce poslat jen e-mailem v PDF?', a: 'Ano. Faktura v PDF je plnohodnotná a nepotřebuje razítko ani podpis.' },
+        { q: 'Můžu fakturu neplátce poslat jen e-mailem v PDF?', a: 'Běžnou fakturu můžeš předat e-mailem jako PDF. Razítko obecně povinné není. Pokud jde o účetní doklad, zajisti také náležitosti a případný podpisový záznam podle zákona o účetnictví; nemusí být přímo na zákaznickém PDF.' },
         { q: 'Jak vystavit fakturu pro neplátce DPH online zdarma?', a: 'V [generátoru faktur](/generator?neplatce=1) bez registrace. Vyplníš dodavatele, odběratele a položky a stáhneš hotové PDF.' },
       ],
     },

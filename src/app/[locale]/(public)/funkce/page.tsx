@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Zap, Users, Building2, BarChart2, Smartphone, Plug } from 'lucide-react'
+import { ProductLinks } from '@/components/seo/ProductLinks'
 import { Link } from '@/i18n/navigation'
 import { alternates } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
@@ -110,6 +111,8 @@ function FunkceContent({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      <ProductLinks locale={locale} />
 
       {/* Bottom CTA */}
       <section style={{ padding: '0 32px 96px' }}>

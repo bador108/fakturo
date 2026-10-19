@@ -58,7 +58,7 @@ export function PostToc({ blocks }: { blocks: Block[] }) {
   )
 }
 
-export function PostBody({ blocks }: { blocks: Block[] }) {
+export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Block[]; faqTitle?: string }) {
   return (
     <div>
       {blocks.map((block, i) => {
@@ -165,7 +165,7 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
           case 'faq':
             return (
               <section key={i} style={{ margin: '48px 0 8px' }}>
-                <h2 id={FAQ_ID} style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '0 0 16px', scrollMarginTop: 96 }}>Časté otázky</h2>
+                <h2 id={FAQ_ID} style={{ fontSize: 28, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, color: C.fg, margin: '0 0 16px', scrollMarginTop: 96 }}>{faqTitle}</h2>
                 <div style={{ borderTop: `1px solid ${C.border}` }}>
                   {block.items.map((item, j) => (
                     <div key={j} style={{ padding: '18px 0', borderBottom: `1px solid ${C.border}` }}>

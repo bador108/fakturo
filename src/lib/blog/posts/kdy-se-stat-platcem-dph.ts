@@ -1,24 +1,26 @@
 import type { Post } from '../types'
+import { VAT_REGISTRATION } from '../sources'
 
 export const kdyStatPlatcemDph: Post = {
   slug: 'kdy-se-stat-platcem-dph',
   title: 'Kdy se OSVČ musí stát plátcem DPH v roce 2026',
-  seoTitle: 'OSVČ a plátce DPH 2026: limit 2 miliony a kdy se registrovat – Fakturo',
+  seoTitle: 'Plátce DPH 2026: limity 2 000 000 a 2 536 500 Kč – Fakturo',
   description:
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-10-13',
+  updated: '2026-10-19',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
+  sources: [VAT_REGISTRATION],
   blocks: [
     {
       t: 'p',
-      text: 'Dokud jsi neplátce, fakturuješ bez DPH a nemáš s ní žádnou administrativu. Jakmile obrat překročí limit, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
+      text: 'U běžného tuzemského plnění jako neplátce DPH nevyčísluješ. Povinnosti ale mohou vzniknout i neplátci, například u přeshraničních služeb jako identifikované osobě. Jakmile obrat překročí limit, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
     },
     { t: 'h2', text: 'Limit dva miliony korun' },
     {
       t: 'p',
-      text: 'Od roku 2025 se obrat sleduje za **kalendářní rok**. Když za něj přesáhne **2 000 000 Kč**, musíš se stát plátcem DPH. Do konce roku 2024 platil limit milion korun a počítalo se dvanáct po sobě jdoucích měsíců. Do obratu patří tržby z činnosti, ne zisk.',
+      text: 'Od roku 2025 se obrat sleduje za **kalendářní rok**. Když za něj přesáhne **2 000 000 Kč**, musíš se stát plátcem DPH. V letech 2023 a 2024 se sledoval limit 2 000 000 Kč za nejvýše 12 bezprostředně předcházejících po sobě jdoucích kalendářních měsíců. Obrat v tuzemsku vymezuje § 4a zákona o DPH; není totožný se ziskem ani se součtem všech pohybů na účtu.',
     },
     { t: 'h2', text: 'Do kdy se přihlásit a od kdy platíš' },
     {
@@ -59,7 +61,7 @@ export const kdyStatPlatcemDph: Post = {
       items: [
         { q: 'Jaký je limit pro plátce DPH v roce 2026?', a: '2 000 000 Kč obratu za kalendářní rok. Když v průběhu roku přesáhneš 2 536 500 Kč, stáváš se plátcem hned od následujícího dne.' },
         { q: 'Do kdy musím podat přihlášku k DPH?', a: 'Do 10 pracovních dnů od překročení limitu, a to i u limitu 2 milionů, kdy se plátcem stáváš až od 1. ledna dalšího roku.' },
-        { q: 'Počítají se do obratu výdaje nebo zisk?', a: 'Ne. Obrat jsou tržby z činnosti bez odečtení výdajů. Rozhoduje, kolik ti za tvou práci nebo zboží náleží (tedy co jsi vyfakturoval), ne kolik ti zůstalo.' },
+        { q: 'Počítají se do obratu výdaje nebo zisk?', a: 'Ne. Obrat v tuzemsku vymezuje § 4a zákona o DPH. Rozhodují příslušné úplaty za uskutečněná plnění s místem plnění v tuzemsku, nikoli zisk nebo pouhý součet vystavených faktur a bankovních příjmů. Některá plnění se nezapočítávají.' },
         { q: 'Vyplatí se registrace k DPH dobrovolně?', a: 'Někdy ano, hlavně když fakturuješ firmám, které jsou samy plátci, nebo když nakupuješ drahé vybavení a chceš si odečíst DPH. Počítej ale s přiznáním k DPH a kontrolním hlášením.' },
         { q: 'Co se po registraci změní na fakturách?', a: 'Přibude DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb. Faktura se stává daňovým dokladem, viz [vzor faktury plátce DPH](/blog/nalezitosti-faktury).' },
       ],
@@ -67,7 +69,7 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'tip',
       title: 'Limit si pohlídáš v přehledu',
-      text: 'V přehledu aplikace Fakturo vidíš příjmy po měsících, takže víš, jak blízko limitu jsi. Když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
+      text: 'Přehled příjmů není automatický výpočet zákonného obratu pro DPH. Zahrnutí konkrétních plnění si ověř s účetní. Pro první doklad použij [generátor faktur](/generator), a když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
     },
   ],
 }
