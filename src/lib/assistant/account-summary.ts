@@ -66,9 +66,9 @@ export function summarizeExpenses(result: QueryResult, window: FinancialWindow) 
     group.amount = round(group.amount)
     for (const category of Object.values(group.categories)) category.amount = round(category.amount)
   }
-  const { endExclusive: _, ...period } = window
+  const { period, start, end } = window
   return {
-    area: 'expense_summary' as const, ...period, date_basis: 'expense_date', ...coverage(result), totals,
+    area: 'expense_summary' as const, period, start, end, date_basis: 'expense_date', ...coverage(result), totals,
     note: 'Server-calculated recorded expense amounts, grouped separately by currency and stored category. No currency conversion, tax deductibility or VAT deduction is established. Date means the recorded expense date. Future-dated records are excluded. If truncated=true, amounts cover only the returned included records, at most 1000; explicitly state that they are partial.',
   }
 }
@@ -89,9 +89,9 @@ export function summarizeTaxInputs(invoices: QueryResult, expenses: QueryResult,
   }
   for (const group of Object.values(totals)) for (const key of ['income_paid', 'income_unpaid', 'expenses'] as const) group[key] = round(group[key])
   const invoiceCoverage = coverage(invoices), expenseCoverage = coverage(expenses)
-  const { endExclusive: _, ...period } = window
+  const { period, start, end } = window
   return {
-    area: 'tax_inputs' as const, ...period, date_basis: { invoices: 'issue_date', expenses: 'date' },
+    area: 'tax_inputs' as const, period, start, end, date_basis: { invoices: 'issue_date', expenses: 'date' },
     invoices: invoiceCoverage, expenses: expenseCoverage, truncated: invoiceCoverage.truncated || expenseCoverage.truncated, totals,
     note: 'Read-only inputs for the existing tax estimate, not a tax return, taxable profit, tax liability, VAT deduction or tax-payer status. Invoice amounts are subtotals of faktura/opravny documents only, grouped by current paid versus unpaid (sent/overdue) status and original currency. Negative corrections remain negative. Drafts, cancelled documents, quotes, deposits and DDPP are excluded. Periods use invoice issue dates and recorded expense dates, not actual payment dates; this is not a cash-flow report. Expenses are stored amounts, not verified tax-deductible amounts or a known VAT-exclusive base. No conversion or personal tax assumptions are applied. Future dates are excluded. If either source is truncated, its amounts cover only the returned included records, at most 1000; explicitly state that they are partial. Open /dane to review country, VAT status and other inputs before any estimate.',
   }
