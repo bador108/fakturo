@@ -9,7 +9,7 @@ export const vzorFaktury: Post = {
     'Vzory faktur zdarma v PDF, Wordu a Excelu: faktura neplátce DPH, plátce DPH a zálohová faktura. Jak vzor vyplnit, nebo fakturu vystavit online bez registrace.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-10-19',
+  updated: '2026-10-20',
   related: ['faktura-excel-word', 'nalezitosti-faktury', 'jak-vystavit-fakturu'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
@@ -103,7 +103,7 @@ export const vzorFaktury: Post = {
     {
       t: 'tip',
       title: 'Faktury bez šablon',
-      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost, posílá upomínky a páruje platby. Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů.',
+      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a páruje platby. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů.',
     },
   ],
 }

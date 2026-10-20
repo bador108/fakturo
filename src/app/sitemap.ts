@@ -6,15 +6,19 @@ import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
 
-type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; locales: readonly Locale[] }
+type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; locales: readonly Locale[]; lastModified?: Partial<Record<Locale, string>> }
+
+// Skutečná změna obsahu, odkazů nebo strukturovaných dat v nasazení z 19. 10.
+// Při další úpravě aktualizuj jen dotčenou stránku a jazyk, nikdy datum buildu.
+const SEO_RELEASE_MODIFIED = { cs: '2026-10-19', en: '2026-10-19' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
-  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES })),
-  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES },
-  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
-  { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
-  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES },
+  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES, lastModified: SEO_RELEASE_MODIFIED })),
+  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
+  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
+  { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
+  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
   { path: '/pravidelne-fakturace', priority: 0.6, changeFrequency: 'monthly', locales: LOCALES },
   { path: '/o-nas', priority: 0.4, changeFrequency: 'monthly', locales: LOCALES },
   { path: '/kontakt', priority: 0.4, changeFrequency: 'yearly', locales: LOCALES },
@@ -24,11 +28,12 @@ const ROUTES: Route[] = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Každá jazyková verze je vlastní položka s odkazy na ostatní (hreflang), jak to chce Google.
-  // Datum změny jen u článků — „změněno dnes“ u každé stránky při každém nasazení by Google přestal brát vážně.
-  const pages = ROUTES.flatMap(({ path, priority, changeFrequency, locales }) => {
+  // Datum změny je jen tam, kde ho známe; nasazení samo o sobě obsah nemění.
+  const pages = ROUTES.flatMap(({ path, priority, changeFrequency, locales, lastModified: modified }) => {
     const languages = Object.fromEntries(locales.map(l => [l, `${BASE_URL}${localizedPath(l, path)}`]))
     return locales.map(locale => ({
       url: `${BASE_URL}${localizedPath(locale, path)}`,
+      lastModified: modified?.[locale],
       changeFrequency,
       priority: locale === 'cs' ? priority : Math.round(priority * 0.8 * 10) / 10,
       alternates: { languages },
