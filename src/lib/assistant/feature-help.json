@@ -1,0 +1,2291 @@
+{
+  "cs": [
+    {
+      "id": "capabilities",
+      "title": "S čím ti Faktík pomůže",
+      "questions": [
+        "Co umíš?",
+        "S čím mi pomůžeš?",
+        "Co všechno umí Faktík?",
+        "Jaké úkoly zvládne Faktík?"
+      ],
+      "answer": "Připravím návrh faktury a načtu tvoje vlastní faktury, klienty, souhrny výdajů nebo podklady k orientačnímu odhadu daní. Po kontrole a potvrzení můžu uložit koncept, spravovat klienty a výdaje, evidovat platbu, poslat vystavenou fakturu nebo ovládat existující opakování, šablony a upomínky podle tarifu. Orientační daně porovnáš v sekci Daně; nové opakování, nahrání účtenky, vystavení dokladu a import či export dokončíš v příslušném formuláři.",
+      "route": "/funkce",
+      "examples": [
+        "Připrav koncept faktury pro uloženého klienta za konzultaci.",
+        "Kolik mám výdajů tento měsíc?",
+        "Připrav mi podklady k daním."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Zadání výdaje",
+      "questions": [
+        "Jak zadám nový výdaj?",
+        "Umí Fakturo evidovat výdaje?",
+        "Jak vytvořím výdaj přes Faktíka?",
+        "výdaje"
+      ],
+      "answer": "Výdaje jsou v tarifu Start a Pro. Ve Výdajích zadáš dodavatele, částku, měnu, datum a kategorii. V chatu mi můžeš stejné údaje napsat; chybějící doplníme a výdaj uložím až po kontrole karty Potvrdit změnu. Fotku účtenky přidáš ve formuláři výdaje.",
+      "route": "/expenses",
+      "examples": [
+        "Přidej výdaj: Papírnictví, kancelářské potřeby, 480 CZK, 20. října 2026."
+      ]
+    },
+    {
+      "id": "expense-edit-delete",
+      "title": "Úprava a smazání výdaje",
+      "questions": [
+        "Jak opravím uložený výdaj?",
+        "Jak smažu výdaj?"
+      ],
+      "answer": "Ve Startu a Pro můžeš výdaj opravit nebo smazat ve Výdajích. Faktík to zvládne i v chatu po výběru konkrétního vlastního záznamu a potvrzení změny. Když se shoduje více výdajů, nejdřív upřesníme, který myslíš.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-attach",
+      "title": "Příloha k výdaji",
+      "questions": [
+        "Jak přiložím účtenku?",
+        "Můžu k výdaji nahrát PDF?"
+      ],
+      "answer": "Ve formuláři výdaje nahraješ JPEG, PNG, WebP, HEIC, HEIF nebo PDF do 8 MB. Příloha patří k tvému výdaji a otevřeš ji z jeho přehledu. Samotné nahrání PDF není totéž jako automatické přečtení údajů; k chatovému příkazu soubor nepřipojuji.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Přečtení údajů z účtenky",
+      "questions": [
+        "Jak funguje čtení účtenek?",
+        "Umí Fakturo OCR účtenek?",
+        "Jak přečtu složitý doklad?",
+        "Jak přečtu účtenku z fotky?",
+        "účtenky",
+        "OCR"
+      ],
+      "answer": "Ve Startu a Pro otevři Výdaje a nahraj fotku účtenky v JPEG, PNG nebo WebP. Čtení dokladu navrhne údaje; u složitějšího snímku zvol podrobné čtení. Dodavatele, datum, měnu a částku před uložením zkontroluj. Nahrání a čtení účtenky dokončíš ve formuláři výdaje.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Účtenky e-mailem",
+      "questions": [
+        "Můžu posílat účtenky e-mailem?",
+        "Kde najdu adresu pro účtenky?"
+      ],
+      "answer": "Ve Výdajích ve Startu a Pro najdeš svoji adresu pro příjem účtenek. Přijatý doklad se při dostupném e-mailovém příjmu zpracuje jako výdaj ke kontrole; částku, datum a dodavatele ověř. Adresu můžeš obnovit ve Výdajích, stará potom přestane fungovat. Faktík ji v chatu nemění ani nekontroluje doručení konkrétního e-mailu.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-review",
+      "title": "Kontrola načteného dokladu",
+      "questions": [
+        "Proč je výdaj označený ke kontrole?",
+        "Co když OCR přečte špatnou částku?"
+      ],
+      "answer": "Automaticky načtený doklad může potřebovat opravu. Otevři ho ve Výdajích, porovnej údaje s přílohou, oprav nesprávná pole a potvrď kontrolu. Chybějící hodnoty neber jako ověřené a správnost daňového zacházení neposuzuj jen podle OCR.",
+      "route": "/expenses"
+    },
+    {
+      "id": "expense-vat",
+      "title": "DPH u výdaje",
+      "questions": [
+        "Jak zadám DPH u výdaje?",
+        "Znamená zaškrtnutí DPH automatický odpočet?"
+      ],
+      "answer": "Ve formuláři výdaje je příznak pro uplatnění DPH. Nastav ho podle skutečného dokladu a své situace; samotný příznak nevytváří nárok na odpočet ani nepodává přiznání. Když si nejsi jistý, nech si konkrétní doklad ověřit účetní.",
+      "route": "/expenses"
+    },
+    {
+      "id": "expense-currencies",
+      "title": "Měny a součty výdajů",
+      "questions": [
+        "Umí výdaje cizí měny?",
+        "Jak se zobrazují součty výdajů?"
+      ],
+      "answer": "U výdaje ve Startu a Pro vybereš měnu. Přehled Výdajů ukazuje součty samostatně podle měn. Přehled podnikání pracuje i s převody do domácí měny, zatímco daňová kalkulačka vynechává jiné měny; tyto různé přehledy proto nemusí mít stejný součet.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Orientační daně a odvody",
+      "questions": [
+        "Kde najdu odhad daní?",
+        "Umí Fakturo spočítat daně a odvody?",
+        "Jak si odhadnu rezervu na daně?",
+        "Jak funguje odhad daní?",
+        "daně",
+        "odhad daní"
+      ],
+      "answer": "Ve Startu a Pro otevři Daně. Pro české nastavení kalkulačka orientačně porovnává daň z příjmů, sociální a zdravotní pojištění při zadaných příjmech a výdajích a ukáže měsíční rezervu. Výpočet není přiznání ani závazné posouzení a zohledňuje jen podporované vstupy. Chat daňové přiznání nepodává.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Skutečné výdaje, paušál a paušální daň",
+      "questions": [
+        "Jak porovnám skutečné výdaje a paušál?",
+        "Jaký je rozdíl mezi výdajovým paušálem a paušální daní?",
+        "Umí kalkulačka porovnat paušální daň?",
+        "paušál"
+      ],
+      "answer": "V české daňové kalkulačce porovnáš skutečné výdaje, výdajový paušál a dostupnost paušální daně. Výdajový paušál mění výši uplatněných výdajů; paušální daň je samostatný režim. Zvol výdajový paušál podle skutečné činnosti a správně uveď plátcovství a vhodnost režimu ověř s účetní; zvýrazněná levnější varianta není ověření všech zákonných podmínek.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-inputs",
+      "title": "Z čeho vychází daňová kalkulačka",
+      "questions": [
+        "Odkud kalkulačka bere příjmy a výdaje?",
+        "Počítá daňová kalkulačka i nezaplacené faktury?"
+      ],
+      "answer": "Daňová stránka načítá zaplacené faktury a opravné doklady podle data vystavení a uložené výdaje podle data výdaje v domácí měně pro aktuální rok. Nezaplacené částky ukazuje zvlášť; nepočítá je jako zaplacený příjem. Hodnoty můžeš v kalkulačce upravit. Evidence nezachycuje automaticky všechny pohyby na účtu ani všechny daňové příjmy.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-projection",
+      "title": "Skutečnost a roční odhad",
+      "questions": [
+        "Jak funguje roční odhad daní?",
+        "Můžu v daňové kalkulačce změnit příjmy ručně?"
+      ],
+      "answer": "V Daních přepneš mezi skutečnými dosavadními údaji a jejich přepočtem na celý rok. Příjmy a výdaje můžeš ručně upravit pro vlastní scénář. Roční projekce rozpočítává dosavadní průběh roku; nezná budoucí zakázky a u sezónního podnikání může být nepřesná.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-foreign",
+      "title": "Země a měna daňového odhadu",
+      "questions": [
+        "Řídí se daně jazykem aplikace?",
+        "Proč daňový odhad nezahrnuje cizí měny?"
+      ],
+      "answer": "Daňový model se vybírá podle země účtu v Nastavení, ne podle jazyka chatu. Český model počítá s CZK, další podporované země mají vlastní orientační model. Záznamy v jiné než domácí měně daňová stránka vynechává a upozorní na ně; nepovažuj výsledek za kompletní přeshraniční daňový výpočet.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-vat-calc",
+      "title": "Samostatná kalkulačka DPH",
+      "questions": [
+        "Kde připočítám nebo odečtu DPH?",
+        "Je kalkulačka DPH totéž co odhad daní?"
+      ],
+      "answer": "Veřejná Kalkulačka DPH přepočítá základ a cenu s DPH pro zvolenou sazbu. Nejde o přiznání k DPH ani o odhad daně z příjmů a odvodů; ten najdeš po přihlášení v Daních ve Startu a Pro. Správnou sazbu volíš podle své situace.",
+      "route": "/kalkulacka-dph"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finance a cashflow",
+      "questions": [
+        "Kde najdu finance a cashflow?",
+        "Co ukazuje finanční přehled?",
+        "finance",
+        "cashflow"
+      ],
+      "answer": "Finance najdeš v Přehledu. Základní přehled faktur je i zdarma; Start a Pro přidávají grafy příjmů a výdajů, kategorie výdajů a další finanční souhrny. Částky vycházejí z dokladů a jejich stavů, nejsou živým zůstatkem bankovního účtu. Původní odkaz Finance přesměruje na Přehled.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "finance-summary",
+      "title": "Fakturační souhrny v chatu",
+      "questions": [
+        "Umí Faktík načíst fakturační souhrn?",
+        "Jaké období podporují souhrny faktur?"
+      ],
+      "answer": "Po přihlášení si můžeš nechat načíst vlastní fakturační souhrn za aktuální měsíc, minulý měsíc, rok nebo celé období. Vystavené, zaplacené a nezaplacené částky zůstávají oddělené podle měn; koncepty, storna, nabídky a DDPP do tohoto souhrnu nevstupují. Jde o částky dokladů, ne daňový zisk. U omezeného výpisu tě musí Faktík upozornit na neúplnost.",
+      "route": "/dashboard",
+      "examples": [
+        "Ukaž fakturační souhrn za minulý měsíc po jednotlivých měnách."
+      ]
+    },
+    {
+      "id": "finance-currency",
+      "title": "Měny ve finančních přehledech",
+      "questions": [
+        "Proč se liší součet v chatu a v Přehledu?",
+        "Sčítá Faktík různé měny dohromady?"
+      ],
+      "answer": "Chatový fakturační souhrn nechává měny oddělené. Přehled může převádět částky do domácí měny; daňová stránka zase pracuje jen s domácí měnou a vlastním výběrem dokladů. Při porovnání drž stejné období, datum, měnu a typy dokladů. Součet vystavených faktur není sám o sobě příjem ani bankovní zůstatek.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "overdue",
+      "title": "Nezaplacené faktury a splatnost",
+      "questions": [
+        "Jak najdu faktury po splatnosti?",
+        "Umí Faktík vypsat nezaplacené faktury?"
+      ],
+      "answer": "V seznamu Faktur použij filtr nezaplacených nebo po splatnosti. Po přihlášení je může načíst i Faktík; datum splatnosti porovnává s aktuálním dnem. Z výpisu nepoznám, zda už platba přišla do banky, pokud ji ještě nemáš zaevidovanou.",
+      "route": "/invoices",
+      "examples": [
+        "Ukaž moje faktury po splatnosti."
+      ]
+    },
+    {
+      "id": "clients-ares",
+      "title": "Klienti a ARES",
+      "questions": [
+        "Jak doplním klienta z ARESu?",
+        "Umí Faktík najít českou firmu podle IČO?"
+      ],
+      "answer": "Českou firmu dohledáš podle IČO v ARESu při zadávání klienta nebo faktury; nejde o mezinárodní registr. Faktík může veřejné údaje dohledat a při fakturaci nejdřív ověřuje uloženého klienta v tvém účtu. Kontaktní údaje před uložením zkontroluj; samotné hledání ještě nevytvoří klienta ani fakturu.",
+      "route": "/clients"
+    },
+    {
+      "id": "clients-manage",
+      "title": "Správa klientů přes Faktíka",
+      "questions": [
+        "Umí Faktík přidat nebo opravit klienta?",
+        "Jak zobrazím další klienty v chatu?",
+        "klienti"
+      ],
+      "answer": "Po přihlášení můžu načíst tvé klienty a další stránku seznamu. Přidání, úpravu nebo smazání konkrétního klienta provedu až po kontrole a potvrzení změny. Při stejném názvu více klientů potřebuju upřesnění. Úprava klienta není automatické přepsání dříve vystavených dokladů.",
+      "route": "/clients",
+      "examples": [
+        "Ukaž klienty.",
+        "Další klienti.",
+        "Uprav e-mail uloženého klienta; nejdřív mi ukaž vybraný záznam."
+      ]
+    },
+    {
+      "id": "clients-limit",
+      "title": "Limit klientů zdarma",
+      "questions": [
+        "Kolik klientů můžu mít zdarma?",
+        "Omezuje Free počet faktur?"
+      ],
+      "answer": "Free má neomezené faktury až pro 5 klientů. Start a Pro limit klientů rozšiřují na neomezený. Konkrétní přidání či vystavení se kontroluje na serveru; přejmenování klienta ani chat tarifní omezení neobchází.",
+      "route": "/cenik"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Párování bankovního výpisu",
+      "questions": [
+        "Jak funguje párování plateb?",
+        "Je Fakturo přímo propojené s bankou?",
+        "Musím nahrát bankovní výpis ručně?"
+      ],
+      "answer": "V Nastavení v Párování plateb nahraješ bankovní soubor, zkontroluješ navržené shody a potvrdíš označení faktur jako zaplacených. Párování je i ve Free. Jde o ruční import výpisu, ne přímou bankovní synchronizaci; Faktík soubor v chatu nenahraje ani neprovede bankovní převod.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "bank-formats",
+      "title": "Formáty bankovních výpisů",
+      "questions": [
+        "Jaký bankovní výpis mám nahrát?",
+        "Podporuje párování CSV nebo ABO?"
+      ],
+      "answer": "Formulář pro párování podporuje CSV a výpisy ABO/GPC, včetně příslušných TXT souborů. Stáhni soubor z banky a nahraj ho v Nastavení; obecné PDF výpisu není náhrada těchto datových formátů. Rozpoznání závisí na konkrétní podobě souboru, proto si navržené shody vždy projdi.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "bank-unmatched",
+      "title": "Když se platba nespáruje",
+      "questions": [
+        "Co když bankovní import nenajde shodu?",
+        "Proč se faktura nespárovala s platbou?"
+      ],
+      "answer": "Porovnej číslo či variabilní symbol, částku a měnu platby s vystavenou nezaplacenou fakturou. Nepárovanou platbu nepotvrzuj jako jinou fakturu. Pokud víš, že konkrétní faktura je zaplacená, označíš ji ručně v aplikaci nebo po potvrzení přes Faktíka; tím jen eviduješ již přijatou platbu.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Založení pravidelné fakturace",
+      "questions": [
+        "Jak vytvořím pravidelnou fakturu?",
+        "Umí Faktík založit nové opakování?",
+        "pravidelné faktury"
+      ],
+      "answer": "Novou pravidelnou fakturaci založíš v sekci Pravidelné v tarifu Pro. Ve formuláři vybereš klienta, položky, interval a další údaje a zkontroluješ nastavení. Faktík tě tam navede, ale nové opakování v chatu nezakládá; umí ovládat už existující záznam.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Ovládání existujícího opakování",
+      "questions": [
+        "Můžu přes Faktíka pozastavit pravidelnou fakturu?",
+        "Umí Faktík obnovit opakování?"
+      ],
+      "answer": "V Pro můžu načíst existující pravidelné fakturace a navrhnout pozastavení, obnovení nebo smazání vybraného záznamu. Změna proběhne až po potvrzení karty. Tím se nezakládá nové opakování ani se nemažou dříve vystavené faktury.",
+      "route": "/recurring",
+      "examples": [
+        "Pozastav pravidelnou fakturaci vybraného klienta a ukaž mi změnu k potvrzení."
+      ]
+    },
+    {
+      "id": "reminders",
+      "title": "Nastavení automatických upomínek",
+      "questions": [
+        "Jak zapnu automatické upomínky?",
+        "Umí Faktík změnit tón upomínek?",
+        "upomínky"
+      ],
+      "answer": "Automatické upomínky jsou v Pro. V Nastavení vybereš termíny vůči splatnosti a přátelský, věcný nebo formální tón; stejné nastavení může Faktík připravit k potvrzení v chatu. Prázdný seznam termínů je vypne. Změna nastavení není potvrzení, že už byl konkrétní e-mail odeslaný.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "reminders-send",
+      "title": "Upomínka versus odeslání faktury",
+      "questions": [
+        "Pošle Faktík automaticky upomínku hned?",
+        "Je odeslání faktury totéž jako upomínka?"
+      ],
+      "answer": "Nastavení upomínek v Pro řídí následné automatické zpracování podle termínů. Chat nemá samostatný příkaz pro okamžité odeslání konkrétní upomínky. Po tvém potvrzení ale může odeslat existující vystavenou fakturu na uložený nebo výslovně zadaný e-mail. Adresáta i účel odeslání nejdřív zkontroluj.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Exporty pro účetní programy",
+      "questions": [
+        "Jak vyexportuji faktury pro účetní program?",
+        "Umí Fakturo export do Pohody nebo ISDOC?",
+        "účetní export"
+      ],
+      "answer": "Ve Startu a Pro v Nastavení v Exportu zvolíš rok a nabízený formát. Česká země účtu má Pohodu, ISDOC a UBL; další země mají UBL, Xero a QuickBooks. Formáty se liší rozsahem dokladů, proto před předáním ověř výsledek s účetní. Faktík tě navede do formuláře, export sám v chatu nespouští.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-csv",
+      "title": "CSV vlastních dat",
+      "questions": [
+        "Můžu stáhnout faktury nebo klienty do CSV?",
+        "Je CSV export placený?"
+      ],
+      "answer": "CSV faktur a klientů stáhneš v Nastavení ve všech tarifech. CSV výdajů vyžaduje Start nebo Pro stejně jako jejich evidence. CSV pro vlastní data se liší od účetních formátů, které jsou od Startu; stažení provedeš přímo tlačítkem v aplikaci.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "accountant-link",
+      "title": "Odkaz pro účetní",
+      "questions": [
+        "Jak zpřístupním podklady účetní?",
+        "Můžu zrušit odkaz pro účetní?"
+      ],
+      "answer": "Ve Startu a Pro vytvoříš v Nastavení v Exportu odkaz pro účetní. Slouží k přístupu k podkladům a exportům, nikoli k úpravám účtu. Odkaz sdílej jen se svou účetní; v aplikaci ho můžeš obnovit nebo zrušit. Faktík odkaz sám nevytváří ani neposílá třetí osobě.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Převod faktur a klientů",
+      "questions": [
+        "Jak převedu data z jiné fakturační aplikace?",
+        "Jaké soubory podporuje import?"
+      ],
+      "answer": "V Importu načteš ISDOC, ISDOCX, XML s obsahem ISDOC, CSV nebo ZIP s podporovanými soubory. Projdi náhled, u CSV přiřaď sloupce a potvrď import; aplikace vykáže importované, duplicitní a neplatné záznamy. Platí omezení tarifu pro klienty a měny. Nejde o bankovní výpis ani automatickou synchronizaci s původní aplikací.",
+      "route": "/import"
+    },
+    {
+      "id": "import-excel",
+      "title": "Excel a neznámý formát",
+      "questions": [
+        "Můžu importovat Excel XLSX?",
+        "Co když se soubor nepodaří načíst?"
+      ],
+      "answer": "Přímé načtení XLS nebo XLSX import nenabízí. V původní aplikaci nebo tabulce vyexportuj CSV a v Importu zkontroluj přiřazení sloupců. Pro neobvyklé podklady je na stránce formulář žádosti o pomoc s převodem; odeslání žádosti není potvrzený hotový import.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Údaje a profily dodavatele",
+      "questions": [
+        "Kde změním údaje dodavatele?",
+        "Můžu mít více profilů dodavatele?"
+      ],
+      "answer": "Údaje své firmy a výchozí profil spravuješ v Nastavení v Dodavateli. Více profilů je v Pro. Faktík při uložení konceptu používá ověřený výchozí nebo jediný profil; neurčuje za tebe bankovní účet ani nového dodavatele. Změny profilu provedeš v příslušném formuláři.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "profile-branding",
+      "title": "Barva a logo faktury",
+      "questions": [
+        "Jak přidám logo na fakturu?",
+        "Ve kterém tarifu změním barvu faktury?"
+      ],
+      "answer": "Vlastní barva faktury je od Startu, logo a více dodavatelských profilů jsou v Pro. Vzhled a údaje upravíš u dodavatele v Nastavení. Faktík ti ukáže cestu, ale obrázek loga ani profil v chatu neupravuje.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "templates",
+      "title": "Šablony položek",
+      "questions": [
+        "Jak fungují šablony položek?",
+        "Umí Faktík uložit šablonu položky?",
+        "šablony položek"
+      ],
+      "answer": "V Pro si v Nastavení uložíš opakovaně používaný název, popis, jednotku a cenu položky. Faktík může po potvrzení šablonu vytvořit nebo smazat; změnu existující šablony dokončíš ve formuláři. Šablona položky není automaticky pravidelná faktura.",
+      "route": "/settings#sablony"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Návrh a koncept faktury",
+      "questions": [
+        "Jak připravím fakturu s Faktíkem?",
+        "Umí Faktík uložit koncept faktury?"
+      ],
+      "answer": "Řekni mi klienta, položky, množství, ceny, měnu a údaje o DPH. Po přihlášení s ověřeným dodavatelem můžu nabídnout uložení konceptu po potvrzení; nejasné DPH nejdřív doplníme. Vystavení a konečnou kontrolu dokončíš v editoru. Bez účtu můžeš návrh převzít do veřejného generátoru; do účtu se tím nic neuloží.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "invoice-edit",
+      "title": "Úprava konceptu a vystavení",
+      "questions": [
+        "Může Faktík upravit koncept faktury?",
+        "Vystaví Faktík fakturu rovnou v chatu?"
+      ],
+      "answer": "Vlastní koncept může Faktík načíst a navrhnout jeho úpravu k potvrzení. Nejde o vystavení: doklad zkontroluješ a vystavíš v editoru. Vystavené faktury jsou uzamčené proti běžnému přepsání; opravu řeš z původního dokladu, ne skrytou změnou částek v chatu.",
+      "route": "/invoices"
+    },
+    {
+      "id": "invoice-paid",
+      "title": "Evidence přijaté platby",
+      "questions": [
+        "Umí Faktík označit fakturu jako zaplacenou?",
+        "Pošle označení zaplaceno peníze z banky?"
+      ],
+      "answer": "U konkrétní vystavené faktury může Faktík po potvrzení zaznamenat zaplacení nebo vrátit stav na nezaplaceno. Tím pouze upravíš evidenci již přijaté platby; bankovní převod ani kontrolu živého zůstatku to neprovádí. Koncept nejdřív potřebuje vystavit.",
+      "route": "/invoices"
+    },
+    {
+      "id": "invoice-copy-delete",
+      "title": "Kopie a smazání konceptu",
+      "questions": [
+        "Jak vytvořím kopii faktury?",
+        "Můžu přes Faktíka smazat fakturu?"
+      ],
+      "answer": "Faktík může po potvrzení vytvořit z vybrané faktury nový koncept. Smazat může koncept nebo nabídku, ne vystavenou fakturu. Původní doklad kopírování nezmění; údaje nového konceptu před vystavením zkontroluj.",
+      "route": "/invoices"
+    },
+    {
+      "id": "invoice-email",
+      "title": "Odeslání faktury e-mailem",
+      "questions": [
+        "Umí Faktík poslat fakturu klientovi?",
+        "Jaký e-mail použije odeslání faktury?"
+      ],
+      "answer": "Faktík může po potvrzení odeslat existující vystavenou, nestornovanou fakturu. Adresát musí být uložený na dokladu nebo ho výslovně uvedeš; e-mail nehádám podle názvu firmy. Před potvrzením zkontroluj vybraný doklad a příjemce. Při chybě odeslání nesmí chat tvrdit, že bylo doručeno.",
+      "route": "/invoices"
+    },
+    {
+      "id": "invoice-correction",
+      "title": "Oprava vystaveného dokladu",
+      "questions": [
+        "Jak opravím už vystavenou fakturu?",
+        "Může Faktík stornovat vystavenou fakturu?"
+      ],
+      "answer": "Opravný doklad, storno nebo DDPP vytvoříš z původního dokladu v aplikaci, aby zůstala návaznost. Faktík vysvětlí postup a navede tě na fakturu; tyto právně významné kroky v chatu neprovádí. Správný typ opravy a daňové dopady ověř podle konkrétní situace s účetní.",
+      "route": "/invoices"
+    },
+    {
+      "id": "quotes",
+      "title": "Cenové nabídky",
+      "questions": [
+        "Jak vytvořím cenovou nabídku?",
+        "Umí Faktík vytvořit nabídku?"
+      ],
+      "answer": "Cenové nabídky jsou ve Startu a Pro. V editoru nového dokladu zvolíš nabídku, zadáš klienta a položky a zkontroluješ výstup; existující nabídku lze následně převést na koncept faktury. Faktík tě navede do editoru, ale v chatu nový návrh neuloží jako nabídku.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Tarify a oprávnění",
+      "questions": [
+        "Který tarif potřebuji na výdaje a daně?",
+        "Co je ve Startu a co v Pro?",
+        "Kolik stojí Start a Pro?"
+      ],
+      "answer": "Free má neomezené faktury až pro 5 klientů a párování bankovního výpisu. Start za {startMonthly} Kč měsíčně přidává mimo jiné neomezené klienty, výdaje, nabídky, finance, odhad daní a účetní exporty. Pro za {proMonthly} Kč měsíčně zahrnuje Start a přidává pravidelné faktury, automatické upomínky, šablony, logo a více profilů. Při roční platbě předem vychází Start na {startAnnual} a Pro na {proAnnual} Kč za měsíc. Změnu tarifu dokončíš v předplatném, nikoli příkazem v chatu.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Faktura bez registrace",
+      "questions": [
+        "Můžu začít bez registrace?",
+        "Jak vytvořím fakturu bez účtu?"
+      ],
+      "answer": "Bez registrace otevři veřejný generátor, vyplň dodavatele, odběratele a položky a stáhni PDF. QR platba vyžaduje vyplněný IBAN. Generátor sám neukládá doklad do účtu ani ho neposílá klientovi; pro uloženou evidenci použij účet.",
+      "route": "/generator"
+    }
+  ],
+  "en": [
+    {
+      "id": "capabilities",
+      "title": "What Faktík can help you do",
+      "questions": [
+        "What can you do?",
+        "What can you help me with?",
+        "What tasks can Faktík handle?"
+      ],
+      "answer": "I can prepare invoice drafts and read your own invoices, clients, expense summaries and inputs for tax estimates. After you review and confirm, I can save a draft, manage clients and expenses, record payments, email issued invoices, and manage existing recurring invoices, templates and reminders within your plan. Use Taxes for estimates; issuing invoices, new recurring schedules, receipt uploads and imports or exports use the app forms.",
+      "route": "/funkce",
+      "examples": [
+        "Prepare an invoice draft for a saved client.",
+        "How much are my expenses this month?",
+        "Prepare my tax inputs."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Recording an expense",
+      "questions": [
+        "How do I add an expense?",
+        "Can I record expenses through Faktík?"
+      ],
+      "answer": "Expenses require Start or Pro. Enter the supplier, amount, currency, date and category on the Expenses page, or tell me the details in chat. I save the expense only after you review and confirm the change. Attach any receipt in the expense form.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Reading a receipt photo",
+      "questions": [
+        "How do I read a receipt from a photo?",
+        "How does receipt OCR work?"
+      ],
+      "answer": "In Start or Pro, upload a JPEG, PNG or WebP image on the Expenses page and choose receipt reading. Detailed reading is available for complex images. Check the supplier, date, currency and amount before saving. This runs in the expense form; attaching a PDF does not provide direct PDF OCR in chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Receipts by email",
+      "questions": [
+        "Can I email receipts to Fakturo?",
+        "Where is my receipt email address?"
+      ],
+      "answer": "Start and Pro show your personal receipt address on the Expenses page. When email receiving is available, incoming documents create expenses for review. Check the extracted details. You can renew the address there; the old one stops working. I cannot verify delivery of a particular email from chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Tax and contribution estimates",
+      "questions": [
+        "How does the tax estimate work?",
+        "Where can I estimate taxes and contributions?"
+      ],
+      "answer": "Open Taxes in Start or Pro. The available model uses your account country, rather than the chat language, and provides an indicative calculation from supported income and expense inputs. Review the assumptions and any excluded currencies. It does not file a tax return or determine your final legal liability.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Comparing expense and tax options",
+      "questions": [
+        "Can I compare actual expenses and an expense allowance?",
+        "Can Fakturo compare Czech flat-rate tax options?"
+      ],
+      "answer": "For Czech account settings, Taxes compares actual expenses, a percentage expense allowance and the available flat-rate tax option, including indicative contributions. Other supported countries use their available model. Adjust the inputs and check eligibility with your accountant; a cheaper displayed option does not verify every legal condition.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finances and cashflow",
+      "questions": [
+        "Where can I find cashflow?",
+        "What does the financial overview show?"
+      ],
+      "answer": "Open the Dashboard for finances. Free includes a basic invoice overview; Start and Pro add income and expense charts and further financial summaries. These come from recorded documents and their statuses, not a live bank balance. Invoice summaries in chat keep currencies separate.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Clients and company lookup",
+      "questions": [
+        "How do I look up a Czech company?",
+        "Can Faktík find a client through ARES?"
+      ],
+      "answer": "ARES looks up Czech businesses by their Czech company registration number. It is not an international register. For an invoice, I first check clients saved in your account. Review company and contact details; looking them up does not save a client. Creating, editing or deleting a client requires your confirmation.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Matching bank payments",
+      "questions": [
+        "Does Fakturo connect directly to my bank?",
+        "How does bank statement matching work?"
+      ],
+      "answer": "In Settings, upload a CSV, TXT, ABO or GPC statement, review proposed matches and confirm which invoices to mark paid. Matching is included in Free. This is manual statement import, not direct bank synchronization. I cannot upload the bank file in chat or transfer money.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Creating recurring invoices",
+      "questions": [
+        "How do I create a recurring invoice?",
+        "Can Faktík create a recurring schedule?"
+      ],
+      "answer": "New recurring schedules require Pro and the Recurring form. Choose the client, items, interval and other settings there. I can guide you to the page, but I cannot create a new recurring schedule in chat. Existing schedules have separate confirmed chat controls.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Controlling an existing schedule",
+      "questions": [
+        "Can Faktík pause recurring invoices?",
+        "Can I resume an existing recurring schedule in chat?"
+      ],
+      "answer": "With Pro, I can read your existing recurring schedules and propose pausing, resuming or deleting a selected one. You must review and confirm the change first. This does not create a new schedule or remove invoices already issued.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Automatic payment reminders",
+      "questions": [
+        "How do I set up payment reminders?",
+        "Can Faktík change the reminder tone?"
+      ],
+      "answer": "Automatic reminders require Pro. Set timing relative to the due date and choose a friendly, neutral or formal tone in Settings, or ask me to prepare the change for confirmation. Removing all reminder dates turns them off. Changing the settings does not mean a particular reminder has already been sent.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Accounting exports",
+      "questions": [
+        "How do I export invoices for accounting?",
+        "Which accounting export formats are available?"
+      ],
+      "answer": "In Start or Pro, choose a year and format under Settings → Export. Czech account settings offer Pohoda, ISDOC and UBL; other countries offer UBL, Xero and QuickBooks. CSV invoices and clients are available in every plan; expense CSV requires a paid plan. Download through the app, not chat.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Importing invoices and clients",
+      "questions": [
+        "How do I move data from another invoicing app?",
+        "Which files can I import?"
+      ],
+      "answer": "Use Import for ISDOC, ISDOCX, XML containing ISDOC, CSV or ZIP files containing supported data. Review the preview, map CSV columns and confirm the import. Plan limits still apply. Convert XLS/XLSX to CSV first. This does not synchronize with your previous app or import a bank statement.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Supplier details and profiles",
+      "questions": [
+        "Where do I change my supplier details?",
+        "Can I have multiple supplier profiles?"
+      ],
+      "answer": "Manage supplier details and the default profile in Settings. Multiple profiles and a logo require Pro; an invoice colour requires Start or Pro. For a chat draft I use the verified default or only supplier profile. Edit profiles and bank details in the form; I do not change them in chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Preparing an invoice draft",
+      "questions": [
+        "Can Faktík save an invoice draft?",
+        "How do I prepare an invoice with Faktík?"
+      ],
+      "answer": "Tell me the client, items, quantities, prices, currency and VAT details. With a verified supplier profile, I can offer to save a draft after you confirm; unclear VAT needs clarification first. Review and issue it in the editor. Without an account, continue in the public generator instead.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Price quotes",
+      "questions": [
+        "How do I create a quote?",
+        "Can Faktík save a quote?"
+      ],
+      "answer": "Quotes require Start or Pro. Select the quote document type in the new document editor, enter the client and items, and review the result. An existing quote can become an invoice draft. I can guide you to the editor, but I cannot save a new quote through chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Plans and permissions",
+      "questions": [
+        "Which plan includes expenses and taxes?",
+        "How much do Start and Pro cost?"
+      ],
+      "answer": "Free has unlimited invoices for up to 5 clients and bank statement matching. Start is CZK {startMonthly} monthly and includes expenses, quotes, financial and tax estimates, and accounting exports. Pro is CZK {proMonthly} monthly and adds recurring invoices, reminders, templates, a logo and more profiles. Annual payment upfront equals CZK {startAnnual}/{proAnnual} per month.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Invoicing without an account",
+      "questions": [
+        "Can I start without signing up?",
+        "How do I create an invoice without an account?"
+      ],
+      "answer": "Open the public generator without signing up, enter the supplier, client and items, then download the PDF. A payment QR code requires a completed IBAN. The generator does not save the invoice in an account or email it to your client; use an account for saved records.",
+      "route": "/generator"
+    }
+  ],
+  "de": [
+    {
+      "id": "capabilities",
+      "title": "Wobei Faktík dir hilft",
+      "questions": [
+        "Was kannst du?",
+        "Wobei kannst du mir helfen?",
+        "Welche Aufgaben übernimmt Faktík?"
+      ],
+      "answer": "Ich bereite Rechnungsentwürfe vor und lese deine Rechnungen, Kunden, Ausgabenübersichten und Grundlagen für Steuerschätzungen aus. Nach deiner Prüfung und Bestätigung kann ich Entwürfe speichern, Kunden und Ausgaben verwalten, Zahlungen erfassen, ausgestellte Rechnungen versenden sowie bestehende Serien, Vorlagen und Erinnerungen je nach Tarif verwalten. Steuerschätzungen findest du unter Steuern; Rechnungen ausstellen, neue Serien anlegen, Belege hochladen und Daten importieren oder exportieren erledigst du im Formular.",
+      "route": "/funkce",
+      "examples": [
+        "Bereite einen Rechnungsentwurf für einen gespeicherten Kunden vor.",
+        "Wie hoch sind meine Ausgaben diesen Monat?",
+        "Bereite meine Steuergrundlagen vor."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Ausgabe erfassen",
+      "questions": [
+        "Wie erfasse ich eine Ausgabe?",
+        "Kann ich mit Faktík Ausgaben anlegen?"
+      ],
+      "answer": "Ausgaben gibt es mit Start und Pro. Gib Lieferant, Betrag, Währung, Datum und Kategorie unter Ausgaben ein oder nenne mir die Angaben im Chat. Ich speichere erst nach deiner Prüfung und Bestätigung. Einen Beleg hängst du im Ausgabenformular an.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Beleg aus einem Foto lesen",
+      "questions": [
+        "Wie lese ich einen Beleg aus einem Foto?",
+        "Wie funktioniert die Belegerkennung?"
+      ],
+      "answer": "Lade mit Start oder Pro unter Ausgaben ein JPEG-, PNG- oder WebP-Bild hoch und starte die Belegerkennung. Für komplexe Bilder gibt es eine ausführliche Erkennung. Prüfe Lieferant, Datum, Währung und Betrag vor dem Speichern. Das läuft im Formular; ein PDF-Anhang bedeutet keine direkte PDF-Erkennung im Chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Belege per E-Mail",
+      "questions": [
+        "Kann ich Belege per E-Mail senden?",
+        "Wo finde ich meine Belegadresse?"
+      ],
+      "answer": "Deine persönliche Belegadresse findest du mit Start oder Pro unter Ausgaben. Bei verfügbarem E-Mail-Empfang entstehen daraus Ausgaben zur Prüfung. Kontrolliere die Angaben. Du kannst die Adresse dort erneuern; die alte wird ungültig. Ob eine bestimmte E-Mail angekommen ist, kann ich im Chat nicht prüfen.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Steuern und Beiträge schätzen",
+      "questions": [
+        "Wie funktioniert die Steuerschätzung?",
+        "Wo kann ich Steuern und Beiträge schätzen?"
+      ],
+      "answer": "Öffne Steuern mit Start oder Pro. Das verfügbare Modell richtet sich nach dem Land deines Kontos, nicht nach der Chatsprache. Es berechnet aus unterstützten Einnahmen und Ausgaben einen Richtwert. Prüfe Annahmen und ausgelassene Währungen. Es reicht keine Steuererklärung ein und bestimmt keine verbindliche Steuerschuld.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Ausgabenmodelle vergleichen",
+      "questions": [
+        "Kann ich tatsächliche und pauschale Ausgaben vergleichen?",
+        "Kann ich tschechische Pauschalsteueroptionen vergleichen?"
+      ],
+      "answer": "Bei tschechischer Kontoeinstellung vergleicht die Steuerseite tatsächliche Ausgaben, eine prozentuale Ausgabenpauschale und die verfügbare Pauschalsteuer samt geschätzten Beiträgen. Andere unterstützte Länder nutzen ihr jeweiliges Modell. Passe die Eingaben an und kläre die Voraussetzungen mit deiner Steuerberatung; die günstigste Anzeige prüft nicht alle rechtlichen Bedingungen.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finanzen und Cashflow",
+      "questions": [
+        "Wo finde ich den Cashflow?",
+        "Was zeigt die Finanzübersicht?"
+      ],
+      "answer": "Die Finanzen findest du in der Übersicht. Free bietet eine einfache Rechnungsübersicht; Start und Pro ergänzen Diagramme für Einnahmen und Ausgaben und weitere Summen. Grundlage sind erfasste Belege und ihre Status, kein aktueller Bankkontostand. Rechnungssummen im Chat bleiben nach Währungen getrennt.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Kunden und ARES",
+      "questions": [
+        "Wie finde ich eine tschechische Firma?",
+        "Kann Faktík Firmen in ARES nachschlagen?"
+      ],
+      "answer": "ARES findet tschechische Unternehmen anhand ihrer tschechischen Unternehmensnummer. Es ist kein internationales Register. Für Rechnungen prüfe ich zuerst gespeicherte Kunden. Kontrolliere Firmen- und Kontaktdaten; eine Suche speichert noch keinen Kunden. Anlegen, Ändern und Löschen erfordern deine Bestätigung.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Bankzahlungen zuordnen",
+      "questions": [
+        "Verbindet sich Fakturo direkt mit meiner Bank?",
+        "Wie funktioniert der Kontoauszugsimport?"
+      ],
+      "answer": "Lade unter Einstellungen einen CSV-, TXT-, ABO- oder GPC-Auszug hoch, prüfe die Vorschläge und bestätige, welche Rechnungen als bezahlt markiert werden. Das geht auch mit Free. Es ist ein manueller Import ohne direkte Banksynchronisierung. Im Chat lade ich keine Bankdateien hoch und überweise kein Geld.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Neue Rechnungsserie",
+      "questions": [
+        "Wie erstelle ich eine wiederkehrende Rechnung?",
+        "Kann Faktík eine neue Rechnungsserie anlegen?"
+      ],
+      "answer": "Neue Serien legst du mit Pro im Formular für wiederkehrende Rechnungen an. Wähle Kunde, Positionen, Intervall und weitere Angaben. Ich zeige dir den Weg, lege aber keine neue Serie im Chat an. Bestehende Serien lassen sich nach Bestätigung im Chat steuern.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Bestehende Rechnungsserie steuern",
+      "questions": [
+        "Kann Faktík eine Rechnungsserie pausieren?",
+        "Kann ich eine bestehende Serie im Chat fortsetzen?"
+      ],
+      "answer": "Mit Pro kann ich deine bestehenden Serien anzeigen und das Pausieren, Fortsetzen oder Löschen einer ausgewählten Serie vorbereiten. Du prüfst und bestätigst die Änderung zuerst. Dabei entstehen keine neuen Serien und bereits ausgestellte Rechnungen bleiben erhalten.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Automatische Zahlungserinnerungen",
+      "questions": [
+        "Wie aktiviere ich Zahlungserinnerungen?",
+        "Kann Faktík den Erinnerungston ändern?"
+      ],
+      "answer": "Automatische Erinnerungen gibt es mit Pro. Lege in den Einstellungen Termine relativ zur Fälligkeit und einen freundlichen, sachlichen oder formellen Ton fest. Ich kann die Änderung zur Bestätigung vorbereiten. Ohne Termine sind Erinnerungen ausgeschaltet. Eine neue Einstellung bedeutet nicht, dass bereits eine bestimmte E-Mail versandt wurde.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Buchhaltungsexporte",
+      "questions": [
+        "Wie exportiere ich Rechnungen für die Buchhaltung?",
+        "Welche Exportformate gibt es?"
+      ],
+      "answer": "Wähle mit Start oder Pro unter Einstellungen → Export Jahr und Format. Für ein tschechisches Konto gibt es Pohoda, ISDOC und UBL, für andere Länder UBL, Xero und QuickBooks. Rechnungen und Kunden als CSV gibt es in jedem Tarif; Ausgaben-CSV nur bezahlt. Den Download startest du in der App.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Rechnungen und Kunden importieren",
+      "questions": [
+        "Wie übernehme ich Daten aus einer anderen App?",
+        "Welche Dateien kann ich importieren?"
+      ],
+      "answer": "Import unterstützt ISDOC, ISDOCX, XML mit ISDOC-Inhalt, CSV und ZIP mit unterstützten Dateien. Prüfe die Vorschau, ordne CSV-Spalten zu und bestätige den Import. Tarifgrenzen gelten weiter. Wandle XLS/XLSX zuerst in CSV um. Es gibt keine Synchronisierung mit der alten App; Bankauszüge haben ein eigenes Formular.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Eigene Firmendaten und Profile",
+      "questions": [
+        "Wo ändere ich meine Firmendaten?",
+        "Kann ich mehrere Ausstellerprofile haben?"
+      ],
+      "answer": "Firmendaten und Standardprofil verwaltest du in den Einstellungen. Mehrere Profile und ein Logo gibt es mit Pro, eine eigene Rechnungsfarbe ab Start. Für Chatentwürfe nutze ich das geprüfte Standardprofil oder dein einziges Profil. Profil- und Bankdaten änderst du im Formular, nicht im Chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Rechnungsentwurf vorbereiten",
+      "questions": [
+        "Kann Faktík einen Rechnungsentwurf speichern?",
+        "Wie bereite ich eine Rechnung mit Faktík vor?"
+      ],
+      "answer": "Nenne Kunde, Positionen, Mengen, Preise, Währung und Umsatzsteuerangaben. Mit geprüftem Ausstellerprofil kann ich nach deiner Bestätigung einen Entwurf speichern; unklare Steuerangaben klären wir zuerst. Prüfe und stelle die Rechnung im Editor aus. Ohne Konto kannst du im öffentlichen Generator fortfahren.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Angebote",
+      "questions": [
+        "Wie erstelle ich ein Angebot?",
+        "Kann Faktík ein Angebot speichern?"
+      ],
+      "answer": "Angebote gibt es mit Start und Pro. Wähle im Editor für neue Dokumente den Typ Angebot, trage Kunde und Positionen ein und prüfe das Ergebnis. Ein bestehendes Angebot lässt sich in einen Rechnungsentwurf umwandeln. Ich führe dich zum Editor, speichere aber kein neues Angebot im Chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Tarife und Berechtigungen",
+      "questions": [
+        "Welcher Tarif enthält Ausgaben und Steuern?",
+        "Was kosten Start und Pro?"
+      ],
+      "answer": "Free bietet unbegrenzte Rechnungen für bis zu 5 Kunden und die Zuordnung von Bankauszügen. Start kostet {startMonthly} CZK monatlich und umfasst Ausgaben, Angebote, Finanz- und Steuerschätzungen sowie Buchhaltungsexporte. Pro kostet {proMonthly} CZK und ergänzt Serien, Erinnerungen, Vorlagen, Logo und weitere Profile. Jährliche Vorauszahlung entspricht {startAnnual}/{proAnnual} CZK pro Monat.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Rechnung ohne Konto",
+      "questions": [
+        "Kann ich ohne Registrierung anfangen?",
+        "Wie erstelle ich eine Rechnung ohne Konto?"
+      ],
+      "answer": "Öffne den öffentlichen Generator ohne Registrierung, trage Aussteller, Kunde und Positionen ein und lade das PDF herunter. Ein Zahlungs-QR-Code benötigt eine ausgefüllte IBAN. Der Generator speichert nichts in deinem Konto und versendet keine E-Mail an den Kunden. Nutze für gespeicherte Belege ein Konto.",
+      "route": "/generator"
+    }
+  ],
+  "fr": [
+    {
+      "id": "capabilities",
+      "title": "Ce que Faktík peut faire pour toi",
+      "questions": [
+        "Que sais-tu faire ?",
+        "Comment peux-tu m’aider ?",
+        "Quelles tâches peut faire Faktík ?"
+      ],
+      "answer": "Je prépare des brouillons de facture et consulte tes factures, clients, récapitulatifs de dépenses et données pour les estimations fiscales. Après ta vérification et ta confirmation, je peux enregistrer un brouillon, gérer clients et dépenses, noter un paiement, envoyer une facture émise et gérer les récurrences existantes, modèles et rappels selon ton forfait. Utilise Impôts pour les estimations ; émission, nouvelle récurrence, ajout de reçu et import ou export passent par les formulaires.",
+      "route": "/funkce",
+      "examples": [
+        "Prépare un brouillon de facture pour un client enregistré.",
+        "Quel est le total de mes dépenses ce mois-ci ?",
+        "Prépare mes données fiscales."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Enregistrer une dépense",
+      "questions": [
+        "Comment ajouter une dépense ?",
+        "Puis-je enregistrer une dépense avec Faktík ?"
+      ],
+      "answer": "Les dépenses sont disponibles avec Start et Pro. Saisis fournisseur, montant, devise, date et catégorie dans Dépenses, ou donne-moi ces informations dans le chat. Je les enregistre après ta vérification et ta confirmation. Ajoute le reçu dans le formulaire de dépense.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Lire la photo d’un reçu",
+      "questions": [
+        "Comment lire un reçu depuis une photo ?",
+        "Comment fonctionne la lecture des reçus ?"
+      ],
+      "answer": "Avec Start ou Pro, ajoute une image JPEG, PNG ou WebP dans Dépenses puis lance la lecture. Une lecture détaillée existe pour les images complexes. Vérifie fournisseur, date, devise et montant avant de sauvegarder. Cela se fait dans le formulaire ; joindre un PDF ne permet pas sa lecture directe dans le chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Reçus par e-mail",
+      "questions": [
+        "Puis-je envoyer mes reçus par e-mail ?",
+        "Où trouver mon adresse pour les reçus ?"
+      ],
+      "answer": "Avec Start ou Pro, ton adresse personnelle apparaît dans Dépenses. Si la réception des e-mails est disponible, les documents reçus créent des dépenses à vérifier. Contrôle les informations. Tu peux renouveler cette adresse sur la page ; l’ancienne devient inactive. Je ne peux pas vérifier la livraison d’un e-mail dans le chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Estimer impôts et cotisations",
+      "questions": [
+        "Comment fonctionne l’estimation fiscale ?",
+        "Où estimer mes impôts et cotisations ?"
+      ],
+      "answer": "Ouvre Impôts avec Start ou Pro. Le modèle disponible dépend du pays de ton compte, pas de la langue du chat. Il fournit une estimation à partir des revenus et dépenses pris en charge. Vérifie les hypothèses et les devises exclues. Il ne dépose aucune déclaration et ne fixe pas tes obligations fiscales définitives.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Comparer les régimes de dépenses",
+      "questions": [
+        "Puis-je comparer frais réels et forfait de dépenses ?",
+        "Puis-je comparer les options fiscales tchèques ?"
+      ],
+      "answer": "Pour un compte configuré en Tchéquie, la page compare frais réels, forfait proportionnel de dépenses et impôt forfaitaire disponible, avec des cotisations estimées. Les autres pays pris en charge utilisent leur modèle. Ajuste les données et vérifie ton admissibilité avec ton comptable ; l’option la moins chère ne valide pas toutes les conditions légales.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finances et trésorerie",
+      "questions": [
+        "Où trouver la trésorerie ?",
+        "Que montre le tableau financier ?"
+      ],
+      "answer": "Les finances sont dans le Tableau de bord. Free donne un aperçu simple des factures ; Start et Pro ajoutent les graphiques de revenus et dépenses et d’autres récapitulatifs. Ils reposent sur les documents enregistrés et leur statut, pas sur ton solde bancaire en direct. Dans le chat, les devises restent séparées.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Clients et recherche d’entreprise",
+      "questions": [
+        "Comment trouver une entreprise tchèque ?",
+        "Faktík peut-il chercher dans ARES ?"
+      ],
+      "answer": "ARES recherche les entreprises tchèques par leur numéro d’identification tchèque. Ce n’est pas un registre international. Pour facturer, je vérifie d’abord les clients enregistrés dans ton compte. Vérifie les coordonnées ; une recherche ne crée pas de client. Toute création, modification ou suppression demande ta confirmation.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Rapprocher les paiements",
+      "questions": [
+        "Fakturo se connecte-t-il directement à ma banque ?",
+        "Comment rapprocher un relevé bancaire ?"
+      ],
+      "answer": "Dans Paramètres, importe un relevé CSV, TXT, ABO ou GPC, vérifie les propositions puis confirme les factures à marquer payées. Disponible aussi avec Free. C’est un import manuel, sans synchronisation bancaire directe. Je ne charge pas de fichier bancaire dans le chat et ne fais aucun virement.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Créer une facturation récurrente",
+      "questions": [
+        "Comment créer une facture récurrente ?",
+        "Faktík peut-il créer une nouvelle récurrence ?"
+      ],
+      "answer": "Avec Pro, crée une nouvelle récurrence dans le formulaire dédié. Choisis client, lignes, intervalle et autres paramètres. Je peux te guider vers cette page, mais je ne crée pas de nouvelle récurrence dans le chat. Les récurrences existantes ont des commandes distinctes avec confirmation.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Gérer une récurrence existante",
+      "questions": [
+        "Faktík peut-il suspendre une récurrence ?",
+        "Puis-je reprendre une récurrence dans le chat ?"
+      ],
+      "answer": "Avec Pro, je peux consulter tes récurrences existantes et préparer la suspension, la reprise ou la suppression de celle que tu choisis. Vérifie puis confirme la modification. Cela ne crée pas de nouvelle récurrence et ne supprime pas les factures déjà émises.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Rappels de paiement automatiques",
+      "questions": [
+        "Comment activer les rappels de paiement ?",
+        "Faktík peut-il changer le ton des rappels ?"
+      ],
+      "answer": "Les rappels automatiques nécessitent Pro. Dans Paramètres, choisis les délais par rapport à l’échéance et un ton amical, neutre ou formel. Je peux préparer la modification à confirmer. Une liste de délais vide les désactive. Modifier les réglages ne signifie pas qu’un e-mail précis a déjà été envoyé.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Exports comptables",
+      "questions": [
+        "Comment exporter pour la comptabilité ?",
+        "Quels formats comptables sont disponibles ?"
+      ],
+      "answer": "Avec Start ou Pro, choisis année et format dans Paramètres → Export. Pour un compte tchèque : Pohoda, ISDOC et UBL ; ailleurs : UBL, Xero et QuickBooks. Le CSV des factures et clients est disponible dans tous les forfaits ; celui des dépenses nécessite un forfait payant. Télécharge dans l’application.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Importer factures et clients",
+      "questions": [
+        "Comment transférer mes données d’une autre application ?",
+        "Quels fichiers puis-je importer ?"
+      ],
+      "answer": "Import accepte ISDOC, ISDOCX, XML contenant ISDOC, CSV et ZIP de fichiers compatibles. Vérifie l’aperçu, associe les colonnes CSV puis confirme. Les limites du forfait restent applicables. Convertis XLS/XLSX en CSV. Ce n’est pas une synchronisation avec l’ancienne application ; les relevés bancaires utilisent un autre formulaire.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Coordonnées et profils de l’émetteur",
+      "questions": [
+        "Où modifier les coordonnées de mon entreprise ?",
+        "Puis-je avoir plusieurs profils d’émetteur ?"
+      ],
+      "answer": "Gère tes coordonnées et ton profil par défaut dans Paramètres. Plusieurs profils et le logo nécessitent Pro ; la couleur de facture est disponible dès Start. Pour un brouillon dans le chat, j’utilise le profil par défaut vérifié ou ton seul profil. Modifie profil et coordonnées bancaires dans le formulaire.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Préparer un brouillon de facture",
+      "questions": [
+        "Faktík peut-il enregistrer un brouillon ?",
+        "Comment préparer une facture avec Faktík ?"
+      ],
+      "answer": "Indique client, lignes, quantités, prix, devise et TVA. Avec un profil d’émetteur vérifié, je peux proposer l’enregistrement d’un brouillon après ta confirmation ; toute TVA incertaine doit être précisée. Vérifie et émets la facture dans l’éditeur. Sans compte, continue dans le générateur public.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Devis",
+      "questions": [
+        "Comment créer un devis ?",
+        "Faktík peut-il enregistrer un devis ?"
+      ],
+      "answer": "Les devis sont disponibles avec Start et Pro. Choisis le type devis dans l’éditeur de nouveau document, renseigne client et lignes puis vérifie le résultat. Un devis existant peut devenir un brouillon de facture. Je peux te guider vers l’éditeur, mais pas enregistrer un nouveau devis dans le chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Forfaits et accès",
+      "questions": [
+        "Quel forfait comprend dépenses et impôts ?",
+        "Combien coûtent Start et Pro ?"
+      ],
+      "answer": "Free propose des factures illimitées pour 5 clients maximum et le rapprochement bancaire. Start coûte {startMonthly} CZK par mois : dépenses, devis, estimations financières et fiscales, exports comptables. Pro coûte {proMonthly} CZK : fonctions Start plus récurrences, rappels, modèles, logo et profils supplémentaires. Le paiement annuel anticipé revient à {startAnnual}/{proAnnual} CZK par mois.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Facturer sans compte",
+      "questions": [
+        "Puis-je commencer sans inscription ?",
+        "Comment créer une facture sans compte ?"
+      ],
+      "answer": "Ouvre le générateur public sans inscription, indique émetteur, client et lignes puis télécharge le PDF. Le QR de paiement nécessite un IBAN renseigné. Le générateur ne sauvegarde pas la facture dans un compte et ne l’envoie pas au client ; utilise un compte pour conserver tes documents.",
+      "route": "/generator"
+    }
+  ],
+  "es": [
+    {
+      "id": "capabilities",
+      "title": "En qué puede ayudarte Faktík",
+      "questions": [
+        "¿Qué sabes hacer?",
+        "¿Con qué puedes ayudarme?",
+        "¿Qué tareas puede hacer Faktík?"
+      ],
+      "answer": "Preparo borradores de factura y consulto tus facturas, clientes, resúmenes de gastos y datos para estimaciones fiscales. Tras tu revisión y confirmación puedo guardar un borrador, gestionar clientes y gastos, registrar pagos, enviar facturas emitidas y gestionar recurrencias existentes, plantillas y recordatorios según tu plan. Usa Impuestos para estimaciones; emitir facturas, crear recurrencias, subir recibos e importar o exportar requiere los formularios de la aplicación.",
+      "route": "/funkce",
+      "examples": [
+        "Prepara un borrador de factura para un cliente guardado.",
+        "¿Cuánto suman mis gastos este mes?",
+        "Prepara mis datos fiscales."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Registrar un gasto",
+      "questions": [
+        "¿Cómo añado un gasto?",
+        "¿Puedo registrar gastos con Faktík?"
+      ],
+      "answer": "Los gastos requieren Start o Pro. Introduce proveedor, importe, moneda, fecha y categoría en Gastos, o dímelos en el chat. Solo guardo el gasto después de que revises y confirmes el cambio. Adjunta el recibo en el formulario del gasto.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Leer un recibo fotografiado",
+      "questions": [
+        "¿Cómo leo un recibo desde una foto?",
+        "¿Cómo funciona el reconocimiento de recibos?"
+      ],
+      "answer": "Con Start o Pro, sube una imagen JPEG, PNG o WebP en Gastos y activa la lectura. Para imágenes complejas hay lectura detallada. Comprueba proveedor, fecha, moneda e importe antes de guardar. Se hace en el formulario; adjuntar un PDF no permite leerlo directamente en el chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Recibos por correo electrónico",
+      "questions": [
+        "¿Puedo enviar recibos por correo?",
+        "¿Dónde encuentro mi dirección para recibos?"
+      ],
+      "answer": "Con Start o Pro, encontrarás tu dirección personal en Gastos. Si la recepción de correo está disponible, los documentos recibidos generan gastos pendientes de revisión. Comprueba los datos. Puedes renovar la dirección allí; la anterior deja de funcionar. No puedo verificar desde el chat la entrega de un correo concreto.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Estimación de impuestos y cotizaciones",
+      "questions": [
+        "¿Cómo funciona la estimación fiscal?",
+        "¿Dónde puedo estimar impuestos y cotizaciones?"
+      ],
+      "answer": "Abre Impuestos con Start o Pro. El modelo disponible depende del país de tu cuenta, no del idioma del chat. Ofrece una estimación con los ingresos y gastos admitidos. Revisa los supuestos y las monedas excluidas. No presenta declaraciones ni determina tu obligación fiscal definitiva.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Comparar opciones de gastos e impuestos",
+      "questions": [
+        "¿Puedo comparar gastos reales y gastos a tanto alzado?",
+        "¿Puedo comparar las opciones fiscales checas?"
+      ],
+      "answer": "Con una cuenta configurada para Chequia, la calculadora compara gastos reales, deducción porcentual de gastos e impuesto a tanto alzado disponible, con cotizaciones orientativas. Otros países admitidos usan su modelo. Ajusta los datos y comprueba los requisitos con tu asesor; la opción más barata no valida todas las condiciones legales.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finanzas y flujo de caja",
+      "questions": [
+        "¿Dónde encuentro el flujo de caja?",
+        "¿Qué muestra el resumen financiero?"
+      ],
+      "answer": "Encontrarás las finanzas en el Panel. Free incluye un resumen básico de facturas; Start y Pro añaden gráficos de ingresos y gastos y otros resúmenes. Se basan en documentos registrados y sus estados, no en el saldo bancario en directo. El chat mantiene las monedas separadas.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Clientes y búsqueda de empresas",
+      "questions": [
+        "¿Cómo busco una empresa checa?",
+        "¿Puede Faktík buscar empresas en ARES?"
+      ],
+      "answer": "ARES busca empresas checas por su número de identificación checo. No es un registro internacional. Para facturar, primero compruebo los clientes guardados en tu cuenta. Revisa sus datos y contactos; la búsqueda no guarda un cliente. Crear, modificar o eliminar requiere tu confirmación.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Conciliar pagos bancarios",
+      "questions": [
+        "¿Fakturo se conecta directamente a mi banco?",
+        "¿Cómo funciona la conciliación de extractos?"
+      ],
+      "answer": "En Ajustes, sube un extracto CSV, TXT, ABO o GPC, revisa las coincidencias y confirma qué facturas marcar como pagadas. También está incluido en Free. Es una importación manual, sin sincronización bancaria directa. No subo archivos bancarios en el chat ni hago transferencias.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Crear facturación recurrente",
+      "questions": [
+        "¿Cómo creo una factura recurrente?",
+        "¿Puede Faktík crear una nueva recurrencia?"
+      ],
+      "answer": "Las nuevas recurrencias requieren Pro y el formulario de facturación recurrente. Selecciona cliente, conceptos, intervalo y demás datos. Puedo llevarte a la página, pero no creo recurrencias nuevas en el chat. Las existentes tienen controles distintos que requieren confirmación.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Gestionar una recurrencia existente",
+      "questions": [
+        "¿Puede Faktík pausar una recurrencia?",
+        "¿Puedo reanudar una recurrencia en el chat?"
+      ],
+      "answer": "Con Pro puedo consultar tus recurrencias existentes y proponer pausar, reanudar o eliminar una concreta. Primero revisa y confirma el cambio. Esto no crea una recurrencia nueva ni elimina facturas ya emitidas.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Recordatorios de pago automáticos",
+      "questions": [
+        "¿Cómo activo los recordatorios de pago?",
+        "¿Puede Faktík cambiar el tono del recordatorio?"
+      ],
+      "answer": "Los recordatorios automáticos requieren Pro. Elige en Ajustes los plazos respecto al vencimiento y un tono amistoso, neutral o formal; también puedo preparar el cambio para que lo confirmes. Sin plazos quedan desactivados. Cambiar la configuración no significa que ya se haya enviado un correo concreto.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Exportaciones contables",
+      "questions": [
+        "¿Cómo exporto facturas para contabilidad?",
+        "¿Qué formatos contables hay?"
+      ],
+      "answer": "Con Start o Pro, elige año y formato en Ajustes → Exportar. Para cuentas checas: Pohoda, ISDOC y UBL; para otros países: UBL, Xero y QuickBooks. El CSV de facturas y clientes está en todos los planes; el de gastos requiere un plan de pago. Descarga desde la aplicación.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Importar facturas y clientes",
+      "questions": [
+        "¿Cómo traslado datos de otra aplicación?",
+        "¿Qué archivos puedo importar?"
+      ],
+      "answer": "Importar admite ISDOC, ISDOCX, XML con contenido ISDOC, CSV y ZIP con archivos compatibles. Revisa la vista previa, asigna columnas CSV y confirma. Se mantienen los límites del plan. Convierte XLS/XLSX a CSV. No sincroniza con la aplicación anterior; los extractos bancarios usan otro formulario.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Datos y perfiles del emisor",
+      "questions": [
+        "¿Dónde cambio los datos de mi empresa?",
+        "¿Puedo tener varios perfiles de emisor?"
+      ],
+      "answer": "Gestiona tus datos y el perfil predeterminado en Ajustes. Varios perfiles y el logotipo requieren Pro; el color de factura está desde Start. Para un borrador en el chat uso el perfil verificado predeterminado o único. Cambia perfiles y datos bancarios en el formulario, no en el chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Preparar un borrador de factura",
+      "questions": [
+        "¿Puede Faktík guardar un borrador de factura?",
+        "¿Cómo preparo una factura con Faktík?"
+      ],
+      "answer": "Indica cliente, conceptos, cantidades, precios, moneda e IVA. Con un perfil de emisor verificado puedo ofrecer guardar un borrador tras tu confirmación; primero aclaramos cualquier IVA desconocido. Revisa y emite en el editor. Sin cuenta, continúa en el generador público.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Presupuestos",
+      "questions": [
+        "¿Cómo creo un presupuesto?",
+        "¿Puede Faktík guardar un presupuesto?"
+      ],
+      "answer": "Los presupuestos requieren Start o Pro. Elige ese tipo en el editor de nuevo documento, añade cliente y conceptos y revisa el resultado. Un presupuesto existente puede convertirse en borrador de factura. Puedo llevarte al editor, pero no guardo presupuestos nuevos desde el chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Planes y permisos",
+      "questions": [
+        "¿Qué plan incluye gastos e impuestos?",
+        "¿Cuánto cuestan Start y Pro?"
+      ],
+      "answer": "Free incluye facturas ilimitadas para hasta 5 clientes y conciliación bancaria. Start cuesta {startMonthly} CZK al mes: gastos, presupuestos, estimaciones financieras y fiscales, exportaciones contables. Pro cuesta {proMonthly} CZK: todo Start más recurrencias, recordatorios, plantillas, logotipo y perfiles adicionales. El pago anual anticipado equivale a {startAnnual}/{proAnnual} CZK al mes.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Facturar sin cuenta",
+      "questions": [
+        "¿Puedo empezar sin registrarme?",
+        "¿Cómo creo una factura sin cuenta?"
+      ],
+      "answer": "Abre el generador público sin registro, introduce emisor, cliente y conceptos y descarga el PDF. El QR de pago necesita un IBAN cumplimentado. El generador no guarda la factura en una cuenta ni la envía al cliente; usa una cuenta para conservar tus documentos.",
+      "route": "/generator"
+    }
+  ],
+  "it": [
+    {
+      "id": "capabilities",
+      "title": "Come può aiutarti Faktík",
+      "questions": [
+        "Cosa sai fare?",
+        "In cosa puoi aiutarmi?",
+        "Quali attività può svolgere Faktík?"
+      ],
+      "answer": "Preparo bozze di fattura e consulto le tue fatture, i clienti, i riepiloghi delle spese e i dati per le stime fiscali. Dopo la tua verifica e conferma posso salvare una bozza, gestire clienti e spese, registrare pagamenti, inviare fatture emesse e gestire ricorrenze esistenti, modelli e solleciti secondo il piano. Usa Imposte per le stime; emissione, nuove ricorrenze, caricamento ricevute e importazione o esportazione passano dai moduli dell’app.",
+      "route": "/funkce",
+      "examples": [
+        "Prepara una bozza di fattura per un cliente salvato.",
+        "A quanto ammontano le mie spese questo mese?",
+        "Prepara i miei dati fiscali."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Registrare una spesa",
+      "questions": [
+        "Come aggiungo una spesa?",
+        "Posso registrare spese con Faktík?"
+      ],
+      "answer": "Le spese richiedono Start o Pro. Inserisci fornitore, importo, valuta, data e categoria in Spese, oppure comunicameli in chat. Salvo la spesa solo dopo che hai verificato e confermato la modifica. Allega la ricevuta nel modulo della spesa.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Leggere la foto di una ricevuta",
+      "questions": [
+        "Come leggo una ricevuta da una foto?",
+        "Come funziona il riconoscimento delle ricevute?"
+      ],
+      "answer": "Con Start o Pro, carica un’immagine JPEG, PNG o WebP in Spese e avvia la lettura. Per immagini complesse è disponibile la lettura dettagliata. Controlla fornitore, data, valuta e importo prima di salvare. Si usa il modulo; allegare un PDF non permette la lettura diretta del PDF in chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Ricevute via e-mail",
+      "questions": [
+        "Posso inviare ricevute via e-mail?",
+        "Dove trovo il mio indirizzo per le ricevute?"
+      ],
+      "answer": "Con Start o Pro trovi il tuo indirizzo personale in Spese. Se la ricezione e-mail è disponibile, i documenti ricevuti generano spese da verificare. Controlla i dati. Puoi rinnovare l’indirizzo nella pagina; quello precedente smette di funzionare. Non posso verificare in chat la consegna di una singola e-mail.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Stima di imposte e contributi",
+      "questions": [
+        "Come funziona la stima fiscale?",
+        "Dove posso stimare imposte e contributi?"
+      ],
+      "answer": "Apri Imposte con Start o Pro. Il modello disponibile dipende dal paese dell’account, non dalla lingua della chat. Fornisce una stima con i dati di entrate e spese supportati. Controlla ipotesi e valute escluse. Non presenta dichiarazioni e non determina il tuo debito fiscale definitivo.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Confrontare le opzioni fiscali",
+      "questions": [
+        "Posso confrontare spese effettive e forfettarie?",
+        "Posso confrontare le opzioni fiscali ceche?"
+      ],
+      "answer": "Con l’account impostato sulla Cechia, la pagina confronta spese effettive, deduzione percentuale delle spese e l’opzione di imposta forfettaria disponibile, con contributi indicativi. Gli altri paesi supportati usano il proprio modello. Modifica i dati e verifica i requisiti con il commercialista: l’opzione meno costosa non convalida tutte le condizioni legali.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finanze e flusso di cassa",
+      "questions": [
+        "Dove trovo il flusso di cassa?",
+        "Cosa mostra il riepilogo finanziario?"
+      ],
+      "answer": "Le finanze sono nella Panoramica. Free include un riepilogo base delle fatture; Start e Pro aggiungono grafici di entrate e spese e altri riepiloghi. Si basano sui documenti registrati e sui loro stati, non sul saldo bancario in tempo reale. La chat tiene separate le valute.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Clienti e ricerca aziende",
+      "questions": [
+        "Come cerco un’azienda ceca?",
+        "Faktík può cercare aziende in ARES?"
+      ],
+      "answer": "ARES cerca aziende ceche tramite il loro numero identificativo ceco. Non è un registro internazionale. Per fatturare verifico prima i clienti salvati nel tuo account. Controlla dati e contatti; una ricerca non salva un cliente. Creazione, modifica ed eliminazione richiedono la tua conferma.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Abbinare i pagamenti bancari",
+      "questions": [
+        "Fakturo si collega direttamente alla mia banca?",
+        "Come funziona l’abbinamento degli estratti conto?"
+      ],
+      "answer": "In Impostazioni carica un estratto CSV, TXT, ABO o GPC, verifica gli abbinamenti e conferma le fatture da segnare pagate. È incluso anche in Free. È un’importazione manuale, senza sincronizzazione bancaria diretta. Non carico file bancari in chat e non effettuo bonifici.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Creare fatture ricorrenti",
+      "questions": [
+        "Come creo una fattura ricorrente?",
+        "Faktík può creare una nuova ricorrenza?"
+      ],
+      "answer": "Le nuove ricorrenze richiedono Pro e il modulo dedicato. Scegli cliente, voci, intervallo e altri dati. Posso guidarti alla pagina, ma non creo nuove ricorrenze in chat. Quelle esistenti hanno comandi separati con conferma.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Gestire una ricorrenza esistente",
+      "questions": [
+        "Faktík può sospendere una ricorrenza?",
+        "Posso riprendere una ricorrenza in chat?"
+      ],
+      "answer": "Con Pro posso consultare le tue ricorrenze esistenti e proporre di sospendere, riprendere o eliminare quella selezionata. Prima devi verificare e confermare la modifica. Questo non crea una nuova ricorrenza e non elimina le fatture già emesse.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Solleciti di pagamento automatici",
+      "questions": [
+        "Come attivo i solleciti di pagamento?",
+        "Faktík può cambiare il tono dei solleciti?"
+      ],
+      "answer": "I solleciti automatici richiedono Pro. In Impostazioni scegli le scadenze relative al pagamento e un tono amichevole, neutro o formale; posso preparare la modifica da confermare. Senza scadenze vengono disattivati. Cambiare le impostazioni non significa che sia già stata inviata una determinata e-mail.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Esportazioni contabili",
+      "questions": [
+        "Come esporto fatture per la contabilità?",
+        "Quali formati contabili sono disponibili?"
+      ],
+      "answer": "Con Start o Pro scegli anno e formato in Impostazioni → Esporta. Per account cechi: Pohoda, ISDOC e UBL; per altri paesi: UBL, Xero e QuickBooks. Il CSV di fatture e clienti è in ogni piano; quello delle spese richiede un piano a pagamento. Scarica dall’applicazione.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Importare fatture e clienti",
+      "questions": [
+        "Come trasferisco dati da un’altra app?",
+        "Quali file posso importare?"
+      ],
+      "answer": "Importa supporta ISDOC, ISDOCX, XML contenente ISDOC, CSV e ZIP con file compatibili. Verifica l’anteprima, associa le colonne CSV e conferma. I limiti del piano restano validi. Converti XLS/XLSX in CSV. Non sincronizza con l’app precedente; gli estratti bancari usano un altro modulo.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Dati e profili dell’emittente",
+      "questions": [
+        "Dove modifico i dati della mia azienda?",
+        "Posso avere più profili emittente?"
+      ],
+      "answer": "Gestisci i dati e il profilo predefinito in Impostazioni. Più profili e il logo richiedono Pro; il colore della fattura è disponibile da Start. Per le bozze in chat uso il profilo predefinito verificato o l’unico profilo. Modifica profili e coordinate bancarie nel modulo, non in chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Preparare una bozza di fattura",
+      "questions": [
+        "Faktík può salvare una bozza di fattura?",
+        "Come preparo una fattura con Faktík?"
+      ],
+      "answer": "Indica cliente, voci, quantità, prezzi, valuta e IVA. Con un profilo emittente verificato posso proporre di salvare una bozza dopo la tua conferma; chiariremo prima eventuali dati IVA mancanti. Verifica ed emetti nell’editor. Senza account puoi continuare nel generatore pubblico.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Preventivi",
+      "questions": [
+        "Come creo un preventivo?",
+        "Faktík può salvare un preventivo?"
+      ],
+      "answer": "I preventivi richiedono Start o Pro. Scegli il tipo preventivo nell’editor di nuovo documento, inserisci cliente e voci e verifica il risultato. Un preventivo esistente può diventare una bozza di fattura. Posso guidarti all’editor, ma non salvare nuovi preventivi in chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Piani e autorizzazioni",
+      "questions": [
+        "Quale piano include spese e imposte?",
+        "Quanto costano Start e Pro?"
+      ],
+      "answer": "Free offre fatture illimitate per un massimo di 5 clienti e abbinamento degli estratti bancari. Start costa {startMonthly} CZK al mese: spese, preventivi, stime finanziarie e fiscali, esportazioni contabili. Pro costa {proMonthly} CZK: tutto Start più ricorrenze, solleciti, modelli, logo e profili aggiuntivi. Il pagamento annuale anticipato equivale a {startAnnual}/{proAnnual} CZK al mese.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Fatturare senza account",
+      "questions": [
+        "Posso iniziare senza registrarmi?",
+        "Come creo una fattura senza account?"
+      ],
+      "answer": "Apri il generatore pubblico senza registrarti, inserisci emittente, cliente e voci, poi scarica il PDF. Il QR di pagamento richiede un IBAN compilato. Il generatore non salva la fattura in un account e non la invia al cliente; usa un account per conservare i documenti.",
+      "route": "/generator"
+    }
+  ],
+  "pl": [
+    {
+      "id": "capabilities",
+      "title": "W czym pomoże ci Faktík",
+      "questions": [
+        "Co potrafisz?",
+        "W czym możesz mi pomóc?",
+        "Jakie zadania wykonuje Faktík?"
+      ],
+      "answer": "Przygotuję projekt faktury i odczytam twoje faktury, klientów, podsumowania wydatków oraz dane do szacunków podatkowych. Po twoim sprawdzeniu i zatwierdzeniu mogę zapisać projekt, zarządzać klientami i wydatkami, odnotować płatność, wysłać wystawioną fakturę oraz zarządzać istniejącymi cyklami, szablonami i przypomnieniami zgodnie z planem. Szacunki podatkowe znajdziesz w Podatkach; wystawienie, nowy cykl, dodanie paragonu oraz import i eksport wymagają formularzy.",
+      "route": "/funkce",
+      "examples": [
+        "Przygotuj projekt faktury dla zapisanego klienta.",
+        "Ile wynoszą moje wydatki w tym miesiącu?",
+        "Przygotuj moje dane podatkowe."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Dodawanie wydatku",
+      "questions": [
+        "Jak dodać wydatek?",
+        "Czy mogę zapisać wydatek przez Faktíka?"
+      ],
+      "answer": "Wydatki są dostępne w Start i Pro. Wpisz dostawcę, kwotę, walutę, datę i kategorię w Wydatkach albo podaj mi je w czacie. Zapiszę wydatek dopiero po sprawdzeniu i zatwierdzeniu zmiany. Paragon dodasz w formularzu wydatku.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Odczyt paragonu ze zdjęcia",
+      "questions": [
+        "Jak odczytać paragon ze zdjęcia?",
+        "Jak działa rozpoznawanie paragonów?"
+      ],
+      "answer": "W Start lub Pro dodaj zdjęcie JPEG, PNG albo WebP w Wydatkach i uruchom odczyt. Dla złożonych zdjęć jest odczyt szczegółowy. Przed zapisem sprawdź dostawcę, datę, walutę i kwotę. Robisz to w formularzu; załącznik PDF nie oznacza bezpośredniego odczytu PDF w czacie.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Paragony e-mailem",
+      "questions": [
+        "Czy mogę wysyłać paragony e-mailem?",
+        "Gdzie znajdę adres do paragonów?"
+      ],
+      "answer": "W Start i Pro znajdziesz swój adres w Wydatkach. Gdy odbiór e-maili jest dostępny, otrzymane dokumenty tworzą wydatki do sprawdzenia. Zweryfikuj dane. Możesz odnowić adres na stronie; poprzedni przestanie działać. Nie sprawdzę w czacie doręczenia konkretnego e-maila.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Szacowanie podatków i składek",
+      "questions": [
+        "Jak działa szacowanie podatku?",
+        "Gdzie oszacuję podatki i składki?"
+      ],
+      "answer": "Otwórz Podatki w Start lub Pro. Dostępny model zależy od kraju konta, a nie języka czatu. Podaje orientacyjny wynik z obsługiwanych danych o przychodach i wydatkach. Sprawdź założenia i pominięte waluty. Nie składa deklaracji ani nie ustala ostatecznego zobowiązania podatkowego.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Porównanie kosztów i opodatkowania",
+      "questions": [
+        "Czy mogę porównać koszty rzeczywiste i ryczałtowe?",
+        "Czy mogę porównać czeskie warianty podatkowe?"
+      ],
+      "answer": "Dla konta ustawionego na Czechy kalkulator porównuje wydatki rzeczywiste, procentowy ryczałt kosztów oraz dostępny czeski podatek ryczałtowy z szacowanymi składkami. Inne obsługiwane kraje mają własny model. Dostosuj dane i sprawdź uprawnienia z księgowym; najtańszy wynik nie potwierdza wszystkich warunków prawnych.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finanse i przepływy pieniężne",
+      "questions": [
+        "Gdzie znajdę przepływy pieniężne?",
+        "Co pokazuje przegląd finansowy?"
+      ],
+      "answer": "Finanse znajdziesz w Przeglądzie. Free zawiera podstawowe zestawienie faktur; Start i Pro dodają wykresy przychodów i wydatków oraz dalsze podsumowania. Wynikają one z zapisanych dokumentów i ich statusów, nie z bieżącego salda banku. Podsumowania w czacie rozdzielają waluty.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Klienci i wyszukiwanie firm",
+      "questions": [
+        "Jak znaleźć czeską firmę?",
+        "Czy Faktík wyszukuje firmy w ARES?"
+      ],
+      "answer": "ARES wyszukuje czeskie firmy po ich czeskim numerze identyfikacyjnym. Nie jest rejestrem międzynarodowym. Przy fakturowaniu najpierw sprawdzam klientów zapisanych na twoim koncie. Zweryfikuj dane i kontakty; wyszukanie nie zapisuje klienta. Dodanie, zmiana i usunięcie wymagają twojego zatwierdzenia.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Dopasowanie płatności bankowych",
+      "questions": [
+        "Czy Fakturo łączy się bezpośrednio z bankiem?",
+        "Jak działa dopasowanie wyciągu bankowego?"
+      ],
+      "answer": "W Ustawieniach wczytaj wyciąg CSV, TXT, ABO lub GPC, sprawdź propozycje i zatwierdź faktury do oznaczenia jako opłacone. Funkcja jest też w Free. To ręczny import bez bezpośredniej synchronizacji z bankiem. Nie wczytuję plików bankowych w czacie ani nie wykonuję przelewów.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Nowe fakturowanie cykliczne",
+      "questions": [
+        "Jak utworzyć fakturę cykliczną?",
+        "Czy Faktík utworzy nowy cykl faktur?"
+      ],
+      "answer": "Nowy cykl utworzysz w Pro w formularzu fakturowania cyklicznego. Wybierz klienta, pozycje, częstotliwość i pozostałe dane. Mogę wskazać stronę, ale nie tworzę nowego cyklu w czacie. Istniejące cykle mają osobne polecenia wymagające zatwierdzenia.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Zarządzanie istniejącym cyklem",
+      "questions": [
+        "Czy Faktík wstrzyma cykl faktur?",
+        "Czy mogę wznowić cykl w czacie?"
+      ],
+      "answer": "W Pro mogę odczytać twoje istniejące cykle i zaproponować wstrzymanie, wznowienie lub usunięcie wybranego. Najpierw sprawdź i zatwierdź zmianę. Nie tworzy to nowego cyklu ani nie usuwa wcześniej wystawionych faktur.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Automatyczne przypomnienia o płatności",
+      "questions": [
+        "Jak włączyć przypomnienia o płatności?",
+        "Czy Faktík zmieni ton przypomnień?"
+      ],
+      "answer": "Automatyczne przypomnienia wymagają Pro. W Ustawieniach wybierz terminy względem płatności oraz ton przyjazny, rzeczowy lub formalny; mogę przygotować zmianę do zatwierdzenia. Pusta lista terminów je wyłącza. Zmiana ustawień nie oznacza, że konkretny e-mail został już wysłany.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Eksporty księgowe",
+      "questions": [
+        "Jak wyeksportować faktury do księgowości?",
+        "Jakie formaty księgowe są dostępne?"
+      ],
+      "answer": "W Start lub Pro wybierz rok i format w Ustawieniach → Eksport. Dla czeskiego kraju konta: Pohoda, ISDOC i UBL; dla pozostałych: UBL, Xero i QuickBooks. CSV faktur i klientów jest w każdym planie; CSV wydatków wymaga płatnego planu. Pobieraj pliki w aplikacji.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Import faktur i klientów",
+      "questions": [
+        "Jak przenieść dane z innej aplikacji?",
+        "Jakie pliki mogę importować?"
+      ],
+      "answer": "Import obsługuje ISDOC, ISDOCX, XML z zawartością ISDOC, CSV i ZIP ze zgodnymi plikami. Sprawdź podgląd, przypisz kolumny CSV i zatwierdź. Nadal obowiązują limity planu. Najpierw zamień XLS/XLSX na CSV. Nie synchronizuje to starej aplikacji; wyciągi bankowe mają osobny formularz.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Dane i profile wystawcy",
+      "questions": [
+        "Gdzie zmienić dane mojej firmy?",
+        "Czy mogę mieć kilka profili wystawcy?"
+      ],
+      "answer": "Dane firmy i profil domyślny zmienisz w Ustawieniach. Kilka profili i logo wymagają Pro; własny kolor faktury jest od Start. Do projektu w czacie używam zweryfikowanego profilu domyślnego lub jedynego. Profile i dane bankowe edytujesz w formularzu, nie w czacie.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Przygotowanie projektu faktury",
+      "questions": [
+        "Czy Faktík zapisze projekt faktury?",
+        "Jak przygotować fakturę z Faktíkiem?"
+      ],
+      "answer": "Podaj klienta, pozycje, ilości, ceny, walutę i VAT. Ze zweryfikowanym profilem wystawcy mogę zaproponować zapis projektu po twoim zatwierdzeniu; niejasny VAT najpierw doprecyzujemy. Sprawdź i wystaw dokument w edytorze. Bez konta możesz przejść do publicznego generatora.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Oferty cenowe",
+      "questions": [
+        "Jak utworzyć ofertę cenową?",
+        "Czy Faktík zapisze ofertę?"
+      ],
+      "answer": "Oferty są w Start i Pro. W edytorze nowego dokumentu wybierz ofertę, wpisz klienta i pozycje oraz sprawdź wynik. Istniejącą ofertę można zamienić w projekt faktury. Mogę skierować cię do edytora, ale nie zapisuję nowych ofert w czacie.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Plany i uprawnienia",
+      "questions": [
+        "Który plan zawiera wydatki i podatki?",
+        "Ile kosztują Start i Pro?"
+      ],
+      "answer": "Free obejmuje nieograniczone faktury dla maksymalnie 5 klientów i dopasowanie wyciągu bankowego. Start kosztuje {startMonthly} CZK miesięcznie: wydatki, oferty, szacunki finansowe i podatkowe, eksporty księgowe. Pro kosztuje {proMonthly} CZK: wszystko ze Start oraz cykle, przypomnienia, szablony, logo i dodatkowe profile. Roczna płatność z góry to równowartość {startAnnual}/{proAnnual} CZK miesięcznie.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Faktura bez konta",
+      "questions": [
+        "Czy mogę zacząć bez rejestracji?",
+        "Jak utworzyć fakturę bez konta?"
+      ],
+      "answer": "Otwórz publiczny generator bez rejestracji, wpisz wystawcę, klienta i pozycje, a następnie pobierz PDF. Kod QR płatności wymaga uzupełnionego IBAN. Generator nie zapisuje faktury na koncie ani nie wysyła jej klientowi; do przechowywania dokumentów użyj konta.",
+      "route": "/generator"
+    }
+  ],
+  "nl": [
+    {
+      "id": "capabilities",
+      "title": "Waarmee Faktík je kan helpen",
+      "questions": [
+        "Wat kun je?",
+        "Waar kun je me mee helpen?",
+        "Welke taken kan Faktík uitvoeren?"
+      ],
+      "answer": "Ik maak factuurconcepten en lees je eigen facturen, klanten, uitgavenoverzichten en gegevens voor belastingschattingen. Na je controle en bevestiging kan ik een concept opslaan, klanten en uitgaven beheren, betalingen registreren, uitgereikte facturen mailen en bestaande herhalingen, sjablonen en herinneringen beheren binnen je abonnement. Gebruik Belastingen voor schattingen; facturen uitreiken, nieuwe herhalingen, bonnen uploaden en import of export gaan via de formulieren.",
+      "route": "/funkce",
+      "examples": [
+        "Bereid een factuurconcept voor een opgeslagen klant voor.",
+        "Hoe hoog zijn mijn uitgaven deze maand?",
+        "Bereid mijn belastinggegevens voor."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Een uitgave vastleggen",
+      "questions": [
+        "Hoe voeg ik een uitgave toe?",
+        "Kan ik met Faktík uitgaven vastleggen?"
+      ],
+      "answer": "Uitgaven zijn beschikbaar met Start en Pro. Vul leverancier, bedrag, valuta, datum en categorie in bij Uitgaven, of geef me die gegevens in de chat. Ik sla de uitgave pas op nadat je de wijziging hebt gecontroleerd en bevestigd. Voeg de bon toe in het uitgavenformulier.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Een bon op een foto lezen",
+      "questions": [
+        "Hoe lees ik een bon van een foto?",
+        "Hoe werkt bonherkenning?"
+      ],
+      "answer": "Upload met Start of Pro een JPEG-, PNG- of WebP-afbeelding bij Uitgaven en start het uitlezen. Voor complexe afbeeldingen is uitgebreid uitlezen beschikbaar. Controleer leverancier, datum, valuta en bedrag voordat je opslaat. Dit werkt in het formulier; een PDF-bijlage betekent geen directe PDF-herkenning in de chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Bonnen per e-mail",
+      "questions": [
+        "Kan ik bonnen e-mailen?",
+        "Waar vind ik mijn e-mailadres voor bonnen?"
+      ],
+      "answer": "Met Start of Pro vind je je persoonlijke adres bij Uitgaven. Als e-mailontvangst beschikbaar is, worden ontvangen documenten uitgaven die je moet controleren. Kijk de gegevens na. Je kunt het adres daar vernieuwen; het oude werkt dan niet meer. Ik kan de ontvangst van een specifieke e-mail niet in de chat controleren.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Belastingen en bijdragen schatten",
+      "questions": [
+        "Hoe werkt de belastingschatting?",
+        "Waar kan ik belastingen en bijdragen schatten?"
+      ],
+      "answer": "Open Belastingen met Start of Pro. Het beschikbare model hangt af van je accountland, niet van de chattaal. Het geeft een indicatie op basis van ondersteunde inkomsten en uitgaven. Controleer aannames en uitgesloten valuta. Het dient geen aangifte in en bepaalt je definitieve belastingplicht niet.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Uitgaven- en belastingopties vergelijken",
+      "questions": [
+        "Kan ik werkelijke en forfaitaire uitgaven vergelijken?",
+        "Kan ik Tsjechische belastingopties vergelijken?"
+      ],
+      "answer": "Bij een Tsjechisch ingesteld account vergelijkt de pagina werkelijke uitgaven, een procentuele kostenaftrek en de beschikbare forfaitaire belasting met geschatte bijdragen. Andere ondersteunde landen gebruiken hun eigen model. Pas de gegevens aan en controleer de voorwaarden met je accountant; de goedkoopste optie bevestigt niet alle wettelijke vereisten.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Financiën en cashflow",
+      "questions": [
+        "Waar vind ik de cashflow?",
+        "Wat toont het financiële overzicht?"
+      ],
+      "answer": "Je financiën staan op het Dashboard. Free heeft een eenvoudig factuuroverzicht; Start en Pro voegen grafieken van inkomsten en uitgaven en extra overzichten toe. Ze zijn gebaseerd op vastgelegde documenten en hun status, niet op je actuele banksaldo. Factuursamenvattingen in de chat houden valuta gescheiden.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Klanten en bedrijven zoeken",
+      "questions": [
+        "Hoe zoek ik een Tsjechisch bedrijf op?",
+        "Kan Faktík bedrijven in ARES opzoeken?"
+      ],
+      "answer": "ARES zoekt Tsjechische bedrijven op met hun Tsjechische registratienummer. Het is geen internationaal register. Voor facturatie controleer ik eerst je opgeslagen klanten. Kijk bedrijfs- en contactgegevens na; zoeken slaat nog geen klant op. Aanmaken, wijzigen en verwijderen vereisen je bevestiging.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Bankbetalingen koppelen",
+      "questions": [
+        "Koppelt Fakturo rechtstreeks met mijn bank?",
+        "Hoe werkt het koppelen van bankafschriften?"
+      ],
+      "answer": "Upload in Instellingen een CSV-, TXT-, ABO- of GPC-afschrift, controleer de voorgestelde koppelingen en bevestig welke facturen betaald zijn. Dit kan ook met Free. Het is handmatige import zonder directe banksynchronisatie. Ik upload geen bankbestanden in de chat en maak geen geld over.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Terugkerende facturen aanmaken",
+      "questions": [
+        "Hoe maak ik een terugkerende factuur?",
+        "Kan Faktík een nieuw herhaalschema aanmaken?"
+      ],
+      "answer": "Nieuwe herhaalschema’s maak je met Pro in het formulier voor terugkerende facturen. Kies klant, regels, interval en overige gegevens. Ik kan je naar de pagina leiden, maar maak geen nieuw schema in de chat. Bestaande schema’s hebben aparte bediening met bevestiging.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Een bestaand herhaalschema beheren",
+      "questions": [
+        "Kan Faktík terugkerende facturen pauzeren?",
+        "Kan ik een herhaalschema hervatten in de chat?"
+      ],
+      "answer": "Met Pro kan ik je bestaande schema’s bekijken en voorstellen een geselecteerd schema te pauzeren, hervatten of verwijderen. Controleer en bevestig de wijziging eerst. Dit maakt geen nieuw schema aan en verwijdert geen eerder uitgereikte facturen.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Automatische betaalherinneringen",
+      "questions": [
+        "Hoe stel ik betaalherinneringen in?",
+        "Kan Faktík de toon van herinneringen wijzigen?"
+      ],
+      "answer": "Automatische herinneringen vereisen Pro. Kies in Instellingen momenten ten opzichte van de vervaldatum en een vriendelijke, zakelijke of formele toon; ik kan de wijziging ter bevestiging voorbereiden. Zonder momenten staan ze uit. Gewijzigde instellingen betekenen niet dat een bepaalde e-mail al is verstuurd.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Boekhoudexports",
+      "questions": [
+        "Hoe exporteer ik facturen voor de boekhouding?",
+        "Welke boekhoudformaten zijn er?"
+      ],
+      "answer": "Kies met Start of Pro jaar en formaat in Instellingen → Export. Tsjechische accounts bieden Pohoda, ISDOC en UBL; andere landen UBL, Xero en QuickBooks. Facturen en klanten als CSV zijn in elk abonnement beschikbaar; uitgaven-CSV vereist een betaald abonnement. Download via de app.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Facturen en klanten importeren",
+      "questions": [
+        "Hoe neem ik gegevens uit een andere app over?",
+        "Welke bestanden kan ik importeren?"
+      ],
+      "answer": "Import ondersteunt ISDOC, ISDOCX, XML met ISDOC-inhoud, CSV en ZIP met ondersteunde bestanden. Controleer de voorvertoning, wijs CSV-kolommen toe en bevestig. Abonnementsgrenzen blijven gelden. Zet XLS/XLSX eerst om naar CSV. Dit synchroniseert je oude app niet; bankafschriften gebruiken een ander formulier.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Bedrijfsgegevens en afzenderprofielen",
+      "questions": [
+        "Waar wijzig ik mijn bedrijfsgegevens?",
+        "Kan ik meerdere afzenderprofielen hebben?"
+      ],
+      "answer": "Beheer je gegevens en standaardprofiel in Instellingen. Meerdere profielen en een logo vereisen Pro; een factuurkleur is beschikbaar vanaf Start. Voor chatconcepten gebruik ik het gecontroleerde standaardprofiel of je enige profiel. Profielen en bankgegevens wijzig je in het formulier, niet in de chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Een factuurconcept voorbereiden",
+      "questions": [
+        "Kan Faktík een factuurconcept opslaan?",
+        "Hoe bereid ik een factuur voor met Faktík?"
+      ],
+      "answer": "Geef klant, regels, aantallen, prijzen, valuta en btw-gegevens door. Met een gecontroleerd afzenderprofiel kan ik na je bevestiging een concept opslaan; ontbrekende btw-gegevens vragen eerst om toelichting. Controleer en reik de factuur uit in de editor. Zonder account kun je doorgaan in de openbare generator.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Offertes",
+      "questions": [
+        "Hoe maak ik een offerte?",
+        "Kan Faktík een offerte opslaan?"
+      ],
+      "answer": "Offertes zijn beschikbaar met Start en Pro. Kies offerte in de editor voor nieuwe documenten, voeg klant en regels toe en controleer het resultaat. Een bestaande offerte kan een factuurconcept worden. Ik kan je naar de editor leiden, maar sla geen nieuwe offertes op via de chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Abonnementen en toegang",
+      "questions": [
+        "Welk abonnement omvat uitgaven en belastingen?",
+        "Wat kosten Start en Pro?"
+      ],
+      "answer": "Free biedt onbeperkt facturen voor maximaal 5 klanten en het koppelen van bankafschriften. Start kost {startMonthly} CZK per maand: uitgaven, offertes, financiële en belastingschattingen en boekhoudexports. Pro kost {proMonthly} CZK: alles van Start plus herhalingen, herinneringen, sjablonen, logo en extra profielen. Jaarlijkse vooruitbetaling komt neer op {startAnnual}/{proAnnual} CZK per maand.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Factureren zonder account",
+      "questions": [
+        "Kan ik beginnen zonder registratie?",
+        "Hoe maak ik een factuur zonder account?"
+      ],
+      "answer": "Open de openbare generator zonder registratie, vul afzender, klant en regels in en download de PDF. Een betaal-QR-code vereist een ingevulde IBAN. De generator slaat de factuur niet in een account op en mailt deze niet naar je klant; gebruik een account om documenten te bewaren.",
+      "route": "/generator"
+    }
+  ],
+  "pt": [
+    {
+      "id": "capabilities",
+      "title": "Como o Faktík te pode ajudar",
+      "questions": [
+        "O que sabes fazer?",
+        "Em que me podes ajudar?",
+        "Que tarefas pode fazer o Faktík?"
+      ],
+      "answer": "Preparo rascunhos de faturas e consulto as tuas faturas, clientes, resumos de despesas e dados para estimativas fiscais. Após a tua revisão e confirmação posso guardar um rascunho, gerir clientes e despesas, registar pagamentos, enviar faturas emitidas e gerir recorrências existentes, modelos e lembretes conforme o plano. Usa Impostos para estimativas; emissão, novas recorrências, envio de recibos e importação ou exportação passam pelos formulários da aplicação.",
+      "route": "/funkce",
+      "examples": [
+        "Prepara um rascunho de fatura para um cliente guardado.",
+        "Quanto somam as minhas despesas este mês?",
+        "Prepara os meus dados fiscais."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Registar uma despesa",
+      "questions": [
+        "Como adiciono uma despesa?",
+        "Posso registar despesas com o Faktík?"
+      ],
+      "answer": "As despesas estão disponíveis no Start e Pro. Introduz fornecedor, montante, moeda, data e categoria em Despesas, ou escreve esses dados no chat. Só guardo a despesa depois de reveres e confirmares a alteração. Junta o recibo no formulário da despesa.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Ler um recibo numa fotografia",
+      "questions": [
+        "Como leio um recibo a partir de uma foto?",
+        "Como funciona o reconhecimento de recibos?"
+      ],
+      "answer": "Com Start ou Pro, carrega uma imagem JPEG, PNG ou WebP em Despesas e inicia a leitura. Há leitura detalhada para imagens complexas. Confirma fornecedor, data, moeda e montante antes de guardar. Usa o formulário; anexar um PDF não permite a sua leitura direta no chat.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Recibos por e-mail",
+      "questions": [
+        "Posso enviar recibos por e-mail?",
+        "Onde encontro o meu endereço para recibos?"
+      ],
+      "answer": "No Start e Pro encontras o teu endereço pessoal em Despesas. Se a receção de e-mails estiver disponível, os documentos recebidos criam despesas para revisão. Confere os dados. Podes renovar o endereço nessa página; o anterior deixa de funcionar. Não consigo verificar no chat a entrega de um e-mail específico.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Estimativa de impostos e contribuições",
+      "questions": [
+        "Como funciona a estimativa de impostos?",
+        "Onde posso estimar impostos e contribuições?"
+      ],
+      "answer": "Abre Impostos no Start ou Pro. O modelo disponível depende do país da conta, não do idioma do chat. Dá uma estimativa com os dados de rendimentos e despesas suportados. Verifica pressupostos e moedas excluídas. Não entrega declarações nem determina a tua obrigação fiscal definitiva.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Comparar opções fiscais",
+      "questions": [
+        "Posso comparar despesas reais e uma dedução fixa?",
+        "Posso comparar opções fiscais checas?"
+      ],
+      "answer": "Numa conta configurada para a Chéquia, a página compara despesas reais, dedução percentual de despesas e a opção de imposto fixo disponível, com contribuições indicativas. Outros países suportados usam o seu modelo. Ajusta os dados e confirma os requisitos com o contabilista; a opção mais barata não valida todas as condições legais.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Finanças e fluxo de caixa",
+      "questions": [
+        "Onde encontro o fluxo de caixa?",
+        "O que mostra o resumo financeiro?"
+      ],
+      "answer": "As finanças estão no Painel. O Free inclui um resumo básico de faturas; Start e Pro acrescentam gráficos de rendimentos e despesas e outros resumos. Baseiam-se nos documentos registados e nos seus estados, não no saldo bancário em direto. Os resumos de faturas no chat separam as moedas.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Clientes e pesquisa de empresas",
+      "questions": [
+        "Como procuro uma empresa checa?",
+        "O Faktík pode pesquisar empresas no ARES?"
+      ],
+      "answer": "O ARES pesquisa empresas checas pelo respetivo número de identificação checo. Não é um registo internacional. Para faturar, verifico primeiro os clientes guardados na tua conta. Confirma dados e contactos; a pesquisa não guarda um cliente. Criar, alterar ou eliminar exige a tua confirmação.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Associar pagamentos bancários",
+      "questions": [
+        "O Fakturo liga-se diretamente ao meu banco?",
+        "Como funciona a associação de extratos bancários?"
+      ],
+      "answer": "Em Definições, carrega um extrato CSV, TXT, ABO ou GPC, revê as correspondências e confirma as faturas a marcar como pagas. Também está no Free. É uma importação manual sem sincronização bancária direta. Não carrego ficheiros bancários no chat nem faço transferências.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Criar faturação recorrente",
+      "questions": [
+        "Como crio uma fatura recorrente?",
+        "O Faktík pode criar uma nova recorrência?"
+      ],
+      "answer": "As novas recorrências exigem Pro e o formulário de faturação recorrente. Escolhe cliente, itens, intervalo e outros dados. Posso indicar a página, mas não crio novas recorrências no chat. As existentes têm comandos próprios sujeitos a confirmação.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Gerir uma recorrência existente",
+      "questions": [
+        "O Faktík pode pausar uma recorrência?",
+        "Posso retomar uma recorrência no chat?"
+      ],
+      "answer": "No Pro posso consultar as tuas recorrências existentes e propor pausar, retomar ou eliminar a selecionada. Revê e confirma a alteração primeiro. Isto não cria uma nova recorrência nem elimina faturas já emitidas.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Lembretes de pagamento automáticos",
+      "questions": [
+        "Como ativo lembretes de pagamento?",
+        "O Faktík pode mudar o tom dos lembretes?"
+      ],
+      "answer": "Os lembretes automáticos exigem Pro. Em Definições escolhe prazos relativos ao vencimento e um tom amigável, neutro ou formal; posso preparar a alteração para confirmares. Sem prazos, ficam desativados. Alterar as definições não significa que um e-mail específico já tenha sido enviado.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Exportações contabilísticas",
+      "questions": [
+        "Como exporto faturas para a contabilidade?",
+        "Que formatos contabilísticos estão disponíveis?"
+      ],
+      "answer": "No Start ou Pro escolhe ano e formato em Definições → Exportar. Para contas checas: Pohoda, ISDOC e UBL; nos outros países: UBL, Xero e QuickBooks. O CSV de faturas e clientes está em todos os planos; o de despesas exige um plano pago. Descarrega na aplicação.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Importar faturas e clientes",
+      "questions": [
+        "Como transfiro dados de outra aplicação?",
+        "Que ficheiros posso importar?"
+      ],
+      "answer": "Importar aceita ISDOC, ISDOCX, XML com conteúdo ISDOC, CSV e ZIP com ficheiros compatíveis. Revê a pré-visualização, associa as colunas CSV e confirma. Os limites do plano continuam a aplicar-se. Converte XLS/XLSX para CSV. Não sincroniza a aplicação anterior; os extratos bancários usam outro formulário.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Dados e perfis do emitente",
+      "questions": [
+        "Onde altero os dados da minha empresa?",
+        "Posso ter vários perfis de emitente?"
+      ],
+      "answer": "Gere os dados e o perfil predefinido em Definições. Vários perfis e o logótipo exigem Pro; a cor da fatura está disponível desde Start. Nos rascunhos do chat uso o perfil predefinido verificado ou o único perfil. Altera perfis e dados bancários no formulário, não no chat.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Preparar um rascunho de fatura",
+      "questions": [
+        "O Faktík pode guardar um rascunho de fatura?",
+        "Como preparo uma fatura com o Faktík?"
+      ],
+      "answer": "Indica cliente, itens, quantidades, preços, moeda e IVA. Com um perfil de emitente verificado posso propor guardar um rascunho após a tua confirmação; primeiro esclarecemos qualquer IVA desconhecido. Revê e emite no editor. Sem conta, podes continuar no gerador público.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Orçamentos",
+      "questions": [
+        "Como crio um orçamento?",
+        "O Faktík pode guardar um orçamento?"
+      ],
+      "answer": "Os orçamentos estão no Start e Pro. Escolhe esse tipo no editor de novo documento, introduz cliente e itens e revê o resultado. Um orçamento existente pode passar a rascunho de fatura. Posso indicar o editor, mas não guardo novos orçamentos no chat.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Planos e permissões",
+      "questions": [
+        "Que plano inclui despesas e impostos?",
+        "Quanto custam o Start e o Pro?"
+      ],
+      "answer": "O Free inclui faturas ilimitadas para até 5 clientes e associação de extratos bancários. O Start custa {startMonthly} CZK por mês: despesas, orçamentos, estimativas financeiras e fiscais e exportações contabilísticas. O Pro custa {proMonthly} CZK: tudo do Start mais recorrências, lembretes, modelos, logótipo e perfis adicionais. O pagamento anual antecipado equivale a {startAnnual}/{proAnnual} CZK por mês.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Faturar sem conta",
+      "questions": [
+        "Posso começar sem me registar?",
+        "Como crio uma fatura sem conta?"
+      ],
+      "answer": "Abre o gerador público sem registo, preenche emitente, cliente e itens e descarrega o PDF. O QR de pagamento exige um IBAN preenchido. O gerador não guarda a fatura numa conta nem a envia ao cliente; usa uma conta para manter os documentos guardados.",
+      "route": "/generator"
+    }
+  ],
+  "sk": [
+    {
+      "id": "capabilities",
+      "title": "S čím ti Faktík pomôže",
+      "questions": [
+        "Čo vieš?",
+        "S čím mi pomôžeš?",
+        "Čo všetko dokáže Faktík?"
+      ],
+      "answer": "Pripravím návrh faktúry a načítam tvoje faktúry, klientov, súhrny výdavkov a podklady k orientačnému odhadu daní. Po kontrole a potvrdení môžem uložiť koncept, spravovať klientov a výdavky, zaznamenať platbu, poslať vystavenú faktúru a ovládať existujúce opakovania, šablóny a upomienky podľa tarify. Orientačný výpočet nájdeš v Daniach; vystavenie, nové opakovanie, nahratie účtenky a import či export dokončíš vo formulároch.",
+      "route": "/funkce",
+      "examples": [
+        "Priprav koncept faktúry pre uloženého klienta.",
+        "Koľko mám výdavkov tento mesiac?",
+        "Priprav mi podklady k daniam."
+      ]
+    },
+    {
+      "id": "expense-create",
+      "title": "Zadanie výdavku",
+      "questions": [
+        "Ako pridám výdavok?",
+        "Môžem evidovať výdavky cez Faktíka?"
+      ],
+      "answer": "Výdavky sú v tarife Start a Pro. Vo Výdavkoch zadaj dodávateľa, sumu, menu, dátum a kategóriu alebo mi ich napíš do chatu. Výdavok uložím až po kontrole a potvrdení zmeny. Účtenku priložíš vo formulári výdavku.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-ocr",
+      "title": "Čítanie účtenky z fotky",
+      "questions": [
+        "Ako prečítam účtenku z fotky?",
+        "Ako funguje rozpoznávanie účteniek?"
+      ],
+      "answer": "V Starte alebo Pro nahraj vo Výdavkoch obrázok JPEG, PNG alebo WebP a spusti čítanie. Pri zložitých snímkach môžeš zvoliť podrobné čítanie. Pred uložením skontroluj dodávateľa, dátum, menu a sumu. Funkcia je vo formulári; príloha PDF neznamená priame čítanie PDF v chate.",
+      "route": "/expenses"
+    },
+    {
+      "id": "receipt-inbox",
+      "title": "Účtenky e-mailom",
+      "questions": [
+        "Môžem posielať účtenky e-mailom?",
+        "Kde nájdem adresu na účtenky?"
+      ],
+      "answer": "V Starte a Pro nájdeš vo Výdavkoch svoju adresu. Pri dostupnom príjme e-mailov vznikne z prijatého dokladu výdavok na kontrolu. Údaje over. Adresu môžeš na stránke obnoviť; stará prestane fungovať. Doručenie konkrétneho e-mailu v chate neoverím.",
+      "route": "/expenses"
+    },
+    {
+      "id": "tax-estimate",
+      "title": "Odhad daní a odvodov",
+      "questions": [
+        "Ako funguje odhad daní?",
+        "Kde odhadnem dane a odvody?"
+      ],
+      "answer": "Otvor Dane v Starte alebo Pro. Dostupný model závisí od krajiny účtu, nie od jazyka chatu. Poskytne orientačný výpočet z podporovaných príjmov a výdavkov. Skontroluj predpoklady a vynechané meny. Nepodáva daňové priznanie ani neurčuje tvoju konečnú daňovú povinnosť.",
+      "route": "/dane"
+    },
+    {
+      "id": "tax-regimes",
+      "title": "Porovnanie daňových možností",
+      "questions": [
+        "Môžem porovnať skutočné a paušálne výdavky?",
+        "Môžem porovnať českú paušálnu daň?"
+      ],
+      "answer": "Pri českom nastavení účtu kalkulačka porovná skutočné výdavky, percentuálny výdavkový paušál a dostupnú českú paušálnu daň s orientačnými odvodmi. Ostatné podporované krajiny majú vlastný model. Uprav vstupy a podmienky over s účtovníkom; najlacnejšia zobrazená možnosť nepotvrdzuje splnenie všetkých zákonných podmienok.",
+      "route": "/dane"
+    },
+    {
+      "id": "finance-overview",
+      "title": "Financie a cashflow",
+      "questions": [
+        "Kde nájdem financie a cashflow?",
+        "Čo ukazuje finančný prehľad?"
+      ],
+      "answer": "Financie nájdeš v Prehľade. Free má základný prehľad faktúr; Start a Pro pridávajú grafy príjmov a výdavkov a ďalšie súhrny. Vychádzajú z uložených dokladov a ich stavov, nie zo živého zostatku bankového účtu. Fakturačné súhrny v chate rozdeľujú meny.",
+      "route": "/dashboard"
+    },
+    {
+      "id": "clients-ares",
+      "title": "Klienti a ARES",
+      "questions": [
+        "Ako nájdem českú firmu?",
+        "Vie Faktík vyhľadať firmu v ARES-e?"
+      ],
+      "answer": "ARES vyhľadáva české firmy podľa ich českého IČO. Nie je to medzinárodný register. Pri fakturácii najprv overujem klientov uložených v tvojom účte. Firemné a kontaktné údaje skontroluj; vyhľadanie klienta neuloží. Vytvorenie, úprava a zmazanie vyžadujú tvoje potvrdenie.",
+      "route": "/clients"
+    },
+    {
+      "id": "bank-matching",
+      "title": "Párovanie bankových platieb",
+      "questions": [
+        "Je Fakturo priamo prepojené s bankou?",
+        "Ako funguje párovanie bankového výpisu?"
+      ],
+      "answer": "V Nastaveniach nahraj výpis CSV, TXT, ABO alebo GPC, skontroluj návrhy a potvrď faktúry na označenie ako zaplatené. Funkcia je aj vo Free. Ide o ručný import bez priamej bankovej synchronizácie. Bankový súbor v chate nenahrávam a peniaze neprevádzam.",
+      "route": "/settings#parovani"
+    },
+    {
+      "id": "recurring-create",
+      "title": "Nová pravidelná fakturácia",
+      "questions": [
+        "Ako vytvorím pravidelnú faktúru?",
+        "Vie Faktík založiť nové opakovanie?"
+      ],
+      "answer": "Nové opakovanie vytvoríš v Pro vo formulári pravidelnej fakturácie. Vyber klienta, položky, interval a ďalšie údaje. Ukážem ti cestu, ale nové opakovanie v chate nezakladám. Existujúce opakovania majú samostatné ovládanie s potvrdením.",
+      "route": "/recurring"
+    },
+    {
+      "id": "recurring-control",
+      "title": "Ovládanie existujúceho opakovania",
+      "questions": [
+        "Vie Faktík pozastaviť pravidelnú faktúru?",
+        "Môžem obnoviť opakovanie v chate?"
+      ],
+      "answer": "V Pro načítam tvoje existujúce opakovania a pripravím pozastavenie, obnovenie alebo zmazanie vybraného záznamu. Najprv zmenu skontroluj a potvrď. Nevytvorí sa nové opakovanie ani sa nezmažú už vystavené faktúry.",
+      "route": "/recurring"
+    },
+    {
+      "id": "reminders",
+      "title": "Automatické upomienky",
+      "questions": [
+        "Ako zapnem automatické upomienky?",
+        "Vie Faktík zmeniť tón upomienok?"
+      ],
+      "answer": "Automatické upomienky vyžadujú Pro. V Nastaveniach vyber termíny voči splatnosti a priateľský, vecný alebo formálny tón; zmenu môžem pripraviť na potvrdenie. Prázdny zoznam termínov ich vypne. Zmena nastavenia neznamená, že konkrétny e-mail už bol odoslaný.",
+      "route": "/settings#upominky"
+    },
+    {
+      "id": "accounting-export",
+      "title": "Účtovné exporty",
+      "questions": [
+        "Ako exportujem faktúry pre účtovníctvo?",
+        "Aké účtovné formáty sú dostupné?"
+      ],
+      "answer": "V Starte alebo Pro vyber rok a formát v Nastaveniach → Export. Pre českú krajinu účtu sú Pohoda, ISDOC a UBL; pre ostatné UBL, Xero a QuickBooks. CSV faktúr a klientov je vo všetkých tarifách; CSV výdavkov vyžaduje platenú tarifu. Súbory stiahni v aplikácii.",
+      "route": "/settings#export"
+    },
+    {
+      "id": "data-import",
+      "title": "Import faktúr a klientov",
+      "questions": [
+        "Ako prenesiem údaje z inej aplikácie?",
+        "Aké súbory môžem importovať?"
+      ],
+      "answer": "Import podporuje ISDOC, ISDOCX, XML s obsahom ISDOC, CSV a ZIP s podporovanými súbormi. Skontroluj náhľad, priraď stĺpce CSV a potvrď. Limity tarify zostávajú. XLS/XLSX najprv preveď na CSV. Nejde o synchronizáciu pôvodnej aplikácie; bankové výpisy majú iný formulár.",
+      "route": "/import"
+    },
+    {
+      "id": "supplier-profiles",
+      "title": "Údaje a profily dodávateľa",
+      "questions": [
+        "Kde zmením údaje svojej firmy?",
+        "Môžem mať viac profilov dodávateľa?"
+      ],
+      "answer": "Údaje firmy a predvolený profil spravuješ v Nastaveniach. Viac profilov a logo sú v Pro, vlastná farba faktúry od Startu. Pre koncept v chate použijem overený predvolený alebo jediný profil. Profily a bankové údaje meníš vo formulári, nie v chate.",
+      "route": "/settings#dodavatel"
+    },
+    {
+      "id": "invoice-draft",
+      "title": "Príprava konceptu faktúry",
+      "questions": [
+        "Vie Faktík uložiť koncept faktúry?",
+        "Ako pripravím faktúru s Faktíkom?"
+      ],
+      "answer": "Napíš klienta, položky, množstvá, ceny, menu a údaje o DPH. S overeným profilom dodávateľa môžem ponúknuť uloženie konceptu po potvrdení; nejasné DPH najprv doplníme. Doklad skontroluj a vystav v editore. Bez účtu môžeš pokračovať vo verejnom generátore.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "quotes",
+      "title": "Cenové ponuky",
+      "questions": [
+        "Ako vytvorím cenovú ponuku?",
+        "Vie Faktík uložiť ponuku?"
+      ],
+      "answer": "Cenové ponuky sú v Starte a Pro. V editore nového dokladu zvoľ ponuku, zadaj klienta a položky a skontroluj výsledok. Existujúcu ponuku môžeš previesť na koncept faktúry. Ukážem ti editor, ale novú ponuku v chate neuložím.",
+      "route": "/invoices/new"
+    },
+    {
+      "id": "plans",
+      "title": "Tarify a oprávnenia",
+      "questions": [
+        "Ktorá tarifa obsahuje výdavky a dane?",
+        "Koľko stoja Start a Pro?"
+      ],
+      "answer": "Free má neobmedzené faktúry pre najviac 5 klientov a párovanie bankových výpisov. Start stojí {startMonthly} CZK mesačne: výdavky, ponuky, finančné a daňové odhady a účtovné exporty. Pro stojí {proMonthly} CZK: všetko zo Startu plus opakovania, upomienky, šablóny, logo a ďalšie profily. Ročná platba vopred vychádza na {startAnnual}/{proAnnual} CZK mesačne.",
+      "route": "/cenik"
+    },
+    {
+      "id": "invoice-guest",
+      "title": "Faktúra bez registrácie",
+      "questions": [
+        "Môžem začať bez registrácie?",
+        "Ako vytvorím faktúru bez účtu?"
+      ],
+      "answer": "Bez registrácie otvor verejný generátor, vyplň dodávateľa, odberateľa a položky a stiahni PDF. QR platba vyžaduje vyplnený IBAN. Generátor neukladá doklad do účtu ani ho neposiela klientovi; na uloženú evidenciu použi účet.",
+      "route": "/generator"
+    }
+  ]
+}

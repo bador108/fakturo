@@ -1,10 +1,11 @@
 import type { ModelAction } from './types'
 import { APP_AREAS } from './tasks'
 import { TaskError } from './task-server'
+import { FINANCIAL_SUMMARY_LIMIT, financialWindow, summarizeExpenses, summarizeTaxInputs } from './account-summary'
 
 const getDatabase = async () => (await import('@/lib/supabase')).createServiceClient()
 const getPlan = async (userId: string) => (await import('@/lib/plan')).getUserPlan(userId)
-interface Dependencies { getDb?: typeof getDatabase; getPlan?: typeof getPlan }
+interface Dependencies { getDb?: typeof getDatabase; getPlan?: typeof getPlan; now?: () => Date }
 const CLIENT_PAGE_SIZE = 25
 const MAX_CLIENT_OFFSET = 10_000
 const areas = {
@@ -27,10 +28,24 @@ export async function readAccount(action: ModelAction, userId: string | null, de
   const clientListing = action.area === 'clients' && !action.id
   const offset = action.offset ?? 0
   if (!Number.isInteger(offset) || offset < 0 || offset > MAX_CLIENT_OFFSET || (offset !== 0 && !clientListing)) throw new TaskError('INVALID_TASK')
-  const db = await (deps.getDb ?? getDatabase)()
   const plan = await (deps.getPlan ?? getPlan)(userId)
-  if (action.area === 'expenses' && !['start', 'pro'].includes(plan)) return { error: 'START_REQUIRED', area: action.area }
+  if (['expenses', 'expense_summary', 'tax_inputs'].includes(action.area) && !['start', 'pro'].includes(plan)) return { error: 'START_REQUIRED', area: action.area }
   if (['recurring', 'templates'].includes(action.area) && plan !== 'pro') return { error: 'PRO_REQUIRED', area: action.area }
+  const db = await (deps.getDb ?? getDatabase)()
+  if (action.area === 'expense_summary' || action.area === 'tax_inputs') {
+    // Aggregates are period-wide. Never silently ignore a record or name/status filter.
+    if (action.id || action.query || (action.status && action.status !== 'all')) throw new TaskError('INVALID_TASK')
+    const window = financialWindow(action.period ?? (action.area === 'tax_inputs' ? 'this_year' : 'this_month'), (deps.now ?? (() => new Date()))())
+    let expenseQuery = db.from('expenses').select('amount,currency,date,category', { count: 'exact' }).eq('user_id', userId).lt('date', window.endExclusive)
+    if (window.start) expenseQuery = expenseQuery.gte('date', window.start)
+    expenseQuery = expenseQuery.order('date', { ascending: false }).order('id', { ascending: false }).limit(FINANCIAL_SUMMARY_LIMIT)
+    if (action.area === 'expense_summary') return summarizeExpenses(await expenseQuery, window)
+    let invoiceQuery = db.from('invoices').select('status,subtotal,currency,issue_date,invoice_type', { count: 'exact' }).eq('user_id', userId).in('status', ['paid', 'sent', 'overdue']).in('invoice_type', ['faktura', 'opravny']).lt('issue_date', window.endExclusive)
+    if (window.start) invoiceQuery = invoiceQuery.gte('issue_date', window.start)
+    invoiceQuery = invoiceQuery.order('issue_date', { ascending: false }).order('id', { ascending: false }).limit(FINANCIAL_SUMMARY_LIMIT)
+    const [invoices, expenses] = await Promise.all([invoiceQuery, expenseQuery])
+    return summarizeTaxInputs(invoices, expenses, window)
+  }
   if (action.area === 'profile') {
     const [user, profiles] = await Promise.all([
       db.from('users').select('full_name,country,locale,reminder_days,reminder_tone').eq('id', userId).maybeSingle(),

@@ -1,7 +1,7 @@
 import data from './knowledge.json'
 import type { AssistantLocale, Citation, InvoiceDraft } from './types'
 
-export const APP_AREAS = ['invoices', 'clients', 'expenses', 'summary', 'profile', 'recurring', 'templates', 'notifications'] as const
+export const APP_AREAS = ['invoices', 'clients', 'expenses', 'expense_summary', 'tax_inputs', 'summary', 'profile', 'recurring', 'templates', 'notifications'] as const
 export type AppArea = typeof APP_AREAS[number]
 export const APP_PAGES = ['dashboard', 'invoices', 'new_invoice', 'clients', 'expenses', 'finance', 'taxes', 'recurring', 'settings', 'templates', 'sender_profiles', 'reminders', 'import', 'messages', 'billing'] as const
 export type AppPage = typeof APP_PAGES[number]

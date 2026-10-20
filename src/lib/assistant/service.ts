@@ -13,6 +13,7 @@ import { clientListRequest, clientListReply } from './client-list'
 import { expenseHistoryQuestion, invoiceTaxQuestion } from './progressive'
 import { ASSISTANT_MAX_MESSAGES } from './history-limits'
 import { parseInvoiceDraft } from './draft'
+import { financialRequest, financialReply } from './financial-help'
 export { AssistantError }
 export function parseAssistantRequest(value: unknown): {locale:AssistantLocale;messages:AssistantMessage[]} {
  if(!value||typeof value!=='object')throw new AssistantError('INVALID_REQUEST',400)
@@ -48,6 +49,20 @@ export async function answerAssistant(input: ReturnType<typeof parseAssistantReq
   if(!await deps.consumeQuota())throw new AssistantError('RATE_LIMIT',429)
   try {return clientListReply(await deps.readAccount({kind:'read_account',answer:'',area:'clients',offset:listRequest.offset}),input.locale)}
   catch(error){if(!(error instanceof TaskError))throw error;return {answer:invoiceCopy(input.locale).unavailable,source:'knowledge',citations:[]}}
+ }
+ const financial=financialRequest(question)
+ if(financial&&deps.getSession&&deps.readAccount) {
+  const session=await deps.getSession()
+  if(!session.authenticated)return {answer:deps.signInMessage,source:'knowledge',citations:[],actions:[appLink(input.locale,financial.area==='tax_inputs'?'taxes':'expenses')]}
+  if(!await deps.consumeQuota())throw new AssistantError('RATE_LIMIT',429)
+  try {
+   const data=await deps.readAccount({kind:'read_account',answer:'',...financial})
+   if(data===null)return {answer:deps.signInMessage,source:'knowledge',citations:[]}
+   return financialReply(data,input.locale)
+  } catch(error) {
+   if(!(error instanceof TaskError))throw error
+   return financialReply({area:financial.area,error:error.code},input.locale)
+  }
  }
  const direct=directKnowledgeAnswer(question,input.locale,input.messages)
  if(direct)return direct

@@ -11,6 +11,7 @@ import { TaskConfirmationCard } from './assistant/TaskConfirmationCard'
 import { useMediaQuery } from '@/lib/useMediaQuery'
 import styles from './BotcraftWidget.module.css'
 import { assistantCopy, assistantErrorMessage } from '@/lib/assistant/copy'
+import { assistantSuggestions } from '@/lib/assistant/suggestions'
 import { DRAFT_EVENT, parseInvoiceDraft, savePendingDraft } from '@/lib/assistant/draft'
 import type { AssistantLocale, InvoiceDraft, Citation } from '@/lib/assistant/types'
 import { taskCopy } from '@/lib/assistant/task-copy'
@@ -27,14 +28,15 @@ interface Props {
   botId?: string
   locale?: AssistantLocale
   inApp?: boolean
+  page?: string
 }
 
-export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
+export function BotcraftWidget({ locale = 'cs', inApp = false, page = '' }: Props) {
   const copy = assistantCopy(locale)
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)') !== false
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<FaktikView>('chat')
-  const [suggestedQuestions, setSuggestedQuestions] = useState([copy.question, copy.pricingQuestion, copy.helpQuestion])
+  const suggestedQuestions = assistantSuggestions(locale, inApp, page)
   const [messages, setMessagesState] = useState<Message[]>(() => [newChatMessage('assistant', copy.welcome)])
   const setMessages = useCallback((update: Message[] | ((previous: Message[]) => Message[])) => setMessagesState(previous => (typeof update === 'function' ? update(previous) : update).slice(-CHAT_MAX_MESSAGES)), [])
   const [input, setInput] = useState('')
@@ -98,10 +100,6 @@ export function BotcraftWidget({ locale = 'cs', inApp = false }: Props) {
   const lastReplyRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const launcherRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    setSuggestedQuestions([copy.question, copy.pricingQuestion, copy.helpQuestion])
-  }, [copy.question, copy.pricingQuestion, copy.helpQuestion])
 
   useEffect(() => { if (!inApp) setView('chat') }, [inApp])
 

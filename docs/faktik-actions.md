@@ -72,6 +72,28 @@ Podporuje aktuální/předchozí měsíc, rok a vše. Při více než 1000 zázn
 částkový souhrn označený jako neúplný. Výdaje respektují Start/Pro, pravidelné
 faktury a šablony Pro.
 
+### Výdaje a podklady k daním
+
+`expense_summary` počítá evidované výdaje na serveru podle měny a uložené
+kategorie. `tax_inputs` připraví podklady z vlastních faktur a výdajů: zaplacené
+a nezaplacené faktury bez DPH (`subtotal`) a evidované částky výdajů. Zahrnuje
+jen faktury a opravné doklady, zachovává záporné opravy a odděluje měny.
+Oba přehledy respektují Start/Pro, vynechávají budoucí data a uvádějí neúplnost
+při omezení na posledních 1000 záznamů každého zdroje.
+
+Období odpovídá datu vystavení faktury nebo evidenci výdaje. Stav „zaplaceno“
+neprokazuje datum přijetí platby. Tyto podklady tedy nejsou peněžní deník,
+daňový základ ani potvrzení daňové uznatelnosti. Odkaz **Daně** otevře stávající
+kalkulačku, kde uživatel zkontroluje zemi a další vstupy. Faktík nepodává
+přiznání ani neplatí daň.
+
+Běžné požadavky „Kolik mám výdajů tento měsíc?“ a „Připrav mi podklady k daním“
+se vyřizují bez jazykového modelu, po ověření přihlášení a limitu. Údaje vznikají
+výhradně z nástroje nad účtem. Obecné návody napříč funkcemi jsou v
+`src/lib/assistant/feature-help.json`; příklady dotazů a úloh jsou v
+[faktik-scenarios.md](faktik-scenarios.md). Návrhy otázek v chatu odpovídají
+aktuální stránce aplikace a jen vyplní zprávu k odeslání.
+
 Běžné příkazy k výpisu vlastních klientů jsou v deseti jazycích obsloužené
 přímo z backendu bez volání jazykového modelu. „Další klienti“ načte následující
 stránku. Řazení je stabilní podle názvu a ID, počet výsledků odpovídá filtru;

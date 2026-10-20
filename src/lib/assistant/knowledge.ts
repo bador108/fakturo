@@ -2,6 +2,7 @@ import data from './knowledge.json'
 import { assistantCopy } from './copy'
 import help from './product-help.json'
 import { PRICES, FEATURES } from '../pricing'
+import { featureHelpEntries } from './feature-help'
 import type { AssistantLocale, AssistantReply, AssistantMessage } from './types'
 export interface Chunk { title: string; text: string; url: string; question?: string }
 export const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(new RegExp('[^\\p{L}\\p{N}]+', 'gu'), ' ').trim()
@@ -12,6 +13,9 @@ export function knowledgeChunks(locale: AssistantLocale): Chunk[] {
   const cached = cache.get(locale)
   if (cached) return cached
   const chunks: Chunk[] = [{ title: 'Fakturo', text: help[locale].aboutAnswer, url: href(locale, '/') }]
+  for (const entry of featureHelpEntries(locale)) {
+    chunks.push({ title: entry.title, question: entry.questions[0], text: entry.answer, url: href(locale, entry.route) })
+  }
   function walk(value: unknown, key: string, namespace: string) {
     if (/placeholder|example|sample/i.test(key)) return
     if (Array.isArray(value)) { value.forEach((v, index) => walk(v, `${key}.${index}`, namespace)); return }
@@ -49,7 +53,10 @@ function productAnswer(question: string, locale: AssistantLocale, messages: Assi
   const generatorAction = action(copy.generatorLink, '/generator')
   if (matches(copy.about)) return reply(copy.aboutAnswer, [generatorAction, action(copy.featuresLink, '/funkce')])
   if (matches(copy.guide) || key === clean(assistantCopy(locale).question)) return reply(copy.guideAnswer, [generatorAction, signupAction])
-  if (matches(copy.overview)) return reply(copy.overviewAnswer, [generatorAction, pricingAction, action(copy.featuresLink, '/funkce')])
+  if (matches(copy.overview)) {
+    const capabilities = featureHelpEntries(locale).find(entry => entry.id === 'capabilities')
+    return reply(capabilities?.answer ?? copy.overviewAnswer, [action(copy.featuresLink, '/funkce'), pricingAction, generatorAction])
+  }
   if (matches(copy.hello)) return reply(assistantCopy(locale).welcome, [generatorAction, pricingAction])
   if (matches(copy.matching) || key === clean(labels.features.bankMatching)) return reply(data.locales[locale].bankUpload.intro, [action(labels.features.bankMatching, '/invoices')])
 
@@ -77,10 +84,18 @@ function productAnswer(question: string, locale: AssistantLocale, messages: Assi
   return reply(answer, [pricingAction, signupAction])
 }
 export function directKnowledgeAnswer(question: string, locale: AssistantLocale, messages: AssistantMessage[] = []): AssistantReply | null {
+  const key = normalize(question)
+  // Curated aliases are public guides. Account reads and free-form tasks must
+  // continue through their scoped tools rather than a vaguely similar FAQ.
+  const feature = featureHelpEntries(locale).find(entry => entry.questions.some(alias => normalize(alias) === key))
+  if (feature) {
+    const link = { title: feature.title, url: href(locale, feature.route) }
+    const actions = feature.id === 'capabilities' ? [link, { title: help[locale].pricingLink, url: href(locale, '/cenik') }, { title: help[locale].generatorLink, url: href(locale, '/generator') }] : [link]
+    return { answer: feature.answer, source: 'knowledge', citations: [link], actions }
+  }
   const product = productAnswer(question, locale, messages)
   if (product) return product
   const chunks = knowledgeChunks(locale)
-  const key = normalize(question)
   const exact = chunks.find(c=>c.question && normalize(c.question) === key)
   // Accept a close product FAQ paraphrase, never an unrelated zero-score chunk.
   const stop = new Set(['jak','jake','jaky','jsem','jsou','fakturo','faktura','faktury','funguje','muzu','what','does','fakturo','work','with','have','your','this','that','como','comment','kann','eine','avec'])
@@ -98,12 +113,12 @@ export function directKnowledgeAnswer(question: string, locale: AssistantLocale,
 export function retrieveKnowledge(question: string, locale: AssistantLocale, limit = 5): Chunk[] {
   const terms = Array.from(new Set(normalize(question).split(' ').filter(t=>t.length > 2)))
   return knowledgeChunks(locale).map((chunk, order)=>{
-    const title = normalize(chunk.title), body = normalize(chunk.text)
+    const title = normalize(`${chunk.title} ${chunk.question ?? ''}`), body = normalize(chunk.text)
     const score = terms.reduce((n,t)=>n+(title.includes(t)?4:0)+(body.includes(t)?1:0),0)
     return { chunk, score, order }
   }).sort((a,b)=>b.score-a.score||a.order-b.order).slice(0,limit).map(row=>row.chunk)
 }
 export const pricingKnowledge = { currency: 'CZK', plans: PRICES, features: FEATURES }
 export function productKnowledge(locale: AssistantLocale) {
-  return { name: 'Fakturo', description: help[locale].aboutAnswer, assistant: 'Faktík', website: href(locale, '/') }
+  return { name: 'Fakturo', description: help[locale].aboutAnswer, assistant: 'Faktík', website: href(locale, '/'), capabilities: featureHelpEntries(locale).find(entry => entry.id === 'capabilities')?.answer }
 }
