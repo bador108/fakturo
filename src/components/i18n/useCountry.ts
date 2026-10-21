@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { useLocale } from 'next-intl'
-import { usePathname, useRouter } from '@/i18n/navigation'
+import { getPathname, usePathname, useRouter } from '@/i18n/navigation'
 import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, LOCALE_DEFAULT_COUNTRY, isCountryCode, type CountryCode, type Locale } from '@/lib/countries'
 import { useAccountCountry } from './AppCountry'
 
@@ -53,7 +53,12 @@ export function useCountry() {
     document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`
     setChosen(code)
     window.dispatchEvent(new Event(COUNTRY_CHOSEN_EVENT))
-    if (target !== locale) router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: target })
+    if (target !== locale) {
+      // next-intl's client router forces /cs/ before redirecting to the default
+      // locale. The RSC redirect drops fragments; navigate to the canonical URL
+      // directly so returning to Czech preserves the current settings section.
+      window.location.replace(getPathname({ locale: target, href: `${pathname}${window.location.search}${window.location.hash}` }))
+    }
     else router.refresh()
   }, [account, locale, pathname, router])
 

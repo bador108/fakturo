@@ -31,7 +31,7 @@ Migrace předpokládají stávající schéma a předchozí migrace 1–16. Jsou
 
 Migrace 17–21 byly 21. října 2026 úspěšně aplikované na produkční Supabase projekt `xiiaunjuhcdtzygauooc`. Předcházela jim čerstvá šifrovaná záloha a úspěšná obnova do izolovaného PostgreSQL 17. Následná kontrola potvrdila instalaci všech 12 sledovaných funkcí a zákaz přímého spuštění pro `anon` a `authenticated`.
 
-Produkční web `fakturo.online` byl následně přepnut na deployment `dpl_13wwUQRWbaCmNLoktbX5x2dif5Ze`. Chráněný health check vrátil HTTP 200 pro všech šest kontrol včetně nulového počtu zaseknutých úloh v obou frontách. Zpětný návrat řešit vrácením aplikace; aditivní sloupce/tabulky a doručovací záznamy ponechat. Neodstraňovat historii idempotency při vracení kódu.
+Produkční web `fakturo.online` byl následně přepnut na opravenou verzi. Chráněný health check vrátil HTTP 200 pro všech šest kontrol včetně nulového počtu zaseknutých úloh v obou frontách. Zpětný návrat řešit vrácením aplikace; aditivní sloupce/tabulky a doručovací záznamy ponechat. Neodstraňovat historii idempotency při vracení kódu.
 
 ## Ověření a hranice
 
@@ -47,8 +47,9 @@ Nepodepsaný Windows instalátor stále vyžaduje skutečnou podpisovou identitu
 
 ### Provedené ověření
 
-- Lokální regresní sada: 106/106, bez vynechaných testů. Stávající produktová sada: 34/34, asistent: 125/125.
+- Lokální regresní sada: 108/108, bez vynechaných testů. Stávající produktová sada: 34/34, asistent: 125/125.
 - Lint, TypeScript, produkční sestavení a GitHub CI prošly. Produkční dependency audit nehlásí žádnou zranitelnost; to není tvrzení o vývojových nástrojích.
 - Produkční PDF routy mají ve skutečných build traces všechny čtyři komprimované soubory Chromium a oba potřebné fonty.
 - [Úplná záloha a obnova](https://github.com/bador108/fakturo/actions/runs/39642430987) prošla včetně porovnání počtů řádků všech tabulek se stejným dumpem a kontroly velikostí/checksumů všech zálohovaných souborů.
 - Nativní `pg_net` ověření dosáhlo produkčního workeru s jednorázovým tokenem: HTTP 200, token spotřebovaný právě jednou, obě prázdné fronty zpracované bez odeslání zprávy. Aktivní cron má očekávaný desetiminutový interval a oprávnění spustit dispatcher.
+- Skutečný browserový test odhalil ztrátu fragmentu při návratu do výchozí češtiny přes RSC přesměrování. Změna jazyka nyní otevírá přímo kanonickou adresu vytvořenou pomocí `getPathname`; nové regresní případy zachovávají query i fragment v obou směrech.

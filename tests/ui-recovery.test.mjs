@@ -179,18 +179,19 @@ test('Manual import restores an editable retry state after a network error', asy
 })
 
 const countries = compile('src/lib/countries.ts')
-function countryHook({ chosen = 'CZ', locale = 'en', account = null, fetch = async () => { throw new Error('Must not write an account') }, search = '?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture', hash = '#details' } = {}) {
-  let index = 0, replaced = null, events = 0
+function countryHook({ chosen = 'CZ', locale = 'en', account = null, fetch = async () => { throw new Error('Must not write an account') }, pathname = '/sign-up', search = '?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture', hash = '#details' } = {}) {
+  let index = 0, replaced = null, events = 0, refreshes = 0, pathnameRequest = null
   const cookies = []
   const document = { get cookie() { return cookies.join('; ') }, set cookie(value) { cookies.push(value) } }
-  const router = { replace: (...args) => { replaced = args }, refresh: () => {} }
+  const router = { replace: () => { throw new Error('Soft locale navigation can drop fragments in the default-locale RSC redirect') }, refresh: () => { refreshes++ } }
   const run = handler('src/components/i18n/useCountry.ts', 'useCountry', {
-    ...countries, useLocale: () => locale, useRouter: () => router, usePathname: () => '/sign-up',
+    ...countries, useLocale: () => locale, useRouter: () => router, usePathname: () => pathname,
+    getPathname: args => { pathnameRequest = args; return `${args.locale === 'cs' ? '' : `/${args.locale}`}${args.href}` },
     useState: () => [index++ === 0 ? chosen : true, () => {}], useEffect: () => {}, useCallback: callback => callback,
-    useAccountCountry: () => account, document, window: { location: { search, hash }, dispatchEvent: () => { events++ } },
+    useAccountCountry: () => account, document, window: { location: { search, hash, replace: href => { replaced = href } }, dispatchEvent: () => { events++ } },
     fetch, COUNTRY_CHOSEN_EVENT: 'country-chosen',
   })
-  return { hook: run(), replaced: () => replaced, cookie: () => document.cookie, events: () => events }
+  return { hook: run(), replaced: () => replaced, pathnameRequest: () => pathnameRequest, refreshes: () => refreshes, cookie: () => document.cookie, events: () => events }
 }
 
 test('Explicit business country is independent of the interface language', () => {
@@ -204,10 +205,32 @@ test('Explicit business country is independent of the interface language', () =>
 test('Changing public language preserves the authentication query and hash without changing account data', async () => {
   const result = countryHook({ locale: 'cs' })
   await result.hook.apply('CZ', 'en')
-  assert.equal(result.replaced()[0], '/sign-up?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture#details')
-  assert.equal(result.replaced()[1].locale, 'en')
+  assert.equal(result.replaced(), '/en/sign-up?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture#details')
+  assert.equal(result.pathnameRequest().locale, 'en')
+  assert.equal(result.pathnameRequest().href, '/sign-up?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture#details')
   assert.match(result.cookie(), /^fakturo_country=CZ;/)
   assert.match(result.cookie(), /fakturo_locale=en;/)
+})
+
+test('Returning an account to Czech uses canonical full navigation and preserves the settings fragment', async () => {
+  let saved
+  const result = countryHook({ locale: 'en', account: countries.COUNTRIES.CZ, pathname: '/settings', search: '?qa=country-language', hash: '#zeme',
+    fetch: async (url, options) => { saved = { url, body: JSON.parse(options.body) }; return { ok: true } } })
+  await result.hook.apply('CZ', 'cs')
+  assert.equal(saved.url, '/api/settings/country')
+  assert.deepEqual(saved.body, { country: 'CZ', locale: 'cs' })
+  assert.equal(result.pathnameRequest().locale, 'cs')
+  assert.equal(result.pathnameRequest().href, '/settings?qa=country-language#zeme')
+  assert.equal(result.replaced(), '/settings?qa=country-language#zeme')
+  assert.equal(result.refreshes(), 0)
+})
+
+test('Saving the current locale refreshes after persistence without changing the URL', async () => {
+  const result = countryHook({ locale: 'cs', account: countries.COUNTRIES.CZ, fetch: async () => ({ ok: true }) })
+  await result.hook.apply('CZ', 'cs')
+  assert.equal(result.replaced(), null)
+  assert.equal(result.pathnameRequest(), null)
+  assert.equal(result.refreshes(), 1)
 })
 
 test('Failed account-country save leaves cookie and navigation unchanged', async () => {
@@ -215,6 +238,7 @@ test('Failed account-country save leaves cookie and navigation unchanged', async
   await assert.rejects(result.hook.apply('US', 'en'), /COUNTRY_SAVE_FAILED/)
   assert.equal(result.cookie(), '')
   assert.equal(result.replaced(), null)
+  assert.equal(result.pathnameRequest(), null)
   assert.equal(result.events(), 0)
 })
 
