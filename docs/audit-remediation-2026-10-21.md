@@ -47,7 +47,7 @@ Nepodepsaný Windows instalátor stále vyžaduje skutečnou podpisovou identitu
 
 ### Provedené ověření
 
-- Lokální regresní sada: 114/114, bez vynechaných testů. Stávající produktová sada: 34/34, asistent: 125/125.
+- Regresní sada: 118/118, bez vynechaných testů. Stávající produktová sada: 34/34, asistent: 125/125.
 - Lint, TypeScript, produkční sestavení a GitHub CI prošly. Produkční dependency audit nehlásí žádnou zranitelnost; to není tvrzení o vývojových nástrojích.
 - Produkční PDF routy mají ve skutečných build traces všechny čtyři komprimované soubory Chromium a oba potřebné fonty.
 - [Úplná záloha a obnova](https://github.com/bador108/fakturo/actions/runs/39642430987) prošla včetně porovnání počtů řádků všech tabulek se stejným dumpem a kontroly velikostí/checksumů všech zálohovaných souborů.
@@ -56,3 +56,4 @@ Nepodepsaný Windows instalátor stále vyžaduje skutečnou podpisovou identitu
 - Po migracích a zapnutí scheduleru prošla také [čerstvá úplná záloha a obnova](https://github.com/bador108/fakturo/actions/runs/39679074458). Odesílací doména `fakturo.online` má v Resend stav `verified`; tato kontrola neposílá zprávu a nedokládá její doručení do schránky.
 - Sdílený číselný editor zachovává rozepsaný text místo převodu přechodného neplatného vstupu na nulu. Skutečný React 19 a Chrome ověřují fyzické klávesy v češtině i angličtině pro ceny `123.45`, `456.78`, `0.50`, množství `1.25`, českou čárku, mazání a externí změny hodnoty. Nativní číselný typ, validace, události a přístupnost zůstávají zachované.
 - Průběžné ukládání faktur a výdajů aktualizuje oznámení pouze při změně jeho stavu. Browserové testy skutečných produkčních callbacků ověřují dlouhé psaní bez nadbytečných renderů, obnovu rozepsaných údajů i chybu lokálního úložiště. Samotná lokální fixture nereprodukovala dříve zachycenou chybu React 185; její nepřítomnost se posuzuje také při plném průchodu produkčním dashboardem.
+- Jazykový middleware zachovává zakódované názvy klientů s doslovným `%`, včetně kanonického přesměrování z `/cs`. Stránka detailu jednou bezpečně dekóduje segment podle ověřeného chování nainstalovaného Next.js; doslovné `%` nezpůsobí výjimku. Názvy končící jako soubor (např. `firma.example`) také vždy procházejí přihlášením a lokalizací. Lokální Next server ověřil 18 kombinací skutečných cest; testy zahrnují i nezměněné cizí cíle a statické soubory.

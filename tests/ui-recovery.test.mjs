@@ -3,6 +3,15 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import ts from 'typescript'
+import { createRequire, registerHooks } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const { NextRequest, NextResponse } = require('next/server')
+const { unstable_doesMiddlewareMatch: matchesMiddleware } = require('next/experimental/testing/server')
+// Next normally resolves this extensionless ESM import inside its own loader.
+const intlResolution = registerHooks({ resolve(specifier, context, next) { return next(specifier === 'next/server' ? 'next/server.js' : specifier, context) } })
+const createIntlMiddleware = require('next-intl/middleware').default
+intlResolution.deregister()
 
 // Exercise the actual component handlers with transport/state substitutes. These
 // regressions need no customer account, browser session or production mutation.
@@ -17,7 +26,7 @@ function handler(file, name, globals = {}) {
   visit(tree)
   assert.ok(declaration, `${name} exists in ${file}`)
   const js = ts.transpileModule(`${declaration.getText(tree)}\nglobalThis.run = ${name}`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
-  const context = vm.createContext({ exports: {}, URLSearchParams, Event, ...globals })
+  const context = vm.createContext({ exports: {}, URL, URLSearchParams, Event, ...globals })
   vm.runInContext(js, context, { filename: file })
   return context.run
 }
@@ -248,6 +257,7 @@ test('Explicit Czech language is not redirected to the business country default'
     ...countries, localeOf, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
     NextResponse: { redirect: url => ({ redirected: url.pathname }) },
     intl: () => ({ localized: true, cookies: { set: () => {} } }),
+    preserveEncodedClientPath: () => {},
   })
   const values = { fakturo_country: 'US', fakturo_locale: 'cs' }
   const nextUrl = new URL('https://fakturo.test/generator')
@@ -256,6 +266,77 @@ test('Explicit Czech language is not redirected to the business country default'
   assert.equal(localize(request).localized, true)
   delete values.fakturo_locale
   assert.equal(localize(request).redirected, '/en/generator')
+})
+
+test('Client names containing percent survive the installed locale middleware without a second decode', () => {
+  const localeOf = handler('src/middleware.ts', 'localeOf', countries)
+  const preserveEncodedClientPath = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
+  const intl = createIntlMiddleware({ locales: countries.LOCALES, defaultLocale: 'cs', localePrefix: 'as-needed', localeDetection: false, localeCookie: false, alternateLinks: false })
+  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
+  for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', '100% ? # & + partner']) {
+    const segment = encodeURIComponent(name)
+    for (const prefix of ['', '/en', '/de', '/cs']) {
+      const request = new NextRequest(`https://fakturo.test${prefix}/clients/${segment}?source=fixture%20%C4%8D&returnTo=%2Finvoices%2Fnew`)
+      const response = localize(request)
+      const target = new URL(response.headers.get('x-middleware-rewrite') ?? response.headers.get('location'))
+      assert.equal(target.origin, request.nextUrl.origin)
+      assert.equal(target.pathname, `${prefix === '/cs' ? '' : prefix || '/cs'}/clients/${segment}`)
+      assert.equal(decodeURIComponent(target.pathname.split('/clients/')[1]), name)
+      assert.equal(target.searchParams.get('source'), 'fixture č')
+      assert.equal(target.searchParams.get('returnTo'), '/invoices/new')
+    }
+  }
+})
+
+test('Encoded client repair leaves other routes and external destinations untouched', () => {
+  const localeOf = handler('src/middleware.ts', 'localeOf', countries)
+  const preserve = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
+  const request = new NextRequest('https://fakturo.test/clients/100%25')
+  for (const [bare, target] of [
+    ['/invoices/100%25', 'https://fakturo.test/cs/invoices/100%25'],
+    ['/clients/ordinary', 'https://fakturo.test/cs/clients/ordinary'],
+    ['/clients/100%25/child', 'https://fakturo.test/cs/clients/100%25/child'],
+    ['/clients//100%25', 'https://fakturo.test/cs/clients//100%25'],
+    ['/api/clients/100%25', 'https://fakturo.test/cs/api/clients/100%25'],
+    ['/clients/100%', 'https://fakturo.test/cs/clients/100%'],
+    ['/clients/100%25%broken', 'https://fakturo.test/cs/clients/100%25%broken'],
+    ['/clients/100%25', 'https://external.test/cs/clients/100%25'],
+    ['/clients/100%25', 'https://fakturo.test/unsupported/clients/100%25'],
+    ['/clients/100%25', 'https://fakturo.test/cs/other/100%25'],
+  ]) {
+    const response = NextResponse.rewrite(target)
+    const original = response.headers.get('x-middleware-rewrite')
+    preserve(request, response, bare)
+    assert.equal(response.headers.get('x-middleware-rewrite'), original)
+  }
+  const redirect = NextResponse.redirect('https://external.test/clients/100%25')
+  preserve(request, redirect, '/clients/100%25')
+  assert.equal(redirect.headers.get('location'), 'https://external.test/clients/100%25')
+  assert.equal(redirect.headers.get('x-middleware-rewrite'), null)
+})
+
+test('Client names ending in a file-like suffix still receive locale and account middleware', () => {
+  const file = 'src/middleware.ts'
+  const tree = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.ESNext, true)
+  const declaration = tree.statements.filter(ts.isVariableStatement).flatMap(statement => [...statement.declarationList.declarations]).find(node => node.name.getText(tree) === 'config')
+  const config = vm.runInNewContext(`(${declaration.initializer.getText(tree)})`)
+  for (const locale of ['', ...countries.LOCALES.map(value => `/${value}`)]) {
+    for (const name of ['firm.example', 'Example s.r.o', '100% firm.example']) {
+      assert.equal(matchesMiddleware({ config, nextConfig: {}, url: `https://fakturo.test${locale}/clients/${encodeURIComponent(name)}` }), true)
+    }
+  }
+  for (const path of ['/logo.png', '/screenshots/dashboard.webp', '/_next/static/chunk.js', '/_vercel/insights/script.js']) {
+    assert.equal(matchesMiddleware({ config, nextConfig: {}, url: `https://fakturo.test${path}` }), false)
+  }
+})
+
+test('Client detail decodes the actual Next route segment exactly once and tolerates a literal percent', () => {
+  const decode = handler('src/app/[locale]/(dashboard)/clients/[name]/page.tsx', 'decodeClientRouteName')
+  for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', 'firm.example', '100% ? # & + partner']) {
+    assert.equal(decode(encodeURIComponent(name)), name)
+  }
+  assert.equal(decode('100% customer'), '100% customer')
+  assert.equal(decode('malformed%escape'), 'malformed%escape')
 })
 
 test('A new account preserves the independently chosen business country and language', async () => {

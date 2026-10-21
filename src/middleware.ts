@@ -40,6 +40,24 @@ function localeOf(pathname: string): string | null {
   return (LOCALES as readonly string[]).includes(seg) ? seg : null
 }
 
+function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath: string): void {
+  if (!barePath.includes('%25') || !/^\/clients\/[^/]+\/?$/.test(barePath)) return
+  try { decodeURIComponent(barePath) } catch { return }
+  const header = res.headers.has('x-middleware-rewrite') ? 'x-middleware-rewrite' : 'location'
+  const destination = res.headers.get(header)
+  if (!destination) return
+  const target = new URL(destination)
+  const targetLocale = localeOf(target.pathname)
+  const targetBarePath = targetLocale ? target.pathname.slice(targetLocale.length + 1) : target.pathname
+  if (target.origin !== req.nextUrl.origin || !/^\/clients\/[^/]+\/?$/.test(targetBarePath)) return
+  if (header === 'x-middleware-rewrite' && !targetLocale) return
+  // next-intl decodes %25 before constructing its rewrite or redirect. A client's
+  // literal % then becomes an invalid escape (or decodes twice in the page).
+  // Keep this one segment encoded until Next.js resolves the route parameter.
+  target.pathname = targetLocale ? `/${targetLocale}${barePath}` : barePath
+  res.headers.set(header, target.toString())
+}
+
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl
@@ -73,6 +91,7 @@ function localize(req: NextRequest): NextResponse {
   }
 
   const res = intl(req)
+  preserveEncodedClientPath(req, res, barePath)
   // Země podle IP (Vercel) — výběr země ji při první návštěvě nabídne jako první.
   const geo = req.headers.get('x-vercel-ip-country')
   if (geo && !country) res.cookies.set('fakturo_geo', geo, { path: '/', maxAge: 60 * 60 * 24, sameSite: 'lax' })
@@ -131,5 +150,5 @@ export default function middleware(req: NextRequest, ev: NextFetchEvent) {
 
 export const config = {
   // _vercel = Vercel Web Analytics (/_vercel/insights/view), nemá co dělat v Clerku.
-  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)'],
+  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)', '/clients/:path*', '/:locale(cs|en|de|fr|es|it|pl|nl|pt|sk)/clients/:path*'],
 }
