@@ -1,6 +1,7 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { InputHTMLAttributes, forwardRef, useId } from 'react'
+import { ControlledNumberInput } from './number-input'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
@@ -11,6 +12,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, id, ...props }, ref) => {
     const autoId = useId()
     const inputId = id ?? autoId
+    const Element = props.type === 'number' && props.value !== undefined && props.onChange ? ControlledNumberInput : 'input'
     return (
       <div className="flex flex-col gap-1">
         {label && (
@@ -18,7 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <input
+        <Element
           ref={ref}
           id={inputId}
           className={cn(

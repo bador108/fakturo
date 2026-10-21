@@ -11,7 +11,7 @@ Generováno z reálného stavu repa + živé Supabase schéma (ne z paměti/doha
 - **Auth:** Clerk v7 (`@clerk/nextjs/server` pro server, `@clerk/nextjs` pro client — nikdy neplést)
 - **DB:** Supabase Postgres + RLS, service-role klient (`createServiceClient()`) pro API routy
 - **Platby:** Stripe v22 (subscription checkout) + Stripe Checkout (payment link per faktura)
-- **Email:** Resend, sender `onboarding@resend.dev` (žádná vlastní ověřená doména)
+- **Email:** Resend, sender `Fakturo <info@fakturo.online>`; doména `fakturo.online` má ověřený stav `verified` (21. října 2026).
 - **PDF:** Puppeteer (`puppeteer-core` + `@sparticuz/chromium` na Vercelu) renderuje HTML → PDF. NE `@react-pdf/renderer` (mělo font-subsetting bug na české diakritice, odstraněno)
 - **Deploy:** Vercel, auto-deploy z `master`
 - **Windows:** Electron + NSIS v `desktop/`, samostatné závislosti a lockfile.
