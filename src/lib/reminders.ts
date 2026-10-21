@@ -44,7 +44,7 @@ function reminderBodyHtml(inv: ReminderInvoice, copy: ReminderCopy, ordinal: num
 }
 
 /** Projde odeslané faktury blízko/po splatnosti a pošle klientům upomínky e-mailem (Pro funkce). */
-export async function runReminders(): Promise<{ sent: number; failed: number }> {
+export async function runReminders({ deadline = Date.now() + 50_000 }: { deadline?: number } = {}): Promise<{ sent: number; failed: number }> {
   const db = createServiceClient()
   const today = new Date().toISOString().slice(0, 10)
 
@@ -111,7 +111,7 @@ export async function runReminders(): Promise<{ sent: number; failed: number }> 
     if (error) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
   }
 
-  return deliverReminderOutbox()
+  return deliverReminderOutbox({ deadline })
 }
 
 /** Retry-only worker: it does not regenerate today's reminder candidates. */
