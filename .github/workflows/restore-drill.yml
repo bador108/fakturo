@@ -68,6 +68,9 @@ jobs:
           create schema auth; create schema extensions;
           create extension if not exists "uuid-ossp" with schema extensions;
           create extension if not exists pgcrypto with schema extensions;
+          create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
+          create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt()->>'sub','')::uuid $$;
+          create function auth.role() returns text language sql stable as $$ select auth.jwt()->>'role' $$;
           SQL
           gpg --batch --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/passphrase" \
             --decrypt backup/fakturo-*.dump.gpg > "$RUNNER_TEMP/fakturo.dump"
@@ -78,6 +81,7 @@ jobs:
             --host=127.0.0.1 --username=postgres --dbname=fakturo_restore_ci "$RUNNER_TEMP/fakturo.dump" \
             > "$RUNNER_TEMP/restore.log" 2>&1; then
             echo 'Obnova selhala; neveřejný obsah dumpu se nevypisuje.' >&2
+            node -e 'const fs=require("node:fs"),s=fs.readFileSync(process.env.RUNNER_TEMP+"/restore.log","utf8"); for(const p of [/function ([A-Za-z0-9_.]+)\([^\n]*does not exist/g,/schema "([A-Za-z0-9_]+)" does not exist/g,/relation "([A-Za-z0-9_.]+)" does not exist/g,/type "([A-Za-z0-9_.]+)" does not exist/g,/role "([A-Za-z0-9_]+)" does not exist/g]) for(const m of s.matchAll(p))console.log("Chybějící závislost schématu: "+m[1]);'
             exit 1
           fi
           psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 -c \

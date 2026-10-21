@@ -32,6 +32,9 @@ const nextConfig = {
     '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
     '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
     '/api/invoices/[id]/send/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/api/cron/email-delivery': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/api/cron/recurring': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/api/admin/send-reminders': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
   },
   // The Windows installer is hosted separately in production, not inside a
   // serverless function. Local download routes can stream a local build.
