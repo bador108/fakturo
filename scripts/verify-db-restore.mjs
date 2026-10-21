@@ -56,6 +56,7 @@ async function countIsolatedTables(sql) {
 
 export async function verifyDbRestore(dataFile, tocFile, query = countIsolatedTables) {
   const tables = await countDumpRows(dataFile, tocFile)
+  if (!['users', 'invoices', 'invoice_items'].every(name => tables.some(table => table.name === name))) throw failure()
   // ONLY prevents inherited or partition descendants from being counted twice.
   const sql = tables.map((table, i) => `SELECT ${i}, count(*) FROM ONLY "public".${quote(table.name)};`).join('\n')
   const output = await query(sql)

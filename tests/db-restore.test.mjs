@@ -8,8 +8,8 @@ import { verifyDbRestore, countDumpRows } from '../scripts/verify-db-restore.mjs
 async function fixture(run, { data, toc } = {}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'fakturo-db-restore-'))
   const dataFile = path.join(directory, 'data.sql'), tocFile = path.join(directory, 'toc.txt')
-  await fs.writeFile(dataFile, data ?? '-- private fixture\nCOPY public.users (id, name) FROM stdin;\nuser_1\tPrivate Customer\nuser_2\tEscaped\\nNewline\n\\.\nCOPY public.invoices (id, notes) FROM stdin;\n\\\\.\t\\N\n\\.\nCOPY public.empty_table (id) FROM stdin;\n\\.\n')
-  await fs.writeFile(tocFile, toc ?? '1; 0 123 TABLE DATA public users postgres\n2; 0 124 TABLE DATA public invoices postgres\n3; 0 125 TABLE DATA public empty_table postgres\n')
+  await fs.writeFile(dataFile, data ?? '-- private fixture\nCOPY public.users (id, name) FROM stdin;\nuser_1\tPrivate Customer\nuser_2\tEscaped\\nNewline\n\\.\nCOPY public.invoices (id, notes) FROM stdin;\n\\\\.\t\\N\n\\.\nCOPY public.invoice_items (id) FROM stdin;\n\\.\n')
+  await fs.writeFile(tocFile, toc ?? '1; 0 123 TABLE DATA public users postgres\n2; 0 124 TABLE DATA public invoices postgres\n3; 0 125 TABLE DATA public invoice_items postgres\n')
   try { return await run(dataFile, tocFile) }
   finally {
     const resolved = path.resolve(directory)
@@ -49,8 +49,16 @@ test('Restore verification rejects absent COPY blocks, truncated streams and dup
 test('Quoted table identifiers remain identifiers and cannot inject SQL', async () => {
   await fixture(async (data, toc) => {
     await verifyDbRestore(data, toc, async sql => {
-      assert.equal(sql, 'SELECT 0, count(*) FROM ONLY "public"."odd""; table";')
-      return '0|1'
+      assert.equal(sql.split('\n')[3], 'SELECT 3, count(*) FROM ONLY "public"."odd""; table";')
+      return '0|0\n1|0\n2|0\n3|1'
     })
-  }, { data: 'COPY "public"."odd""; table" (id) FROM stdin;\nprivate\n\\.\n', toc: '1; 0 123 TABLE DATA public odd"; table postgres\n' })
+  }, { data: 'COPY public.users (id) FROM stdin;\n\\.\nCOPY public.invoices (id) FROM stdin;\n\\.\nCOPY public.invoice_items (id) FROM stdin;\n\\.\nCOPY "public"."odd""; table" (id) FROM stdin;\nprivate\n\\.\n', toc: '1; 0 123 TABLE DATA public users postgres\n2; 0 124 TABLE DATA public invoices postgres\n3; 0 125 TABLE DATA public invoice_items postgres\n4; 0 126 TABLE DATA public odd"; table postgres\n' })
+})
+
+test('A structurally incomplete dump cannot pass merely because its remaining tables restore', async () => {
+  await fixture(async (data, toc) => {
+    let queried = false
+    await assert.rejects(verifyDbRestore(data, toc, async () => { queried = true; return '0|0' }), /^Error: DATABASE_RESTORE_VERIFICATION_FAILED$/)
+    assert.equal(queried, false)
+  }, { data: 'COPY public.users (id) FROM stdin;\n\\.\n', toc: '1; 0 123 TABLE DATA public users postgres\n' })
 })
