@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
+import { ControlledNumberInput } from '@/components/ui/number-input'
 import { Select } from '@/components/ui/select'
 import { DatePicker } from '@/components/ui/date-picker'
 import { parseIso, toIso, todayIso } from '@/components/ui/calendar-utils'
@@ -218,14 +219,14 @@ export function RecurringInvoiceForm({ onCreated, onCancel }: Props) {
               aria-label={tf('itemPlaceholder')}
               className="flex-1 text-sm border border-slate-200 bg-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-soft"
             />
-            <input
+            <ControlledNumberInput
               type="number"
               value={item.quantity}
               onChange={e => setItem(i, 'quantity', e.target.value)}
               aria-label={tf('colQty')}
               className="w-16 text-sm border border-slate-200 bg-white rounded-lg px-2 py-2 focus:outline-none focus:ring-2 focus:ring-brand-soft"
             />
-            <input
+            <ControlledNumberInput
               type="number"
               value={item.unit_price}
               onChange={e => setItem(i, 'unit_price', e.target.value)}
