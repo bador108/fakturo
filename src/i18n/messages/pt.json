@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · encontrei uma correspondência para # fatura} other { · encontrei uma correspondência para # faturas}}",
     "noMatches": " · sem correspondência com faturas em aberto",
     "markPaid": "{count, plural, one {Marcar # fatura como paga} other {Marcar # faturas como pagas}}",
-    "uploadOther": "Carregar um extrato diferente"
+    "uploadOther": "Carregar um extrato diferente",
+    "noneUpdated": "Nenhuma fatura foi atualizada. Atualize o estado das faturas e tente a conciliação novamente.",
+    "notUpdated": "{count} faturas não foram atualizadas. Atualize o estado antes de tentar novamente."
   },
   "countrySettings": {
     "country": "País onde a empresa opera",

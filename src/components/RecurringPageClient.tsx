@@ -7,6 +7,7 @@ import { useFormat } from '@/components/i18n/AppCountry'
 import { RecurringInvoiceForm } from '@/components/RecurringInvoiceForm'
 import { ProUpsell } from '@/components/ProUpsell'
 import { ErrorState, ListSkeleton } from '@/components/ui/states'
+import { useToast } from '@/components/Toast'
 import type { RecurringInvoice } from '@/types'
 
 interface Props {
@@ -16,11 +17,14 @@ interface Props {
 export function RecurringPageClient({ isProPlan }: Props) {
   const t = useTranslations('recurringList')
   const tr = useTranslations('recurringForm')
+  const tc = useTranslations('common')
+  const { showError } = useToast()
   const { date } = useFormat()
   const [items, setItems] = useState<RecurringInvoice[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
   const [showForm, setShowForm] = useState(false)
+  const [pendingId, setPendingId] = useState<string | null>(null)
 
   const load = useCallback(() => {
     if (!isProPlan) { setLoading(false); return }
@@ -36,18 +40,30 @@ export function RecurringPageClient({ isProPlan }: Props) {
   useEffect(() => { load() }, [load])
 
   async function toggleActive(id: string, current: boolean) {
-    await fetch(`/api/recurring/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ is_active: !current }),
-    })
-    setItems(prev => prev.map(r => r.id === id ? { ...r, is_active: !current } : r))
+    if (pendingId) return
+    setPendingId(id)
+    try {
+      const res = await fetch(`/api/recurring/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: !current }),
+      })
+      const updated = await res.json().catch(() => null)
+      if (!res.ok || updated?.id !== id || typeof updated.is_active !== 'boolean') { showError(tc('error')); return }
+      setItems(prev => prev.map(r => r.id === id ? { ...r, is_active: updated.is_active } : r))
+    } catch { showError(tc('checkConnection')) }
+    finally { setPendingId(null) }
   }
 
   async function deleteRecurring(id: string) {
-    if (!confirm(t('confirmDelete'))) return
-    await fetch(`/api/recurring/${id}`, { method: 'DELETE' })
-    setItems(prev => prev.filter(r => r.id !== id))
+    if (pendingId || !confirm(t('confirmDelete'))) return
+    setPendingId(id)
+    try {
+      const res = await fetch(`/api/recurring/${id}`, { method: 'DELETE' })
+      if (!res.ok) { showError(tc('error')); return }
+      setItems(prev => prev.filter(r => r.id !== id))
+    } catch { showError(tc('checkConnection')) }
+    finally { setPendingId(null) }
   }
 
   if (!isProPlan) {
@@ -125,6 +141,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
                 </span>
                 <button
                   onClick={() => toggleActive(r.id, r.is_active)}
+                  disabled={pendingId !== null}
                   className="text-slate-400 hover:text-brand transition"
                   title={r.is_active ? t('pause') : t('activate')}
                   aria-label={r.is_active ? t('pause') : t('activate')}
@@ -133,6 +150,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
                 </button>
                 <button
                   onClick={() => deleteRecurring(r.id)}
+                  disabled={pendingId !== null}
                   className="text-slate-300 hover:text-red-500 transition"
                   title={t('delete')}
                   aria-label={t('delete')}

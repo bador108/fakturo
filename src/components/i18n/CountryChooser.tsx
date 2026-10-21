@@ -24,6 +24,12 @@ const COPY: Record<Locale, { title: string; text: string; country: string; langu
   sk: { title: 'Odkiaľ fakturuješ', text: 'Podľa krajiny nastavíme menu, DPH a dane na faktúrach. Jazyk si môžeš zvoliť iný.', country: 'Krajina', language: 'Jazyk', cta: 'Pokračovať', close: 'Zavrieť', noVat: 'bez DPH' },
 }
 
+// The root chooser is outside the dashboard's account provider. Account pages
+// already use the saved business country and must never offer the public chooser.
+function skipCountryChooser(path: string): boolean {
+  return /^\/(?:dashboard|invoices|clients|expenses|dane|finance|recurring|settings|zpravy|import|checkout|f|ucetni|desktop)(?:\/|$)/.test(path)
+}
+
 // Při první návštěvě (bez uložené země) okno uprostřed: země + jazyk. Navržená země podle IP / prohlížeče.
 export function CountryChooser() {
   const { chosen, ready, apply, locale } = useCountry()
@@ -39,7 +45,7 @@ export function CountryChooser() {
 
   useEffect(() => {
     // Odkaz na fakturu otevírá klient dodavatele a v appce platí země z účtu — tam okno nevnucujeme.
-    if (!ready || chosen || account || pathname.startsWith('/f/')) return
+    if (!ready || chosen || account || skipCountryChooser(pathname)) return
     const s = suggestCountry(LOCALE_DEFAULT_COUNTRY[locale])
     // Navržená země první, zbytek podle abecedy v jejím jazyce
     const names = new Intl.DisplayNames([COUNTRIES[s].locale], { type: 'region' })
@@ -51,7 +57,7 @@ export function CountryChooser() {
     return () => clearTimeout(t)
   }, [ready, chosen, account, pathname, locale])
 
-  const open = visible && !chosen
+  const open = visible && !chosen && !account && !skipCountryChooser(pathname)
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow

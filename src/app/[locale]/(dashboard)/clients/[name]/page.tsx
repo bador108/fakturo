@@ -10,11 +10,18 @@ import { formatCurrency, formatDate } from '@/lib/utils'
 import { FileText, ArrowLeft, TrendingUp, Clock, CheckCircle } from 'lucide-react'
 import type { Invoice } from '@/types'
 
-export default async function ClientDetailPage({ params }: { params: { name: string } }) {
+function decodeClientRouteName(value: string): string {
+  // The installed Next runtime passes the encoded segment to this page. Decode
+  // once; a literal percent in an already readable value must never throw.
+  try { return decodeURIComponent(value) } catch { return value }
+}
+
+export default async function ClientDetailPage({ params: paramsPromise }: { params: Promise<{ name: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return null
 
-  const clientName = decodeURIComponent(params.name)
+  const clientName = decodeClientRouteName(params.name)
   const t = await getTranslations('clientDetail')
   const { country } = await getUserRegion(userId)
   const money = (n: number, currency: string = country.currency) => formatCurrency(n, currency, country.formatLocale)

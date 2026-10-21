@@ -60,6 +60,11 @@ export default function SignUpPage() {
     setError(null)
     setGoogleLoading(true)
     try {
+      if (window.fakturoDesktop) {
+        await window.fakturoDesktop.signIn()
+        setGoogleLoading(false)
+        return
+      }
       await clerk.client.signUp.authenticateWithRedirect({
         strategy: 'oauth_google',
         redirectUrl: localized(authReturnHref('/sign-in/sso-callback', returnTo ?? '/dashboard')),

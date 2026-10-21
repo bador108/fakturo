@@ -166,9 +166,12 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
     if (fingerprint === persisted.current) return true
     const saved = saveFormCache(browserFormStorage(), assistantScope, cacheRecord, baseline, value, sanitizeInvoiceFormData, Date.now(), source.current)
     if (saved) persisted.current = fingerprint
-    setDraftNotice(previous => saved ? previous === 'restored' ? previous : 'saved' : 'unavailable')
+    // This callback also runs during effect cleanup while typing. Do not queue
+    // another React update when the visible cache status has not changed.
+    const nextNotice = saved ? draftNotice === 'restored' ? 'restored' : 'saved' : 'unavailable'
+    if (nextNotice !== draftNotice) setDraftNotice(nextNotice)
     return saved
-  }, [assistantScope, locked, cacheRecord, baseline, session])
+  }, [assistantScope, locked, cacheRecord, baseline, session, draftNotice])
 
   useEffect(() => {
     if (session.status !== 'ready' || cacheInitialized.current || !assistantScope || locked) return

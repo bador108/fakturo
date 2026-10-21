@@ -7,7 +7,8 @@ import type { Invoice, InvoiceItem } from '@/types'
 
 // Daňový doklad k přijaté platbě: plátce DPH ho vystaví do 15 dnů od přijetí zálohy.
 // Vznikne jako koncept s položkami zálohové faktury a DUZP = dnes (uživatel upraví na den platby).
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const t = await apiT(req)

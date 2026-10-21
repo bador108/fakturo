@@ -7,11 +7,14 @@ import { cn } from '@/lib/utils'
 import { CountryFlag } from './CountryFlag'
 import { CountryList } from './CountryList'
 import { useCountry } from './useCountry'
+import { useToast } from '@/components/Toast'
 
 // Tlačítko s vlajkou: otevře seznam zemí. Na mobilu jako spodní panel. V horní liště se otevírá dolů,
 // v patičce postranního panelu appky nahoru (placement="top-start").
 export function CountrySwitcher({ className, compact = false, placement = 'bottom-end' }: { className?: string; compact?: boolean; placement?: 'bottom-end' | 'top-start' }) {
   const t = useTranslations('country')
+  const tc = useTranslations('common')
+  const { showError } = useToast()
   const { country, apply, locale } = useCountry()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -50,7 +53,7 @@ export function CountrySwitcher({ className, compact = false, placement = 'botto
             )}
           >
             <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">{t('switcherLabel')}</p>
-            <CountryList locale={locale} selected={country} onSelect={code => { setOpen(false); apply(code) }} />
+            <CountryList locale={locale} selected={country} onSelect={code => { setOpen(false); void apply(code).catch(() => showError(tc('error'))) }} />
             <p className="px-3 pb-1 pt-3 text-xs leading-relaxed text-slate-400">{t('switcherHint')}</p>
           </div>
         </>

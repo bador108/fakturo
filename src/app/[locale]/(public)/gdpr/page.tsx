@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { GdprEn } from '@/components/legal/GdprEn'
 import type { Locale } from '@/lib/countries'
 
 // Česky závazné znění, ostatní jazyky dostanou anglický překlad (canonical na /en/gdpr).
-export function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const languages = { cs: '/gdpr', en: '/en/gdpr', 'x-default': '/en/gdpr' }
   if (locale === 'cs') {
     return {
@@ -52,7 +54,8 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
-export default function GdprPage({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function GdprPage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await paramsPromise
   setRequestLocale(locale)
   // Mimo češtinu se ukazuje anglický text — čtečky a vyhledávače musí vědět, že je anglicky
   return locale === 'cs' ? <GdprCs /> : <div lang="en"><GdprEn /></div>
@@ -89,7 +92,7 @@ function GdprCs() {
             'Transakční data: faktury, platby, historické záznamy',
             'Technické údaje: IP adresa, typ prohlížeče, cookies, logy',
           ]} />
-          <p style={{ marginTop: 12 }}>Údaje o vašich klientech a dodavatelích, které do aplikace zadáte, zpracováváme jen pro vás. Jejich správcem jste vy, my jsme zpracovatel. Podmínky tohoto zpracování upravuje článek 9 <a href="/obchodni-podminky" style={{ color: C.primary, textDecoration: 'none' }}>obchodních podmínek</a>.</p>
+          <p style={{ marginTop: 12 }}>Údaje o vašich klientech a dodavatelích, které do aplikace zadáte, zpracováváme jen pro vás. Jejich správcem jste vy, my jsme zpracovatel. Podmínky tohoto zpracování upravuje článek 9 <Link href="/obchodni-podminky" style={{ color: C.primary, textDecoration: 'none' }}>obchodních podmínek</Link>.</p>
         </Section>
 
         <Section title="3. Účel a právní základ zpracování">

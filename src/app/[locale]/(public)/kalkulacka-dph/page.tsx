@@ -41,7 +41,8 @@ const link = { color: C.primary, textDecoration: 'underline', textUnderlineOffse
 const th = { textAlign: 'right', padding: '10px 12px', fontWeight: 600, color: C.fg, borderBottom: `1px solid ${C.border}`, whiteSpace: 'nowrap' } as const
 const td = { textAlign: 'right', padding: '10px 12px', borderBottom: `1px solid ${C.border}`, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } as const
 
-export default function VatCalculatorPage({ params: { locale } }: { params: { locale: string } }) {
+export default async function VatCalculatorPage({ params: paramsPromise }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await paramsPromise
   if (locale !== 'cs') notFound()
   setRequestLocale(locale)
 

@@ -7,7 +7,8 @@ import { alternates, localeCountry } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { demoAmount, formatMoney } from '@/lib/money'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'recurringPage' })
   return { alternates: alternates(locale, '/pravidelne-fakturace'), title: t('metaTitle'), description: t('metaDescription') }
 }
@@ -25,7 +26,8 @@ const disp = { letterSpacing: -2, fontWeight: 600 }
 
 const WHO_ICONS = [Code2, Palette, PenLine, Camera]
 
-export default function PravidelneFacturacePage({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function PravidelneFacturacePage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await paramsPromise
   setRequestLocale(locale)
   return <Content />
 }

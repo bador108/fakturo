@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
-import { COUNTRIES, COUNTRY_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode } from '@/lib/countries'
+import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode, isLocale } from '@/lib/countries'
 import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
@@ -12,10 +12,12 @@ const intl = createIntlMiddleware(routing)
 const L = `/:locale(${LOCALES.join('|')})`
 const appPaths = ['/dashboard', '/invoices', '/clients', '/expenses', '/dane', '/finance', '/recurring', '/settings', '/zpravy', '/import', '/checkout']
 const authPaths = ['/sign-in', '/sign-up']
+const isDesktopPage = createRouteMatcher(['/desktop/(.*)', `${L}/desktop/(.*)`])
 const isProtectedPage = createRouteMatcher(appPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
 const isAuthPage = createRouteMatcher(authPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
 
 const isPublicApi = createRouteMatcher([
+  '/api/desktop/status',
   '/api/pdf/public/(.*)',
   '/api/inbound/(.*)',
   '/api/cron/(.*)',
@@ -38,6 +40,24 @@ function localeOf(pathname: string): string | null {
   return (LOCALES as readonly string[]).includes(seg) ? seg : null
 }
 
+function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath: string): void {
+  if (!barePath.includes('%25') || !/^\/clients\/[^/]+\/?$/.test(barePath)) return
+  try { decodeURIComponent(barePath) } catch { return }
+  const header = res.headers.has('x-middleware-rewrite') ? 'x-middleware-rewrite' : 'location'
+  const destination = res.headers.get(header)
+  if (!destination) return
+  const target = new URL(destination)
+  const targetLocale = localeOf(target.pathname)
+  const targetBarePath = targetLocale ? target.pathname.slice(targetLocale.length + 1) : target.pathname
+  if (target.origin !== req.nextUrl.origin || !/^\/clients\/[^/]+\/?$/.test(targetBarePath)) return
+  if (header === 'x-middleware-rewrite' && !targetLocale) return
+  // next-intl decodes %25 before constructing its rewrite or redirect. A client's
+  // literal % then becomes an invalid escape (or decodes twice in the page).
+  // Keep this one segment encoded until Next.js resolves the route parameter.
+  target.pathname = targetLocale ? `/${targetLocale}${barePath}` : barePath
+  res.headers.set(header, target.toString())
+}
+
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl
@@ -57,11 +77,12 @@ function localize(req: NextRequest): NextResponse {
     url.pathname = `/en${barePath}`
     return NextResponse.redirect(url)
   }
-  // Adresa bez jazyka + vybraná země s jiným jazykem → přesměrovat do jejího jazyka.
+  // Explicitně zvolený jazyk má přednost před výchozím jazykem země.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
   const country = req.cookies.get(COUNTRY_COOKIE)?.value
-  if (!pageLocale && !czechGuide && isCountryCode(country) && !pathname.startsWith('/f/')) {
-    const wanted = COUNTRIES[country].locale
+  const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
+  const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
+  if (!pageLocale && !czechGuide && wanted && !pathname.startsWith('/f/')) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
@@ -70,6 +91,7 @@ function localize(req: NextRequest): NextResponse {
   }
 
   const res = intl(req)
+  preserveEncodedClientPath(req, res, barePath)
   // Země podle IP (Vercel) — výběr země ji při první návštěvě nabídne jako první.
   const geo = req.headers.get('x-vercel-ip-country')
   if (geo && !country) res.cookies.set('fakturo_geo', geo, { path: '/', maxAge: 60 * 60 * 24, sameSite: 'lax' })
@@ -97,7 +119,7 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
   // Nepřihlášeného vždy přesměrovat na přihlášení v jeho jazyce. auth.protect() vracel u požadavků,
   // které nechtějí HTML (Accept */*, RSC), 404 stránku, kterou pak CDN servírovalo z cache.
-  if (isProtectedPage(req)) {
+  if (isProtectedPage(req) || /\/(?:desktop\/connect)$/.test(pathname)) {
     const { userId } = await auth()
     if (!userId) {
       const pathLocale = localeOf(pathname)
@@ -113,17 +135,20 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const { pathname } = req.nextUrl
+  // Machine monitor authenticates with its own secret in the route. It must still
+  // diagnose Clerk outages; all other API routes retain the existing Clerk checks.
+  if (pathname === '/api/health') return NextResponse.next()
   // Basic knowledge help works anonymously without a Clerk handshake. Authenticated
   // assistant requests still use verified Clerk middleware before account tools.
   if (['/api/assistant/chat', '/api/assistant/session'].includes(pathname) && !req.cookies.get('__session')?.value && !req.headers.get('authorization')) {
     return NextResponse.next()
   }
-  const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req)
+  const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req) || isDesktopPage(req)
   // Neznámé adresy se nechrání — ať se ukáže skutečná 404 stránka, ne přesměrování na přihlášení.
   return needsClerk ? withClerk(req, ev) : localize(req)
 }
 
 export const config = {
   // _vercel = Vercel Web Analytics (/_vercel/insights/view), nemá co dělat v Clerku.
-  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)'],
+  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)', '/clients/:path*', '/:locale(cs|en|de|fr|es|it|pl|nl|pt|sk)/clients/:path*'],
 }

@@ -8,24 +8,28 @@ import { Button } from '@/components/ui/button'
 import { useFormat } from '@/components/i18n/AppCountry'
 import type { ItemTemplate } from '@/types'
 import { Skeleton } from '@/components/ui/states'
+import { useToast } from '@/components/Toast'
 
 export function ItemTemplatesManager() {
   const t = useTranslations('itemTemplates')
   const tc = useTranslations('common')
+  const { showError } = useToast()
   const defaultUnit = useTranslations('invoiceForm')('defaultUnit')
   const { money } = useFormat()
   const [templates, setTemplates] = useState<ItemTemplate[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
   const [form, setForm] = useState({ name: '', description: '', unit: defaultUnit, unit_price: '' })
 
   useEffect(() => {
     fetch('/api/item-templates')
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error('LOAD_FAILED'); return r.json() })
       .then(d => setTemplates(Array.isArray(d) ? d : []))
+      .catch(() => showError(tc('error')))
       .finally(() => setLoading(false))
-  }, [])
+  }, [showError, tc])
 
   function setField(key: keyof typeof form, val: string) {
     setForm(f => ({ ...f, [key]: val }))
@@ -50,15 +54,23 @@ export function ItemTemplatesManager() {
         setTemplates(prev => [created, ...prev])
         setForm({ name: '', description: '', unit: defaultUnit, unit_price: '' })
         setShowForm(false)
-      }
+      } else showError(tc('error'))
+    } catch {
+      showError(tc('checkConnection'))
     } finally {
       setSaving(false)
     }
   }
 
   async function remove(id: string) {
-    await fetch(`/api/item-templates/${id}`, { method: 'DELETE' })
-    setTemplates(list => list.filter(x => x.id !== id))
+    if (deletingId) return
+    setDeletingId(id)
+    try {
+      const res = await fetch(`/api/item-templates/${id}`, { method: 'DELETE' })
+      if (!res.ok) { showError(tc('error')); return }
+      setTemplates(list => list.filter(x => x.id !== id))
+    } catch { showError(tc('checkConnection')) }
+    finally { setDeletingId(null) }
   }
 
   if (loading) return <div role="status" className="space-y-2 py-2">{[0, 1, 2].map(i => <Skeleton key={i} className="h-10 w-full rounded-lg" />)}<span className="sr-only">{tc('loading')}</span></div>
@@ -84,7 +96,7 @@ export function ItemTemplatesManager() {
           <span className="text-sm font-semibold text-slate-700 tabular-nums">
             {money(tpl.unit_price)}
           </span>
-          <button onClick={() => remove(tpl.id)} aria-label={t('remove')} className="p-1.5 text-slate-300 hover:text-red-400 transition">
+          <button onClick={() => remove(tpl.id)} disabled={deletingId !== null} aria-label={t('remove')} className="p-1.5 text-slate-300 hover:text-red-400 transition disabled:opacity-50">
             <Trash2 className="h-4 w-4" />
           </button>
         </div>

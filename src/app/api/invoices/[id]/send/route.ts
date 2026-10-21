@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { renderPdfFromHtml } from '@/lib/pdfBrowser'
@@ -11,7 +12,8 @@ import { Resend } from 'resend'
 // Puppeteer/Chromium potřebuje víc času než výchozích 10s, hlavně na cold startu
 export const maxDuration = 30
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -53,8 +55,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     })
 
     if (mailErr) {
-      console.error('[POST /api/invoices/[id]/send] Resend error:', mailErr)
-      return NextResponse.json({ error: mailErr.message }, { status: 500 })
+      logRuntimeError({ source: 'handled', area: 'email', code: 'EMAIL_SEND_FAILED', method: 'POST' })
+      return NextResponse.json({ error: t('sendFailed') }, { status: 500 })
     }
 
     // Update client_email if not set
@@ -63,8 +65,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     }
 
     return NextResponse.json({ success: true })
-  } catch (e) {
-    console.error('[POST /api/invoices/[id]/send] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'email', method: 'POST' })
     return NextResponse.json({ error: t('sendFailed') }, { status: 500 })
   }
 }

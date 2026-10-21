@@ -3,18 +3,20 @@ import { NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase';
 import { getEffectivePlan } from '@/lib/stripe';
 import { isPaid, getUserPlan, freeClientLimitHit, FREE_CLIENT_LIMIT } from '@/lib/plan';
+import { saveInvoiceAtomic } from '@/lib/invoicePersistence';
 import { generateInvoiceNumber } from '@/lib/utils';
 import { getUserRegion } from '@/lib/userCountry';
 import { apiT } from '@/lib/apiLocale';
 import { parseInvoiceBody } from '@/lib/invoiceValidation';
 import { exchangeRateForIssue, isLocked, logInvoiceEvent } from '@/lib/invoiceLifecycle';
-import type { Invoice, InvoiceItemDraft } from '@/types';
+import type { Invoice } from '@/types';
 
 // GET /api/invoices/[id] - Načtení detailu faktury
 export async function GET(
   _req: Request,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -39,8 +41,9 @@ export async function GET(
 // PUT /api/invoices/[id] - Úprava faktury
 export async function PUT(
   req: Request,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -114,15 +117,7 @@ export async function PUT(
     let updateError;
     let attemptNumber = invoiceData.invoice_number;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const result = await db
-        .from('invoices')
-        .update({
-          ...invoiceData,
-          invoice_number: attemptNumber,
-          updated_at: new Date().toISOString(),
-        })
-        .eq('id', params.id)
-        .eq('user_id', userId);
+      const result = await saveInvoiceAtomic(db, userId, { ...invoiceData, invoice_number: attemptNumber }, items, params.id, country.vatRates[0]);
       updateError = result.error;
       if (!updateError) break;
       if (updateError.code !== '23505') break;
@@ -139,36 +134,13 @@ export async function PUT(
     }
 
     if (updateError) {
+      if (updateError.code === '55000') return NextResponse.json({ error: t('invoiceLocked'), code: 'LOCKED' }, { status: 409 });
+      if (updateError.code === 'P0002') return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
       const isDuplicate = updateError.code === '23505';
       return NextResponse.json(
         { error: isDuplicate ? t('duplicateNumber') : updateError.message, code: isDuplicate ? 'DUPLICATE_NUMBER' : undefined },
         { status: isDuplicate ? 409 : 500 }
       );
-    }
-
-    // Aktualizace položek faktury (smazání starých a vložení nových)
-    if (Array.isArray(items)) {
-      await db.from('invoice_items').delete().eq('invoice_id', params.id);
-
-      if (items.length > 0) {
-        const newItems = items.map((item: InvoiceItemDraft, index: number) => ({
-          invoice_id: params.id,
-          position: index,
-          description: item.description,
-          quantity: Number(item.quantity) || 0,
-          unit: item.unit || 'ks',
-          unit_price: Number(item.unit_price) || 0,
-          vat_rate: item.vat_rate ?? country.vatRates[0],
-        }));
-
-        const { error: itemsError } = await db
-          .from('invoice_items')
-          .insert(newItems);
-
-        if (itemsError) {
-          return NextResponse.json({ error: itemsError.message }, { status: 500 });
-        }
-      }
     }
 
     await logInvoiceEvent(db, params.id, userId, invoiceData.status === 'sent' ? 'issued' : 'updated');
@@ -184,8 +156,9 @@ export async function PUT(
 //   { status: 'paid' | 'sent' }  → označení vystaveného dokladu jako zaplaceného / nezaplaceného
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -230,8 +203,9 @@ export async function PATCH(
 // DELETE /api/invoices/[id] - Smazání konceptu nebo cenové nabídky (vystavený doklad se jen stornuje)
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string } }
+  { params: paramsPromise }: { params: Promise<{ id: string }> }
 ) {
+  const params = await paramsPromise
   const { userId } = await auth();
   if (!userId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -252,17 +226,11 @@ export async function DELETE(
     return NextResponse.json({ error: t('invoiceLockedDelete'), code: 'LOCKED' }, { status: 409 });
   }
 
-  // Smazání navázaných položek
-  await db.from('invoice_items').delete().eq('invoice_id', params.id);
-
-  // Smazání faktury
-  const { error } = await db
-    .from('invoices')
-    .delete()
-    .eq('id', params.id)
-    .eq('user_id', userId);
+  const { error } = await db.rpc('delete_invoice_atomic', { p_user_id: userId, p_invoice_id: params.id });
 
   if (error) {
+    if (error.code === '55000') return NextResponse.json({ error: t('invoiceLockedDelete'), code: 'LOCKED' }, { status: 409 });
+    if (error.code === 'P0002') return NextResponse.json({ error: 'Invoice not found' }, { status: 404 });
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 

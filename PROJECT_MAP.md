@@ -7,13 +7,21 @@ Generováno z reálného stavu repa + živé Supabase schéma (ne z paměti/doha
 
 ## Stack
 
-- **Next.js 14 App Router** + TypeScript + Tailwind CSS
+- **Next.js 15 App Router, React 19** + TypeScript + Tailwind CSS (async route params/cookies)
 - **Auth:** Clerk v7 (`@clerk/nextjs/server` pro server, `@clerk/nextjs` pro client — nikdy neplést)
 - **DB:** Supabase Postgres + RLS, service-role klient (`createServiceClient()`) pro API routy
 - **Platby:** Stripe v22 (subscription checkout) + Stripe Checkout (payment link per faktura)
-- **Email:** Resend, sender `onboarding@resend.dev` (žádná vlastní ověřená doména)
+- **Email:** Resend, sender `Fakturo <info@fakturo.online>`; doména `fakturo.online` má ověřený stav `verified` (21. října 2026).
 - **PDF:** Puppeteer (`puppeteer-core` + `@sparticuz/chromium` na Vercelu) renderuje HTML → PDF. NE `@react-pdf/renderer` (mělo font-subsetting bug na české diakritice, odstraněno)
 - **Deploy:** Vercel, auto-deploy z `master`
+- **Windows:** Electron + NSIS v `desktop/`, samostatné závislosti a lockfile.
+  Verze 1.1 má vlastní WPF instalátor, lokální shell a oddělený WebContentsView;
+  začíná na existujícím `/dashboard`, ne na `/desktop/start`. Instalátor hostuje
+  samostatný projekt `fakturo-windows` na Vercelu.
+  Dashboard nabízí instalátor přes ověřené `/api/desktop/release` a
+  `/api/desktop/download`. Propojení účtu: `/desktop/start`, `/desktop/connect`,
+  `/desktop/callback`, `/api/desktop/connect` (Clerk jednorázový ticket šifrovaný
+  pro konkrétní instanci aplikace). Podrobnosti: `docs/windows-app.md`.
 
 ---
 
@@ -66,7 +74,8 @@ Provozovatel v `gdpr/page.tsx` i `obchodni-podminky/page.tsx`: Jiří Zahrádka,
 | `cron/reminders` | Vercel cron (`vercel.json`), denní upomínky na splatnost | cron |
 | `clerk` | — | — |
 
-**Chybí:** ISDOC export route, rate-limit na `pdf/generate`.
+Veřejné náročné endpointy používají atomický databázový rate limit (`migration17_atomic_invoices.sql`);
+chyba databáze nepovolí další práci. Přehled oprav a pořadí migrací: `docs/audit-remediation-2026-10-21.md`.
 
 ---
 

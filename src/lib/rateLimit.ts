@@ -1,4 +1,5 @@
 import { createServiceClient } from '@/lib/supabase'
+import { createHash } from 'node:crypto'
 
 // Jednoduchý DB-backed rate limit pro veřejné no-auth endpointy (Vercel serverless
 // nemá sdílenou paměť mezi instancemi, takže in-memory počítadlo by nefungovalo
@@ -9,19 +10,17 @@ export async function checkRateLimit(
   max: number,
   windowMinutes: number
 ): Promise<boolean> {
-  const db = createServiceClient()
-  const since = new Date(Date.now() - windowMinutes * 60_000).toISOString()
-
-  const { count } = await db
-    .from(table)
-    .select('*', { count: 'exact', head: true })
-    .eq('ip', ip)
-    .gte('created_at', since)
-
-  if ((count ?? 0) >= max) return false
-
-  await db.from(table).insert({ ip })
-  return true
+  try {
+    const { data, error } = await createServiceClient().rpc('consume_public_rate_limit', {
+      p_bucket: table,
+      p_key_hash: createHash('sha256').update(`${table}:${ip}`).digest('hex'),
+      p_max: max,
+      p_window_seconds: Math.ceil(windowMinutes * 60),
+    })
+    return !error && data === true
+  } catch {
+    return false
+  }
 }
 
 export function getClientIp(req: Request): string {

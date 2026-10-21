@@ -31,7 +31,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     })
   }
   // Nový účet právě dostal zemi z cookie výběru země
-  const country = existing ? (existing as { country?: string }).country ?? null : regionForNewUser().country
+  const country = existing ? (existing as { country?: string }).country ?? null : (await regionForNewUser()).country
 
   const plan = getEffectivePlan(existing?.plan ?? 'free', email)
   const planLabel = t(plan === 'pro' ? 'planPro' : plan === 'start' ? 'planStart' : 'planFree')

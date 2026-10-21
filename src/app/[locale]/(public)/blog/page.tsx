@@ -32,7 +32,8 @@ const TOOLS = [
   { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Faktura plátce i neplátce DPH v PDF, Wordu a Excelu.' },
 ]
 
-export default function BlogIndexPage({ params: { locale } }: { params: { locale: string } }) {
+export default async function BlogIndexPage({ params: paramsPromise }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await paramsPromise
   if (locale !== 'cs') notFound()
   setRequestLocale(locale)
   const groups = postsByCategory()

@@ -7,7 +7,8 @@ const CATEGORIES = ['kancelar', 'cestovne', 'software', 'hardware', 'marketing',
 const CURRENCIES = ['CZK', 'EUR', 'USD']
 
 // Úprava výdaje. Bere jen známá pole a každé zvlášť ověří, takže nejde přepsat user_id ani cestu k účtence.
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const t = await apiT(req)
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -59,7 +60,8 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   return NextResponse.json(data)
 }
 
-export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 

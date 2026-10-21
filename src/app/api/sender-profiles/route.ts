@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
 import { apiT } from '@/lib/apiLocale'
+import { parseSenderProfileInput } from '@/lib/accountInput'
 
 export async function GET() {
   const { userId } = await auth()
@@ -25,7 +26,8 @@ export async function POST(req: Request) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const body = await req.json()
+  const parsed = parseSenderProfileInput(await req.json().catch(() => null), true)
+  if ('error' in parsed) return NextResponse.json({ error: t('invalidData') }, { status: 400 })
   const db = createServiceClient()
 
   const [{ data: user }, { count }] = await Promise.all([
@@ -38,7 +40,7 @@ export async function POST(req: Request) {
 
   const { data, error } = await db
     .from('sender_profiles')
-    .insert({ ...body, user_id: userId })
+    .insert({ ...parsed.data, user_id: userId })
     .select()
     .single()
 

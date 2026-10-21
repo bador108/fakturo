@@ -7,6 +7,8 @@ import { escapeHtml as esc, formatCurrency, formatDate } from '@/lib/utils'
 import { renderBrandedEmail } from '@/lib/emailTemplate'
 import { DEFAULT_REMINDER_DAYS, DEFAULT_REMINDER_TONE, buildReminder, isReminderTone, type ReminderCopy, type ReminderT } from '@/lib/reminderConfig'
 import { Resend } from 'resend'
+import { randomUUID } from 'node:crypto'
+import type { CreateEmailOptions } from 'resend'
 
 interface ReminderInvoice {
   invoice_number: string
@@ -42,29 +44,27 @@ function reminderBodyHtml(inv: ReminderInvoice, copy: ReminderCopy, ordinal: num
 }
 
 /** Projde odeslané faktury blízko/po splatnosti a pošle klientům upomínky e-mailem (Pro funkce). */
-export async function runReminders(): Promise<{ sent: number }> {
+export async function runReminders({ deadline = Date.now() + 50_000 }: { deadline?: number } = {}): Promise<{ sent: number; failed: number }> {
   const db = createServiceClient()
-  const resend = new Resend(process.env.RESEND_API_KEY)
   const today = new Date().toISOString().slice(0, 10)
-  let sent = 0
 
-  const { data: invoices } = await db
+  const { data: invoices, error: invoicesError } = await db
     .from('invoices')
     .select('id, invoice_number, client_name, client_email, total, currency, due_date, public_token, user_id, sender_name, sender_logo_url')
     .eq('status', 'sent')
     .lte('due_date', new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10))
 
-  if (!invoices?.length) return { sent: 0 }
-
-  const userIds = Array.from(new Set(invoices.map(i => i.user_id)))
-  const { data: users } = await db
+  if (invoicesError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
+  const userIds = Array.from(new Set((invoices ?? []).map(i => i.user_id)))
+  const { data: users, error: usersError } = userIds.length ? await db
     .from('users')
     .select('*')
-    .in('id', userIds)
+    .in('id', userIds) : { data: [], error: null }
 
+  if (usersError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
   const userMap = new Map((users ?? []).map(u => [u.id, u]))
 
-  for (const inv of invoices) {
+  for (const inv of invoices ?? []) {
     if (!inv.client_email) continue
 
     const user = userMap.get(inv.user_id)
@@ -76,23 +76,15 @@ export async function runReminders(): Promise<{ sent: number }> {
     const diffDays = Math.round((new Date(inv.due_date).getTime() - new Date(today).getTime()) / 86400000)
     if (!reminderDays.includes(diffDays)) continue
 
-    const { data: alreadySent } = await db
-      .from('invoice_reminders')
-      .select('id')
-      .eq('invoice_id', inv.id)
-      .eq('days_offset', -diffDays)
-      .single()
-
-    if (alreadySent) continue
-
     // kolikátá upomínka po splatnosti to pro tuhle fakturu je (1. mile, 2. jasněji, 3. důrazně)
     let ordinal = 0
     if (diffDays < 0) {
-      const { count } = await db
+      const { count, error: historyError } = await db
         .from('invoice_reminders')
         .select('id', { count: 'exact', head: true })
         .eq('invoice_id', inv.id)
         .gt('days_offset', 0)
+      if (historyError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
       ordinal = (count ?? 0) + 1
     }
 
@@ -103,7 +95,7 @@ export async function runReminders(): Promise<{ sent: number }> {
     const t = (await getTranslations({ locale, namespace: 'reminders' })) as unknown as ReminderT
     const copy = buildReminder(t, { tone, ordinal, days: diffDays, invoiceNumber: inv.invoice_number, senderName: inv.sender_name })
 
-    const { error: mailErr } = await resend.emails.send({
+    const payload = {
       from: 'Fakturo <info@fakturo.online>',
       to: inv.client_email,
       replyTo: user.email,
@@ -114,16 +106,50 @@ export async function runReminders(): Promise<{ sent: number }> {
         bodyHtml: reminderBodyHtml(inv, copy, ordinal, t, formatLocale),
         locale,
       }),
-    })
-
-    if (!mailErr) {
-      await db.from('invoice_reminders').insert({
-        invoice_id: inv.id,
-        days_offset: -diffDays,
-      })
-      sent++
     }
+    const { error } = await db.rpc('enqueue_invoice_reminder', { p_invoice_id: inv.id, p_days_offset: -diffDays, p_payload: payload })
+    if (error) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
   }
 
-  return { sent }
+  return deliverReminderOutbox({ deadline })
+}
+
+/** Retry-only worker: it does not regenerate today's reminder candidates. */
+export async function deliverReminderOutbox({ deadline = Date.now() + 50_000, limit = 20 }: { deadline?: number; limit?: number } = {}): Promise<{ sent: number; failed: number }> {
+  const db = createServiceClient()
+  const resend = new Resend(process.env.RESEND_API_KEY)
+  let sent = 0
+  let failed = 0
+  // Include earlier failed deliveries even when today is no longer the reminder
+  // date. The RPC lease and immutable payload make concurrent/manual runs safe.
+  const { data: pending, error: pendingError } = await db.from('invoice_reminder_outbox').select('id, invoice_id').in('status', ['pending', 'sending']).lte('next_attempt_at', new Date().toISOString()).order('created_at').limit(Math.min(100, Math.max(1, limit)))
+  if (pendingError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
+  for (const row of pending ?? []) {
+    if (deadline - Date.now() < 12_000) break
+    const token = randomUUID()
+    const { data: job, error: claimError } = await db.rpc('claim_invoice_reminder', { p_id: row.id, p_lease_token: token })
+    if (claimError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
+    if (!job) continue
+    // The claim rechecks current invoice status and returns its actual owner.
+    // A retry can belong to an invoice outside today's bounded candidate list.
+    const { data: user, error: ownerError } = await db.from('users').select('id,plan,email').eq('id', job.user_id).single()
+    if (ownerError) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
+    let outcome: 'sent' | 'retry' | 'cancelled' = 'cancelled'
+    let providerId: string | null = null
+    if (user && isPro(getEffectivePlan(user.plan, user.email))) {
+      try {
+        const result = await resend.emails.send(job.payload as CreateEmailOptions, { idempotencyKey: `invoice-reminder/${job.id}`, signal: AbortSignal.timeout(10_000) })
+        outcome = !result.error && result.data?.id ? 'sent' : 'retry'
+        providerId = result.data?.id ?? null
+      } catch {
+        outcome = 'retry'
+      }
+    }
+    const { data: finished, error: finishError } = await db.rpc('finish_invoice_reminder', { p_id: row.id, p_lease_token: token, p_outcome: outcome, p_provider_id: providerId })
+    if (finishError || finished !== true) throw new Error('REMINDERS_DATABASE_UNAVAILABLE')
+    if (outcome === 'sent') sent++
+    else if (outcome === 'retry') failed++
+  }
+
+  return { sent, failed }
 }

@@ -127,7 +127,7 @@ export function ExpensesPageClient({ isPaidPlan, accountScope }: { isPaidPlan: b
         clearFormCache(browserFormStorage(), accountScope, 'expense:workspace')
         clearFormCache(browserFormStorage(), accountScope, `expense:${value.editingId ?? 'new'}`)
         persisted.current = null
-        setDraftNotice(previous => previous === 'saved' || previous === 'restored' ? null : previous)
+        if (draftNotice === 'saved' || draftNotice === 'restored') setDraftNotice(null)
       }
       return true
     }
@@ -137,9 +137,12 @@ export function ExpensesPageClient({ isPaidPlan, accountScope }: { isPaidPlan: b
     const saved = saveFormCache(storage, accountScope, 'expense:workspace', '', value, sanitizeExpenseWorkspace)
       && saveFormCache(storage, accountScope, `expense:${value.editingId ?? 'new'}`, value.editBase, value, sanitizeExpenseWorkspace)
     if (saved) persisted.current = fingerprint
-    setDraftNotice(previous => saved ? previous === 'restored' ? previous : 'saved' : 'unavailable')
+    // Persist also flushes from effect cleanup. An unchanged notice must not
+    // schedule another update on every keystroke.
+    const nextNotice = saved ? draftNotice === 'restored' ? 'restored' : 'saved' : 'unavailable'
+    if (nextNotice !== draftNotice) setDraftNotice(nextNotice)
     return saved
-  }, [accountScope, isPaidPlan, session, expenses, blankForm])
+  }, [accountScope, isPaidPlan, session, expenses, blankForm, draftNotice])
 
   useEffect(() => {
     if (session.status !== 'ready' || !isPaidPlan || loading || failed || cacheInitialized.current) return

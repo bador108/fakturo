@@ -1,0 +1,49 @@
+{
+  "name": "fakturo-desktop",
+  "version": "1.1.0",
+  "private": true,
+  "description": "FAKTURO Desktop",
+  "author": "Fakturo",
+  "main": "app.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "dist": "node scripts/build-installer.cjs",
+    "dist:signed": "node scripts/build-installer.cjs --signed",
+    "dist:unsigned": "node scripts/build-installer.cjs --unsigned",
+    "installer:preview": "node scripts/preview-installer.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "online.fakturo.desktop",
+    "productName": "Fakturo",
+    "asar": true,
+    "compression": "maximum",
+    "electronLanguages": ["cs", "en-US", "sk"],
+    "directories": { "output": "release", "buildResources": "assets" },
+    "files": ["app.cjs", "preload.cjs", "shell-preload.cjs", "handoff.cjs", "navigation.cjs", "config.json", "assets/icon.png", "assets/font.woff", "shell/**/*", "package.json"],
+    "protocols": [{ "name": "Fakturo", "schemes": ["fakturo"] }],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png",
+      "artifactName": "Fakturo-Payload-${version}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fakturo",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "installerLanguages": ["cs_CZ", "en_US"],
+      "language": "1029"
+    }
+  }
+}

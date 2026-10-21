@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
@@ -6,7 +7,9 @@ import { isPro } from '@/lib/plan'
 import { apiT } from '@/lib/apiLocale'
 
 const MAX_SIZE = 2 * 1024 * 1024 // 2 MB — logo do faktury, není důvod řešit víc
-const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml', 'image/webp']
+const EXT_BY_TYPE: Record<string, string> = {
+  'image/png': 'png', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg', 'image/webp': 'webp',
+}
 
 export async function POST(req: Request) {
   const t = await apiT(req)
@@ -20,16 +23,16 @@ export async function POST(req: Request) {
   }
 
   const formData = await req.formData()
-  const file = formData.get('file') as File | null
-  if (!file) return NextResponse.json({ error: t('missingFile') }, { status: 400 })
-  if (!ALLOWED_TYPES.includes(file.type)) {
+  const file = formData.get('file')
+  if (!(file instanceof File) || !file.size) return NextResponse.json({ error: t('missingFile') }, { status: 400 })
+  const ext = EXT_BY_TYPE[file.type]
+  if (!ext) {
     return NextResponse.json({ error: t('logoFormats') }, { status: 400 })
   }
   if (file.size > MAX_SIZE) {
     return NextResponse.json({ error: t('logoTooLarge') }, { status: 400 })
   }
 
-  const ext = file.name.split('.').pop() ?? 'png'
   // Cesta začíná user_id, ať jde storage policy jednoduše omezit na "vlastní složku".
   const path = `${userId}/${Date.now()}.${ext}`
 
@@ -38,7 +41,7 @@ export async function POST(req: Request) {
     upsert: false,
   })
   if (uploadErr) {
-    console.error('/api/logo/upload:', uploadErr)
+    logRuntimeError({ source: 'handled', area: 'app', code: 'UPLOAD_FAILED', method: 'POST' })
     return NextResponse.json({ error: t('logoUploadFailed') }, { status: 500 })
   }
 

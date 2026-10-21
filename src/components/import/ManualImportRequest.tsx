@@ -14,20 +14,26 @@ export function ManualImportRequest() {
   const [error, setError] = useState<string | null>(null)
 
   async function send() {
+    if (state === 'sending') return
     setError(null)
     setState('sending')
     const fd = new FormData()
     files.forEach(f => fd.append('files', f))
     fd.append('source', source)
     fd.append('note', note)
-    const res = await fetch('/api/import/request', { method: 'POST', body: fd })
-    const data = await res.json().catch(() => null)
-    if (!res.ok) {
-      setError(data?.error ?? t('requestFailed'))
+    try {
+      const res = await fetch('/api/import/request', { method: 'POST', body: fd })
+      const data = await res.json().catch(() => null)
+      if (!res.ok) {
+        setError(data?.error ?? t('requestFailed'))
+        setState('idle')
+        return
+      }
+      setState('sent')
+    } catch {
+      setError(t('requestFailed'))
       setState('idle')
-      return
     }
-    setState('sent')
   }
 
   if (state === 'sent') {

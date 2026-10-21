@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { createServiceClient } from '@/lib/supabase'
 import { renderPdfFromHtml } from '@/lib/pdfBrowser'
 import { PUBLIC_TOKEN_RE } from '@/lib/invoiceQr'
@@ -14,7 +15,8 @@ const RATE_LIMIT_WINDOW_MIN = 60
 
 // PDF faktury pro klienta z veřejného odkazu (/f/<token>). Bez přihlášení, takže je
 // omezené podle IP — generování PDF přes Chromium je drahé.
-export async function GET(req: Request, { params }: { params: { token: string } }) {
+export async function GET(req: Request, { params: paramsPromise }: { params: Promise<{ token: string }> }) {
+  const params = await paramsPromise
   if (!PUBLIC_TOKEN_RE.test(params.token)) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   const t = await apiT(req)
@@ -41,8 +43,8 @@ export async function GET(req: Request, { params }: { params: { token: string } 
         'Cache-Control': 'private, no-store',
       },
     })
-  } catch (e) {
-    console.error('[GET /api/pdf/public/[token]] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'documents', code: 'PDF_RENDER_FAILED', method: 'GET' })
     return NextResponse.json({ error: t('pdfFailed') }, { status: 500 })
   }
 }

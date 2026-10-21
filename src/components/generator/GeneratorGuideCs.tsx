@@ -37,12 +37,12 @@ export function GeneratorGuideCs() {
           </ol>
           <h2 className={`${h2} pt-4`}>Faktura pro neplátce DPH</h2>
           <p className={p}>
-            Neplátce na faktuře DPH nevyčísluje. <a className={a} href="/generator?neplatce=1">Otevři generátor rovnou pro neplátce</a> nebo
+            Neplátce na faktuře DPH nevyčísluje. <Link className={a} href="/generator?neplatce=1">Otevři generátor rovnou pro neplátce</Link> nebo
             se podívej na <Link className={a} href="/blog/faktura-neplatce-dph">vzor faktury neplátce DPH</Link> s vysvětlením.
           </p>
           <h2 className={`${h2} pt-4`}>Zálohová faktura online</h2>
           <p className={p}>
-            Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <a className={a} href="/generator?typ=zalohova">otevřít generátor se zálohovou fakturou</a>.
+            Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <Link className={a} href="/generator?typ=zalohova">otevřít generátor se zálohovou fakturou</Link>.
             Rozdíl oproti daňovému dokladu vysvětluje článek <Link className={a} href="/blog/zalohova-faktura-nebo-danovy-doklad">zálohová faktura nebo daňový doklad</Link>.
           </p>
           <h2 className={`${h2} pt-4`}>Vzor faktury ve Wordu a Excelu</h2>

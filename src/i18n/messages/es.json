@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · Se ha encontrado una coincidencia para # factura} other { · Se ha encontrado una coincidencia para # facturas}}",
     "noMatches": " · No hay coincidencias con facturas pendientes",
     "markPaid": "{count, plural, one {Marcar una factura como pagada} other {Marcar # facturas como pagadas}}",
-    "uploadOther": "Sube otro extracto"
+    "uploadOther": "Sube otro extracto",
+    "noneUpdated": "No se actualizó ninguna factura. Actualiza su estado y vuelve a intentar la conciliación.",
+    "notUpdated": "No se actualizaron {count} facturas. Actualiza su estado antes de volver a intentarlo."
   },
   "countrySettings": {
     "country": "País de actividad",

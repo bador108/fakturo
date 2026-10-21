@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · znaleziono wynik dla # faktury} few { · znaleziono dopasowanie dla # faktur} many { · znaleziono dopasowanie dla # faktur} other { · znaleziono dopasowanie dla # faktur}}",
     "noMatches": " · brak zgodności z otwartymi fakturami",
     "markPaid": "{count, plural, one {Oznacz fakturę nr # jako opłaconą} few {Oznacz # faktury jako opłacone} many {Oznacz # faktur jako opłacone} other {Oznacz # faktur jako opłacone}}",
-    "uploadOther": "Prześlij inne oświadczenie"
+    "uploadOther": "Prześlij inne oświadczenie",
+    "noneUpdated": "Nie zaktualizowano żadnej faktury. Odśwież ich status i ponów dopasowanie.",
+    "notUpdated": "Nie zaktualizowano {count} faktur. Odśwież ich status przed kolejną próbą."
   },
   "countrySettings": {
     "country": "Kraj prowadzenia działalności",

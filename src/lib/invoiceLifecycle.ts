@@ -1,4 +1,6 @@
 import { createServiceClient } from '@/lib/supabase'
+import { logRuntimeError } from '@/lib/runtime-log'
+import { saveInvoiceAtomic } from '@/lib/invoicePersistence'
 import { calcTotals, generateInvoiceNumber } from '@/lib/utils'
 import type { Invoice, InvoiceItem } from '@/types'
 
@@ -14,7 +16,7 @@ export function isLocked(inv: { status: string; invoice_type: string }): boolean
 /** Záznam do historie dokladu. Chyba zápisu nesmí shodit samotnou akci. */
 export async function logInvoiceEvent(db: Db, invoiceId: string, userId: string, action: string, detail?: Record<string, unknown>) {
   const { error } = await db.from('invoice_events').insert({ invoice_id: invoiceId, user_id: userId, action, detail: detail ?? null })
-  if (error) console.error('invoice_events:', error.message)
+  if (error) logRuntimeError({ source: 'handled', area: 'database', code: 'INVOICE_EVENT_FAILED' })
 }
 
 async function nextInvoiceNumber(db: Db, userId: string): Promise<string> {
@@ -35,7 +37,8 @@ export async function insertDerivedInvoice(
   db: Db, userId: string, original: FullInvoice,
   overrides: Partial<Invoice> & { status: Invoice['status'] },
   items: Pick<InvoiceItem, 'description' | 'quantity' | 'unit' | 'unit_price' | 'vat_rate'>[],
-): Promise<{ id: string; invoice_number: string } | { error: string }> {
+  correction?: { originalId: string; cancelOriginal: boolean },
+): Promise<{ id: string; invoice_number: string } | { error: string; code?: string }> {
   const base: Record<string, unknown> = { ...original }
   for (const key of NOT_COPIED) delete base[key]
   // Součty vždy z položek nového dokladu (u storna záporné), ne z původní faktury
@@ -47,22 +50,19 @@ export async function insertDerivedInvoice(
   let created: { id: string; invoice_number: string } | null = null
   for (let attempt = 0; attempt < 3 && !created; attempt++) {
     const number = await nextInvoiceNumber(db, userId)
-    const { data, error } = await db.from('invoices')
-      .insert({ ...base, ...overrides, user_id: userId, invoice_number: number, variable_symbol: number.replace(/\D/g, '') })
-      .select('id, invoice_number').single()
+    const header = { ...base, ...overrides, invoice_number: number, variable_symbol: number.replace(/\D/g, '') }
+    const { data, error } = correction
+      ? await db.rpc('create_invoice_correction_atomic', {
+        p_user_id: userId, p_original_id: correction.originalId, p_cancel_original: correction.cancelOriginal,
+        p_header: header,
+        p_items: items.map((item, position) => ({ position, description: item.description, quantity: item.quantity, unit: item.unit || 'ks', unit_price: item.unit_price, vat_rate: item.vat_rate ?? 21 })),
+      })
+      : await saveInvoiceAtomic(db, userId, header, items)
     if (data) created = data
-    else if (error?.code !== '23505') return { error: error?.message ?? 'insert failed' }
+    else if (error?.code !== '23505') return { error: error?.message ?? 'insert failed', code: error?.code }
   }
   if (!created) return { error: 'duplicate invoice number' }
 
-  if (items.length) {
-    const rows = items.map((item, i) => ({
-      invoice_id: created!.id, position: i, description: item.description, quantity: item.quantity,
-      unit: item.unit, unit_price: item.unit_price, vat_rate: item.vat_rate ?? 21,
-    }))
-    const { error } = await db.from('invoice_items').insert(rows)
-    if (error) return { error: error.message }
-  }
   return created
 }
 
@@ -78,8 +78,8 @@ export async function cnbRateOn(currency: string, isoDate: string): Promise<numb
       const [, , amount, code, rate] = line.split('|')
       if (code === currency) return Number(rate.replace(',', '.')) / Number(amount)
     }
-  } catch (err) {
-    console.error('ČNB kurz:', err)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'documents', code: 'EXCHANGE_RATE_FAILED' })
   }
   return null
 }

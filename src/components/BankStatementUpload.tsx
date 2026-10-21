@@ -24,12 +24,12 @@ export function BankStatementUpload() {
   const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState<{ transactions: number; matches: Match[] } | null>(null)
-  const [confirmed, setConfirmed] = useState(false)
+  const [confirmed, setConfirmed] = useState<number | null>(null)
 
   async function handleFile(file: File) {
     setError('')
     setResult(null)
-    setConfirmed(false)
+    setConfirmed(null)
     setUploading(true)
     try {
       const fd = new FormData()
@@ -46,15 +46,24 @@ export function BankStatementUpload() {
   }
 
   async function confirm() {
-    if (!result?.matches.length) return
+    if (!result?.matches.length || confirming) return
     setConfirming(true)
+    setError('')
     try {
-      await fetch('/api/bank/confirm', {
+      const res = await fetch('/api/bank/confirm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ invoiceIds: result.matches.map(m => m.invoiceId) }),
       })
-      setConfirmed(true)
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !Number.isInteger(data?.updated) || data.updated < 0 || data.updated > result.matches.length) {
+        setError(tc('error'))
+        return
+      }
+      if (!data.updated) { setError(t('noneUpdated')); return }
+      setConfirmed(data.updated)
+    } catch {
+      setError(tc('checkConnection'))
     } finally {
       setConfirming(false)
     }
@@ -67,15 +76,16 @@ export function BankStatementUpload() {
     if (file) handleFile(file)
   }
 
-  if (confirmed) {
+  if (confirmed !== null) {
     return (
       <div className="flex flex-col items-center py-8 text-center gap-3">
         <div className="h-12 w-12 bg-emerald-50 rounded-full flex items-center justify-center">
           <CheckCircle2 className="h-6 w-6 text-emerald-600" />
         </div>
         <p className="font-semibold text-slate-800">{t('done')}</p>
-        <p className="text-sm text-slate-400">{t('markedPaid', { count: result?.matches.length ?? 0 })}</p>
-        <button onClick={() => { setResult(null); setConfirmed(false) }} className="text-xs text-brand hover:underline mt-1">
+        <p className="text-sm text-slate-400">{t('markedPaid', { count: confirmed })}</p>
+        {confirmed < (result?.matches.length ?? 0) && <p className="text-sm text-amber-700">{t('notUpdated', { count: (result?.matches.length ?? 0) - confirmed })}</p>}
+        <button onClick={() => { setResult(null); setConfirmed(null) }} className="text-xs text-brand hover:underline mt-1">
           {t('uploadAnother')}
         </button>
       </div>

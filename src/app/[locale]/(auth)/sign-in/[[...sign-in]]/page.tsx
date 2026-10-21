@@ -43,6 +43,11 @@ export default function SignInPage() {
     setError(null)
     setGoogleLoading(true)
     try {
+      if (window.fakturoDesktop) {
+        await window.fakturoDesktop.signIn()
+        setGoogleLoading(false)
+        return
+      }
       // Klasická (stabilní, dobře zdokumentovaná) Clerk metoda místo novějšího
       // signIn.sso() z Future API, kde redirectUrl/redirectCallbackUrl chování
       // bylo nespolehlivé (viz commit historie).

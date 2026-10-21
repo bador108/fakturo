@@ -6,7 +6,8 @@ import { InvoiceForm } from '@/components/invoice/InvoiceForm'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isInvoiceTransferId } from '@/lib/auth/return-to'
 
-export default async function NewInvoicePage({ searchParams }: { searchParams: { generatorTransfer?: string | string[] } }) {
+export default async function NewInvoicePage({ searchParams: searchParamsPromise }: { searchParams: Promise<{ generatorTransfer?: string | string[] }> }) {
+  const searchParams = await searchParamsPromise
   const { userId } = await auth()
   if (!userId) return null
 

@@ -1,0 +1,7 @@
+const path = require('node:path')
+const { spawn } = require('node:child_process')
+const { compileInstaller } = require('./compile-installer.cjs')
+const root = path.resolve(__dirname, '..')
+const output = path.join(root, 'release', 'Fakturo-Installer-Preview.exe')
+compileInstaller({ root, output })
+spawn(output, ['--preview'], { detached: true, stdio: 'ignore', windowsHide: true }).unref()

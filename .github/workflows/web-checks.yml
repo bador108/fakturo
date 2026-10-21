@@ -1,0 +1,28 @@
+name: Web regression checks
+
+on:
+  pull_request:
+  push:
+    branches: [master, 'fix/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx --no-install tsc --noEmit
+      - run: npm run test:product
+      - run: npm run test:assistant
+      - run: npm run test:regression
+      - run: node scripts/build-ci.mjs

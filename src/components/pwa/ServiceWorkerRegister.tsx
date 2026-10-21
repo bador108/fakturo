@@ -7,6 +7,7 @@ import { captureInstallPrompt } from './installPrompt'
 // Jen v produkci: v dev režimu by cache statických souborů překážela hot reloadu.
 export function ServiceWorkerRegister() {
   useEffect(() => {
+    if (window.fakturoDesktop) return
     captureInstallPrompt()
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return
     const register = () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(err => {

@@ -3,6 +3,7 @@ import path from 'path'
 import type { Invoice, InvoiceItem } from '@/types'
 import { formatDate, formatCurrency, calcTotals } from '@/lib/utils'
 import type { InvoiceDocContext } from '@/lib/invoiceDoc'
+import { isInvoiceLogoUrl } from '@/lib/logoSources'
 
 // @react-pdf/renderer (fontkit 2.0.4) mělo neopravitelný bug v subsettingu — určité
 // české znaky (ř,ž,ě,ů,í) se vykreslily poškozené i s korektním fontem. Puppeteer
@@ -33,6 +34,8 @@ function esc(v: unknown): string {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 const INVOICE_TYPES = ['faktura', 'zalohova', 'opravny', 'nabidka', 'ddpp']
@@ -157,7 +160,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
     </div>
     ${qrCode ? `
     <div class="summary-col summary-qr">
-      <img src="${qrCode}" alt="${esc(t('qr'))}" />
+      <img src="${esc(qrCode)}" alt="${esc(t('qr'))}" />
       <span class="summary-qr-caption">${esc(t('qr'))}</span>
     </div>` : ''}
   </div>`
@@ -171,7 +174,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
       ? `<p class="legal-notice">${esc(ctx.reverseChargeNote)}</p>`
       : '')
 
-  const logoBlock = invoice.sender_logo_url
+  const logoBlock = isInvoiceLogoUrl(invoice.sender_logo_url)
     ? `<img class="sender-logo" src="${esc(invoice.sender_logo_url)}" alt="${esc(invoice.sender_name)}" />`
     : ''
 

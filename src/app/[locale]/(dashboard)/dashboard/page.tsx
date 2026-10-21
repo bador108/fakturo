@@ -15,6 +15,7 @@ import { ProUpsell } from '@/components/ProUpsell'
 import { StatusBadge } from '@/components/ui/badge'
 import { FirstInvoiceGuide } from '@/components/onboarding/FirstInvoiceGuide'
 import { supplierOnboardingProgress } from '@/lib/onboarding'
+import { WindowsApp } from '@/components/desktop/WindowsApp'
 
 interface MonthRow {
   month: string
@@ -126,6 +127,7 @@ export default async function DashboardPage() {
       <div className="space-y-8 max-w-page">
         {header}
         {onboarding}
+        <WindowsApp />
         {overdueAlert}
 
         {/* Jedno velké číslo (příjem), zbytek tichý. */}
@@ -298,6 +300,7 @@ export default async function DashboardPage() {
     <div className="space-y-6 max-w-page">
       {header}
       {onboarding}
+      <WindowsApp />
       {overdueAlert}
 
       <FinanceDashboardGrid

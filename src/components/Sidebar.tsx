@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useClerk } from '@clerk/nextjs'
@@ -9,6 +9,7 @@ import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator, Import } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { InstallAppButton } from '@/components/pwa/InstallAppButton'
+import { WindowsApp } from '@/components/desktop/WindowsApp'
 
 // Stejné tokeny jako plovoucí pilulka na marketingu (SiteNav) — sidebar je
 // druhé "chrome" místo appky, má vypadat jako ze stejné rodiny, ne jako
@@ -109,6 +110,7 @@ function SidebarFooter({ planLabel }: { planLabel?: string }) {
         <CountrySwitcher className="-mr-1" placement="top-start" />
       </div>
       <InstallAppButton color={C.muted} hover={C.pill} />
+      <WindowsApp variant="menu" color={C.muted} hover={C.pill} />
       <button
         onClick={() => signOut({ redirectUrl: getPathname({ href: '/sign-in', locale }) })}
         className="flex items-center gap-3 w-full px-3 rounded-xl text-sm font-medium transition-colors duration-150"
@@ -124,8 +126,10 @@ function SidebarFooter({ planLabel }: { planLabel?: string }) {
 }
 
 function SidebarLogo() {
+  const [desktop, setDesktop] = useState(false)
+  useEffect(() => { setDesktop(!!window.fakturoDesktop) }, [])
   return (
-    <Link href="/" className="flex items-center transition-opacity duration-150 hover:opacity-80">
+    <Link href={desktop ? '/dashboard' : '/'} className="flex items-center transition-opacity duration-150 hover:opacity-80">
       <Image src="/logo.png" alt="Fakturo" width={134} height={27} />
     </Link>
   )

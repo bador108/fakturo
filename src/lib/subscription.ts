@@ -1,4 +1,5 @@
 import { stripe } from '@/lib/stripe'
+import { logRuntimeError } from '@/lib/runtime-log'
 
 export interface SubscriptionSummary {
   /** true = předplatné se na konci období samo obnoví a strhne další platbu */
@@ -22,8 +23,8 @@ export async function getSubscriptionSummary(subscriptionId?: string | null): Pr
       periodEnd: end ? new Date(end * 1000).toISOString().slice(0, 10) : null,
       interval: interval === 'month' || interval === 'year' ? interval : null,
     }
-  } catch (e) {
-    console.error('[subscription] Stripe retrieve failed:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'payments', code: 'BILLING_REQUEST_FAILED' })
     return null
   }
 }

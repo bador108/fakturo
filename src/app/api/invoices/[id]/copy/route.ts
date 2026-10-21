@@ -5,7 +5,8 @@ import { insertDerivedInvoice, logInvoiceEvent } from '@/lib/invoiceLifecycle';
 import type { Invoice, InvoiceItem } from '@/types';
 
 // Kopie dokladu jako nový koncept s dalším číslem (dřív se kopíroval i public_token → kopie spadla na unikátnosti)
-export async function POST(_req: Request, { params }: { params: { id: string } }) {
+export async function POST(_req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 

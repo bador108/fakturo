@@ -229,7 +229,7 @@ test('All confirmed operations dispatch to fixed existing handlers and invoice c
   const calls = []
   const handler = (module, method) => async (req, args) => {
     const body = ['GET','DELETE'].includes(req.method) ? null : await req.json()
-    calls.push({ module, method, url: req.url, cookie: req.headers.get('cookie'), id: args?.params.id, body })
+    calls.push({ module, method, url: req.url, cookie: req.headers.get('cookie'), id: (await args?.params)?.id, body })
     return new Response(JSON.stringify(method === 'GET' ? { id, status: 'draft', invoice_items: [{ description: 'Existing', quantity: 1, unit_price: 10, vat_rate: 0 }], sender_iban: 'OWNED-IBAN' } : { id }))
   }
   const profile = { name: 'Owned business', country: 'CZ', bank_account: 'OWNED-BANK', iban: 'OWNED-IBAN' }

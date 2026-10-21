@@ -197,6 +197,7 @@ export interface RecurringInvoice {
   name: string;
   recurrence: 'weekly' | 'monthly' | 'quarterly' | 'yearly';
   next_date: string;
+  recurrence_anchor_date?: string | null;
   is_active: boolean;
   sender_name: string;
   sender_address?: string;

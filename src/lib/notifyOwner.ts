@@ -1,4 +1,5 @@
 import { Resend } from 'resend'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { escapeHtml as esc } from '@/lib/utils'
 
 // Resend účet běží v testovacím módu (doména fakturo.online zatím není v Resendu
@@ -24,7 +25,7 @@ export async function notifyOwner(subject: string, fromLabel: string, message: s
         </div>
       `,
     })
-  } catch (err) {
-    console.error('notifyOwner: send failed:', err)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'email', code: 'EMAIL_SEND_FAILED' })
   }
 }

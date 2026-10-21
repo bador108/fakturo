@@ -12,14 +12,17 @@ import { AccountingExport } from '@/components/AccountingExport'
 
 // Sdílený odkaz pro účetní: jen čtení a exporty. Do vyhledávačů ani přes referrer se dostat nesmí.
 export const dynamic = 'force-dynamic'
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await paramsPromise
   const t = await getTranslations({ locale: isLocale(params.locale) ? params.locale : 'cs', namespace: 'accountantPage' })
   return { title: t('metaTitle'), robots: { index: false, follow: false }, referrer: 'no-referrer' }
 }
 
 const button = 'inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium px-3.5 py-1.5 rounded-lg transition shadow-sm'
 
-export default async function AccountantPage({ params, searchParams }: { params: { token: string; locale: string }; searchParams: { rok?: string } }) {
+export default async function AccountantPage({ params: paramsPromise, searchParams: searchParamsPromise }: { params: Promise<{ token: string; locale: string }>; searchParams: Promise<{ rok?: string }> }) {
+  const params = await paramsPromise
+  const searchParams = await searchParamsPromise
   const owner = await accountantOwner(params.token)
   if (!owner) notFound()
 

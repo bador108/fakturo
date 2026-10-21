@@ -11,8 +11,8 @@
 #   gpg --output fakturo.dump --decrypt fakturo-YYYY-MM-DD.dump.gpg
 #   pg_restore --no-owner --host <pooler-host> --port 5432 --username <user> --dbname postgres fakturo.dump
 #
-# Zálohuje se schéma public (faktury, klienti, výdaje, nastavení). Soubory ze Supabase Storage
-# (loga, fotky účtenek) v dumpu nejsou.
+# SQL dump a samostatný šifrovaný archiv všech Storage bucketů.
+# Storage navíc potřebuje NEXT_PUBLIC_SUPABASE_URL a SUPABASE_SERVICE_ROLE_KEY.
 
 name: Záloha databáze
 
@@ -23,11 +23,12 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   backup:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Nainstalovat pg_dump 17
         run: |
@@ -66,3 +67,39 @@ jobs:
           path: fakturo-*.dump.gpg
           retention-days: 30
           if-no-files-found: error
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Zálohovat a ověřit soubory Storage
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/storage-passphrase"' EXIT
+          node scripts/storage-backup.mjs backup "$RUNNER_TEMP/storage-backup"
+          node scripts/storage-backup.mjs verify "$RUNNER_TEMP/storage-backup"
+          printf %s "$BACKUP_PASSPHRASE" > "$RUNNER_TEMP/storage-passphrase"
+          tar -C "$RUNNER_TEMP/storage-backup" -cf - . | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-file "$RUNNER_TEMP/storage-passphrase" --symmetric --cipher-algo AES256 \
+            --output "fakturo-storage-$(date -u +%Y-%m-%d).tar.gpg"
+      - name: Nahrát šifrovanou zálohu souborů
+        uses: actions/upload-artifact@v4
+        with:
+          name: fakturo-storage-backup
+          path: fakturo-storage-*.tar.gpg
+          retention-days: 30
+          if-no-files-found: error
+
+  restore-drill:
+    needs: backup
+    uses: ./.github/workflows/restore-drill.yml
+    with:
+      backup_run_id: ${{ format('{0}', github.run_id) }}
+    secrets: inherit
