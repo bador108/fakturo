@@ -1,6 +1,6 @@
 # Opravy auditu Fakturo — 21. října 2026
 
-Změny jsou určené k revizi ve větvi `fix/security-reliability-2026-10-21`.
+Změny vznikly ve větvi `fix/security-reliability-2026-10-21`; souhrnná revize je [PR #2](https://github.com/bador108/fakturo/pull/2).
 Výchozí zjištění zachycuje [audit](audit-2026-10-21.md); jeho původní skóre není novým hodnocením opravené verze.
 
 ## Implementované opravy
@@ -15,7 +15,7 @@ Výchozí zjištění zachycuje [audit](audit-2026-10-21.md); jeho původní sk�
 - Upomínky používají uložený neměnný obsah, zámek doručení a Resend idempotency. Podrobnosti a provozní omezení jsou v [payments-delivery.md](payments-delivery.md).
 - Bankovní párování ukazuje skutečný počet změn. Selhání smazání/pozastavení/importu zachová použitelný formulář a zobrazí chybu. Přihlášení zachová ověřený checkout cíl. Země podnikání a jazyk rozhraní se ukládají nezávisle; změna jazyka zachová query/hash.
 - Next.js 15.5.28 a React 19.0.9 nahrazují původní Next 14/React 18. Route parametry, searchParams a cookies používají asynchronní rozhraní. Clerk a další opravitelné závislosti jsou aktualizované, aby neobsahovaly nalezené kritické advisories. Přibyla CI kontrola typů, lintu, testů a sestavení.
-- Součástí větve jsou také dříve připravené zdroje FAKTURO Desktop, přihlášení a stahování z dashboardu; [Windows dokumentace](windows-app.md) popisuje jejich sestavení a podpis.
+- Dříve připravené zdroje FAKTURO Desktop zůstávají v historii změny. Další vývoj a vydání Windows aplikace jsou na přání vlastníka pozastavené.
 
 ## Nasazení
 
@@ -27,18 +27,28 @@ Před nasazením webového kódu aplikovat v cílovém Supabase projektu postupn
 4. `supabase/migration20_atomic_import.sql`
 5. `supabase/migration21_invoice_email_delivery.sql`
 
-Migrace předpokládají stávající schéma a předchozí migrace 1–16. Jsou aditivní, zachovávají historické faktury, Stripe identifikátory a záznamy upomínek. Každá proběhne v transakci. Chybějící RPC způsobí odmítnutí operace, proto se samotný webový kód nesmí nasadit napřed. Migrace se v této změně **neaplikovaly na produkci**. Před jejich provedením použít aktuální zálohu a ověřit cílový projekt.
+Migrace předpokládají stávající schéma a předchozí migrace 1–16. Jsou aditivní, zachovávají historické faktury, Stripe identifikátory a záznamy upomínek. Každá proběhne v transakci. Chybějící RPC způsobí odmítnutí operace, proto se samotný webový kód nesmí nasadit napřed.
 
-Po migracích ověřit běžné vytvoření/úpravu konceptu, PDF s vlastním logem/QR, zamknutí vystaveného dokladu, storno, checkout a Stripe testovací webhook. Následně lze větev sloučit a nasadit. Zpětný návrat řešit vrácením aplikace; aditivní sloupce/tabulky a doručovací záznamy ponechat. Neodstraňovat historii idempotency při vracení kódu.
+Migrace 17–21 byly 21. října 2026 úspěšně aplikované na produkční Supabase projekt `xiiaunjuhcdtzygauooc`. Předcházela jim čerstvá šifrovaná záloha a úspěšná obnova do izolovaného PostgreSQL 17. Následná kontrola potvrdila instalaci všech 12 sledovaných funkcí a zákaz přímého spuštění pro `anon` a `authenticated`.
+
+Produkční web `fakturo.online` byl následně přepnut na deployment `dpl_13wwUQRWbaCmNLoktbX5x2dif5Ze`. Chráněný health check vrátil HTTP 200 pro všech šest kontrol včetně nulového počtu zaseknutých úloh v obou frontách. Zpětný návrat řešit vrácením aplikace; aditivní sloupce/tabulky a doručovací záznamy ponechat. Neodstraňovat historii idempotency při vracení kódu.
 
 ## Ověření a hranice
 
 Regresní testy spouštějí skutečné TypeScript handlery s izolovanými session/Stripe/Resend fixturemi. `database-integrity.test.mjs` provádí nové SQL migrace ve skutečném PostgreSQL přes PGlite: ověřuje návrat celé transakce, oprávnění rolí/RLS, opakované zpracování a stav zámků. Jedna PGlite instance serializuje spojení; samostatné souběžné serverové transakce je nutné ověřit také na staging PostgreSQL. PDF test používá místní Chrome, kontroluje font, QR a blokování skriptu/lokálního požadavku; bez dostupného Chrome je tento jediný test vynechán.
 
-Sestavení CI používá pouze neaktivní placeholder konfiguraci ze `scripts/build-ci.mjs`. Testy neprovedly ostrou platbu, neodeslaly e-mail a neupravily produkční účty. Přihlášení reálným Google/heslovým účtem, podpis Windows a skutečné externí doručení vyžadují následné provozní ověření.
+Sestavení CI používá pouze neaktivní placeholder konfiguraci ze `scripts/build-ci.mjs`. Automatizované regresní testy neprovádějí ostré platby ani neodesílají e-maily. Přihlášení reálným Google/heslovým účtem a skutečné externí doručení vyžadují samostatné provozní ověření.
 
-Hromadný import nově ukládá celou dávku v jedné transakci (migrace 20), neplatný nebo příliš dlouhý doklad odmítá celý. Migrace 21 ukládá i první odeslání opakované faktury do trvalé fronty. Po nasazení workeru je potřeba aktivovat `supabase/schedules/email-delivery.sql`: Supabase scheduler zpracovává obě e-mailové fronty každých deset minut i na Vercel Hobby. Jednorázový krátkodobý token vzniká uvnitř DB; v cron SQL není trvalý přihlašovací klíč. Po 23 hodinách se nejasné doručení bezpečně zastaví a vyžaduje kontrolu u Resend.
+Hromadný import nově ukládá celou dávku v jedné transakci (migrace 20), neplatný nebo příliš dlouhý doklad odmítá celý. Migrace 21 ukládá i první odeslání opakované faktury do trvalé fronty. Po nasazení workeru byl aktivován `supabase/schedules/email-delivery.sql`: Supabase scheduler zpracovává obě e-mailové fronty každých deset minut i na Vercel Hobby. Jednorázový krátkodobý token vzniká uvnitř DB; v cron SQL není trvalý přihlašovací klíč. Po 23 hodinách se nejasné doručení bezpečně zastaví a vyžaduje kontrolu u Resend.
 
 Přibyly také obnovitelné chybové obrazovky, chráněný health check a omezené strukturované logování; viz [provozní diagnostika](runtime-reliability.md). Hodinový GitHub monitor kontroluje web a závislosti. [Zálohy](backups.md) zahrnují šifrovaný Storage archiv a oddělený restore drill. Dostupnost souborů nebo zdrojů automatizací sama neprokazuje aktivní produkční nastavení; závěrečné ověření uvádí skutečně provedené kroky.
 
 Nepodepsaný Windows instalátor stále vyžaduje skutečnou podpisovou identitu pro veřejnou podepsanou distribuci. Tato změna nepředstírá odstranění SmartScreen reputačního upozornění.
+
+### Provedené ověření
+
+- Lokální regresní sada: 106/106, bez vynechaných testů. Stávající produktová sada: 34/34, asistent: 125/125.
+- Lint, TypeScript, produkční sestavení a GitHub CI prošly. Produkční dependency audit nehlásí žádnou zranitelnost; to není tvrzení o vývojových nástrojích.
+- Produkční PDF routy mají ve skutečných build traces všechny čtyři komprimované soubory Chromium a oba potřebné fonty.
+- [Úplná záloha a obnova](https://github.com/bador108/fakturo/actions/runs/39642430987) prošla včetně porovnání počtů řádků všech tabulek se stejným dumpem a kontroly velikostí/checksumů všech zálohovaných souborů.
+- Nativní `pg_net` ověření dosáhlo produkčního workeru s jednorázovým tokenem: HTTP 200, token spotřebovaný právě jednou, obě prázdné fronty zpracované bez odeslání zprávy. Aktivní cron má očekávaný desetiminutový interval a oprávnění spustit dispatcher.
