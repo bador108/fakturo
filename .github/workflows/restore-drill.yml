@@ -27,7 +27,7 @@ jobs:
           POSTGRES_DB: fakturo_restore_ci
         ports: ['5432:5432']
         options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+          --health-cmd "pg_isready -U postgres -d fakturo_restore_ci" --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -56,6 +56,7 @@ jobs:
         env:
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
           PGPASSWORD: restore-ci-only
+          PGOPTIONS: '-c log_min_messages=panic -c log_min_error_statement=panic -c log_error_verbosity=terse'
         run: |
           set -euo pipefail
           umask 077
@@ -65,7 +66,7 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 <<'SQL'
           create role anon; create role authenticated; create role service_role bypassrls;
           create schema auth; create schema extensions;
-          create extension if not exists "uuid-ossp" with schema public;
+          create extension if not exists "uuid-ossp" with schema extensions;
           create extension if not exists pgcrypto with schema extensions;
           SQL
           gpg --batch --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/passphrase" \
