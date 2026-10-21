@@ -31,7 +31,7 @@ const nextConfig = {
     '/**/settings/ai': ['./.faktik-index/**/*.json.gz'],
     '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
     '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
-    '/api/invoices/[id]/send/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/api/invoices/*/send': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
     '/api/cron/email-delivery': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
     '/api/cron/recurring': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
     '/api/admin/send-reminders': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],

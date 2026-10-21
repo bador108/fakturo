@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          trap 'rm -f "$RUNNER_TEMP/passphrase"' EXIT
+          trap 'rm -f "$RUNNER_TEMP/passphrase" "$RUNNER_TEMP/fakturo.dump" "$RUNNER_TEMP/fakturo-data.sql" "$RUNNER_TEMP/restore-toc.txt" "$RUNNER_TEMP/restore.log"' EXIT
           test -n "$BACKUP_PASSPHRASE"
           printf %s "$BACKUP_PASSPHRASE" > "$RUNNER_TEMP/passphrase"
           psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 <<'SQL'
@@ -84,8 +84,10 @@ jobs:
             node -e 'const fs=require("node:fs"),s=fs.readFileSync(process.env.RUNNER_TEMP+"/restore.log","utf8"); for(const p of [/function ([A-Za-z0-9_.]+)\([^\n]*does not exist/g,/schema "([A-Za-z0-9_]+)" does not exist/g,/relation "([A-Za-z0-9_.]+)" does not exist/g,/type "([A-Za-z0-9_.]+)" does not exist/g,/role "([A-Za-z0-9_]+)" does not exist/g]) for(const m of s.matchAll(p))console.log("Chybějící závislost schématu: "+m[1]);'
             exit 1
           fi
-          psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 -c \
-            'select count(*) >= 0 as restored from public.users; select count(*) >= 0 as restored from public.invoices; select count(*) >= 0 as restored from public.invoice_items;'
+          /usr/lib/postgresql/17/bin/pg_restore --data-only --no-owner --no-privileges \
+            --file="$RUNNER_TEMP/fakturo-data.sql" "$RUNNER_TEMP/fakturo.dump" \
+            > "$RUNNER_TEMP/restore.log" 2>&1
+          node scripts/verify-db-restore.mjs "$RUNNER_TEMP/fakturo-data.sql" "$RUNNER_TEMP/restore-toc.txt"
           gpg --batch --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/passphrase" \
             --decrypt backup/fakturo-storage-*.tar.gpg | tar -xf - -C "$RUNNER_TEMP"
       - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
