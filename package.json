@@ -8,16 +8,22 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "desktop:install": "npm --prefix desktop ci",
+    "desktop:dev": "npm --prefix desktop start",
+    "desktop:build": "npm --prefix desktop run dist",
+    "desktop:build:signed": "npm --prefix desktop run dist:signed",
+    "desktop:build:unsigned": "npm --prefix desktop run dist:unsigned",
+    "test:desktop": "npm --prefix desktop test && node --test tests/desktop.test.mjs",
     "assistant:knowledge": "node scripts/generate-faktik-knowledge.mjs",
     "assistant:index": "node scripts/build-faktik-index.mjs --required",
     "ai:check": "node scripts/check-faktik-ai.mjs",
     "test:assistant": "node scripts/test-assistant.mjs",
-    "test:product": "node --test tests/forms-cache.test.mjs tests/generator-handoff.test.mjs tests/generator-session.test.mjs tests/onboarding.test.mjs tests/product-analytics.test.mjs"
+    "test:product": "node --test tests/forms-cache.test.mjs tests/generator-handoff.test.mjs tests/generator-session.test.mjs tests/onboarding.test.mjs tests/product-analytics.test.mjs",
+    "test:regression": "node --test tests/security-boundaries.test.mjs tests/ui-recovery.test.mjs tests/payments-jobs.test.mjs tests/invoice-persistence.test.mjs tests/database-integrity.test.mjs tests/import-integrity.test.mjs tests/storage-backup.test.mjs tests/runtime-reliability.test.mjs tests/email-delivery.test.mjs tests/email-delivery-database.test.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.88.0",
     "@bible-strong/avatar-web": "0.1.0",
-    "@clerk/nextjs": "^7.0.12",
+    "@clerk/nextjs": "^7.9.18",
     "@sparticuz/chromium": "^153.0.0",
     "@stripe/stripe-js": "^9.1.0",
     "@supabase/supabase-js": "^2.103.0",
@@ -29,29 +35,35 @@
     "fflate": "^0.8.3",
     "framer-motion": "^13.3.0",
     "lucide-react": "^1.8.0",
-    "next": "14.2.35",
+    "next": "15.5.28",
     "next-intl": "^4.14.8",
     "puppeteer-core": "^25.11.0",
     "qrcode": "^1.5.4",
-    "react": "^18",
-    "react-dom": "^18",
+    "react": "19.0.9",
+    "react-dom": "19.0.9",
     "react-grid-layout": "^2.2.4",
-    "resend": "^6.10.0",
+    "resend": "^6.34.1",
     "stripe": "^22.0.1",
-    "svix": "^1.90.0",
+    "svix": "^1.99.1",
     "tailwind-merge": "^3.5.0",
     "tesseract.js": "^7.0.0",
     "unpdf": "^1.8.1"
   },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.31"
+    }
+  },
   "devDependencies": {
-    "@clerk/backend": "^3.2.8",
+    "@clerk/backend": "^3.26.0",
+    "@electric-sql/pglite": "0.5.11",
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "eslint": "^8",
-    "eslint-config-next": "14.2.35",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
+    "eslint-config-next": "15.5.28",
+    "postcss": "^8.5.31",
+    "tailwindcss": "^3.4.19",
     "typescript": "^5"
   }
 }

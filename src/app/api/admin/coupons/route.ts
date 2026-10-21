@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { isAppOwner } from '@/lib/stripe'
@@ -19,8 +20,8 @@ export async function GET() {
   if (denied) return denied
   try {
     return NextResponse.json({ codes: await listFreeMonthCodes() })
-  } catch (e) {
-    console.error('[GET /api/admin/coupons] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'payments', code: 'BILLING_REQUEST_FAILED', method: 'GET' })
     return NextResponse.json({ codes: [] })
   }
 }
@@ -33,8 +34,8 @@ export async function POST(req: Request) {
   const n = Number.isInteger(count) && count > 0 && count <= 20 ? count : 5
   try {
     return NextResponse.json({ codes: await createFreeMonthCodes(n) })
-  } catch (e) {
-    console.error('[POST /api/admin/coupons] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'payments', code: 'BILLING_REQUEST_FAILED', method: 'POST' })
     return NextResponse.json({ error: 'Kupony se nepodařilo vytvořit ve Stripe.' }, { status: 500 })
   }
 }

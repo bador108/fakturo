@@ -1,15 +1,22 @@
 import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
+import { parseClientInput } from '@/lib/accountInput'
+import { apiT } from '@/lib/apiLocale'
 
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const body = await req.json()
+  const parsed = parseClientInput(await req.json().catch(() => null))
+  if ('error' in parsed) {
+    const t = await apiT(req)
+    return NextResponse.json({ error: t('invalidData') }, { status: 400 })
+  }
   const db = createServiceClient()
   const { data, error } = await db
     .from('clients')
-    .update({ ...body, updated_at: new Date().toISOString() })
+    .update({ ...parsed.data, updated_at: new Date().toISOString() })
     .eq('id', params.id)
     .eq('user_id', userId)
     .select()
@@ -18,7 +25,8 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   return NextResponse.json(data)
 }
 
-export async function DELETE(_: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const db = createServiceClient()

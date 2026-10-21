@@ -17,24 +17,26 @@ const nextConfig = {
     // Screenshoty se mění zřídka; výchozí TTL 60 s by je zbytečně znovu optimalizovalo.
     minimumCacheTTL: 60 * 60 * 24,
   },
-  experimental: {
-    // @sparticuz/chromium má binárku (bin/) vedle JS kódu — když ho Next.js webpackem
-    // přebalí, cesta k binárce se rozbije. Musí zůstat jako normální require z node_modules.
-    serverComponentsExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
-    // Zajistí, že TTF fonty (embedované do HTML pro PDF) se zabalí do serverless
-    // funkcí, i když se čtou dynamicky přes fs/path.join. (Next.js 14.2 chce tohle
-    // pod experimental — top-level klíč vypisuje "Unrecognized key(s)" varování.)
-    // 'externalPackages' samo o sobě neřeší, že Next.js do serverless bundlu
-    // netahá binárku Chromia (bin/) — musí se přidat explicitně, jinak
-    // chromium.executablePath() spadne s "input directory does not exist".
-    outputFileTracingIncludes: {
-      '/api/assistant/diagnostics': ['./tests/fixtures/nvidia-document.png'],
-      '/api/assistant/execute': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
-      '/**/settings/ai': ['./.faktik-index/**/*.json.gz'],
-      '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
-      '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
-      '/api/invoices/[id]/send/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
-    },
+  // @sparticuz/chromium má binárku (bin/) vedle JS kódu — když ho Next.js webpackem
+  // přebalí, cesta k binárce se rozbije. Musí zůstat jako normální require z node_modules.
+  serverExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+  // Zajistí, že TTF fonty (embedované do HTML pro PDF) se zabalí do serverless
+  // funkcí, i když se čtou dynamicky přes fs/path.join.
+  // 'serverExternalPackages' samo o sobě neřeší, že Next.js do serverless bundlu
+  // netahá binárku Chromia (bin/) — musí se přidat explicitně, jinak
+  // chromium.executablePath() spadne s "input directory does not exist".
+  outputFileTracingIncludes: {
+    '/api/assistant/diagnostics': ['./tests/fixtures/nvidia-document.png'],
+    '/api/assistant/execute': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/**/settings/ai': ['./.faktik-index/**/*.json.gz'],
+    '/api/assistant/chat': ['./.faktik-index/**/*.json.gz'],
+    '/api/pdf/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+    '/api/invoices/[id]/send/**/*': ['./src/fonts/**/*', './node_modules/@sparticuz/chromium/bin/**/*'],
+  },
+  // The Windows installer is hosted separately in production, not inside a
+  // serverless function. Local download routes can stream a local build.
+  outputFileTracingExcludes: {
+    '/api/desktop/*': ['./desktop/release/**/*', './desktop/node_modules/**/*'],
   },
   async headers() {
     return [
@@ -45,6 +47,10 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          // Observation only. Inventory legitimate Next/Clerk/Google/Stripe inline
+          // and external resources before introducing nonces and enforcement.
+          // No report collector: CSP reports can contain invoice URLs and tokens.
+          { key: 'Content-Security-Policy-Report-Only', value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'" },
         ],
       },
       {

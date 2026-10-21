@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { runReminders } from '@/lib/reminders'
 
+export const maxDuration = 60
+
 export async function GET(req: Request) {
   // Bez nastaveného CRON_SECRET by se porovnávalo s "Bearer undefined" a šlo by ho poslat zvenčí.
   const secret = process.env.CRON_SECRET

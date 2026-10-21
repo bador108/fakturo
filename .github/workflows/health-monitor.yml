@@ -1,0 +1,26 @@
+name: Kontrola dostupnosti Fakturo
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ověřit web a závislé služby
+        env:
+          HEALTHCHECK_SECRET: ${{ secrets.HEALTHCHECK_SECRET }}
+        run: |
+          set -euo pipefail
+          test -n "$HEALTHCHECK_SECRET"
+          status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/health.json" \
+            --write-out '%{http_code}' --header "Authorization: Bearer $HEALTHCHECK_SECRET" \
+            https://fakturo.online/api/health)
+          if [ "$status" != '200' ]; then
+            echo "Kontrola dostupnosti selhala (HTTP $status)." >&2
+            exit 1
+          fi
+          node -e 'const fs=require("node:fs"); const result=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/health.json")); if(result.status!=="ok")process.exit(1); console.log("Fakturo a závislé služby jsou dostupné.")'

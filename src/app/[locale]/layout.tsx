@@ -23,7 +23,8 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }))
 }
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   if (!hasLocale(routing.locales, locale)) return {}
   const t = await getTranslations({ locale, namespace: 'meta' })
   const og = COUNTRIES[LOCALE_DEFAULT_COUNTRY[locale]].formatLocale.replace('-', '_')
@@ -53,7 +54,8 @@ export const viewport: Viewport = {
   themeColor: '#fffcf6',
 }
 
-export default async function LocaleLayout({ children, params: { locale } }: { children: React.ReactNode; params: { locale: string } }) {
+export default async function LocaleLayout({ children, params: paramsPromise }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await paramsPromise
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const messages = await getMessages()

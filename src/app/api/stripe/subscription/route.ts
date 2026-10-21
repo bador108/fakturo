@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { setAutoRenew } from '@/lib/subscription'
@@ -25,8 +26,8 @@ export async function POST(req: Request) {
   try {
     const summary = await setAutoRenew(user.stripe_subscription_id, autoRenew)
     return NextResponse.json(summary)
-  } catch (e) {
-    console.error('[POST /api/stripe/subscription] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'payments', code: 'BILLING_REQUEST_FAILED', method: 'POST' })
     return NextResponse.json({ error: t('subscriptionChangeFailed') }, { status: 500 })
   }
 }

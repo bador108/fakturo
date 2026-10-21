@@ -8,7 +8,8 @@ import { planOffers, SOFTWARE_ID, SITE_URL, ORGANIZATION_ID } from '@/lib/seo/pr
 import { PricingSection } from '@/components/PricingSection'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'pricingPage' })
   return { alternates: alternates(locale, '/cenik'), title: t('metaTitle'), description: t('metaDescription') }
 }
@@ -24,7 +25,8 @@ const C = {
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 const disp = { letterSpacing: -2, fontWeight: 600 }
 
-export default function CenikPage({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function CenikPage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await paramsPromise
   setRequestLocale(locale)
   return <CenikContent locale={locale} />
 }

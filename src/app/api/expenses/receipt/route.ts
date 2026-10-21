@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getUserPlan, isPaid } from '@/lib/plan'
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
   const db = createServiceClient()
   const { error } = await db.storage.from('receipts').upload(path, file, { contentType: file.type, upsert: false })
   if (error) {
-    console.error('/api/expenses/receipt:', error)
+    logRuntimeError({ source: 'handled', area: 'documents', code: 'UPLOAD_FAILED', method: 'POST' })
     return NextResponse.json({ error: t('receiptUploadFailed') }, { status: 500 })
   }
 

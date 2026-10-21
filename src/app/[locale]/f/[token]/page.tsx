@@ -15,7 +15,8 @@ import type { Invoice, InvoiceItem, InvoiceStatus } from '@/types'
 
 // Stránka je pro klienta konkrétní faktury, nemá se dostat do vyhledávačů ani prosakovat přes referrer.
 export const dynamic = 'force-dynamic'
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await paramsPromise
   const t = await getTranslations({ locale: isLocale(params.locale) ? params.locale : 'cs', namespace: 'invoiceDoc' })
   return { title: t('pageTitle'), robots: { index: false, follow: false }, referrer: 'no-referrer' }
 }
@@ -46,7 +47,8 @@ function Party({ title, name, lines }: { title: string; name: string; lines: (st
   )
 }
 
-export default async function PublicInvoicePage({ params }: { params: { token: string; locale: string } }) {
+export default async function PublicInvoicePage({ params: paramsPromise }: { params: Promise<{ token: string; locale: string }> }) {
+  const params = await paramsPromise
   if (!PUBLIC_TOKEN_RE.test(params.token)) notFound()
 
   const db = createServiceClient()

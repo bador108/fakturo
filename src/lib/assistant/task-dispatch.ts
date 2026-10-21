@@ -7,7 +7,7 @@ export async function dispatchTask(task: AppTask, original: Request): Promise<Re
   headers.delete('content-length')
   headers.set('Content-Type', 'application/json')
   const request = (path: string, method: string, body: unknown = task.payload) => new Request(new URL(path, original.url), { method, headers, ...(['DELETE', 'GET'].includes(method) ? {} : { body: JSON.stringify(body) }) })
-  const params = { params: { id: task.id! } }
+  const params = { params: Promise.resolve({ id: task.id! }) }
   switch (task.operation) {
     case 'create_client': return (await import('../../app/api/clients/route')).POST(request('/api/clients', 'POST'))
     case 'update_client': return (await import('../../app/api/clients/[id]/route')).PUT(request(`/api/clients/${task.id}`, 'PUT'), params)

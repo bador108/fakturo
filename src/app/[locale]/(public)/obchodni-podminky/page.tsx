@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { setRequestLocale } from 'next-intl/server'
 import { TermsEn } from '@/components/legal/TermsEn'
 import type { Locale } from '@/lib/countries'
 
 // Česky závazné znění, ostatní jazyky dostanou anglický překlad (canonical na /en/obchodni-podminky).
-export function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const languages = { cs: '/obchodni-podminky', en: '/en/obchodni-podminky', 'x-default': '/en/obchodni-podminky' }
   if (locale === 'cs') {
     return {
@@ -52,7 +54,8 @@ function BulletList({ items }: { items: string[] }) {
   )
 }
 
-export default function ObchodniPodminkyPage({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function ObchodniPodminkyPage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await paramsPromise
   setRequestLocale(locale)
   // Mimo češtinu se ukazuje anglický text — čtečky a vyhledávače musí vědět, že je anglicky
   return locale === 'cs' ? <TermsCs /> : <div lang="en"><TermsEn /></div>
@@ -83,7 +86,7 @@ function TermsCs() {
 
         <Section title="2. Popis služby">
           <p>Fakturo je webová aplikace pro tvorbu a správu faktur, evidenci klientů a výdajů, sledování cashflow a související fakturační agendu, určená především pro OSVČ, freelancery a malé firmy v České republice i v dalších zemích.</p>
-          <p style={{ marginTop: 12 }}>Službu lze užívat v bezplatné variantě s omezeným rozsahem funkcí nebo v placených variantách (Start, Pro) s rozšířenými funkcemi. Aktuální rozsah a ceny jednotlivých variant jsou uvedeny na stránce <a href="/cenik" style={{ color: C.primary, textDecoration: 'none' }}>Ceník</a>.</p>
+          <p style={{ marginTop: 12 }}>Službu lze užívat v bezplatné variantě s omezeným rozsahem funkcí nebo v placených variantách (Start, Pro) s rozšířenými funkcemi. Aktuální rozsah a ceny jednotlivých variant jsou uvedeny na stránce <Link href="/cenik" style={{ color: C.primary, textDecoration: 'none' }}>Ceník</Link>.</p>
           <p style={{ marginTop: 12 }}>Uživatel odpovídá za to, že faktury vystavené ve Fakturu splňují požadavky státu, ve kterém podniká. V některých státech (např. v Itálii, Polsku nebo Portugalsku) je povinná elektronická fakturace přes státní systém nebo certifikovaný software, kterou Fakturo zatím neposkytuje.</p>
         </Section>
 
@@ -130,7 +133,7 @@ function TermsCs() {
         </Section>
 
         <Section title="8. Ochrana osobních údajů">
-          <p>Zpracování osobních údajů v souvislosti s užíváním služby se řídí samostatnými <a href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásadami ochrany osobních údajů</a>.</p>
+          <p>Zpracování osobních údajů v souvislosti s užíváním služby se řídí samostatnými <Link href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásadami ochrany osobních údajů</Link>.</p>
         </Section>
 
         <Section title="9. Zpracování osobních údajů klientů Uživatele">
@@ -164,7 +167,7 @@ function TermsCs() {
         </Section>
 
         <Section title="13. Závěrečná ustanovení">
-          <p>Tyto obchodní podmínky se řídí právním řádem České republiky. Nedílnou součástí smluvního vztahu jsou i <a href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásady ochrany osobních údajů</a>.</p>
+          <p>Tyto obchodní podmínky se řídí právním řádem České republiky. Nedílnou součástí smluvního vztahu jsou i <Link href="/gdpr" style={{ color: C.primary, textDecoration: 'none' }}>Zásady ochrany osobních údajů</Link>.</p>
         </Section>
 
       </div>

@@ -10,7 +10,8 @@ import { isPro } from '@/lib/plan'
 import { DEFAULT_REMINDER_DAYS } from '@/lib/reminderConfig'
 import type { Currency, Invoice, InvoiceItem } from '@/types'
 
-export default async function InvoicePage({ params }: { params: { id: string } }) {
+export default async function InvoicePage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return null
 

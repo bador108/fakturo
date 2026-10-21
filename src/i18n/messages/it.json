@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · trovato un riscontro per # fattura} other { · Trovata una corrispondenza per # fatture}}",
     "noMatches": " · nessuna corrispondenza con le fatture aperte",
     "markPaid": "{count, plural, one {Contrassegna # fattura come pagata} other {Contrassegna # fatture come pagate}}",
-    "uploadOther": "Carica un estratto conto diverso"
+    "uploadOther": "Carica un estratto conto diverso",
+    "noneUpdated": "Nessuna fattura è stata aggiornata. Aggiorna lo stato e riprova la riconciliazione.",
+    "notUpdated": "{count} fatture non sono state aggiornate. Aggiorna lo stato prima di riprovare."
   },
   "countrySettings": {
     "country": "Paese in cui opera l’azienda",

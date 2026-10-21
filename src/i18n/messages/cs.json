@@ -2017,7 +2017,9 @@
     "matches": " · nalezena shoda pro {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
     "noMatches": " · žádná shoda s otevřenými fakturami",
     "markPaid": "Označit jako zaplacené ({count})",
-    "uploadOther": "Nahrát jiný výpis"
+    "uploadOther": "Nahrát jiný výpis",
+    "noneUpdated": "Žádná faktura se nezměnila. Obnov stav faktur a zkus párování znovu.",
+    "notUpdated": "{count} faktur se nepodařilo aktualizovat. Před dalším pokusem obnov jejich stav."
   },
   "countrySettings": {
     "country": "Země podnikání",

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { Resend } from 'resend'
 import { extractText, getDocumentProxy } from 'unpdf'
 import { createServiceClient } from '@/lib/supabase'
@@ -81,7 +82,7 @@ export async function POST(req: Request) {
 
   const { data: email, error: emailError } = await resend.emails.receiving.get(emailId)
   if (emailError || !email) {
-    console.error('/api/inbound/expense: nepodařilo se načíst e-mail', emailError)
+    logRuntimeError({ source: 'handled', area: 'email', code: 'PROVIDER_REQUEST_FAILED', method: 'POST' })
     return NextResponse.json({ error: 'E-mail se nepodařilo načíst' }, { status: 502 })
   }
 
@@ -104,8 +105,8 @@ export async function POST(req: Request) {
       } else if (!receipt) {
         receipt = { bytes, type }
       }
-    } catch (e) {
-      console.error('/api/inbound/expense: příloha se nepodařila stáhnout', e)
+    } catch {
+      logRuntimeError({ source: 'handled', area: 'documents', code: 'PROVIDER_REQUEST_FAILED', method: 'POST' })
     }
   }
 
@@ -124,7 +125,7 @@ export async function POST(req: Request) {
     const ext = EXT_BY_TYPE[receipt.type] ?? 'bin'
     const path = `${userId}/${crypto.randomUUID()}.${ext}`
     const { error: uploadError } = await db.storage.from('receipts').upload(path, receipt.bytes, { contentType: receipt.type, upsert: false })
-    if (uploadError) console.error('/api/inbound/expense: nahrání účtenky selhalo', uploadError)
+    if (uploadError) logRuntimeError({ source: 'handled', area: 'documents', code: 'UPLOAD_FAILED', method: 'POST' })
     else receiptPath = path
   }
 
@@ -146,7 +147,7 @@ export async function POST(req: Request) {
   if (insertError) {
     // Souběžné opakování téhož webhooku — druhý pokus narazí na unikátní index a je v pořádku.
     if (insertError.code === '23505') return NextResponse.json({ ok: true, ignored: 'duplicate' })
-    console.error('/api/inbound/expense: uložení výdaje selhalo', insertError)
+    logRuntimeError({ source: 'handled', area: 'database', code: 'DATABASE_QUERY_FAILED', method: 'POST' })
     return NextResponse.json({ error: 'Výdaj se nepodařilo uložit' }, { status: 500 })
   }
 

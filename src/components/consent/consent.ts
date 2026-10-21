@@ -31,5 +31,5 @@ export function clearAnalyticsCookies() {
 // Stránky, které se do analytiky nesmí dostat: veřejný odkaz na fakturu obsahuje přístupový token.
 export function isPrivatePath(path: string): boolean {
   try { path = decodeURIComponent(path.split(/[?#]/, 1)[0]).replace(/\/{2,}/g, '/') } catch { return true }
-  return /^\/(?:cs\/|en\/|de\/|fr\/|es\/|it\/|pl\/|nl\/|pt\/|sk\/)?(?:f|ucetni)(?:\/|$)/.test(path)
+  return /^\/(?:cs\/|en\/|de\/|fr\/|es\/|it\/|pl\/|nl\/|pt\/|sk\/)?(?:f|ucetni|desktop)(?:\/|$)/.test(path)
 }

@@ -1984,7 +1984,9 @@
     "matches": " · found a match for {count, plural, one {# invoice} other {# invoices}}",
     "noMatches": " · no match with open invoices",
     "markPaid": "Mark {count, plural, one {# invoice} other {# invoices}} as paid",
-    "uploadOther": "Upload a different statement"
+    "uploadOther": "Upload a different statement",
+    "noneUpdated": "No invoices were updated. Refresh their status and try matching again.",
+    "notUpdated": "{count} invoices were not updated. Refresh their status before trying again."
   },
   "countrySettings": {
     "country": "Country of business",

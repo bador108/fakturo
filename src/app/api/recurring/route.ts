@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
-import type { RecurringInvoice } from '@/types'
+import { parseRecurringInput } from '@/lib/accountInput'
 import { apiT } from '@/lib/apiLocale'
 
 export async function GET() {
@@ -26,7 +26,8 @@ export async function POST(req: Request) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const body = await req.json() as Omit<RecurringInvoice, 'id' | 'user_id' | 'created_at' | 'updated_at'>
+  const parsed = parseRecurringInput(await req.json().catch(() => null), true)
+  if ('error' in parsed) return NextResponse.json({ error: t('invalidData') }, { status: 400 })
 
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single()
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
 
   const { data, error } = await db
     .from('recurring_invoices')
-    .insert({ ...body, user_id: userId })
+    .insert({ ...parsed.data, user_id: userId })
     .select()
     .single()
 

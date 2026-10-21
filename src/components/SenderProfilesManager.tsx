@@ -11,6 +11,7 @@ import { useInvoiceCountry } from '@/components/invoice/useInvoiceCountry'
 import { COUNTRY_CODES } from '@/lib/countries'
 import { Button } from '@/components/ui/button'
 import type { SenderProfile } from '@/types'
+import { useToast } from '@/components/Toast'
 
 interface Props {
   userId: string
@@ -37,11 +38,14 @@ function ProfileForm({
   isPro: boolean
 }) {
   const t = useTranslations('senderProfiles')
+  const tc = useTranslations('common')
+  const { showError } = useToast()
   const tf = useTranslations('invoiceForm')
   const locale = useLocale()
   const home = useAppCountry()
   const [open, setOpen] = useState(defaultOpen)
   const [saving, setSaving] = useState(false)
+  const [deleting, setDeleting] = useState(false)
   const [saved, setSaved] = useState(false)
   const [uploadingLogo, setUploadingLogo] = useState(false)
   const [logoError, setLogoError] = useState('')
@@ -110,17 +114,24 @@ function ProfileForm({
         onSave(data)
         setSaved(true)
         if (!profile) setOpen(false)
-      }
+      } else showError(tc('error'))
+    } catch {
+      showError(tc('checkConnection'))
     } finally {
       setSaving(false)
     }
   }
 
   async function remove() {
-    if (!profile || !onDelete) return
+    if (!profile || !onDelete || deleting) return
     if (!confirm(t('confirmDelete'))) return
-    await fetch(`/api/sender-profiles/${profile.id}`, { method: 'DELETE' })
-    onDelete()
+    setDeleting(true)
+    try {
+      const res = await fetch(`/api/sender-profiles/${profile.id}`, { method: 'DELETE' })
+      if (!res.ok) { showError(tc('error')); return }
+      onDelete()
+    } catch { showError(tc('checkConnection')) }
+    finally { setDeleting(false) }
   }
 
   return (
@@ -249,7 +260,7 @@ function ProfileForm({
               {saved && <span className="text-sm text-emerald-600 flex items-center gap-1"><Check className="h-3.5 w-3.5" />{t('saved')}</span>}
             </div>
             {profile && onDelete && !profile.is_default && (
-              <button onClick={remove} className="text-xs text-red-400 hover:text-red-600 flex items-center gap-1">
+              <button onClick={remove} disabled={deleting} className="text-xs text-red-400 hover:text-red-600 flex items-center gap-1 disabled:opacity-50">
                 <Trash2 className="h-3.5 w-3.5" />
                 {t('delete')}
               </button>

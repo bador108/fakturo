@@ -8,6 +8,7 @@ import { useAppCountry } from '@/components/i18n/AppCountry'
 import { useInvoiceCountry } from '@/components/invoice/useInvoiceCountry'
 import { COUNTRY_CODES, getCountry } from '@/lib/countries'
 import type { Client } from '@/types'
+import { useToast } from '@/components/Toast'
 
 interface ClientForm {
   name: string
@@ -30,6 +31,7 @@ const EMPTY: ClientForm = {
 export function ClientsManager({ initialClients }: { initialClients: Client[] }) {
   const t = useTranslations('clients')
   const tc = useTranslations('common')
+  const { showError } = useToast()
   const locale = useLocale()
   const home = useAppCountry()
   const [clients, setClients] = useState<Client[]>(initialClients)
@@ -40,6 +42,7 @@ export function ClientsManager({ initialClients }: { initialClients: Client[] })
   const [saving, setSaving] = useState(false)
   const [aresLoading, setAresLoading] = useState(false)
   const [deleteId, setDeleteId] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState('')
   // Označení IČO/DIČ a ARES podle země klienta ve formuláři
   const { clientIds, client: clientCountry, regionName } = useInvoiceCountry(form.country, form.country)
@@ -119,15 +122,23 @@ export function ClientsManager({ initialClients }: { initialClients: Client[] })
         setClients(cs => [...cs, created].sort((a, b) => a.name.localeCompare(b.name)))
       }
       setModal(null)
+    } catch {
+      setError(tc('checkConnection'))
     } finally {
       setSaving(false)
     }
   }
 
   async function remove(id: string) {
-    await fetch(`/api/clients/${id}`, { method: 'DELETE' })
-    setClients(cs => cs.filter(c => c.id !== id))
-    setDeleteId(null)
+    if (deleting) return
+    setDeleting(true)
+    try {
+      const res = await fetch(`/api/clients/${id}`, { method: 'DELETE' })
+      if (!res.ok) { showError(tc('error')); return }
+      setClients(cs => cs.filter(c => c.id !== id))
+      setDeleteId(null)
+    } catch { showError(tc('checkConnection')) }
+    finally { setDeleting(false) }
   }
 
   return (
@@ -395,7 +406,7 @@ export function ClientsManager({ initialClients }: { initialClients: Client[] })
             <p className="text-sm text-slate-500 mb-5">{t('deleteText')}</p>
             <div className="flex gap-3">
               <button onClick={() => setDeleteId(null)} className="flex-1 border border-slate-200 text-slate-600 py-2 rounded-xl text-sm hover:bg-slate-50 transition">{tc('cancel')}</button>
-              <button onClick={() => remove(deleteId)} className="flex-1 bg-red-500 text-white py-2 rounded-xl text-sm hover:bg-red-600 transition">{t('delete')}</button>
+              <button onClick={() => remove(deleteId)} disabled={deleting} className="flex-1 bg-red-500 text-white py-2 rounded-xl text-sm hover:bg-red-600 transition disabled:opacity-50">{t('delete')}</button>
             </div>
           </div>
         </div>

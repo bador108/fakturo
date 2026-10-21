@@ -1,0 +1,59 @@
+name: Build signed FAKTURO Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+        working-directory: desktop
+      - run: npm test
+        working-directory: desktop
+      - name: Build signed installer (required for release)
+        working-directory: desktop
+        shell: pwsh
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          FAKTURO_SIGNING_PUBLISHER: ${{ vars.FAKTURO_SIGNING_PUBLISHER }}
+          FAKTURO_SIGNING_ENDPOINT: ${{ vars.FAKTURO_SIGNING_ENDPOINT }}
+          FAKTURO_SIGNING_ACCOUNT: ${{ vars.FAKTURO_SIGNING_ACCOUNT }}
+          FAKTURO_SIGNING_PROFILE: ${{ vars.FAKTURO_SIGNING_PROFILE }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: |
+          npm run dist:signed
+      - name: Installer checksum
+        shell: pwsh
+        run: |
+          Get-ChildItem desktop/release/FAKTURO-Desktop-Setup-*.exe | ForEach-Object {
+            $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)" | Set-Content -LiteralPath "$($_.FullName).sha256" -Encoding ascii
+          }
+      - name: Verify embedded installer without installing
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem desktop/release/FAKTURO-Desktop-Setup-*.exe | Select-Object -First 1
+          $verification = Start-Process -FilePath $installer.FullName -ArgumentList '--verify-only' -WindowStyle Hidden -Wait -PassThru
+          if ($verification.ExitCode -ne 0) { throw 'Embedded installer verification failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FAKTURO-Desktop-Windows
+          path: |
+            desktop/release/FAKTURO-Desktop-Setup-*.exe
+            desktop/release/FAKTURO-Desktop-Setup-*.exe.sha256
+          if-no-files-found: error

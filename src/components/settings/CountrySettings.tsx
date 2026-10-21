@@ -20,6 +20,8 @@ export function CountrySettings() {
   const [code, setCode] = useState<CountryCode>(country.code)
   const [lang, setLang] = useState<Locale>(locale)
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState(false)
+  const common = useTranslations('common')
 
   const names = useMemo(() => new Intl.DisplayNames([locale], { type: 'region' }), [locale])
   const sorted = useMemo(
@@ -31,8 +33,10 @@ export function CountrySettings() {
 
   async function save() {
     setSaving(true)
-    await apply(code, lang)
-    setSaving(false)
+    setError(false)
+    try { await apply(code, lang) }
+    catch { setError(true) }
+    finally { setSaving(false) }
   }
 
   return (
@@ -72,6 +76,7 @@ export function CountrySettings() {
         <Button onClick={save} loading={saving} disabled={!changed}>{t('save')}</Button>
         <p className="text-xs text-slate-400">{t('hint')}</p>
       </div>
+      {error && <p role="alert" className="text-sm text-red-600">{common('error')}</p>}
     </div>
   )
 }

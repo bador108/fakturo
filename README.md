@@ -1,5 +1,10 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Windows application
+
+The native Windows installer, account connection, dashboard download and release
+instructions are documented in [docs/windows-app.md](docs/windows-app.md).
+
 ## Getting Started
 
 First, run the development server:

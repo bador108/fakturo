@@ -162,6 +162,7 @@ export const LOCALE_NATIVE_NAMES: Record<Locale, string> = {
 }
 
 export const COUNTRY_COOKIE = 'fakturo_country'
+export const LOCALE_COOKIE = 'fakturo_locale'
 
 export function isLocale(v: unknown): v is Locale {
   return typeof v === 'string' && (LOCALES as readonly string[]).includes(v)

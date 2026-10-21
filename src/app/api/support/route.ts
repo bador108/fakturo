@@ -1,4 +1,5 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { notifyOwner } from '@/lib/notifyOwner'
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   })
 
   if (error) {
-    console.error('/api/support: insert error:', error)
+    logRuntimeError({ source: 'handled', area: 'email', code: 'CONTACT_SAVE_FAILED', method: 'POST' })
     return NextResponse.json({ error: t('contactFailed') }, { status: 500 })
   }
 

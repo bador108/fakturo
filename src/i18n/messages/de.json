@@ -1984,7 +1984,9 @@
     "matches": " · Treffer für {count, plural, one {# Rechnung} other {# Rechnungen}} gefunden",
     "noMatches": " · kein Treffer bei offenen Rechnungen",
     "markPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markieren",
-    "uploadOther": "Anderen Kontoauszug hochladen"
+    "uploadOther": "Anderen Kontoauszug hochladen",
+    "noneUpdated": "Es wurden keine Rechnungen aktualisiert. Aktualisiere ihren Status und versuche den Abgleich erneut.",
+    "notUpdated": "{count} Rechnungen wurden nicht aktualisiert. Aktualisiere ihren Status, bevor du es erneut versuchst."
   },
   "countrySettings": {
     "country": "Land des Unternehmens",

@@ -1984,7 +1984,9 @@
     "matches": " · correspondance trouvée pour {count, plural, one {# facture} other {# factures}}",
     "noMatches": " · aucune correspondance avec les factures ouvertes",
     "markPaid": "Marquer {count, plural, one {# facture comme payée} other {# factures comme payées}}",
-    "uploadOther": "Importer un autre relevé"
+    "uploadOther": "Importer un autre relevé",
+    "noneUpdated": "Aucune facture n’a été mise à jour. Actualisez leur statut et réessayez le rapprochement.",
+    "notUpdated": "{count} factures n’ont pas été mises à jour. Actualisez leur statut avant de réessayer."
   },
   "countrySettings": {
     "country": "Pays de l’entreprise",

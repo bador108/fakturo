@@ -5,7 +5,8 @@ import { alternates } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { ContactForm } from './ContactForm'
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: Locale } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'contactPage' })
   return { alternates: alternates(locale, '/kontakt'), title: t('metaTitle'), description: t('metaDescription') }
 }
@@ -20,7 +21,8 @@ const C = {
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 const disp = { letterSpacing: -2, fontWeight: 600 }
 
-export default function KontaktPage({ params: { locale } }: { params: { locale: Locale } }) {
+export default async function KontaktPage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await paramsPromise
   setRequestLocale(locale)
   return <Content />
 }

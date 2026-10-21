@@ -2,7 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
-import { COUNTRIES, COUNTRY_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode } from '@/lib/countries'
+import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode, isLocale } from '@/lib/countries'
 import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
@@ -12,10 +12,12 @@ const intl = createIntlMiddleware(routing)
 const L = `/:locale(${LOCALES.join('|')})`
 const appPaths = ['/dashboard', '/invoices', '/clients', '/expenses', '/dane', '/finance', '/recurring', '/settings', '/zpravy', '/import', '/checkout']
 const authPaths = ['/sign-in', '/sign-up']
+const isDesktopPage = createRouteMatcher(['/desktop/(.*)', `${L}/desktop/(.*)`])
 const isProtectedPage = createRouteMatcher(appPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
 const isAuthPage = createRouteMatcher(authPaths.flatMap(p => [`${p}(.*)`, `${L}${p}(.*)`]))
 
 const isPublicApi = createRouteMatcher([
+  '/api/desktop/status',
   '/api/pdf/public/(.*)',
   '/api/inbound/(.*)',
   '/api/cron/(.*)',
@@ -57,11 +59,12 @@ function localize(req: NextRequest): NextResponse {
     url.pathname = `/en${barePath}`
     return NextResponse.redirect(url)
   }
-  // Adresa bez jazyka + vybraná země s jiným jazykem → přesměrovat do jejího jazyka.
+  // Explicitně zvolený jazyk má přednost před výchozím jazykem země.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
   const country = req.cookies.get(COUNTRY_COOKIE)?.value
-  if (!pageLocale && !czechGuide && isCountryCode(country) && !pathname.startsWith('/f/')) {
-    const wanted = COUNTRIES[country].locale
+  const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
+  const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
+  if (!pageLocale && !czechGuide && wanted && !pathname.startsWith('/f/')) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
@@ -97,7 +100,7 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
   // Nepřihlášeného vždy přesměrovat na přihlášení v jeho jazyce. auth.protect() vracel u požadavků,
   // které nechtějí HTML (Accept */*, RSC), 404 stránku, kterou pak CDN servírovalo z cache.
-  if (isProtectedPage(req)) {
+  if (isProtectedPage(req) || /\/(?:desktop\/connect)$/.test(pathname)) {
     const { userId } = await auth()
     if (!userId) {
       const pathLocale = localeOf(pathname)
@@ -113,12 +116,15 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const { pathname } = req.nextUrl
+  // Machine monitor authenticates with its own secret in the route. It must still
+  // diagnose Clerk outages; all other API routes retain the existing Clerk checks.
+  if (pathname === '/api/health') return NextResponse.next()
   // Basic knowledge help works anonymously without a Clerk handshake. Authenticated
   // assistant requests still use verified Clerk middleware before account tools.
   if (['/api/assistant/chat', '/api/assistant/session'].includes(pathname) && !req.cookies.get('__session')?.value && !req.headers.get('authorization')) {
     return NextResponse.next()
   }
-  const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req)
+  const needsClerk = pathname.startsWith('/api') || pathname.startsWith('/trpc') || isProtectedPage(req) || isAuthPage(req) || isDesktopPage(req)
   // Neznámé adresy se nechrání — ať se ukáže skutečná 404 stránka, ne přesměrování na přihlášení.
   return needsClerk ? withClerk(req, ev) : localize(req)
 }

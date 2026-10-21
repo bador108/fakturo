@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocale } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { COUNTRIES, COUNTRY_COOKIE, LOCALE_DEFAULT_COUNTRY, isCountryCode, type CountryCode, type Locale } from '@/lib/countries'
+import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, LOCALE_DEFAULT_COUNTRY, isCountryCode, type CountryCode, type Locale } from '@/lib/countries'
 import { useAccountCountry } from './AppCountry'
 
 export const COUNTRY_CHOSEN_EVENT = 'fakturo:country-chosen'
@@ -35,27 +35,27 @@ export function useCountry() {
   }, [])
 
   // V appce platí země uložená u účtu, na webu cookie (jinak výchozí země jazyka stránky)
-  const country: CountryCode = account?.code ?? (chosen && COUNTRIES[chosen].locale === locale ? chosen : LOCALE_DEFAULT_COUNTRY[locale])
+  const country: CountryCode = account?.code ?? chosen ?? LOCALE_DEFAULT_COUNTRY[locale]
 
   const apply = useCallback(async (code: CountryCode, lang?: Locale) => {
-    document.cookie = `${COUNTRY_COOKIE}=${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`
-    setChosen(code)
-    window.dispatchEvent(new Event(COUNTRY_CHOSEN_EVENT))
     const target = lang ?? COUNTRIES[code].locale
-    // Přihlášenému se země uloží k účtu (daně, faktury); počkat na uložení, ať obnovená appka už počítá
-    // s novou zemí. Nepřihlášenému stačí cookie — volání by jen skončilo chybou (veřejný web Clerk nenačítá,
-    // přihlášení poznáme podle jeho cookie __client_uat, „0“ = odhlášen).
-    const uat = readCookie('__client_uat')
-    if (uat && uat !== '0') {
-      await fetch('/api/settings/country', {
+    // Pouze vědomá změna uvnitř aplikace upravuje účet. Výběr jazyka na veřejném
+    // webu ani zavření úvodního okna nesmí přepsat uloženou zemi podnikání.
+    if (account) {
+      const response = await fetch('/api/settings/country', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ country: code, locale: target }),
-      }).catch(() => {})
+      })
+      if (!response.ok) throw new Error('COUNTRY_SAVE_FAILED')
     }
-    if (target !== locale) router.replace(pathname, { locale: target })
+    document.cookie = `${COUNTRY_COOKIE}=${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`
+    document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`
+    setChosen(code)
+    window.dispatchEvent(new Event(COUNTRY_CHOSEN_EVENT))
+    if (target !== locale) router.replace(`${pathname}${window.location.search}${window.location.hash}`, { locale: target })
     else router.refresh()
-  }, [locale, pathname, router])
+  }, [account, locale, pathname, router])
 
   return { country, chosen, ready, apply, locale }
 }

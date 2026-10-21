@@ -6,7 +6,8 @@ import { GeneratorGuideCs } from '@/components/generator/GeneratorGuideCs'
 import { alternates, localizedPath } from '@/i18n/seo'
 import { isLocale, type Locale } from '@/lib/countries'
 
-export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const params = await paramsPromise
   const locale: Locale = isLocale(params.locale) ? params.locale : 'cs'
   const t = await getTranslations({ locale, namespace: 'generator' })
   return {
@@ -16,7 +17,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   }
 }
 
-export default async function GeneratorLayout({ children, params }: { children: React.ReactNode; params: { locale: string } }) {
+export default async function GeneratorLayout({ children, params: paramsPromise }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const params = await paramsPromise
   const locale: Locale = isLocale(params.locale) ? params.locale : 'cs'
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'generator' })

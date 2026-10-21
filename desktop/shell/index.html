@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fakturo</title><link rel="stylesheet" href="/style.css"><script src="/shell.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/icon.png" alt="" width="25" height="25"><strong>Fakturo</strong><span class="divider"></span><span class="desktop-label">Pro Windows</span></div>
+    <div class="tools"><span id="page-label">Tvůj pracovní prostor</span><button id="back" type="button" title="Zpět" aria-label="Zpět" disabled>←</button><button id="reload" type="button" title="Obnovit" aria-label="Obnovit">↻</button></div>
+  </header>
+  <main>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <section id="loading" class="panel">
+      <div class="logo-card"><img src="/icon.png" width="72" height="72" alt="Fakturo"></div>
+      <p class="eyebrow">MÉNĚ ADMINISTRATIVY. VÍC ČASU.</p>
+      <h1>Tvoje podnikání.<br><span>V jednom okně.</span></h1>
+      <p class="description">Faktury, klienti a finance. Všechno tam,<br>kde jsi naposledy skončil.</p>
+      <div class="loading-status" role="status"><span class="spinner"></span><span>Připravuji tvoje Fakturo…</span></div>
+    </section>
+    <section id="offline" class="panel" hidden>
+      <div class="connection-icon">↗</div><p class="eyebrow">JSME TADY. JEN CHYBÍ SPOJENÍ.</p>
+      <h1>Teď se nemůžeme<br><span>připojit.</span></h1>
+      <p class="description">Zkontroluj připojení k internetu.<br>Tvoje data zůstávají bezpečně v účtu.</p>
+      <button id="retry" class="primary" type="button">Zkusit znovu <span>→</span></button>
+      <button id="browser" class="text-button" type="button">Otevřít Fakturo v prohlížeči ↗</button>
+    </section>
+    <section id="connecting" class="panel" hidden>
+      <div class="logo-card"><img src="/icon.png" width="72" height="72" alt="Fakturo"></div><p class="eyebrow">BEZPEČNÉ PŘIHLÁŠENÍ</p>
+      <h1>Pokračuj<br><span>v prohlížeči.</span></h1>
+      <p class="description">Potvrď svůj účet v otevřeném prohlížeči.<br>Jakmile bude hotovo, vrátíš se automaticky do aplikace.</p>
+      <button id="reopen-login" class="primary" type="button">Otevřít přihlášení znovu <span>↗</span></button>
+      <button id="connecting-email" class="text-button" type="button">Přihlásit se e-mailem v aplikaci</button>
+    </section>
+    <section id="google" class="panel" hidden>
+      <div class="logo-card"><img src="/icon.png" width="72" height="72" alt="Fakturo"></div><p class="eyebrow">PŘIHLÁŠENÍ K ÚČTU</p>
+      <h1>Přihlášení<br><span>přes Google.</span></h1>
+      <p class="description">Propojení přes prohlížeč ještě není na webu dostupné.<br>Teď se můžeš přihlásit e-mailem a heslem nebo používat web.</p>
+      <button id="email-login" class="primary" type="button">Přihlásit e-mailem <span>→</span></button>
+      <button id="google-browser" class="text-button" type="button">Pokračovat na webu ↗</button>
+    </section>
+    <footer><span class="status-dot"></span> Fakturo pro Windows <span class="footer-dot">·</span> <span id="version"></span></footer>
+  </main>
+</body>
+</html>

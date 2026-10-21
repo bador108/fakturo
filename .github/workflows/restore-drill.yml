@@ -1,0 +1,88 @@
+name: Ověření obnovy záloh
+on:
+  workflow_call:
+    inputs:
+      backup_run_id:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      backup_run_id:
+        description: 'ID dokončené zálohy z GitHub Actions'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: restore-ci-only
+          POSTGRES_DB: fakturo_restore_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: fakturo-db-backup
+          path: backup
+          run-id: ${{ inputs.backup_run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: fakturo-storage-backup
+          path: backup
+          run-id: ${{ inputs.backup_run_id }}
+          github-token: ${{ github.token }}
+      - name: Instalovat klienta PostgreSQL 17
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+      - name: Obnovit SQL do izolovaného PostgreSQL
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PGPASSWORD: restore-ci-only
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/passphrase"' EXIT
+          test -n "$BACKUP_PASSPHRASE"
+          printf %s "$BACKUP_PASSPHRASE" > "$RUNNER_TEMP/passphrase"
+          psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 <<'SQL'
+          create role anon; create role authenticated; create role service_role bypassrls;
+          create schema auth; create schema extensions;
+          create extension if not exists "uuid-ossp" with schema public;
+          create extension if not exists pgcrypto with schema extensions;
+          SQL
+          gpg --batch --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/passphrase" \
+            --decrypt backup/fakturo-*.dump.gpg > "$RUNNER_TEMP/fakturo.dump"
+          /usr/lib/postgresql/17/bin/pg_restore --list "$RUNNER_TEMP/fakturo.dump" > "$RUNNER_TEMP/restore-toc.txt"
+          node -e 'const fs=require("node:fs"),p=process.env.RUNNER_TEMP+"/restore-toc.txt"; fs.writeFileSync(p,fs.readFileSync(p,"utf8").split("\n").filter(line=>!line.includes(" SCHEMA - public ")).join("\n"))'
+          if ! /usr/lib/postgresql/17/bin/pg_restore --exit-on-error --no-owner --no-privileges \
+            --use-list="$RUNNER_TEMP/restore-toc.txt" \
+            --host=127.0.0.1 --username=postgres --dbname=fakturo_restore_ci "$RUNNER_TEMP/fakturo.dump" \
+            > "$RUNNER_TEMP/restore.log" 2>&1; then
+            echo 'Obnova selhala; neveřejný obsah dumpu se nevypisuje.' >&2
+            exit 1
+          fi
+          psql -h 127.0.0.1 -U postgres -d fakturo_restore_ci -v ON_ERROR_STOP=1 -c \
+            'select count(*) >= 0 as restored from public.users; select count(*) >= 0 as restored from public.invoices; select count(*) >= 0 as restored from public.invoice_items;'
+          gpg --batch --pinentry-mode loopback --passphrase-file "$RUNNER_TEMP/passphrase" \
+            --decrypt backup/fakturo-storage-*.tar.gpg | tar -xf - -C "$RUNNER_TEMP"
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+      - name: Ověřit všechny soubory a checksumy
+        run: node scripts/storage-backup.mjs verify "$RUNNER_TEMP"

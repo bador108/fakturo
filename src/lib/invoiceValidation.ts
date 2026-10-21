@@ -1,4 +1,5 @@
 import { calcTotals } from '@/lib/utils'
+import { isInvoiceLogoUrl } from '@/lib/logoSources'
 import type { InvoiceItemDraft, InvoiceStatus } from '@/types'
 
 export const MAX_INVOICE_ITEMS = 100
@@ -38,6 +39,7 @@ export function parseInvoiceBody(body: unknown): ParseResult {
   const b = body as Record<string, unknown>
   if (!STATUSES.includes(b.status as InvoiceStatus)) return { error: 'invalidData' }
   if (['sender_name', 'client_name', 'invoice_number', 'correction_reason'].some(k => b[k] != null && typeof b[k] !== 'string')) return { error: 'invalidData' }
+  if (b.sender_logo_url != null && b.sender_logo_url !== '' && !isInvoiceLogoUrl(b.sender_logo_url)) return { error: 'invalidData' }
   if (b.items !== undefined && (!Array.isArray(b.items) || !b.items.every(isItem))) return { error: 'invalidData' }
   if (Array.isArray(b.items) && b.items.length > MAX_INVOICE_ITEMS) return { error: 'tooManyItems' }
 

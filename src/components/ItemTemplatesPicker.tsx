@@ -6,6 +6,7 @@ import { Bookmark, Plus, Trash2, X, Check } from 'lucide-react'
 import { useFormat } from '@/components/i18n/AppCountry'
 import type { ItemTemplate, InvoiceItemDraft } from '@/types'
 import { Skeleton } from '@/components/ui/states'
+import { useToast } from '@/components/Toast'
 
 interface Props {
   onAdd: (item: InvoiceItemDraft) => void
@@ -17,12 +18,14 @@ interface Props {
 export function ItemTemplatesPicker({ onAdd, currentItems, defaultVatRate }: Props) {
   const t = useTranslations('itemTemplates')
   const tc = useTranslations('common')
+  const { showError } = useToast()
   const defaultUnit = useTranslations('invoiceForm')('defaultUnit')
   const { money } = useFormat()
   const [open, setOpen] = useState(false)
   const [templates, setTemplates] = useState<ItemTemplate[]>([])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
   const [showSaveForm, setShowSaveForm] = useState(false)
   const [saveForm, setSaveForm] = useState({ name: '', description: '', unit: defaultUnit, unit_price: '' })
 
@@ -30,14 +33,21 @@ export function ItemTemplatesPicker({ onAdd, currentItems, defaultVatRate }: Pro
     if (!open) return
     setLoading(true)
     fetch('/api/item-templates')
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error('LOAD_FAILED'); return r.json() })
       .then(d => setTemplates(Array.isArray(d) ? d : []))
+      .catch(() => showError(tc('error')))
       .finally(() => setLoading(false))
-  }, [open])
+  }, [open, showError, tc])
 
   async function deleteTemplate(id: string) {
-    await fetch(`/api/item-templates/${id}`, { method: 'DELETE' })
-    setTemplates(list => list.filter(x => x.id !== id))
+    if (deletingId) return
+    setDeletingId(id)
+    try {
+      const res = await fetch(`/api/item-templates/${id}`, { method: 'DELETE' })
+      if (!res.ok) { showError(tc('error')); return }
+      setTemplates(list => list.filter(x => x.id !== id))
+    } catch { showError(tc('checkConnection')) }
+    finally { setDeletingId(null) }
   }
 
   async function saveTemplate() {
@@ -59,7 +69,9 @@ export function ItemTemplatesPicker({ onAdd, currentItems, defaultVatRate }: Pro
         setTemplates(prev => [created, ...prev])
         setSaveForm({ name: '', description: '', unit: defaultUnit, unit_price: '' })
         setShowSaveForm(false)
-      }
+      } else showError(tc('error'))
+    } catch {
+      showError(tc('checkConnection'))
     } finally {
       setSaving(false)
     }
@@ -114,6 +126,7 @@ export function ItemTemplatesPicker({ onAdd, currentItems, defaultVatRate }: Pro
                       </button>
                       <button
                         onClick={() => deleteTemplate(tpl.id)}
+                        disabled={deletingId !== null}
                         aria-label={t('remove')}
                         className="h-7 w-7 rounded-lg hover:bg-red-50 flex items-center justify-center text-slate-300 hover:text-red-400 shrink-0"
                       >

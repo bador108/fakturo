@@ -14,7 +14,7 @@ export function InstallAppButton({ color, hover }: { color: string; hover: strin
   const [iosHelp, setIosHelp] = useState(false)
 
   useEffect(() => {
-    if (isStandalone()) return
+    if (isStandalone() || window.fakturoDesktop || /Windows NT/.test(navigator.userAgent)) return
     const update = () => setMode(getInstallPrompt() ? 'prompt' : isIosSafari() ? 'ios' : 'hidden')
     update()
     window.addEventListener(INSTALL_READY, update)

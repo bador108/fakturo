@@ -8,7 +8,8 @@ import type { Invoice, InvoiceItem } from '@/types'
 // Opravný daňový doklad k vystavené faktuře (§ 45 ZDPH):
 //   kind 'storno' → doklad na celou částku se zápornými položkami, rovnou vystavený; oba doklady mají stav „stornováno“
 //   kind 'oprava' → koncept se zápornými položkami původní faktury, uživatel upraví rozdíl a doplní důvod
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const t = await apiT(req)
@@ -44,12 +45,15 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     correction_reason: storno ? t('stornoReason', { number: original.invoice_number }) : '',
     // Opravný doklad se přepočítává kurzem původní faktury
     exchange_rate: original.exchange_rate ?? null,
-  }, items)
-  if ('error' in doc) return NextResponse.json({ error: doc.error }, { status: 500 })
+  }, items, { originalId: original.id, cancelOriginal: storno })
+  if ('error' in doc) {
+    if (doc.code === '55000') return NextResponse.json({ error: t('correctionNotAllowed'), code: 'NOT_ALLOWED' }, { status: 409 })
+    if (doc.code === 'P0002') return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    return NextResponse.json({ error: t('saveFailed') }, { status: 500 })
+  }
 
   await logInvoiceEvent(db, doc.id, userId, storno ? 'issued' : 'created', { correctionOf: original.invoice_number, kind })
   if (storno) {
-    await db.from('invoices').update({ status: 'cancelled', updated_at: new Date().toISOString() }).eq('id', original.id).eq('user_id', userId)
     await logInvoiceEvent(db, original.id, userId, 'cancelled', { by: doc.invoice_number })
   } else {
     await logInvoiceEvent(db, original.id, userId, 'correction', { by: doc.invoice_number })

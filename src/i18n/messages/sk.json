@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · našiel sa zhodný záznam pre # faktúru} few { · našiel zhodu pre # faktúry} other { · našlo sa # zhodných faktúr}}",
     "noMatches": " · žiadna zhoda s otvorenými faktúrami",
     "markPaid": "{count, plural, one {Označiť faktúru č. # ako zaplatenú} few {Označiť # faktúry ako zaplatené} other {Označiť # faktúr ako zaplatené}}",
-    "uploadOther": "Nahrať iný výpis"
+    "uploadOther": "Nahrať iný výpis",
+    "noneUpdated": "Žiadna faktúra sa nezmenila. Obnov stav faktúr a skús párovanie znova.",
+    "notUpdated": "{count} faktúr sa nepodarilo aktualizovať. Pred ďalším pokusom obnov ich stav."
   },
   "countrySettings": {
     "country": "Krajina pôsobenia",

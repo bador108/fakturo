@@ -53,7 +53,12 @@ export function sanitizeInvoice(v: unknown): ImportInvoice | null {
   const number = str(i.invoice_number, 60)
   const issue = date(i.issue_date)
   const client = sanitizeParty(i.client)
-  const items = Array.isArray(i.items) ? i.items.slice(0, 200).map(sanitizeItem).filter((x): x is ImportItem => !!x) : []
+  // A historical document must keep every line. Never silently truncate a long
+  // invoice or discard one malformed line while retaining its original totals.
+  if (!Array.isArray(i.items) || !i.items.length || i.items.length > 200) return null
+  const parsedItems = i.items.map(sanitizeItem)
+  if (parsedItems.some(item => item === null)) return null
+  const items = parsedItems as ImportItem[]
   if (!number || !issue || !client || !items.length) return null
 
   const type = i.invoice_type === 'zalohova' || i.invoice_type === 'opravny' ? i.invoice_type : 'faktura'

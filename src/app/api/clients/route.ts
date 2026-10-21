@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase'
 import { ensureUser } from '@/lib/ensureUser'
 import { getUserPlan, isPaid, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { apiT } from '@/lib/apiLocale'
+import { parseClientInput } from '@/lib/accountInput'
 
 export async function GET() {
   const { userId } = await auth()
@@ -33,10 +34,11 @@ export async function POST(req: Request) {
     }
   }
 
-  const body = await req.json()
+  const parsed = parseClientInput(await req.json().catch(() => null), true)
+  if ('error' in parsed) return NextResponse.json({ error: t('invalidData') }, { status: 400 })
   const { data, error } = await db
     .from('clients')
-    .insert({ user_id: userId, ...body })
+    .insert({ ...parsed.data, user_id: userId })
     .select()
     .single()
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })

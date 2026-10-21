@@ -1,56 +1,76 @@
 import { NextResponse } from 'next/server'
+import { logRuntimeError } from '@/lib/runtime-log'
+import type Stripe from 'stripe'
 import { stripe, isProOverride, planFromPriceId } from '@/lib/stripe'
 import { createServiceClient } from '@/lib/supabase'
 
-export async function POST(req: Request) {
-  const body = await req.text()
-  const sig = req.headers.get('stripe-signature')!
+const SYNC_EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted'])
+const objectId = (value: unknown) => typeof value === 'string' ? value : value && typeof value === 'object' && 'id' in value && typeof value.id === 'string' ? value.id : null
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let event: any
+export async function POST(req: Request) {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET
+  if (!secret) return NextResponse.json({ error: 'Webhook unavailable' }, { status: 503 })
+  let event: Stripe.Event
   try {
-    event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET!)
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unknown error'
-    return NextResponse.json({ error: `Webhook error: ${message}` }, { status: 400 })
+    event = stripe.webhooks.constructEvent(await req.text(), req.headers.get('stripe-signature') ?? '', secret)
+  } catch {
+    return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
   }
+  if (!SYNC_EVENTS.has(event.type)) return NextResponse.json({ received: true })
+  const customerId = objectId((event.data.object as unknown as { customer?: unknown }).customer)
+  if (!customerId) return NextResponse.json({ error: 'Invalid billing event' }, { status: 400 })
 
   const db = createServiceClient()
-  const obj = event.data.object as Record<string, unknown>
-
-  switch (event.type) {
-    case 'checkout.session.completed': {
-      const meta = obj.metadata as Record<string, string>
-      // Subscription upgrade
-      const subscriptionId = obj.subscription as string
-      if (meta?.userId && subscriptionId) {
-        const plan = meta.plan === 'start' ? 'start' : 'pro'
-        const { data: ownerCheck } = await db.from('users').select('email').eq('id', meta.userId).single()
-        const effectivePlan = isProOverride(ownerCheck?.email) ? 'pro' : plan
-        await db.from('users').update({ plan: effectivePlan, stripe_subscription_id: subscriptionId }).eq('id', meta.userId)
+  let leaseToken: string | null = null
+  try {
+    // Serialize per customer BEFORE fetching Stripe state. Replays and out-of-order
+    // event payloads cannot overwrite a newer subscription snapshot.
+    const { data: claim, error } = await db.rpc('claim_billing_webhook', { p_event_id: event.id, p_customer_id: customerId })
+    if (error || !claim) throw new Error('BILLING_DATABASE_UNAVAILABLE')
+    if (claim.status === 'duplicate') return NextResponse.json({ received: true })
+    if (claim.status === 'unknown') {
+      // The Stripe account can contain unrelated customers; never infer an app
+      // principal from an email or assign an unbound customer to a user.
+      const customer = await stripe.customers.retrieve(customerId)
+      if (!customer.deleted && customer.metadata?.userId) throw new Error('BILLING_USER_MISSING')
+      return NextResponse.json({ received: true, ignored: true })
+    }
+    if (claim.status !== 'claimed' || typeof claim.lease_token !== 'string') throw new Error('BILLING_BUSY')
+    leaseToken = claim.lease_token
+    let plan: 'free' | 'start' | 'pro' = 'free'
+    let subscriptionId: string | null = null
+    // Authoritative current state, not the historical event's status/price. A
+    // legacy duplicate subscription must not remove access to another paid one.
+    for await (const subscription of stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 100 })) {
+      if (['canceled', 'incomplete_expired'].includes(subscription.status)) continue
+      const currentPlan = planFromPriceId(subscription.items.data[0]?.price.id)
+      if (['active', 'trialing'].includes(subscription.status) && !currentPlan) throw new Error('UNKNOWN_BILLING_PRICE')
+      if (['active', 'trialing'].includes(subscription.status) && currentPlan) {
+        if (plan === 'free' || currentPlan === 'pro') { plan = currentPlan; subscriptionId = subscription.id }
+      } else if (!subscriptionId) {
+        subscriptionId = subscription.id
       }
-      break
     }
-    case 'customer.subscription.deleted': {
-      const { data: delUser } = await db.from('users').select('email').eq('stripe_subscription_id', obj.id as string).single()
-      await db.from('users').update({
-        plan: isProOverride(delUser?.email) ? 'pro' : 'free',
-        stripe_subscription_id: null,
-      }).eq('stripe_subscription_id', obj.id as string)
-      break
-    }
-    case 'customer.subscription.updated': {
-      const active = (obj.status as string) === 'active' || (obj.status as string) === 'trialing'
-      const { data: updUser } = await db.from('users').select('email, plan').eq('stripe_subscription_id', obj.id as string).single()
-      // plán podle ceny předplatného — dřív tu bylo natvrdo 'pro', takže Start při obnovení dostal Pro
-      const items = obj.items as { data?: { price?: { id?: string } }[] } | undefined
-      const pricePlan = planFromPriceId(items?.data?.[0]?.price?.id)
-      const paidPlan = pricePlan ?? (updUser?.plan === 'start' ? 'start' : 'pro')
-      await db.from('users').update({ plan: isProOverride(updUser?.email) ? 'pro' : active ? paidPlan : 'free' })
-        .eq('stripe_subscription_id', obj.id as string)
-      break
+    if (isProOverride(claim.email)) plan = 'pro'
+    const { data: completed, error: writeError } = await db.rpc('complete_billing_webhook', {
+      p_event_id: event.id, p_customer_id: customerId, p_lease_token: leaseToken, p_plan: plan, p_subscription_id: subscriptionId,
+    })
+    if (writeError || completed !== true) throw new Error('BILLING_DATABASE_UNAVAILABLE')
+    leaseToken = null
+    return NextResponse.json({ received: true })
+  } catch {
+    // A non-2xx response asks Stripe to retry. No event is acknowledged until the
+    // plan update and completed-event record commit together in the database.
+    logRuntimeError({ source: 'handled', area: 'payments', code: 'BILLING_REQUEST_FAILED', method: 'POST', status: 503 })
+    return NextResponse.json({ error: 'Billing synchronization unavailable' }, { status: 503 })
+  } finally {
+    if (leaseToken) {
+      try {
+        const { error } = await db.rpc('release_billing_webhook', { p_customer_id: customerId, p_lease_token: leaseToken })
+        if (error) logRuntimeError({ source: 'handled', area: 'payments', code: 'DATABASE_QUERY_FAILED', method: 'POST' })
+      } catch {
+        logRuntimeError({ source: 'handled', area: 'payments', code: 'DATABASE_QUERY_FAILED', method: 'POST' })
+      }
     }
   }
-
-  return NextResponse.json({ received: true })
 }

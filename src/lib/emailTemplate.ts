@@ -1,5 +1,6 @@
 import { escapeHtml as esc } from '@/lib/utils'
 import type { Locale } from '@/lib/countries'
+import { isInvoiceLogoUrl } from '@/lib/logoSources'
 
 interface BrandedEmailOptions {
   senderName: string
@@ -24,7 +25,7 @@ const TAGLINE: Record<Locale, string> = {
 
 /** Společná obálka pro emaily posílané klientům jménem uživatele (faktura, upomínka) — logo dodavatele nahoře, pokud ho má, jinak jen jméno. */
 export function renderBrandedEmail({ senderName, senderLogoUrl, bodyHtml, locale = 'cs' }: BrandedEmailOptions): string {
-  const header = senderLogoUrl
+  const header = isInvoiceLogoUrl(senderLogoUrl)
     ? `<img src="${esc(senderLogoUrl)}" alt="${esc(senderName)}" style="max-height:40px;max-width:220px;display:block" />`
     : `<span style="font-size:16px;font-weight:700;color:#0c0c0e">${esc(senderName)}</span>`
 

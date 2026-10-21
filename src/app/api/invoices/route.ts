@@ -1,8 +1,10 @@
 import { auth, currentUser } from '@clerk/nextjs/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid, freeClientLimitHit, FREE_CLIENT_LIMIT } from '@/lib/plan'
+import { saveInvoiceAtomic } from '@/lib/invoicePersistence'
 import { generateInvoiceNumber } from '@/lib/utils'
 import { regionForNewUser } from '@/lib/ensureUser'
 import { getUserRegion } from '@/lib/userCountry'
@@ -22,11 +24,11 @@ async function ensureUser(userId: string, db: ReturnType<typeof createServiceCli
     email: clerkUser?.emailAddresses[0]?.emailAddress ?? '',
     full_name: [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(' ') || null,
   }
-  let { data: created, error: createErr } = await db.from('users').insert({ ...row, ...regionForNewUser() }).select().single()
+  let { data: created, error: createErr } = await db.from('users').insert({ ...row, ...await regionForNewUser() }).select().single()
   // Databáze bez sloupců country/locale (před migrací 13)
   if (createErr && /country|locale/.test(createErr.message)) ({ data: created, error: createErr } = await db.from('users').insert(row).select().single())
 
-  if (createErr) console.error('User create error:', createErr.message, createErr.code)
+  if (createErr) logRuntimeError({ source: 'handled', area: 'database', code: 'ACCOUNT_CREATE_FAILED' })
   return created
 }
 
@@ -43,12 +45,12 @@ export async function GET() {
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('[GET /api/invoices] Supabase error:', error.message, error.code, error.details)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logRuntimeError({ source: 'handled', area: 'database', code: 'DATABASE_QUERY_FAILED', method: 'GET' })
+      return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
     }
     return NextResponse.json(data ?? [])
-  } catch (e) {
-    console.error('[GET /api/invoices] Unexpected error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'documents', method: 'GET' })
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
   }
 }
@@ -106,11 +108,7 @@ export async function POST(req: Request) {
   let invErr
   let attemptNumber = invoiceData.invoice_number
   for (let attempt = 0; attempt < 3; attempt++) {
-    const result = await db
-      .from('invoices')
-      .insert({ ...invoiceData, exchange_rate, invoice_number: attemptNumber, user_id: userId })
-      .select()
-      .single()
+    const result = await saveInvoiceAtomic(db, userId, { ...invoiceData, exchange_rate, invoice_number: attemptNumber }, items, null, country.vatRates[0])
     invoice = result.data
     invErr = result.error
     if (!invErr) break
@@ -135,20 +133,6 @@ export async function POST(req: Request) {
   }
 
   if (!invoice) return NextResponse.json({ error: t('saveFailed') }, { status: 500 })
-
-  if (items?.length) {
-    const rows = items.map((item, i) => ({
-      invoice_id: invoice.id,
-      position: i,
-      description: item.description,
-      quantity: item.quantity,
-      unit: item.unit,
-      unit_price: item.unit_price,
-      vat_rate: item.vat_rate ?? country.vatRates[0],
-    }))
-    const { error: itemsErr } = await db.from('invoice_items').insert(rows)
-    if (itemsErr) return NextResponse.json({ error: itemsErr.message }, { status: 500 })
-  }
 
   await logInvoiceEvent(db, invoice.id as string, userId, body.status === 'sent' ? 'issued' : 'created')
   // Only response metadata is exposed; the account scope always comes from auth().

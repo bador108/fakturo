@@ -1984,7 +1984,9 @@
     "matches": " {count, plural, one { · er is # overeenkomst gevonden voor 1 factuur} other { · er is een match gevonden voor # facturen}}",
     "noMatches": " · geen overeenkomst met openstaande facturen",
     "markPaid": "{count, plural, one {Markeer # factuur als betaald} other {Markeer # facturen als betaald}}",
-    "uploadOther": "Een ander afschrift uploaden"
+    "uploadOther": "Een ander afschrift uploaden",
+    "noneUpdated": "Er zijn geen facturen bijgewerkt. Vernieuw hun status en probeer opnieuw te koppelen.",
+    "notUpdated": "{count} facturen zijn niet bijgewerkt. Vernieuw hun status voordat je het opnieuw probeert."
   },
   "countrySettings": {
     "country": "Land waar je actief bent",

@@ -9,11 +9,11 @@ export function AppClerkProvider({ children }: { children: ReactNode }) {
       appearance={{
         variables: {
           colorPrimary: '#16a34a',
-          colorText: '#0f172a',
-          colorTextSecondary: '#64748b',
+          colorForeground: '#0f172a',
+          colorMutedForeground: '#64748b',
           colorBackground: '#ffffff',
-          colorInputBackground: '#ffffff',
-          colorInputText: '#0f172a',
+          colorInput: '#ffffff',
+          colorInputForeground: '#0f172a',
           fontFamily: 'var(--font-dm-sans), sans-serif',
           borderRadius: '0.75rem',
         },

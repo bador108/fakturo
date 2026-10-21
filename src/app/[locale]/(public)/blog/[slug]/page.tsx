@@ -17,7 +17,8 @@ export function generateStaticParams() {
   return posts.map(p => ({ locale: 'cs', slug: p.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise
   const post = getPost(params.slug)
   if (!post) return {}
   const url = `${BASE}/blog/${post.slug}`
@@ -44,7 +45,8 @@ const C = {
   bg: '#ffffff', fg: '#0c0c0e', fg2: '#1f1f23', muted: '#6b7280', border: '#ececef', primary: '#15803d',
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string; locale: string } }) {
+export default async function BlogPostPage({ params: paramsPromise }: { params: Promise<{ slug: string; locale: string }> }) {
+  const params = await paramsPromise
   const post = getPost(params.slug)
   if (!post || params.locale !== 'cs') notFound()
   setRequestLocale('cs')

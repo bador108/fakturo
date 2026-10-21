@@ -28,7 +28,14 @@ const noCall = () => { throw new Error('Unexpected external operation') }
 
 function database(rows = {}, { failTable = null } = {}) {
   const calls = [], claims = new Set()
-  const db = { from(table) {
+  const db = { async rpc(name, args) {
+    assert.equal(name, 'save_invoice_atomic')
+    calls.push(['invoices', 'atomic', args])
+    const data = { id: 'saved-invoices-0', ...args.p_header, user_id: args.p_user_id }
+    rows.invoices ??= []; rows.invoices.push(data)
+    rows.invoice_items = args.p_items.map(item => ({ ...item, invoice_id: data.id }))
+    return { data, error: null }
+  }, from(table) {
     const filters = [], orders = []
     let limit = Infinity, inserted
     const query = {
@@ -161,7 +168,7 @@ test('Signed invoice proposals contain the owned contact snapshot and reject con
 function compile(file, modules) {
   const exports = {}
   const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText
-  vm.runInNewContext(code, { exports, require: name => Object.hasOwn(modules, name) ? modules[name] : require(name), Request, Response, Headers, URL, Date, console })
+  vm.runInNewContext(code, { exports, require: name => name === '@/lib/runtime-log' ? { logRuntimeError() {} } : Object.hasOwn(modules, name) ? modules[name] : require(name), Request, Response, Headers, URL, Date, console })
   return exports
 }
 
@@ -173,7 +180,7 @@ test('A confirmed draft reaches the existing invoice handler with owner, saved c
   assert(signed); await claimTask(signed, fixture.deps)
   assert.equal(fixture.claims.size, 1)
   const utils = compile('src/lib/utils.ts', {})
-  const validation = compile('src/lib/invoiceValidation.ts', { '@/lib/utils': utils })
+  const validation = compile('src/lib/invoiceValidation.ts', { '@/lib/utils': utils, '@/lib/logoSources': compile('src/lib/logoSources.ts', {}) })
   const invoiceApi = compile('src/app/api/invoices/route.ts', {
     '@clerk/nextjs/server': { auth: async () => ({ userId: owner }), currentUser: noCall },
     'next/server': { NextResponse: { json: (body, options) => Response.json(body, options) } },
@@ -185,6 +192,7 @@ test('A confirmed draft reaches the existing invoice handler with owner, saved c
     '@/lib/userCountry': { getUserRegion: async () => ({ country: { currency: 'CZK', vatRates: [21, 12, 0] } }) },
     '@/lib/apiLocale': { apiT: async () => key => key },
     '@/lib/invoiceValidation': validation,
+    '@/lib/invoicePersistence': compile('src/lib/invoicePersistence.ts', {}),
     '@/lib/invoiceLifecycle': { exchangeRateForIssue: noCall, logInvoiceEvent: async (_db, _id, userId, kind) => { assert.equal(userId, owner); assert.equal(kind, 'created') } },
   })
   const dispatch = compile('src/lib/assistant/task-dispatch.ts', {

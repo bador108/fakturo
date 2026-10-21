@@ -10,11 +10,12 @@ import { formatCurrency, formatDate } from '@/lib/utils'
 import { FileText, ArrowLeft, TrendingUp, Clock, CheckCircle } from 'lucide-react'
 import type { Invoice } from '@/types'
 
-export default async function ClientDetailPage({ params }: { params: { name: string } }) {
+export default async function ClientDetailPage({ params: paramsPromise }: { params: Promise<{ name: string }> }) {
+  const params = await paramsPromise
   const { userId } = await auth()
   if (!userId) return null
 
-  const clientName = decodeURIComponent(params.name)
+  const clientName = params.name
   const t = await getTranslations('clientDetail')
   const { country } = await getUserRegion(userId)
   const money = (n: number, currency: string = country.currency) => formatCurrency(n, currency, country.formatLocale)

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { calcTotals } from '@/lib/utils'
 import { renderPdfFromHtml } from '@/lib/pdfBrowser'
 import { prepareInvoiceDocument } from '@/lib/invoiceRender'
@@ -106,8 +107,8 @@ export async function POST(req: Request) {
         'Content-Disposition': `attachment; filename="${fileName}"`,
       },
     })
-  } catch (e) {
-    console.error('[POST /api/pdf/generate] Error:', e)
+  } catch {
+    logRuntimeError({ source: 'handled', area: 'documents', code: 'PDF_RENDER_FAILED', method: 'POST' })
     return NextResponse.json({ error: t('pdfFailed') }, { status: 500 })
   }
 }
