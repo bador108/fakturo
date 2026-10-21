@@ -34,8 +34,10 @@ export async function POST(req: Request) {
 
   const deadline = Date.now() + 50_000
   try {
-    const result = await runReminders()
-    const invoices = await runInvoiceEmailOutbox({ deadline })
+    const [result, invoices] = await Promise.all([
+      runReminders({ deadline }),
+      runInvoiceEmailOutbox({ deadline }),
+    ])
     return NextResponse.json({ sent: result.sent, invoiceSent: invoices.sent, failed: result.failed + invoices.failed }, { headers: { 'Cache-Control': 'no-store' } })
   } catch {
     return NextResponse.json({ error: 'Email delivery unavailable' }, { status: 503 })

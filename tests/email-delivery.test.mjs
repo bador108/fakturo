@@ -142,3 +142,31 @@ test('the actual manual-drain button rejects malformed 200 responses and reports
     else {assert.match(output,/Výsledek odesílání se nepodařilo ověřit/);assert(!output.includes('Odesláno:'))}
   }
 })
+
+test('automatic and admin drains start both independent queues before awaiting a slow reminder delivery',async()=>{
+  let release,invoiceStarted=false
+  const gate=new Promise(resolve=>{release=resolve})
+  const automatic=compile('src/lib/emailDelivery.ts',{
+    '@/lib/reminders':{deliverReminderOutbox:async()=>{await gate;return{sent:1,failed:0}}},
+    '@/lib/invoiceEmailDelivery':{runInvoiceEmailOutbox:async()=>{invoiceStarted=true;return{sent:2,failed:0}}},
+  })
+  const pending=automatic.runEmailDelivery()
+  await Promise.resolve();assert.equal(invoiceStarted,true)
+  release();assert.equal((await pending).sent,3)
+
+  let releaseAdmin,adminInvoiceStarted=false
+  const adminGate=new Promise(resolve=>{releaseAdmin=resolve})
+  const route=compile('src/app/api/admin/send-reminders/route.ts',{
+    'next/server':{NextResponse:{json:(body,init)=>Response.json(body,init)}},
+    '@clerk/nextjs/server':{auth:async()=>({userId:'admin'})},
+    '@/lib/supabase':{createServiceClient:()=>({from:()=>({select(){return this},eq(){return this},single:async()=>({data:{email:'admin@example.test'}})})})},
+    '@/lib/stripe':{isAdmin:()=>true},
+    '@/lib/ai/origin':{isSameOriginRequest:()=>true},
+    '@/lib/reminders':{runReminders:async()=>{await adminGate;return{sent:1,failed:0}}},
+    '@/lib/invoiceEmailDelivery':{runInvoiceEmailOutbox:async()=>{adminInvoiceStarted=true;return{sent:2,failed:0}}},
+  })
+  const adminPending=route.POST(new Request('https://example.test/api/admin/send-reminders',{method:'POST'}))
+  for(let turn=0;turn<8;turn++)await Promise.resolve()
+  assert.equal(adminInvoiceStarted,true)
+  releaseAdmin();assert.deepEqual(await(await adminPending).json(),{sent:1,invoiceSent:2,failed:0})
+})
