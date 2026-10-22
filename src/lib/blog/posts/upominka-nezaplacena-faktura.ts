@@ -1,4 +1,5 @@
 import type { Post } from '../types'
+import { LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE } from '../sources'
 
 export const upominkaNezaplacenaFaktura: Post = {
   slug: 'upominka-nezaplacena-faktura',
@@ -10,6 +11,7 @@ export const upominkaNezaplacenaFaktura: Post = {
   published: '2026-09-21',
   updated: '2026-10-19',
   related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
+  sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
     {
       t: 'p',

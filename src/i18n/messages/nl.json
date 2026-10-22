@@ -258,10 +258,10 @@
     "foreverFree": "Voor altijd gratis",
     "perYear": "CZK {amount}/jaar",
     "youSave": "Je bespaart CZK {amount}",
-    "startFree": "Probeer het gratis",
+    "startFree": "Gratis account aanmaken",
     "loading": "Bezig met laden…",
     "choose": "Kies ’{plan}’",
-    "badgeStart": "MEEST POPULAIR",
+    "badgeStart": "VOOR REGELMATIG FACTUREREN",
     "badgePro": "ALLES IN ÉÉN",
     "footnote": "Heb je een kortingscode? Voer die dan in bij het afrekenen voor een maandelijks abonnement. Schakel verlenging uit met één schakelaar in Instellingen — je abonnement loopt dan door tot het einde van de betaalde periode.",
     "currencyNote": "Abonnementen worden in Tsjechische kroon (CZK) in rekening gebracht; je bank rekent dit om naar jouw valuta.",
@@ -298,32 +298,38 @@
       "logo": "Logo op facturen",
       "templates": "Sjablonen voor facturen en meerdere afzenderprofielen",
       "accounting": "Exports voor boekhoudsoftware en een link voor je boekhouder"
-    }
+    },
+    "compareAll": "Alle functies vergelijken",
+    "comparisonFeature": "Functie",
+    "comparisonClients": "Aantal klanten",
+    "included": "Inbegrepen",
+    "notIncluded": "Niet inbegrepen",
+    "dashboard": "Ga naar het dashboard"
   },
   "home": {
-    "metaTitle": "Fakturo – een factuur in 30 seconden | factureren voor freelancers",
-    "metaDescription": "Maak een factuur in 30 seconden, in plaats van 30 minuten. Fakturo houdt de vervaldata bij en verstuurt betalingsherinneringen voor je. Onbeperkt facturen gratis.",
-    "ogTitle": "Fakturo – een factuur in 30 seconden",
-    "heroTitleA": "Een factuur in ",
-    "heroTitleAccent": "30 seconden",
-    "heroTitleB": "Niet in 30 minuten",
-    "heroText": "Maak binnen een halve minuut een factuur aan. Fakturo houdt zelf de vervaldata bij en gaat achter achterstallige betalingen aan. Voor freelancers en zelfstandigen die liever niet in boekhoudsoftware willen leven.",
-    "heroCta": "Probeer het nu gratis uit",
+    "metaTitle": "Gratis online factureren voor freelancers | Fakturo",
+    "metaDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+    "ogTitle": "Gratis online factureren voor freelancers | Fakturo",
+    "heroTitleA": "Facturen en betalingen",
+    "heroTitleAccent": "op één plek",
+    "heroTitleB": "",
+    "heroText": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+    "heroCta": "Factuur maken zonder registratie",
     "toDashboard": "Ga naar het dashboard",
-    "heroSecondary": "Bekijk hoe het werkt",
+    "heroSecondary": "Gratis account aanmaken",
     "heroBadges": [
       "Onbeperkt facturen gratis",
       "Op elk moment annuleren",
       "Je gegevens altijd exporteren"
     ],
     "howKicker": "Hoe het werkt",
-    "howTitle": "Een factuur in 30 seconden",
+    "howTitle": "Zo maak je een online factuur",
     "howText": "Van het dashboard tot de betaling. Bekijk hoe het allemaal werkt.",
     "learnMore": "Meer informatie",
     "highlights": [
       {
-        "title": "Van uren naar minuten",
-        "text": "Maak en verstuur een factuur in 30 seconden. Wat vroeger een hele avond met een spreadsheet kostte, lukt nu tussendoor, tussen twee vergaderingen door."
+        "title": "Van je gegevens naar een complete factuur",
+        "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
       },
       {
         "title": "Betalingen worden automatisch gekoppeld",
@@ -338,7 +344,7 @@
     "featuresTitle": "Minder klikken, meer tijd voor je eigen werk",
     "featuresText": "Alles wat een freelancer nodig heeft voor professionele facturering. Niets wat je niet nodig hebt.",
     "rowSpeedTag": "Snelheid",
-    "rowSpeedTitle": "Maak een factuur in 30 seconden",
+    "rowSpeedTitle": "Van je gegevens naar een complete factuur",
     "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
     "rowBankTag": "Bank",
     "rowBankTitle": "Betalingen worden automatisch gekoppeld",
@@ -369,7 +375,7 @@
       },
       {
         "title": "Beveiliging",
-        "text": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail."
+        "text": "Log in met Google of met je e-mailadres en wachtwoord. Gegevens worden versleuteld tijdens verzending en opslag."
       }
     ],
     "faqKicker": "Veelgestelde vragen",
@@ -381,7 +387,7 @@
       },
       {
         "q": "Fakturo Het is nieuw — waarom zou ik het vertrouwen?",
-        "a": "We bouwen het helemaal vanaf nul volgens de regels van vandaag, zonder oude code die jaren aan compromissen met zich meebrengt. Je hoeft ons niet op ons woord te geloven: begin met het gratis abonnement en neem je gegevens op elk moment mee als PDF of CSV. Als het je niet bevalt, houdt niets je tegen."
+        "a": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië. Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd. support@fakturo.online"
       },
       {
         "q": "Voldoet het aan de belastingregels van mijn land?",
@@ -409,7 +415,7 @@
       },
       {
         "q": "Zijn mijn gegevens veilig?",
-        "a": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail. Gegevens worden opgeslagen in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt."
+        "a": "Log in met Google of met je e-mailadres en wachtwoord. Gegevens worden versleuteld tijdens verzending en opslag. De database draait bij Supabase in Londen (Verenigd Koninkrijk), buiten de EU. Dit is de locatie van de database, niet van alle dienstverleners. Verkeer is versleuteld en accountgegevens zijn gescheiden."
       },
       {
         "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
@@ -442,20 +448,22 @@
     ],
     "accountantTitle": "Heb je een boekhouder?",
     "accountantText": "Stuur je boekhouder een link en die downloadt alles zelf: UBL, Xero, QuickBooks, CSV en PDF. Zonder overtypen.",
-    "trustA": "Geen verplichtingen. Probeer het gratis uit en kijk zelf of het bij je past — je hoeft niemand op zijn woord te geloven.",
-    "trustB": "En als dat niet lukt: je gegevens zijn van jou. Exporteer ze op elk moment naar PDF en CSV, met één klik. Niets houdt je tegen.",
-    "trustEu": "Gegevens in Europa",
+    "trustA": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië.",
+    "trustB": "Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd.",
+    "trustEu": "Database in Londen (UK)",
     "trustEncrypted": "Versleuteld tijdens verzending en opslag",
-    "trustGdpr": "AVG",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Stap je over van een andere app? Upload een CSV-bestand en je klanten en facturen <strong>worden automatisch overgezet</strong>. Als er iets niet lukt, zetten we het gratis voor je over.",
     "pricingKicker": "Prijzen",
     "pricingTitle": "Prijzen zonder addertjes onder het gras",
     "pricingText": "Begin gratis, betaal pas als de app echt zijn geld waard is.",
-    "ctaTitle": "Stuur je eerste factuur binnen 30 seconden",
+    "ctaTitle": "Bereid je volgende factuur online voor",
     "ctaText": "Onbeperkt facturen gratis. Geen verplichtingen. Geen verrassingen.",
-    "ctaButton": "Maak gratis een factuur",
-    "ldDescription": "Online factureren voor freelancers en kleine bedrijven in heel Europa en de VS. Een factuur in 30 seconden, betalen via QR-code, koppelen van betalingen aan bankafschriften, automatische herinneringen, onkosten en terugkerende facturen.",
-    "ldSubCategory": "Factureren"
+    "ctaButton": "Gratis account aanmaken",
+    "ldDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+    "ldSubCategory": "Factureren",
+    "trustDetails": "Beheerder en gegevens",
+    "trustContact": "Contact en ondersteuning"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Facturen aanmaken",
-        "desc": "Een factuur in 30 seconden — zonder onnodig geklik.",
+        "desc": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht.",
         "items": [
           "Automatisch aanvullen van klanten en artikelen uit je adresboek",
           "Sjablonen voor facturen die je steeds weer verstuurt",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Snelheid boven alles",
-        "text": "Elke extra seconde die je in de app doorbrengt, is een seconde die je niet aan je echte werk kunt besteden. Daarom streven we ernaar om een factuur binnen 30 seconden te maken."
+        "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
       },
       {
         "title": "Minder is meer",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Waar je gegevens staan",
-        "text": "De database draait bij Supabase in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt. Verkeer is versleuteld en de gegevens van elke gebruiker zijn gescheiden."
+        "text": "De database draait bij Supabase in Londen (Verenigd Koninkrijk), buiten de EU. Dit is de locatie van de database, niet van alle dienstverleners. Verkeer is versleuteld en accountgegevens zijn gescheiden."
       },
       {
         "title": "Je gegevens neem je mee",

@@ -1,4 +1,5 @@
 import type { Post } from '../types'
+import { VAT_ACT, CROSS_BORDER_VAT, IDENTIFIED_PERSON_ADVANCES, VAT_IDENTIFICATION_DEADLINE, VIES_CHECK } from '../sources'
 
 export const fakturaDoZahranici: Post = {
   slug: 'faktura-do-zahranici',
@@ -8,8 +9,12 @@ export const fakturaDoZahranici: Post = {
     'Jak vystavit fakturu do zahraničí jako plátce i neplátce DPH. Faktura do EU s reverse charge, služby mimo EU, ověření DIČ ve VIES a co napsat na fakturu.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-10-13',
+  updated: '2026-10-22',
   related: ['prenesena-danova-povinnost', 'faktura-v-eurech', 'kdy-se-stat-platcem-dph'],
+  sources: [
+    { ...VAT_ACT, detail: '§ 6i a § 97: identifikovaná osoba. § 9 a násl.: místo plnění služeb a výjimky. § 28–29: doklady. § 64 a § 66: dodání zboží do EU a vývoz. § 102: souhrnné hlášení.' },
+    CROSS_BORDER_VAT, IDENTIFIED_PERSON_ADVANCES, VAT_IDENTIFICATION_DEADLINE, VIES_CHECK,
+  ],
   blocks: [
     {
       t: 'p',
@@ -19,7 +24,7 @@ export const fakturaDoZahranici: Post = {
     {
       t: 'ol',
       items: [
-        '**Je klient podnikatel?** Firma s DIČ (VAT ID) si DPH ze služby obvykle přizná sama. U soukromé osoby platí jiná pravidla.',
+        '**Jedná klient jako podnikatel?** Ověř jeho postavení a provozovnu, které službu poskytuješ; samotné chybějící DIČ z něj ještě nedělá spotřebitele.',
         '**Sídlí v EU, nebo mimo ni?** Uvnitř EU se podává souhrnné hlášení, mimo EU ne.',
         '**Je to služba, nebo zboží?** U zboží rozhoduje, kam fyzicky putuje, a potřebuješ doklad o přepravě.',
       ],
@@ -27,12 +32,12 @@ export const fakturaDoZahranici: Post = {
     { t: 'h2', text: 'Služba firmě v EU pro plátce DPH' },
     {
       t: 'p',
-      text: 'U většiny služeb pro firmy je místo plnění tam, kde sídlí odběratel. Českou DPH proto neúčtuješ a daň v zemi odběratele přizná on. Tomu se říká **reverse charge**, česky [přenesení daňové povinnosti](/blog/prenesena-danova-povinnost).',
+      text: 'U služby spadající pod základní pravidlo **§ 9 odst. 1 zákona o DPH** je místo plnění u podnikatelského příjemce, případně jeho přijímající provozovny. Českou DPH neúčtuješ a daň zpravidla přizná zákazník. To je **reverse charge**, česky [přenesení daňové povinnosti](/blog/prenesena-danova-povinnost). Neplatí to pro každou službu: vlastní pravidla mají například služby k nemovitostem nebo vstup na některé akce. Nejprve urči druh plnění.',
     },
     {
       t: 'ul',
       items: [
-        'Ověř DIČ odběratele v systému **VIES** na webu Evropské komise. Neplatné DIČ znamená, že reverse charge použít nemůžeš.',
+        'Ověř DIČ odběratele v systému [VIES Evropské komise](https://ec.europa.eu/taxation_customs/vies/). Neplatný výsledek může mít více příčin; vyžádej si vysvětlení a podklady. Není automatickým důkazem, že klient nepodniká.',
         'Na fakturu napiš své DIČ i DIČ odběratele.',
         'DPH nevyčísluj a uveď text **„daň odvede zákazník“**, u zahraničního klienta i anglicky „Reverse charge“.',
         'Daňový doklad vystav **do 15. dne měsíce** následujícího po měsíci, kdy jsi službu poskytl.',
@@ -42,7 +47,7 @@ export const fakturaDoZahranici: Post = {
     { t: 'h2', text: 'Služba firmě v EU pro neplátce' },
     {
       t: 'p',
-      text: 'Tady se dělá nejvíc chyb. Neplátce, který poskytne službu firmě z jiného státu EU, se tím dnem stává **identifikovanou osobou**. Musí se do 15 dnů přihlásit k registraci na finančním úřadu a za měsíce, kdy takovou službu poskytl, podávat souhrnné hlášení.',
+      text: 'Český neplátce se stává **identifikovanou osobou** při službě s místem plnění v jiném státě EU podle § 9 odst. 1, pokud tam není osvobozena od daně. Povinnost může vzniknout už **přijetím zálohy** na dostatečně určitě známou službu, tedy před jejím dodáním. Přihláška k registraci se podává do **15 dnů** od vzniku tohoto postavení. Za příslušné měsíce se podává souhrnné hlášení.',
     },
     {
       t: 'p',
@@ -51,22 +56,22 @@ export const fakturaDoZahranici: Post = {
     { t: 'h2', text: 'Služba firmě mimo EU' },
     {
       t: 'p',
-      text: 'Fakturuješ firmě v USA, Velké Británii nebo Švýcarsku? Místo plnění je i tady u odběratele, takže fakturuješ **bez české DPH**. Souhrnné hlášení se nepodává a neplátce se identifikovanou osobou nestává. Plátce takové plnění uvede v přiznání k DPH. Na fakturu se hodí poznámka, že plnění nepodléhá české DPH, protože místo plnění je mimo tuzemsko.',
+      text: 'U podnikatelského zákazníka v USA, Velké Británii nebo Švýcarsku a služby podle základního pravidla § 9 odst. 1 je místo plnění mimo Česko. Fakturuješ **bez české DPH**; jen toto poskytnutí služby nezakládá neplátci postavení identifikované osoby ani souhrnné hlášení. Plátce plnění vykáže v přiznání. Prověř také případné místní povinnosti a výjimky pro danou službu.',
     },
     { t: 'h2', text: 'Když je zákazník soukromá osoba' },
     {
       t: 'p',
-      text: 'Pokud odběratel nemá DIČ, reverse charge nepoužiješ. Plátce u většiny služeb účtuje českou DPH, jako by fakturoval doma. Výjimkou jsou například elektronicky poskytované služby, jako je prodej softwaru nebo online kurzů lidem v jiných státech EU. Nad limit 10 000 eur ročně se z nich odvádí DPH podle země zákazníka přes režim OSS. Tady se vyplatí poradit s účetní.',
+      text: 'U skutečného spotřebitele se nepoužije základní pravidlo pro B2B služby. Často se uplatní česká DPH, ale existují výjimky, například elektronicky poskytované služby nebo některé virtuální akce. Společný limit **10 000 eur** pro vybrané elektronické služby a prodej zboží na dálku v EU má další podmínky. **OSS je možnost zjednodušeného odvodu, nikoli automatická povinnost použít právě tento režim.** Individuální živá výuka nemusí být elektronickou službou. Konkrétní plnění a případný režim pro malé podniky ověř s účetní.',
     },
     { t: 'h2', text: 'Zboží do zahraničí' },
     {
       t: 'p',
-      text: 'Plátce, který dodá zboží firmě s platným DIČ v jiném státě EU, fakturuje bez DPH jako **osvobozené dodání do jiného členského státu**. Musí ale doložit, že zboží opravdu odjelo, například přepravním dokladem. Vývoz mimo EU je také osvobozený a dokládá se vývozním dokladem od celníků.',
+      text: 'U dodání zboží do jiného členského státu může plátce použít osvobození podle § 64, pokud splní všechny podmínky, včetně postavení odběratele, přepravy a vykázání. Samotné zahraniční DIČ nestačí. Vývoz mimo EU má vlastní podmínky a důkazy podle § 66. Nezaměňuj dodání zboží se službou v reverse charge.',
     },
     { t: 'h2', text: 'V jaké měně a jazyce' },
     {
       t: 'p',
-      text: 'Měnu si domluvíš s klientem, nejčastěji eura. Plátce DPH ale musí na daňovém dokladu uvést daň i v korunách, přepočtenou kurzem ČNB. Podrobně to popisuje článek [Faktura v eurech a jiné cizí měně](/blog/faktura-v-eurech). Fakturu můžeš vystavit dvojjazyčně, třeba česky a anglicky, překlady pojmů najdeš v článku [faktura v angličtině](/blog/faktura-anglicky). Finanční úřad si u cizojazyčného dokladu může vyžádat překlad.',
+      text: 'Měnu si sjednej s klientem. Pokud na daňovém dokladu vyčísluješ českou DPH, musí být daň v české měně; kurz vyber podle použitelných účetních a daňových pravidel. U služby mimo tuzemské místo plnění českou daň nevypočítáváš jen proto, že vystavuješ v eurech. Více v článcích [faktura v eurech](/blog/faktura-v-eurech) a [faktura v angličtině](/blog/faktura-anglicky).',
     },
     { t: 'h2', text: 'Co napsat na fakturu do EU' },
     {
@@ -77,10 +82,10 @@ export const fakturaDoZahranici: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Účtuju DPH na faktuře slovenské firmě?', a: 'Pokud jsi plátce a slovenská firma má platné IČ DPH, tak ne. Fakturuješ bez DPH s poznámkou, že daň odvede zákazník, a podáš souhrnné hlášení.' },
+        { q: 'Účtuju DPH na faktuře slovenské firmě?', a: 'U služby podle základního pravidla § 9 odst. 1 pro podnikatelského příjemce na Slovensku zpravidla neúčtuješ českou DPH a daň odvede zákazník. Ověř DIČ, postavení příjemce, provozovnu a druh služby. Zboží a služby s výjimkou mají jiná pravidla.' },
         { q: 'Jak ověřím DIČ zahraničního odběratele?', a: 'V systému VIES na webu Evropské komise. Stačí zadat stát a DIČ a hned vidíš, jestli je registrace platná. Výsledek si ulož jako doklad.' },
-        { q: 'Stanu se plátcem DPH, když fakturuju do EU?', a: 'Ne. Neplátce, který poskytne službu firmě v jiném státě EU, se stává identifikovanou osobou. Musí se do 15 dnů registrovat a podávat souhrnné hlášení, ale doma dál fakturuje bez DPH.' },
-        { q: 'Jak fakturovat klientovi z USA?', a: 'Službu firmě mimo EU fakturuješ bez české DPH, protože místo plnění je u odběratele. Souhrnné hlášení se nepodává. Plátce plnění uvede v přiznání k DPH.' },
+        { q: 'Stanu se plátcem DPH, když fakturuju do EU?', a: 'Samotná B2B služba podle § 9 odst. 1 do jiného státu EU obvykle zakládá identifikovanou osobu, nikoli plátcovství. To může nastat už z dostatečně určité přijaté zálohy. Přihláška má lhůtu 15 dnů; tuzemská plnění dál řešíš jako neplátce.' },
+        { q: 'Jak fakturovat klientovi z USA?', a: 'U služby podle základního B2B pravidla je místo plnění u příjemce mimo Česko a českou DPH neúčtuješ. Souhrnné hlášení se nepodává, plátce plnění vykáže v přiznání. U výjimek a místních povinností záleží na konkrétní službě.' },
         { q: 'Musí být faktura do zahraničí v angličtině?', a: 'Nemusí, ale klientovi to usnadní práci. Nejpraktičtější je dvojjazyčná faktura. Finanční úřad si u cizojazyčného dokladu může vyžádat překlad.' },
       ],
     },

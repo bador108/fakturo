@@ -8,7 +8,7 @@ import { OG_IMAGE, alternates, localeCountry, localizedPath } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { demoAmount, formatMoney } from '@/lib/money'
 import { PricingSection } from '@/components/PricingSection'
-import { AuthLink } from '@/components/home/HomeAuthLinks'
+import { AuthLink, HeroAuthLinks } from '@/components/home/HomeAuthLinks'
 import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -19,7 +19,8 @@ import { AppDemo } from '@/components/app-demo/AppDemo'
 import { Reveal } from '@/components/Reveal'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
-import { FEATURES, PRICES } from '@/lib/pricing'
+import { FEATURES } from '@/lib/pricing'
+import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -100,16 +101,13 @@ function Hero() {
       }} />
       <div style={{ ...cont, textAlign: 'center', position: 'relative' }}>
         <h1 style={{ ...disp, fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 24px', maxWidth: 900 }}>
-          {t('heroTitleA')}<span style={{ color: C.primary }}>{t('heroTitleAccent')}</span><br />{t('heroTitleB')}
+          {t('heroTitleA')}<br /><span style={{ color: C.primary }}>{t('heroTitleAccent')}</span>{t('heroTitleB')}
         </h1>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, margin: '0 auto 36px', maxWidth: 580 }}>
           {t('heroText')}
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
-          <AuthLink style={heroPrimaryStyle} signedOutLabel={t('heroCta')} signedInLabel={t('toDashboard')} />
-          <Link href="/generator" className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ background: C.bg, color: C.fg, border: `1.5px solid ${C.borderStrong}`, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            {t('heroSecondary')}
-          </Link>
+          <HeroAuthLinks primaryStyle={heroPrimaryStyle} secondaryStyle={{ background: C.bg, color: C.fg, border: `1.5px solid ${C.borderStrong}`, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }} generatorLabel={t('heroCta')} accountLabel={t('heroSecondary')} dashboardLabel={t('toDashboard')} />
         </div>
         <div style={{ display: 'inline-flex', gap: 24, fontSize: 13, color: C.muted, fontWeight: 500, flexWrap: 'wrap', justifyContent: 'center' }}>
           {(t.raw('heroBadges') as string[]).map(b => (
@@ -323,8 +321,7 @@ function FeatureShowcaseSection() {
 // Srovnání s Fakturoidem a iDokladem dává smysl jen na českém trhu — jinde se nezobrazuje.
 function Comparison() {
   const t = useTranslations('compare')
-  type Row = { label: string; fakturo: string; fakturoid: string; idoklad: string }
-  const rows = t.raw('rows') as Row[]
+  const home = useTranslations('home')
   return (
     <section id="srovnani" style={{ ...cont, padding: '88px 32px' }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
@@ -332,27 +329,8 @@ function Comparison() {
         <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('title')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('text')}</p>
       </div>
-      <div style={{ overflowX: 'auto', border: `1px solid ${C.border}`, borderRadius: 16 }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14, minWidth: 640 }}>
-          <thead>
-            <tr style={{ background: C.bgSoft }}>
-              <th style={{ textAlign: 'left', padding: '14px 20px', fontWeight: 600, color: C.muted, fontSize: 12, textTransform: 'uppercase', letterSpacing: 0.5 }}></th>
-              <th style={{ textAlign: 'left', padding: '14px 20px', fontWeight: 700, color: C.primaryDark }}>Fakturo</th>
-              <th style={{ textAlign: 'left', padding: '14px 20px', fontWeight: 600, color: C.fg2 }}>Fakturoid</th>
-              <th style={{ textAlign: 'left', padding: '14px 20px', fontWeight: 600, color: C.fg2 }}>iDoklad</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, i) => (
-              <tr key={r.label} style={{ borderTop: `1px solid ${C.border}`, background: i % 2 === 1 ? C.bgSoft : 'transparent' }}>
-                <td style={{ padding: '14px 20px', fontWeight: 600, color: C.fg2, whiteSpace: 'nowrap' }}>{r.label}</td>
-                <td style={{ padding: '14px 20px', color: C.primaryDark, fontWeight: 600 }}>{r.fakturo}</td>
-                <td style={{ padding: '14px 20px', color: C.muted }}>{r.fakturoid}</td>
-                <td style={{ padding: '14px 20px', color: C.muted }}>{r.idoklad}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div style={{ textAlign: 'center' }}>
+        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{home('learnMore')}</Link>
       </div>
       <p style={{ fontSize: 12, color: C.muted2, marginTop: 12, textAlign: 'center' }}>
         {t('note')}
@@ -412,6 +390,10 @@ function TrustBlock() {
         <p style={{ fontSize: 17, lineHeight: 1.65, color: C.fg2, margin: '0 0 32px' }}>
           {t('trustB')}
         </p>
+        <p style={{ fontSize: 14, color: C.primaryDark, margin: '0 0 28px' }}>
+          <Link href="/o-nas" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustDetails')}</Link>
+          {' · '}<Link href="/kontakt" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustContact')}</Link>
+        </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 28 }}>
           <TrustBadge text={t('trustEu')} icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M12 3a9 9 0 0 1 0 18 9 9 0 0 1 0-18Z" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M3 12h18" stroke={C.primaryDark} strokeWidth="1.8" /></svg>} />
           <TrustBadge text={t('trustEncrypted')} icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke={C.primaryDark} strokeWidth="1.8" /></svg>} />
@@ -444,14 +426,14 @@ function CTA() {
 // Strukturovaná data pro vyhledávače — ceny a funkce z lib/pricing, texty v jazyce stránky.
 function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a: string }[]) {
   const country = localeCountry(locale)
-  const pageUrl = `https://fakturo.online${locale === 'cs' ? '' : `/${locale}`}`
+  const pageUrl = `${SITE_URL}${localizedPath(locale, '/')}`
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      '@id': 'https://fakturo.online/#organization',
+      '@id': ORGANIZATION_ID,
       name: 'Fakturo',
-      url: 'https://fakturo.online',
+      url: SITE_URL,
       logo: 'https://fakturo.online/icons/icon-512.png',
       email: 'support@fakturo.online',
       // Oficiální profily — Google podle nich pozná, že „Fakturo“ je samostatná značka
@@ -459,32 +441,24 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
     },
     // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
-    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': 'https://fakturo.online/#website', name: 'Fakturo', alternateName: 'fakturo.online', url: 'https://fakturo.online/', inLanguage: country.formatLocale, publisher: { '@id': 'https://fakturo.online/#organization' } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Fakturo', alternateName: 'fakturo.online', url: `${SITE_URL}/`, inLanguage: country.formatLocale, publisher: { '@id': ORGANIZATION_ID } },
     {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
+      '@id': SOFTWARE_ID,
       name: 'Fakturo',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: t('ldSubCategory'),
-      operatingSystem: 'Web, Android, iOS, Windows, macOS',
+      operatingSystem: 'Web browser',
       url: pageUrl,
       inLanguage: country.formatLocale,
       image: 'https://fakturo.online/opengraph-image.png',
       screenshot: 'https://fakturo.online/screenshots/dashboard.png',
       description: t('ldDescription'),
       ...(locale === 'cs' && { featureList: FEATURES.map(f => f.text) }),
-      provider: { '@id': 'https://fakturo.online/#organization' },
+      provider: { '@id': ORGANIZATION_ID },
       // Předplatné se platí v Kč bez ohledu na jazyk stránky.
-      offers: (['free', 'start', 'pro'] as const).map(tier => ({
-        '@type': 'Offer',
-        name: PRICES[tier].name,
-        price: String(PRICES[tier].monthly),
-        priceCurrency: 'CZK',
-        url: `${pageUrl}/cenik`,
-        ...(PRICES[tier].monthly > 0 && {
-          priceSpecification: { '@type': 'UnitPriceSpecification', price: PRICES[tier].monthly, priceCurrency: 'CZK', unitText: 'MONTH', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } },
-        }),
-      })),
+      offers: planOffers(locale),
     },
     {
       '@context': 'https://schema.org',
@@ -510,6 +484,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <SiteNav />
       <main>
       <Hero />
+      <Reveal><FeatureShowcaseSection /></Reveal>
       <Reveal>
         <section style={{ ...cont, padding: '80px 32px', overflowX: 'clip' }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16" style={{ alignItems: 'end', marginBottom: 56 }}>
@@ -534,7 +509,6 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <Reveal><Highlights /></Reveal>
       <Reveal><Features /></Reveal>
       <Reveal><FeatureGrid /></Reveal>
-      <Reveal><FeatureShowcaseSection /></Reveal>
       <Reveal><UseCases /></Reveal>
       {locale === 'cs' && <Reveal><Comparison /></Reveal>}
       <Reveal><TrustBlock /></Reveal>

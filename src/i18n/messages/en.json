@@ -258,10 +258,10 @@
     "foreverFree": "Free forever",
     "perYear": "CZK {amount}/year",
     "youSave": "you save CZK {amount}",
-    "startFree": "Start free",
+    "startFree": "Create a free account",
     "loading": "Loading…",
     "choose": "Choose {plan}",
-    "badgeStart": "MOST POPULAR",
+    "badgeStart": "FOR REGULAR INVOICING",
     "badgePro": "ALL IN ONE",
     "footnote": "Have a discount code? Enter it at checkout for a monthly subscription. Turn off renewal with one switch in Settings — your plan runs until the end of the paid period.",
     "currencyNote": "Subscriptions are charged in Czech koruna (CZK); your bank converts it to your currency.",
@@ -298,32 +298,38 @@
       "logo": "Logo on invoices",
       "templates": "Item templates and multiple sender profiles",
       "accounting": "Accounting software exports and an accountant link"
-    }
+    },
+    "compareAll": "Compare all features",
+    "comparisonFeature": "Feature",
+    "comparisonClients": "Number of clients",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "dashboard": "Go to dashboard"
   },
   "home": {
-    "metaTitle": "Fakturo – an invoice in 30 seconds | invoicing for freelancers",
-    "metaDescription": "Create an invoice in 30 seconds, not 30 minutes. Fakturo tracks due dates and sends payment reminders for you. Unlimited invoices on the free plan.",
-    "ogTitle": "Fakturo – an invoice in 30 seconds",
-    "heroTitleA": "An invoice in ",
-    "heroTitleAccent": "30 seconds",
-    "heroTitleB": "Not 30 minutes",
-    "heroText": "Create an invoice in half a minute. Fakturo tracks due dates and chases late payments on its own. For freelancers and the self-employed who’d rather not live in accounting software.",
-    "heroCta": "Try it now, free",
+    "metaTitle": "Free online invoicing for freelancers | Fakturo",
+    "metaDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+    "ogTitle": "Free online invoicing for freelancers | Fakturo",
+    "heroTitleA": "Invoices and payments",
+    "heroTitleAccent": "in one place",
+    "heroTitleB": "",
+    "heroText": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+    "heroCta": "Create an invoice without signing up",
     "toDashboard": "Go to dashboard",
-    "heroSecondary": "See how it works",
+    "heroSecondary": "Create a free account",
     "heroBadges": [
       "Unlimited invoices free",
       "Cancel anytime",
       "Export your data anytime"
     ],
     "howKicker": "How it works",
-    "howTitle": "An invoice in 30 seconds",
+    "howTitle": "How to create an invoice online",
     "howText": "From dashboard to payment. See how the whole thing works.",
     "learnMore": "Learn more",
     "highlights": [
       {
-        "title": "From hours to minutes",
-        "text": "Create and send an invoice in 30 seconds. What used to take an evening with a spreadsheet now fits between two meetings."
+        "title": "From your details to a finished invoice",
+        "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
       },
       {
         "title": "Payments match themselves",
@@ -338,7 +344,7 @@
     "featuresTitle": "Less clicking more of your own work",
     "featuresText": "Everything a freelancer needs for professional invoicing. Nothing they don’t.",
     "rowSpeedTag": "Speed",
-    "rowSpeedTitle": "Create an invoice in 30 seconds",
+    "rowSpeedTitle": "From your details to a finished invoice",
     "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
     "rowBankTag": "Bank",
     "rowBankTitle": "Payments match automatically",
@@ -369,7 +375,7 @@
       },
       {
         "title": "Security",
-        "text": "Encryption in transit and at rest, GDPR and sign-in codes by email."
+        "text": "Sign in with Google or with your email and password. Data is encrypted in transit and at rest."
       }
     ],
     "faqKicker": "FAQ",
@@ -381,7 +387,7 @@
       },
       {
         "q": "Fakturo is new — why should I trust it?",
-        "a": "We’re building it from scratch for today’s rules, without old code dragging years of compromises along. You don’t have to take our word for it: start on the free plan and take your data with you as PDF or CSV anytime. If it doesn’t suit you, nothing holds you back."
+        "a": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic. Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore. support@fakturo.online"
       },
       {
         "q": "Does it follow my country’s tax rules?",
@@ -409,7 +415,7 @@
       },
       {
         "q": "Is my data safe?",
-        "a": "Encryption in transit and at rest, GDPR and sign-in codes by email. Data is stored in London (UK), which the EU recognises as providing adequate data protection."
+        "a": "Sign in with Google or with your email and password. Data is encrypted in transit and at rest. The database runs on Supabase in London (UK), outside the EU. This is the database location, not the location of every service provider. Traffic is encrypted and account data is separated."
       },
       {
         "q": "What happens to my data if I stop using the app?",
@@ -442,20 +448,22 @@
     ],
     "accountantTitle": "Have an accountant?",
     "accountantText": "Send your accountant a link and they download everything themselves — UBL, Xero and QuickBooks files, CSV and PDF. No retyping.",
-    "trustA": "No commitment. Try it free and see for yourself whether it suits you — no need to take anyone’s word for it.",
-    "trustB": "And if it doesn’t: your data is yours. Export to PDF and CSV anytime, in one click. Nothing holds you back.",
-    "trustEu": "Data in Europe",
+    "trustA": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic.",
+    "trustB": "Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore.",
+    "trustEu": "Database in London (UK)",
     "trustEncrypted": "Encrypted in transit and at rest",
-    "trustGdpr": "GDPR",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Switching from another app? Upload a CSV export and your clients and invoices <strong>move over by themselves</strong>. If something doesn’t work, we’ll move it for you free of charge.",
     "pricingKicker": "Pricing",
     "pricingTitle": "Pricing without the catch",
     "pricingText": "Start free, pay only once the app really earns its keep.",
-    "ctaTitle": "Send your first invoice in 30 seconds",
+    "ctaTitle": "Prepare your next invoice online",
     "ctaText": "Unlimited invoices free. No commitment. No surprises.",
-    "ctaButton": "Create an invoice free",
-    "ldDescription": "Online invoicing for freelancers and small businesses across Europe and the US. An invoice in 30 seconds, QR payments, payment matching from bank statements, automatic reminders, expenses and recurring invoices.",
-    "ldSubCategory": "Invoicing"
+    "ctaButton": "Create a free account",
+    "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+    "ldSubCategory": "Invoicing",
+    "trustDetails": "Operator and data",
+    "trustContact": "Contact and support"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Creating invoices",
-        "desc": "An invoice in 30 seconds — no needless clicking.",
+        "desc": "Save client details, add items and download a PDF. Reuse the same details for your next job.",
         "items": [
           "Client and item autocomplete from your directory",
           "Templates for invoices you send again and again",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Speed above all",
-        "text": "Every extra second spent in the app is a second away from your real work. That’s why we aim for an invoice in 30 seconds."
+        "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
       },
       {
         "title": "Less is more",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Where your data lives",
-        "text": "The database runs on Supabase in London (UK), which the EU recognises as providing adequate data protection. Traffic is encrypted and every user’s data is kept separate."
+        "text": "The database runs on Supabase in London (UK), outside the EU. This is the database location, not the location of every service provider. Traffic is encrypted and account data is separated."
       },
       {
         "title": "Your data goes with you",

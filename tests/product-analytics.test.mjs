@@ -147,3 +147,44 @@ test('Consenting acquisition survives a Google OAuth full redirect as enums only
   denied.api.trackProductEvent('generator_started')
   assert.equal(denied.cache.touches, 0)
 })
+
+test('AI referrals retain only known provider labels and reject lookalike hostnames', () => {
+  for (const [host, source] of [
+    ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+    ['www.perplexity.ai', 'perplexity'], ['claude.ai', 'claude'],
+    ['gemini.google.com', 'gemini'], ['copilot.microsoft.com', 'copilot'],
+  ]) {
+    const b = browser({ referrer: `https://${host}/private-conversation?token=private-token` })
+    assert.equal(b.api.trackAnalyticsPageView(), true)
+    const config = Array.from(b.window.dataLayer[2])[2]
+    assert.equal(config.campaign_source, source)
+    assert.equal(config.campaign_medium, 'ai')
+    assert(!JSON.stringify(b.window.dataLayer).includes('private-conversation'))
+    assert(!JSON.stringify([...b.cache.values]).includes('private-token'))
+  }
+  const { classifyAcquisition } = browser().api
+  for (const host of ['evilchatgpt.com', 'chatgpt.com.example.com', 'claude.ai.example.com']) {
+    assert.equal(classifyAcquisition('/', `https://${host}/`).source, 'referral')
+  }
+})
+
+test('Marketing and checkout intent respect consent, bound properties and never record a purchase', () => {
+  const denied = browser({ granted: false })
+  assert.equal(denied.api.trackMarketingCta('generator', 'hero'), false)
+  assert.equal(denied.api.trackCheckoutStarted({ plan: 'start', billing: 'monthly' }), false)
+  assert.equal(denied.cache.touches, 0)
+  assert.equal(denied.window.dataLayer, undefined)
+
+  const b = browser({ path: '/checkout?token=private-token' })
+  assert.equal(b.api.trackMarketingCta('private-client', 'hero'), false)
+  assert.equal(b.api.trackMarketingCta('generator', 'private-client'), false)
+  assert.equal(b.api.trackCheckoutStarted({ plan: 'free', billing: 'monthly' }), false)
+  assert.equal(b.api.trackCheckoutStarted({ plan: 'pro', billing: 'private-client' }), false)
+  assert.equal(b.window.dataLayer, undefined)
+  assert.equal(b.api.trackMarketingCta('checkout', 'pricing', { locale: 'cs', plan: 'start', billing: 'annual', customer: 'private-client' }), true)
+  assert.equal(b.api.trackCheckoutStarted({ locale: 'cs', plan: 'start', billing: 'annual', amount: 'private-amount' }), true)
+  assert.deepEqual(b.events().map(event => event[1]), ['marketing_cta_clicked', 'checkout_requested'])
+  assert.equal(b.events()[1][2].source, 'billing')
+  assert.equal(b.events()[1][2].page_location, 'https://fakturo.online/checkout')
+  assert.doesNotMatch(JSON.stringify(b.window.dataLayer), /private-client|private-token|private-amount|purchase/)
+})

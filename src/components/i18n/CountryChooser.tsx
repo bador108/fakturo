@@ -24,13 +24,13 @@ const COPY: Record<Locale, { title: string; text: string; country: string; langu
   sk: { title: 'Odkiaľ fakturuješ', text: 'Podľa krajiny nastavíme menu, DPH a dane na faktúrach. Jazyk si môžeš zvoliť iný.', country: 'Krajina', language: 'Jazyk', cta: 'Pokračovať', close: 'Zavrieť', noVat: 'bez DPH' },
 }
 
-// The root chooser is outside the dashboard's account provider. Account pages
-// already use the saved business country and must never offer the public chooser.
+// Ask only when a visitor starts the public invoice tool. Marketing, account
+// and shared-document pages stay unobstructed; account settings remain separate.
 function skipCountryChooser(path: string): boolean {
-  return /^\/(?:dashboard|invoices|clients|expenses|dane|finance|recurring|settings|zpravy|import|checkout|f|ucetni|desktop)(?:\/|$)/.test(path)
+  return path !== '/generator'
 }
 
-// Při první návštěvě (bez uložené země) okno uprostřed: země + jazyk. Navržená země podle IP / prohlížeče.
+// Při první faktuře bez uložené země nabídneme zemi a jazyk.
 export function CountryChooser() {
   const { chosen, ready, apply, locale } = useCountry()
   const account = useAccountCountry()

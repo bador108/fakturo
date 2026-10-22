@@ -185,15 +185,15 @@
   },
   "home": {
     "metaTitle": "Faktura online zdarma s QR platbou | Fakturo",
-    "metaDescription": "Faktura online zdarma pro OSVČ. Generátor bez registrace, PDF a QR platba. Pro pravidelnou fakturaci máš účet zdarma až pro 5 klientů.",
+    "metaDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
     "ogTitle": "Faktura online zdarma s QR platbou | Fakturo",
-    "heroTitleA": "Faktura online za ",
-    "heroTitleAccent": "30 vteřin",
-    "heroTitleB": "Ne za 30 minut",
-    "heroText": "Jednu fakturu vytvoříš v generátoru bez registrace. Doplníš údaje, položky a stáhneš PDF. Pro pravidelnou online fakturaci máš účet zdarma až pro 5 klientů.",
-    "heroCta": "Zkus to teď zdarma",
+    "heroTitleA": "Faktury a platby",
+    "heroTitleAccent": "na jednom místě",
+    "heroTitleB": "",
+    "heroText": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
+    "heroCta": "Vystavit fakturu bez registrace",
     "toDashboard": "Přejít do dashboardu",
-    "heroSecondary": "Vystavit fakturu bez registrace",
+    "heroSecondary": "Vytvořit účet zdarma",
     "heroBadges": [
       "Neomezeně faktur zdarma",
       "Data si kdykoli stáhneš",
@@ -205,8 +205,8 @@
     "learnMore": "Zjistit víc",
     "highlights": [
       {
-        "title": "Z hodin na minuty",
-        "text": "Fakturu vystavíš a odešleš za 30 vteřin. Co dřív zabralo večer nad tabulkou, zvládneš mezi dvěma schůzkami."
+        "title": "Od údajů k hotové faktuře",
+        "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
       },
       {
         "title": "Platby samy",
@@ -221,7 +221,7 @@
     "featuresTitle": "Online fakturace bez zbytečného klikání",
     "featuresText": "Všechno, co OSVČ potřebuje k fakturaci online. Nic, co nepotřebuje.",
     "rowSpeedTag": "Rychlost",
-    "rowSpeedTitle": "Vystav fakturu za 30 vteřin",
+    "rowSpeedTitle": "Od údajů k hotové faktuře",
     "rowSpeedText": "Šablony, doplnění firmy podle IČO a našeptávání klientů i sazeb. Co fakturuješ nejčastěji, máš po ruce jako první.",
     "rowBankTag": "Banka",
     "rowBankTitle": "Platby se párují automaticky",
@@ -252,7 +252,7 @@
       },
       {
         "title": "Bezpečnost",
-        "text": "Data šifrujeme při přenosu i uložení, dodržujeme GDPR a přihlášení ověřujeme kódem z e-mailu."
+        "text": "Přihlašuješ se přes Google nebo e-mailem a heslem. Přenos i uložení dat jsou šifrované."
       }
     ],
     "faqKicker": "FAQ",
@@ -280,7 +280,7 @@
       },
       {
         "q": "Fakturo je nové — proč bych mu měl věřit?",
-        "a": "Stavíme appku od nuly pro dnešní legislativu, ne pro rok 2012 — bez starého kódu, který za sebou táhne roky kompromisů. Nemusíš nám nic věřit na slovo: začneš zdarma a data si kdykoliv odneseš v PDF i CSV. Když ti to nesedne, nic tě nedrží."
+        "a": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu. support@fakturo.online"
       },
       {
         "q": "Funguje to s českou legislativou?",
@@ -308,7 +308,7 @@
       },
       {
         "q": "Jsou moje data v bezpečí?",
-        "a": "Ano. Data šifrujeme při přenosu i uložení a ukládáme je v Evropě. Dodržujeme GDPR a přihlášení ověřujeme kódem z e-mailu."
+        "a": "Přihlašuješ se přes Google nebo e-mailem a heslem. Přenos i uložení dat jsou šifrované. Databáze běží u Supabase v Londýně (Velká Británie), nikoli v EU. Jde o umístění databáze, ne všech dodavatelů služby. Přenos je šifrovaný a data účtů jsou oddělená."
       },
       {
         "q": "Co se stane s mými daty, když appku přestanu používat?",
@@ -341,26 +341,28 @@
     ],
     "accountantTitle": "Máš účetní?",
     "accountantText": "Pošli účetní odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA nebo Helios, UBL, CSV i PDF. Bez ručního přepisování.",
-    "trustA": "Žádný závazek. Vyzkoušíš to zdarma a sám uvidíš, jestli ti to sedí — nemusíš nikomu věřit na slovo.",
-    "trustB": "A kdyby ti to nesedlo: tvoje data jsou tvoje. Export do PDF i CSV kdykoliv, jedním kliknutím. Nic tě nedrží.",
-    "trustEu": "Data v Evropě",
+    "trustA": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+    "trustB": "Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu.",
+    "trustEu": "Databáze v Londýně (UK)",
     "trustEncrypted": "Šifrovaný přenos i uložení",
-    "trustGdpr": "GDPR",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a Fakturo faktury i klienty <strong>převede samo</strong>. Když něco nepůjde, převedeme je za tebe zdarma.",
     "pricingKicker": "Ceník",
     "pricingTitle": "Ceny bez háčku",
     "pricingText": "Začni zdarma a plať, až ti appka opravdu pomůže.",
-    "ctaTitle": "Vystav první fakturu za 30 vteřin",
+    "ctaTitle": "Připrav si další fakturu online",
     "ctaText": "Neomezeně faktur zdarma. Žádný závazek. Žádné překvapení.",
-    "ctaButton": "Vystav fakturu zdarma",
-    "ldDescription": "Online fakturace pro OSVČ, freelancery a malé firmy v Česku. Faktura za 30 vteřin, QR platby, párování plateb z výpisu, automatické upomínky, výdaje a opakující se faktury.",
-    "ldSubCategory": "Fakturace"
+    "ctaButton": "Vytvořit účet zdarma",
+    "ldDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
+    "ldSubCategory": "Fakturace",
+    "trustDetails": "Provozovatel a data",
+    "trustContact": "Kontakt a podpora"
   },
   "compare": {
     "kicker": "Srovnání",
     "title": "Fakturo vs. Fakturoid vs. iDoklad",
-    "text": "Popisujeme to upřímně — někde jsme napřed, někde ne. Ceny konkurence jsou orientační k září 2026, ověř si je na jejich webu.",
-    "note": "Fakturoid a iDoklad jsou zavedené appky s víc funkcemi než my (např. daňové přiznání). My sázíme na rychlost, jednodušší cenu a moderní rozhraní.",
+    "text": "Porovnej bezplatné plány Faktura, Fakturoidu a iDokladu podle limitů klientů, exportů a dalších funkcí. V článku najdeš přímé odkazy na oficiální ceníky a datum ověření.",
+    "note": "Srovnání vydává Fakturo. Podmínky jednotlivých služeb se mohou měnit; před rozhodnutím si ověř jejich aktuální nabídku.",
     "rows": [
       {
         "label": "Cena od (měsíčně)",
@@ -391,12 +393,6 @@
         "fakturo": "Pohoda, ISDOC, UBL od plánu Start",
         "fakturoid": "ano",
         "idoklad": "ano"
-      },
-      {
-        "label": "Vystavení faktury",
-        "fakturo": "~30 vteřin, mobil i desktop",
-        "fakturoid": "formulář, víc kroků",
-        "idoklad": "formulář, víc kroků"
       }
     ]
   },
@@ -438,10 +434,10 @@
     "foreverFree": "Navždy zdarma",
     "perYear": "{amount} Kč/rok",
     "youSave": "ušetříš {amount} Kč",
-    "startFree": "Začít zdarma",
+    "startFree": "Vytvořit účet zdarma",
     "loading": "Načítám…",
     "choose": "Vybrat {plan}",
-    "badgeStart": "NEJOBLÍBENĚJŠÍ",
+    "badgeStart": "PRO PRAVIDELNOU FAKTURACI",
     "badgePro": "VŠE V JEDNOM",
     "footnote": "Máš slevový kupon? Zadáš ho v platební bráně u měsíčního předplatného. Předplatné vypneš jedním přepínačem v Nastavení, doběhne do konce zaplaceného období.",
     "currencyNote": "Předplatné se platí v českých korunách (CZK), převod na tvou měnu udělá banka.",
@@ -478,7 +474,13 @@
       "logo": "Logo na faktuře",
       "templates": "Šablony položek a víc profilů dodavatele",
       "accounting": "Exporty do účetních programů a odkaz pro účetní"
-    }
+    },
+    "compareAll": "Porovnat všechny funkce",
+    "comparisonFeature": "Funkce",
+    "comparisonClients": "Počet klientů",
+    "included": "Zahrnuto",
+    "notIncluded": "Není součástí",
+    "dashboard": "Přejít do dashboardu"
   },
   "phoneDemo": {
     "steps": [
@@ -855,7 +857,7 @@
     "groups": [
       {
         "title": "Vystavování faktur",
-        "desc": "Faktura za 30 sekund — žádné zbytečné klikání.",
+        "desc": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu.",
         "items": [
           "Doplnění firmy z ARESu podle IČO",
           "Našeptávání klientů a položek z adresáře",
@@ -1043,7 +1045,7 @@
     "principles": [
       {
         "title": "Rychlost nade vše",
-        "text": "Každá sekunda navíc strávená v aplikaci je sekunda, která tě odvádí od skutečné práce. Proto je naším cílem faktura za 30 sekund."
+        "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
       },
       {
         "title": "Méně je víc",
@@ -1070,7 +1072,7 @@
       },
       {
         "title": "Kde jsou data",
-        "text": "Databáze běží u Supabase v Londýně (Velká Británie), pro kterou platí rozhodnutí EU o odpovídající ochraně osobních údajů. Přenos je šifrovaný a data každého uživatele jsou oddělená."
+        "text": "Databáze běží u Supabase v Londýně (Velká Británie), nikoli v EU. Jde o umístění databáze, ne všech dodavatelů služby. Přenos je šifrovaný a data účtů jsou oddělená."
       },
       {
         "title": "Svoje data si odneseš",

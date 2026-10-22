@@ -1,4 +1,5 @@
 import type { Post } from '../types'
+import { LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, REPO_RATE_HISTORY, LATE_PAYMENT_DECREE } from '../sources'
 
 export const splatnostFaktury: Post = {
   slug: 'splatnost-faktury',
@@ -8,7 +9,9 @@ export const splatnostFaktury: Post = {
     'Jakou splatnost dát na fakturu, jaká je zákonná splatnost mezi firmami, kdy smí být delší než 60 dní a kolik je úrok z prodlení v roce 2026. S příkladem výpočtu.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
+  updated: '2026-10-22',
   related: ['upominka-nezaplacena-faktura', 'qr-platba-na-fakture', 'jak-vystavit-fakturu'],
+  sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, REPO_RATE_HISTORY, LATE_PAYMENT_DECREE],
   blocks: [
     {
       t: 'p',
@@ -18,14 +21,14 @@ export const splatnostFaktury: Post = {
     {
       t: 'ul',
       items: [
-        '**14 dní** – nejběžnější volba u freelancerů a malých zakázek',
-        '**30 dní** – obvyklé u větších firem, které platí v pravidelných platebních bězích',
-        '**7 dní a méně** – u soukromých osob, drobných zakázek nebo zálohových faktur',
+        '**14 dní** – příklad sjednané lhůty pro menší zakázku',
+        '**30 dní** – příklad lhůty s větší rezervou pro zpracování platby',
+        '**7 dní a méně** – možnost pro předem dohodnutou krátkou splatnost nebo zálohu',
       ],
     },
     {
       t: 'p',
-      text: 'Kratší splatnost si mezi podnikateli můžeš sjednat bez omezení. Čím dřív po dodání fakturu pošleš, tím dřív začne splatnost běžet.',
+      text: 'Konkrétní splatnost sjednej předem. Samotné uvedení kratšího data na faktuře obvykle nemění smlouvu, na které jste se dohodli. Začátek běhu lhůty závisí na ujednání a použitelných pravidlech, nikoli vždy na dni vystavení.',
     },
     { t: 'h2', text: 'Zákonná splatnost mezi podnikateli' },
     {
@@ -47,14 +50,14 @@ export const splatnostFaktury: Post = {
       t: 'ul',
       items: [
         'Bezhotovostní platba je zaplacená **připsáním na tvůj účet**, ne odesláním z účtu klienta',
-        'Když splatnost připadne na sobotu, neděli nebo svátek, posouvá se na nejbližší pracovní den',
+        'Když poslední den lhůty připadne na víkend nebo svátek, zohledni pravidla počítání času; pevně sjednané datum splatnosti automaticky neposouvej. Platbu naplánuj s rezervou',
         'Platba pod špatným variabilním symbolem je zaplacená, jen ji musíš dohledat. Pomůže [QR platba](/blog/qr-platba-na-fakture), se kterou klient nic nepřepisuje',
       ],
     },
     { t: 'h2', text: 'Úrok z prodlení v roce 2026' },
     {
       t: 'p',
-      text: 'Od prvního dne po splatnosti ti vzniká nárok na zákonný úrok z prodlení. Ročně je to **repo sazba ČNB platná k prvnímu dni pololetí, ve kterém prodlení začalo, plus 8 procentních bodů**. Sazba se pak po celou dobu prodlení nemění.',
+      text: 'U peněžitého dluhu v prodlení může věřitel, který řádně splnil své povinnosti, požadovat úrok z prodlení. Není-li platně sjednána jiná sazba, zákonná roční sazba odpovídá **repo sazbě ČNB k prvnímu dni pololetí, ve kterém prodlení začalo, plus 8 procentních bodů**. Pro tento dluh ji další změna repo sazby nemění.',
     },
     {
       t: 'ul',
@@ -83,10 +86,10 @@ export const splatnostFaktury: Post = {
       items: [
         { q: 'Jaká je zákonná splatnost faktury?', a: 'Mezi podnikateli 30 dní od doručení faktury nebo od dodání, pokud jste si nedomluvili jinou. U soukromé osoby bez sjednané splatnosti můžeš zaplacení chtít hned.' },
         { q: 'Může být splatnost faktury 90 dní?', a: 'Mezi podnikateli jen tehdy, když je výslovně sjednaná a není vůči dodavateli hrubě nespravedlivá. Jinak se můžeš dovolat její neplatnosti a platí zákonných 30 dní.' },
-        { q: 'Od kdy se počítá splatnost faktury?', a: 'Od data, které je na faktuře, obvykle od data vystavení. Zákonná třicetidenní lhůta mezi podnikateli běží od doručení faktury nebo od dodání, podle toho, co nastalo později.' },
+        { q: 'Od kdy se počítá splatnost faktury?', a: 'Podle smlouvy nebo objednávky. Není-li u dodání zboží či služby mezi podnikateli sjednána jinak, zákonná třicetidenní lhůta závisí na doručení faktury, dodání a případně sjednaném převzetí či ověření plnění. Samotné datum vystavení není univerzální začátek lhůty.' },
         { q: 'Kolik je úrok z prodlení v roce 2026?', a: '11,50 % ročně, pokud prodlení začalo v prvním pololetí 2026, a 11,75 % ročně, pokud začalo ve druhém pololetí. Je to repo sazba ČNB k prvnímu dni pololetí plus 8 procentních bodů.' },
         { q: 'Je faktura zaplacená včas, když ji klient odeslal v den splatnosti?', a: 'Ne. Peněžitý dluh je splněný připsáním peněz na účet věřitele. Když peníze dorazí den po splatnosti, je klient v prodlení.' },
-        { q: 'Co když splatnost připadne na víkend?', a: 'Posouvá se na nejbližší následující pracovní den.' },
+        { q: 'Co když splatnost připadne na víkend?', a: 'Rozlišuj poslední den počítané lhůty a pevné datum sjednané ve smlouvě. Nepředpokládej automaticky posun každého data splatnosti; pro včasné připsání odešli platbu s rezervou a ověř konkrétní ujednání.' },
       ],
     },
     {

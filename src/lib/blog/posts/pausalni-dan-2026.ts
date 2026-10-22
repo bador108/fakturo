@@ -1,4 +1,5 @@
 import type { Post } from '../types'
+import { FLAT_TAX_2026, FLAT_TAX_ENTRY } from '../sources'
 
 export const pausalniDan2026: Post = {
   slug: 'pausalni-dan-2026',
@@ -8,11 +9,13 @@ export const pausalniDan2026: Post = {
     'Kolik je paušální daň v roce 2026 v prvním, druhém a třetím pásmu, jaké jsou limity příjmů, kdo do paušálního režimu smí, do kdy se přihlásit a kdy se paušál vyplatí.',
   category: 'Daně a odvody',
   published: '2026-10-13',
+  updated: '2026-10-22',
   related: ['kdy-se-stat-platcem-dph', 'vydaje-osvc-a-uctenky', 'fakturacni-program-pro-osvc'],
+  sources: [FLAT_TAX_2026, FLAT_TAX_ENTRY],
   blocks: [
     {
       t: 'p',
-      text: 'Paušální daň je jedna měsíční platba, která v sobě zahrnuje **daň z příjmů, sociální a zdravotní pojištění**. Kdo je v paušálním režimu, nepodává daňové přiznání ani přehledy pro ČSSZ a zdravotní pojišťovnu. Stačí každý měsíc poslat stejnou částku a hlídat, abys nepřekročil limit příjmů.',
+      text: 'Paušální daň spojuje **daň z příjmů, sociální a zdravotní pojištění** do jedné měsíční platby. Samotný vstup do režimu ještě neznamená, že odpadne přiznání a přehledy: podmínky pro daň rovnou paušální dani musíš splnit i za celý rok. Vedle příjmů z podnikání hlídej také další příjmy a ostatní zákonné podmínky.',
     },
     { t: 'h2', text: 'Kolik se platí v roce 2026' },
     {
@@ -25,7 +28,7 @@ export const pausalniDan2026: Post = {
     },
     {
       t: 'p',
-      text: 'V prvním pásmu se od ledna do června platilo **9 984 Kč**. Novela z léta 2026 částku snížila zpětně od ledna, takže za první pololetí vznikl přeplatek 4 932 Kč. Pokud platíš trvalým příkazem, zkontroluj, že posíláš novou částku. Platí se vždy **do 20. dne v měsíci** na účet finančního úřadu.',
+      text: 'Finanční správa potvrzuje snížení prvního pásma z **9 984 Kč na 9 162 Kč od 1. července 2026**, se zpětnou účinností od ledna. Při úhradě původní částky za celé první pololetí vznikl rozdíl 4 932 Kč; o něj lze snížit některou zálohu do konce roku, nebo po skončení roku požádat o vrácení přeplatku. Běžná měsíční záloha je splatná **do 20. dne v měsíci**. Při zahájení činnosti se první záloha hradí do 20. dne následujícího měsíce spolu se zálohou za tento měsíc.',
     },
     { t: 'h2', text: 'Do kterého pásma patříš' },
     {
@@ -57,7 +60,7 @@ export const pausalniDan2026: Post = {
     { t: 'h2', text: 'Jak se přihlásit' },
     {
       t: 'p',
-      text: 'Oznámení o vstupu do paušálního režimu podáš finančnímu úřadu **do 10. ledna** roku, od kterého chceš paušál platit. Když 10. leden připadne na víkend, posouvá se lhůta na pondělí, pro rok 2027 tedy do **11. ledna 2027**. Do stejného data se oznamuje i změna pásma nebo odchod z paušálu. Kdo začíná podnikat v průběhu roku, může do paušálu vstoupit hned při zahájení činnosti. Částky na další rok se zveřejňují koncem roku.',
+      text: 'Oznámení o vstupu do paušálního režimu se standardně podává **do 10. ledna** příslušného roku; při víkendu nebo svátku do následujícího pracovního dne. Pro rok 2026 byla lhůta **12. ledna 2026**. Kdo teprve zahajuje činnost v průběhu roku, podává oznámení nejpozději v den zahájení a musí splnit podmínky pro tento vstup. OSVČ s datovou schránkou zřízenou ze zákona podává formulář elektronicky. Pro další rok vždy ověř aktuální pokyny Finanční správy.',
     },
     { t: 'h2', text: 'Kdy se paušál vyplatí' },
     {
@@ -66,7 +69,7 @@ export const pausalniDan2026: Post = {
         '**Vyplatí se**, když máš příjmy blíž horní hranici svého pásma, nízké skutečné výdaje a nechceš řešit přiznání a přehledy',
         '**Nevyplatí se** u vedlejší činnosti s nízkými příjmy, kde v běžném režimu často neplatíš sociální pojištění vůbec',
         '**Pozor na slevy** – v paušálu neuplatníš slevu na manželku nebo daňové zvýhodnění na děti',
-        '**Pozor na limity** – když v roce překročíš limit pásma nebo 2 miliony, podáváš přiznání a přehledy jako dřív',
+        '**Pozor na limity** – překročení zvoleného pásma nemusí samo znamenat konec paušální daně. Pokud se vejdeš do vyššího pásma a splníš další podmínky, lze včas oznámit jinou výši paušální daně a doplatit rozdíl. Příjmy nad 2 miliony Kč takto napravit nelze',
       ],
     },
     {
@@ -77,17 +80,17 @@ export const pausalniDan2026: Post = {
       t: 'faq',
       items: [
         { q: 'Kolik je paušální daň v roce 2026?', a: 'V 1. pásmu 9 162 Kč měsíčně, ve 2. pásmu 16 745 Kč a ve 3. pásmu 27 139 Kč. V 1. pásmu se od ledna do června platilo 9 984 Kč, rozdíl je přeplatek.' },
-        { q: 'Do kdy se přihlásit k paušální dani?', a: 'Do 10. ledna daného roku, při víkendu do nejbližšího pracovního dne. Pro rok 2027 do 11. ledna 2027. Začínající OSVČ může vstoupit při zahájení podnikání.' },
+        { q: 'Do kdy se přihlásit k paušální dani?', a: 'Standardně do 10. ledna daného roku, při víkendu či svátku do následujícího pracovního dne. V roce 2026 to bylo 12. ledna. Při zahájení činnosti během roku se oznámení podává nejpozději v den zahájení, pokud splníš podmínky.' },
         { q: 'Do kdy se platí paušální daň?', a: 'Každý měsíc do 20. dne na účet místně příslušného finančního úřadu.' },
         { q: 'Může být v paušálním režimu plátce DPH?', a: 'Ne. Plátce DPH do paušálu nesmí. Identifikovaná osoba, například kvůli reklamě na Facebooku nebo službám pro firmy v EU, ano.' },
         { q: 'Vyplatí se paušální daň při vedlejší činnosti?', a: 'Většinou ne. Při nízkých příjmech z vedlejší činnosti se v běžném režimu sociální pojištění často neplatí, kdežto v paušálu ho platíš každý měsíc.' },
-        { q: 'Co když během roku překročím limit pásma?', a: 'Za takový rok se daň paušálem nevypořádá. Podáš řádné daňové přiznání a přehledy pro ČSSZ a zdravotní pojišťovnu a zaplacené paušální zálohy se ti započtou.' },
+        { q: 'Co když během roku překročím limit pásma?', a: 'Pokud příjmy odpovídají některému vyššímu pásmu a splníš další podmínky, můžeš v zákonné lhůtě oznámit jinou výši paušální daně a doplatit rozdíl. Není-li tato možnost použitelná, podáváš přiznání a přehledy. Konkrétní lhůtu a formulář ověř u Finanční správy.' },
       ],
     },
     {
       t: 'tip',
       title: 'Limit pásma uvidíš v přehledu',
-      text: 'Fakturo sčítá vystavené a zaplacené faktury po měsících, takže víš, jak blízko jsi limitu svého pásma. V plánu Start navíc vidíš odhad daní a cashflow. [Vyzkoušej Fakturo zdarma](/sign-up).',
+      text: 'Fakturo zobrazuje vystavené a zaplacené faktury po měsících. Přehled ti pomůže s evidencí, ale sám neurčuje rozhodné příjmy ani splnění podmínek paušálního režimu. Započti i příjmy mimo aplikaci a případné další zákonné úpravy. [Vyzkoušej Fakturo zdarma](/sign-up).',
     },
   ],
 }

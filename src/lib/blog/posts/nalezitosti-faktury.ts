@@ -1,5 +1,5 @@
 import type { Post } from '../types'
-import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE } from '../sources'
+import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION } from '../sources'
 
 export const nalezitostiFaktury: Post = {
   slug: 'nalezitosti-faktury',
@@ -9,9 +9,9 @@ export const nalezitostiFaktury: Post = {
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-19',
+  updated: '2026-10-22',
   related: ['faktura-neplatce-dph', 'duzp-datum-zdanitelneho-plneni', 'cislovani-faktur'],
-  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
+  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
     {
       t: 'p',
@@ -45,12 +45,12 @@ export const nalezitostiFaktury: Post = {
       pdf: '/blog/vzory/vzor-faktura-neplatce-dph.pdf',
     },
     { t: 'h2', text: 'Co navíc musí mít plátce DPH' },
-    { t: 'p', text: 'Faktura plátce DPH je zároveň daňový doklad, takže musí obsahovat víc:' },
+    { t: 'p', text: 'U běžného tuzemského zdanitelného plnění, kdy plátce vystavuje řádný daňový doklad, přibývají zejména tyto údaje. U záloh, osvobozených plnění a přenesení daňové povinnosti se rozsah může lišit podle § 29 zákona o DPH:' },
     {
       t: 'ul',
       items: [
         '**DIČ** dodavatele a odběratele, pokud mu bylo přiděleno',
-        '**Datum uskutečnění zdanitelného plnění** ([DUZP](/blog/duzp-datum-zdanitelneho-plneni)), tedy den, kdy jsi službu dodal nebo zboží předal',
+        '**Datum uskutečnění plnění nebo přijetí úplaty**, pokud se liší od data vystavení; pravidla pro [DUZP](/blog/duzp-datum-zdanitelneho-plneni) závisí na druhu plnění',
         '**Množství a jednotková cena** bez DPH',
         '**Základ daně** zvlášť pro každou sazbu DPH',
         '**Sazba DPH** a výše daně v korunách',
@@ -78,7 +78,7 @@ export const nalezitostiFaktury: Post = {
     { t: 'h2', text: 'Jak poznat plátce DPH' },
     {
       t: 'p',
-      text: 'Stav plátce DPH je veřejný. Zkontroluješ ho v registru plátců DPH na webu Finanční správy. Je to důležité hlavně tehdy, když si chceš z faktury odečíst DPH. U nespolehlivého plátce navíc můžeš za jeho daň ručit.',
+      text: 'Stav plátce DPH zkontroluj v [registru DPH Finanční správy](https://adisspr.mfcr.cz/adistc/adis/idpr_pub/dpr/uvod.faces). Samotná přítomnost DIČ na faktuře plátcovství nepotvrzuje, protože DIČ má i identifikovaná osoba. Nárok na odpočet a případné ručení závisejí na dalších zákonných podmínkách.',
     },
     { t: 'h2', text: 'Nejčastější chyby' },
     {

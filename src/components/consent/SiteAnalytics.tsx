@@ -30,8 +30,11 @@ export function SiteAnalytics() {
     const saved = readConsent()
     setConsent(saved)
     const reopen = () => setOpen(true)
-    // Při první návštěvě nejdřív výběr země — podle ní je i jazyk téhle lišty.
-    const offerWhenReady = () => { if (GA_ID && !readConsent() && readCookie(COUNTRY_COOKIE)) setOpen(true) }
+    // Marketing pages work before a country is selected. Only the invoice
+    // generator lets its first-use country dialog finish before offering consent.
+    function offerWhenReady() {
+      setOpen(Boolean(GA_ID && !readConsent() && (pathname !== '/generator' || readCookie(COUNTRY_COOKIE))))
+    }
     offerWhenReady()
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen)
     window.addEventListener(COUNTRY_CHOSEN_EVENT, offerWhenReady)
@@ -39,7 +42,7 @@ export function SiteAnalytics() {
       window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen)
       window.removeEventListener(COUNTRY_CHOSEN_EVENT, offerWhenReady)
     }
-  }, [])
+  }, [pathname])
 
   function choose(value: Consent) {
     writeConsent(value)
