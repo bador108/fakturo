@@ -14,6 +14,7 @@ import { PublicFooter } from '@/components/layout/PublicFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
+import { ProMonthOffer } from '@/components/home/ProMonthOffer'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
 import { Reveal } from '@/components/Reveal'
@@ -484,6 +485,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <SiteNav />
       <main>
       <Hero />
+      {locale === 'cs' && <ProMonthOffer />}
       <Reveal><FeatureShowcaseSection /></Reveal>
       <Reveal>
         <section style={{ ...cont, padding: '80px 32px', overflowX: 'clip' }}>

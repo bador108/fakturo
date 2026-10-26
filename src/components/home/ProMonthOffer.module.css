@@ -1,0 +1,569 @@
+.section {
+  max-width: 1180px;
+  margin: -12px auto 36px;
+  padding: 0 32px;
+  color: #0c0c0e;
+}
+
+.invitation {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 172px;
+  border: 1px solid #dde3d9;
+  border-radius: 18px;
+  background: #fffef9;
+  box-shadow: 0 8px 28px #19251a06;
+  overflow: hidden;
+}
+
+.ticket {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 24px;
+  border-right: 1px dashed #c5d2c0;
+  background: #eff4e8;
+  color: #174b2c;
+}
+
+.ticketLabel,
+.ticketBottom {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.ticketValue {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 52px;
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -3px;
+}
+
+.ticketValue span {
+  font-size: 16px;
+  letter-spacing: -.4px;
+}
+
+.ticketBottom {
+  color: #587146;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.invitationContent {
+  padding: 25px 28px;
+}
+
+.eyebrow,
+.dialogKicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #90620d;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.invitation h2 {
+  margin: 9px 0 7px;
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.invitationContent p {
+  max-width: 450px;
+  margin: 0;
+  font-size: 14px;
+  color: #626963;
+  line-height: 1.55;
+}
+
+.invitationAction {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 176px;
+  padding: 24px 28px 24px 0;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #52664c;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.availability > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #15803d;
+}
+
+.primaryButton,
+.secondaryButton,
+.checkoutButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #15803d;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+
+.primaryButton:hover,
+.checkoutButton:hover {
+  background: #166534;
+}
+
+.secondaryButton {
+  background: #fffef9;
+  border-color: #dce3d7;
+  color: #2e5137;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: #eff4e8;
+  border-color: #b8c8ae;
+}
+
+.section button:focus-visible,
+.section a:focus-visible,
+.dialog button:focus-visible,
+.dialog a:focus-visible,
+.codeInput:focus-visible {
+  outline: 3px solid #15803d;
+  outline-offset: 4px;
+}
+
+.section button:disabled,
+.dialog button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.dialog {
+  width: min(580px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #ece9df;
+  border-radius: 22px;
+  background: #fffef9;
+  color: #0c0c0e;
+  font-family: inherit;
+  box-shadow: 0 28px 100px #07160d33;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: #101b14a6;
+  backdrop-filter: blur(5px);
+}
+
+.dialogBody {
+  padding: 30px 34px 28px;
+}
+
+.dialogTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dialogKicker {
+  color: #8b6517;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+
+.closeButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid #e9e9df;
+  border-radius: 50%;
+  background: transparent;
+  color: #626963;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: #17281c;
+  background: #f0f2e9;
+}
+
+.dialog h2 {
+  margin: 0 0 16px;
+  font-size: clamp(31px, 5vw, 40px);
+  font-weight: 600;
+  letter-spacing: -1.6px;
+  line-height: 1.07;
+}
+
+.dialog h2 span {
+  color: #15803d;
+}
+
+.description {
+  max-width: 460px;
+  margin: 0 0 19px;
+  color: #626963;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+  color: #626963;
+  font-size: 12px;
+}
+
+.priceLine strong {
+  color: #174b2c;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.8px;
+}
+
+.priceDivider {
+  align-self: center;
+  width: 1px;
+  height: 13px;
+  margin: 0 5px;
+  background: #d5dccf;
+}
+
+.codeList {
+  border-top: 1px solid #dce2d5;
+  border-bottom: 1px solid #dce2d5;
+}
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 53px;
+  padding: 8px 0;
+}
+
+.codeRow + .codeRow {
+  border-top: 1px dashed #dce2d5;
+}
+
+.codeIndex {
+  flex: 0 0 20px;
+  color: #929b87;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.codeInput {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #203c29;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .2px;
+  cursor: text;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 120px;
+  min-height: 36px;
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border: 1px solid #e0e5d9;
+  border-radius: 7px;
+  background: #fffef9;
+  color: #53634d;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.copyButton:hover {
+  border-color: #aebfa3;
+  color: #174b2c;
+}
+
+.codeCopied .copyButton {
+  color: #15803d;
+  border-color: #b5d3ad;
+  background: #f2f8ed;
+}
+
+.notice {
+  min-height: 50px;
+  padding: 12px 0;
+  color: #64705d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.checkoutButton {
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.terms {
+  margin: 14px 0 0;
+  color: #71766d;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.unavailableState {
+  border-top: 1px solid #dce2d5;
+  padding-top: 20px;
+}
+
+.unavailableState p {
+  margin: 0 0 20px;
+  color: #626963;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+  .invitation {
+    grid-template-columns: 118px minmax(0, 1fr);
+    min-height: 214px;
+  }
+
+  .ticket {
+    grid-row: span 2;
+    padding: 23px 17px;
+  }
+
+  .ticketValue {
+    font-size: 46px;
+  }
+
+  .invitationContent {
+    padding: 23px 24px 13px;
+  }
+
+  .invitationAction {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 24px 24px;
+  }
+
+  .availability {
+    order: 2;
+  }
+}
+
+@media (max-width: 540px) {
+  .section {
+    margin-bottom: 24px;
+    padding: 0 20px;
+  }
+
+  .invitation {
+    grid-template-columns: 78px minmax(0, 1fr);
+    min-height: 284px;
+    border-radius: 15px;
+  }
+
+  .ticket {
+    padding: 20px 10px;
+    gap: 13px;
+    text-align: center;
+  }
+
+  .ticketLabel {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .ticketValue {
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 45px;
+  }
+
+  .ticketValue span {
+    font-size: 14px;
+  }
+
+  .ticketBottom {
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: .4px;
+  }
+
+  .invitationContent {
+    padding: 23px 17px 14px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .invitation h2 {
+    margin-top: 9px;
+    font-size: 24px;
+    letter-spacing: -.8px;
+  }
+
+  .invitationContent p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .invitationAction {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 17px 22px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .availability {
+    font-size: 10px;
+    justify-content: flex-start;
+  }
+
+  .dialog {
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+
+  .dialogBody {
+    padding: 19px 21px 24px;
+  }
+
+  .dialogTop {
+    margin-bottom: 18px;
+  }
+
+  .dialog h2 {
+    font-size: 33px;
+    letter-spacing: -1.3px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .priceLine {
+    column-gap: 6px;
+    font-size: 11px;
+    margin-bottom: 19px;
+  }
+
+  .priceLine strong {
+    font-size: 23px;
+  }
+
+  .priceDivider {
+    margin: 0 2px;
+  }
+
+  .codeRow {
+    gap: 6px;
+    min-height: 49px;
+  }
+
+  .codeIndex {
+    flex-basis: 16px;
+    font-size: 9px;
+  }
+
+  .codeInput {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .copyButton {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 9px;
+  }
+
+  .copyButton span {
+    display: none;
+  }
+
+  .checkoutButton {
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .notice {
+    min-height: 59px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton,
+  .checkoutButton {
+    transition: none;
+  }
+}
