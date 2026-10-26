@@ -14,6 +14,9 @@ docs
 supabase
 .env*
 *.pdf
+!public/blog/vzory/vzor-faktura-neplatce-dph.pdf
+!public/blog/vzory/vzor-faktura-platce-dph.pdf
+!public/blog/vzory/vzor-zalohova-faktura.pdf
 *.pfx
 *.p12
 *.tsbuildinfo

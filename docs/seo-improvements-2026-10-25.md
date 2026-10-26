@@ -11,11 +11,17 @@ Datum změn: 25.–26. října 2026. Navazuje na export Výkonu z 25. října, j
 - Přehled faktur bez DPH také zpřesňuje základní pravidlo u přeshraničních B2B služeb, výjimky a ověřování odběratele. Odkazuje na existující oficiální zdroje EU; samotná zahraniční adresa ani chybějící DIČ neurčují režim daně.
 - Data aktualizace se mění jen u tří obsahově upravených článků. Nebyly přidané nové částky, smyšlená odbornost ani sliby výsledků ve vyhledávání.
 
+## Stažení veřejných PDF vzorů
+
+Pravidlo `*.pdf` v `.vercelignore` vyřazovalo i tři veřejné vzory, přestože jsou v repozitáři. Tři přesné výjimky pro `public/blog/vzory/` je zahrnují do nasazení. Ostatní PDF zůstávají vyloučená. Dostupnost všech sedmi souborů je nutné ověřovat na skutečném nasazení, nejen na místním disku.
+
 ## Skutečný HTTP stav neexistujících cest
 
 Catch-all stránku `src/app/[locale]/[...rest]/page.tsx` nahrazuje `route.ts`. Odpověď sestavuje `src/lib/seo/not-found-response.ts`: HTTP 404 pro GET i HEAD, existující překlady všech deseti jazyků, escapované texty, místní navigace, `no-store` a `X-Robots-Tag: noindex, nofollow`.
 
 Důvodem je možnost odeslání HTTP 200 při streamování layoutu před pozdějším `notFound()`. Nová odpověď určuje stav před vykreslováním aplikace. Jde o lehký samostatný dokument bez klientských providerů, analytiky a účtových dat. Existující not-found komponenty zůstávají pro vlastní chyby konkrétních stránek.
+
+Neexistující jednosložkový slug článku jinak zachytí konkrétní `blog/[slug]` stránka a může nadále streamovat HTTP 200. Middleware proto takový požadavek vnitřně přepíše na samostatnou 404 odpověď; adresa v prohlížeči zůstává zachovaná. Malý seznam slugů odvozuje `scripts/blog-route-manifest.mjs` při sestavení z názvů souborů článků. Regrese hlídá shodu se skutečně publikovanými příspěvky, takže middleware neimportuje jejich obsah. Přesměrování cizojazyčného blogu na české adresy a stahování souborů mají zachované chování.
 
 Regrese `tests/not-found-response.test.mjs` je součástí `npm run test:regression`. Před nasazením je nutná kontrola skutečného sestavení: neznámé jednoduché, vnořené a lokalizované cesty, chybějící soubory a blogový slug, GET/HEAD a současně existující stránky, stahování a navigace přes Next Link. Jednotkové ověření helperu samo neprokazuje stav HTTP z Next.js.
 

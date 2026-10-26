@@ -8,6 +8,21 @@ import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
 
+// Injected from post filenames during the build, without bundling article text
+// into middleware. Outside Next's bundler, keep existing routing as a fallback.
+declare const __FAKTURO_BLOG_SLUGS__: readonly string[]
+const blogSlugs = typeof __FAKTURO_BLOG_SLUGS__ === 'undefined' ? null : new Set(__FAKTURO_BLOG_SLUGS__)
+
+function isUnknownBlogPost(pathname: string): boolean {
+  const match = /^\/blog\/([^/]+)\/?$/.exec(pathname)
+  if (!match || !blogSlugs) return false
+  try {
+    return !blogSlugs.has(decodeURIComponent(match[1]))
+  } catch {
+    return true
+  }
+}
+
 // Stránky appky jsou pod jazykem (/dashboard, /en/dashboard) — matcher musí brát obojí.
 const L = `/:locale(${LOCALES.join('|')})`
 const appPaths = ['/dashboard', '/invoices', '/clients', '/expenses', '/dane', '/finance', '/recurring', '/settings', '/zpravy', '/import', '/checkout']
@@ -76,6 +91,15 @@ function localize(req: NextRequest): NextResponse {
     const url = req.nextUrl.clone()
     url.pathname = `/en${barePath}`
     return NextResponse.redirect(url)
+  }
+  // An unknown slug still matches blog/[slug], whose late notFound() can stream
+  // HTTP 200. Dispatch it to the existing response-only 404 before rendering.
+  // Foreign-language blog URLs above retain their Czech canonical redirect.
+  if (isUnknownBlogPost(barePath)) {
+    const url = req.nextUrl.clone()
+    url.pathname = `/${DEFAULT_LOCALE}/__missing-blog-post`
+    url.search = ''
+    return NextResponse.rewrite(url)
   }
   // Explicitně zvolený jazyk má přednost před výchozím jazykem země.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
@@ -150,5 +174,5 @@ export default function middleware(req: NextRequest, ev: NextFetchEvent) {
 
 export const config = {
   // _vercel = Vercel Web Analytics (/_vercel/insights/view), nemá co dělat v Clerku.
-  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)', '/clients/:path*', '/:locale(cs|en|de|fr|es|it|pl|nl|pt|sk)/clients/:path*'],
+  matcher: ['/((?!.+\\.[\\w]+$|_next|_vercel).*)', '/', '/(api|trpc)(.*)', '/clients/:path*', '/:locale(cs|en|de|fr|es|it|pl|nl|pt|sk)/clients/:path*', '/blog/:slug', '/:locale(cs|en|de|fr|es|it|pl|nl|pt|sk)/blog/:slug'],
 }

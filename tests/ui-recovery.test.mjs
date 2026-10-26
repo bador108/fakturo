@@ -254,7 +254,7 @@ test('Failed account-country save leaves cookie and navigation unchanged', async
 test('Explicit Czech language is not redirected to the business country default', () => {
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const localize = handler('src/middleware.ts', 'localize', {
-    ...countries, localeOf, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
+    ...countries, localeOf, isUnknownBlogPost: () => false, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
     NextResponse: { redirect: url => ({ redirected: url.pathname }) },
     intl: () => ({ localized: true, cookies: { set: () => {} } }),
     preserveEncodedClientPath: () => {},
@@ -272,7 +272,7 @@ test('Client names containing percent survive the installed locale middleware wi
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const preserveEncodedClientPath = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
   const intl = createIntlMiddleware({ locales: countries.LOCALES, defaultLocale: 'cs', localePrefix: 'as-needed', localeDetection: false, localeCookie: false, alternateLinks: false })
-  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
+  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
   for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', '100% ? # & + partner']) {
     const segment = encodeURIComponent(name)
     for (const prefix of ['', '/en', '/de', '/cs']) {

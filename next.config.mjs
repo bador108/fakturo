@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { blogRouteSlugs } from './scripts/blog-route-manifest.mjs'
 
 // Totéž, co dělá plugin next-intl pro webpack (alias na src/i18n/request.ts). Plugin sám nepoužíváme:
 // natahuje @swc/core kvůli extrakci zpráv, kterou nepotřebujeme, a zbytečně prodlužuje build.
@@ -13,6 +14,10 @@ const withNextIntl = config => ({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  webpack(config, { webpack }) {
+    config.plugins.push(new webpack.DefinePlugin({ __FAKTURO_BLOG_SLUGS__: JSON.stringify(blogRouteSlugs) }))
+    return config
+  },
   images: {
     // Screenshoty se mění zřídka; výchozí TTL 60 s by je zbytečně znovu optimalizovalo.
     minimumCacheTTL: 60 * 60 * 24,
