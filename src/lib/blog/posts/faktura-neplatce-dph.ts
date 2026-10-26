@@ -6,16 +6,29 @@ export const fakturaNeplatceDph: Post = {
   title: 'Faktura neplátce DPH: vzor a vystavení online',
   seoTitle: 'Faktura neplátce DPH: vzor PDF a online zdarma – Fakturo',
   description:
-    'Jak vypadá faktura, když nejsi plátce DPH. Vzor ke stažení v PDF, co na ni napsat, co na ní být nesmí a jak ji vystavit online zdarma.',
+    'Faktura neplátce DPH v Česku: vzor PDF, šablona Word a Excel, kontrola údajů a vystavení online zdarma bez registrace.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-19',
-  related: ['nalezitosti-faktury', 'kdy-se-stat-platcem-dph', 'zalohova-faktura-nebo-danovy-doklad'],
+  updated: '2026-10-25',
+  related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
       t: 'p',
-      text: 'Faktura neplátce DPH neobsahuje vyčíslenou daň. Potřebuješ vlastní doklad? Otevři [generátor faktury pro neplátce zdarma](/generator?neplatce=1), doplň údaje a stáhni PDF bez registrace. Níže najdeš vzor a vysvětlení, co na fakturu patří.',
+      text: 'Tento postup je pro běžnou tuzemskou fakturu českého neplátce DPH. Faktura neobsahuje vyčíslenou daň. Vlastní doklad vytvoříš v [generátoru pro neplátce zdarma](/generator?neplatce=1), nebo si níže stáhni vzor a vyplň šablonu.',
+    },
+    {
+      t: 'downloads',
+      title: 'Vzor faktury neplátce DPH ke stažení',
+      items: [
+        { href: '/blog/vzory/vzor-faktura-neplatce-dph.pdf', label: 'Vyplněný vzor faktury neplátce DPH v PDF', format: 'PDF' },
+        { href: '/blog/vzory/vzor-faktury-neplatce-dph.xlsx', label: 'Šablona neplátce DPH v Excelu se součtem položek', format: 'Excel' },
+        { href: '/blog/vzory/vzor-faktury-neplatce-dph.docx', label: 'Upravitelná šablona neplátce DPH ve Wordu', format: 'Word' },
+      ],
+    },
+    {
+      t: 'p',
+      text: 'Pokud řešíš zahraničního zákazníka, reverse charge nebo osvobozené plnění, zvol postup podle přehledu [faktur bez DPH](/blog/faktura-bez-dph). Další typy dokladů a formáty souborů najdeš mezi [vzory faktur ke stažení](/blog/vzor-faktury).',
     },
     {
       t: 'figure',
@@ -56,8 +69,17 @@ export const fakturaNeplatceDph: Post = {
     },
     { t: 'h2', text: 'Jak ji vystavit online zdarma' },
     {
+      t: 'ol',
+      items: [
+        'Otevři [generátor faktury pro neplátce DPH](/generator?neplatce=1). Registrace není potřeba.',
+        'Vyplň dodavatele a odběratele. Údaje firmy můžeš vyhledat v ARES podle IČO a potom je zkontrolovat.',
+        'Doplň číslo faktury podle své řady, data, položky a ceny. Ověř, že číslo už nepoužívá jiná tvoje faktura.',
+        'Zkontroluj součet, účet a variabilní symbol. Stáhni PDF, otevři ho a projdi údaje před odesláním odběrateli.',
+      ],
+    },
+    {
       t: 'p',
-      text: 'Nemusíš nic instalovat ani se registrovat. Otevři [generátor faktury pro neplátce DPH](/generator?neplatce=1), doplň IČO a spusť vyhledání v ARES, přidej položky a stáhni PDF. S vyplněným IBANem bude mít faktura i QR kód pro platbu.',
+      text: 'S vyplněným IBANem bude mít faktura i QR kód pro platbu. Pokud potřebuješ spíš upravovat soubor v počítači, stáhni Word nebo Excel nahoře v článku; rozdíly mezi formáty vysvětluje [průvodce vzory faktur](/blog/vzor-faktury).',
     },
     { t: 'h2', text: 'Kdy se z neplátce stane plátce' },
     {

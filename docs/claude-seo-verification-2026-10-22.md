@@ -31,6 +31,8 @@ U kontroly všech 122 URL zůstal původní výstup v historii nástroje. Lokál
 
 ## Co doplnit do plánu
 
+Aktualizace 25. 10.: implementaci odpovědi 404 před streamováním layoutu a navazující obsahové změny popisuje `docs/seo-improvements-2026-10-25.md`. Níže zůstává původní nález a plán z 22. října; tehdejší catch-all stránku později nahradil route handler.
+
 ### 1. Sjednotit skutečné 404 odpovědi
 
 **Pozorování:** nový jednorázový neexistující název a několik neexistujících adres pod `/.well-known/` vrátily HTML s HTTP 200. Naopak alternativní názvy sitemap a `/index.md` vracejí 404. Chování tedy není stejné pro všechny cesty.
