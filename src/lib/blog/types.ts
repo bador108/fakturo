@@ -18,6 +18,8 @@ export interface ArticleSource {
   title: string
   url: string
   detail: string
+  // Datum porovnání konkrétních tvrzení se zdrojem, nikoli odborný posudek.
+  checked?: string
 }
 
 export interface Post {

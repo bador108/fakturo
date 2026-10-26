@@ -258,10 +258,10 @@
     "foreverFree": "Navždy zadarmo",
     "perYear": "CZK {amount}/rok",
     "youSave": "Ušetríte CZK {amount}",
-    "startFree": "Začnite zadarmo",
+    "startFree": "Vytvoriť účet zadarmo",
     "loading": "Načítava sa…",
     "choose": "Vyberte si {plan}",
-    "badgeStart": "NAJOBĽÚBENEJŠIE",
+    "badgeStart": "PRE PRAVIDELNÚ FAKTURÁCIU",
     "badgePro": "VŠETKO V JEDNOM",
     "footnote": "Máte zľavový kód? Zadajte ho pri platbe za mesačné predplatné. Obnovenie predplatného môžete vypnúť jedným prepínačom v nastaveniach – váš tarif bude platiť až do konca zaplateného obdobia.",
     "currencyNote": "Predplatné sa účtuje v českých korunách (CZK); vaša banka ho prepočíta na vašu menu.",
@@ -298,32 +298,38 @@
       "logo": "Logo na faktúrach",
       "templates": "Šablóny položiek a viacero profilov odosielateľov",
       "accounting": "Exporty do účtovných programov a odkaz pre účtovníka"
-    }
+    },
+    "compareAll": "Porovnať všetky funkcie",
+    "comparisonFeature": "Funkcia",
+    "comparisonClients": "Počet klientov",
+    "included": "Zahrnuté",
+    "notIncluded": "Nie je súčasťou",
+    "dashboard": "Prejsť na hlavnú obrazovku"
   },
   "home": {
-    "metaTitle": "Fakturo – faktúra za 30 sekúnd | fakturácia pre freelancerov",
-    "metaDescription": "Vytvorte faktúru za 30 sekúnd, nie za 30 minút. Aplikácia Fakturo sleduje termíny splatnosti a za vás posiela upomienky na platbu. Neobmedzený počet faktúr zadarmo.",
-    "ogTitle": "Fakturo – faktúra za 30 sekúnd",
-    "heroTitleA": "Faktúra za ",
-    "heroTitleAccent": "30 sekúnd",
-    "heroTitleB": "Nie za 30 minút",
-    "heroText": "Vytvorte faktúru za pol minúty. Aplikácia „Fakturo“ sama sleduje termíny splatnosti a upomína za oneskorené platby. Pre freelancerov a živnostníkov, ktorí sa nechcú strácať v účtovnom softvéri.",
-    "heroCta": "Vyskúšajte ju teraz zadarmo",
+    "metaTitle": "Faktúry online zadarmo pre živnostníkov | Fakturo",
+    "metaDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+    "ogTitle": "Faktúry online zadarmo pre živnostníkov | Fakturo",
+    "heroTitleA": "Faktúry a platby",
+    "heroTitleAccent": "na jednom mieste",
+    "heroTitleB": "",
+    "heroText": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+    "heroCta": "Vystaviť faktúru bez registrácie",
     "toDashboard": "Prejsť na hlavnú obrazovku",
-    "heroSecondary": "Pozrite si, ako to funguje",
+    "heroSecondary": "Vytvoriť účet zadarmo",
     "heroBadges": [
       "Neobmedzený počet faktúr zadarmo",
       "Zrušiť kedykoľvek",
       "Údaje si kedykoľvek stiahnete"
     ],
     "howKicker": "Ako to funguje",
-    "howTitle": "Faktúra za 30 sekúnd",
+    "howTitle": "Ako vystaviť faktúru online",
     "howText": "Od hlavnej obrazovky až po platbu. Pozrite sa, ako to celé funguje.",
     "learnMore": "Zistiť viac",
     "highlights": [
       {
-        "title": "Z hodín na minúty",
-        "text": "Vytvorte a odošlite faktúru za 30 sekúnd. Čo vám kedysi zabralo celý večer s tabuľkovým procesorom, teraz stihnete medzi dvoma schôdzkami."
+        "title": "Od údajov k hotovej faktúre",
+        "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
       },
       {
         "title": "Platby sa zosúlaďujú automaticky",
@@ -338,7 +344,7 @@
     "featuresTitle": "Menej klikania, viac času na vašu prácu",
     "featuresText": "Všetko, čo freelancer potrebuje na profesionálne fakturovanie. Nič, čo nepotrebuje.",
     "rowSpeedTag": "Rýchlosť",
-    "rowSpeedTitle": "Vytvorte faktúru za 30 sekúnd",
+    "rowSpeedTitle": "Od údajov k hotovej faktúre",
     "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
     "rowBankTag": "Banka",
     "rowBankTitle": "Platby sa automaticky zosúlaďujú",
@@ -369,7 +375,7 @@
       },
       {
         "title": "Bezpečnosť",
-        "text": "Šifrovanie pri prenose aj v úložisku, GDPR a prihlasovacie kódy zasielané e-mailom."
+        "text": "Prihláste sa cez Google alebo e-mailom a heslom. Prenos aj uloženie údajov sú šifrované."
       }
     ],
     "faqKicker": "Často kladené otázky",
@@ -381,7 +387,7 @@
       },
       {
         "q": "Fakturo je novinka – prečo by som jej mal dôverovať?",
-        "a": "Vytvárame ju od základov podľa súčasných štandardov, bez starého kódu, ktorý so sebou ťahá roky kompromisov. Nemusíte nám veriť na slovo: začnite s bezplatným tarifom a svoje údaje si kedykoľvek môžete exportovať vo formáte PDF alebo CSV. Ak vám to nevyhovuje, nič vám nebráni v tom, aby ste odišli."
+        "a": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu. support@fakturo.online"
       },
       {
         "q": "Je to v súlade s daňovými predpismi mojej krajiny?",
@@ -409,7 +415,7 @@
       },
       {
         "q": "Sú moje údaje v bezpečí?",
-        "a": "Šifrovanie pri prenose aj v úložisku, súlad s nariadením GDPR a prihlasovacie kódy zasielané e-mailom. Údaje sa ukladajú v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov."
+        "a": "Prihláste sa cez Google alebo e-mailom a heslom. Prenos aj uloženie údajov sú šifrované. Databáza beží v Supabase v Londýne (Spojené kráľovstvo), mimo EÚ. Ide o umiestnenie databázy, nie všetkých dodávateľov služby. Prenos je šifrovaný a údaje účtov oddelené."
       },
       {
         "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
@@ -442,20 +448,22 @@
     ],
     "accountantTitle": "Máte účtovníka?",
     "accountantText": "Pošlite účtovníkovi odkaz a podklady si stiahne sám — UBL, Xero, QuickBooks, CSV aj PDF. Bez prepisovania.",
-    "trustA": "Žiadne záväzky. Vyskúšajte si ju zadarmo a presvedčte sa sami, či vám vyhovuje – nemusíte veriť len slovám iných.",
-    "trustB": "A ak nie: vaše údaje sú vaše. Kedykoľvek ich môžete jedným kliknutím exportovať do formátov PDF a CSV. Nič vás neobmedzuje.",
-    "trustEu": "Údaje v Európe",
+    "trustA": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+    "trustB": "Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu.",
+    "trustEu": "Databáza v Londýne (UK)",
     "trustEncrypted": "Šifrované počas prenosu aj v úložisku",
-    "trustGdpr": "GDPR",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Prechádzate z inej aplikácie? Nahrajte export v formáte CSV a vaši klienti a faktúry <strong>sa prenesú automaticky</strong>. Ak niečo nefunguje, prenesieme to za vás bezplatne.",
     "pricingKicker": "Ceny",
     "pricingTitle": "Ceny bez háčikov",
     "pricingText": "Začnite zadarmo, platíte až vtedy, keď sa aplikácia skutočne oplatí.",
-    "ctaTitle": "Odošlite svoju prvú faktúru za 30 sekúnd",
+    "ctaTitle": "Pripravte si ďalšiu faktúru online",
     "ctaText": "Neobmedzený počet faktúr zadarmo. Bez záväzkov. Bez prekvapení.",
-    "ctaButton": "Vytvorte faktúru zadarmo",
-    "ldDescription": "Online fakturácia pre freelancerov a malé podniky v Európe a USA. Vystavenie faktúry za 30 sekúnd, platby prostredníctvom QR kódov, priraďovanie platieb z výpisov z bankových účtov, automatické upomienky, výdavky a opakované faktúry.",
-    "ldSubCategory": "Fakturácia"
+    "ctaButton": "Vytvoriť účet zadarmo",
+    "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+    "ldSubCategory": "Fakturácia",
+    "trustDetails": "Prevádzkovateľ a údaje",
+    "trustContact": "Kontakt a podpora"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Vytváranie faktúr",
-        "desc": "Faktúra za 30 sekúnd – bez zbytočného klikania.",
+        "desc": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova.",
         "items": [
           "Automatické dopĺňanie klientov a položiek z vášho adresára",
           "Šablóny pre faktúry, ktoré posielate opakovane",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Rýchlosť nadovšetko",
-        "text": "Každá sekunda strávená v aplikácii je sekundou, ktorú nemôžete venovať svojej skutočnej práci. Preto sa snažíme, aby vystavenie faktúry trvalo len 30 sekúnd."
+        "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
       },
       {
         "title": "Menej je viac",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Kde sú údaje",
-        "text": "Databáza beží u Supabase v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov. Prenos je šifrovaný a údaje každého používateľa sú oddelené."
+        "text": "Databáza beží v Supabase v Londýne (Spojené kráľovstvo), mimo EÚ. Ide o umiestnenie databázy, nie všetkých dodávateľov služby. Prenos je šifrovaný a údaje účtov oddelené."
       },
       {
         "title": "Svoje údaje si odnesiete",

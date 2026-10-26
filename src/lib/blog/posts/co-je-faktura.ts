@@ -89,7 +89,7 @@ export const coJeFaktura: Post = {
     {
       t: 'tip',
       title: 'Faktury online ve Fakturu',
-      text: 'Fakturo vystaví fakturu za 30 vteřin, doplní firmu podle IČO z ARESu, přidá QR platbu a pohlídá splatnost. Ve verzi zdarma vystavíš neomezeně faktur pro až 5 klientů. [Začni zdarma](/sign-up).',
+      text: 'Ve Fakturu vystavíš PDF s QR platbou, doplníš firmu podle IČO z ARESu a sleduješ splatnost. Ve verzi zdarma vystavíš neomezeně faktur pro až 5 klientů. [Začni zdarma](/sign-up).',
     },
   ],
 }

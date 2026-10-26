@@ -88,7 +88,7 @@ export const fakturacniProgram: Post = {
     {
       t: 'tip',
       title: 'Vyzkoušej Fakturo',
-      text: 'Faktura za 30 vteřin, QR platby, párování plateb z výpisu a doplnění z ARESu jsou i v plánu zdarma. Start za 99 Kč měsíčně přidá cizí měny, nabídky, výdaje a exporty pro účetní. [Porovnej plány](/cenik) nebo [začni zdarma](/sign-up).',
+      text: 'QR platby, párování plateb z nahraného výpisu a doplnění z ARESu jsou i v plánu zdarma až pro 5 klientů. Start přidá neomezené klienty, cizí měny, nabídky, výdaje a exporty pro účetní. Aktuální cenu podle délky platby najdeš v [ceníku](/cenik). Nebo [začni zdarma](/sign-up).',
     },
   ],
 }

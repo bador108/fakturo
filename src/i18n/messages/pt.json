@@ -258,10 +258,10 @@
     "foreverFree": "Gratuito para sempre",
     "perYear": "CZK {amount}/ano",
     "youSave": "podes guardar em CZK {amount}",
-    "startFree": "Começa de graça",
+    "startFree": "Criar conta gratuita",
     "loading": "A carregar…",
     "choose": "Escolhe o {plan}",
-    "badgeStart": "MAIS POPULARES",
+    "badgeStart": "PARA FATURAÇÃO REGULAR",
     "badgePro": "TUDO NUM SÓ LUGAR",
     "footnote": "Tens um código de desconto? Introduz-o no momento do pagamento para uma subscrição mensal. Desativa a renovação com um simples clique nas Definições — o teu plano mantém-se ativo até ao final do período pago.",
     "currencyNote": "As assinaturas são cobradas em coroas checas (CZK); o teu banco converte o valor para a tua moeda.",
@@ -298,32 +298,38 @@
       "logo": "Logótipo nas faturas",
       "templates": "Modelos de itens e vários perfis de remetente",
       "accounting": "Exportações para software de contabilidade e link para o contabilista"
-    }
+    },
+    "compareAll": "Comparar todas as funcionalidades",
+    "comparisonFeature": "Funcionalidade",
+    "comparisonClients": "Número de clientes",
+    "included": "Incluído",
+    "notIncluded": "Não incluído",
+    "dashboard": "Ir para o painel"
   },
   "home": {
-    "metaTitle": "Fakturo – uma fatura em 30 segundos | faturação para freelancers",
-    "metaDescription": "Cria uma fatura em 30 segundos, em vez de 30 minutos. O Fakturo controla as datas de vencimento e envia lembretes de pagamento por ti. Faturas ilimitadas grátis.",
-    "ogTitle": "Fakturo – uma fatura em 30 segundos",
-    "heroTitleA": "Uma fatura em ",
-    "heroTitleAccent": "30 segundos",
-    "heroTitleB": "Não em 30 minutos",
-    "heroText": "Cria uma fatura em meio minuto. O Fakturo controla as datas de vencimento e cobra os pagamentos em atraso sozinho. Para freelancers e trabalhadores independentes que preferem não passar a vida num software de contabilidade.",
-    "heroCta": "Experimenta já, de graça",
+    "metaTitle": "Faturação online gratuita para freelancers | Fakturo",
+    "metaDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+    "ogTitle": "Faturação online gratuita para freelancers | Fakturo",
+    "heroTitleA": "Faturas e pagamentos",
+    "heroTitleAccent": "num só lugar",
+    "heroTitleB": "",
+    "heroText": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+    "heroCta": "Criar fatura sem registo",
     "toDashboard": "Ir para o painel",
-    "heroSecondary": "Vê como funciona",
+    "heroSecondary": "Criar conta gratuita",
     "heroBadges": [
       "Faturas ilimitadas grátis",
       "Podes cancelar a qualquer momento",
       "Exporta os teus dados quando quiseres"
     ],
     "howKicker": "Como funciona",
-    "howTitle": "Uma fatura em 30 segundos",
+    "howTitle": "Como criar uma fatura online",
     "howText": "Do painel de controlo ao pagamento. Vê como tudo funciona.",
     "learnMore": "Saber mais",
     "highlights": [
       {
-        "title": "De horas a minutos",
-        "text": "Cria e envia uma fatura em 30 segundos. O que antes demorava uma noite inteira com uma folha de cálculo, agora dá para fazer entre duas reuniões."
+        "title": "Dos teus dados à fatura concluída",
+        "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
       },
       {
         "title": "Os pagamentos combinam-se automaticamente",
@@ -338,7 +344,7 @@
     "featuresTitle": "Menos cliques, mais tempo para o teu próprio trabalho",
     "featuresText": "Tudo o que um freelancer precisa para uma faturação profissional. Nada que não precise.",
     "rowSpeedTag": "Rapidez",
-    "rowSpeedTitle": "Cria uma fatura em 30 segundos",
+    "rowSpeedTitle": "Dos teus dados à fatura concluída",
     "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
     "rowBankTag": "Banco",
     "rowBankTitle": "Os pagamentos são associados automaticamente",
@@ -369,7 +375,7 @@
       },
       {
         "title": "Segurança",
-        "text": "Encriptação em trânsito e em repouso, RGPD e códigos de acesso por e-mail."
+        "text": "Inicia sessão com Google ou com e-mail e palavra-passe. Os dados são encriptados durante a transmissão e o armazenamento."
       }
     ],
     "faqKicker": "Perguntas frequentes",
@@ -381,7 +387,7 @@
       },
       {
         "q": "O Fakturo é novo — por que é que devia confiar nele?",
-        "a": "Estamos a desenvolvê-lo do zero, de acordo com as regras atuais, sem código antigo que arraste anos de compromissos. Não precisas acreditar apenas na nossa palavra: começa com o plano gratuito e leva os teus dados contigo em PDF ou CSV quando quiseres. Se não te agradar, nada te impede de sair."
+        "a": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa. Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração. support@fakturo.online"
       },
       {
         "q": "Segue as regras fiscais do meu país?",
@@ -409,7 +415,7 @@
       },
       {
         "q": "Os meus dados estão seguros?",
-        "a": "Encriptação em trânsito e em repouso, RGPD e códigos de acesso por e-mail. Os dados são armazenados em Londres (Reino Unido), que a UE reconhece como tendo proteção adequada."
+        "a": "Inicia sessão com Google ou com e-mail e palavra-passe. Os dados são encriptados durante a transmissão e o armazenamento. A base de dados está na Supabase em Londres (Reino Unido), fora da UE. Esta é a localização da base de dados, não de todos os fornecedores. A transmissão é encriptada e os dados das contas são separados."
       },
       {
         "q": "O que acontece aos meus dados se eu deixar de usar a aplicação?",
@@ -442,20 +448,22 @@
     ],
     "accountantTitle": "Tens um contabilista?",
     "accountantText": "Envia um link ao teu contabilista e ele descarrega tudo sozinho — UBL, Xero, QuickBooks, CSV e PDF. Sem voltar a digitar nada.",
-    "trustA": "Sem compromisso. Experimenta de graça e vê por ti próprio se te convém — não precisas de acreditar na palavra de ninguém.",
-    "trustB": "E se não for o caso: os teus dados são teus. Exporta para PDF e CSV a qualquer momento, com um clique. Nada te impede.",
-    "trustEu": "Dados na Europa",
+    "trustA": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa.",
+    "trustB": "Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração.",
+    "trustEu": "Base de dados em Londres (UK)",
     "trustEncrypted": "Encriptado em trânsito e em repouso",
-    "trustGdpr": "RGPD",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Estás a mudar de outra aplicação? Carrega um ficheiro CSV exportado e os teus clientes e faturas <strong>são transferidos automaticamente</strong>. Se algo não funcionar, nós tratamos disso por ti, sem custos.",
     "pricingKicker": "Preços",
     "pricingTitle": "Preços sem surpresas",
     "pricingText": "Começa de graça e só pagas quando a aplicação realmente se justificar.",
-    "ctaTitle": "Envia a tua primeira fatura em 30 segundos",
+    "ctaTitle": "Prepara a tua próxima fatura online",
     "ctaText": "Faturas ilimitadas grátis. Sem compromisso. Sem surpresas.",
-    "ctaButton": "Cria uma fatura grátis",
-    "ldDescription": "Faturação online para freelancers e pequenas empresas na Europa e nos EUA. Uma fatura em 30 segundos, pagamentos por QR, correspondência de pagamentos a partir de extratos bancários, lembretes automáticos, despesas e faturas recorrentes.",
-    "ldSubCategory": "Faturação"
+    "ctaButton": "Criar conta gratuita",
+    "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+    "ldSubCategory": "Faturação",
+    "trustDetails": "Responsável e dados",
+    "trustContact": "Contacto e apoio"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Criar faturas",
-        "desc": "Uma fatura em 30 segundos — sem cliques desnecessários.",
+        "desc": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho.",
         "items": [
           "Preenchimento automático de clientes e artigos a partir do teu diretório",
           "Modelos para faturas que envias repetidamente",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Rapidez acima de tudo",
-        "text": "Cada segundo extra que passas na aplicação é um segundo a menos para o teu trabalho de verdade. É por isso que o nosso objetivo é emitir uma fatura em 30 segundos."
+        "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
       },
       {
         "title": "Menos é mais",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Onde estão os dados",
-        "text": "A base de dados corre na Supabase em Londres (Reino Unido), que a UE reconhece como tendo proteção adequada. A transmissão é encriptada e os dados de cada utilizador estão separados."
+        "text": "A base de dados está na Supabase em Londres (Reino Unido), fora da UE. Esta é a localização da base de dados, não de todos os fornecedores. A transmissão é encriptada e os dados das contas são separados."
       },
       {
         "title": "Os teus dados vão contigo",

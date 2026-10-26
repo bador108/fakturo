@@ -177,29 +177,29 @@
     }
   },
   "home": {
-    "metaTitle": "Fakturo – Rechnung in 30 Sekunden | Rechnungs-App für Freelancer",
-    "metaDescription": "Erstelle eine Rechnung in 30 Sekunden, nicht in 30 Minuten. Fakturo überwacht Fälligkeiten und verschickt Zahlungserinnerungen für dich. Unbegrenzt Rechnungen kostenlos.",
-    "ogTitle": "Fakturo – Rechnung in 30 Sekunden",
-    "heroTitleA": "Eine Rechnung in ",
-    "heroTitleAccent": "30 Sekunden",
-    "heroTitleB": "Nicht in 30 Minuten",
-    "heroText": "Erstelle eine Rechnung in einer halben Minute. Fakturo behält Fälligkeiten im Blick und erinnert säumige Zahler von selbst. Für Freelancer und Selbstständige, die ihre Zeit nicht in Buchhaltungssoftware verbringen wollen.",
-    "heroCta": "Jetzt kostenlos ausprobieren",
+    "metaTitle": "Kostenlose Online-Rechnungen für Selbstständige | Fakturo",
+    "metaDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+    "ogTitle": "Kostenlose Online-Rechnungen für Selbstständige | Fakturo",
+    "heroTitleA": "Rechnungen und Zahlungen",
+    "heroTitleAccent": "an einem Ort",
+    "heroTitleB": "",
+    "heroText": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+    "heroCta": "Rechnung ohne Registrierung erstellen",
     "toDashboard": "Zum Dashboard",
-    "heroSecondary": "So funktioniert es",
+    "heroSecondary": "Kostenloses Konto erstellen",
     "heroBadges": [
       "Unbegrenzt Rechnungen kostenlos",
       "Jederzeit kündbar",
       "Daten jederzeit exportieren"
     ],
     "howKicker": "So funktioniert es",
-    "howTitle": "Eine Rechnung in 30 Sekunden",
+    "howTitle": "So erstellst du eine Online-Rechnung",
     "howText": "Vom Dashboard bis zur Zahlung. Sieh dir an, wie alles zusammenspielt.",
     "learnMore": "Mehr erfahren",
     "highlights": [
       {
-        "title": "Von Stunden auf Minuten",
-        "text": "Erstelle und versende eine Rechnung in 30 Sekunden. Wofür du früher einen Abend mit der Tabelle gebraucht hast, schaffst du jetzt zwischen zwei Terminen."
+        "title": "Von deinen Angaben zur fertigen Rechnung",
+        "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
       },
       {
         "title": "Zahlungen ordnen sich selbst zu",
@@ -214,7 +214,7 @@
     "featuresTitle": "Weniger klicken, mehr eigene Arbeit",
     "featuresText": "Alles, was Freelancer für professionelle Rechnungen brauchen. Nichts, was sie nicht brauchen.",
     "rowSpeedTag": "Tempo",
-    "rowSpeedTitle": "Rechnung in 30 Sekunden erstellen",
+    "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
     "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
     "rowBankTag": "Bank",
     "rowBankTitle": "Zahlungen werden automatisch zugeordnet",
@@ -245,7 +245,7 @@
       },
       {
         "title": "Sicherheit",
-        "text": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail."
+        "text": "Melde dich mit Google oder mit E-Mail und Passwort an. Daten werden bei der Übertragung und Speicherung verschlüsselt."
       }
     ],
     "faqKicker": "FAQ",
@@ -257,7 +257,7 @@
       },
       {
         "q": "Fakturo ist neu – warum sollte ich ihm vertrauen?",
-        "a": "Wir bauen die App von Grund auf für die heutigen Vorschriften – ohne alten Code, der Jahre voller Kompromisse mit sich herumträgt. Du musst uns nicht blind glauben: Starte mit dem kostenlosen Tarif und nimm deine Daten jederzeit als PDF oder CSV mit. Wenn es nicht zu dir passt, hält dich nichts."
+        "a": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben. Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft. support@fakturo.online"
       },
       {
         "q": "Hält sich Fakturo an die Steuerregeln meines Landes?",
@@ -285,7 +285,7 @@
       },
       {
         "q": "Sind meine Daten sicher?",
-        "a": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail. Die Daten liegen in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt."
+        "a": "Melde dich mit Google oder mit E-Mail und Passwort an. Daten werden bei der Übertragung und Speicherung verschlüsselt. Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), außerhalb der EU. Dies ist der Datenbankstandort, nicht der Standort aller Dienstleister. Übertragung und Kontodaten sind geschützt beziehungsweise getrennt."
       },
       {
         "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
@@ -318,20 +318,22 @@
     ],
     "accountantTitle": "Hast du eine Steuerberatung?",
     "accountantText": "Schick deiner Buchhaltung einen Link, und sie lädt alles selbst herunter – UBL, Xero, QuickBooks, CSV und PDF. Ohne Abtippen.",
-    "trustA": "Keine Verpflichtung. Probiere es kostenlos aus und überzeug dich selbst, ob es zu dir passt – du musst niemandem aufs Wort glauben.",
-    "trustB": "Und wenn nicht: Deine Daten gehören dir. Export als PDF und CSV jederzeit, mit einem Klick. Nichts hält dich fest.",
-    "trustEu": "Daten in Europa",
+    "trustA": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben.",
+    "trustB": "Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft.",
+    "trustEu": "Datenbank in London (UK)",
     "trustEncrypted": "Verschlüsselt bei Übertragung und Speicherung",
-    "trustGdpr": "DSGVO",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Du wechselst von einer anderen App? Lade einen CSV-Export hoch, und deine Kunden und Rechnungen <strong>werden von selbst übernommen</strong>. Wenn etwas nicht klappt, übernehmen wir sie kostenlos für dich.",
     "pricingKicker": "Preise",
     "pricingTitle": "Preise ohne Haken",
     "pricingText": "Starte kostenlos und zahle erst, wenn dir die App wirklich etwas bringt.",
-    "ctaTitle": "Verschicke deine erste Rechnung in 30 Sekunden",
+    "ctaTitle": "Bereite deine nächste Rechnung online vor",
     "ctaText": "Unbegrenzt Rechnungen kostenlos. Keine Verpflichtung. Keine Überraschungen.",
-    "ctaButton": "Rechnung kostenlos erstellen",
-    "ldDescription": "Online-Rechnungen für Freelancer und kleine Unternehmen in Europa und den USA. Rechnung in 30 Sekunden, QR-Zahlungen, Zahlungsabgleich per Kontoauszug, automatische Zahlungserinnerungen, Ausgaben und wiederkehrende Rechnungen.",
-    "ldSubCategory": "Rechnungsstellung"
+    "ctaButton": "Kostenloses Konto erstellen",
+    "ldDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+    "ldSubCategory": "Rechnungsstellung",
+    "trustDetails": "Betreiber und Daten",
+    "trustContact": "Kontakt und Support"
   },
   "compare": {
     "kicker": "Vergleich",
@@ -415,10 +417,10 @@
     "foreverFree": "Für immer kostenlos",
     "perYear": "{amount} CZK/Jahr",
     "youSave": "du sparst {amount} CZK",
-    "startFree": "Kostenlos starten",
+    "startFree": "Kostenloses Konto erstellen",
     "loading": "Wird geladen…",
     "choose": "{plan} wählen",
-    "badgeStart": "AM BELIEBTESTEN",
+    "badgeStart": "FÜR REGELMÄSSIGE RECHNUNGEN",
     "badgePro": "ALLES IN EINEM",
     "footnote": "Du hast einen Rabattcode? Gib ihn beim Bezahlen für das Monatsabo ein. Die Verlängerung schaltest du mit einem Schalter in den Einstellungen ab – dein Tarif läuft bis zum Ende des bezahlten Zeitraums weiter.",
     "currencyNote": "Abonnements werden in tschechischen Kronen (CZK) abgerechnet; deine Bank rechnet den Betrag in deine Währung um.",
@@ -455,7 +457,13 @@
       "logo": "Logo auf Rechnungen",
       "templates": "Positionsvorlagen und mehrere Absenderprofile",
       "accounting": "Exporte für Buchhaltungsprogramme und ein Link für deine Buchhaltung"
-    }
+    },
+    "compareAll": "Alle Funktionen vergleichen",
+    "comparisonFeature": "Funktion",
+    "comparisonClients": "Anzahl der Kunden",
+    "included": "Enthalten",
+    "notIncluded": "Nicht enthalten",
+    "dashboard": "Zum Dashboard"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Rechnungen erstellen",
-        "desc": "Eine Rechnung in 30 Sekunden – ohne unnötiges Klicken.",
+        "desc": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut.",
         "items": [
           "Autovervollständigung für Kunden und Positionen aus deinem Verzeichnis",
           "Vorlagen für Rechnungen, die du immer wieder verschickst",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Tempo vor allem",
-        "text": "Jede zusätzliche Sekunde in der App ist eine Sekunde weg von deiner eigentlichen Arbeit. Deshalb zielen wir auf eine Rechnung in 30 Sekunden."
+        "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
       },
       {
         "title": "Weniger ist mehr",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Wo die Daten liegen",
-        "text": "Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt. Die Übertragung ist verschlüsselt, die Daten jedes Nutzers sind getrennt."
+        "text": "Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), außerhalb der EU. Dies ist der Datenbankstandort, nicht der Standort aller Dienstleister. Übertragung und Kontodaten sind geschützt beziehungsweise getrennt."
       },
       {
         "title": "Deine Daten nimmst du mit",

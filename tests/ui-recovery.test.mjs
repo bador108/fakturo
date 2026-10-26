@@ -254,7 +254,7 @@ test('Failed account-country save leaves cookie and navigation unchanged', async
 test('Explicit Czech language is not redirected to the business country default', () => {
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const localize = handler('src/middleware.ts', 'localize', {
-    ...countries, localeOf, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
+    ...countries, localeOf, isUnknownBlogPost: () => false, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
     NextResponse: { redirect: url => ({ redirected: url.pathname }) },
     intl: () => ({ localized: true, cookies: { set: () => {} } }),
     preserveEncodedClientPath: () => {},
@@ -272,7 +272,7 @@ test('Client names containing percent survive the installed locale middleware wi
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const preserveEncodedClientPath = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
   const intl = createIntlMiddleware({ locales: countries.LOCALES, defaultLocale: 'cs', localePrefix: 'as-needed', localeDetection: false, localeCookie: false, alternateLinks: false })
-  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
+  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
   for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', '100% ? # & + partner']) {
     const segment = encodeURIComponent(name)
     for (const prefix of ['', '/en', '/de', '/cs']) {
@@ -351,10 +351,37 @@ test('A new account preserves the independently chosen business country and lang
   assert.equal((await regionForNewUser()).locale, 'cs')
 })
 
+test('Consent waits for country selection even when navigating from an open marketing banner', () => {
+  let open = false, country = null, consent = null
+  function visit(pathname) {
+    handler('src/components/consent/SiteAnalytics.tsx', 'offerWhenReady', {
+      GA_ID: 'G-EXAMPLE', pathname, COUNTRY_COOKIE: 'fakturo_country',
+      readConsent: () => consent, readCookie: () => country,
+      setOpen: value => { open = value },
+    })()
+  }
+  visit('/')
+  assert.equal(open, true)
+  visit('/generator')
+  assert.equal(open, false)
+  country = 'CZ'
+  visit('/generator')
+  assert.equal(open, true)
+  consent = 'denied'
+  visit('/generator')
+  assert.equal(open, false)
+  visit('/cenik')
+  assert.equal(open, false)
+  consent = 'granted'
+  visit('/')
+  assert.equal(open, false)
+})
+
 test('The root country chooser stays off saved-account and shared-document routes', () => {
   const skip = handler('src/components/i18n/CountryChooser.tsx', 'skipCountryChooser')
   for (const path of ['/dashboard', '/settings', '/invoices/new', '/clients/any', '/checkout', '/desktop/connect', '/f/token', '/ucetni/token']) assert.equal(skip(path), true, path)
-  for (const path of ['/', '/generator', '/sign-up', '/cenik', '/kontakt']) assert.equal(skip(path), false, path)
+  for (const path of ['/', '/sign-in', '/sign-up', '/cenik', '/kontakt', '/blog/jak-vystavit-fakturu', '/generator/unknown']) assert.equal(skip(path), true, path)
+  assert.equal(skip('/generator'), false)
 })
 
 test('Checkout intent survives custom authentication through a narrow normalized return allowlist', () => {

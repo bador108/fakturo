@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { CheckCircle2, X, Zap, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useFormat } from '@/components/i18n/AppCountry'
+import { trackCheckoutStarted, trackMarketingCta } from '@/lib/analytics/product-events'
+import { isLocale } from '@/lib/countries'
 
 // Ceny jsou v korunách — tak je účtuje Stripe; formát čísla podle země uživatele.
 const PLANS = [
@@ -23,6 +25,9 @@ export function UpgradeButton() {
   const [selected, setSelected] = useState<'start' | 'pro'>('start')
 
   function go() {
+    const eventLocale = isLocale(locale) ? locale : undefined
+    trackMarketingCta('checkout', 'upgrade', { locale: eventLocale, plan: selected, billing })
+    trackCheckoutStarted({ locale: eventLocale, plan: selected, billing })
     window.location.href = `${locale === 'cs' ? '' : `/${locale}`}/checkout?plan=${selected}&billing=${billing}`
   }
 

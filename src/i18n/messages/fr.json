@@ -177,29 +177,29 @@
     }
   },
   "home": {
-    "metaTitle": "Fakturo – une facture en 30 secondes | facturation pour freelances",
-    "metaDescription": "Créez une facture en 30 secondes, pas en 30 minutes. Fakturo suit les échéances et envoie les relances à votre place. Factures illimitées gratuites.",
-    "ogTitle": "Fakturo – une facture en 30 secondes",
-    "heroTitleA": "Une facture en ",
-    "heroTitleAccent": "30 secondes",
-    "heroTitleB": "Pas en 30 minutes",
-    "heroText": "Créez une facture en une demi-minute. Fakturo suit les échéances et relance les retards de paiement tout seul. Pour les freelances et indépendants qui préfèrent ne pas vivre dans un logiciel de comptabilité.",
-    "heroCta": "Essayer maintenant, gratuitement",
+    "metaTitle": "Facturation en ligne gratuite pour indépendants | Fakturo",
+    "metaDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+    "ogTitle": "Facturation en ligne gratuite pour indépendants | Fakturo",
+    "heroTitleA": "Factures et paiements",
+    "heroTitleAccent": "au même endroit",
+    "heroTitleB": "",
+    "heroText": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+    "heroCta": "Créer une facture sans inscription",
     "toDashboard": "Aller au tableau de bord",
-    "heroSecondary": "Voir comment ça marche",
+    "heroSecondary": "Créer un compte gratuit",
     "heroBadges": [
       "Factures illimitées gratuites",
       "Résiliable à tout moment",
       "Vos données exportables à tout moment"
     ],
     "howKicker": "Comment ça marche",
-    "howTitle": "Une facture en 30 secondes",
+    "howTitle": "Comment créer une facture en ligne",
     "howText": "Du tableau de bord au paiement. Découvrez comment tout fonctionne.",
     "learnMore": "En savoir plus",
     "highlights": [
       {
-        "title": "Des heures aux minutes",
-        "text": "Créez et envoyez une facture en 30 secondes. Ce qui prenait une soirée avec un tableur tient désormais entre deux rendez-vous."
+        "title": "De vos coordonnées à la facture terminée",
+        "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
       },
       {
         "title": "Les paiements se rapprochent tout seuls",
@@ -214,7 +214,7 @@
     "featuresTitle": "Moins de clics, plus de votre vrai travail",
     "featuresText": "Tout ce dont un freelance a besoin pour une facturation professionnelle. Rien de superflu.",
     "rowSpeedTag": "Rapidité",
-    "rowSpeedTitle": "Créez une facture en 30 secondes",
+    "rowSpeedTitle": "De vos coordonnées à la facture terminée",
     "rowSpeedText": "Modèles, saisie automatique des clients et des lignes, taux de TVA de votre pays. Fakturo retient votre façon de travailler et propose ce que vous utilisez vraiment.",
     "rowBankTag": "Banque",
     "rowBankTitle": "Les paiements se rapprochent automatiquement",
@@ -245,7 +245,7 @@
       },
       {
         "title": "Sécurité",
-        "text": "Chiffrement en transit et au repos, RGPD et codes de connexion par e-mail."
+        "text": "Connectez-vous avec Google ou avec votre e-mail et votre mot de passe. Les données sont chiffrées pendant le transfert et le stockage."
       }
     ],
     "faqKicker": "FAQ",
@@ -257,7 +257,7 @@
       },
       {
         "q": "Fakturo est récent : pourquoi lui faire confiance ?",
-        "a": "Nous le construisons de zéro pour les règles d’aujourd’hui, sans vieux code qui traîne des années de compromis. Inutile de nous croire sur parole : commencez avec la formule gratuite et repartez avec vos données en PDF ou CSV quand vous voulez. Si ça ne vous convient pas, rien ne vous retient."
+        "a": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque. Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration. support@fakturo.online"
       },
       {
         "q": "Respecte-t-il les règles fiscales de mon pays ?",
@@ -285,7 +285,7 @@
       },
       {
         "q": "Mes données sont-elles en sécurité ?",
-        "a": "Chiffrement en transit et au repos, RGPD et codes de connexion par e-mail. Les données sont hébergées à Londres (Royaume-Uni), pays reconnu par l’UE comme offrant une protection adéquate."
+        "a": "Connectez-vous avec Google ou avec votre e-mail et votre mot de passe. Les données sont chiffrées pendant le transfert et le stockage. La base de données est hébergée chez Supabase à Londres (Royaume-Uni), hors de l’UE. Cette localisation concerne la base de données, pas tous les prestataires. Les transferts sont chiffrés et les comptes séparés."
       },
       {
         "q": "Que deviennent mes données si je n’utilise plus l’application ?",
@@ -318,20 +318,22 @@
     ],
     "accountantTitle": "Vous avez un comptable ?",
     "accountantText": "Envoyez un lien à votre comptable : il télécharge tout lui-même — UBL, Xero, QuickBooks, CSV et PDF. Sans rien ressaisir.",
-    "trustA": "Aucun engagement. Essayez gratuitement et voyez par vous-même si ça vous convient : inutile de croire qui que ce soit sur parole.",
-    "trustB": "Et sinon : vos données sont à vous. Export en PDF et CSV à tout moment, en un clic. Rien ne vous retient.",
-    "trustEu": "Données en Europe",
+    "trustA": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque.",
+    "trustB": "Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration.",
+    "trustEu": "Base de données à Londres (UK)",
     "trustEncrypted": "Chiffrées en transit et au repos",
-    "trustGdpr": "RGPD",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Vous venez d’une autre application ? Importez un export CSV et vos clients et vos factures <strong>sont repris automatiquement</strong>. Si quelque chose ne passe pas, nous les transférons pour vous, gratuitement.",
     "pricingKicker": "Tarifs",
     "pricingTitle": "Des tarifs sans piège",
     "pricingText": "Commencez gratuitement et ne payez que lorsque l’application vous rapporte vraiment.",
-    "ctaTitle": "Envoyez votre première facture en 30 secondes",
+    "ctaTitle": "Préparez votre prochaine facture en ligne",
     "ctaText": "Factures illimitées gratuites. Sans engagement. Sans surprise.",
-    "ctaButton": "Créer une facture gratuitement",
-    "ldDescription": "Facturation en ligne pour freelances et petites entreprises en Europe et aux États-Unis. Une facture en 30 secondes, paiements par QR code, rapprochement des paiements depuis les relevés bancaires, relances automatiques, dépenses et factures récurrentes.",
-    "ldSubCategory": "Facturation"
+    "ctaButton": "Créer un compte gratuit",
+    "ldDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+    "ldSubCategory": "Facturation",
+    "trustDetails": "Exploitant et données",
+    "trustContact": "Contact et assistance"
   },
   "compare": {
     "kicker": "Comparatif",
@@ -415,10 +417,10 @@
     "foreverFree": "Gratuit pour toujours",
     "perYear": "{amount} CZK/an",
     "youSave": "vous économisez {amount} CZK",
-    "startFree": "Commencer gratuitement",
+    "startFree": "Créer un compte gratuit",
     "loading": "Chargement…",
     "choose": "Choisir {plan}",
-    "badgeStart": "LE PLUS POPULAIRE",
+    "badgeStart": "POUR FACTURER RÉGULIÈREMENT",
     "badgePro": "TOUT EN UN",
     "footnote": "Vous avez un code de réduction ? Saisissez-le au paiement pour un abonnement mensuel. Désactivez le renouvellement d’un simple interrupteur dans les paramètres : votre formule reste active jusqu’à la fin de la période payée.",
     "currencyNote": "Les abonnements sont facturés en couronnes tchèques (CZK) ; votre banque convertit le montant dans votre devise.",
@@ -455,7 +457,13 @@
       "logo": "Logo sur les factures",
       "templates": "Modèles de lignes et plusieurs profils d’émetteur",
       "accounting": "Exports vers les logiciels comptables et lien pour votre comptable"
-    }
+    },
+    "compareAll": "Comparer toutes les fonctionnalités",
+    "comparisonFeature": "Fonctionnalité",
+    "comparisonClients": "Nombre de clients",
+    "included": "Inclus",
+    "notIncluded": "Non inclus",
+    "dashboard": "Aller au tableau de bord"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Créer des factures",
-        "desc": "Une facture en 30 secondes, sans clics inutiles.",
+        "desc": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission.",
         "items": [
           "Saisie automatique des clients et des lignes depuis votre répertoire",
           "Des modèles pour les factures que vous renvoyez régulièrement",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "La rapidité avant tout",
-        "text": "Chaque seconde de plus passée dans l’application est une seconde de moins pour votre vrai travail. C’est pourquoi nous visons une facture en 30 secondes."
+        "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
       },
       {
         "title": "Moins, c’est plus",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Où sont les données",
-        "text": "La base de données tourne chez Supabase à Londres (Royaume-Uni), pays reconnu par l’UE comme offrant une protection adéquate. Les échanges sont chiffrés et les données de chaque utilisateur sont séparées."
+        "text": "La base de données est hébergée chez Supabase à Londres (Royaume-Uni), hors de l’UE. Cette localisation concerne la base de données, pas tous les prestataires. Les transferts sont chiffrés et les comptes séparés."
       },
       {
         "title": "Vos données vous suivent",

@@ -2,7 +2,8 @@ import { posts } from '@/lib/blog'
 import type { Block } from '@/lib/blog/types'
 import { PRICES, addedIn } from '@/lib/pricing'
 
-// Podklady pro AI vyhledávače (ChatGPT, Perplexity, Claude, Gemini) podle návrhu llmstxt.org:
+// Volitelný textový export podle komunitního návrhu llmstxt.org; nejde o příslib
+// indexace ani citací v AI vyhledávání.
 // krátký souhrn s odkazy (llms.txt) a plný text průvodců (llms-full.txt). Fakta berou z ceníku
 // a blogu, takže se nerozejdou s webem.
 
@@ -21,7 +22,7 @@ export function llmsSummary(): string {
   return [
     '# Fakturo',
     '',
-    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Fakturu vystavíš za 30 vteřin, klient ji zaplatí přes QR kód, Fakturo hlídá splatnost, posílá upomínky, páruje platby z výpisu banky a eviduje výdaje.',
+    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Vystavíš PDF s QR platbou, uložíš klienty a sleduješ úhrady. Rozsah funkcí závisí na plánu; automatické upomínky a pravidelné faktury jsou v Pro.',
     '',
     '## Klíčová fakta',
     '',
@@ -30,13 +31,13 @@ export function llmsSummary(): string {
     '- QR platba (formát SPAYD), PDF, odeslání e-mailem a veřejný odkaz na fakturu pro klienta',
     '- Doplnění odběratele z ARESu podle IČO, párování plateb z výpisu banky',
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
-    '- Funguje v prohlížeči na počítači i v mobilu, jde nainstalovat jako aplikace',
+    '- Funguje v prohlížeči na počítači i v mobilu; generátor PDF je dostupný také bez registrace',
     '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',
     '',
     '## Ceník',
     '',
     plan('free'),
-    `${plan('start')} (a vše z plánu Zdarma bez limitů)`,
+    `${plan('start')} (a vše z plánu Zdarma a neomezený počet klientů)`,
     `${plan('pro')} (a vše ze Startu)`,
     '',
     '## Hlavní stránky',
@@ -88,10 +89,19 @@ export function llmsFull(): string {
     `## ${p.title}`,
     '',
     `Zdroj: ${BASE}/blog/${p.slug} · publikováno ${p.published}${p.updated ? ` · aktualizováno ${p.updated}` : ''}`,
+    `Autor: [Fakturo](${BASE}/o-nas) · jazyk: cs · kategorie: ${p.category}`,
     '',
     p.description,
     '',
     ...p.blocks.map(blockToMarkdown).map(absolutize).flatMap(t => [t, '']),
+    ...(p.sources?.length ? [
+      '### Zdroje a předpisy k tématu',
+      '',
+      ...p.sources.map(source => `- [${source.title}](${new URL(source.url, BASE).href}): ${source.detail}${source.checked ? ` Porovnáno se zdrojem ${source.checked}.` : ''}`),
+      '',
+      'U předpisů vyber znění účinné pro konkrétní plnění. Porovnání se zdroji není odborný daňový ani právní posudek.',
+      '',
+    ] : []),
   ].join('\n'))
   return [llmsSummary(), '---', '', ...articles].join('\n')
 }

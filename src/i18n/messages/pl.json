@@ -258,10 +258,10 @@
     "foreverFree": "Na zawsze za darmo",
     "perYear": "CZK {amount}/rok",
     "youSave": "oszczędzasz CZK {amount}",
-    "startFree": "Zacznij za darmo",
+    "startFree": "Utwórz bezpłatne konto",
     "loading": "Ładowanie…",
     "choose": "Wybierz „{plan}”",
-    "badgeStart": "NAJPOPULARNIEJSZE",
+    "badgeStart": "DO REGULARNEGO FAKTUROWANIA",
     "badgePro": "WSZYSTKO W JEDNYM",
     "footnote": "Masz kod rabatowy? Wpisz go przy kasie, żeby wykupić miesięczną subskrypcję. Wyłącz automatyczne odnawianie jednym przełącznikiem w Ustawieniach – Twój plan będzie działał do końca opłaconego okresu.",
     "currencyNote": "Opłaty za subskrypcje są naliczane w koronach czeskich (CZK); twój bank przelicza je na twoją walutę.",
@@ -298,32 +298,38 @@
       "logo": "Logo na fakturach",
       "templates": "Szablony pozycji i wiele profili nadawców",
       "accounting": "Eksport do programów księgowych i link dla księgowej"
-    }
+    },
+    "compareAll": "Porównaj wszystkie funkcje",
+    "comparisonFeature": "Funkcja",
+    "comparisonClients": "Liczba klientów",
+    "included": "W pakiecie",
+    "notIncluded": "Poza pakietem",
+    "dashboard": "Przejdź do pulpitu nawigacyjnego"
   },
   "home": {
-    "metaTitle": "Fakturo – faktura w 30 sekund | fakturowanie dla freelancerów",
-    "metaDescription": "Sporządź fakturę w 30 sekund, a nie w 30 minut. Fakturo śledzi terminy płatności i wysyła za Ciebie przypomnienia o płatnościach. Nielimitowane faktury za darmo.",
-    "ogTitle": "Fakturo – faktura w 30 sekund",
-    "heroTitleA": "Faktura w ",
-    "heroTitleAccent": "30 sekund",
-    "heroTitleB": "Nie w 30 minut",
-    "heroText": "Sporządź fakturę w pół minuty. Fakturo sam śledzi terminy płatności i przypomina o zaległościach. Dla freelancerów i osób prowadzących własną działalność, które wolą nie spędzać życia w programach księgowych.",
-    "heroCta": "Wypróbuj teraz za darmo",
+    "metaTitle": "Darmowe faktury online dla freelancerów | Fakturo",
+    "metaDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+    "ogTitle": "Darmowe faktury online dla freelancerów | Fakturo",
+    "heroTitleA": "Faktury i płatności",
+    "heroTitleAccent": "w jednym miejscu",
+    "heroTitleB": "",
+    "heroText": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+    "heroCta": "Wystaw fakturę bez rejestracji",
     "toDashboard": "Przejdź do pulpitu nawigacyjnego",
-    "heroSecondary": "Zobacz, jak to działa",
+    "heroSecondary": "Utwórz bezpłatne konto",
     "heroBadges": [
       "Nielimitowane faktury za darmo",
       "Możesz zrezygnować w dowolnym momencie",
       "Eksport danych w każdej chwili"
     ],
     "howKicker": "Jak to działa",
-    "howTitle": "Faktura w 30 sekund",
+    "howTitle": "Jak wystawić fakturę online",
     "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
     "learnMore": "Dowiedz się więcej",
     "highlights": [
       {
-        "title": "Z godzin na minuty",
-        "text": "Stwórz i wyślij fakturę w 30 sekund. To, co kiedyś zajmowało cały wieczór przy arkuszu kalkulacyjnym, teraz załatwisz między dwoma spotkaniami."
+        "title": "Od danych do gotowej faktury",
+        "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
       },
       {
         "title": "Płatności dopasowują się same",
@@ -338,7 +344,7 @@
     "featuresTitle": "Mniej klikania, więcej czasu na własną pracę",
     "featuresText": "Wszystko, czego freelancer potrzebuje do profesjonalnego fakturowania. Nic zbędnego.",
     "rowSpeedTag": "Szybkość",
-    "rowSpeedTitle": "Sporządź fakturę w 30 sekund",
+    "rowSpeedTitle": "Od danych do gotowej faktury",
     "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
     "rowBankTag": "Bank",
     "rowBankTitle": "Płatności dopasowują się automatycznie",
@@ -369,7 +375,7 @@
       },
       {
         "title": "Bezpieczeństwo",
-        "text": "Szyfrowanie danych w trakcie przesyłania i podczas przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem."
+        "text": "Zaloguj się przez Google lub za pomocą adresu e-mail i hasła. Dane są szyfrowane podczas przesyłania i przechowywania."
       }
     ],
     "faqKicker": "Często zadawane pytania",
@@ -381,7 +387,7 @@
       },
       {
         "q": "Fakturo To nowość – dlaczego miałbym jej zaufać?",
-        "a": "Tworzymy ją od podstaw zgodnie z dzisiejszymi standardami, bez starego kodu obciążonego wieloletnimi kompromisami. Nie musisz wierzyć nam na słowo: zacznij od darmowego planu i w każdej chwili zabierz swoje dane ze sobą w formacie PDF lub CSV. Jeśli ci nie odpowiada, nic cię nie zatrzymuje."
+        "a": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy. Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie. support@fakturo.online"
       },
       {
         "q": "Czy aplikacja jest zgodna z przepisami podatkowymi w moim kraju?",
@@ -409,7 +415,7 @@
       },
       {
         "q": "Czy moje dane są bezpieczne?",
-        "a": "Szyfrowanie danych podczas przesyłania i przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem. Dane są przechowywane w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych."
+        "a": "Zaloguj się przez Google lub za pomocą adresu e-mail i hasła. Dane są szyfrowane podczas przesyłania i przechowywania. Baza danych działa w Supabase w Londynie (Wielka Brytania), poza UE. To lokalizacja bazy danych, nie wszystkich dostawców usług. Transmisja jest szyfrowana, a dane kont rozdzielone."
       },
       {
         "q": "Co stanie się z moimi danymi, jeśli przestanę korzystać z aplikacji?",
@@ -442,20 +448,22 @@
     ],
     "accountantTitle": "Masz księgowego?",
     "accountantText": "Wyślij księgowej link, a sama pobierze wszystko — UBL, Xero, QuickBooks, CSV i PDF. Bez przepisywania.",
-    "trustA": "Bez żadnych zobowiązań. Wypróbuj za darmo i przekonaj się sam, czy to coś dla ciebie – nie musisz wierzyć nikomu na słowo.",
-    "trustB": "A jeśli tak się nie stanie: twoje dane należą do ciebie. Eksportuj je do plików PDF i CSV w dowolnym momencie, jednym kliknięciem. Nic cię nie powstrzymuje.",
-    "trustEu": "Dane w Europie",
+    "trustA": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy.",
+    "trustB": "Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie.",
+    "trustEu": "Baza danych w Londynie (UK)",
     "trustEncrypted": "Dane są szyfrowane zarówno podczas przesyłania, jak i przechowywania",
-    "trustGdpr": "RODO",
+    "trustGdpr": "PDF / CSV",
     "trustImport": "Przechodzisz z innej aplikacji? Prześlij plik CSV z danymi, a Twoi klienci i faktury <strong>przeniosą się same</strong>. Jeśli coś nie zadziała, przeniesiemy to za Ciebie za darmo.",
     "pricingKicker": "Ceny",
     "pricingTitle": "Ceny bez haczyków",
     "pricingText": "Zacznij za darmo, zapłać dopiero wtedy, gdy aplikacja naprawdę się opłaci.",
-    "ctaTitle": "Wyślij swoją pierwszą fakturę w 30 sekund",
+    "ctaTitle": "Przygotuj kolejną fakturę online",
     "ctaText": "Nielimitowane faktury za darmo. Bez zobowiązań. Bez niespodzianek.",
-    "ctaButton": "Utwórz fakturę za darmo",
-    "ldDescription": "Fakturowanie online dla freelancerów i małych firm w całej Europie i USA. Faktura w 30 sekund, płatności QR, dopasowywanie płatności z wyciągów bankowych, automatyczne przypomnienia, wydatki i faktury cykliczne.",
-    "ldSubCategory": "Fakturowanie"
+    "ctaButton": "Utwórz bezpłatne konto",
+    "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+    "ldSubCategory": "Fakturowanie",
+    "trustDetails": "Operator i dane",
+    "trustContact": "Kontakt i pomoc"
   },
   "phoneDemo": {
     "steps": [
@@ -832,7 +840,7 @@
     "groups": [
       {
         "title": "Tworzenie faktur",
-        "desc": "Faktura w 30 sekund — bez zbędnego klikania.",
+        "desc": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu.",
         "items": [
           "Autouzupełnianie klientów i pozycji z twojego katalogu",
           "Szablony faktur, które wysyłasz wielokrotnie",
@@ -1010,7 +1018,7 @@
     "principles": [
       {
         "title": "Szybkość przede wszystkim",
-        "text": "Każda dodatkowa sekunda spędzona w aplikacji to sekunda, której nie poświęcasz na swoją prawdziwą pracę. Dlatego naszym celem jest wystawienie faktury w 30 sekund."
+        "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
       },
       {
         "title": "Mniej znaczy więcej",
@@ -1037,7 +1045,7 @@
       },
       {
         "title": "Gdzie są dane",
-        "text": "Baza danych działa w Supabase w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych. Transmisja jest szyfrowana, a dane każdego użytkownika są oddzielone."
+        "text": "Baza danych działa w Supabase w Londynie (Wielka Brytania), poza UE. To lokalizacja bazy danych, nie wszystkich dostawców usług. Transmisja jest szyfrowana, a dane kont rozdzielone."
       },
       {
         "title": "Twoje dane zabierzesz ze sobą",

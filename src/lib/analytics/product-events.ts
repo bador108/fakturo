@@ -11,6 +11,7 @@ const SOURCE_MEDIA = {
   facebook: ['social', 'paid_social'], instagram: ['social', 'paid_social'],
   linkedin: ['social', 'paid_social'], youtube: ['social', 'paid_social'],
   tiktok: ['social', 'paid_social'], x: ['social', 'paid_social'],
+  chatgpt: ['ai'], perplexity: ['ai'], claude: ['ai'], gemini: ['ai'], copilot: ['ai'],
   newsletter: ['email'], email: ['email'], partner: ['referral'], referral: ['referral'], direct: ['(none)'],
 } as const
 type AcquisitionSource = keyof typeof SOURCE_MEDIA
@@ -20,15 +21,20 @@ const EVENTS = [
   'generator_started', 'generator_pdf_downloaded', 'generator_transfer_started',
   'sign_up_completed', 'invoice_saved', 'first_invoice_saved',
   'onboarding_step_clicked', 'onboarding_completed',
+  'marketing_cta_clicked', 'checkout_requested',
 ] as const
 const VALUES = {
   locale: LOCALES,
-  source: ['generator', 'invoice_form', 'faktik', 'onboarding'],
+  source: ['generator', 'invoice_form', 'faktik', 'onboarding', 'marketing', 'billing'],
   method: ['email', 'google'],
   invoice_type: ['faktura', 'zalohova', 'nabidka', 'opravny', 'ddpp'],
   status: ['draft', 'sent'],
   action: ['create', 'update'],
   step: ['supplier', 'client', 'invoice', 'assistant'],
+  target: ['generator', 'sign_up', 'dashboard', 'checkout'],
+  placement: ['hero', 'navigation', 'pricing', 'footer', 'landing', 'upgrade'],
+  plan: ['free', 'start', 'pro'],
+  billing: ['monthly', 'annual'],
 } as const
 
 export type ProductEventName = typeof EVENTS[number]
@@ -61,6 +67,13 @@ export function classifyAcquisition(pageHref: string, referrer: string): Acquisi
       return { source: 'direct', medium: '(none)' }
     }
     const matchDomain = (domain: string) => host === domain || host.endsWith(`.${domain}`)
+    const aiDomains: [string, AcquisitionSource][] = [
+      ['chatgpt.com', 'chatgpt'], ['chat.openai.com', 'chatgpt'],
+      ['perplexity.ai', 'perplexity'], ['claude.ai', 'claude'],
+      ['gemini.google.com', 'gemini'], ['copilot.microsoft.com', 'copilot'],
+    ]
+    const aiSource = aiDomains.find(([domain]) => matchDomain(domain))?.[1]
+    if (aiSource) return { source: aiSource, medium: 'ai' }
     if (/^(?:[a-z0-9-]+\.)?google\.(?:com|cz|sk|de|fr|es|it|pl|nl|pt|co\.uk)$/.test(host)) return { source: 'google', medium: 'organic' }
     const domains: [string, AcquisitionSource][] = [
       ['bing.com', 'bing'], ['seznam.cz', 'seznam'], ['duckduckgo.com', 'duckduckgo'], ['yahoo.com', 'yahoo'],
@@ -154,6 +167,22 @@ export function trackProductEvent(name: ProductEventName, props: ProductEventPro
     current.browser.gtag?.('event', name, { ...safeProps(props), ...current.page, send_to: GA_ID })
     return true
   } catch { return false }
+}
+
+export function trackMarketingCta(
+  target: NonNullable<ProductEventProps['target']>,
+  placement: NonNullable<ProductEventProps['placement']>,
+  props: Pick<ProductEventProps, 'locale' | 'plan' | 'billing'> = {},
+): boolean {
+  if (!(VALUES.target as readonly string[]).includes(target) || !(VALUES.placement as readonly string[]).includes(placement)) return false
+  return trackProductEvent('marketing_cta_clicked', { ...props, source: 'marketing', target, placement })
+}
+
+// A plan was selected and the billing flow requested. This is deliberately not
+// a purchase event: /checkout can still require sign-up, fail, or open the portal.
+export function trackCheckoutStarted(props: Pick<ProductEventProps, 'locale' | 'plan' | 'billing'>): boolean {
+  if (!props.plan || !['start', 'pro'].includes(props.plan) || !props.billing || !(VALUES.billing as readonly string[]).includes(props.billing)) return false
+  return trackProductEvent('checkout_requested', { locale: props.locale, plan: props.plan, billing: props.billing, source: 'billing' })
 }
 
 export function trackAnalyticsPageView(): boolean {

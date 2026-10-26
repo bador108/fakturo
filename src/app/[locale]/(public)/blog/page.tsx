@@ -25,11 +25,14 @@ const C = {
 }
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 
-// Nástroje zdarma, na které blog odkazuje nejčastěji
-const TOOLS = [
-  { href: '/generator', title: 'Generátor faktur zdarma', text: 'Faktura v PDF bez registrace, pro plátce i neplátce DPH, s QR platbou.' },
-  { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena bez DPH na cenu s DPH a obráceně, sazby 21 % a 12 %.' },
+// Přímý výběr praktického návodu nebo nástroje před seznamem všech článků.
+const START_HERE = [
   { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Faktura plátce i neplátce DPH v PDF, Wordu a Excelu.' },
+  { href: '/blog/faktura-neplatce-dph', title: 'Faktura pro neplátce DPH', text: 'Vzor běžné tuzemské faktury a kontrola údajů před odesláním.' },
+  { href: '/blog/faktura-bez-dph', title: 'Faktura bez DPH: jaký režim zvolit', text: 'Neplátce, přenesená daňová povinnost a další důvody fakturace bez české DPH.' },
+  { href: '/generator', title: 'Generátor faktur zdarma', text: 'Vyplň dodavatele, odběratele a položky a stáhni PDF bez registrace.' },
+  { href: '/blog/nalezitosti-faktury', title: 'Náležitosti faktury', text: 'Přehled údajů pro plátce i neplátce DPH s odkazy na zdroje.' },
+  { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena bez DPH na cenu s DPH a obráceně, sazby 21 % a 12 %.' },
 ]
 
 export default async function BlogIndexPage({ params: paramsPromise }: { params: Promise<{ locale: string }> }) {
@@ -86,16 +89,16 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
       </section>
 
       <section aria-labelledby="nastroje" style={{ ...cont, padding: '0 32px 56px' }}>
-        <h2 id="nastroje" style={{ fontSize: 14, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1, color: C.muted, margin: '0 0 16px' }}>Nástroje zdarma</h2>
+        <h2 id="nastroje" style={{ fontSize: 14, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1, color: C.muted, margin: '0 0 16px' }}>Vzory, návody a nástroje pro první fakturu</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {TOOLS.map(tool => (
+          {START_HERE.map(tool => (
             <Link
               key={tool.href}
               href={tool.href}
               className="transition-transform duration-200 ease-out hover:-translate-y-0.5"
               style={{ display: 'block', padding: '20px 22px', borderRadius: 14, background: 'rgba(22,163,74,0.06)', border: '1px solid rgba(22,163,74,0.22)', textDecoration: 'none', color: C.fg }}
             >
-              <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 4 }}>{tool.title}</div>
+              <h3 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 4px' }}>{tool.title}</h3>
               <div style={{ fontSize: 14, lineHeight: 1.55, color: C.muted }}>{tool.text}</div>
             </Link>
           ))}

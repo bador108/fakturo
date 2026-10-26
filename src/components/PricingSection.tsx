@@ -2,11 +2,13 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { CheckCircle2, ArrowRight, Zap, Minus, Loader2 } from 'lucide-react'
+import { CheckCircle2, ArrowRight, Zap, Minus, Loader2, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Link, getPathname } from '@/i18n/navigation'
 import { PRICES, featureKeysFor, type Tier } from '@/lib/pricing'
 import { COUNTRIES, LOCALE_DEFAULT_COUNTRY, type Locale } from '@/lib/countries'
+import { useSignedIn } from '@/lib/useSignedIn'
+import { trackCheckoutStarted, trackMarketingCta } from '@/lib/analytics/product-events'
 
 interface Plan {
   id: Tier
@@ -33,7 +35,7 @@ const plans: Plan[] = [
   {
     id: 'start',
     badge: 'badgeStart',
-    badgeColor: 'bg-green-600',
+    badgeColor: 'bg-green-700',
     monthly: PRICES.start.monthly,
     annual: PRICES.start.annual,
     accentColor: 'text-green-600',
@@ -54,10 +56,22 @@ const plans: Plan[] = [
   },
 ]
 
+// The cards show only decisive, included benefits. The same pricing definitions
+// supply the complete comparison below, including every excluded feature.
+function keyBenefitsFor(tier: Tier, locale: string) {
+  const keys: Record<Tier, string[]> = {
+    free: ['invoices', 'clientsFree', 'pdfEmailQr', 'bankMatching', 'clientLink'],
+    start: ['clients', 'currencies', 'expenses', 'cashflow', 'accounting'],
+    pro: ['clients', 'recurring', 'reminders', 'logo', 'templates'],
+  }
+  return featureKeysFor(tier, locale).filter(feature => feature.included && keys[tier].includes(feature.key))
+}
+
 // anchorId: na hlavní stránce už má id="pricing" obalující sekce, takže se tady nesmí opakovat.
 export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | null } = {}) {
   const t = useTranslations('plans')
   const locale = useLocale() as Locale
+  const isSignedIn = useSignedIn()
   const formatLocale = COUNTRIES[LOCALE_DEFAULT_COUNTRY[locale]].formatLocale
   // Předplatné se platí v Kč; mimo češtinu to říkáme rovnou u ceny.
   const czk = (n: number) => locale === 'cs' ? `${n.toLocaleString('cs-CZ')}` : new Intl.NumberFormat(formatLocale).format(n)
@@ -65,6 +79,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
   const [loading, setLoading] = useState<string | null>(null)
   function handleUpgrade(plan: 'start' | 'pro') {
     const billing = annual ? 'annual' : 'monthly'
+    trackMarketingCta('checkout', 'pricing', { locale, plan, billing })
+    trackCheckoutStarted({ plan, billing, locale })
     setLoading(plan)
     // Always go through /checkout — it handles auth + Stripe redirect
     window.location.href = `${getPathname({ href: '/checkout', locale })}?plan=${plan}&billing=${billing}`
@@ -78,6 +94,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-1 bg-slate-100 rounded-full p-1">
             <button
+              type="button"
+              aria-pressed={!annual}
               onClick={() => setAnnual(false)}
               className={cn(
                 'text-sm font-medium px-5 py-1.5 rounded-full transition-all',
@@ -87,6 +105,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
               {t('monthly')}
             </button>
             <button
+              type="button"
+              aria-pressed={annual}
               onClick={() => setAnnual(true)}
               className={cn(
                 'text-sm font-medium px-5 py-1.5 rounded-full transition-all flex items-center gap-2',
@@ -115,7 +135,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
               >
                 {plan.badge && (
                   <div className={cn(
-                    'absolute -top-3.5 left-1/2 -translate-x-1/2 text-white text-[10px] font-bold px-4 py-1 rounded-full flex items-center gap-1.5 whitespace-nowrap',
+                    'absolute -top-3.5 left-1/2 -translate-x-1/2 text-slate-900 text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 whitespace-nowrap',
+                    plan.id === 'start' && 'text-white',
                     plan.badgeColor,
                   )}>
                     <Zap className="h-2.5 w-2.5" />
@@ -151,12 +172,9 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
 
                 {/* Features */}
                 <ul className="space-y-2 text-sm mb-7 flex-1 md:content-start">
-                  {featureKeysFor(plan.id, locale).map(f => (
-                    <li key={f.key} className={cn('flex items-center gap-2', f.included ? 'text-slate-600' : 'text-slate-300')}>
-                      {f.included
-                        ? <CheckCircle2 className={cn('h-4 w-4 shrink-0', plan.checkColor)} />
-                        : <Minus className="h-4 w-4 shrink-0 text-slate-200" />
-                      }
+                  {keyBenefitsFor(plan.id, locale).map(f => (
+                    <li key={f.key} className="flex items-start gap-2 text-slate-600">
+                      <CheckCircle2 aria-hidden className={cn('mt-0.5 h-4 w-4 shrink-0', plan.checkColor)} />
                       {t(`features.${f.key}` as 'features.invoices')}
                     </li>
                   ))}
@@ -165,13 +183,15 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 {/* CTA */}
                 {plan.id === 'free' ? (
                   <Link
-                    href="/sign-up"
+                    href={isSignedIn ? '/dashboard' : '/sign-up'}
+                    onClick={() => trackMarketingCta(isSignedIn ? 'dashboard' : 'sign_up', 'pricing', { locale, plan: 'free' })}
                     className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm', plan.btnClass)}
                   >
-                    {t('startFree')}
+                    {isSignedIn ? t('dashboard') : t('startFree')}
                   </Link>
                 ) : (
                   <button
+                    type="button"
                     onClick={() => handleUpgrade(plan.id as 'start' | 'pro')}
                     disabled={loading === plan.id}
                     className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm w-full disabled:opacity-70', plan.btnClass)}
@@ -186,6 +206,44 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
             )
           })}
         </div>
+
+        <details className="group mt-10 rounded-2xl border border-slate-200 bg-white">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 [&::-webkit-details-marker]:hidden">
+            {t('compareAll')}
+            <ChevronDown aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="overflow-x-auto border-t border-slate-200">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <caption className="sr-only">{t('compareAll')}</caption>
+              <thead>
+                <tr className="bg-slate-50">
+                  <th scope="col" className="p-4 font-semibold text-slate-600">{t('comparisonFeature')}</th>
+                  {plans.map(plan => <th key={plan.id} scope="col" className="p-4 font-semibold text-slate-900">{t(`${plan.id}.name`)}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {featureKeysFor('start', locale).map((feature, index) => (
+                  <tr key={feature.key} className="border-t border-slate-100">
+                    <th scope="row" className="p-4 font-medium text-slate-700">
+                      {feature.key === 'clients' ? t('comparisonClients') : t(`features.${feature.key}` as 'features.invoices')}
+                    </th>
+                    {plans.map(plan => {
+                      const value = featureKeysFor(plan.id, locale)[index]
+                      return (
+                        <td key={plan.id} className="p-4 text-slate-600">
+                          <span className="inline-flex items-center gap-2">
+                            {value.included ? <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-green-700" /> : <Minus aria-hidden className="h-4 w-4 shrink-0 text-slate-500" />}
+                            {feature.key === 'clients' ? t(`features.${value.key}` as 'features.invoices') : t(value.included ? 'included' : 'notIncluded')}
+                          </span>
+                        </td>
+                      )
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
 
         <p className="text-center text-sm text-slate-400 mt-8 max-w-xl mx-auto leading-relaxed">
           {t('footnote')}
