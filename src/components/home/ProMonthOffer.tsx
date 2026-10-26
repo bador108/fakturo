@@ -12,7 +12,6 @@ import styles from './ProMonthOffer.module.css'
 const UNAVAILABLE: Offer = { status: 'unavailable', codes: [], total: 5, monthlyAmount: 0, currency: 'CZK' }
 const CODE = /^FAKTURO-[A-Z0-9]{6}$/
 const DISMISS_KEY = 'fakturo:pro-month-offer-dismissed:v1'
-const NOTIFICATION_DELAY = 6000
 
 function readOffer(value: unknown): Offer {
   if (!value || typeof value !== 'object') return UNAVAILABLE
@@ -84,21 +83,17 @@ export function ProMonthOffer() {
   }, [refresh])
 
   useEffect(() => {
-    if (!available || dismissed) return
-    let elapsed = 0
-    let previousTick = performance.now()
-    let wasEligible = false
+    if (!available || dismissed) {
+      setNotificationReady(false)
+      return
+    }
     const tick = () => {
-      const now = performance.now()
       const blockingDialog = Array.from(document.querySelectorAll<HTMLElement>('dialog[open], [aria-modal="true"]'))
         .some(element => element !== dialog.current && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden')
       setBlockedByDialog(blockingDialog)
-      const eligible = document.visibilityState === 'visible' && !blockingDialog
-      if (eligible && wasEligible) elapsed += now - previousTick
-      wasEligible = eligible
-      previousTick = now
-      if (elapsed >= NOTIFICATION_DELAY) setNotificationReady(true)
+      setNotificationReady(document.visibilityState === 'visible' && !blockingDialog)
     }
+    tick()
     const interval = window.setInterval(tick, 250)
     document.addEventListener('visibilitychange', tick)
     return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', tick) }
