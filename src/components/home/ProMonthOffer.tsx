@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowRight, Check, Copy, Gift, RefreshCw, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { authReturnHref } from '@/lib/auth/return-to'
@@ -10,6 +11,8 @@ import styles from './ProMonthOffer.module.css'
 
 const UNAVAILABLE: Offer = { status: 'unavailable', codes: [], total: 5, monthlyAmount: 0, currency: 'CZK' }
 const CODE = /^FAKTURO-[A-Z0-9]{6}$/
+const DISMISS_KEY = 'fakturo:pro-month-offer-dismissed:v1'
+const NOTIFICATION_DELAY = 6000
 
 function readOffer(value: unknown): Offer {
   if (!value || typeof value !== 'object') return UNAVAILABLE
@@ -32,9 +35,13 @@ export function ProMonthOffer() {
   const [copied, setCopied] = useState<string | null>(null)
   const [copying, setCopying] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
+  const [portalHost, setPortalHost] = useState<HTMLElement | null>(null)
+  const [dismissed, setDismissed] = useState(false)
+  const [notificationReady, setNotificationReady] = useState(false)
+  const [blockedByDialog, setBlockedByDialog] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
-  const section = useRef<HTMLElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const previousFocus = useRef<HTMLElement | null>(null)
   const request = useRef<AbortController | null>(null)
   const copyFields = useRef(new Map<string, HTMLInputElement>())
   const mounted = useRef(true)
@@ -68,17 +75,47 @@ export function ProMonthOffer() {
 
   useEffect(() => {
     mounted.current = true
-    void refresh()
+    setPortalHost(document.body)
+    let alreadyDismissed = false
+    try { alreadyDismissed = sessionStorage.getItem(DISMISS_KEY) === '1' } catch { /* Dismissal still works in memory. */ }
+    setDismissed(alreadyDismissed)
+    if (!alreadyDismissed) void refresh()
     return () => { mounted.current = false; request.current?.abort() }
   }, [refresh])
+
+  useEffect(() => {
+    if (!available || dismissed) return
+    let elapsed = 0
+    let previousTick = performance.now()
+    let wasEligible = false
+    const tick = () => {
+      const now = performance.now()
+      const blockingDialog = Array.from(document.querySelectorAll<HTMLElement>('dialog[open], [aria-modal="true"]'))
+        .some(element => element !== dialog.current && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden')
+      setBlockedByDialog(blockingDialog)
+      const eligible = document.visibilityState === 'visible' && !blockingDialog
+      if (eligible && wasEligible) elapsed += now - previousTick
+      wasEligible = eligible
+      previousTick = now
+      if (elapsed >= NOTIFICATION_DELAY) setNotificationReady(true)
+    }
+    const interval = window.setInterval(tick, 250)
+    document.addEventListener('visibilitychange', tick)
+    return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', tick) }
+  }, [available, dismissed])
 
   useEffect(() => {
     if (!open) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [open])
+
+  useEffect(() => {
+    if (!open && !(available && notificationReady && !dismissed && !blockedByDialog)) return
     const interval = window.setInterval(() => { void refresh() }, 60_000)
-    return () => { window.clearInterval(interval); document.body.style.overflow = previousOverflow }
-  }, [open, refresh])
+    return () => window.clearInterval(interval)
+  }, [open, available, notificationReady, dismissed, blockedByDialog, refresh])
 
   useEffect(() => {
     latestOffer.current = offer
@@ -90,6 +127,7 @@ export function ProMonthOffer() {
 
   function showOffer() {
     if (!dialog.current || dialog.current.open) return
+    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     setNotice('')
     dialog.current.showModal()
     setOpen(true)
@@ -99,8 +137,22 @@ export function ProMonthOffer() {
   function closeOffer() {
     setOpen(false)
     setNotice('')
-    if (trigger.current) trigger.current.focus()
-    else section.current?.focus({ preventScroll: true })
+    const target = trigger.current ?? previousFocus.current
+    if (target?.isConnected && target.getClientRects().length) target.focus({ preventScroll: true })
+    else {
+      const main = document.querySelector('main')
+      if (main) {
+        const hadTabIndex = main.hasAttribute('tabindex')
+        if (!hadTabIndex) main.tabIndex = -1
+        main.focus({ preventScroll: true })
+        if (!hadTabIndex) main.removeAttribute('tabindex')
+      }
+    }
+  }
+
+  function dismissNotification() {
+    setDismissed(true)
+    try { sessionStorage.setItem(DISMISS_KEY, '1') } catch { /* No persistence is needed to close this visit. */ }
   }
 
   async function copyCode(code: string) {
@@ -127,31 +179,29 @@ export function ProMonthOffer() {
     }
   }
 
-  return (
-    <section ref={section} className={styles.section} aria-labelledby="pro-month-offer-title" tabIndex={-1}>
-      <div className={styles.invitation}>
-        <div className={styles.ticket} aria-hidden="true">
-          <span className={styles.ticketLabel}>FAKTURO PRO</span>
-          <span className={styles.ticketValue}>{available ? '0' : '1'}<span>{available ? 'Kč' : 'měsíc'}</span></span>
-          <span className={styles.ticketBottom}>{available ? 'PRVNÍ MĚSÍC' : 'PRO TVOJE PODNIKÁNÍ'}</span>
-        </div>
-        <div className={styles.invitationContent}>
-          <div className={styles.eyebrow}><Gift size={14} aria-hidden="true" /> {available ? 'Malý dárek do začátku' : exhausted ? 'Akce je vyčerpaná' : 'Měsíc s Fakturo Pro'}</div>
-          <h2 id="pro-month-offer-title">{available ? 'První měsíc Pro je na nás.' : exhausted ? 'Všech pět kódů je využitých.' : 'Vyzkoušej Fakturo Pro.'}</h2>
-          <p>{available
-            ? 'Vezmi si jednorázový kód a vyzkoušej všechny funkce Pro za 0 Kč.'
-            : exhausted ? 'Díky za zájem. Všechny kódy z této akce už byly uplatněné.'
-              : offer ? 'Dostupnost akčních kódů se teď nepodařilo ověřit.' : 'Ověřujeme dostupnost akčních kódů.'}</p>
-        </div>
-        <div className={styles.invitationAction}>
-          {available ? <>
-            <span className={styles.availability}><span aria-hidden="true" /> {offer.codes.length} z {offer.total} kódů k dispozici</span>
-            <button ref={trigger} type="button" className={styles.primaryButton} onClick={showOffer}>Vybrat si kód <ArrowRight size={16} aria-hidden="true" /></button>
-          </> : exhausted ? <Link href="/cenik" className={styles.secondaryButton}>Prohlédnout tarify <ArrowRight size={16} aria-hidden="true" /></Link>
-            : <button type="button" className={styles.secondaryButton} disabled={refreshing || !offer} onClick={() => { void refresh() }}><RefreshCw size={15} aria-hidden="true" /> {refreshing || !offer ? 'Ověřujeme nabídku' : 'Zkusit znovu'}</button>}
-        </div>
-      </div>
+  if (!portalHost) return null
 
+  return createPortal(
+    <>
+      <div role="status" aria-live="polite" aria-atomic="true" className={styles.announcement}>{available && notificationReady && !dismissed ? 'Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.' : ''}</div>
+      {available && notificationReady && !dismissed && <section
+        className={styles.notification}
+        aria-labelledby="pro-month-offer-title"
+        data-pro-month-notification
+        hidden={blockedByDialog}
+      >
+        <button type="button" className={styles.dismissButton} aria-label="Zavřít oznámení" onClick={dismissNotification}><X size={17} aria-hidden="true" /></button>
+        <div className={styles.notificationHeading}>
+          <span className={styles.giftBadge} aria-hidden="true"><Gift size={19} /></span>
+          <span className={styles.eyebrow}>Malý dárek do začátku</span>
+        </div>
+        <h2 id="pro-month-offer-title">První měsíc Pro<br />je na nás.</h2>
+        <p className={styles.notificationDescription}>Vyzkoušej všechny funkce za <strong>0 Kč.</strong><br />Poté {monthlyPrice} měsíčně, pokud předplatné nezrušíš.</p>
+        <div className={styles.notificationFooter}>
+          <span className={styles.availability}><span aria-hidden="true" /> {offer.codes.length} z {offer.total} kódů</span>
+          <button ref={trigger} type="button" className={styles.primaryButton} onClick={showOffer}>Získat měsíc zdarma <ArrowRight size={15} aria-hidden="true" /></button>
+        </div>
+      </section>}
       <dialog
         ref={dialog}
         className={styles.dialog}
@@ -204,6 +254,6 @@ export function ProMonthOffer() {
           </div>}
         </div>
       </dialog>
-    </section>
+    </>, portalHost,
   )
 }

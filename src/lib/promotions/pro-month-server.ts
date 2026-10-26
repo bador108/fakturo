@@ -2,7 +2,7 @@ import 'server-only'
 import Stripe from 'stripe'
 import { unstable_cache } from 'next/cache'
 import { logRuntimeError } from '@/lib/runtime-log'
-import { evaluateProMonthOffer, PRO_MONTH_CODES, unavailableProMonthOffer } from './pro-month'
+import { evaluateProMonthOffer, PRO_MONTH_CODES, unavailableProMonthOffer, type ProMonthOffer } from './pro-month'
 
 const REQUEST_OPTIONS = { timeout: 2000, maxNetworkRetries: 0 }
 const MAX_SNAPSHOT_AGE_MS = 60_000
@@ -27,7 +27,9 @@ async function readOffer(priceId: string, codes: readonly string[]) {
   return evaluateProMonthOffer(price, promotions)
 }
 
-const readCachedOffer = unstable_cache(async (priceId: string, codes: readonly string[]) => {
+type OfferSnapshot = { offer: ProMonthOffer; checkedAt: number }
+
+async function readFreshOffer(priceId: string, codes: readonly string[]): Promise<OfferSnapshot> {
   let deadline: ReturnType<typeof setTimeout> | undefined
   try {
     const offer = await Promise.race([
@@ -43,7 +45,24 @@ const readCachedOffer = unstable_cache(async (priceId: string, codes: readonly s
   } finally {
     if (deadline) clearTimeout(deadline)
   }
-}, ['fakturo-pro-month-offer-v1'], { revalidate: 30 })
+}
+
+// Next serves stale cache entries while its callback revalidates in the
+// background. Share that in-flight read with callers that need to await fresh
+// provider facts, and with concurrent requests in the same server instance.
+const pendingReads = new Map<string, Promise<OfferSnapshot>>()
+function refreshOffer(priceId: string, codes: readonly string[]): Promise<OfferSnapshot> {
+  const key = JSON.stringify([priceId, codes])
+  const pending = pendingReads.get(key)
+  if (pending) return pending
+  const request = readFreshOffer(priceId, codes).finally(() => {
+    if (pendingReads.get(key) === request) pendingReads.delete(key)
+  })
+  pendingReads.set(key, request)
+  return request
+}
+
+const readCachedOffer = unstable_cache(refreshOffer, ['fakturo-pro-month-offer-v2'], { revalidate: 30 })
 
 export async function getProMonthOffer() {
   const key = process.env.STRIPE_SECRET_KEY
@@ -52,8 +71,11 @@ export async function getProMonthOffer() {
   // arguments or the response; only the configured price and public code list do.
   if (!key || !/^(?:sk|rk)_live_/.test(key) || !priceId || !/^price_[A-Za-z0-9]+$/.test(priceId)) return unavailableProMonthOffer()
   try {
-    const snapshot = await readCachedOffer(priceId, PRO_MONTH_CODES)
-    if (Date.now() - snapshot.checkedAt > MAX_SNAPSHOT_AGE_MS) return unavailableProMonthOffer()
+    let snapshot = await readCachedOffer(priceId, PRO_MONTH_CODES)
+    // The first visit after an idle period can receive a stale snapshot even
+    // when Stripe is healthy. Await the shared refresh rather than hiding the
+    // campaign until another visitor happens to request it.
+    if (Date.now() - snapshot.checkedAt > MAX_SNAPSHOT_AGE_MS) snapshot = await refreshOffer(priceId, PRO_MONTH_CODES)
     return snapshot.offer
   } catch {
     return unavailableProMonthOffer()
