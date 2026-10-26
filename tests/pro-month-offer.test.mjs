@@ -95,9 +95,9 @@ test('Used codes and shared coupon limits reduce availability without pretending
   assert.equal(evaluate().codes.length, 5)
 })
 
-function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promonth', fail = false, unexpanded = false, hang = false, couponProduct = 'prod_pro' } = {}) {
+function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promonth', fail = false, unexpanded = false, hang = false, couponProduct = 'prod_pro', backgroundRefresh = true } = {}) {
   const calls = [], errors = []
-  let cached = null, checkTime = Date.now(), stale = false
+  let cached = null, checkTime = Date.now(), stale = false, refreshPending = null
   const list = promotions()
   list.forEach(promo => { promo.promotion.coupon.applies_to.products = [couponProduct] })
   const sdk = {
@@ -123,11 +123,26 @@ function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promo
   const server = load('src/lib/promotions/pro-month-server.ts', {
     'server-only': {}, stripe: function Stripe() { return sdk },
     'next/cache': { unstable_cache: (callback, keys, options) => {
-      assert.deepEqual(clone(keys), ['fakturo-pro-month-offer-v1']); assert.equal(options.revalidate, 30)
+      assert.deepEqual(clone(keys), ['fakturo-pro-month-offer-v2']); assert.equal(options.revalidate, 30)
       return async (...args) => {
-        if (!cached) cached = callback(...args)
+        // Separate cold requests can all miss Next's cache before any result is
+        // stored; the provider helper, not this mock, must coalesce them.
+        if (!cached) {
+          const fresh = await callback(...args)
+          cached = Promise.resolve(fresh)
+          return fresh
+        }
         const result = await cached
-        return stale ? { ...result, checkedAt: checkTime - 61_000 } : result
+        // Match Next's request-context behaviour: a stale hit starts a callback
+        // revalidation but returns the old snapshot to this caller immediately.
+        if (stale && backgroundRefresh && !refreshPending) {
+          refreshPending = callback(...args).then(fresh => {
+            cached = Promise.resolve(fresh)
+            stale = false
+            return fresh
+          }).finally(() => { refreshPending = null })
+        }
+        return result
       }
     } },
     '@/lib/runtime-log': { logRuntimeError: entry => errors.push(clone(entry)) },
@@ -135,7 +150,13 @@ function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promo
     process: { env: { STRIPE_SECRET_KEY: key, STRIPE_PRO_MONTHLY_PRICE_ID: selectedPriceId } }, Date: Clock,
     ...(hang ? { setTimeout: (callback, duration) => { assert.equal(duration, 5000); queueMicrotask(callback); return 1 }, clearTimeout() {} } : {}),
   })
-  return { server, calls, errors, age: () => { stale = true }, advance: () => { checkTime += 1000 } }
+  return {
+    server, calls, errors,
+    age: (milliseconds = 61_000) => { checkTime += milliseconds; stale = true },
+    failProvider: () => { fail = true },
+    advance: () => { checkTime += 1000 },
+    waitForBackground: () => refreshPending,
+  }
 }
 
 test('Public availability performs bounded fixed read-only provider queries and caches the sanitized result', async () => {
@@ -149,8 +170,48 @@ test('Public availability performs bounded fixed read-only provider queries and 
   for (const [, , params] of f.calls.filter(([method]) => method === 'coupon')) assert.deepEqual(clone(params.expand), ['applies_to'])
   for (const call of f.calls) { const options = call.at(-1); assert.equal(options.timeout, 2000); assert.equal(options.maxNetworkRetries, 0) }
   assert.doesNotMatch(JSON.stringify(await f.server.getProMonthOffer()), /provider-private|coupon_|promo_|price_|prod_|sk_live|not-public/)
+})
+
+test('The first request after an idle cache awaits its existing background refresh and still shows available codes', async () => {
+  const f = serverFixture()
+  assert.equal((await f.server.getProMonthOffer()).status, 'available')
   f.age()
+  const offers = await Promise.all(Array.from({ length: 8 }, () => f.server.getProMonthOffer()))
+  assert.ok(offers.every(offer => offer.status === 'available' && offer.codes.length === 5))
+  await f.waitForBackground()
+  assert.equal(f.calls.filter(([method]) => method === 'price').length, 2)
+  assert.equal(f.calls.filter(([method]) => method === 'promotion').length, 10)
+  assert.equal((await f.server.getProMonthOffer()).status, 'available')
+  assert.equal(f.calls.filter(([method]) => method === 'price').length, 2)
+})
+
+test('An old snapshot is refreshed even if the cache layer does not start background revalidation', async () => {
+  const f = serverFixture({ backgroundRefresh: false })
+  await f.server.getProMonthOffer()
+  f.age()
+  assert.equal((await f.server.getProMonthOffer()).status, 'available')
+  assert.equal(f.calls.filter(([method]) => method === 'price').length, 2)
+})
+
+test('A stale successful snapshot never masks a provider outage during the awaited refresh', async () => {
+  const f = serverFixture()
+  await f.server.getProMonthOffer()
+  f.age()
+  f.failProvider()
+  const offers = await Promise.all(Array.from({ length: 8 }, () => f.server.getProMonthOffer()))
+  assert.ok(offers.every(offer => offer.status === 'unavailable' && offer.codes.length === 0))
+  await f.waitForBackground()
+  assert.equal(f.calls.filter(([method]) => method === 'price').length, 2)
+  assert.equal(f.errors.length, 1)
   assert.equal((await f.server.getProMonthOffer()).status, 'unavailable')
+})
+
+test('Concurrent cold-cache requests share one provider read rather than issuing a batch per visitor', async () => {
+  const f = serverFixture()
+  const offers = await Promise.all(Array.from({ length: 8 }, () => f.server.getProMonthOffer()))
+  assert.ok(offers.every(offer => offer.status === 'available'))
+  assert.equal(f.calls.filter(([method]) => method === 'price').length, 1)
+  assert.equal(f.calls.filter(([method]) => method === 'promotion').length, 5)
 })
 
 test('Explicit coupon scope expansion prevents advertising a discount restricted to a different product', async () => {

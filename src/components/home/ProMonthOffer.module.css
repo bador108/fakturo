@@ -1,64 +1,43 @@
-.section {
-  max-width: 1180px;
-  margin: -12px auto 36px;
-  padding: 0 32px;
-  color: #0c0c0e;
-}
-
-.invitation {
-  display: grid;
-  grid-template-columns: 152px minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 172px;
-  border: 1px solid #dde3d9;
+.notification {
+  position: fixed;
+  top: max(112px, calc(env(safe-area-inset-top) + 92px));
+  right: max(24px, env(safe-area-inset-right));
+  z-index: 45;
+  width: 370px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - max(112px, calc(env(safe-area-inset-top) + 92px)) - 16px);
+  padding: 24px;
+  border: 1px solid #dedfd2;
   border-radius: 18px;
   background: #fffef9;
-  box-shadow: 0 8px 28px #19251a06;
-  overflow: hidden;
+  color: #0c0c0e;
+  font-family: var(--font-dm-sans), -apple-system, system-ui, sans-serif;
+  box-shadow: 0 12px 48px #14351b1a, 0 2px 8px #14351b08;
+  overflow-y: auto;
+  animation: arrive .28s ease-out both;
 }
 
-.ticket {
-  align-self: stretch;
+.notification[hidden] {
+  display: none;
+}
+
+.notificationHeading {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
   gap: 10px;
-  padding: 22px 24px;
-  border-right: 1px dashed #c5d2c0;
-  background: #eff4e8;
-  color: #174b2c;
+  padding-right: 25px;
 }
 
-.ticketLabel,
-.ticketBottom {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-}
-
-.ticketValue {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  font-size: 52px;
-  font-weight: 600;
-  line-height: .95;
-  letter-spacing: -3px;
-}
-
-.ticketValue span {
-  font-size: 16px;
-  letter-spacing: -.4px;
-}
-
-.ticketBottom {
-  color: #587146;
-  font-size: 8px;
-  letter-spacing: .8px;
-}
-
-.invitationContent {
-  padding: 25px 28px;
+.giftBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 35px;
+  height: 35px;
+  border: 1px solid #e8dec0;
+  border-radius: 10px;
+  background: #fbf4df;
+  color: #896211;
 }
 
 .eyebrow,
@@ -72,35 +51,40 @@
   letter-spacing: .3px;
 }
 
-.invitation h2 {
-  margin: 9px 0 7px;
-  font-size: clamp(22px, 2.3vw, 29px);
+.notification h2 {
+  margin: 19px 0 10px;
+  font-size: 29px;
   font-weight: 600;
-  letter-spacing: -1px;
-  line-height: 1.15;
+  letter-spacing: -1.1px;
+  line-height: 1.08;
 }
 
-.invitationContent p {
-  max-width: 450px;
+.notificationDescription {
   margin: 0;
-  font-size: 14px;
   color: #626963;
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
-.invitationAction {
+.notificationDescription strong {
+  color: #174b2c;
+  font-weight: 600;
+}
+
+.notificationFooter {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  min-width: 176px;
-  padding: 24px 28px 24px 0;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px dashed #d8dfd0;
 }
 
 .availability {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
   color: #52664c;
   font-size: 11px;
@@ -115,21 +99,54 @@
   background: #15803d;
 }
 
+.dismissButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7d8476;
+  cursor: pointer;
+}
+
+.dismissButton:hover {
+  background: #f1f3e9;
+  color: #174b2c;
+}
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .primaryButton,
-.secondaryButton,
 .checkoutButton {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 44px;
-  padding: 12px 18px;
+  padding: 12px 14px;
   border: 1px solid transparent;
   border-radius: 10px;
   background: #15803d;
   color: #fff;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
@@ -143,19 +160,7 @@
   background: #166534;
 }
 
-.secondaryButton {
-  background: #fffef9;
-  border-color: #dce3d7;
-  color: #2e5137;
-}
-
-.secondaryButton:hover:not(:disabled) {
-  background: #eff4e8;
-  border-color: #b8c8ae;
-}
-
-.section button:focus-visible,
-.section a:focus-visible,
+.notification button:focus-visible,
 .dialog button:focus-visible,
 .dialog a:focus-visible,
 .codeInput:focus-visible {
@@ -163,10 +168,14 @@
   outline-offset: 4px;
 }
 
-.section button:disabled,
 .dialog button:disabled {
   opacity: .6;
   cursor: wait;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .dialog {
@@ -378,114 +387,32 @@
   line-height: 1.6;
 }
 
-@media (max-width: 850px) {
-  .invitation {
-    grid-template-columns: 118px minmax(0, 1fr);
-    min-height: 214px;
-  }
-
-  .ticket {
-    grid-row: span 2;
-    padding: 23px 17px;
-  }
-
-  .ticketValue {
-    font-size: 46px;
-  }
-
-  .invitationContent {
-    padding: 23px 24px 13px;
-  }
-
-  .invitationAction {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0 24px 24px;
-  }
-
-  .availability {
-    order: 2;
-  }
-}
-
 @media (max-width: 540px) {
-  .section {
-    margin-bottom: 24px;
-    padding: 0 20px;
+  .notification {
+    top: max(144px, calc(env(safe-area-inset-top) + 130px));
+    right: max(12px, env(safe-area-inset-right));
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - max(144px, calc(env(safe-area-inset-top) + 130px)) - 12px);
+    padding: 21px;
+    border-radius: 16px;
   }
 
-  .invitation {
-    grid-template-columns: 78px minmax(0, 1fr);
-    min-height: 284px;
-    border-radius: 15px;
+  .notification h2 {
+    margin-top: 16px;
+    font-size: 27px;
   }
 
-  .ticket {
-    padding: 20px 10px;
-    gap: 13px;
-    text-align: center;
-  }
-
-  .ticketLabel {
-    font-size: 8px;
-    letter-spacing: .5px;
-  }
-
-  .ticketValue {
-    align-items: center;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 45px;
-  }
-
-  .ticketValue span {
-    font-size: 14px;
-  }
-
-  .ticketBottom {
-    font-size: 7px;
-    line-height: 1.5;
-    letter-spacing: .4px;
-  }
-
-  .invitationContent {
-    padding: 23px 17px 14px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    gap: 5px;
-  }
-
-  .invitation h2 {
-    margin-top: 9px;
-    font-size: 24px;
-    letter-spacing: -.8px;
-  }
-
-  .invitationContent p {
-    font-size: 12px;
-    line-height: 1.55;
-  }
-
-  .invitationAction {
-    align-items: flex-start;
-    flex-direction: column;
+  .notificationFooter {
     gap: 10px;
-    min-width: 0;
-    padding: 0 17px 22px;
+    margin-top: 17px;
+    padding-top: 15px;
   }
 
-  .primaryButton,
-  .secondaryButton {
-    width: 100%;
-    font-size: 12px;
-  }
-
-  .availability {
-    font-size: 10px;
-    justify-content: flex-start;
+  .primaryButton {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 11px 12px;
   }
 
   .dialog {
@@ -561,8 +488,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .notification {
+    animation: none;
+  }
+
   .primaryButton,
-  .secondaryButton,
   .checkoutButton {
     transition: none;
   }
