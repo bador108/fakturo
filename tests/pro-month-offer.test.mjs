@@ -95,14 +95,29 @@ test('Used codes and shared coupon limits reduce availability without pretending
   assert.equal(evaluate().codes.length, 5)
 })
 
-function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promonth', fail = false, unexpanded = false, hang = false } = {}) {
+function serverFixture({ key = 'sk_live_fixture', selectedPriceId = 'price_promonth', fail = false, unexpanded = false, hang = false, couponProduct = 'prod_pro' } = {}) {
   const calls = [], errors = []
   let cached = null, checkTime = Date.now(), stale = false
   const list = promotions()
+  list.forEach(promo => { promo.promotion.coupon.applies_to.products = [couponProduct] })
   const sdk = {
     prices: { retrieve: async (...args) => { calls.push(['price', ...args]); if (fail) throw new Error('provider-private-error'); if (hang) return new Promise(() => {}); return price() } },
-    promotionCodes: { list: async (...args) => { calls.push(['promotion', ...args]); const promo = clone(list.find(p => p.code === args[0].code)); if (unexpanded) promo.promotion.coupon = 'coupon_shared'; return { data: [promo], has_more: false } } },
-    coupons: { retrieve: async (...args) => { calls.push(['coupon', ...args]); return coupon() } },
+    // Like Stripe, leave applies_to out unless explicitly requested, even when
+    // the promotion's parent coupon is otherwise expanded.
+    promotionCodes: { list: async (...args) => {
+      calls.push(['promotion', ...args])
+      const promo = clone(list.find(p => p.code === args[0].code))
+      if (!args[0].expand?.includes('data.promotion.coupon.applies_to')) delete promo.promotion.coupon.applies_to
+      if (unexpanded) promo.promotion.coupon = 'coupon_shared'
+      return { data: [promo], has_more: false }
+    } },
+    coupons: { retrieve: async (...args) => {
+      calls.push(['coupon', ...args])
+      const expanded = coupon()
+      expanded.applies_to.products = [couponProduct]
+      if (!args[1].expand?.includes('applies_to')) delete expanded.applies_to
+      return expanded
+    } },
   }
   class Clock extends Date { static now() { return checkTime } }
   const server = load('src/lib/promotions/pro-month-server.ts', {
@@ -130,10 +145,22 @@ test('Public availability performs bounded fixed read-only provider queries and 
   assert.equal(f.calls.filter(([method]) => method === 'price').length, 1)
   assert.equal(f.calls.filter(([method]) => method === 'promotion').length, 5)
   assert.deepEqual(f.calls.filter(([method]) => method === 'promotion').map(([, params]) => params.code), clone(pure.PRO_MONTH_CODES))
+  for (const [, params] of f.calls.filter(([method]) => method === 'promotion')) assert.deepEqual(clone(params.expand), ['data.promotion.coupon.applies_to'])
+  for (const [, , params] of f.calls.filter(([method]) => method === 'coupon')) assert.deepEqual(clone(params.expand), ['applies_to'])
   for (const call of f.calls) { const options = call.at(-1); assert.equal(options.timeout, 2000); assert.equal(options.maxNetworkRetries, 0) }
   assert.doesNotMatch(JSON.stringify(await f.server.getProMonthOffer()), /provider-private|coupon_|promo_|price_|prod_|sk_live|not-public/)
   f.age()
   assert.equal((await f.server.getProMonthOffer()).status, 'unavailable')
+})
+
+test('Explicit coupon scope expansion prevents advertising a discount restricted to a different product', async () => {
+  for (const unexpanded of [false, true]) {
+    const f = serverFixture({ couponProduct: 'prod_other', unexpanded })
+    const offer = await f.server.getProMonthOffer()
+    assert.equal(offer.status, 'unavailable')
+    assert.deepEqual(clone(offer.codes), [])
+    assert.equal(f.calls.filter(([method]) => method === 'promotion').length, 5)
+  }
 })
 
 test('Provider errors resolve to unavailable rather than preserving a successful stale offer or leaking details', async () => {

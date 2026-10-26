@@ -11,7 +11,7 @@ async function readOffer(priceId: string, codes: readonly string[]) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, REQUEST_OPTIONS)
   const [price, results] = await Promise.all([
     stripe.prices.retrieve(priceId, { expand: ['product'] }, REQUEST_OPTIONS),
-    Promise.all(codes.map(code => stripe.promotionCodes.list({ code, limit: 10, expand: ['data.promotion.coupon'] }, REQUEST_OPTIONS))),
+    Promise.all(codes.map(code => stripe.promotionCodes.list({ code, limit: 10, expand: ['data.promotion.coupon.applies_to'] }, REQUEST_OPTIONS))),
   ])
   if (price.id !== priceId) throw new Error('PROMOTION_UNVERIFIABLE')
   const promotions = await Promise.all(results.map(async (result, index) => {
@@ -20,7 +20,7 @@ async function readOffer(priceId: string, codes: readonly string[]) {
     const promotion = matches[0]
     const coupon = promotion.promotion?.coupon
     if (typeof coupon === 'string') {
-      return { ...promotion, promotion: { ...promotion.promotion, coupon: await stripe.coupons.retrieve(coupon, {}, REQUEST_OPTIONS) } }
+      return { ...promotion, promotion: { ...promotion.promotion, coupon: await stripe.coupons.retrieve(coupon, { expand: ['applies_to'] }, REQUEST_OPTIONS) } }
     }
     return promotion
   }))
