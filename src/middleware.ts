@@ -159,6 +159,9 @@ const withClerk = clerkMiddleware(async (auth, req) => {
 
 export default function middleware(req: NextRequest, ev: NextFetchEvent) {
   const { pathname } = req.nextUrl
+  // Public, read-only campaign status; all other methods and API routes retain
+  // their existing Clerk authorization boundary.
+  if (pathname === '/api/promotions/pro-month' && req.method === 'GET') return NextResponse.next()
   // Machine monitor authenticates with its own secret in the route. It must still
   // diagnose Clerk outages; all other API routes retain the existing Clerk checks.
   if (pathname === '/api/health') return NextResponse.next()

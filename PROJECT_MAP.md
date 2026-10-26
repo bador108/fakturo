@@ -16,6 +16,7 @@ Generováno z reálného stavu repa + živé Supabase schéma (ne z paměti/doha
 - **Deploy:** Vercel, auto-deploy z `master`
 - **Neznámé URL:** `src/app/[locale]/[...rest]/route.ts` vrací lokalizovanou HTTP 404 přes `lib/seo/not-found-response.ts` před streamováním layoutu. Obsahové SEO úpravy: `docs/seo-improvements-2026-10-25.md`.
 - **Blogové slugs:** `scripts/blog-route-manifest.mjs` odvozuje při buildu seznam z názvů souborů článků. Middleware posílá neznámé články do stejné 404 odpovědi; regrese ověřuje shodu seznamu s publikovaným blogem.
+- **Akce Pro:** česká homepage obsahuje `components/home/ProMonthOffer.tsx`; veřejný `GET /api/promotions/pro-month` ověřuje pět jednorázových kódů ve Stripe. Ceny a dostupnost se nesimulují. Provozní popis: `docs/landing-promo.md`.
 - **Windows:** Electron + NSIS v `desktop/`, samostatné závislosti a lockfile.
   Verze 1.1 má vlastní WPF instalátor, lokální shell a oddělený WebContentsView;
   začíná na existujícím `/dashboard`, ne na `/desktop/start`. Instalátor hostuje
