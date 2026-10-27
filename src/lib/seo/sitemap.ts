@@ -26,7 +26,7 @@ const ROUTES: Route[] = [
   { path: '/obchodni-podminky', priority: 0.2, changeFrequency: 'yearly', locales: ['cs', 'en'] },
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export function sitemapEntries(): MetadataRoute.Sitemap {
   // Každá jazyková verze je vlastní položka s odkazy na ostatní (hreflang), jak to chce Google.
   // Datum změny je jen tam, kde ho známe; nasazení samo o sobě obsah nemění.
   const pages = ROUTES.flatMap(({ path, priority, changeFrequency, locales, lastModified: modified }) => {

@@ -1,0 +1,112 @@
+@namespace sm url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace xhtml url("http://www.w3.org/1999/xhtml");
+
+/* CSS works directly on XML, without browser XSLT or JavaScript. */
+sm|urlset {
+  --green: #15803d;
+  --ink: #17251c;
+  --muted: #5b6d61;
+  display: block;
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 148px 40px 52px;
+  background: url("/logo.png") 40px 48px / 170px auto no-repeat,
+    radial-gradient(ellipse at 90% 0, #dcefe1 0, transparent 50%), #fffcf6;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  counter-reset: page;
+  -webkit-text-size-adjust: 100%;
+}
+
+sm|urlset::before {
+  content: "Mapa webu";
+  display: block;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #cbded0;
+  color: var(--green);
+  font-size: 52px;
+  font-weight: 750;
+  letter-spacing: -2px;
+  line-height: 1.1;
+}
+
+sm|url {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 20px;
+  align-content: center;
+  min-height: 52px;
+  margin-top: 10px;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid #e0e9e2;
+  border-radius: 16px;
+  counter-increment: page;
+}
+
+sm|url::before {
+  content: counter(page, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+sm|loc {
+  display: block;
+  grid-column: 2;
+  color: var(--ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+sm|lastmod {
+  display: block;
+  grid-column: 2;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+sm|lastmod::before { content: "Poslední změna · "; }
+sm|changefreq, sm|priority, xhtml|link { display: none; }
+
+sm|urlset::after {
+  content: counter(page) " veřejných adres · fakturo.online\A XML mapa webu pro vyhledávače";
+  display: block;
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  sm|urlset { padding: 112px 20px 32px; background-position: 20px 36px, 0 0, 0 0; background-size: 144px auto, auto, auto; }
+  sm|urlset::before { font-size: 38px; margin-bottom: 24px; padding-bottom: 24px; }
+  sm|url { grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; padding: 16px; }
+}
+
+/* XML has no HTML viewport meta tag. Touch browsers use a wide layout viewport;
+   size text and spacing against it so the document remains legible on phones. */
+@media (pointer: coarse) and (max-device-width: 640px) {
+  sm|urlset { max-width: none; font-size: 3.8vw; padding: 28vw 5vw 8vw; background-position: 5vw 9vw, 0 0, 0 0; background-size: 37vw auto, auto, auto; }
+  sm|urlset::before { font-size: 10vw; letter-spacing: -0.4vw; margin-bottom: 6vw; padding-bottom: 6vw; }
+  sm|url { grid-template-columns: 7vw minmax(0, 1fr); column-gap: 2vw; min-height: 12vw; margin-top: 3vw; padding: 4vw; border-radius: 4vw; }
+  sm|url::before { font-size: 3.4vw; }
+  sm|lastmod { font-size: 3vw; margin-top: 1.5vw; }
+  sm|urlset::after { font-size: 3.2vw; margin-top: 8vw; }
+}
+
+@media print {
+  sm|urlset { background: white; padding: 0; max-width: none; }
+  sm|url { break-inside: avoid; margin-top: 4px; padding: 8px; }
+}

@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test:sitemap": "node --test tests/sitemap.test.mjs",
     "desktop:install": "npm --prefix desktop ci",
     "desktop:dev": "npm --prefix desktop start",
     "desktop:build": "npm --prefix desktop run dist",
