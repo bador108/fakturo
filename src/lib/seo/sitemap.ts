@@ -16,7 +16,7 @@ const LANDINGS_MODIFIED = { cs: '2026-10-27', en: '2026-10-27' } as const
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
   ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES, lastModified: LANDINGS_MODIFIED })),
-  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
+  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-10-26' } },
   { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-10-27' } },
   { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
   { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-10-27' } },
