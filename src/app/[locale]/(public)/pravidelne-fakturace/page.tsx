@@ -34,7 +34,8 @@ export default async function PravidelneFacturacePage({ params: paramsPromise }:
 
 function Content() {
   const t = useTranslations('recurringPage')
-  const country = localeCountry(useLocale() as Locale)
+  const locale = useLocale() as Locale
+  const country = localeCountry(locale)
   const steps = t.raw('steps') as { title: string; text: string }[]
   const capabilities = t.raw('capabilities') as string[]
   const dates = t.raw('exampleDates') as string[]
@@ -99,6 +100,22 @@ function Content() {
           ))}
         </div>
       </section>
+
+      {locale === 'cs' && (
+        <section style={{ ...cont, maxWidth: 824, padding: '0 32px 64px' }}>
+          <h2 style={{ fontSize: 26, fontWeight: 600, margin: '0 0 16px' }}>Kde pravidelnou fakturu nastavíš</h2>
+          <ol style={{ paddingLeft: 24, margin: 0, color: C.fg2, fontSize: 16, lineHeight: 1.8 }}>
+            <li>V účtu s plánem Pro otevři <strong>Opakující se faktury</strong> a klikni na <strong>Nová šablona</strong>.</li>
+            <li>Zkontroluj profil dodavatele v Nastavení, vyber klienta a doplň jeho e-mail. Přidej položky, cenu a správné DPH.</li>
+            <li>Nastav opakování, datum prvního vystavení a počet dní splatnosti. Před vytvořením šablony ověř všechny údaje.</li>
+            <li>Po prvním termínu zkontroluj vystavený doklad a stav odeslání. Šablonu můžeš v přehledu pozastavit.</li>
+          </ol>
+          <p style={{ color: C.muted, fontSize: 15, lineHeight: 1.7, margin: '16px 0 0' }}>
+            Podrobný <Link href="/blog/pravidelna-fakturace" style={{ color: C.primary, textDecoration: 'underline' }}>návod k pravidelné fakturaci</Link> vysvětluje i výběr zakázek a kontrolu plateb.
+            {' '}Dostupnost funkce porovnáš v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline' }}>ceníku plánů</Link>.
+          </p>
+        </section>
+      )}
 
       {/* Capabilities */}
       <section style={{ background: C.bgSoft, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: '80px 0' }}>

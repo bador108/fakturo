@@ -110,6 +110,28 @@ export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Blo
                 <Inline text={block.text} />
               </blockquote>
             )
+          case 'table':
+            return (
+              <div key={i} style={{ margin: '0 0 28px' }}>
+                <p aria-hidden="true" style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '0 0 12px' }}>{block.caption}</p>
+                <p className="md:hidden" style={{ fontSize: 13, color: C.muted, margin: '0 0 10px' }}>Tabulku můžeš posunout do strany →</p>
+                <div role="region" aria-label={block.caption} tabIndex={0} style={{ overflowX: 'auto' }}>
+                <table style={{ ...bodyText, width: '100%', minWidth: 640, borderCollapse: 'collapse', fontSize: 15 }}>
+                  <caption className="sr-only">{block.caption}</caption>
+                  <thead>
+                    <tr>{block.headers.map((text, j) => <th key={j} scope="col" style={{ padding: '12px 16px', textAlign: 'left', background: C.soft, borderBottom: `1px solid ${C.border}` }}>{text}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, j) => (
+                      <tr key={j}>{row.map((text, k) => k === 0
+                        ? <th key={k} scope="row" style={{ padding: '12px 16px', textAlign: 'left', verticalAlign: 'top', borderBottom: `1px solid ${C.border}` }}><Inline text={text} /></th>
+                        : <td key={k} style={{ padding: '12px 16px', verticalAlign: 'top', borderBottom: `1px solid ${C.border}` }}><Inline text={text} /></td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+                </div>
+              </div>
+            )
           case 'tip':
             return (
               <aside

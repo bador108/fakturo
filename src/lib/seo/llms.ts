@@ -70,6 +70,10 @@ function blockToMarkdown(b: Block): string {
   switch (b.t) {
     case 'h2': return `### ${b.text}`
     case 'p': return b.text
+    case 'table': {
+      const row = (cells: string[]) => `| ${cells.map(cell => cell.replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ')} |`
+      return [b.caption, '', row(b.headers), row(b.headers.map(() => '---')), ...b.rows.map(row)].join('\n')
+    }
     case 'ul': return b.items.map(i => `- ${i}`).join('\n')
     case 'ol': return b.items.map((i, n) => `${n + 1}. ${i}`).join('\n')
     case 'quote': return `> ${b.text}`

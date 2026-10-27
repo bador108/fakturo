@@ -1,6 +1,12 @@
 'use client'
 
 import { isPrivatePath, readConsent } from '@/components/consent/consent'
+import { LANDING_SLUGS } from '@/lib/seo/landing-routes'
+
+// Injected by next.config.mjs from published filenames; no article bodies enter
+// the client bundle. Without the manifest, retain anonymous article grouping.
+declare const __FAKTURO_BLOG_SLUGS__: readonly string[]
+const blogSlugs = new Set(typeof __FAKTURO_BLOG_SLUGS__ === 'undefined' ? [] : __FAKTURO_BLOG_SLUGS__)
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-9EVBD9KGW0'
 const ORIGIN = 'https://fakturo.online'
@@ -111,10 +117,14 @@ export function analyticsPath(input: string): string | null {
   if (!first) return prefix || '/'
   if (first === 'clients') return `${prefix}/clients${parts.length > 1 ? '/[client]' : ''}`
   if (first === 'invoices') return `${prefix}/invoices${parts.length > 1 ? parts[1] === 'new' ? '/new' : '/[invoice]' : ''}`
-  if (first === 'blog') return `${prefix}/blog${parts.length > 1 ? '/[article]' : ''}`
+  if (first === 'blog') {
+    if (parts.length === 1) return `${prefix}/blog`
+    const published = (!locale || locale === 'cs') && parts.length === 2 && blogSlugs.has(parts[1])
+    return `${prefix}/blog/${published ? parts[1] : '[article]'}`
+  }
   if (first === 'settings') return `${prefix}/settings${parts[1] === 'ai' ? '/ai' : ''}`
   if (first === 'sign-up' || first === 'sign-in') return `${prefix}/${first}`
-  const staticRoutes = ['generator', 'dashboard', 'expenses', 'recurring', 'finance', 'import', 'zpravy', 'dane', 'checkout', 'kontakt', 'pravidelne-fakturace', 'obchodni-podminky', 'funkce', 'gdpr', 'cenik', 'o-nas', 'kalkulacka-dph']
+  const staticRoutes: readonly string[] = ['generator', 'dashboard', 'expenses', 'recurring', 'finance', 'import', 'zpravy', 'dane', 'checkout', 'kontakt', 'pravidelne-fakturace', 'obchodni-podminky', 'funkce', 'gdpr', 'cenik', 'o-nas', 'kalkulacka-dph', ...LANDING_SLUGS]
   return staticRoutes.includes(first) && parts.length === 1 ? `${prefix}/${first}` : `${prefix}/[page]`
 }
 

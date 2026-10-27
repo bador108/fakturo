@@ -4,12 +4,15 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import { webcrypto } from 'node:crypto'
 import ts from 'typescript'
+import { blogRouteSlugs } from '../scripts/blog-route-manifest.mjs'
 
 const compile = file => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText
 const helper = compile('src/lib/analytics/product-events.ts')
 const consent = compile('src/components/consent/consent.ts')
+const landingModule = { exports: {} }
+vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), { module: landingModule, exports: landingModule.exports })
 const storage = () => {
   const values = new Map()
   let touches = 0
@@ -19,14 +22,21 @@ const storage = () => {
     setItem(key, value) { touches++; values.set(key, value) },
   }
 }
-function browser({ granted = true, path = '/dashboard', cache = storage(), crypto = webcrypto, referrer = '' } = {}) {
+function browser({ granted = true, path = '/dashboard', cache = storage(), crypto = webcrypto, referrer = '', manifest = blogRouteSlugs } = {}) {
   const document = { cookie: granted ? 'fakturo_consent=granted' : '', referrer }
   const window = { location: { pathname: new URL(path, 'https://fakturo.online').pathname, href: new URL(path, 'https://fakturo.online').href }, sessionStorage: cache, crypto }
   const globals = { window, document, URL, TextEncoder, Uint8Array, process: { env: {} } }
   const consentModule = { exports: {} }
   vm.runInNewContext(consent, { ...globals, module: consentModule, exports: consentModule.exports })
   const module = { exports: {} }
-  vm.runInNewContext(helper, { ...globals, module, exports: module.exports, require: () => consentModule.exports })
+  vm.runInNewContext(helper, {
+    ...globals, module, exports: module.exports, __FAKTURO_BLOG_SLUGS__: manifest,
+    require: name => {
+      if (name === '@/components/consent/consent') return consentModule.exports
+      if (name === '@/lib/seo/landing-routes') return landingModule.exports
+      throw new Error(`Unexpected client dependency: ${name}`)
+    },
+  })
   return { api: module.exports, document, window, cache, events: () => Array.from(window.dataLayer ?? [], row => JSON.parse(JSON.stringify(Array.from(row)))).filter(row => row[0] === 'event') }
 }
 
@@ -78,6 +88,29 @@ test('Routes never expose query tokens, customer names, document IDs or shared d
   assert.equal(api.analyticsPath('/sign-in/sso-callback?code=oauth-secret'), '/sign-in')
   assert.equal(api.analyticsPath('/unrecognized-customer-secret'), '/[page]')
   assert.equal(api.analyticsPath('/en/blog/fakturace'), '/en/blog/[article]')
+})
+
+test('Published SEO pages stay distinguishable while arbitrary suffixes and query data remain redacted', () => {
+  const { api } = browser()
+  for (const slug of blogRouteSlugs) {
+    for (const prefix of ['', '/cs']) {
+      assert.equal(api.analyticsPath(`${prefix}/blog/${slug}?email=private@example.com#secret`), `${prefix}/blog/${slug}`)
+      assert.equal(api.analyticsPath(`${prefix}/blog/${slug}/customer-id`), `${prefix}/blog/[article]`)
+    }
+  }
+  for (const slug of landingModule.exports.LANDING_SLUGS) {
+    for (const prefix of ['', '/en']) {
+      assert.equal(api.analyticsPath(`${prefix}/${slug}?invoice=private-id`), `${prefix}/${slug}`)
+      assert.equal(api.analyticsPath(`${prefix}/${slug}/private-id`), `${prefix}/[page]`)
+    }
+  }
+  assert.equal(api.analyticsPath('/blog/private-customer'), '/blog/[article]')
+  assert.equal(api.analyticsPath('/blog/vzor-faktury%2Fprivate-id'), '/blog/[article]')
+  assert.equal(browser({ manifest: [] }).api.analyticsPath('/blog/vzor-faktury'), '/blog/[article]')
+  const b = browser({ path: '/faktura-online-zdarma?email=private@example.com' })
+  assert.equal(b.api.trackMarketingCta('generator', 'landing', { locale: 'cs' }), true)
+  assert.equal(b.events()[0][2].page_location, 'https://fakturo.online/faktura-online-zdarma')
+  assert(!JSON.stringify(b.window.dataLayer).includes('private@example.com'))
 })
 
 test('Registration is deduplicated across concurrent calls and reloads without persisting or sending the account ID', async () => {

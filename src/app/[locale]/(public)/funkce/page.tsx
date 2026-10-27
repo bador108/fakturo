@@ -109,6 +109,12 @@ function FunkceContent({ locale }: { locale: Locale }) {
               <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
                 {f.items.map(item => <CheckItem key={item} text={item} />)}
               </ul>
+              {locale === 'cs' && idx === 0 && (
+                <Link href="/blog/qr-platba-na-fakture" style={{ color: C.primary, fontSize: 14, textDecoration: 'underline', textUnderlineOffset: 3 }}>Jak funguje QR platba na faktuře</Link>
+              )}
+              {locale === 'cs' && idx === 3 && (
+                <Link href="/cenik" style={{ color: C.primary, fontSize: 14, textDecoration: 'underline', textUnderlineOffset: 3 }}>Porovnat rozsah plánů Start a Pro</Link>
+              )}
             </div>
           ))}
         </div>

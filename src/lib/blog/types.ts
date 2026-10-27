@@ -3,6 +3,7 @@ export type Block =
   | { t: 'p'; text: string }
   | { t: 'ul'; items: string[] }
   | { t: 'ol'; items: string[] }
+  | { t: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { t: 'quote'; text: string }
   | { t: 'tip'; title: string; text: string }
   // Ukázka dokladu: obrázek z public/, volitelně odkaz na PDF ke stažení
