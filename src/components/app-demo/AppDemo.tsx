@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 import { cn } from '@/lib/utils'
 import { useLoopClock, usePageVisible } from '../demo/useLoopClock'
 import { APP, BrowserBar, DesktopSidebar, AccountBar } from './DesktopChrome'
@@ -52,7 +53,7 @@ export function AppDemo() {
   const frame = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.7)
   const inView = useInView(ref, { margin: '-15% 0px' })
-  const reduced = useReducedMotion() ?? false
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)') !== false
   const [stillPage, setStillPage] = useState(0)
   const pageVisible = usePageVisible()
   const { t: clock, seek } = useLoopClock(inView && pageVisible && !reduced, LOOP)
