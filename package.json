@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "test:sitemap": "node --test tests/sitemap.test.mjs",
+    "seo:seznam": "node scripts/seznam-indexnow.mjs",
+    "test:seznam": "node --test tests/seznam-indexnow.test.mjs",
     "desktop:install": "npm --prefix desktop ci",
     "desktop:dev": "npm --prefix desktop start",
     "desktop:build": "npm --prefix desktop run dist",
@@ -20,7 +22,7 @@
     "ai:check": "node scripts/check-faktik-ai.mjs",
     "test:assistant": "node scripts/test-assistant.mjs",
     "test:product": "node --test tests/forms-cache.test.mjs tests/generator-handoff.test.mjs tests/generator-session.test.mjs tests/onboarding.test.mjs tests/product-analytics.test.mjs tests/account-avatar.test.mjs",
-    "test:regression": "node --test tests/security-boundaries.test.mjs tests/ui-recovery.test.mjs tests/payments-jobs.test.mjs tests/invoice-persistence.test.mjs tests/database-integrity.test.mjs tests/import-integrity.test.mjs tests/storage-backup.test.mjs tests/runtime-reliability.test.mjs tests/email-delivery.test.mjs tests/email-delivery-database.test.mjs tests/db-restore.test.mjs tests/number-input-browser.test.mjs tests/form-rendering.test.mjs tests/not-found-response.test.mjs tests/blog-routing.test.mjs tests/pro-month-offer.test.mjs"
+    "test:regression": "node --test tests/security-boundaries.test.mjs tests/ui-recovery.test.mjs tests/payments-jobs.test.mjs tests/invoice-persistence.test.mjs tests/database-integrity.test.mjs tests/import-integrity.test.mjs tests/storage-backup.test.mjs tests/runtime-reliability.test.mjs tests/email-delivery.test.mjs tests/email-delivery-database.test.mjs tests/db-restore.test.mjs tests/number-input-browser.test.mjs tests/form-rendering.test.mjs tests/not-found-response.test.mjs tests/blog-routing.test.mjs tests/pro-month-offer.test.mjs tests/seznam-indexnow.test.mjs"
   },
   "dependencies": {
     "@bible-strong/avatar-web": "0.1.0",

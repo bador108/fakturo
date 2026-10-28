@@ -33,10 +33,13 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     title: t('title'),
     description: t('description'),
     manifest: '/manifest.webmanifest',
-    // Ověření vlastnictví v Google Search Console a Bing Webmaster Tools — kód se vloží do proměnné ve Vercelu.
+    // Veřejné ověřovací kódy vyhledávačů se nastavují v prostředí Vercelu.
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION,
-      other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+      other: {
+        ...(process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {}),
+        ...(process.env.SEZNAM_SITE_VERIFICATION ? { 'seznam-wmt': process.env.SEZNAM_SITE_VERIFICATION } : {}),
+      },
     },
     appleWebApp: { capable: true, title: 'Fakturo', statusBarStyle: 'default', startupImage: startupImages },
     icons: { icon: '/icon.png', apple: '/icons/apple-touch-icon.png' },
