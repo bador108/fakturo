@@ -84,6 +84,8 @@ test('Any noindex, non-HTML or missing/foreign canonical page fails before submi
     assert.ok(!network.calls.some(call => call.url === ENDPOINT))
   }
   verifyPage(article, html(article), new Headers({ 'content-type': 'text/html' }))
+  // The deployed homepage emits the equivalent origin URL without a trailing slash.
+  verifyPage(home, html(SITE), new Headers({ 'content-type': 'text/html' }))
 })
 
 test('Redirects, provider failures, oversized responses and mismatched/BOM key fail closed', async () => {

@@ -81,7 +81,9 @@ export function verifyPage(url, html, headers) {
     if (/^<meta\b/i.test(tag) && /^(?:robots|seznambot|googlebot)$/i.test(attr.name ?? '') && /\b(?:noindex|none)\b/i.test(attr.content ?? '')) throw new Error('Stránka zakazuje indexaci.')
     if (/^<link\b/i.test(tag) && (attr.rel ?? '').toLowerCase().split(/\s+/).includes('canonical')) canonicals.push(attr.href)
   }
-  if (canonicals.length !== 1 || canonicals[0] !== url) throw new Error('Stránka nemá právě jednu shodnou kanonickou URL.')
+  let canonical
+  try { canonical = canonicals.length === 1 ? new URL(canonicals[0]).href : undefined } catch { /* Invalid canonical fails below. */ }
+  if (canonical !== url) throw new Error('Stránka nemá právě jednu shodnou kanonickou URL.')
 }
 
 export async function notifySeznam({ urls, key, submit = false, fetcher = fetch }) {
