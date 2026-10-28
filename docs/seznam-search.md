@@ -5,6 +5,7 @@
 - Kanonická adresa webu je `https://fakturo.online` (bez `www`).
 - `https://fakturo.online/robots.txt` už oznamuje mapu `https://fakturo.online/sitemap.xml`. Druhá sitemapa pro Seznam není potřeba.
 - Serverové HTML podporuje značku `seznam-wmt` z proměnné `SEZNAM_SITE_VERIFICATION`. Ověření Googlu a Bingu zůstává zachované.
+- SeznamBot i kontrolní nástroj IndexNow dostávají metadata přímo v `<head>`. Next.js u běžného prohlížeče dál může metadata streamovat; výchozí seznam ostatních robotů je zachovaný. Při upgradu Nextu ověř také jeho import seznamu robotů v `next.config.mjs`.
 - Nástroj `npm run seo:seznam` připraví nebo výslovně odešle oznámení změněných veřejných URL přes Seznam IndexNow.
 - IndexNow má vlastní kořenový textový klíč v `public/`. Tento soubor je veřejný důkaz vlastnictví podle protokolu a musí na webu zůstat. Není to heslo ani ověřovací kód Seznam Webmasteru.
 

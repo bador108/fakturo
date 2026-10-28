@@ -1,5 +1,6 @@
 export const SITE = 'https://fakturo.online'
 export const ENDPOINT = 'https://search.seznam.cz/indexnow'
+export const PREFLIGHT_USER_AGENT = 'Fakturo-IndexNow-Preflight/1.0'
 const MAX_BYTES = 2_000_000
 const MAX_URLS = 10_000
 const PRIVATE_ROUTES = new Set(['api', 'dashboard', 'sign-in', 'sign-up', 'checkout', 'desktop', 'settings', 'invoices', 'clients', 'expenses', 'finance', 'recurring', 'import', 'dane', 'zpravy', 'f', 'ucetni'])
@@ -56,7 +57,7 @@ async function responseText(response, limit = MAX_BYTES) {
 }
 
 async function get(fetcher, url, limit) {
-  const response = await fetcher(url, { redirect: 'manual', signal: AbortSignal.timeout(15_000), headers: { Accept: 'text/html, application/xml, text/plain' } })
+  const response = await fetcher(url, { redirect: 'manual', signal: AbortSignal.timeout(15_000), headers: { Accept: 'text/html, application/xml, text/plain', 'User-Agent': PREFLIGHT_USER_AGENT } })
   if (response.status !== 200 || response.redirected || response.url && response.url !== url) throw new Error(`Kontrola HTTP selhala (${response.status}).`)
   return { response, text: await responseText(response, limit) }
 }
