@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Sans } from 'next/font/google'
 import { notFound } from 'next/navigation'
-import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
+import { hasLocale } from 'next-intl'
+import { getMessages, getTimeZone, getTranslations, setRequestLocale } from 'next-intl/server'
+import { ClientIntlProvider } from '@/components/i18n/ClientIntlProvider'
 import { routing } from '@/i18n/routing'
 import { pick } from '@/i18n/messages'
 import { LOCALE_DEFAULT_COUNTRY, COUNTRIES } from '@/lib/countries'
@@ -58,7 +59,7 @@ export default async function LocaleLayout({ children, params: paramsPromise }: 
   const { locale } = await paramsPromise
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
-  const messages = await getMessages()
+  const [messages, timeZone] = await Promise.all([getMessages(), getTimeZone()])
 
   return (
     // Clerk je jen v layoutech appky a přihlášení (AppClerkProvider) — veřejný web ho nenačítá.
@@ -66,7 +67,7 @@ export default async function LocaleLayout({ children, params: paramsPromise }: 
       <head><style dangerouslySetInnerHTML={{ __html: PWA_LAUNCH_CSS }} /></head>
       <body className={`${dmSans.className} ${dmSans.variable} bg-slate-50 text-slate-900 antialiased`}>
         {/* Každá skupina stránek si přidává vlastní překlady; sem patří jen to, co je všude. */}
-        <NextIntlClientProvider messages={pick(messages, ['common', 'country', 'consent', 'support'])}>
+        <ClientIntlProvider locale={locale} timeZone={timeZone} messages={pick(messages, ['common', 'country', 'consent', 'support'])}>
           <PwaLaunchScreen />
           <CursorPreferenceLoader />
           <ToastProvider>{children}</ToastProvider>
@@ -74,7 +75,7 @@ export default async function LocaleLayout({ children, params: paramsPromise }: 
           <SiteAnalytics />
           <ServiceWorkerRegister />
           <FaktikMount locale={locale} />
-        </NextIntlClientProvider>
+        </ClientIntlProvider>
       </body>
     </html>
   )
