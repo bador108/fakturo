@@ -1,7 +1,8 @@
 'use client'
 
 import { useRef, type PointerEvent } from 'react'
-import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import { useMediaQuery } from '@/lib/useMediaQuery'
 import { DeviceFrame, DEVICE, type Touch } from './DeviceFrame'
 import { DashboardScreen } from './DashboardScreen'
 import { FormScreen } from './FormScreen'
@@ -40,7 +41,7 @@ function Screen({ scene, t }: { scene: Scene; t: number }) {
 export function PhoneDemo() {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { margin: '-15% 0px' })
-  const reduced = useReducedMotion() ?? false
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)') !== false
   const pageVisible = usePageVisible()
   const { t: clock } = useLoopClock(inView && pageVisible && !reduced, LOOP)
   // s omezeným pohybem stojí ukázka na hotovém přehledu
