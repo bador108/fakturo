@@ -15,8 +15,9 @@ const withNextIntl = config => ({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  // Keep Next's crawler defaults while putting Seznam's metadata in the HTML head.
-  htmlLimitedBots: new RegExp(`(?:${HTML_LIMITED_BOT_UA_RE.source})|SeznamBot|Fakturo-IndexNow-Preflight`, HTML_LIMITED_BOT_UA_RE.flags),
+  // Keep crawler metadata in the initial head, including Google's smartphone bot.
+  // Preserve Next's defaults and keep metadata streaming for ordinary browsers.
+  htmlLimitedBots: new RegExp(`(?:${HTML_LIMITED_BOT_UA_RE.source})|Googlebot|SeznamBot|Fakturo-IndexNow-Preflight`, HTML_LIMITED_BOT_UA_RE.flags),
   webpack(config, { webpack }) {
     config.plugins.push(new webpack.DefinePlugin({ __FAKTURO_BLOG_SLUGS__: JSON.stringify(blogRouteSlugs) }))
     return config

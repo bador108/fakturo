@@ -12,13 +12,13 @@ const xml = (...urls) => `<?xml version="1.0"?><urlset xmlns="http://www.sitemap
 const html = (url, extra = '') => `<html><head><link rel="canonical" href="${url}">${extra}</head><body>Fakturo</body></html>`
 const response = (text, headers = {}) => new Response(text, { headers: { 'content-type': 'text/html', ...headers } })
 
-test('Seznam and preflight receive head metadata without changing Next crawler defaults or browser streaming', () => {
+test('search crawlers and preflight receive head metadata without changing Next defaults or browser streaming', () => {
   const require = createRequire(import.meta.url)
   const { HTML_LIMITED_BOT_UA_RE } = require('next/dist/shared/lib/router/utils/html-bots')
   const configured = nextConfig.htmlLimitedBots
   assert.ok(configured.source.includes(HTML_LIMITED_BOT_UA_RE.source))
   assert.equal(configured.flags, HTML_LIMITED_BOT_UA_RE.flags)
-  for (const agent of ['SeznamBot/4.0', 'seznambot', PREFLIGHT_USER_AGENT, 'Bingbot/2.0', 'Twitterbot', 'Slackbot', 'Google-InspectionTool', 'Chrome-Lighthouse']) assert.equal(configured.test(agent), true, agent)
+  for (const agent of ['Googlebot', 'Mozilla/5.0 (Linux; Android 6.0.1) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', 'SeznamBot/4.0', 'seznambot', PREFLIGHT_USER_AGENT, 'Bingbot/2.0', 'Twitterbot', 'Slackbot', 'Google-InspectionTool', 'Chrome-Lighthouse']) assert.equal(configured.test(agent), true, agent)
   for (const agent of ['Mozilla/5.0 Chrome/153.0.0.0 Safari/537.36', 'undici']) assert.equal(configured.test(agent), false, agent)
 })
 
