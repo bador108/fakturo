@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { HTML_LIMITED_BOT_UA_RE } from 'next/dist/shared/lib/router/utils/html-bots.js'
 import { blogRouteSlugs } from './scripts/blog-route-manifest.mjs'
 
 // Totéž, co dělá plugin next-intl pro webpack (alias na src/i18n/request.ts). Plugin sám nepoužíváme:
@@ -14,6 +15,9 @@ const withNextIntl = config => ({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Keep crawler metadata in the initial head, including Google's smartphone bot.
+  // Preserve Next's defaults and keep metadata streaming for ordinary browsers.
+  htmlLimitedBots: new RegExp(`(?:${HTML_LIMITED_BOT_UA_RE.source})|Googlebot|SeznamBot|Fakturo-IndexNow-Preflight`, HTML_LIMITED_BOT_UA_RE.flags),
   webpack(config, { webpack }) {
     config.plugins.push(new webpack.DefinePlugin({ __FAKTURO_BLOG_SLUGS__: JSON.stringify(blogRouteSlugs) }))
     return config
