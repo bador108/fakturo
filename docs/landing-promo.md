@@ -13,3 +13,27 @@ Na české homepage se ihned po ověření dostupnosti objeví plovoucí oznáme
 - Aktivní předplatné se dál spravuje přes existující zákaznický portál. Akce neslibuje zpětné zvýhodnění stávajících předplatitelů a nezakládá druhé předplatné.
 
 Ověření zahrnuje jednotkové testy `tests/pro-month-offer.test.mjs`, existující platební a přihlašovací regrese a skutečný prohlížeč. Chybové a vyčerpané stavy lze při vizuální kontrole simulovat; skutečné veřejné API se před zveřejněním ověřuje odděleně. Testování nesmí spotřebovat jednorázový kód ani založit živé předplatné.
+
+## Vizuální úprava 2. 11. 2026
+
+Oznámení používá lokální variabilní písmo Geist z existujících fontů projektu,
+světlou šalvějovou plochu a vrstvenou ilustraci dárkového kuponu vytvořenou v CSS.
+Nadpis „První měsíc na nás“ doplňuje výslovná informace o měsíci Fakturo Pro zdarma.
+Grafika je dekorativní a skrytá pro čtečky; neobsahuje použitelný promo kód.
+Pět dílků pod aktuálním počtem odpovídá skutečně ověřené dostupnosti.
+Tlačítko „Vybrat kupon zdarma“ otevírá stávající dialog; cena obnovy a možnost
+zrušení jsou viditelné přímo v oznámení.
+
+Inspirace: typografická hierarchie [Linear](https://linear.app/) a práce s hloubkou
+na [Raycast Pro](https://www.raycast.com/pro). Původní blok „PRO / 01 měsíc“ byl odstraněn.
+Návrh používá vlastní ilustraci a barvy Faktura, bez převzatých značek a obrázků.
+Na počítači je karta vlevo dole; na mobilu má šířku viewportu s okraji a odsazení
+nad plovoucími ovladači. Při malé výšce lze obsah oznámení posouvat.
+
+Logika nabídky, ověření dostupnosti, checkout a paměť zavření zůstávají stejné.
+Ověřeno: lint, TypeScript a lokální browser QA se syntetickými kódy při šířkách
+1280, 768, 390 a 320 px (otevření, Escape a návrat fokusu, změna počtu z pěti na dva,
+vyčerpaný stav). Kupon se neuplatňoval a checkout se neotevíral.
+Při 320 px má homepage již existující přesah na 368 px i bez oznámení;
+samotné oznámení a jeho obsah nepřetékají.
+Finální náhledy jsou v output/promo-final-*.png. Produkčním cílem je webový Vercel projekt `fakturo` s doménou `fakturo.online`.

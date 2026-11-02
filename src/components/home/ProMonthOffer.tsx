@@ -2,12 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import localFont from 'next/font/local'
 import { ArrowRight, Check, Copy, Gift, RefreshCw, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { authReturnHref } from '@/lib/auth/return-to'
 import { useSignedIn } from '@/lib/useSignedIn'
 import { PRO_MONTH_CHECKOUT, type ProMonthOffer as Offer } from '@/lib/promotions/pro-month'
 import styles from './ProMonthOffer.module.css'
+
+const offerFont = localFont({ src: '../../app/fonts/GeistVF.woff', display: 'swap', weight: '100 900' })
 
 const UNAVAILABLE: Offer = { status: 'unavailable', codes: [], total: 5, monthlyAmount: 0, currency: 'CZK' }
 const CODE = /^FAKTURO-[A-Z0-9]{6}$/
@@ -180,26 +183,40 @@ export function ProMonthOffer() {
     <>
       <div role="status" aria-live="polite" aria-atomic="true" className={styles.announcement}>{available && notificationReady && !dismissed ? 'Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.' : ''}</div>
       {available && notificationReady && !dismissed && <section
-        className={styles.notification}
+        className={`${styles.notification} ${offerFont.className}`}
         aria-labelledby="pro-month-offer-title"
         data-pro-month-notification
         hidden={blockedByDialog}
       >
         <button type="button" className={styles.dismissButton} aria-label="Zavřít oznámení" onClick={dismissNotification}><X size={17} aria-hidden="true" /></button>
-        <div className={styles.notificationHeading}>
-          <span className={styles.giftBadge} aria-hidden="true"><Gift size={19} /></span>
-          <span className={styles.eyebrow}>Malý dárek do začátku</span>
+        <div className={styles.offerEyebrow}><Gift size={14} aria-hidden="true" /> Malý dárek na velký start</div>
+        <div className={styles.offerHero}>
+          <div className={styles.offerCopy}>
+            <h2 id="pro-month-offer-title">První měsíc<br /><span>na nás.</span></h2>
+            <p className={styles.notificationDescription}>Vyzkoušej Fakturo Pro.<br />Na celý měsíc zdarma.</p>
+          </div>
+          <div className={styles.voucherArt} aria-hidden="true">
+            <div className={styles.voucherBack} />
+            <div className={styles.voucher}>
+              <span className={styles.voucherBrand}>fakturo</span>
+              <span className={styles.voucherValue}>0<span>Kč</span></span>
+              <span className={styles.voucherCaption}>Tvůj první měsíc</span>
+              <span className={styles.voucherStub}>Fakturo Pro <ArrowRight size={12} /></span>
+            </div>
+          </div>
         </div>
-        <h2 id="pro-month-offer-title">První měsíc Pro<br />je na nás.</h2>
-        <p className={styles.notificationDescription}>Vyzkoušej všechny funkce za <strong>0 Kč.</strong><br />Poté {monthlyPrice} měsíčně, pokud předplatné nezrušíš.</p>
-        <div className={styles.notificationFooter}>
-          <span className={styles.availability}><span aria-hidden="true" /> {offer.codes.length} z {offer.total} kódů</span>
-          <button ref={trigger} type="button" className={styles.primaryButton} onClick={showOffer}>Získat měsíc zdarma <ArrowRight size={15} aria-hidden="true" /></button>
+        <div className={styles.availability}>
+          <p><span>Dostupné kupony</span><strong>{offer.codes.length} z {offer.total}</strong></p>
+          <div className={styles.availabilityTrack} aria-hidden="true">
+            {Array.from({ length: offer.total }, (_, index) => <span key={index} data-available={index < offer.codes.length} />)}
+          </div>
         </div>
+        <button ref={trigger} type="button" className={styles.offerAction} onClick={showOffer}>Vybrat kupon zdarma <span><ArrowRight size={17} aria-hidden="true" /></span></button>
+        <p className={styles.renewalTerms}>Poté {monthlyPrice} / měsíc. Zrušení kdykoliv.</p>
       </section>}
       <dialog
         ref={dialog}
-        className={styles.dialog}
+        className={`${styles.dialog} ${offerFont.className}`}
         aria-labelledby="pro-month-dialog-title"
         aria-describedby="pro-month-dialog-description"
         onClose={closeOffer}
