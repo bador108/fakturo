@@ -299,7 +299,7 @@ export default function GeneratorPage() {
 
       <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
         {session.status === 'unavailable' && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-700"><p>{copy.sessionFailed}</p><button type="button" onClick={() => { void session.verify().catch(() => {}) }} className="mt-2 text-brand underline">{copy.continue}</button></div>}
-        <fieldset disabled={session.status !== 'ready'} className="min-w-0 space-y-6" style={session.status !== 'ready' ? { visibility: 'hidden' } : undefined}>
+        {/* Public page information is visible before session verification; only draft data needs the privacy boundary below. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
@@ -307,7 +307,7 @@ export default function GeneratorPage() {
           </div>
           <button
             onClick={downloadPdf}
-            disabled={loading || !form.sender_name || !form.client_name}
+            disabled={session.status !== 'ready' || loading || !form.sender_name || !form.client_name}
             className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
           >
             <FileDown className="h-4 w-4" />
@@ -315,6 +315,7 @@ export default function GeneratorPage() {
           </button>
         </div>
 
+        <fieldset disabled={session.status !== 'ready'} className="min-w-0 space-y-6" style={session.status !== 'ready' ? { visibility: 'hidden' } : undefined}>
         <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500 space-y-2">
           <p>{copy.localDraft}</p>
           {restored && <p role="status" className="text-brand">{copy.restored}</p>}
