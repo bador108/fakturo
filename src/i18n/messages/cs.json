@@ -860,10 +860,10 @@
         "desc": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu.",
         "items": [
           "Doplnění firmy z ARESu podle IČO",
-          "Výběr uložených klientů; šablony položek v plánu Pro",
-          "Pravidelné faktury ze šablon — plán Pro",
+          "Našeptávání klientů a položek z adresáře",
+          "Šablony pro opakované typy faktur",
           "Automatický výpočet DPH (0 %, 12 %, 21 %)",
-          "Cizí měny EUR a USD s kurzy ČNB — od plánu Start",
+          "Víceměnové faktury — CZK, EUR, USD s kurzy ČNB",
           "PDF ke stažení nebo odeslání přímo z aplikace",
           "QR platba přímo na faktuře"
         ]
@@ -883,10 +883,10 @@
         "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
         "items": [
           "Párování plateb z nahraného výpisu banky (CSV i ABO)",
-          "Automatické upomínky klientům — plán Pro",
+          "Upomínky — první, druhá, třetí. Tón si nastavíš.",
           "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
           "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
-          "Faktury v PDF; výdaje a účetní exporty od plánu Start"
+          "Export faktur a výdajů do CSV, faktury i v PDF"
         ]
       },
       {
@@ -894,10 +894,10 @@
         "desc": "Předej podklady účetní jedním kliknutím.",
         "items": [
           "Faktury v PDF ke stažení",
-          "Pohoda XML, ISDOC a UBL pro účetní programy — od plánu Start",
+          "Pohoda XML, ISDOC a UBL pro účetní programy",
           "Přehled příjmů po měsících",
           "Faktury pro plátce i neplátce DPH",
-          "Přenesená daňová povinnost; cizí měny od plánu Start"
+          "Přenesená daňová povinnost a cizí měny"
         ]
       },
       {
@@ -905,7 +905,7 @@
         "desc": "Fakturuj odkudkoliv — i z telefonu.",
         "items": [
           "Responzivní webová aplikace bez instalace",
-          "Vyplnění faktury a stažení PDF přímo z mobilu",
+          "Vystav fakturu z mobilu za méně než minutu",
           "Ikona na ploše jako u běžné aplikace",
           "Oznámení o fakturách po splatnosti",
           "Funguje na iOS i Androidu"

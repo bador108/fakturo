@@ -9,7 +9,7 @@ export const jakVystavitFakturu: Post = {
     'Vystav první fakturu online zdarma a bez registrace. Postup pro OSVČ: údaje podle IČO, položky, kontrola částky a stažení PDF s QR platbou.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-10-27',
+  updated: '2026-11-03',
   related: ['vzor-faktury', 'nalezitosti-faktury', 'qr-platba-na-fakture'],
   howTo: true,
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT],
@@ -39,11 +39,6 @@ export const jakVystavitFakturu: Post = {
         'Přidej položky. Popiš, co jsi dodal, množství a cenu za jednotku.',
         'Zkontroluj částku k úhradě, číslo účtu a variabilní symbol a ulož fakturu jako PDF.',
       ],
-    },
-    {
-      t: 'figure', src: '/screenshots/new-invoice.png', width: 555, height: 847,
-      alt: 'Formulář nové faktury ve Fakturu: dodavatel, odběratel, položky, platební údaje a součet.',
-      caption: 'Ukázka formuláře v přihlášeném účtu Fakturo. Nejprve vyplň údaje obou stran, potom položky a cenu. Veřejný generátor pracuje se stejnými základními údaji.',
     },
     { t: 'h2', text: 'Číslování faktur' },
     {

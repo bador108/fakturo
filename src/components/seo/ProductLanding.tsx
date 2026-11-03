@@ -5,7 +5,6 @@ import { setRequestLocale } from 'next-intl/server'
 import { PostBody } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
-import { LandingCta } from '@/components/seo/LandingCta'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
 import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo/product'
@@ -44,7 +43,6 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const cs = locale === 'cs'
   const path = (p: string) => localizedPath(locale, p)
   const isGenerator = slug === 'generator-faktur'
-  const generatorFirst = !['faktury-online', 'online-fakturace'].includes(slug)
 
   return (
     <>
@@ -69,12 +67,12 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: -3, maxWidth: 860, margin: '0 auto 24px' }}>{content.heading}</h1>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, maxWidth: 640, margin: '0 auto 32px' }}>{content.intro}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-          <LandingCta destination={generatorFirst ? 'generator' : 'sign_up'} locale={locale} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
-            {generatorFirst ? (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up') : (cs ? 'Založit účet zdarma' : 'Create a free account')}
-          </LandingCta>
-          <LandingCta destination={generatorFirst ? 'sign_up' : 'generator'} locale={locale} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
-            {generatorFirst ? (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices') : (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up')}
-          </LandingCta>
+          <Link href={path(isGenerator ? '/generator' : '/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
+            {isGenerator ? (cs ? 'Otevřít generátor' : 'Open the generator') : (cs ? 'Vyzkoušej zdarma' : 'Try it free')}
+          </Link>
+          <Link href={path(isGenerator ? '/sign-up' : '/generator')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
+            {isGenerator ? (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices') : (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up')}
+          </Link>
         </div>
       </section>
 
@@ -94,7 +92,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         <div style={{ padding: 32, borderRadius: 18, background: C.soft, border: `1px solid ${C.border}` }}>
           <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, margin: '0 0 12px' }}>{cs ? 'Další fakturu už bez přepisování' : 'Make the next invoice easier'}</h2>
           <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.6, margin: '0 0 22px' }}>{cs ? 'Ulož si klienty. Měj faktury i platby na jednom místě. Free plán je zdarma pro až 5 klientů.' : 'Save your clients. Keep invoices and payments together. The Free plan supports up to 5 clients.'}</p>
-          <LandingCta destination="sign_up" locale={locale} style={{ ...button, background: C.primary, color: C.bg }}>{cs ? 'Založit účet zdarma' : 'Create a free account'}</LandingCta>
+          <Link href={path('/sign-up')} style={{ ...button, background: C.primary, color: C.bg }}>{cs ? 'Vyzkoušej zdarma' : 'Try it free'}</Link>
         </div>
       </section>
       <ProductLinks locale={locale} exclude={slug} />

@@ -9,7 +9,7 @@ export const fakturaZdarmaSrovnani: Post = {
   description: 'Fakturo, Fakturoid nebo iDoklad? Srovnej fakturaci zdarma podle počtu klientů, práce s platbami a exportů. Vyber si nástroj podle svých zakázek.',
   category: 'Šablony a nástroje',
   published: '2026-10-19',
-  updated: '2026-10-27',
+  updated: '2026-11-03',
   related: ['jak-vystavit-fakturu', 'vzor-faktury', 'parovani-plateb-z-bankovniho-vypisu'],
   sources: [
     { title: 'Fakturo: ceník', url: 'https://fakturo.online/cenik', detail: 'Vlastní ceny a rozsah plánů jsou přebírány ze společné konfigurace produktu.', checked: '2026-10-22' },
@@ -20,11 +20,10 @@ export const fakturaZdarmaSrovnani: Post = {
     { t: 'p', text: 'Hledáš [fakturu online zdarma](/faktura-online-zdarma)? Začni tím, kolik máš klientů a co chceš dělat po odeslání PDF. Jedna faktura bez registrace je jiná potřeba než pravidelná fakturace s přehledem o platbách.' },
     { t: 'p', text: '**Kdo srovnání vydává:** Fakturo, tedy provozovatel jedné z porovnávaných služeb. Níže porovnáváme veřejné ceníky otevřené 22. října 2026 a vlastní rozsah produktu. Nejde o nezávislý uživatelský test ani měření rychlosti konkurence. Funkce jsme netestovali v přihlášených účtech Fakturoidu a iDokladu.' },
     { t: 'h2', text: 'Co mají dlouhodobě bezplatné plány společné' },
-    { t: 'table', caption: 'Srovnání trvalých tarifů Zdarma podle podkladů z 22. 10. 2026. Zkušební placené tarify nejsou součástí srovnání.',
-      headers: ['Služba a tarif', 'Cena', 'Limit klientů', 'Co si ověřit před výběrem'], rows: [
-      ['[Fakturo Zdarma](/cenik)', '0 Kč', 'Až 5 klientů', 'Neomezeně faktur, PDF a QR platba. Samostatný generátor funguje i bez registrace.'],
-      ['[Fakturoid Zdarma](https://www.fakturoid.cz/cenik)', '0 Kč', 'Až 5 různých odběratelů', 'Neomezeně faktur a QR faktura. Rozsah automatizace a exportů ověř v placených tarifech.'],
-      ['[iDoklad Zdarma](https://www.idoklad.cz/cenik)', '0 Kč', '5 vybraných kontaktů', 'Trvalý tarif Zdarma má jiný rozsah než 60denní vyzkoušení Prémiového předplatného.'],
+    { t: 'ul', items: [
+      '**Fakturo Zdarma:** neomezené faktury až pro 5 klientů, PDF a QR platba. Vedle účtu nabízí také samostatný generátor bez registrace.',
+      '**Fakturoid Zdarma:** podle oficiálního ceníku neomezené faktury až pro 5 různých odběratelů, QR faktura a mobilní aplikace.',
+      '**iDoklad Zdarma:** podle oficiálního ceníku fakturace pro 5 vybraných kontaktů. Tento tarif je jiný než 60denní vyzkoušení Prémiového předplatného.',
     ] },
     { t: 'h2', text: 'Nejdřív si ujasni co potřebuješ' },
     { t: 'ul', items: ['**Jednorázová faktura** — stačí formulář, kontrola údajů a PDF ke stažení.', '**Opakované zakázky** — hodí se uložené kontakty, historie a navazující čísla faktur.', '**Kontrola úhrad** — zjisti, jestli nástroj pracuje s výpisem, přímým napojením banky, nebo ručním označením.', '**Účetní** — předem si domluv formát exportu. Samotné PDF jí nemusí stačit.'] },

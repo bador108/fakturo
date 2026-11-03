@@ -37,3 +37,19 @@ vyčerpaný stav). Kupon se neuplatňoval a checkout se neotevíral.
 Při 320 px má homepage již existující přesah na 368 px i bez oznámení;
 samotné oznámení a jeho obsah nepřetékají.
 Finální náhledy jsou v output/promo-final-*.png. Produkčním cílem je webový Vercel projekt `fakturo` s doménou `fakturo.online`.
+
+## Oprava hoveru a zátěže v klidu 2. 11. 2026
+
+Tlačítko má trvale neprůhlednou barvu a stejnou gradientovou vrstvu v obou stavech.
+Hover animuje pouze barvu; neodstraňuje gradient nad průhledným pozadím a neanimuje stín.
+Kontrola kolidujících dialogů reaguje na změny DOM, viditelnosti a velikosti okna,
+namísto procházení stránky každých 250 ms. Obnovení dostupnosti kuponů zůstává stejné.
+
+Na přání uživatele má Faktík opět původní průběžně animovanou ikonu i v zavřeném
+tlačítku. Respektování omezeného pohybu zůstává zachované. Optimalizace hoveru
+kuponového tlačítka a kontroly kolidujících dialogů zůstávají aktivní.
+
+Browser QA ověřuje barvu v jednotlivých snímcích při najetí i odjetí, dialogy včetně
+skrytých rodičů, obnovu fokusu, statický/animovaný stav Faktíka a omezený pohyb.
+Měření a kontrolní skripty jsou v output/promo-hover-*, output/promo-modal-qa.cjs
+a output/launcher-motion-qa.cjs. Neprovádí se uplatnění kuponu ani odeslání zprávy.

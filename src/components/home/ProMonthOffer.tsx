@@ -90,16 +90,49 @@ export function ProMonthOffer() {
       setNotificationReady(false)
       return
     }
-    const tick = () => {
+    const updateVisibility = () => {
       const blockingDialog = Array.from(document.querySelectorAll<HTMLElement>('dialog[open], [aria-modal="true"]'))
         .some(element => element !== dialog.current && element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden')
       setBlockedByDialog(blockingDialog)
       setNotificationReady(document.visibilityState === 'visible' && !blockingDialog)
     }
-    tick()
-    const interval = window.setInterval(tick, 250)
-    document.addEventListener('visibilitychange', tick)
-    return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', tick) }
+    // Recheck only when a modal or its visibility changes, not four times a second.
+    const modalSelector = 'dialog, [aria-modal="true"]'
+    const containsModal = (node: Node) => node instanceof Element &&
+      (node.matches(modalSelector) || Boolean(node.querySelector(modalSelector)))
+    let frame: number | null = null
+    const scheduleUpdate = () => {
+      if (frame !== null) return
+      frame = window.requestAnimationFrame(() => {
+        frame = null
+        updateVisibility()
+      })
+    }
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.type === 'childList'
+        ? [...record.addedNodes, ...record.removedNodes].some(containsModal)
+        : record.attributeName === 'open' || record.attributeName === 'aria-modal' || containsModal(record.target))) scheduleUpdate()
+    })
+    observer.observe(document.body, {
+      subtree: true, childList: true, attributes: true,
+      attributeFilter: ['open', 'aria-modal', 'hidden', 'class', 'style'],
+    })
+    const onTransitionEnd = (event: Event) => {
+      if (event.target instanceof Node && containsModal(event.target)) scheduleUpdate()
+    }
+    updateVisibility()
+    document.addEventListener('visibilitychange', updateVisibility)
+    document.addEventListener('transitionend', onTransitionEnd)
+    document.addEventListener('animationend', onTransitionEnd)
+    window.addEventListener('resize', scheduleUpdate)
+    return () => {
+      observer.disconnect()
+      if (frame !== null) window.cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange', updateVisibility)
+      document.removeEventListener('transitionend', onTransitionEnd)
+      document.removeEventListener('animationend', onTransitionEnd)
+      window.removeEventListener('resize', scheduleUpdate)
+    }
   }, [available, dismissed])
 
   useEffect(() => {
