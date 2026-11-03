@@ -9,7 +9,7 @@ const FAQ: [string, string][] = [
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
   ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],
   ['Můžu fakturu vyplnit ve Wordu nebo Excelu?', 'Můžeš. Šablony faktury ve Wordu a v Excelu pro plátce i neplátce DPH jsou ke stažení zdarma u článku Vzor faktury. V generátoru je to ale rychlejší: součty a DPH se spočítají samy a faktura dostane QR kód pro platbu.'],
-  ['Jak funguje QR platba na faktuře?', 'Doplň správný IBAN. U českého dodavatele se QR Platba vytvoří pro CZK nebo EUR. Klient ji načte v podporované bankovní aplikaci, zkontroluje účet, částku a variabilní symbol a platbu potvrdí.'],
+  ['Jak funguje QR platba na faktuře?', 'Když vyplníš číslo účtu (IBAN), faktura dostane QR kód s účtem, částkou a variabilním symbolem. Klient ho naskenuje v bankovní aplikaci a nic nepřepisuje.'],
 ]
 
 const h2 = 'text-xl font-semibold text-slate-900 tracking-tight'
@@ -39,11 +39,6 @@ export function GeneratorGuideCs() {
           <p className={p}>
             Neplátce na faktuře DPH nevyčísluje. <Link className={a} href="/generator?neplatce=1">Otevři generátor rovnou pro neplátce</Link> nebo
             se podívej na <Link className={a} href="/blog/faktura-neplatce-dph">vzor faktury neplátce DPH</Link> s vysvětlením.
-          </p>
-          <h2 className={`${h2} pt-4`}>QR platba na faktuře</h2>
-          <p className={p}>
-            Vyplň IBAN a před stažením ověř účet, měnu i částku. Klient QR kód načte v bankovní aplikaci a platbu sám potvrdí.
-            {' '}<Link className={a} href="/blog/qr-platba-na-fakture">Ukázka QR platby a postup nastavení</Link> vysvětluje i to, co zkontrolovat, když banka kód nenačte.
           </p>
           <h2 className={`${h2} pt-4`}>Zálohová faktura online</h2>
           <p className={p}>
