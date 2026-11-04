@@ -7,7 +7,7 @@ const FAQ: [string, string][] = [
   ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — ve Free plánu vystavíš neomezeně faktur pro až 5 klientů.'],
   ['Ukládáte údaje, které do generátoru vyplním?', 'Rozepsané údaje zůstávají dočasně v tomto prohlížeči na 24 hodin, abys je neztratil při obnovení stránky. Můžeš je kdykoliv vymazat tlačítkem ve formuláři. Pro vytvoření PDF se odešlou ke zpracování; do účtu se faktura uloží až po přihlášení, kontrole a potvrzení uložení.'],
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
-  ['Obsahuje faktura všechny povinné náležitosti?', 'Ano. Dodavatele a odběratele s IČO, číslo faktury, datum vystavení a splatnosti, položky, částku a platební údaje. U plátce DPH navíc DIČ, datum uskutečnění zdanitelného plnění a rozpis DPH podle sazeb.'],
+  ['Jaké údaje můžu na faktuře vyplnit?', 'Formulář má pole pro dodavatele, odběratele, číslo dokladu, data, položky a platební údaje. V režimu plátce DPH vyplníš také DIČ a datum uskutečnění zdanitelného plnění. Generátor spočítá rozpis DPH podle zadaných sazeb.'],
   ['Můžu fakturu vyplnit ve Wordu nebo Excelu?', 'Můžeš. Šablony faktury ve Wordu a v Excelu pro plátce i neplátce DPH jsou ke stažení zdarma u článku Vzor faktury. V generátoru je to ale rychlejší: součty a DPH se spočítají samy a faktura dostane QR kód pro platbu.'],
   ['Jak funguje QR platba na faktuře?', 'Když vyplníš číslo účtu (IBAN), faktura dostane QR kód s účtem, částkou a variabilním symbolem. Klient ho naskenuje v bankovní aplikaci a nic nepřepisuje.'],
 ]
@@ -24,17 +24,19 @@ export function GeneratorGuideCs() {
         <div className="space-y-4">
           <h2 className={h2}>Faktura online zdarma bez registrace</h2>
           <p className={p}>
-            Podrobný <Link className={a} href="/generator-faktur">návod ke generátoru faktur</Link> ti pomůže s prvním dokladem. Pro jednu fakturu nepotřebuješ účet ani šablonu. Vyplň formulář nahoře, zkontroluj údaje a stáhni PDF.
-            Pro opakované používání najdeš <Link className={a} href="/">online fakturaci Fakturo</Link>,
-            {' '}<Link className={a} href="/funkce">přehled funkcí</Link> a <Link className={a} href="/cenik">ceny tarifů</Link>.
+            V generátoru Fakturo vystavíš běžnou nebo zálohovou fakturu a stáhneš ji v PDF zdarma bez registrace. Pokud chceš ukládat doklady a používat stejné klienty opakovaně, účet zdarma umožňuje vystavovat neomezeně faktur až pro 5 klientů. Rozdíly mezi tarify najdeš v <Link className={a} href="/cenik">ceníku Fakturo</Link>.
           </p>
           <h2 className={`${h2} pt-4`}>Jak vystavit fakturu online</h2>
           <ol className={`${p} list-decimal pl-5 space-y-2`}>
-            <li>Vyplň své IČO a IČO odběratele a spusť vyhledání v ARES. Načtený název a adresu zkontroluj.</li>
+            <li>Vyplň údaje dodavatele a odběratele. U české firmy můžeš zadat IČO a načíst název a adresu z ARESu. Načtené údaje zkontroluj.</li>
             <li>Nech zaškrtnuté Plátce DPH, nebo ho odškrtni, pokud plátcem nejsi.</li>
             <li>Přidej položky s množstvím a cenou, součty se spočítají samy.</li>
-            <li>Stáhni fakturu v PDF. S vyplněným IBAN bude mít i QR kód pro platbu.</li>
+            <li>Zkontroluj číslo dokladu, splatnost, částku a platební údaje. Pak stáhni PDF a pošli ho klientovi.</li>
           </ol>
+          <h3 className="text-[15px] font-semibold text-slate-900">Příklad položky na faktuře</h3>
+          <p className={p}>
+            Za tři hodiny úprav webu po 800 Kč zadej popis „Úpravy webu“, množství 3, jednotku hodina a cenu 800 Kč. U neplátce DPH je částka za tuto položku 2 400 Kč. Vyplněný doklad si můžeš prohlédnout ve <Link className={a} href="/blog/vzor-faktury">vzorech faktur</Link>.
+          </p>
           <h2 className={`${h2} pt-4`}>Faktura pro neplátce DPH</h2>
           <p className={p}>
             Neplátce na faktuře DPH nevyčísluje. <Link className={a} href="/generator?neplatce=1">Otevři generátor rovnou pro neplátce</Link> nebo

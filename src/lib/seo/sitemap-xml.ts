@@ -4,8 +4,6 @@ const escapeXml = (value: string | number) => String(value).replace(/[&<>"']/g, 
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
 }[character]!))
 
-// A CSS processing instruction changes only the browser presentation. Crawlers
-// still receive the same sitemap elements, URLs and language alternatives.
 export function sitemapXml(entries: MetadataRoute.Sitemap): string {
   const urls = entries.map(entry => {
     const lines = [`    <loc>${escapeXml(entry.url)}</loc>`]
@@ -22,7 +20,6 @@ export function sitemapXml(entries: MetadataRoute.Sitemap): string {
   })
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<?xml-stylesheet type="text/css" href="/sitemap.css"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
     '</urlset>',

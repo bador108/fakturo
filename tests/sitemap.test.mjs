@@ -11,14 +11,14 @@ const source = ts.transpileModule(fs.readFileSync('src/lib/seo/sitemap-xml.ts', 
 vm.runInNewContext(source, { module, exports: module.exports, Date })
 const { sitemapXml } = module.exports
 
-test('Styled sitemap preserves dates, zero priority and language alternatives as XML', () => {
+test('Plain XML sitemap preserves dates, zero priority and language alternatives', () => {
   const xml = sitemapXml([{
     url: 'https://fakturo.online/', lastModified: '2026-10-19', priority: 0,
     changeFrequency: 'weekly', alternates: { languages: {
       cs: 'https://fakturo.online/', en: 'https://fakturo.online/en',
     } },
   }, { url: 'https://fakturo.online/blog/vzor-faktury', lastModified: new Date('2026-10-25') }])
-  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/css" href="/sitemap.css"?>'))
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset '))
   assert.match(xml, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/)
   assert.match(xml, /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/)
   assert.equal((xml.match(/<url>/g) ?? []).length, 2)
