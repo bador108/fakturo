@@ -295,11 +295,11 @@
         }
       },
       "home": {
-        "metaTitle": "Faktura online zdarma s QR platbou | Fakturo",
-        "metaDescription": "Faktura online zdarma pro OSVČ. Generátor bez registrace, PDF a QR platba. Pro pravidelnou fakturaci máš účet zdarma až pro 5 klientů.",
-        "ogTitle": "Faktura online zdarma s QR platbou | Fakturo",
-        "heroTitleA": "Faktura online za ",
-        "heroTitleAccent": "30 vteřin",
+        "metaTitle": "Fakturo – online fakturace pro OSVČ a malé firmy",
+        "metaDescription": "Fakturo je česká online fakturace pro OSVČ a malé firmy. Vystavuj faktury s QR platbou, ukládej klienty a sleduj úhrady. Účet zdarma až pro 5 klientů.",
+        "ogTitle": "Fakturo – online fakturace pro OSVČ a malé firmy",
+        "heroTitleA": "Online fakturace",
+        "heroTitleAccent": "pro OSVČ a malé firmy",
         "heroTitleB": "Ne za 30 minut",
         "heroText": "Jednu fakturu vytvoříš v generátoru bez registrace. Doplníš údaje, položky a stáhneš PDF. Pro pravidelnou online fakturaci máš účet zdarma až pro 5 klientů.",
         "heroCta": "Zkus to teď zdarma",
@@ -311,7 +311,7 @@
           "Zruš kdykoliv"
         ],
         "howKicker": "Jak to funguje",
-        "howTitle": "Jak vystavit fakturu online",
+        "howTitle": "Od vystavení faktury k úhradě",
         "howText": "Od vystavení po zaplacení. Podívej se, jak fakturace online ve Fakturu funguje.",
         "learnMore": "Zjistit víc",
         "highlights": [
@@ -428,10 +428,10 @@
         ],
         "showcaseKicker": "Appka zevnitř",
         "showcaseTitle": "Takhle Fakturo vypadá uvnitř",
-        "showcaseText": "Projdi si appku stránku po stránce. Klikni vlevo a ukázka skočí tam, kam chceš.",
+        "showcaseText": "Projdi si aplikaci stránku po stránce. Vyber část, kterou chceš vidět. Ukázka obsahuje fiktivní údaje.",
         "useCasesKicker": "Fakturo v praxi",
         "useCasesTitle": "Pro koho to je",
-        "useCasesText": "Fakturo používají OSVČ, freelanceři i malé firmy — každý trochu jinak. Pár příkladů, ve kterých se lidi nejčastěji poznají.",
+        "useCasesText": "Fakturo je určené pro OSVČ, freelancery a malé firmy. Tady jsou příklady, jak ho využít při různých typech zakázek.",
         "useCases": [
           {
             "title": "Programátor a vývojář",
@@ -470,46 +470,36 @@
       "compare": {
         "kicker": "Srovnání",
         "title": "Fakturo vs. Fakturoid vs. iDoklad",
-        "text": "Popisujeme to upřímně — někde jsme napřed, někde ne. Ceny konkurence jsou orientační k září 2026, ověř si je na jejich webu.",
-        "note": "Fakturoid a iDoklad jsou zavedené appky s víc funkcemi než my (např. daňové přiznání). My sázíme na rychlost, jednodušší cenu a moderní rozhraní.",
+        "text": "Porovnej bezplatné plány Fakturo, Fakturoidu a iDokladu podle počtu odběratelů, práce v mobilu a možností exportu pro účetní.",
+        "note": "Srovnání vydává Fakturo. Údaje z oficiálních ceníků jsme ověřili 4. listopadu 2026.",
         "rows": [
           {
-            "label": "Cena od (měsíčně)",
-            "fakturo": "99 Kč",
-            "fakturoid": "199 Kč",
-            "idoklad": "~290 Kč"
+            "label": "Měsíční cena",
+            "fakturo": "0 Kč",
+            "fakturoid": "0 Kč",
+            "idoklad": "0 Kč"
           },
           {
-            "label": "Varianta zdarma",
-            "fakturo": "neomezeně faktur, 5 klientů",
-            "fakturoid": "do 5 klientů",
-            "idoklad": "omezené doklady"
+            "label": "Limit odběratelů",
+            "fakturo": "Až 5 klientů",
+            "fakturoid": "Až 5 odběratelů",
+            "idoklad": "Až 5 kontaktů"
           },
           {
-            "label": "Párování plateb",
-            "fakturo": "nahraješ výpis, spáruje zpětně",
-            "fakturoid": "jen e-mail od banky v reálném čase",
-            "idoklad": "napojení na banku"
+            "label": "Fakturace v mobilu",
+            "fakturo": "Webová aplikace",
+            "fakturoid": "Mobilní aplikace",
+            "idoklad": "Mobilní aplikace"
           },
           {
-            "label": "QR platba na faktuře",
-            "fakturo": "ano",
-            "fakturoid": "ano",
-            "idoklad": "ano"
-          },
-          {
-            "label": "Export pro účetní",
-            "fakturo": "Pohoda, ISDOC, UBL od plánu Start",
-            "fakturoid": "ano",
-            "idoklad": "ano"
-          },
-          {
-            "label": "Vystavení faktury",
-            "fakturo": "~30 vteřin, mobil i desktop",
-            "fakturoid": "formulář, víc kroků",
-            "idoklad": "formulář, víc kroků"
+            "label": "Exporty nebo propojení pro účetní",
+            "fakturo": "Od tarifu Start",
+            "fakturoid": "Od tarifu Na lehko",
+            "idoklad": "Od tarifu Základní"
           }
-        ]
+        ],
+        "caption": "Co zahrnují tarify zdarma",
+        "details": "Podrobné srovnání Fakturo, Fakturoidu a iDokladu"
       },
       "plans": {
         "monthly": "Měsíčně",
@@ -654,10 +644,10 @@
         "saveFailed": "Nepodařilo se uložit."
       },
       "featuresPage": {
-        "metaTitle": "Online fakturace pro OSVČ: funkce Fakturo",
+        "metaTitle": "Funkce Fakturo: QR platby, párování a exporty",
         "metaDescription": "Objev funkce Fakturo: faktury s QR platbou, doplnění podle IČO, párování plateb z výpisu, Faktík a exporty pro účetní. Porovnej tarify nebo zkus generátor zdarma.",
         "kicker": "Funkce",
-        "titleA": "Online fakturace pro OSVČ",
+        "titleA": "Co Fakturo umí",
         "titleB": "Od vystavení po zaplacení",
         "text": "Doplň firmu podle IČO, vystav fakturu s QR platbou a sleduj úhrady. Návrh faktury si připravíš i s Faktíkem. Funkce si vybereš podle tarifu.",
         "cta": "Vyzkoušet zdarma",

@@ -14,14 +14,5 @@ export function planOffers(locale: Locale) {
     price: String(PRICES[tier].monthly),
     priceCurrency: 'CZK',
     url: `${SITE_URL}${localizedPath(locale, '/cenik')}`,
-    ...(PRICES[tier].monthly > 0 && {
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: PRICES[tier].monthly,
-        priceCurrency: 'CZK',
-        unitText: 'MONTH',
-        referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
-      },
-    }),
   }))
 }

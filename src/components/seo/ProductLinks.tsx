@@ -3,7 +3,7 @@ import { localizedPath } from '@/i18n/seo'
 import { LANDINGS, LANDING_SLUGS, type LandingSlug } from '@/lib/seo/landing-pages'
 
 const LABELS = {
-  cs: ['Faktura online zdarma', 'Faktury online', 'Jak vystavit fakturu'],
+  cs: ['Faktura online zdarma', 'Správa faktur online', 'Vystavení faktury ve Fakturu'],
   en: ['Free online invoice', 'Online invoicing', 'How to create an invoice'],
 }
 

@@ -3,20 +3,20 @@ import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT } from
 
 export const jakVystavitFakturu: Post = {
   slug: 'jak-vystavit-fakturu',
-  title: 'Jak vystavit fakturu online: návod pro OSVČ',
-  seoTitle: 'Jak vystavit fakturu online zdarma: návod pro OSVČ – Fakturo',
+  title: 'Jak vystavit fakturu jako OSVČ',
+  seoTitle: 'Jak vystavit fakturu jako OSVČ: údaje a splatnost | Fakturo',
   description:
-    'Vystav první fakturu online zdarma a bez registrace. Postup pro OSVČ: údaje podle IČO, položky, kontrola částky a stažení PDF s QR platbou.',
+    'Co vyplnit na první faktuře, jak ji očíslovat, kdy ji vystavit a jak dlouho ji uchovat. Postup pro OSVČ, plátce i neplátce DPH.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-03',
+  updated: '2026-11-04',
   related: ['vzor-faktury', 'nalezitosti-faktury', 'qr-platba-na-fakture'],
   howTo: true,
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT],
   blocks: [
     {
       t: 'p',
-      text: 'Fakturu online vystavíš v [generátoru faktur zdarma](/generator) bez registrace. Připrav si údaje dodavatele a odběratele, popis práce, cenu a účet. Níže projdeš celý postup až po stažení PDF. Nejdřív si ujasni, jestli jsi plátce DPH.',
+      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/vystavit-fakturu-online).',
     },
     { t: 'h2', text: 'Co potřebuješ než začneš' },
     {

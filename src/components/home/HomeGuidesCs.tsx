@@ -10,7 +10,7 @@ const GUIDES = [
   { href: '/blog/upominka-nezaplacena-faktura', title: 'Upomínka nezaplacené faktury', text: 'Tři vzory ke zkopírování: první upomínka, druhá upomínka a podklad výzvy.' },
   { href: '/blog/zalohova-faktura-nebo-danovy-doklad', title: 'Zálohová faktura: vzor a postup', text: 'Vzor ke stažení, online generátor a rozdíl oproti daňovému dokladu.' },
   { href: '/blog/co-je-faktura', title: 'Co je faktura', text: 'Druhy faktur, kdo je vystavuje a co na nich musí být.' },
-  { href: '/blog/jak-vystavit-fakturu', title: 'Jak vystavit fakturu', text: 'Postup krok za krokem od čísla faktury po splatnost.' },
+  { href: '/blog/jak-vystavit-fakturu', title: 'Jak vystavit fakturu jako OSVČ', text: 'Postup krok za krokem od čísla faktury po splatnost.' },
   { href: '/blog/nalezitosti-faktury', title: 'Náležitosti faktury', text: 'Povinné údaje na faktuře plátce i neplátce DPH.' },
   { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena s DPH a bez DPH pro sazby 21 % a 12 %.' },
 ]

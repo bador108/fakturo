@@ -46,9 +46,9 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
   },
   'faktura-online-zdarma': {
     cs: {
-      title: 'Faktura online zdarma bez registrace | Fakturo',
+      title: 'Faktura online zdarma s QR platbou | Fakturo',
       description: 'Faktura online zdarma bez registrace. Stáhni PDF s QR platbou, nebo si založ Free účet pro neomezeně faktur až pro 5 klientů. Bez platební karty.',
-      heading: 'Faktura online zdarma bez registrace',
+      heading: 'Faktura online zdarma s QR platbou',
       intro: 'Potřebuješ vystavit fakturu a nechceš za ni platit? Vyber si jednorázové PDF bez registrace, nebo účet zdarma pro další zakázky.',
       blocks: [
         { t: 'h2', text: 'Bez účtu nebo s účtem zdarma' },
@@ -76,9 +76,9 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
   },
   'vystavit-fakturu-online': {
     cs: {
-      title: 'Jak vystavit fakturu online krok za krokem | Fakturo',
-      description: 'Potřebuješ vystavit fakturu online? Připrav IČO, údaje klienta a položky. Fakturo dopočítá součty a připraví PDF s QR platbou. Zdarma bez registrace.',
-      heading: 'Jak vystavit fakturu online krok za krokem',
+      title: 'Jak vystavit fakturu online ve Fakturu',
+      description: 'Praktický postup ve Fakturu. Vyber typ dokladu, doplň firmu podle IČO, přidej položky a stáhni fakturu jako PDF s QR platbou.',
+      heading: 'Jak vystavit fakturu online ve Fakturu',
       intro: 'Máš hotovo a chceš poslat první fakturu? Připrav si údaje, otevři formulář a stáhni PDF. Bez tabulek a ručního počítání.',
       blocks: [
         { t: 'h2', text: 'Co si připravit' },
@@ -86,7 +86,7 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
         { t: 'h2', text: 'Jak fakturu vystavit' },
         { t: 'ol', items: ['Otevři [generátor](/generator) a zvol typ dokladu i režim DPH.', 'Vyplň dodavatele a odběratele. České firmy můžeš doplnit podle IČO.', 'Zadej číslo faktury, data a položky. Přidej IBAN pro QR platbu.', 'Zkontroluj údaje a stáhni PDF. Soubor pošli klientovi e-mailem.'] },
         { t: 'h2', text: 'Před odesláním poslední kontrola' },
-        { t: 'p', text: 'Sedí účet, cena a odběratel? Navazuje číslo faktury na tvoji řadu? Kompletní postup najdeš v návodu [jak vystavit fakturu online](/blog/jak-vystavit-fakturu). Další doklady si usnadníš uložením klientů do účtu.' },
+        { t: 'p', text: 'Sedí účet, cena a odběratel? Navazuje číslo faktury na tvoji řadu? V návodu [jak vystavit fakturu jako OSVČ](/blog/jak-vystavit-fakturu) najdeš i pravidla pro splatnost, číslování a archivaci. Další doklady si usnadníš uložením klientů do účtu.' },
       ],
       faq: [['Můžu vystavit fakturu jako neplátce DPH?', 'Ano. Ve formuláři vypni režim plátce DPH. Na dokladu pak nebude vyčíslená daň.'], ['Musím na fakturu dát razítko?', 'Ne. Razítko není povinnou náležitostí běžné faktury.'], ['Co si připravit před vystavením faktury?', 'Připrav si údaje dodavatele a odběratele, popis a ceny položek, splatnost a platební údaje. Před stažením zkontroluj celý doklad.']],
     },

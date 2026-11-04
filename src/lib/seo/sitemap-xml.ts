@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const escapeXml = (value: string | number) => String(value).replace(/[&<>"']/g, character => ({
+const escapeXml = (value: string) => value.replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
 }[character]!))
 
@@ -11,8 +11,6 @@ export function sitemapXml(entries: MetadataRoute.Sitemap): string {
       const date = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : entry.lastModified
       lines.push(`    <lastmod>${escapeXml(date)}</lastmod>`)
     }
-    if (entry.changeFrequency) lines.push(`    <changefreq>${escapeXml(entry.changeFrequency)}</changefreq>`)
-    if (entry.priority !== undefined) lines.push(`    <priority>${escapeXml(entry.priority)}</priority>`)
     for (const [language, href] of Object.entries(entry.alternates?.languages ?? {})) {
       if (href) lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(language)}" href="${escapeXml(href)}" />`)
     }

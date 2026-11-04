@@ -6,7 +6,7 @@ import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
 
-type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; locales: readonly Locale[]; lastModified?: Partial<Record<Locale, string>> }
+type Route = { path: string; locales: readonly Locale[]; lastModified?: Partial<Record<Locale, string>> }
 
 // Skutečná změna obsahu, odkazů nebo strukturovaných dat v nasazení z 19. 10.
 // Při další úpravě aktualizuj jen dotčenou stránku a jazyk, nikdy datum buildu.
@@ -15,28 +15,26 @@ const LANDINGS_MODIFIED = { cs: '2026-11-04', en: '2026-11-04' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
-  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES, lastModified: LANDINGS_MODIFIED })),
-  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
-  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
-  { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
-  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-04' } },
-  { path: '/pravidelne-fakturace', priority: 0.6, changeFrequency: 'monthly', locales: LOCALES, lastModified: { cs: '2026-11-03' } },
-  { path: '/o-nas', priority: 0.4, changeFrequency: 'monthly', locales: LOCALES },
-  { path: '/kontakt', priority: 0.4, changeFrequency: 'yearly', locales: LOCALES },
-  { path: '/gdpr', priority: 0.2, changeFrequency: 'yearly', locales: ['cs', 'en'] },
-  { path: '/obchodni-podminky', priority: 0.2, changeFrequency: 'yearly', locales: ['cs', 'en'] },
+  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: LANDINGS_MODIFIED })),
+  { path: '/', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
+  { path: '/funkce', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
+  { path: '/cenik', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
+  { path: '/generator', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-04' } },
+  { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: { cs: '2026-11-03' } },
+  { path: '/o-nas', locales: LOCALES },
+  { path: '/kontakt', locales: LOCALES },
+  { path: '/gdpr', locales: ['cs', 'en'] },
+  { path: '/obchodni-podminky', locales: ['cs', 'en'] },
 ]
 
 export function sitemapEntries(): MetadataRoute.Sitemap {
   // Každá jazyková verze je vlastní položka s odkazy na ostatní (hreflang), jak to chce Google.
   // Datum změny je jen tam, kde ho známe; nasazení samo o sobě obsah nemění.
-  const pages = ROUTES.flatMap(({ path, priority, changeFrequency, locales, lastModified: modified }) => {
+  const pages = ROUTES.flatMap(({ path, locales, lastModified: modified }) => {
     const languages = Object.fromEntries(locales.map(l => [l, `${BASE_URL}${localizedPath(l, path)}`]))
     return locales.map(locale => ({
       url: `${BASE_URL}${localizedPath(locale, path)}`,
       lastModified: modified?.[locale],
-      changeFrequency,
-      priority: locale === 'cs' ? priority : Math.round(priority * 0.8 * 10) / 10,
       alternates: { languages },
     }))
   })
@@ -44,15 +42,13 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   // Blog a kalkulačka DPH jsou jen česky
   const newest = posts.map(lastModified).sort().at(-1)
   const articles = [
-    { url: `${BASE_URL}/blog`, lastModified: newest ? new Date(newest) : undefined, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/blog`, lastModified: newest ? new Date(newest) : undefined },
     ...posts.map(post => ({
       url: `${BASE_URL}/blog/${post.slug}`,
       lastModified: new Date(lastModified(post)),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
     })),
   ]
-  const tools = [{ url: `${BASE_URL}/kalkulacka-dph`, changeFrequency: 'yearly' as const, priority: 0.8 }]
+  const tools = [{ url: `${BASE_URL}/kalkulacka-dph` }]
 
   return [...pages, ...tools, ...articles]
 }

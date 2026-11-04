@@ -96,7 +96,7 @@ export function AppDemo() {
       </div>
 
       <div className="min-w-0" style={{ perspective: 2000 }}>
-        <motion.div ref={frame} aria-hidden style={reduced ? undefined : { rotateX, transformOrigin: '50% 100%' }}
+        <motion.div ref={frame} aria-hidden data-nosnippet="" style={reduced ? undefined : { rotateX, transformOrigin: '50% 100%' }}
           className="relative w-full rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04),0_30px_80px_rgba(15,15,30,0.14)]">
           <div className="relative" style={{ height: (APP.h + APP.bar) * scale }}>
             <div className="absolute left-0 top-0 origin-top-left" style={{ width: APP.w, transform: `scale(${scale})` }}>

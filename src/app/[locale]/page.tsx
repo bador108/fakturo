@@ -22,6 +22,7 @@ import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES } from '@/lib/pricing'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
+import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -128,7 +129,7 @@ function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title
         <h3 style={{ ...disp, fontSize: 40, margin: 0, marginBottom: 16, lineHeight: 1.1, letterSpacing: -1.5 }}>{title}</h3>
         <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: 24, maxWidth: 460 }}>{text}</p>
       </div>
-      <div style={{ order: reverse ? 1 : 2 }}>{children}</div>
+      <div aria-hidden data-nosnippet="" style={{ order: reverse ? 1 : 2 }}>{children}</div>
     </div>
   )
 }
@@ -322,7 +323,7 @@ function FeatureShowcaseSection() {
 // Srovnání s Fakturoidem a iDokladem dává smysl jen na českém trhu — jinde se nezobrazuje.
 function Comparison() {
   const t = useTranslations('compare')
-  const home = useTranslations('home')
+  const rows = t.raw('rows') as { label: string; fakturo: string; fakturoid: string; idoklad: string }[]
   return (
     <section id="srovnani" style={{ ...cont, padding: '88px 32px' }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
@@ -330,18 +331,42 @@ function Comparison() {
         <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('title')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('text')}</p>
       </div>
-      <div style={{ textAlign: 'center' }}>
-        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{home('learnMore')}</Link>
+      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+          <caption id="comparison-caption" className="px-4 py-4 text-left font-semibold">{t('caption')}</caption>
+          <thead className="border-y border-slate-200 bg-slate-50">
+            <tr>
+              <th scope="col" className="px-4 py-3">Parametr</th>
+              <th scope="col" className="px-4 py-3"><Link className="text-emerald-800 underline underline-offset-4" href="/cenik">Fakturo</Link></th>
+              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
+              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={IDOKLAD_PRICING.url}>iDoklad</a></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200">
+            {rows.map(row => (
+              <tr key={row.label}>
+                <th scope="row" className="px-4 py-3 font-medium">{row.label}</th>
+                <td className="px-4 py-3">{row.fakturo}</td>
+                <td className="px-4 py-3">{row.fakturoid}</td>
+                <td className="px-4 py-3">{row.idoklad}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <p style={{ fontSize: 12, color: C.muted2, marginTop: 12, textAlign: 'center' }}>
+      <p style={{ fontSize: 13, color: C.muted, margin: '14px 0 24px', textAlign: 'center' }}>
         {t('note')}
       </p>
+      <div style={{ textAlign: 'center' }}>
+        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
+      </div>
     </section>
   )
 }
 
 function UseCases() {
   const t = useTranslations('home')
+  const nav = useTranslations('nav')
   return (
     <section style={{ ...cont, padding: '88px 32px' }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' }}>
@@ -363,7 +388,7 @@ function UseCases() {
           <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.6, maxWidth: 480 }}>{t('accountantText')}</p>
         </div>
         <Link href="/funkce" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: C.primaryDark, fontSize: 14, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-          {t('learnMore')}
+          {nav('features')}
         </Link>
       </div>
     </section>
@@ -501,7 +526,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
                 {t('howText')}
               </p>
               <Link href="/generator" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
-                {t('learnMore')}
+                {t('heroCta')}
               </Link>
             </div>
           </div>

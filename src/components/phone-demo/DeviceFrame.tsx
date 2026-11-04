@@ -76,7 +76,7 @@ export function DeviceFrame({ t, touches, children }: { t: number; touches: Touc
       <span className="absolute -left-[3px] top-[285px] h-[62px] w-[4px] rounded-l bg-[#2a2a2e]" />
       <span className="absolute -right-[3px] top-[240px] h-[100px] w-[4px] rounded-r bg-[#2a2a2e]" />
       <div className="h-full w-full rounded-[64px] bg-black p-3">
-        <div className="relative h-[844px] w-[390px] overflow-hidden rounded-[54px] bg-paper" aria-hidden>
+        <div className="relative h-[844px] w-[390px] overflow-hidden rounded-[54px] bg-paper" aria-hidden data-nosnippet="">
           {children}
           <StatusBar />
           <PaymentBanner t={t} />

@@ -22,9 +22,9 @@ const C = {
 }
 
 const NAV_LINKS = [
-  { id: 'funkce', href: '/#funkce', label: 'features' },
+  { id: 'funkce', href: '/funkce', label: 'features' },
   { id: 'srovnani', href: '/#srovnani', label: 'compare' },
-  { id: 'cenik', href: '/#cenik', label: 'pricing' },
+  { id: 'cenik', href: '/cenik', label: 'pricing' },
   { id: 'faq', href: '/#faq', label: 'faq' },
 ] as const
 
@@ -54,7 +54,7 @@ export function SiteNav() {
   // observer nenajde nic a active zůstane null, což je v pořádku.
   useEffect(() => {
     if (pathname !== '/') { setActive(null); return }
-    const els = links.map(l => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el)
+    const els = links.filter(l => l.href.startsWith('/#')).map(l => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el)
     if (!els.length) return
     const observer = new IntersectionObserver(
       entries => {
@@ -72,11 +72,13 @@ export function SiteNav() {
   // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek);
   // v liště je písmo menší jen pod lg, aby se odkazy vešly i do malého okna
   const linkItems = (compact = false) => links.map(l => {
-    const isActive = active === l.id
+    const isCurrentPage = pathname === l.href
+    const isActive = isCurrentPage || (pathname === '/' && active === l.id)
     return (
       <Link
         key={l.id}
         href={l.href}
+        aria-current={isCurrentPage ? 'page' : undefined}
         className={cn(
           'shrink-0 whitespace-nowrap rounded-full py-1.5 font-medium transition-colors duration-150',
           compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-2.5 text-[13px] lg:px-3.5 lg:text-sm',

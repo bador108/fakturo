@@ -4,8 +4,8 @@ import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '../sources'
 
 export const fakturaZdarmaSrovnani: Post = {
   slug: 'faktura-online-zdarma-srovnani-2026',
-  title: 'Faktura online zdarma: srovnání 2026',
-  seoTitle: 'Faktura online zdarma 2026 — Fakturo vs Fakturoid vs iDoklad',
+  title: 'Fakturace zdarma v roce 2026: Fakturo, Fakturoid a iDoklad',
+  seoTitle: 'Fakturo vs. Fakturoid vs. iDoklad: tarify zdarma 2026',
   description: 'Fakturo, Fakturoid nebo iDoklad? Srovnej fakturaci zdarma podle počtu klientů, práce s platbami a exportů. Vyber si nástroj podle svých zakázek.',
   category: 'Šablony a nástroje',
   published: '2026-10-19',

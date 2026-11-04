@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import type { Metadata } from 'next'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from '@/i18n/navigation'
@@ -12,6 +13,8 @@ import { isAdmin, getEffectivePlan } from '@/lib/stripe'
 import { insertUser, regionForNewUser } from '@/lib/ensureUser'
 import { AppCountryProvider } from '@/components/i18n/AppCountry'
 import { PwaRouteLoading } from '@/components/pwa/PwaLaunchScreen'
+
+export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
