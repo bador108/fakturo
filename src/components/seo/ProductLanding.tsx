@@ -7,7 +7,6 @@ import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
-import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo/product'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
   return LANDING_LOCALES.some(l => l === locale)
@@ -42,36 +41,27 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const content = LANDINGS[slug][locale]
   const cs = locale === 'cs'
   const path = (p: string) => localizedPath(locale, p)
-  const isGenerator = slug === 'generator-faktur'
+  const accountFirst = slug === 'faktury-online'
 
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: content.heading, path: path(`/${slug}`) }], path('/'))} />
       <JsonLd data={faqPage(content.faq)} />
-      {isGenerator && <JsonLd data={{
-        '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-        '@id': `${SITE_URL}${path('/generator')}#application`,
-        name: content.heading, description: content.description,
-        url: `${SITE_URL}${path('/generator')}`, mainEntityOfPage: `${SITE_URL}${path(`/${slug}`)}`,
-        applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: locale,
-        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-        provider: { '@id': ORGANIZATION_ID },
-      }} />}
 
       <section style={{ maxWidth: 1180, margin: '0 auto', padding: '96px 32px 64px', textAlign: 'center' }}>
         <nav aria-label={cs ? 'Drobečková navigace' : 'Breadcrumbs'} style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>
           <Link href={path('/')} style={{ color: C.muted }}>Fakturo</Link>
           <span aria-hidden style={{ margin: '0 8px' }}>/</span>
-          <span>{isGenerator ? (cs ? 'Generátor faktur' : 'Invoice generator') : content.heading}</span>
+          <span>{content.heading}</span>
         </nav>
         <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: -3, maxWidth: 860, margin: '0 auto 24px' }}>{content.heading}</h1>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, maxWidth: 640, margin: '0 auto 32px' }}>{content.intro}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-          <Link href={path(isGenerator ? '/generator' : '/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
-            {isGenerator ? (cs ? 'Otevřít generátor' : 'Open the generator') : (cs ? 'Vyzkoušej zdarma' : 'Try it free')}
+          <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
+            {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
           </Link>
-          <Link href={path(isGenerator ? '/sign-up' : '/generator')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
-            {isGenerator ? (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices') : (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up')}
+          <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
+            {accountFirst ? (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up') : (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices')}
           </Link>
         </div>
       </section>

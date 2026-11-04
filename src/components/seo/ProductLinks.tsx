@@ -3,8 +3,8 @@ import { localizedPath } from '@/i18n/seo'
 import { LANDINGS, LANDING_SLUGS, type LandingSlug } from '@/lib/seo/landing-pages'
 
 const LABELS = {
-  cs: ['Faktura online', 'Faktury online', 'Online fakturace', 'Faktura online zdarma', 'Vystavit fakturu online', 'Generátor faktur'],
-  en: ['Online invoice', 'Online invoices', 'Online invoicing', 'Free online invoice', 'Create an invoice online', 'Invoice generator'],
+  cs: ['Faktura online zdarma', 'Faktury online', 'Jak vystavit fakturu'],
+  en: ['Free online invoice', 'Online invoicing', 'How to create an invoice'],
 }
 
 // Stejné karty, rozestupy a barvy jako průvodci na homepage. Pouze existující jazykové verze.

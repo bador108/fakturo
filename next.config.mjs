@@ -50,6 +50,19 @@ const nextConfig = {
   outputFileTracingExcludes: {
     '/api/desktop/*': ['./desktop/release/**/*', './desktop/node_modules/**/*'],
   },
+  async redirects() {
+    const destinations = {
+      'faktura-online': 'faktura-online-zdarma',
+      'online-fakturace': 'faktury-online',
+      'generator-faktur': 'faktura-online-zdarma',
+    }
+
+    return Object.entries(destinations).flatMap(([source, destination]) => [
+      { source: `/${source}`, destination: `/${destination}`, statusCode: 301 },
+      { source: `/cs/${source}`, destination: `/${destination}`, statusCode: 301 },
+      { source: `/:locale(en|de|fr|es|it|pl|nl|pt|sk)/${source}`, destination: `/en/${destination}`, statusCode: 301 },
+    ])
+  },
   async headers() {
     return [
       {

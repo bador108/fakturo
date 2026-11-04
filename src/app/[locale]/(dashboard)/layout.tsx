@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { auth, currentUser } from '@clerk/nextjs/server'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { redirect } from '@/i18n/navigation'
@@ -10,8 +11,17 @@ import { createServiceClient } from '@/lib/supabase'
 import { isAdmin, getEffectivePlan } from '@/lib/stripe'
 import { insertUser, regionForNewUser } from '@/lib/ensureUser'
 import { AppCountryProvider } from '@/components/i18n/AppCountry'
+import { PwaRouteLoading } from '@/components/pwa/PwaLaunchScreen'
 
-export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<PwaRouteLoading />}>
+      <DashboardAccountLayout>{children}</DashboardAccountLayout>
+    </Suspense>
+  )
+}
+
+async function DashboardAccountLayout({ children }: { children: React.ReactNode }) {
   const { userId } = await auth()
   const locale = await getLocale()
   if (!userId) return redirect({ href: '/sign-in', locale })

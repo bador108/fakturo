@@ -79,7 +79,7 @@ export function PwaLaunchScreen() {
   )
 }
 
-/** This outer boundary also covers the dashboard's asynchronous account layout. */
+/** Loading state for the dashboard while account data is fetched. */
 export function PwaRouteLoading() {
   const t = useTranslations('common')
   const locale = useLocale()

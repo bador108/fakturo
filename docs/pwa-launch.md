@@ -7,8 +7,8 @@ tagline is translated into all ten supported languages. The ordinary browser
 does not get an initial cover.
 
 `PwaLaunchScreen` renders in the initial HTML, with critical CSS in the document
-head. The outer `[locale]/loading.tsx` boundary also covers the asynchronous
-dashboard layout while account data loads, displaying a static assembled brand
+head. The dashboard layout shows a loading boundary while account data loads,
+displaying a static assembled brand
 so that route changes do not replay the intro. The SVG paths are embedded in the
 initial HTML and shared with the native-image generator via `intro-mark.json`.
 

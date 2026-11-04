@@ -46,6 +46,8 @@ export function llmsSummary(): string {
     `- [Ceník](${BASE}/cenik): plány Zdarma, Start a Pro a časté otázky`,
     `- [Pravidelné fakturace](${BASE}/pravidelne-fakturace): opakující se faktury, které se vystaví a odešlou samy`,
     `- [Generátor faktur zdarma](${BASE}/generator): vytvoření faktury v PDF bez registrace`,
+    `- [Faktura online zdarma](${BASE}/faktura-online-zdarma): možnosti jednorázového PDF a účtu zdarma`,
+    `- [Faktury online](${BASE}/faktury-online): správa klientů, dokladů a úhrad`,
     `- [Kalkulačka DPH](${BASE}/kalkulacka-dph): výpočet ceny s DPH a bez DPH pro sazby 21 % a 12 %`,
     `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
     `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,

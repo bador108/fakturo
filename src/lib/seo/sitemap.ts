@@ -11,15 +11,15 @@ type Route = { path: string; priority: number; changeFrequency: MetadataRoute.Si
 // Skutečná změna obsahu, odkazů nebo strukturovaných dat v nasazení z 19. 10.
 // Při další úpravě aktualizuj jen dotčenou stránku a jazyk, nikdy datum buildu.
 const SEO_RELEASE_MODIFIED = { cs: '2026-10-19', en: '2026-10-19' } as const
-const LANDINGS_MODIFIED = { cs: '2026-11-03', en: '2026-11-03' } as const
+const LANDINGS_MODIFIED = { cs: '2026-11-04', en: '2026-11-04' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
   ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, priority: 0.7, changeFrequency: 'monthly' as const, locales: LANDING_LOCALES, lastModified: LANDINGS_MODIFIED })),
-  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-10-26' } },
-  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-03' } },
+  { path: '/', priority: 1, changeFrequency: 'weekly', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
+  { path: '/funkce', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
   { path: '/cenik', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
-  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-03' } },
+  { path: '/generator', priority: 0.8, changeFrequency: 'monthly', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-04' } },
   { path: '/pravidelne-fakturace', priority: 0.6, changeFrequency: 'monthly', locales: LOCALES, lastModified: { cs: '2026-11-03' } },
   { path: '/o-nas', priority: 0.4, changeFrequency: 'monthly', locales: LOCALES },
   { path: '/kontakt', priority: 0.4, changeFrequency: 'yearly', locales: LOCALES },
