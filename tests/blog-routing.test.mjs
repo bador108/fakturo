@@ -106,7 +106,7 @@ test('Foreign-language blog addresses keep their Czech redirect before unknown-s
   for (const locale of countries.LOCALES.filter(value => value !== 'cs')) {
     for (const slug of ['missing-fixture', 'missing.json', 'vzor-faktury']) {
       const response = middleware(new NextRequest(`https://fakturo.test/${locale}/blog/${slug}`), {})
-      assert.equal(response.status, 307)
+      assert.equal(response.status, 301)
       assert.equal(response.headers.get('location'), `https://fakturo.test/blog/${slug}`)
       assert.equal(response.headers.get('x-middleware-rewrite'), null)
     }

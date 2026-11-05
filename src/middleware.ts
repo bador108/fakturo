@@ -75,7 +75,7 @@ function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath
 
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
-  const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i
+  const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended|SeznamBot/i
   const { pathname } = req.nextUrl
   const pageLocale = localeOf(pathname)
   const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
@@ -84,15 +84,16 @@ function localize(req: NextRequest): NextResponse {
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.
-  if (!isSeoCrawler && czechGuide && pageLocale && pageLocale !== DEFAULT_LOCALE) {
+  // Tyto jazykové verze neexistují nikdy, proto trvalé přesměrování i pro crawlery (místo 404).
+  if (czechGuide && pageLocale && pageLocale !== DEFAULT_LOCALE) {
     const url = req.nextUrl.clone()
     url.pathname = barePath
-    return NextResponse.redirect(url)
+    return NextResponse.redirect(url, 301)
   }
-  if (!isSeoCrawler && landing && pageLocale && !LANDING_LOCALES.some(locale => locale === pageLocale)) {
+  if (landing && pageLocale && !LANDING_LOCALES.some(locale => locale === pageLocale)) {
     const url = req.nextUrl.clone()
     url.pathname = `/en${barePath}`
-    return NextResponse.redirect(url)
+    return NextResponse.redirect(url, 301)
   }
   // An unknown slug still matches blog/[slug], whose late notFound() can stream
   // HTTP 200. Dispatch it to the existing response-only 404 before rendering.
