@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { GeneratorGuideCs } from '@/components/generator/GeneratorGuideCs'
-import { alternates, localizedPath } from '@/i18n/seo'
+import { GeneratorGuideEn } from '@/components/generator/GeneratorGuideEn'
+import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { isLocale, type Locale } from '@/lib/countries'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -14,6 +15,14 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     title: t('metaTitle'),
     description: t('metaDescription'),
     alternates: alternates(locale, '/generator'),
+    openGraph: {
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      url: localizedPath(locale, '/generator'),
+      type: 'website',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
+    },
   }
 }
 
@@ -41,6 +50,7 @@ export default async function GeneratorLayout({ children, params: paramsPromise 
       <JsonLd data={breadcrumbs([{ name: t('breadcrumb'), path: localizedPath(locale, '/generator') }])} />
       {children}
       {locale === 'cs' && <GeneratorGuideCs />}
+      {locale === 'en' && <GeneratorGuideEn />}
     </IntlScope>
   )
 }

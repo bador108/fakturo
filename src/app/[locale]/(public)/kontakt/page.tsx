@@ -1,14 +1,28 @@
 import type { Metadata } from 'next'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { alternates } from '@/i18n/seo'
+import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
+import { JsonLd, breadcrumbs, contactPage } from '@/components/seo/JsonLd'
+import { SITE_URL } from '@/lib/seo/product'
 import { ContactForm } from './ContactForm'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'contactPage' })
-  return { alternates: alternates(locale, '/kontakt'), title: t('metaTitle'), description: t('metaDescription') }
+  return {
+    alternates: alternates(locale, '/kontakt'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    openGraph: {
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      url: localizedPath(locale, '/kontakt'),
+      type: 'website',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
+    },
+  }
 }
 
 const C = {
@@ -29,8 +43,12 @@ export default async function KontaktPage({ params: paramsPromise }: { params: P
 
 function Content() {
   const t = useTranslations('contactPage')
+  const locale = useLocale() as Locale
+  const pagePath = localizedPath(locale, '/kontakt')
   return (
     <div style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={contactPage(t('title'), t('metaDescription'), `${SITE_URL}${pagePath}`)} />
+      <JsonLd data={breadcrumbs([{ name: t('kicker'), path: pagePath }])} />
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 80px' }}>
         <div style={{ maxWidth: 640 }}>
