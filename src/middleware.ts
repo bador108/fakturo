@@ -109,8 +109,7 @@ function localize(req: NextRequest): NextResponse {
   const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
   const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
   // Bots must see the requested public URL, regardless of visitor preference cookies.
-  // For people, locale preference redirects are limited to the homepage.
-  if (pathname === '/' && !isSeoCrawler && wanted) {
+  if (!isSeoCrawler && wanted) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
