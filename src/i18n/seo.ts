@@ -8,7 +8,7 @@ export const OG_IMAGE = { url: '/opengraph-image.png', width: 1200, height: 630,
 
 // Adresa stránky v daném jazyce: čeština bez prefixu, ostatní /en/…
 export function localizedPath(locale: Locale, path: string): string {
-  if (locale === 'cs') return path
+  if (locale === 'cs') return path === '' ? '/' : path
   return `/${locale}${path === '/' ? '' : path}`
 }
 
@@ -19,7 +19,7 @@ export function alternates(locale: Locale, path: string, only: readonly Locale[]
     if (isIndexableLocale(l)) languages[l] = localizedPath(l, path)
   }
   if (only.includes('cs')) languages['x-default'] = localizedPath('cs', path)
-  return { canonical: localizedPath(locale, path), languages }
+  return { canonical: path === '/' && locale === 'cs' ? 'https://fakturo.online/' : localizedPath(locale, path), languages }
 }
 
 // Země a měna, se kterou se na veřejném webu počítá pro daný jazyk (statické stránky cookie nečtou).
