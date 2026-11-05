@@ -26,6 +26,7 @@ test('Plain XML sitemap preserves dates and language alternatives', () => {
   assert.match(xml, /<lastmod>2026-10-19<\/lastmod>/)
   assert.match(xml, /<lastmod>2026-10-25T00:00:00.000Z<\/lastmod>/)
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="en" href="https:\/\/fakturo.online\/en" \/>/)
+  assert.match(xml, /hreflang="x-default" href="https:\/\/fakturo.online\/"/)
   assert.doesNotMatch(xml, /<html|<script|text\/xsl|<priority>|<changefreq>/)
 })
 
