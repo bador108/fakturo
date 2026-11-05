@@ -16,6 +16,7 @@ test('Plain XML sitemap preserves dates and language alternatives', () => {
     url: 'https://fakturo.online/', lastModified: '2026-10-19',
     alternates: { languages: {
       cs: 'https://fakturo.online/', en: 'https://fakturo.online/en',
+      'x-default': 'https://fakturo.online/',
     } },
   }, { url: 'https://fakturo.online/blog/vzor-faktury', lastModified: new Date('2026-10-25') }])
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset '))
