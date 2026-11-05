@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { isIndexableLocale } from '@/lib/seo/indexable-locales'
 import { pick } from '@/i18n/messages'
 import { LOCALE_DEFAULT_COUNTRY, COUNTRIES } from '@/lib/countries'
 import { ToastProvider } from '@/components/Toast'
@@ -30,6 +31,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
   const og = COUNTRIES[LOCALE_DEFAULT_COUNTRY[locale]].formatLocale.replace('-', '_')
   return {
     metadataBase: new URL('https://fakturo.online'),
+    robots: isIndexableLocale(locale) ? { index: true, follow: true } : { index: false, follow: true },
     title: t('title'),
     description: t('description'),
     manifest: '/manifest.webmanifest',
