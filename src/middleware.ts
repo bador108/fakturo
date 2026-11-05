@@ -78,17 +78,18 @@ function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath
 function localize(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl
   const pageLocale = localeOf(pathname)
+  const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
   const barePath = pageLocale ? pathname.slice(pageLocale.length + 1) || '/' : pathname
   const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph'
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.
-  if (czechGuide && pageLocale && pageLocale !== DEFAULT_LOCALE) {
+  if (!isSeoCrawler && czechGuide && pageLocale && pageLocale !== DEFAULT_LOCALE) {
     const url = req.nextUrl.clone()
     url.pathname = barePath
     return NextResponse.redirect(url)
   }
-  if (landing && pageLocale && !LANDING_LOCALES.some(locale => locale === pageLocale)) {
+  if (!isSeoCrawler && landing && pageLocale && !LANDING_LOCALES.some(locale => locale === pageLocale)) {
     const url = req.nextUrl.clone()
     url.pathname = `/en${barePath}`
     return NextResponse.redirect(url)
@@ -109,7 +110,7 @@ function localize(req: NextRequest): NextResponse {
   const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
   // Bots must see the requested public URL, regardless of visitor preference cookies.
   // For people, locale preference redirects are limited to the homepage.
-  if (pathname === '/' && !SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '') && wanted) {
+  if (pathname === '/' && !isSeoCrawler && wanted) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
