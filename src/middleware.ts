@@ -7,6 +7,7 @@ import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
+const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i
 
 // Injected from post filenames during the build, without bundling article text
 // into middleware. Outside Next's bundler, keep existing routing as a fallback.
@@ -106,7 +107,9 @@ function localize(req: NextRequest): NextResponse {
   const country = req.cookies.get(COUNTRY_COOKIE)?.value
   const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
   const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
-  if (!pageLocale && !czechGuide && wanted && !pathname.startsWith('/f/')) {
+  // Bots must see the requested public URL, regardless of visitor preference cookies.
+  // For people, locale preference redirects are limited to the homepage.
+  if (pathname === '/' && !SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '') && wanted) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
