@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { LANDING_SLUGS, LANDING_LOCALES } from '@/lib/seo/landing-pages'
 import { posts, lastModified } from '@/lib/blog'
 import { LOCALES, type Locale } from '@/lib/countries'
+import { INDEXABLE_LOCALES } from '@/lib/seo/indexable-locales'
 import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
@@ -31,8 +32,10 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   // Každá jazyková verze je vlastní položka s odkazy na ostatní (hreflang), jak to chce Google.
   // Datum změny je jen tam, kde ho známe; nasazení samo o sobě obsah nemění.
   const pages = ROUTES.flatMap(({ path, locales, lastModified: modified }) => {
-    const languages = Object.fromEntries(locales.map(l => [l, `${BASE_URL}${localizedPath(l, path)}`]))
-    return locales.map(locale => ({
+    const indexedLocales = locales.filter(locale => INDEXABLE_LOCALES.includes(locale))
+    const languages = Object.fromEntries(indexedLocales.map(l => [l, `${BASE_URL}${localizedPath(l, path)}`]))
+    languages['x-default'] = `${BASE_URL}${localizedPath('cs', path)}`
+    return indexedLocales.map(locale => ({
       url: `${BASE_URL}${localizedPath(locale, path)}`,
       lastModified: modified?.[locale],
       alternates: { languages },
