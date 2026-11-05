@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { isIndexableLocale } from '@/lib/seo/indexable-locales'
 import { LOCALES, LOCALE_DEFAULT_COUNTRY, getCountry, type Locale } from '@/lib/countries'
 
 // Stránka s vlastním openGraph přepíše ten z layoutu celý, i s obrázkem ze souboru opengraph-image.png.
@@ -14,8 +15,10 @@ export function localizedPath(locale: Locale, path: string): string {
 // canonical + hreflang odkazy na všechny jazykové verze. `only` omezí jazyky, kde stránka opravdu existuje.
 export function alternates(locale: Locale, path: string, only: readonly Locale[] = LOCALES): Metadata['alternates'] {
   const languages: Record<string, string> = {}
-  for (const l of only) languages[l] = localizedPath(l, path)
-  languages['x-default'] = localizedPath(only.includes('en') ? 'en' : only[0], path)
+  for (const l of only) {
+    if (isIndexableLocale(l)) languages[l] = localizedPath(l, path)
+  }
+  if (only.includes('cs')) languages['x-default'] = localizedPath('cs', path)
   return { canonical: localizedPath(locale, path), languages }
 }
 
