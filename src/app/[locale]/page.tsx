@@ -481,7 +481,7 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
       image: 'https://fakturo.online/opengraph-image.png',
       screenshot: 'https://fakturo.online/screenshots/dashboard.png',
       description: t('ldDescription'),
-      ...(locale === 'cs' && { featureList: FEATURES.map(f => f.text) }),
+      ...(locale === 'cs' && { featureList: FEATURES.map(f => f.free ?? f.text) }),
       provider: { '@id': ORGANIZATION_ID },
       // Předplatné se platí v Kč bez ohledu na jazyk stránky.
       offers: planOffers(locale),

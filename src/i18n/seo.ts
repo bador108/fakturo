@@ -19,7 +19,7 @@ export function alternates(locale: Locale, path: string, only: readonly Locale[]
     if (isIndexableLocale(l)) languages[l] = localizedPath(l, path)
   }
   if (only.includes('cs')) languages['x-default'] = localizedPath('cs', path)
-  return { canonical: path === '/' && locale === 'cs' ? 'https://fakturo.online/' : localizedPath(locale, path), languages }
+  return { canonical: path === '/' && locale === 'cs' ? 'https://fakturo.online' : localizedPath(locale, path), languages }
 }
 
 // Země a měna, se kterou se na veřejném webu počítá pro daný jazyk (statické stránky cookie nečtou).
