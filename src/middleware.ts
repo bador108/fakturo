@@ -7,7 +7,6 @@ import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
-const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i
 
 // Injected from post filenames during the build, without bundling article text
 // into middleware. Outside Next's bundler, keep existing routing as a fallback.
@@ -76,6 +75,7 @@ function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath
 
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
+  const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i
   const { pathname } = req.nextUrl
   const pageLocale = localeOf(pathname)
   const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
