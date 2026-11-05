@@ -3,14 +3,27 @@ import { useLocale, useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Check, Code2, Palette, PenLine, Camera } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { alternates, localeCountry } from '@/i18n/seo'
+import { alternates, localeCountry, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { demoAmount, formatMoney } from '@/lib/money'
+import { JsonLd, breadcrumbs, howTo } from '@/components/seo/JsonLd'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'recurringPage' })
-  return { alternates: alternates(locale, '/pravidelne-fakturace'), title: t('metaTitle'), description: t('metaDescription') }
+  return {
+    alternates: alternates(locale, '/pravidelne-fakturace'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    openGraph: {
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      url: localizedPath(locale, '/pravidelne-fakturace'),
+      type: 'website',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
+    },
+  }
 }
 
 const C = {
@@ -34,21 +47,32 @@ export default async function PravidelneFacturacePage({ params: paramsPromise }:
 
 function Content() {
   const t = useTranslations('recurringPage')
-  const country = localeCountry(useLocale() as Locale)
+  const locale = useLocale() as Locale
+  const country = localeCountry(locale)
   const steps = t.raw('steps') as { title: string; text: string }[]
   const capabilities = t.raw('capabilities') as string[]
   const dates = t.raw('exampleDates') as string[]
   const who = t.raw('who') as { label: string; desc: string }[]
+  const pagePath = localizedPath(locale, '/pravidelne-fakturace')
   return (
     <div style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={howTo(
+        `${t('titleA')} ${t('titleB')}`,
+        t('metaDescription'),
+        steps.map(s => ({ name: s.title, text: s.text })),
+      )} />
+      <JsonLd data={breadcrumbs([{ name: t('badge'), path: pagePath }])} />
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 80px', textAlign: 'center' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 12px', borderRadius: 999, background: C.greenSoft, border: `1px solid ${C.green}33`, fontSize: 12, fontWeight: 600, color: C.green, marginBottom: 24 }}>
           <Check size={14} strokeWidth={2.5} aria-hidden />{t('badge')}
         </div>
-        <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 24px', maxWidth: 860 }}>
-          {t('titleA')}<br />{t('titleB')}
+        <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 16px', maxWidth: 860 }}>
+          {t('titleA')}
         </h1>
+        <p style={{ ...disp, fontSize: 'clamp(1.5rem, 3vw, 2.4rem)', lineHeight: 1.15, letterSpacing: -1.5, margin: '0 auto 24px', maxWidth: 860, color: C.fg2, fontWeight: 600 }}>
+          {t('titleB')}
+        </p>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, margin: '0 auto 40px', maxWidth: 560 }}>
           {t('text')}
         </p>

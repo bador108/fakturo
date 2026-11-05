@@ -1,15 +1,29 @@
 import type { Metadata } from 'next'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Zap, Scissors, Globe2, Lock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { alternates } from '@/i18n/seo'
+import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
+import { JsonLd, aboutPage, breadcrumbs } from '@/components/seo/JsonLd'
+import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo/product'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'aboutPage' })
-  return { alternates: alternates(locale, '/o-nas'), title: t('metaTitle'), description: t('metaDescription') }
+  return {
+    alternates: alternates(locale, '/o-nas'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    openGraph: {
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      url: localizedPath(locale, '/o-nas'),
+      type: 'website',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
+    },
+  }
 }
 
 const C = {
@@ -33,10 +47,14 @@ export default async function ONasPage({ params: paramsPromise }: { params: Prom
 
 function Content() {
   const t = useTranslations('aboutPage')
+  const locale = useLocale() as Locale
   const principles = t.raw('principles') as { title: string; text: string }[]
   const trust = t.raw('trustItems') as { title: string; text: string }[]
+  const pagePath = localizedPath(locale, '/o-nas')
   return (
     <div style={{ background: C.bg, color: C.fg }}>
+      <JsonLd data={aboutPage(t('title'), t('metaDescription'), `${SITE_URL}${pagePath}`, ORGANIZATION_ID)} />
+      <JsonLd data={breadcrumbs([{ name: t('kicker'), path: pagePath }])} />
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 80px' }}>
         <div style={{ maxWidth: 760 }}>

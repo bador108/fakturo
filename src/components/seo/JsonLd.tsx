@@ -31,3 +31,50 @@ export function faqPage(items: [string, string][]) {
     mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   }
 }
+
+export function howTo(name: string, description: string, steps: { name: string; text: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description,
+    step: steps.map((step, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  }
+}
+
+export function aboutPage(name: string, description: string, url: string, organizationId: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name,
+    description,
+    url: url.startsWith('http') ? url : `${BASE}${url}`,
+    mainEntity: { '@id': organizationId },
+  }
+}
+
+export function contactPage(name: string, description: string, url: string, email = 'support@fakturo.online') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name,
+    description,
+    url: url.startsWith('http') ? url : `${BASE}${url}`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Fakturo',
+      url: BASE,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email,
+        availableLanguage: ['cs', 'en'],
+      },
+    },
+  }
+}

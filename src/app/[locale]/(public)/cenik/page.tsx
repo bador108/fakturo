@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { alternates, localizedPath } from '@/i18n/seo'
+import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { planOffers, SOFTWARE_ID, SITE_URL, ORGANIZATION_ID } from '@/lib/seo/product'
 import { PricingSection } from '@/components/PricingSection'
@@ -11,7 +11,19 @@ import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
   const t = await getTranslations({ locale, namespace: 'pricingPage' })
-  return { alternates: alternates(locale, '/cenik'), title: t('metaTitle'), description: t('metaDescription') }
+  return {
+    alternates: alternates(locale, '/cenik'),
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    openGraph: {
+      title: t('metaTitle'),
+      description: t('metaDescription'),
+      url: localizedPath(locale, '/cenik'),
+      type: 'website',
+      siteName: 'Fakturo',
+      images: [OG_IMAGE],
+    },
+  }
 }
 
 const C = {
@@ -45,9 +57,12 @@ function CenikContent({ locale }: { locale: Locale }) {
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 72px', textAlign: 'center' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>{t('kicker')}</div>
-        <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 20px', maxWidth: 760 }}>
-          {t('titleA')}<br />{t('titleB')}
+        <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 16px', maxWidth: 760 }}>
+          {t('titleA')}
         </h1>
+        <p style={{ ...disp, fontSize: 'clamp(1.5rem, 3vw, 2.4rem)', lineHeight: 1.15, letterSpacing: -1.5, margin: '0 auto 20px', maxWidth: 760, color: C.fg2, fontWeight: 600 }}>
+          {t('titleB')}
+        </p>
         <p style={{ fontSize: 18, color: C.muted, margin: '0 auto', maxWidth: 480, lineHeight: 1.6 }}>
           {t('text')}
         </p>

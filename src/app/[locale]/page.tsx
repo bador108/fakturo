@@ -14,6 +14,7 @@ import { PublicFooter } from '@/components/layout/PublicFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { HomeGuidesCs } from '@/components/home/HomeGuidesCs'
+import { HomeGuidesEn } from '@/components/home/HomeGuidesEn'
 import { ProMonthOffer } from '@/components/home/ProMonthOffer'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
@@ -551,6 +552,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       </Reveal>
       <Reveal><FAQ /></Reveal>
       {locale === 'cs' && <HomeGuidesCs />}
+      {locale === 'en' && <HomeGuidesEn />}
       <ProductLinks locale={locale} />
       <Reveal><CTA /></Reveal>
       </main>

@@ -3,10 +3,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { PostBody } from '@/components/blog/PostBody'
-import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
+import { JsonLd, breadcrumbs, faqPage, howTo } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
+import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
   return LANDING_LOCALES.some(l => l === locale)
@@ -42,11 +43,36 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const cs = locale === 'cs'
   const path = (p: string) => localizedPath(locale, p)
   const accountFirst = slug === 'faktury-online'
+  const pagePath = path(`/${slug}`)
+  const stripMdLinks = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  const howToSteps = content.blocks
+    .filter((b): b is { t: 'ol'; items: string[] } => b.t === 'ol')
+    .flatMap(b => b.items)
+    .map((item, i) => ({
+      name: cs ? `Krok ${i + 1}` : `Step ${i + 1}`,
+      text: stripMdLinks(item),
+    }))
 
   return (
     <>
-      <JsonLd data={breadcrumbs([{ name: content.heading, path: path(`/${slug}`) }], path('/'))} />
+      <JsonLd data={breadcrumbs([{ name: content.heading, path: pagePath }], path('/'))} />
       <JsonLd data={faqPage(content.faq)} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        '@id': SOFTWARE_ID,
+        name: 'Fakturo',
+        url: `${SITE_URL}${pagePath}`,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: locale,
+        description: content.description,
+        offers: planOffers(locale as 'cs' | 'en'),
+        provider: { '@id': ORGANIZATION_ID },
+      }} />
+      {howToSteps.length > 0 && (
+        <JsonLd data={howTo(content.heading, content.description, howToSteps)} />
+      )}
 
       <section style={{ maxWidth: 1180, margin: '0 auto', padding: '96px 32px 64px', textAlign: 'center' }}>
         <nav aria-label={cs ? 'Drobečková navigace' : 'Breadcrumbs'} style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>
