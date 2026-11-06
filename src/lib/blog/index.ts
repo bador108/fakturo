@@ -1,3 +1,4 @@
+import { novinkyLogoStartVies } from './posts/novinky-logo-start-a-vies-listopad-2026'
 import { fakturaZdarmaSrovnani } from './posts/faktura-online-zdarma-srovnani-2026'
 import { parovaniPlateb } from './posts/parovani-plateb-z-bankovniho-vypisu'
 import { poslatFakturuUcetni } from './posts/jak-poslat-fakturu-ucetni'
@@ -36,6 +37,7 @@ import { fakturaFyzickeOsobe } from './posts/faktura-fyzicke-osobe'
 
 // Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
+  novinkyLogoStartVies,
   fakturaZdarmaSrovnani,
   parovaniPlateb,
   poslatFakturuUcetni,
