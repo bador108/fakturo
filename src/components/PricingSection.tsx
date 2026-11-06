@@ -61,8 +61,8 @@ const plans: Plan[] = [
 function keyBenefitsFor(tier: Tier, locale: string) {
   const keys: Record<Tier, string[]> = {
     free: ['invoices', 'clientsFree', 'pdfEmailQr', 'bankMatching', 'clientLink'],
-    start: ['clients', 'currencies', 'expenses', 'cashflow', 'accounting'],
-    pro: ['clients', 'recurring', 'reminders', 'logo', 'templates'],
+    start: ['clients', 'currencies', 'expenses', 'cashflow', 'logo', 'accounting'],
+    pro: ['clients', 'recurring', 'reminders', 'templates'],
   }
   return featureKeysFor(tier, locale).filter(feature => feature.included && keys[tier].includes(feature.key))
 }
