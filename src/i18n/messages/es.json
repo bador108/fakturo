@@ -1138,7 +1138,7 @@
     "unknownImport": "Tipo de importación desconocido",
     "importFailed": "No se ha podido guardar la importación",
     "templatesPro": "Las plantillas de artículos forman parte del plan Pro.",
-    "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+    "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
     "logoFormats": "Formatos compatibles: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "El logotipo no puede superar los 2 MB.",
     "logoUploadFailed": "No se ha podido subir el logotipo",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "El documento ya está anulado.",
     "stornoReason": "Anulación de la factura {number}",
     "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
-    "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada."
+    "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
+    "viesInvalidInput": "Formato de NIF-IVA no válido para VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Abrir"
     },
     "correctionReason": "Motivo de la rectificación",
-    "correctionReasonPlaceholder": "P. ej. descuento tras una reclamación, precio erróneo, devolución"
+    "correctionReasonPlaceholder": "P. ej. descuento tras una reclamación, precio erróneo, devolución",
+    "viesLookup": "Validar NIF-IVA en VIES",
+    "viesLoading": "Comprobando…",
+    "viesValid": "El NIF-IVA es válido en VIES.",
+    "viesValidNamed": "El NIF-IVA es válido en VIES ({name}).",
+    "viesInvalid": "El NIF-IVA no es válido en VIES.",
+    "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
+    "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente."
   },
   "recurringForm": {
     "title": "Nueva factura periódica",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Cambiar el logotipo",
     "uploadLogo": "Subir logotipo",
     "removeLogo": "Quita el logotipo",
-    "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+    "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
     "upgrade": "Actualizar",
     "countryHint": "Desde este perfil se configuran el IVA, el pago mediante código QR y las notas legales que deben aparecer en las facturas.",
     "color": "Color de la factura",

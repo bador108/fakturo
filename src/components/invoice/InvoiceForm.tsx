@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert } from 'lucide-react'
+import { Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert, ShieldCheck } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -90,6 +90,13 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const [sendModal, setSendModal] = useState(false)
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
   const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
+  const [viesLoading, setViesLoading] = useState(false)
+  const [viesResult, setViesResult] = useState<null | {
+    status: 'valid' | 'invalid' | 'invalid_input' | 'unavailable'
+    name?: string
+    forVat: string
+  }>(null)
+  const viesRequestId = useRef(0)
   const [senderProfiles, setSenderProfiles] = useState<SenderProfile[]>([])
   const [cnbRates, setCnbRates] = useState<Record<string, number>>({})
   const [vatHint, setVatHint] = useState<Record<number, string>>({})
@@ -316,7 +323,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       sender_iban: profile.iban ?? '',
       sender_email: profile.email ?? '',
       sender_phone: profile.phone ?? '',
-      sender_logo_url: profile.logo_url ?? '',
+      sender_logo_url: isPaidPlan ? (profile.logo_url ?? '') : '',
       sender_business_registry: profile.business_registry ?? '',
       sender_web: profile.web ?? '',
       accent_color: profile.accent_color ?? '#0c0c0e',
@@ -456,7 +463,29 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
     }
   }
 
-  function applyVatRateToAllItems(rate: VatRate) {
+  async function lookupVies() {
+    const vat = form.client_dic.trim()
+    if (!vat) return
+    const requestId = ++viesRequestId.current
+    setViesLoading(true)
+    setViesResult(null)
+    try {
+      const params = new URLSearchParams({ vat, country: form.client_country || '' })
+      const res = await fetch(`/api/vies?${params}`)
+      const data = await res.json().catch(() => ({}))
+      if (requestId !== viesRequestId.current) return // stale — input changed or newer request
+      const status = (data.status ?? (res.status === 429 ? 'unavailable' : 'unavailable')) as
+        'valid' | 'invalid' | 'invalid_input' | 'unavailable'
+      setViesResult({ status, name: typeof data.name === 'string' ? data.name : undefined, forVat: vat })
+    } catch {
+      if (requestId !== viesRequestId.current) return
+      setViesResult({ status: 'unavailable', forVat: vat })
+    } finally {
+      if (requestId === viesRequestId.current) setViesLoading(false)
+    }
+  }
+
+    function applyVatRateToAllItems(rate: VatRate) {
     setCurrentVatRate(rate)
     setForm(f => ({ ...f, items: f.items.map(item => ({ ...item, vat_rate: rate })) }))
   }
@@ -831,10 +860,43 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           <div className="grid grid-cols-2 gap-3">
             <Input label={clientIds.company} value={form.client_ico} onChange={e => set('client_ico', e.target.value)} />
             {(clientIds.vat || form.client_dic) && (
-              <Input label={clientIds.vat ?? t('vatId')} value={form.client_dic} onChange={e => set('client_dic', e.target.value)} />
+              <Input
+                label={clientIds.vat ?? t('vatId')}
+                value={form.client_dic}
+                onChange={e => {
+                  setViesResult(null)
+                  viesRequestId.current += 1
+                  set('client_dic', e.target.value)
+                }}
+              />
             )}
           </div>
           <div className="space-y-1">
+            {(clientIds.vat || form.client_dic) && (
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={lookupVies}
+                  disabled={!form.client_dic.trim() || viesLoading}
+                  className="flex items-center gap-1 text-xs text-brand hover:underline disabled:opacity-40 disabled:no-underline"
+                >
+                  <ShieldCheck className="h-3 w-3" />
+                  {viesLoading ? t('viesLoading') : t('viesLookup')}
+                </button>
+                {viesResult && viesResult.forVat === form.client_dic.trim() && (
+                  <p className={
+                    viesResult.status === 'valid' ? 'text-xs text-emerald-600'
+                    : viesResult.status === 'invalid' || viesResult.status === 'invalid_input' ? 'text-xs text-red-500'
+                    : 'text-xs text-slate-500'
+                  }>
+                    {viesResult.status === 'valid' && (viesResult.name ? t('viesValidNamed', { name: viesResult.name }) : t('viesValid'))}
+                    {viesResult.status === 'invalid' && t('viesInvalid')}
+                    {viesResult.status === 'invalid_input' && t('viesInvalidInput')}
+                    {viesResult.status === 'unavailable' && t('viesUnavailable')}
+                  </p>
+                )}
+              </div>
+            )}
             <Input label={t('clientEmail')} type="email" value={form.client_email} onChange={e => set('client_email', e.target.value)} />
             {rules.client.registry === 'ares' && (
               <button

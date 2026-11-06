@@ -1138,7 +1138,7 @@
     "unknownImport": "Neznámy typ importu",
     "importFailed": "Import sa nepodarilo uložiť",
     "templatesPro": "Šablóny položiek sú súčasťou plánu „Pro“.",
-    "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+    "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
     "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Veľkosť loga nesmie presiahnuť 2 MB",
     "logoUploadFailed": "Logo sa nepodarilo nahrať",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Doklad je už stornovaný.",
     "stornoReason": "Storno faktúry {number}",
     "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
-    "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú."
+    "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú.",
+    "viesInvalidInput": "Neplatný formát IČ DPH pre VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Otvoriť"
     },
     "correctionReason": "Dôvod opravy",
-    "correctionReasonPlaceholder": "Napr. zľava po reklamácii, chybná cena, vrátený tovar"
+    "correctionReasonPlaceholder": "Napr. zľava po reklamácii, chybná cena, vrátený tovar",
+    "viesLookup": "Overiť IČ DPH vo VIES",
+    "viesLoading": "Overujem…",
+    "viesValid": "IČ DPH je vo VIES platné.",
+    "viesValidNamed": "IČ DPH je vo VIES platné ({name}).",
+    "viesInvalid": "IČ DPH vo VIES nie je platné.",
+    "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
+    "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak."
   },
   "recurringForm": {
     "title": "Nová opakovaná faktúra",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Zmeniť logo",
     "uploadLogo": "Nahrať logo",
     "removeLogo": "Odstrániť logo",
-    "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+    "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
     "upgrade": "Aktualizácia",
     "countryHint": "V tomto profile sa nastavuje sadzba DPH, platba prostredníctvom QR kódu a zákonné poznámky na faktúrach.",
     "color": "Farba faktúry",

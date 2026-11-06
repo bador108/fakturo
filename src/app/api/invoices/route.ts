@@ -89,6 +89,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: t('foreignCurrencyPaid'), code: 'START_REQUIRED' }, { status: 403 })
   }
 
+  // Logo on new invoices is Start+Pro; Free cannot attach (or forge) a logo URL.
+  if (body.sender_logo_url && !isPaid(effectivePlan)) {
+    return NextResponse.json({ error: t('logoPro'), code: 'START_REQUIRED' }, { status: 403 })
+  }
+
   const { items, ...invoiceData } = body
   // Jazyk dokladu jen když je vybraný (sloupec přidává migrace 13)
   if (!invoiceData.language) delete invoiceData.language

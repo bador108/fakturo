@@ -109,7 +109,7 @@ export default async function SettingsPage() {
           </SettingsSection>
 
           <SettingsSection id="dodavatel" title={t('profilesTitle')} description={t('profilesText')}>
-            <SenderProfilesManager userId={userId} profiles={profiles ?? []} canBrand={canBrand} isPro={pro} />
+            <SenderProfilesManager userId={userId} profiles={profiles ?? []} canBrand={canBrand} canLogo={canBrand} isPro={pro} />
           </SettingsSection>
 
           <SettingsSection id="sablony" title={t('templatesTitle')} description={t('templatesText')}>

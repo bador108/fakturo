@@ -1138,7 +1138,7 @@
     "unknownImport": "Type d’import inconnu",
     "importFailed": "L’import n’a pas pu être enregistré",
     "templatesPro": "Les modèles de lignes font partie de la formule Pro.",
-    "logoPro": "Un logo sur les factures fait partie de la formule Pro.",
+    "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
     "logoFormats": "Formats pris en charge : PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Un logo peut peser 2 Mo au maximum",
     "logoUploadFailed": "Le logo n’a pas pu être importé",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Ce document est déjà annulé.",
     "stornoReason": "Annulation de la facture {number}",
     "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
-    "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée."
+    "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
+    "viesInvalidInput": "Format de n° de TVA invalide pour VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Ouvrir"
     },
     "correctionReason": "Motif de la correction",
-    "correctionReasonPlaceholder": "Ex. remise après réclamation, prix erroné, marchandise retournée"
+    "correctionReasonPlaceholder": "Ex. remise après réclamation, prix erroné, marchandise retournée",
+    "viesLookup": "Vérifier le n° de TVA dans VIES",
+    "viesLoading": "Vérification…",
+    "viesValid": "Le n° de TVA est valide dans VIES.",
+    "viesValidNamed": "Le n° de TVA est valide dans VIES ({name}).",
+    "viesInvalid": "Le n° de TVA n’est pas valide dans VIES.",
+    "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
+    "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture."
   },
   "recurringForm": {
     "title": "Nouvelle facture récurrente",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Changer le logo",
     "uploadLogo": "Importer un logo",
     "removeLogo": "Supprimer le logo",
-    "logoPro": "Un logo sur les factures fait partie de la formule Pro.",
+    "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
     "upgrade": "Mettre à niveau",
     "countryHint": "Le pays détermine la TVA, le paiement par QR code et les mentions légales des factures de ce profil.",
     "color": "Couleur de la facture",

@@ -66,7 +66,7 @@ export async function PUT(
     // Ověření, že faktura patří přihlášenému uživateli
     const { data: existing } = await db
       .from('invoices')
-      .select('id, currency, status, invoice_type, exchange_rate')
+      .select('id, currency, status, invoice_type, exchange_rate, sender_logo_url')
       .eq('id', params.id)
       .eq('user_id', userId)
       .single();
@@ -108,6 +108,16 @@ export async function PUT(
       }
       if (foreignCurrency && !isPaid(effectivePlan)) {
         return NextResponse.json({ error: t('foreignCurrencyPaid'), code: 'START_REQUIRED' }, { status: 403 });
+      }
+    }
+
+    // Logo is Start+Pro. Free may keep an existing logo on a historical draft
+    // (same URL) or clear it; attaching a new / forged URL is blocked. PDF and
+    // public views still render whatever logo is already stored.
+    if (invoiceData.sender_logo_url && invoiceData.sender_logo_url !== existing.sender_logo_url) {
+      const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single();
+      if (!isPaid(getEffectivePlan(user?.plan ?? 'free', user?.email))) {
+        return NextResponse.json({ error: t('logoPro'), code: 'START_REQUIRED' }, { status: 403 });
       }
     }
 

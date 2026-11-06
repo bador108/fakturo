@@ -1138,7 +1138,7 @@
     "unknownImport": "Unknown import type",
     "importFailed": "The import couldn’t be saved",
     "templatesPro": "Item templates are part of the Pro plan.",
-    "logoPro": "An invoice logo is part of the Pro plan.",
+    "logoPro": "An invoice logo is part of the Start and Pro plans.",
     "logoFormats": "Supported formats: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "A logo can be at most 2 MB",
     "logoUploadFailed": "The logo couldn’t be uploaded",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "This document is already cancelled.",
     "stornoReason": "Cancellation of invoice {number}",
     "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
-    "ddppNeedsPaid": "Mark the advance invoice as paid first."
+    "ddppNeedsPaid": "Mark the advance invoice as paid first.",
+    "viesInvalidInput": "Invalid VAT format for VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Open"
     },
     "correctionReason": "Reason for correction",
-    "correctionReasonPlaceholder": "E.g. discount after a complaint, wrong price, returned goods"
+    "correctionReasonPlaceholder": "E.g. discount after a complaint, wrong price, returned goods",
+    "viesLookup": "Validate VAT in VIES",
+    "viesLoading": "Checking…",
+    "viesValid": "VAT number is valid in VIES.",
+    "viesValidNamed": "VAT number is valid in VIES ({name}).",
+    "viesInvalid": "VAT number is not valid in VIES.",
+    "viesInvalidInput": "Invalid VAT format for VIES.",
+    "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice."
   },
   "recurringForm": {
     "title": "New recurring invoice",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Change logo",
     "uploadLogo": "Upload logo",
     "removeLogo": "Remove logo",
-    "logoPro": "An invoice logo is part of the Pro plan.",
+    "logoPro": "An invoice logo is part of the Start and Pro plans.",
     "upgrade": "Upgrade",
     "countryHint": "The country sets the VAT, QR payment and legal notes on invoices from this profile.",
     "color": "Invoice colour",

@@ -1138,7 +1138,7 @@
     "unknownImport": "Tipo di importazione sconosciuto",
     "importFailed": "Non è stato possibile salvare l’importazione",
     "templatesPro": "I modelli di articoli fanno parte del piano Pro.",
-    "logoPro": "Il logo sulla fattura è incluso nel piano Pro.",
+    "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
     "logoFormats": "Formati supportati: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Il logo non deve superare i 2 MB",
     "logoUploadFailed": "Non è stato possibile caricare il logo",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Il documento è già annullato.",
     "stornoReason": "Annullamento della fattura {number}",
     "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
-    "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata."
+    "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata.",
+    "viesInvalidInput": "Formato partita IVA non valido per VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Apri"
     },
     "correctionReason": "Motivo della correzione",
-    "correctionReasonPlaceholder": "Es. sconto dopo un reclamo, prezzo errato, merce resa"
+    "correctionReasonPlaceholder": "Es. sconto dopo un reclamo, prezzo errato, merce resa",
+    "viesLookup": "Verifica la partita IVA in VIES",
+    "viesLoading": "Verifica…",
+    "viesValid": "La partita IVA è valida in VIES.",
+    "viesValidNamed": "La partita IVA è valida in VIES ({name}).",
+    "viesInvalid": "La partita IVA non è valida in VIES.",
+    "viesInvalidInput": "Formato partita IVA non valido per VIES.",
+    "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura."
   },
   "recurringForm": {
     "title": "Nuova fattura ricorrente",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Cambia il logo",
     "uploadLogo": "Carica il logo",
     "removeLogo": "Rimuovi il logo",
-    "logoPro": "Il logo sulla fattura è incluso nel piano Pro.",
+    "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
     "upgrade": "Aggiornamento",
     "countryHint": "Da questo profilo si impostano l’IVA, il pagamento tramite QR e le note legali sulle fatture.",
     "color": "Colore della fattura",

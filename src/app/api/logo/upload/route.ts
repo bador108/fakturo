@@ -3,7 +3,7 @@ import { logRuntimeError } from '@/lib/runtime-log'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
-import { isPro } from '@/lib/plan'
+import { isPaid } from '@/lib/plan'
 import { apiT } from '@/lib/apiLocale'
 
 const MAX_SIZE = 2 * 1024 * 1024 // 2 MB — logo do faktury, není důvod řešit víc
@@ -18,8 +18,8 @@ export async function POST(req: Request) {
 
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('plan, email').eq('id', userId).single()
-  if (!isPro(getEffectivePlan(user?.plan ?? 'free', user?.email))) {
-    return NextResponse.json({ error: t('logoPro'), code: 'PRO_REQUIRED' }, { status: 403 })
+  if (!isPaid(getEffectivePlan(user?.plan ?? 'free', user?.email))) {
+    return NextResponse.json({ error: t('logoPro'), code: 'START_REQUIRED' }, { status: 403 })
   }
 
   const formData = await req.formData()
