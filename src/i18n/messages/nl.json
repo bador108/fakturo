@@ -1138,7 +1138,7 @@
     "unknownImport": "Onbekend importtype",
     "importFailed": "De import kon niet worden opgeslagen",
     "templatesPro": "Itemsjablonen zitten in het ’Pro’-abonnement.",
-    "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+    "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
     "logoFormats": "Ondersteunde formaten: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Een logo mag maximaal 2 MB groot zijn",
     "logoUploadFailed": "Het logo kon niet worden geüpload",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Dit document is al geannuleerd.",
     "stornoReason": "Annulering van factuur {number}",
     "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
-    "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald."
+    "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
+    "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Openen"
     },
     "correctionReason": "Reden van correctie",
-    "correctionReasonPlaceholder": "Bijv. korting na een klacht, verkeerde prijs, geretourneerde goederen"
+    "correctionReasonPlaceholder": "Bijv. korting na een klacht, verkeerde prijs, geretourneerde goederen",
+    "viesLookup": "Btw-nummer controleren in VIES",
+    "viesLoading": "Controleren…",
+    "viesValid": "Btw-nummer is geldig in VIES.",
+    "viesValidNamed": "Btw-nummer is geldig in VIES ({name}).",
+    "viesInvalid": "Btw-nummer is niet geldig in VIES.",
+    "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
+    "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen."
   },
   "recurringForm": {
     "title": "Nieuwe terugkerende factuur",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Logo wijzigen",
     "uploadLogo": "Logo uploaden",
     "removeLogo": "Logo verwijderen",
-    "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+    "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
     "upgrade": "Upgrade",
     "countryHint": "Via dit profiel stel je de btw, QR-betalingen en wettelijke vermeldingen op facturen in.",
     "color": "Kleur van de factuur",

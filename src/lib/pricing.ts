@@ -22,7 +22,7 @@ export const FEATURES: { key: string; text: string; free?: string; from: Tier; c
   { key: 'recurring', text: 'Pravidelné faktury', from: 'pro' },
   { key: 'reminders', text: 'Automatické upomínky klientům', from: 'pro' },
   { key: 'accounting', text: 'Exporty do účetních programů a odkaz pro účetní', from: 'start' },
-  { key: 'logo', text: 'Logo na faktuře', from: 'pro' },
+  { key: 'logo', text: 'Logo na faktuře', from: 'start' },
   { key: 'templates', text: 'Šablony položek a víc profilů dodavatele', from: 'pro' },
 ]
 

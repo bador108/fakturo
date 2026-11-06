@@ -1138,7 +1138,7 @@
     "unknownImport": "Unbekannter Importtyp",
     "importFailed": "Der Import konnte nicht gespeichert werden",
     "templatesPro": "Positionsvorlagen gehören zum Pro-Tarif.",
-    "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+    "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
     "logoFormats": "Unterstützte Formate: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Ein Logo darf höchstens 2 MB groß sein",
     "logoUploadFailed": "Das Logo konnte nicht hochgeladen werden",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Der Beleg ist bereits storniert.",
     "stornoReason": "Storno der Rechnung {number}",
     "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
-    "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt."
+    "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
+    "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Öffnen"
     },
     "correctionReason": "Grund der Korrektur",
-    "correctionReasonPlaceholder": "Z. B. Rabatt nach Reklamation, falscher Preis, Rücksendung"
+    "correctionReasonPlaceholder": "Z. B. Rabatt nach Reklamation, falscher Preis, Rücksendung",
+    "viesLookup": "USt-IdNr. in VIES prüfen",
+    "viesLoading": "Prüfe…",
+    "viesValid": "USt-IdNr. ist in VIES gültig.",
+    "viesValidNamed": "USt-IdNr. ist in VIES gültig ({name}).",
+    "viesInvalid": "USt-IdNr. ist in VIES ungültig.",
+    "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
+    "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen."
   },
   "recurringForm": {
     "title": "Neue wiederkehrende Rechnung",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Logo ändern",
     "uploadLogo": "Logo hochladen",
     "removeLogo": "Logo entfernen",
-    "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+    "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
     "upgrade": "Upgraden",
     "countryHint": "Das Land bestimmt Umsatzsteuer, QR-Zahlung und rechtliche Hinweise auf Rechnungen aus diesem Profil.",
     "color": "Rechnungsfarbe",

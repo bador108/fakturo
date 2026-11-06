@@ -1138,7 +1138,7 @@
     "unknownImport": "Nieznany typ importu",
     "importFailed": "Nie udało się zapisać importu",
     "templatesPro": "Szablony pozycji są dostępne w ramach planu Pro.",
-    "logoPro": "Logo na fakturze jest częścią planu Pro.",
+    "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
     "logoFormats": "Obsługiwane formaty: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Logo może mieć maksymalnie 2 MB",
     "logoUploadFailed": "Nie udało się załadować logo",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "Dokument jest już stornowany.",
     "stornoReason": "Storno faktury {number}",
     "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
-    "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą."
+    "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą.",
+    "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Otwórz"
     },
     "correctionReason": "Przyczyna korekty",
-    "correctionReasonPlaceholder": "Np. rabat po reklamacji, błędna cena, zwrot towaru"
+    "correctionReasonPlaceholder": "Np. rabat po reklamacji, błędna cena, zwrot towaru",
+    "viesLookup": "Sprawdź NIP UE w VIES",
+    "viesLoading": "Sprawdzam…",
+    "viesValid": "NIP UE jest ważny w VIES.",
+    "viesValidNamed": "NIP UE jest ważny w VIES ({name}).",
+    "viesInvalid": "NIP UE nie jest ważny w VIES.",
+    "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
+    "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to."
   },
   "recurringForm": {
     "title": "Nowa faktura cykliczna",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Zmień logo",
     "uploadLogo": "Prześlij logo",
     "removeLogo": "Usuń logo",
-    "logoPro": "Logo na fakturze jest częścią planu Pro.",
+    "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
     "upgrade": "Aktualizacja",
     "countryHint": "W tym profilu można ustawić stawkę VAT, opcję płatności QR oraz informacje prawne na fakturach.",
     "color": "Kolor faktury",

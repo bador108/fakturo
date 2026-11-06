@@ -17,6 +17,8 @@ interface Props {
   userId: string
   profiles: SenderProfile[]
   canBrand: boolean
+  /** Logo upload/attach — Start + Pro (separate from multi-profile isPro). */
+  canLogo: boolean
   isPro: boolean
 }
 
@@ -28,14 +30,14 @@ function ProfileForm({
   onDelete,
   defaultOpen = false,
   canBrand,
-  isPro,
+  canLogo,
 }: {
   profile?: SenderProfile
   onSave: (p: SenderProfile) => void
   onDelete?: () => void
   defaultOpen?: boolean
   canBrand: boolean
-  isPro: boolean
+  canLogo: boolean
 }) {
   const t = useTranslations('senderProfiles')
   const tc = useTranslations('common')
@@ -158,7 +160,7 @@ function ProfileForm({
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
               <label className="text-sm font-medium text-slate-600 mb-1 block">{t('logo')}</label>
-              {isPro ? (
+              {canLogo ? (
                 <div className="flex items-center gap-3">
                   {form.logo_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -273,7 +275,7 @@ function ProfileForm({
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function SenderProfilesManager({ userId, profiles: initial, canBrand, isPro }: Props) {
+export function SenderProfilesManager({ userId, profiles: initial, canBrand, canLogo, isPro }: Props) {
   const t = useTranslations('senderProfiles')
   const [profiles, setProfiles] = useState<SenderProfile[]>(initial)
   const [showNew, setShowNew] = useState(false)
@@ -286,7 +288,7 @@ export function SenderProfilesManager({ userId, profiles: initial, canBrand, isP
           key={p.id}
           profile={p}
           canBrand={canBrand}
-          isPro={isPro}
+          canLogo={canLogo}
           onSave={updated => setProfiles(ps => ps.map(x => x.id === updated.id ? updated : x))}
           onDelete={() => setProfiles(ps => ps.filter(x => x.id !== p.id))}
         />
@@ -296,7 +298,7 @@ export function SenderProfilesManager({ userId, profiles: initial, canBrand, isP
         <ProfileForm
           defaultOpen
           canBrand={canBrand}
-          isPro={isPro}
+          canLogo={canLogo}
           onSave={newProfile => {
             setProfiles(ps => [...ps, newProfile])
             setShowNew(false)

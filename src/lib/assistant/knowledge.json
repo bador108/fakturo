@@ -99,7 +99,7 @@
       {
         "key": "logo",
         "text": "Logo na faktuře",
-        "from": "pro"
+        "from": "start"
       },
       {
         "key": "templates",
@@ -300,11 +300,11 @@
         "ogTitle": "Fakturo – online fakturace pro OSVČ a malé firmy",
         "heroTitleA": "Online fakturace",
         "heroTitleAccent": "pro OSVČ a malé firmy",
-        "heroTitleB": "Ne za 30 minut",
-        "heroText": "Jednu fakturu vytvoříš v generátoru bez registrace. Doplníš údaje, položky a stáhneš PDF. Pro pravidelnou online fakturaci máš účet zdarma až pro 5 klientů.",
-        "heroCta": "Zkus to teď zdarma",
+        "heroTitleB": "",
+        "heroText": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
+        "heroCta": "Vystavit fakturu bez registrace",
         "toDashboard": "Přejít do dashboardu",
-        "heroSecondary": "Vystavit fakturu bez registrace",
+        "heroSecondary": "Vytvořit účet zdarma",
         "heroBadges": [
           "Neomezeně faktur zdarma",
           "Data si kdykoli stáhneš",
@@ -316,8 +316,8 @@
         "learnMore": "Zjistit víc",
         "highlights": [
           {
-            "title": "Z hodin na minuty",
-            "text": "Fakturu vystavíš a odešleš za 30 vteřin. Co dřív zabralo večer nad tabulkou, zvládneš mezi dvěma schůzkami."
+            "title": "Faktura za pár kliknutí",
+            "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
           },
           {
             "title": "Platby samy",
@@ -332,7 +332,7 @@
         "featuresTitle": "Online fakturace bez zbytečného klikání",
         "featuresText": "Všechno, co OSVČ potřebuje k fakturaci online. Nic, co nepotřebuje.",
         "rowSpeedTag": "Rychlost",
-        "rowSpeedTitle": "Vystav fakturu za 30 vteřin",
+        "rowSpeedTitle": "Od údajů k hotové faktuře",
         "rowSpeedText": "Šablony, doplnění firmy podle IČO a našeptávání klientů i sazeb. Co fakturuješ nejčastěji, máš po ruce jako první.",
         "rowBankTag": "Banka",
         "rowBankTitle": "Platby se párují automaticky",
@@ -363,7 +363,7 @@
           },
           {
             "title": "Bezpečnost",
-            "text": "Data šifrujeme při přenosu i uložení, dodržujeme GDPR a přihlášení ověřujeme kódem z e-mailu."
+            "text": "Přihlašuješ se přes Google nebo e-mailem a heslem. Přenos i uložení dat jsou šifrované."
           }
         ],
         "faqKicker": "FAQ",
@@ -391,7 +391,7 @@
           },
           {
             "q": "Fakturo je nové — proč bych mu měl věřit?",
-            "a": "Stavíme appku od nuly pro dnešní legislativu, ne pro rok 2012 — bez starého kódu, který za sebou táhne roky kompromisů. Nemusíš nám nic věřit na slovo: začneš zdarma a data si kdykoliv odneseš v PDF i CSV. Když ti to nesedne, nic tě nedrží."
+            "a": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu. support@fakturo.online"
           },
           {
             "q": "Funguje to s českou legislativou?",
@@ -419,7 +419,7 @@
           },
           {
             "q": "Jsou moje data v bezpečí?",
-            "a": "Ano. Data šifrujeme při přenosu i uložení a ukládáme je v Evropě. Dodržujeme GDPR a přihlášení ověřujeme kódem z e-mailu."
+            "a": "Přihlašuješ se přes Google nebo e-mailem a heslem. Přenos i uložení dat jsou šifrované. Databáze běží u Supabase v Londýně (Velká Británie), nikoli v EU. Jde o umístění databáze, ne všech dodavatelů služby. Přenos je šifrovaný a data účtů jsou oddělená."
           },
           {
             "q": "Co se stane s mými daty, když appku přestanu používat?",
@@ -452,25 +452,29 @@
         ],
         "accountantTitle": "Máš účetní?",
         "accountantText": "Pošli účetní odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA nebo Helios, UBL, CSV i PDF. Bez ručního přepisování.",
-        "trustA": "Žádný závazek. Vyzkoušíš to zdarma a sám uvidíš, jestli ti to sedí — nemusíš nikomu věřit na slovo.",
-        "trustB": "A kdyby ti to nesedlo: tvoje data jsou tvoje. Export do PDF i CSV kdykoliv, jedním kliknutím. Nic tě nedrží.",
-        "trustEu": "Data v Evropě",
+        "trustA": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+        "trustB": "Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu.",
+        "trustEu": "Databáze v Londýně (UK)",
         "trustEncrypted": "Šifrovaný přenos i uložení",
-        "trustGdpr": "GDPR",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Přecházíš z Fakturoidu, iDokladu nebo Money S3? Nahraj export a Fakturo faktury i klienty <strong>převede samo</strong>. Když něco nepůjde, převedeme je za tebe zdarma.",
         "pricingKicker": "Ceník",
         "pricingTitle": "Ceny bez háčku",
         "pricingText": "Začni zdarma a plať, až ti appka opravdu pomůže.",
-        "ctaTitle": "Vystav první fakturu za 30 vteřin",
+        "ctaTitle": "Připrav si další fakturu online",
         "ctaText": "Neomezeně faktur zdarma. Žádný závazek. Žádné překvapení.",
-        "ctaButton": "Vystav fakturu zdarma",
-        "ldDescription": "Online fakturace pro OSVČ, freelancery a malé firmy v Česku. Faktura za 30 vteřin, QR platby, párování plateb z výpisu, automatické upomínky, výdaje a opakující se faktury.",
-        "ldSubCategory": "Fakturace"
+        "ctaButton": "Vytvořit účet zdarma",
+        "ldDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
+        "ldSubCategory": "Fakturace",
+        "trustDetails": "Provozovatel a data",
+        "trustContact": "Kontakt a podpora"
       },
       "compare": {
         "kicker": "Srovnání",
         "title": "Fakturo vs. Fakturoid vs. iDoklad",
         "text": "Porovnej bezplatné plány Fakturo, Fakturoidu a iDokladu podle počtu odběratelů, práce v mobilu a možností exportu pro účetní.",
+        "caption": "Co zahrnují tarify zdarma",
+        "details": "Podrobné srovnání Fakturo, Fakturoidu a iDokladu",
         "note": "Srovnání vydává Fakturo. Údaje z oficiálních ceníků jsme ověřili 4. listopadu 2026.",
         "rows": [
           {
@@ -497,9 +501,7 @@
             "fakturoid": "Od tarifu Na lehko",
             "idoklad": "Od tarifu Základní"
           }
-        ],
-        "caption": "Co zahrnují tarify zdarma",
-        "details": "Podrobné srovnání Fakturo, Fakturoidu a iDokladu"
+        ]
       },
       "plans": {
         "monthly": "Měsíčně",
@@ -510,10 +512,10 @@
         "foreverFree": "Navždy zdarma",
         "perYear": "{amount} Kč/rok",
         "youSave": "ušetříš {amount} Kč",
-        "startFree": "Začít zdarma",
+        "startFree": "Vytvořit účet zdarma",
         "loading": "Načítám…",
         "choose": "Vybrat {plan}",
-        "badgeStart": "NEJOBLÍBENĚJŠÍ",
+        "badgeStart": "PRO PRAVIDELNOU FAKTURACI",
         "badgePro": "VŠE V JEDNOM",
         "footnote": "Máš slevový kupon? Zadáš ho v platební bráně u měsíčního předplatného. Předplatné vypneš jedním přepínačem v Nastavení, doběhne do konce zaplaceného období.",
         "currencyNote": "Předplatné se platí v českých korunách (CZK), převod na tvou měnu udělá banka.",
@@ -550,7 +552,13 @@
           "logo": "Logo na faktuře",
           "templates": "Šablony položek a víc profilů dodavatele",
           "accounting": "Exporty do účetních programů a odkaz pro účetní"
-        }
+        },
+        "compareAll": "Porovnat všechny funkce",
+        "comparisonFeature": "Funkce",
+        "comparisonClients": "Počet klientů",
+        "included": "Zahrnuto",
+        "notIncluded": "Není součástí",
+        "dashboard": "Přejít do dashboardu"
       },
       "reminders": {
         "tones": {
@@ -654,7 +662,7 @@
         "groups": [
           {
             "title": "Vystavování faktur",
-            "desc": "Faktura za 30 sekund — žádné zbytečné klikání.",
+            "desc": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu.",
             "items": [
               "Doplnění firmy z ARESu podle IČO",
               "Našeptávání klientů a položek z adresáře",
@@ -842,7 +850,7 @@
         "principles": [
           {
             "title": "Rychlost nade vše",
-            "text": "Každá sekunda navíc strávená v aplikaci je sekunda, která tě odvádí od skutečné práce. Proto je naším cílem faktura za 30 sekund."
+            "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
           },
           {
             "title": "Méně je víc",
@@ -869,7 +877,7 @@
           },
           {
             "title": "Kde jsou data",
-            "text": "Databáze běží u Supabase v Londýně (Velká Británie), pro kterou platí rozhodnutí EU o odpovídající ochraně osobních údajů. Přenos je šifrovaný a data každého uživatele jsou oddělená."
+            "text": "Databáze běží u Supabase v Londýně (Velká Británie), nikoli v EU. Jde o umístění databáze, ne všech dodavatelů služby. Přenos je šifrovaný a data účtů jsou oddělená."
           },
           {
             "title": "Svoje data si odneseš",
@@ -962,7 +970,7 @@
         "unknownImport": "Neznámý typ importu",
         "importFailed": "Import se nepodařilo uložit",
         "templatesPro": "Šablony položek jsou součástí Pro plánu.",
-        "logoPro": "Logo na faktuře je součástí Pro plánu.",
+        "logoPro": "Logo na faktuře je součástí plánů Start a Pro.",
         "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Logo může mít max. 2 MB",
         "logoUploadFailed": "Nahrání loga se nezdařilo",
@@ -1027,7 +1035,8 @@
         "alreadyCancelled": "Doklad už je stornovaný.",
         "stornoReason": "Storno faktury {number}",
         "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
-        "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou."
+        "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
+        "viesInvalidInput": "Neplatný formát DIČ pro VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -1239,7 +1248,14 @@
           "open": "Otevřít"
         },
         "correctionReason": "Důvod opravy",
-        "correctionReasonPlaceholder": "Např. sleva po reklamaci, chybná cena, vrácené zboží"
+        "correctionReasonPlaceholder": "Např. sleva po reklamaci, chybná cena, vrácené zboží",
+        "viesLookup": "Ověřit DIČ ve VIES",
+        "viesLoading": "Ověřuji…",
+        "viesValid": "DIČ je ve VIES platné.",
+        "viesValidNamed": "DIČ je ve VIES platné ({name}).",
+        "viesInvalid": "DIČ ve VIES není platné.",
+        "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
+        "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak."
       },
       "recurringForm": {
         "title": "Nová opakující se faktura",
@@ -1706,7 +1722,7 @@
         "changeLogo": "Změnit logo",
         "uploadLogo": "Nahrát logo",
         "removeLogo": "Odebrat logo",
-        "logoPro": "Logo na faktuře je součástí Pro plánu.",
+        "logoPro": "Logo na faktuře je součástí plánů Start a Pro.",
         "upgrade": "Upgradovat",
         "countryHint": "Podle země se na fakturách z tohoto profilu řídí DPH, QR platba a zákonné poznámky.",
         "color": "Barva faktury",
@@ -1816,7 +1832,9 @@
         "matches": " · nalezena shoda pro {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
         "noMatches": " · žádná shoda s otevřenými fakturami",
         "markPaid": "Označit jako zaplacené ({count})",
-        "uploadOther": "Nahrát jiný výpis"
+        "uploadOther": "Nahrát jiný výpis",
+        "noneUpdated": "Žádná faktura se nezměnila. Obnov stav faktur a zkus párování znovu.",
+        "notUpdated": "{count} faktur se nepodařilo aktualizovat. Před dalším pokusem obnov jejich stav."
       },
       "countrySettings": {
         "country": "Země podnikání",
@@ -2332,10 +2350,10 @@
         "foreverFree": "Free forever",
         "perYear": "CZK {amount}/year",
         "youSave": "you save CZK {amount}",
-        "startFree": "Start free",
+        "startFree": "Create a free account",
         "loading": "Loading…",
         "choose": "Choose {plan}",
-        "badgeStart": "MOST POPULAR",
+        "badgeStart": "FOR REGULAR INVOICING",
         "badgePro": "ALL IN ONE",
         "footnote": "Have a discount code? Enter it at checkout for a monthly subscription. Turn off renewal with one switch in Settings — your plan runs until the end of the paid period.",
         "currencyNote": "Subscriptions are charged in Czech koruna (CZK); your bank converts it to your currency.",
@@ -2372,32 +2390,38 @@
           "logo": "Logo on invoices",
           "templates": "Item templates and multiple sender profiles",
           "accounting": "Accounting software exports and an accountant link"
-        }
+        },
+        "compareAll": "Compare all features",
+        "comparisonFeature": "Feature",
+        "comparisonClients": "Number of clients",
+        "included": "Included",
+        "notIncluded": "Not included",
+        "dashboard": "Go to dashboard"
       },
       "home": {
-        "metaTitle": "Fakturo – an invoice in 30 seconds | invoicing for freelancers",
-        "metaDescription": "Create an invoice in 30 seconds, not 30 minutes. Fakturo tracks due dates and sends payment reminders for you. Unlimited invoices on the free plan.",
-        "ogTitle": "Fakturo – an invoice in 30 seconds",
-        "heroTitleA": "An invoice in ",
-        "heroTitleAccent": "30 seconds",
-        "heroTitleB": "Not 30 minutes",
-        "heroText": "Create an invoice in half a minute. Fakturo tracks due dates and chases late payments on its own. For freelancers and the self-employed who’d rather not live in accounting software.",
-        "heroCta": "Try it now, free",
+        "metaTitle": "Free online invoicing for freelancers | Fakturo",
+        "metaDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+        "ogTitle": "Free online invoicing for freelancers | Fakturo",
+        "heroTitleA": "Invoices and payments",
+        "heroTitleAccent": "in one place",
+        "heroTitleB": "",
+        "heroText": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+        "heroCta": "Create an invoice without signing up",
         "toDashboard": "Go to dashboard",
-        "heroSecondary": "See how it works",
+        "heroSecondary": "Create a free account",
         "heroBadges": [
           "Unlimited invoices free",
           "Cancel anytime",
           "Export your data anytime"
         ],
         "howKicker": "How it works",
-        "howTitle": "An invoice in 30 seconds",
+        "howTitle": "How to create an invoice online",
         "howText": "From dashboard to payment. See how the whole thing works.",
         "learnMore": "Learn more",
         "highlights": [
           {
-            "title": "From hours to minutes",
-            "text": "Create and send an invoice in 30 seconds. What used to take an evening with a spreadsheet now fits between two meetings."
+            "title": "An invoice in a few clicks",
+            "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
           },
           {
             "title": "Payments match themselves",
@@ -2412,7 +2436,7 @@
         "featuresTitle": "Less clicking more of your own work",
         "featuresText": "Everything a freelancer needs for professional invoicing. Nothing they don’t.",
         "rowSpeedTag": "Speed",
-        "rowSpeedTitle": "Create an invoice in 30 seconds",
+        "rowSpeedTitle": "From your details to a finished invoice",
         "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Payments match automatically",
@@ -2443,7 +2467,7 @@
           },
           {
             "title": "Security",
-            "text": "Encryption in transit and at rest, GDPR and sign-in codes by email."
+            "text": "Sign in with Google or with your email and password. Data is encrypted in transit and at rest."
           }
         ],
         "faqKicker": "FAQ",
@@ -2455,7 +2479,7 @@
           },
           {
             "q": "Fakturo is new — why should I trust it?",
-            "a": "We’re building it from scratch for today’s rules, without old code dragging years of compromises along. You don’t have to take our word for it: start on the free plan and take your data with you as PDF or CSV anytime. If it doesn’t suit you, nothing holds you back."
+            "a": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic. Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore. support@fakturo.online"
           },
           {
             "q": "Does it follow my country’s tax rules?",
@@ -2483,7 +2507,7 @@
           },
           {
             "q": "Is my data safe?",
-            "a": "Encryption in transit and at rest, GDPR and sign-in codes by email. Data is stored in London (UK), which the EU recognises as providing adequate data protection."
+            "a": "Sign in with Google or with your email and password. Data is encrypted in transit and at rest. The database runs on Supabase in London (UK), outside the EU. This is the database location, not the location of every service provider. Traffic is encrypted and account data is separated."
           },
           {
             "q": "What happens to my data if I stop using the app?",
@@ -2516,20 +2540,22 @@
         ],
         "accountantTitle": "Have an accountant?",
         "accountantText": "Send your accountant a link and they download everything themselves — UBL, Xero and QuickBooks files, CSV and PDF. No retyping.",
-        "trustA": "No commitment. Try it free and see for yourself whether it suits you — no need to take anyone’s word for it.",
-        "trustB": "And if it doesn’t: your data is yours. Export to PDF and CSV anytime, in one click. Nothing holds you back.",
-        "trustEu": "Data in Europe",
+        "trustA": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic.",
+        "trustB": "Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore.",
+        "trustEu": "Database in London (UK)",
         "trustEncrypted": "Encrypted in transit and at rest",
-        "trustGdpr": "GDPR",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Switching from another app? Upload a CSV export and your clients and invoices <strong>move over by themselves</strong>. If something doesn’t work, we’ll move it for you free of charge.",
         "pricingKicker": "Pricing",
         "pricingTitle": "Pricing without the catch",
         "pricingText": "Start free, pay only once the app really earns its keep.",
-        "ctaTitle": "Send your first invoice in 30 seconds",
+        "ctaTitle": "Prepare your next invoice online",
         "ctaText": "Unlimited invoices free. No commitment. No surprises.",
-        "ctaButton": "Create an invoice free",
-        "ldDescription": "Online invoicing for freelancers and small businesses across Europe and the US. An invoice in 30 seconds, QR payments, payment matching from bank statements, automatic reminders, expenses and recurring invoices.",
-        "ldSubCategory": "Invoicing"
+        "ctaButton": "Create a free account",
+        "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
+        "ldSubCategory": "Invoicing",
+        "trustDetails": "Operator and data",
+        "trustContact": "Contact and support"
       },
       "reminders": {
         "tones": {
@@ -2633,7 +2659,7 @@
         "groups": [
           {
             "title": "Creating invoices",
-            "desc": "An invoice in 30 seconds — no needless clicking.",
+            "desc": "Save client details, add items and download a PDF. Reuse the same details for your next job.",
             "items": [
               "Client and item autocomplete from your directory",
               "Templates for invoices you send again and again",
@@ -2811,7 +2837,7 @@
         "principles": [
           {
             "title": "Speed above all",
-            "text": "Every extra second spent in the app is a second away from your real work. That’s why we aim for an invoice in 30 seconds."
+            "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
           },
           {
             "title": "Less is more",
@@ -2838,7 +2864,7 @@
           },
           {
             "title": "Where your data lives",
-            "text": "The database runs on Supabase in London (UK), which the EU recognises as providing adequate data protection. Traffic is encrypted and every user’s data is kept separate."
+            "text": "The database runs on Supabase in London (UK), outside the EU. This is the database location, not the location of every service provider. Traffic is encrypted and account data is separated."
           },
           {
             "title": "Your data goes with you",
@@ -2931,7 +2957,7 @@
         "unknownImport": "Unknown import type",
         "importFailed": "The import couldn’t be saved",
         "templatesPro": "Item templates are part of the Pro plan.",
-        "logoPro": "An invoice logo is part of the Pro plan.",
+        "logoPro": "An invoice logo is part of the Start and Pro plans.",
         "logoFormats": "Supported formats: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "A logo can be at most 2 MB",
         "logoUploadFailed": "The logo couldn’t be uploaded",
@@ -2996,7 +3022,8 @@
         "alreadyCancelled": "This document is already cancelled.",
         "stornoReason": "Cancellation of invoice {number}",
         "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
-        "ddppNeedsPaid": "Mark the advance invoice as paid first."
+        "ddppNeedsPaid": "Mark the advance invoice as paid first.",
+        "viesInvalidInput": "Invalid VAT format for VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -3208,7 +3235,14 @@
           "open": "Open"
         },
         "correctionReason": "Reason for correction",
-        "correctionReasonPlaceholder": "E.g. discount after a complaint, wrong price, returned goods"
+        "correctionReasonPlaceholder": "E.g. discount after a complaint, wrong price, returned goods",
+        "viesLookup": "Validate VAT in VIES",
+        "viesLoading": "Checking…",
+        "viesValid": "VAT number is valid in VIES.",
+        "viesValidNamed": "VAT number is valid in VIES ({name}).",
+        "viesInvalid": "VAT number is not valid in VIES.",
+        "viesInvalidInput": "Invalid VAT format for VIES.",
+        "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice."
       },
       "recurringForm": {
         "title": "New recurring invoice",
@@ -3675,7 +3709,7 @@
         "changeLogo": "Change logo",
         "uploadLogo": "Upload logo",
         "removeLogo": "Remove logo",
-        "logoPro": "An invoice logo is part of the Pro plan.",
+        "logoPro": "An invoice logo is part of the Start and Pro plans.",
         "upgrade": "Upgrade",
         "countryHint": "The country sets the VAT, QR payment and legal notes on invoices from this profile.",
         "color": "Invoice colour",
@@ -3785,7 +3819,9 @@
         "matches": " · found a match for {count, plural, one {# invoice} other {# invoices}}",
         "noMatches": " · no match with open invoices",
         "markPaid": "Mark {count, plural, one {# invoice} other {# invoices}} as paid",
-        "uploadOther": "Upload a different statement"
+        "uploadOther": "Upload a different statement",
+        "noneUpdated": "No invoices were updated. Refresh their status and try matching again.",
+        "notUpdated": "{count} invoices were not updated. Refresh their status before trying again."
       },
       "countrySettings": {
         "country": "Country of business",
@@ -4249,29 +4285,29 @@
         }
       },
       "home": {
-        "metaTitle": "Fakturo – Rechnung in 30 Sekunden | Rechnungs-App für Freelancer",
-        "metaDescription": "Erstelle eine Rechnung in 30 Sekunden, nicht in 30 Minuten. Fakturo überwacht Fälligkeiten und verschickt Zahlungserinnerungen für dich. Unbegrenzt Rechnungen kostenlos.",
-        "ogTitle": "Fakturo – Rechnung in 30 Sekunden",
-        "heroTitleA": "Eine Rechnung in ",
-        "heroTitleAccent": "30 Sekunden",
-        "heroTitleB": "Nicht in 30 Minuten",
-        "heroText": "Erstelle eine Rechnung in einer halben Minute. Fakturo behält Fälligkeiten im Blick und erinnert säumige Zahler von selbst. Für Freelancer und Selbstständige, die ihre Zeit nicht in Buchhaltungssoftware verbringen wollen.",
-        "heroCta": "Jetzt kostenlos ausprobieren",
+        "metaTitle": "Kostenlose Online-Rechnungen für Selbstständige | Fakturo",
+        "metaDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+        "ogTitle": "Kostenlose Online-Rechnungen für Selbstständige | Fakturo",
+        "heroTitleA": "Rechnungen und Zahlungen",
+        "heroTitleAccent": "an einem Ort",
+        "heroTitleB": "",
+        "heroText": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+        "heroCta": "Rechnung ohne Registrierung erstellen",
         "toDashboard": "Zum Dashboard",
-        "heroSecondary": "So funktioniert es",
+        "heroSecondary": "Kostenloses Konto erstellen",
         "heroBadges": [
           "Unbegrenzt Rechnungen kostenlos",
           "Jederzeit kündbar",
           "Daten jederzeit exportieren"
         ],
         "howKicker": "So funktioniert es",
-        "howTitle": "Eine Rechnung in 30 Sekunden",
+        "howTitle": "So erstellst du eine Online-Rechnung",
         "howText": "Vom Dashboard bis zur Zahlung. Sieh dir an, wie alles zusammenspielt.",
         "learnMore": "Mehr erfahren",
         "highlights": [
           {
-            "title": "Von Stunden auf Minuten",
-            "text": "Erstelle und versende eine Rechnung in 30 Sekunden. Wofür du früher einen Abend mit der Tabelle gebraucht hast, schaffst du jetzt zwischen zwei Terminen."
+            "title": "Von deinen Angaben zur fertigen Rechnung",
+            "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
           },
           {
             "title": "Zahlungen ordnen sich selbst zu",
@@ -4286,7 +4322,7 @@
         "featuresTitle": "Weniger klicken, mehr eigene Arbeit",
         "featuresText": "Alles, was Freelancer für professionelle Rechnungen brauchen. Nichts, was sie nicht brauchen.",
         "rowSpeedTag": "Tempo",
-        "rowSpeedTitle": "Rechnung in 30 Sekunden erstellen",
+        "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
         "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Zahlungen werden automatisch zugeordnet",
@@ -4317,7 +4353,7 @@
           },
           {
             "title": "Sicherheit",
-            "text": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail."
+            "text": "Melde dich mit Google oder mit E-Mail und Passwort an. Daten werden bei der Übertragung und Speicherung verschlüsselt."
           }
         ],
         "faqKicker": "FAQ",
@@ -4329,7 +4365,7 @@
           },
           {
             "q": "Fakturo ist neu – warum sollte ich ihm vertrauen?",
-            "a": "Wir bauen die App von Grund auf für die heutigen Vorschriften – ohne alten Code, der Jahre voller Kompromisse mit sich herumträgt. Du musst uns nicht blind glauben: Starte mit dem kostenlosen Tarif und nimm deine Daten jederzeit als PDF oder CSV mit. Wenn es nicht zu dir passt, hält dich nichts."
+            "a": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben. Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft. support@fakturo.online"
           },
           {
             "q": "Hält sich Fakturo an die Steuerregeln meines Landes?",
@@ -4357,7 +4393,7 @@
           },
           {
             "q": "Sind meine Daten sicher?",
-            "a": "Verschlüsselung bei Übertragung und Speicherung, DSGVO und Anmeldecodes per E-Mail. Die Daten liegen in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt."
+            "a": "Melde dich mit Google oder mit E-Mail und Passwort an. Daten werden bei der Übertragung und Speicherung verschlüsselt. Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), außerhalb der EU. Dies ist der Datenbankstandort, nicht der Standort aller Dienstleister. Übertragung und Kontodaten sind geschützt beziehungsweise getrennt."
           },
           {
             "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
@@ -4390,20 +4426,22 @@
         ],
         "accountantTitle": "Hast du eine Steuerberatung?",
         "accountantText": "Schick deiner Buchhaltung einen Link, und sie lädt alles selbst herunter – UBL, Xero, QuickBooks, CSV und PDF. Ohne Abtippen.",
-        "trustA": "Keine Verpflichtung. Probiere es kostenlos aus und überzeug dich selbst, ob es zu dir passt – du musst niemandem aufs Wort glauben.",
-        "trustB": "Und wenn nicht: Deine Daten gehören dir. Export als PDF und CSV jederzeit, mit einem Klick. Nichts hält dich fest.",
-        "trustEu": "Daten in Europa",
+        "trustA": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben.",
+        "trustB": "Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft.",
+        "trustEu": "Datenbank in London (UK)",
         "trustEncrypted": "Verschlüsselt bei Übertragung und Speicherung",
-        "trustGdpr": "DSGVO",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Du wechselst von einer anderen App? Lade einen CSV-Export hoch, und deine Kunden und Rechnungen <strong>werden von selbst übernommen</strong>. Wenn etwas nicht klappt, übernehmen wir sie kostenlos für dich.",
         "pricingKicker": "Preise",
         "pricingTitle": "Preise ohne Haken",
         "pricingText": "Starte kostenlos und zahle erst, wenn dir die App wirklich etwas bringt.",
-        "ctaTitle": "Verschicke deine erste Rechnung in 30 Sekunden",
+        "ctaTitle": "Bereite deine nächste Rechnung online vor",
         "ctaText": "Unbegrenzt Rechnungen kostenlos. Keine Verpflichtung. Keine Überraschungen.",
-        "ctaButton": "Rechnung kostenlos erstellen",
-        "ldDescription": "Online-Rechnungen für Freelancer und kleine Unternehmen in Europa und den USA. Rechnung in 30 Sekunden, QR-Zahlungen, Zahlungsabgleich per Kontoauszug, automatische Zahlungserinnerungen, Ausgaben und wiederkehrende Rechnungen.",
-        "ldSubCategory": "Rechnungsstellung"
+        "ctaButton": "Kostenloses Konto erstellen",
+        "ldDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
+        "ldSubCategory": "Rechnungsstellung",
+        "trustDetails": "Betreiber und Daten",
+        "trustContact": "Kontakt und Support"
       },
       "compare": {
         "kicker": "Vergleich",
@@ -4458,10 +4496,10 @@
         "foreverFree": "Für immer kostenlos",
         "perYear": "{amount} CZK/Jahr",
         "youSave": "du sparst {amount} CZK",
-        "startFree": "Kostenlos starten",
+        "startFree": "Kostenloses Konto erstellen",
         "loading": "Wird geladen…",
         "choose": "{plan} wählen",
-        "badgeStart": "AM BELIEBTESTEN",
+        "badgeStart": "FÜR REGELMÄSSIGE RECHNUNGEN",
         "badgePro": "ALLES IN EINEM",
         "footnote": "Du hast einen Rabattcode? Gib ihn beim Bezahlen für das Monatsabo ein. Die Verlängerung schaltest du mit einem Schalter in den Einstellungen ab – dein Tarif läuft bis zum Ende des bezahlten Zeitraums weiter.",
         "currencyNote": "Abonnements werden in tschechischen Kronen (CZK) abgerechnet; deine Bank rechnet den Betrag in deine Währung um.",
@@ -4498,7 +4536,13 @@
           "logo": "Logo auf Rechnungen",
           "templates": "Positionsvorlagen und mehrere Absenderprofile",
           "accounting": "Exporte für Buchhaltungsprogramme und ein Link für deine Buchhaltung"
-        }
+        },
+        "compareAll": "Alle Funktionen vergleichen",
+        "comparisonFeature": "Funktion",
+        "comparisonClients": "Anzahl der Kunden",
+        "included": "Enthalten",
+        "notIncluded": "Nicht enthalten",
+        "dashboard": "Zum Dashboard"
       },
       "reminders": {
         "tones": {
@@ -4602,7 +4646,7 @@
         "groups": [
           {
             "title": "Rechnungen erstellen",
-            "desc": "Eine Rechnung in 30 Sekunden – ohne unnötiges Klicken.",
+            "desc": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut.",
             "items": [
               "Autovervollständigung für Kunden und Positionen aus deinem Verzeichnis",
               "Vorlagen für Rechnungen, die du immer wieder verschickst",
@@ -4780,7 +4824,7 @@
         "principles": [
           {
             "title": "Tempo vor allem",
-            "text": "Jede zusätzliche Sekunde in der App ist eine Sekunde weg von deiner eigentlichen Arbeit. Deshalb zielen wir auf eine Rechnung in 30 Sekunden."
+            "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
           },
           {
             "title": "Weniger ist mehr",
@@ -4807,7 +4851,7 @@
           },
           {
             "title": "Wo die Daten liegen",
-            "text": "Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), für das ein Angemessenheitsbeschluss der EU gilt. Die Übertragung ist verschlüsselt, die Daten jedes Nutzers sind getrennt."
+            "text": "Die Datenbank läuft bei Supabase in London (Vereinigtes Königreich), außerhalb der EU. Dies ist der Datenbankstandort, nicht der Standort aller Dienstleister. Übertragung und Kontodaten sind geschützt beziehungsweise getrennt."
           },
           {
             "title": "Deine Daten nimmst du mit",
@@ -4900,7 +4944,7 @@
         "unknownImport": "Unbekannter Importtyp",
         "importFailed": "Der Import konnte nicht gespeichert werden",
         "templatesPro": "Positionsvorlagen gehören zum Pro-Tarif.",
-        "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+        "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
         "logoFormats": "Unterstützte Formate: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Ein Logo darf höchstens 2 MB groß sein",
         "logoUploadFailed": "Das Logo konnte nicht hochgeladen werden",
@@ -4965,7 +5009,8 @@
         "alreadyCancelled": "Der Beleg ist bereits storniert.",
         "stornoReason": "Storno der Rechnung {number}",
         "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
-        "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt."
+        "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
+        "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -5177,7 +5222,14 @@
           "open": "Öffnen"
         },
         "correctionReason": "Grund der Korrektur",
-        "correctionReasonPlaceholder": "Z. B. Rabatt nach Reklamation, falscher Preis, Rücksendung"
+        "correctionReasonPlaceholder": "Z. B. Rabatt nach Reklamation, falscher Preis, Rücksendung",
+        "viesLookup": "USt-IdNr. in VIES prüfen",
+        "viesLoading": "Prüfe…",
+        "viesValid": "USt-IdNr. ist in VIES gültig.",
+        "viesValidNamed": "USt-IdNr. ist in VIES gültig ({name}).",
+        "viesInvalid": "USt-IdNr. ist in VIES ungültig.",
+        "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
+        "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen."
       },
       "recurringForm": {
         "title": "Neue wiederkehrende Rechnung",
@@ -5644,7 +5696,7 @@
         "changeLogo": "Logo ändern",
         "uploadLogo": "Logo hochladen",
         "removeLogo": "Logo entfernen",
-        "logoPro": "Ein Rechnungslogo gehört zum Pro-Tarif.",
+        "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
         "upgrade": "Upgraden",
         "countryHint": "Das Land bestimmt Umsatzsteuer, QR-Zahlung und rechtliche Hinweise auf Rechnungen aus diesem Profil.",
         "color": "Rechnungsfarbe",
@@ -5754,7 +5806,9 @@
         "matches": " · Treffer für {count, plural, one {# Rechnung} other {# Rechnungen}} gefunden",
         "noMatches": " · kein Treffer bei offenen Rechnungen",
         "markPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markieren",
-        "uploadOther": "Anderen Kontoauszug hochladen"
+        "uploadOther": "Anderen Kontoauszug hochladen",
+        "noneUpdated": "Es wurden keine Rechnungen aktualisiert. Aktualisiere ihren Status und versuche den Abgleich erneut.",
+        "notUpdated": "{count} Rechnungen wurden nicht aktualisiert. Aktualisiere ihren Status, bevor du es erneut versuchst."
       },
       "countrySettings": {
         "country": "Land des Unternehmens",
@@ -6218,29 +6272,29 @@
         }
       },
       "home": {
-        "metaTitle": "Fakturo – une facture en 30 secondes | facturation pour freelances",
-        "metaDescription": "Créez une facture en 30 secondes, pas en 30 minutes. Fakturo suit les échéances et envoie les relances à votre place. Factures illimitées gratuites.",
-        "ogTitle": "Fakturo – une facture en 30 secondes",
-        "heroTitleA": "Une facture en ",
-        "heroTitleAccent": "30 secondes",
-        "heroTitleB": "Pas en 30 minutes",
-        "heroText": "Créez une facture en une demi-minute. Fakturo suit les échéances et relance les retards de paiement tout seul. Pour les freelances et indépendants qui préfèrent ne pas vivre dans un logiciel de comptabilité.",
-        "heroCta": "Essayer maintenant, gratuitement",
+        "metaTitle": "Facturation en ligne gratuite pour indépendants | Fakturo",
+        "metaDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+        "ogTitle": "Facturation en ligne gratuite pour indépendants | Fakturo",
+        "heroTitleA": "Factures et paiements",
+        "heroTitleAccent": "au même endroit",
+        "heroTitleB": "",
+        "heroText": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+        "heroCta": "Créer une facture sans inscription",
         "toDashboard": "Aller au tableau de bord",
-        "heroSecondary": "Voir comment ça marche",
+        "heroSecondary": "Créer un compte gratuit",
         "heroBadges": [
           "Factures illimitées gratuites",
           "Résiliable à tout moment",
           "Vos données exportables à tout moment"
         ],
         "howKicker": "Comment ça marche",
-        "howTitle": "Une facture en 30 secondes",
+        "howTitle": "Comment créer une facture en ligne",
         "howText": "Du tableau de bord au paiement. Découvrez comment tout fonctionne.",
         "learnMore": "En savoir plus",
         "highlights": [
           {
-            "title": "Des heures aux minutes",
-            "text": "Créez et envoyez une facture en 30 secondes. Ce qui prenait une soirée avec un tableur tient désormais entre deux rendez-vous."
+            "title": "De vos coordonnées à la facture terminée",
+            "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
           },
           {
             "title": "Les paiements se rapprochent tout seuls",
@@ -6255,7 +6309,7 @@
         "featuresTitle": "Moins de clics, plus de votre vrai travail",
         "featuresText": "Tout ce dont un freelance a besoin pour une facturation professionnelle. Rien de superflu.",
         "rowSpeedTag": "Rapidité",
-        "rowSpeedTitle": "Créez une facture en 30 secondes",
+        "rowSpeedTitle": "De vos coordonnées à la facture terminée",
         "rowSpeedText": "Modèles, saisie automatique des clients et des lignes, taux de TVA de votre pays. Fakturo retient votre façon de travailler et propose ce que vous utilisez vraiment.",
         "rowBankTag": "Banque",
         "rowBankTitle": "Les paiements se rapprochent automatiquement",
@@ -6286,7 +6340,7 @@
           },
           {
             "title": "Sécurité",
-            "text": "Chiffrement en transit et au repos, RGPD et codes de connexion par e-mail."
+            "text": "Connectez-vous avec Google ou avec votre e-mail et votre mot de passe. Les données sont chiffrées pendant le transfert et le stockage."
           }
         ],
         "faqKicker": "FAQ",
@@ -6298,7 +6352,7 @@
           },
           {
             "q": "Fakturo est récent : pourquoi lui faire confiance ?",
-            "a": "Nous le construisons de zéro pour les règles d’aujourd’hui, sans vieux code qui traîne des années de compromis. Inutile de nous croire sur parole : commencez avec la formule gratuite et repartez avec vos données en PDF ou CSV quand vous voulez. Si ça ne vous convient pas, rien ne vous retient."
+            "a": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque. Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration. support@fakturo.online"
           },
           {
             "q": "Respecte-t-il les règles fiscales de mon pays ?",
@@ -6326,7 +6380,7 @@
           },
           {
             "q": "Mes données sont-elles en sécurité ?",
-            "a": "Chiffrement en transit et au repos, RGPD et codes de connexion par e-mail. Les données sont hébergées à Londres (Royaume-Uni), pays reconnu par l’UE comme offrant une protection adéquate."
+            "a": "Connectez-vous avec Google ou avec votre e-mail et votre mot de passe. Les données sont chiffrées pendant le transfert et le stockage. La base de données est hébergée chez Supabase à Londres (Royaume-Uni), hors de l’UE. Cette localisation concerne la base de données, pas tous les prestataires. Les transferts sont chiffrés et les comptes séparés."
           },
           {
             "q": "Que deviennent mes données si je n’utilise plus l’application ?",
@@ -6359,20 +6413,22 @@
         ],
         "accountantTitle": "Vous avez un comptable ?",
         "accountantText": "Envoyez un lien à votre comptable : il télécharge tout lui-même — UBL, Xero, QuickBooks, CSV et PDF. Sans rien ressaisir.",
-        "trustA": "Aucun engagement. Essayez gratuitement et voyez par vous-même si ça vous convient : inutile de croire qui que ce soit sur parole.",
-        "trustB": "Et sinon : vos données sont à vous. Export en PDF et CSV à tout moment, en un clic. Rien ne vous retient.",
-        "trustEu": "Données en Europe",
+        "trustA": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque.",
+        "trustB": "Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration.",
+        "trustEu": "Base de données à Londres (UK)",
         "trustEncrypted": "Chiffrées en transit et au repos",
-        "trustGdpr": "RGPD",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Vous venez d’une autre application ? Importez un export CSV et vos clients et vos factures <strong>sont repris automatiquement</strong>. Si quelque chose ne passe pas, nous les transférons pour vous, gratuitement.",
         "pricingKicker": "Tarifs",
         "pricingTitle": "Des tarifs sans piège",
         "pricingText": "Commencez gratuitement et ne payez que lorsque l’application vous rapporte vraiment.",
-        "ctaTitle": "Envoyez votre première facture en 30 secondes",
+        "ctaTitle": "Préparez votre prochaine facture en ligne",
         "ctaText": "Factures illimitées gratuites. Sans engagement. Sans surprise.",
-        "ctaButton": "Créer une facture gratuitement",
-        "ldDescription": "Facturation en ligne pour freelances et petites entreprises en Europe et aux États-Unis. Une facture en 30 secondes, paiements par QR code, rapprochement des paiements depuis les relevés bancaires, relances automatiques, dépenses et factures récurrentes.",
-        "ldSubCategory": "Facturation"
+        "ctaButton": "Créer un compte gratuit",
+        "ldDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
+        "ldSubCategory": "Facturation",
+        "trustDetails": "Exploitant et données",
+        "trustContact": "Contact et assistance"
       },
       "compare": {
         "kicker": "Comparatif",
@@ -6427,10 +6483,10 @@
         "foreverFree": "Gratuit pour toujours",
         "perYear": "{amount} CZK/an",
         "youSave": "vous économisez {amount} CZK",
-        "startFree": "Commencer gratuitement",
+        "startFree": "Créer un compte gratuit",
         "loading": "Chargement…",
         "choose": "Choisir {plan}",
-        "badgeStart": "LE PLUS POPULAIRE",
+        "badgeStart": "POUR FACTURER RÉGULIÈREMENT",
         "badgePro": "TOUT EN UN",
         "footnote": "Vous avez un code de réduction ? Saisissez-le au paiement pour un abonnement mensuel. Désactivez le renouvellement d’un simple interrupteur dans les paramètres : votre formule reste active jusqu’à la fin de la période payée.",
         "currencyNote": "Les abonnements sont facturés en couronnes tchèques (CZK) ; votre banque convertit le montant dans votre devise.",
@@ -6467,7 +6523,13 @@
           "logo": "Logo sur les factures",
           "templates": "Modèles de lignes et plusieurs profils d’émetteur",
           "accounting": "Exports vers les logiciels comptables et lien pour votre comptable"
-        }
+        },
+        "compareAll": "Comparer toutes les fonctionnalités",
+        "comparisonFeature": "Fonctionnalité",
+        "comparisonClients": "Nombre de clients",
+        "included": "Inclus",
+        "notIncluded": "Non inclus",
+        "dashboard": "Aller au tableau de bord"
       },
       "reminders": {
         "tones": {
@@ -6571,7 +6633,7 @@
         "groups": [
           {
             "title": "Créer des factures",
-            "desc": "Une facture en 30 secondes, sans clics inutiles.",
+            "desc": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission.",
             "items": [
               "Saisie automatique des clients et des lignes depuis votre répertoire",
               "Des modèles pour les factures que vous renvoyez régulièrement",
@@ -6749,7 +6811,7 @@
         "principles": [
           {
             "title": "La rapidité avant tout",
-            "text": "Chaque seconde de plus passée dans l’application est une seconde de moins pour votre vrai travail. C’est pourquoi nous visons une facture en 30 secondes."
+            "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
           },
           {
             "title": "Moins, c’est plus",
@@ -6776,7 +6838,7 @@
           },
           {
             "title": "Où sont les données",
-            "text": "La base de données tourne chez Supabase à Londres (Royaume-Uni), pays reconnu par l’UE comme offrant une protection adéquate. Les échanges sont chiffrés et les données de chaque utilisateur sont séparées."
+            "text": "La base de données est hébergée chez Supabase à Londres (Royaume-Uni), hors de l’UE. Cette localisation concerne la base de données, pas tous les prestataires. Les transferts sont chiffrés et les comptes séparés."
           },
           {
             "title": "Vos données vous suivent",
@@ -6869,7 +6931,7 @@
         "unknownImport": "Type d’import inconnu",
         "importFailed": "L’import n’a pas pu être enregistré",
         "templatesPro": "Les modèles de lignes font partie de la formule Pro.",
-        "logoPro": "Un logo sur les factures fait partie de la formule Pro.",
+        "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
         "logoFormats": "Formats pris en charge : PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Un logo peut peser 2 Mo au maximum",
         "logoUploadFailed": "Le logo n’a pas pu être importé",
@@ -6934,7 +6996,8 @@
         "alreadyCancelled": "Ce document est déjà annulé.",
         "stornoReason": "Annulation de la facture {number}",
         "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
-        "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée."
+        "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
+        "viesInvalidInput": "Format de n° de TVA invalide pour VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -7146,7 +7209,14 @@
           "open": "Ouvrir"
         },
         "correctionReason": "Motif de la correction",
-        "correctionReasonPlaceholder": "Ex. remise après réclamation, prix erroné, marchandise retournée"
+        "correctionReasonPlaceholder": "Ex. remise après réclamation, prix erroné, marchandise retournée",
+        "viesLookup": "Vérifier le n° de TVA dans VIES",
+        "viesLoading": "Vérification…",
+        "viesValid": "Le n° de TVA est valide dans VIES.",
+        "viesValidNamed": "Le n° de TVA est valide dans VIES ({name}).",
+        "viesInvalid": "Le n° de TVA n’est pas valide dans VIES.",
+        "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
+        "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture."
       },
       "recurringForm": {
         "title": "Nouvelle facture récurrente",
@@ -7613,7 +7683,7 @@
         "changeLogo": "Changer le logo",
         "uploadLogo": "Importer un logo",
         "removeLogo": "Supprimer le logo",
-        "logoPro": "Un logo sur les factures fait partie de la formule Pro.",
+        "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
         "upgrade": "Mettre à niveau",
         "countryHint": "Le pays détermine la TVA, le paiement par QR code et les mentions légales des factures de ce profil.",
         "color": "Couleur de la facture",
@@ -7723,7 +7793,9 @@
         "matches": " · correspondance trouvée pour {count, plural, one {# facture} other {# factures}}",
         "noMatches": " · aucune correspondance avec les factures ouvertes",
         "markPaid": "Marquer {count, plural, one {# facture comme payée} other {# factures comme payées}}",
-        "uploadOther": "Importer un autre relevé"
+        "uploadOther": "Importer un autre relevé",
+        "noneUpdated": "Aucune facture n’a été mise à jour. Actualisez leur statut et réessayez le rapprochement.",
+        "notUpdated": "{count} factures n’ont pas été mises à jour. Actualisez leur statut avant de réessayer."
       },
       "countrySettings": {
         "country": "Pays de l’entreprise",
@@ -8239,10 +8311,10 @@
         "foreverFree": "Gratis para siempre",
         "perYear": "CZK {amount}/año",
         "youSave": "Ahorras CZK {amount}",
-        "startFree": "Empieza gratis",
+        "startFree": "Crear cuenta gratis",
         "loading": "Cargando…",
         "choose": "Elige «{plan}»",
-        "badgeStart": "LO MÁS POPULAR",
+        "badgeStart": "PARA FACTURAR REGULARMENTE",
         "badgePro": "TODO EN UNO",
         "footnote": "¿Tienes un código de descuento? Introdúcelo al finalizar la compra para una suscripción mensual. Desactiva la renovación con un solo clic en «Configuración»: tu plan seguirá vigente hasta el final del periodo pagado.",
         "currencyNote": "Las suscripciones se cobran en coronas checas (CZK); tu banco las convierte a tu moneda.",
@@ -8279,32 +8351,38 @@
           "logo": "Logotipo en las facturas",
           "templates": "Plantillas de artículos y varios perfiles de remitente",
           "accounting": "Exportaciones para programas contables y enlace para tu gestor"
-        }
+        },
+        "compareAll": "Comparar todas las funciones",
+        "comparisonFeature": "Función",
+        "comparisonClients": "Número de clientes",
+        "included": "Incluido",
+        "notIncluded": "No incluido",
+        "dashboard": "Ir al panel de control"
       },
       "home": {
-        "metaTitle": "Fakturo – una factura en 30 segundos | facturación para autónomos",
-        "metaDescription": "Crea una factura en 30 segundos, no en 30 minutos. Fakturo lleva un control de las fechas de vencimiento y te envía recordatorios de pago. Facturas ilimitadas gratis.",
-        "ogTitle": "Fakturo – una factura en 30 segundos",
-        "heroTitleA": "Una factura en ",
-        "heroTitleAccent": "30 segundos",
-        "heroTitleB": "No en 30 minutos",
-        "heroText": "Crea una factura en medio minuto. Fakturo lleva un control de las fechas de vencimiento y se encarga por sí sola de reclamar los pagos atrasados. Para autónomos y trabajadores por cuenta propia que prefieren no pasar la vida pegados a un programa de contabilidad.",
-        "heroCta": "Pruébala ahora, gratis",
+        "metaTitle": "Facturación online gratuita para autónomos | Fakturo",
+        "metaDescription": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
+        "ogTitle": "Facturación online gratuita para autónomos | Fakturo",
+        "heroTitleA": "Facturas y pagos",
+        "heroTitleAccent": "en un solo lugar",
+        "heroTitleB": "",
+        "heroText": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
+        "heroCta": "Crear factura sin registrarse",
         "toDashboard": "Ir al panel de control",
-        "heroSecondary": "Descubre cómo funciona",
+        "heroSecondary": "Crear cuenta gratis",
         "heroBadges": [
           "Facturas ilimitadas gratis",
           "Cancela cuando quieras",
           "Exporta tus datos cuando quieras"
         ],
         "howKicker": "Cómo funciona",
-        "howTitle": "Una factura en 30 segundos",
+        "howTitle": "Cómo crear una factura online",
         "howText": "Desde el panel de control hasta el pago. Echa un vistazo a cómo funciona todo.",
         "learnMore": "Más información",
         "highlights": [
           {
-            "title": "De horas a minutos",
-            "text": "Crea y envía una factura en 30 segundos. Lo que antes te llevaba toda una tarde con una hoja de cálculo, ahora lo haces entre dos reuniones."
+            "title": "De tus datos a una factura terminada",
+            "text": "Guarda los datos del cliente, añade conceptos y descarga el PDF. Reutiliza los mismos datos en tu próximo trabajo."
           },
           {
             "title": "Los pagos se emparejan automáticamente",
@@ -8319,7 +8397,7 @@
         "featuresTitle": "Menos clics y más tiempo para tu trabajo",
         "featuresText": "Todo lo que un autónomo necesita para facturar de forma profesional. Nada que no necesite.",
         "rowSpeedTag": "Rapidez",
-        "rowSpeedTitle": "Crea una factura en 30 segundos",
+        "rowSpeedTitle": "De tus datos a una factura terminada",
         "rowSpeedText": "Plantillas, autocompletado de clientes y artículos, tipos de IVA de tu país. Fakturo recuerda cómo trabajas y te ofrece lo que realmente usas.",
         "rowBankTag": "Banco",
         "rowBankTitle": "Los pagos se sincronizan automáticamente",
@@ -8350,7 +8428,7 @@
           },
           {
             "title": "Seguridad",
-            "text": "Cifrado en tránsito y en reposo, el RGPD y códigos de inicio de sesión por correo electrónico."
+            "text": "Inicia sesión con Google o con tu correo y contraseña. Los datos se cifran durante la transmisión y el almacenamiento."
           }
         ],
         "faqKicker": "Preguntas frecuentes",
@@ -8362,7 +8440,7 @@
           },
           {
             "q": "Fakturo Es nueva... ¿por qué debería confiar en ella?",
-            "a": "La estamos creando desde cero según las normas actuales, sin código antiguo que arrastre años de concesiones. No tienes por qué creernos: empieza con el plan gratuito y llévate tus datos en formato PDF o CSV cuando quieras. Si no te convence, nada te lo impide."
+            "a": "Fakturo está operado por Jiří Zahrádka, número de empresa 29695759, República Checa. Descarga facturas y clientes en CSV, y cada factura en PDF. Usamos copias de seguridad diarias cifradas y hemos verificado su restauración. support@fakturo.online"
           },
           {
             "q": "¿Cumple con la normativa fiscal de mi país?",
@@ -8390,7 +8468,7 @@
           },
           {
             "q": "¿Están a salvo mis datos?",
-            "a": "Cifrado en tránsito y en reposo, RGPD y códigos de inicio de sesión por correo electrónico. Los datos se almacenan en Londres (Reino Unido), al que la UE reconoce un nivel de protección adecuado."
+            "a": "Inicia sesión con Google o con tu correo y contraseña. Los datos se cifran durante la transmisión y el almacenamiento. La base de datos está en Supabase, en Londres (Reino Unido), fuera de la UE. Es la ubicación de la base de datos, no la de todos los proveedores. La transmisión está cifrada y los datos de las cuentas están separados."
           },
           {
             "q": "¿Qué pasa con mis datos si dejo de usar la app?",
@@ -8423,20 +8501,22 @@
         ],
         "accountantTitle": "¿Tienes un contable?",
         "accountantText": "Envía un enlace a tu gestor y lo descarga todo por su cuenta: UBL, Xero, QuickBooks, CSV y PDF. Sin volver a teclear nada.",
-        "trustA": "Sin compromiso. Pruébala gratis y comprueba por ti mismo si te conviene; no hace falta que te fíes de lo que digan los demás.",
-        "trustB": "Y si no es así: tus datos son tuyos. Exporta a PDF y CSV cuando quieras, con un solo clic. Nada te lo impide.",
-        "trustEu": "Datos en Europa",
+        "trustA": "Fakturo está operado por Jiří Zahrádka, número de empresa 29695759, República Checa.",
+        "trustB": "Descarga facturas y clientes en CSV, y cada factura en PDF. Usamos copias de seguridad diarias cifradas y hemos verificado su restauración.",
+        "trustEu": "Base de datos en Londres (UK)",
         "trustEncrypted": "Cifrado tanto en tránsito como en reposo",
-        "trustGdpr": "RGPD",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "¿Te cambias de otra app? Sube un archivo CSV y tus clientes y facturas <strong>se transferirán solos</strong>. Si algo no funciona, nosotros nos encargaremos de transferirlo por ti sin coste alguno.",
         "pricingKicker": "Precios",
         "pricingTitle": "Precios sin trampa alguna",
         "pricingText": "Empieza gratis y paga solo cuando la app realmente te resulte rentable.",
-        "ctaTitle": "Envía tu primera factura en 30 segundos",
+        "ctaTitle": "Prepara tu próxima factura online",
         "ctaText": "Facturas ilimitadas gratis. Sin compromiso. Sin sorpresas.",
-        "ctaButton": "Crea una factura gratis",
-        "ldDescription": "Facturación online para autónomos y pequeñas empresas de toda Europa y EE. UU. Una factura en 30 segundos, pagos mediante código QR, conciliación de pagos a partir de extractos bancarios, recordatorios automáticos, gastos y facturas periódicas.",
-        "ldSubCategory": "Facturación"
+        "ctaButton": "Crear cuenta gratis",
+        "ldDescription": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
+        "ldSubCategory": "Facturación",
+        "trustDetails": "Operador y datos",
+        "trustContact": "Contacto y soporte"
       },
       "reminders": {
         "tones": {
@@ -8540,7 +8620,7 @@
         "groups": [
           {
             "title": "Crear facturas",
-            "desc": "Una factura en 30 segundos, sin clics innecesarios.",
+            "desc": "Guarda los datos del cliente, añade conceptos y descarga el PDF. Reutiliza los mismos datos en tu próximo trabajo.",
             "items": [
               "Autocompletado de clientes y artículos desde tu directorio",
               "Plantillas para las facturas que envías una y otra vez",
@@ -8718,7 +8798,7 @@
         "principles": [
           {
             "title": "La rapidez es lo primero",
-            "text": "Cada segundo extra que pasas en la app es un segundo que te aleja de tu trabajo de verdad. Por eso nuestro objetivo es que puedas crear una factura en 30 segundos."
+            "text": "Guarda los datos del cliente, añade conceptos y descarga el PDF. Reutiliza los mismos datos en tu próximo trabajo."
           },
           {
             "title": "Menos es más",
@@ -8745,7 +8825,7 @@
           },
           {
             "title": "Dónde están los datos",
-            "text": "La base de datos funciona en Supabase en Londres (Reino Unido), al que la UE reconoce un nivel de protección adecuado. La transmisión está cifrada y los datos de cada usuario están separados."
+            "text": "La base de datos está en Supabase, en Londres (Reino Unido), fuera de la UE. Es la ubicación de la base de datos, no la de todos los proveedores. La transmisión está cifrada y los datos de las cuentas están separados."
           },
           {
             "title": "Tus datos son tuyos",
@@ -8838,7 +8918,7 @@
         "unknownImport": "Tipo de importación desconocido",
         "importFailed": "No se ha podido guardar la importación",
         "templatesPro": "Las plantillas de artículos forman parte del plan Pro.",
-        "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+        "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
         "logoFormats": "Formatos compatibles: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "El logotipo no puede superar los 2 MB.",
         "logoUploadFailed": "No se ha podido subir el logotipo",
@@ -8903,7 +8983,8 @@
         "alreadyCancelled": "El documento ya está anulado.",
         "stornoReason": "Anulación de la factura {number}",
         "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
-        "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada."
+        "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
+        "viesInvalidInput": "Formato de NIF-IVA no válido para VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -9115,7 +9196,14 @@
           "open": "Abrir"
         },
         "correctionReason": "Motivo de la rectificación",
-        "correctionReasonPlaceholder": "P. ej. descuento tras una reclamación, precio erróneo, devolución"
+        "correctionReasonPlaceholder": "P. ej. descuento tras una reclamación, precio erróneo, devolución",
+        "viesLookup": "Validar NIF-IVA en VIES",
+        "viesLoading": "Comprobando…",
+        "viesValid": "El NIF-IVA es válido en VIES.",
+        "viesValidNamed": "El NIF-IVA es válido en VIES ({name}).",
+        "viesInvalid": "El NIF-IVA no es válido en VIES.",
+        "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
+        "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente."
       },
       "recurringForm": {
         "title": "Nueva factura periódica",
@@ -9582,7 +9670,7 @@
         "changeLogo": "Cambiar el logotipo",
         "uploadLogo": "Subir logotipo",
         "removeLogo": "Quita el logotipo",
-        "logoPro": "El logotipo de la factura forma parte del plan Pro.",
+        "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
         "upgrade": "Actualizar",
         "countryHint": "Desde este perfil se configuran el IVA, el pago mediante código QR y las notas legales que deben aparecer en las facturas.",
         "color": "Color de la factura",
@@ -9692,7 +9780,9 @@
         "matches": " {count, plural, one { · Se ha encontrado una coincidencia para # factura} other { · Se ha encontrado una coincidencia para # facturas}}",
         "noMatches": " · No hay coincidencias con facturas pendientes",
         "markPaid": "{count, plural, one {Marcar una factura como pagada} other {Marcar # facturas como pagadas}}",
-        "uploadOther": "Sube otro extracto"
+        "uploadOther": "Sube otro extracto",
+        "noneUpdated": "No se actualizó ninguna factura. Actualiza su estado y vuelve a intentar la conciliación.",
+        "notUpdated": "No se actualizaron {count} facturas. Actualiza su estado antes de volver a intentarlo."
       },
       "countrySettings": {
         "country": "País de actividad",
@@ -10208,10 +10298,10 @@
         "foreverFree": "Gratis per sempre",
         "perYear": "CZK {amount}/anno",
         "youSave": "salvi CZK {amount}",
-        "startFree": "Inizia gratis",
+        "startFree": "Crea un account gratuito",
         "loading": "Caricamento in corso…",
         "choose": "Scegli \"{plan}\"",
-        "badgeStart": "I PIÙ POPOLARI",
+        "badgeStart": "PER FATTURARE REGOLARMENTE",
         "badgePro": "TUTTO IN UNO",
         "footnote": "Hai un codice sconto? Inseriscilo al momento del pagamento per un abbonamento mensile. Disattiva il rinnovo con un semplice clic nelle Impostazioni: il tuo piano resterà attivo fino alla fine del periodo pagato.",
         "currencyNote": "Gli abbonamenti vengono addebitati in corone ceche (CZK); la tua banca provvederà a convertirle nella tua valuta.",
@@ -10248,32 +10338,38 @@
           "logo": "Logo sulle fatture",
           "templates": "Modelli di articoli e profili mittente multipli",
           "accounting": "Esportazioni per i software contabili e link per il commercialista"
-        }
+        },
+        "compareAll": "Confronta tutte le funzioni",
+        "comparisonFeature": "Funzione",
+        "comparisonClients": "Numero di clienti",
+        "included": "Incluso",
+        "notIncluded": "Non incluso",
+        "dashboard": "Vai alla dashboard"
       },
       "home": {
-        "metaTitle": "Fakturo – una fattura in 30 secondi | fatturazione per liberi professionisti",
-        "metaDescription": "Crea una fattura in 30 secondi, non in 30 minuti. Fakturo tiene traccia delle scadenze e invia promemoria di pagamento al posto tuo. Fatture illimitate gratis.",
-        "ogTitle": "Fakturo – una fattura in 30 secondi",
-        "heroTitleA": "Una fattura in ",
-        "heroTitleAccent": "30 secondi",
-        "heroTitleB": "Non in 30 minuti",
-        "heroText": "Crea una fattura in mezzo minuto. Fakturo tiene traccia delle scadenze e sollecita i pagamenti in ritardo in modo automatico. Per i liberi professionisti e i lavoratori autonomi che preferiscono non passare la vita sui software di contabilità.",
-        "heroCta": "Provala subito, gratis",
+        "metaTitle": "Fatturazione online gratuita per freelance | Fakturo",
+        "metaDescription": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
+        "ogTitle": "Fatturazione online gratuita per freelance | Fakturo",
+        "heroTitleA": "Fatture e pagamenti",
+        "heroTitleAccent": "in un unico posto",
+        "heroTitleB": "",
+        "heroText": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
+        "heroCta": "Crea fattura senza registrazione",
         "toDashboard": "Vai alla dashboard",
-        "heroSecondary": "Scopri come funziona",
+        "heroSecondary": "Crea un account gratuito",
         "heroBadges": [
           "Fatture illimitate gratis",
           "Annulla in qualsiasi momento",
           "Esporta i tuoi dati quando vuoi"
         ],
         "howKicker": "Come funziona",
-        "howTitle": "Una fattura in 30 secondi",
+        "howTitle": "Come creare una fattura online",
         "howText": "Dalla dashboard al pagamento. Scopri come funziona il tutto.",
         "learnMore": "Scopri di più",
         "highlights": [
           {
-            "title": "Da ore a minuti",
-            "text": "Crea e invia una fattura in 30 secondi. Quello che prima ti prendeva una serata con un foglio di calcolo, ora lo fai tra una riunione e l’altra."
+            "title": "Dai tuoi dati alla fattura completa",
+            "text": "Salva i dati del cliente, aggiungi le voci e scarica il PDF. Riutilizza gli stessi dati per il prossimo lavoro."
           },
           {
             "title": "I pagamenti si abbinano automaticamente",
@@ -10288,7 +10384,7 @@
         "featuresTitle": "Meno clic, più tempo per il tuo lavoro",
         "featuresText": "Tutto ciò di cui un libero professionista ha bisogno per una fatturazione professionale. Niente di superfluo.",
         "rowSpeedTag": "Velocità",
-        "rowSpeedTitle": "Crea una fattura in 30 secondi",
+        "rowSpeedTitle": "Dai tuoi dati alla fattura completa",
         "rowSpeedText": "Modelli, completamento automatico di clienti e articoli, aliquote IVA del tuo Paese. Fakturo ricorda come lavori e ti propone proprio quello che usi davvero.",
         "rowBankTag": "Banca",
         "rowBankTitle": "I pagamenti vengono abbinati automaticamente",
@@ -10319,7 +10415,7 @@
           },
           {
             "title": "Sicurezza",
-            "text": "Crittografia sia durante il trasferimento che in fase di archiviazione, conformità al GDPR e codici di accesso via e-mail."
+            "text": "Accedi con Google o con e-mail e password. I dati sono crittografati durante il trasferimento e l’archiviazione."
           }
         ],
         "faqKicker": "Domande frequenti",
@@ -10331,7 +10427,7 @@
           },
           {
             "q": "Fakturo è una novità: perché dovrei fidarmi?",
-            "a": "La stiamo sviluppando da zero secondo gli standard odierni, senza codice obsoleto che si porta dietro anni di compromessi. Non devi crederci sulla parola: prova il piano gratuito e porta via i tuoi dati in formato PDF o CSV quando vuoi. Se non fa per te, niente ti trattiene."
+            "a": "Fakturo è gestito da Jiří Zahrádka, numero d’impresa 29695759, Repubblica Ceca. Scarica fatture e clienti in CSV e ogni fattura in PDF. Usiamo backup giornalieri crittografati e ne abbiamo verificato il ripristino. support@fakturo.online"
           },
           {
             "q": "Rispetta le norme fiscali del mio paese?",
@@ -10359,7 +10455,7 @@
           },
           {
             "q": "I miei dati sono al sicuro?",
-            "a": "Crittografia sia in transito che in archiviazione, conformità al GDPR e codici di accesso via e-mail. I dati sono archiviati a Londra (Regno Unito), riconosciuto dall’UE come Paese con protezione adeguata."
+            "a": "Accedi con Google o con e-mail e password. I dati sono crittografati durante il trasferimento e l’archiviazione. Il database si trova su Supabase a Londra (Regno Unito), fuori dall’UE. Questa è la posizione del database, non di tutti i fornitori. Il trasferimento è crittografato e i dati degli account sono separati."
           },
           {
             "q": "Cosa succede ai miei dati se smetto di usare l’app?",
@@ -10392,20 +10488,22 @@
         ],
         "accountantTitle": "Hai un commercialista?",
         "accountantText": "Manda un link al commercialista e scarica tutto da solo: UBL, Xero, QuickBooks, CSV e PDF. Senza ridigitare nulla.",
-        "trustA": "Nessun impegno. Provalo gratis e scopri tu stesso se fa al caso tuo: non c’è bisogno di fidarti delle parole di qualcun altro.",
-        "trustB": "E se così non fosse: i tuoi dati sono tuoi. Esportali in PDF e CSV in qualsiasi momento, con un solo clic. Niente ti trattiene.",
-        "trustEu": "Dati in Europa",
+        "trustA": "Fakturo è gestito da Jiří Zahrádka, numero d’impresa 29695759, Repubblica Ceca.",
+        "trustB": "Scarica fatture e clienti in CSV e ogni fattura in PDF. Usiamo backup giornalieri crittografati e ne abbiamo verificato il ripristino.",
+        "trustEu": "Database a Londra (UK)",
         "trustEncrypted": "Crittografati sia durante il trasferimento che in archiviazione",
-        "trustGdpr": "GDPR",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Stai passando da un’altra app? Carica un file CSV di esportazione e i tuoi clienti e le tue fatture <strong>verranno trasferiti automaticamente</strong>. Se qualcosa non dovesse funzionare, ci penseremo noi a trasferirlo gratuitamente.",
         "pricingKicker": "Prezzi",
         "pricingTitle": "Prezzi senza trucchi",
         "pricingText": "Inizia gratis, paga solo quando l’app si ripaga davvero.",
-        "ctaTitle": "Invia la tua prima fattura in 30 secondi",
+        "ctaTitle": "Prepara la tua prossima fattura online",
         "ctaText": "Fatture illimitate gratis. Nessun impegno. Nessuna sorpresa.",
-        "ctaButton": "Crea una fattura gratis",
-        "ldDescription": "Fatturazione online per liberi professionisti e piccole imprese in Europa e negli Stati Uniti. Una fattura in 30 secondi, pagamenti tramite QR code, abbinamento dei pagamenti dagli estratti conto bancari, promemoria automatici, spese e fatture ricorrenti.",
-        "ldSubCategory": "Fatturazione"
+        "ctaButton": "Crea un account gratuito",
+        "ldDescription": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
+        "ldSubCategory": "Fatturazione",
+        "trustDetails": "Gestore e dati",
+        "trustContact": "Contatti e assistenza"
       },
       "reminders": {
         "tones": {
@@ -10509,7 +10607,7 @@
         "groups": [
           {
             "title": "Creazione delle fatture",
-            "desc": "Una fattura in 30 secondi — senza clic inutili.",
+            "desc": "Salva i dati del cliente, aggiungi le voci e scarica il PDF. Riutilizza gli stessi dati per il prossimo lavoro.",
             "items": [
               "Completamento automatico di clienti e articoli dalla tua rubrica",
               "Modelli per le fatture che invii più volte",
@@ -10687,7 +10785,7 @@
         "principles": [
           {
             "title": "La velocità prima di tutto",
-            "text": "Ogni secondo in più che passi nell’app è un secondo che ti allontana dal tuo vero lavoro. Ecco perché puntiamo a emettere una fattura in 30 secondi."
+            "text": "Salva i dati del cliente, aggiungi le voci e scarica il PDF. Riutilizza gli stessi dati per il prossimo lavoro."
           },
           {
             "title": "Meno è meglio",
@@ -10714,7 +10812,7 @@
           },
           {
             "title": "Dove sono i dati",
-            "text": "Il database gira su Supabase a Londra (Regno Unito), riconosciuto dall’UE come Paese con protezione adeguata. La trasmissione è crittografata e i dati di ogni utente sono separati."
+            "text": "Il database si trova su Supabase a Londra (Regno Unito), fuori dall’UE. Questa è la posizione del database, non di tutti i fornitori. Il trasferimento è crittografato e i dati degli account sono separati."
           },
           {
             "title": "I tuoi dati restano tuoi",
@@ -10807,7 +10905,7 @@
         "unknownImport": "Tipo di importazione sconosciuto",
         "importFailed": "Non è stato possibile salvare l’importazione",
         "templatesPro": "I modelli di articoli fanno parte del piano Pro.",
-        "logoPro": "Il logo sulla fattura è incluso nel piano Pro.",
+        "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
         "logoFormats": "Formati supportati: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Il logo non deve superare i 2 MB",
         "logoUploadFailed": "Non è stato possibile caricare il logo",
@@ -10872,7 +10970,8 @@
         "alreadyCancelled": "Il documento è già annullato.",
         "stornoReason": "Annullamento della fattura {number}",
         "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
-        "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata."
+        "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata.",
+        "viesInvalidInput": "Formato partita IVA non valido per VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -11084,7 +11183,14 @@
           "open": "Apri"
         },
         "correctionReason": "Motivo della correzione",
-        "correctionReasonPlaceholder": "Es. sconto dopo un reclamo, prezzo errato, merce resa"
+        "correctionReasonPlaceholder": "Es. sconto dopo un reclamo, prezzo errato, merce resa",
+        "viesLookup": "Verifica la partita IVA in VIES",
+        "viesLoading": "Verifica…",
+        "viesValid": "La partita IVA è valida in VIES.",
+        "viesValidNamed": "La partita IVA è valida in VIES ({name}).",
+        "viesInvalid": "La partita IVA non è valida in VIES.",
+        "viesInvalidInput": "Formato partita IVA non valido per VIES.",
+        "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura."
       },
       "recurringForm": {
         "title": "Nuova fattura ricorrente",
@@ -11551,7 +11657,7 @@
         "changeLogo": "Cambia il logo",
         "uploadLogo": "Carica il logo",
         "removeLogo": "Rimuovi il logo",
-        "logoPro": "Il logo sulla fattura è incluso nel piano Pro.",
+        "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
         "upgrade": "Aggiornamento",
         "countryHint": "Da questo profilo si impostano l’IVA, il pagamento tramite QR e le note legali sulle fatture.",
         "color": "Colore della fattura",
@@ -11661,7 +11767,9 @@
         "matches": " {count, plural, one { · trovato un riscontro per # fattura} other { · Trovata una corrispondenza per # fatture}}",
         "noMatches": " · nessuna corrispondenza con le fatture aperte",
         "markPaid": "{count, plural, one {Contrassegna # fattura come pagata} other {Contrassegna # fatture come pagate}}",
-        "uploadOther": "Carica un estratto conto diverso"
+        "uploadOther": "Carica un estratto conto diverso",
+        "noneUpdated": "Nessuna fattura è stata aggiornata. Aggiorna lo stato e riprova la riconciliazione.",
+        "notUpdated": "{count} fatture non sono state aggiornate. Aggiorna lo stato prima di riprovare."
       },
       "countrySettings": {
         "country": "Paese in cui opera l’azienda",
@@ -12177,10 +12285,10 @@
         "foreverFree": "Na zawsze za darmo",
         "perYear": "CZK {amount}/rok",
         "youSave": "oszczędzasz CZK {amount}",
-        "startFree": "Zacznij za darmo",
+        "startFree": "Utwórz bezpłatne konto",
         "loading": "Ładowanie…",
         "choose": "Wybierz „{plan}”",
-        "badgeStart": "NAJPOPULARNIEJSZE",
+        "badgeStart": "DO REGULARNEGO FAKTUROWANIA",
         "badgePro": "WSZYSTKO W JEDNYM",
         "footnote": "Masz kod rabatowy? Wpisz go przy kasie, żeby wykupić miesięczną subskrypcję. Wyłącz automatyczne odnawianie jednym przełącznikiem w Ustawieniach – Twój plan będzie działał do końca opłaconego okresu.",
         "currencyNote": "Opłaty za subskrypcje są naliczane w koronach czeskich (CZK); twój bank przelicza je na twoją walutę.",
@@ -12217,32 +12325,38 @@
           "logo": "Logo na fakturach",
           "templates": "Szablony pozycji i wiele profili nadawców",
           "accounting": "Eksport do programów księgowych i link dla księgowej"
-        }
+        },
+        "compareAll": "Porównaj wszystkie funkcje",
+        "comparisonFeature": "Funkcja",
+        "comparisonClients": "Liczba klientów",
+        "included": "W pakiecie",
+        "notIncluded": "Poza pakietem",
+        "dashboard": "Przejdź do pulpitu nawigacyjnego"
       },
       "home": {
-        "metaTitle": "Fakturo – faktura w 30 sekund | fakturowanie dla freelancerów",
-        "metaDescription": "Sporządź fakturę w 30 sekund, a nie w 30 minut. Fakturo śledzi terminy płatności i wysyła za Ciebie przypomnienia o płatnościach. Nielimitowane faktury za darmo.",
-        "ogTitle": "Fakturo – faktura w 30 sekund",
-        "heroTitleA": "Faktura w ",
-        "heroTitleAccent": "30 sekund",
-        "heroTitleB": "Nie w 30 minut",
-        "heroText": "Sporządź fakturę w pół minuty. Fakturo sam śledzi terminy płatności i przypomina o zaległościach. Dla freelancerów i osób prowadzących własną działalność, które wolą nie spędzać życia w programach księgowych.",
-        "heroCta": "Wypróbuj teraz za darmo",
+        "metaTitle": "Darmowe faktury online dla freelancerów | Fakturo",
+        "metaDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+        "ogTitle": "Darmowe faktury online dla freelancerów | Fakturo",
+        "heroTitleA": "Faktury i płatności",
+        "heroTitleAccent": "w jednym miejscu",
+        "heroTitleB": "",
+        "heroText": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+        "heroCta": "Wystaw fakturę bez rejestracji",
         "toDashboard": "Przejdź do pulpitu nawigacyjnego",
-        "heroSecondary": "Zobacz, jak to działa",
+        "heroSecondary": "Utwórz bezpłatne konto",
         "heroBadges": [
           "Nielimitowane faktury za darmo",
           "Możesz zrezygnować w dowolnym momencie",
           "Eksport danych w każdej chwili"
         ],
         "howKicker": "Jak to działa",
-        "howTitle": "Faktura w 30 sekund",
+        "howTitle": "Jak wystawić fakturę online",
         "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
         "learnMore": "Dowiedz się więcej",
         "highlights": [
           {
-            "title": "Z godzin na minuty",
-            "text": "Stwórz i wyślij fakturę w 30 sekund. To, co kiedyś zajmowało cały wieczór przy arkuszu kalkulacyjnym, teraz załatwisz między dwoma spotkaniami."
+            "title": "Od danych do gotowej faktury",
+            "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
           },
           {
             "title": "Płatności dopasowują się same",
@@ -12257,7 +12371,7 @@
         "featuresTitle": "Mniej klikania, więcej czasu na własną pracę",
         "featuresText": "Wszystko, czego freelancer potrzebuje do profesjonalnego fakturowania. Nic zbędnego.",
         "rowSpeedTag": "Szybkość",
-        "rowSpeedTitle": "Sporządź fakturę w 30 sekund",
+        "rowSpeedTitle": "Od danych do gotowej faktury",
         "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Płatności dopasowują się automatycznie",
@@ -12288,7 +12402,7 @@
           },
           {
             "title": "Bezpieczeństwo",
-            "text": "Szyfrowanie danych w trakcie przesyłania i podczas przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem."
+            "text": "Zaloguj się przez Google lub za pomocą adresu e-mail i hasła. Dane są szyfrowane podczas przesyłania i przechowywania."
           }
         ],
         "faqKicker": "Często zadawane pytania",
@@ -12300,7 +12414,7 @@
           },
           {
             "q": "Fakturo To nowość – dlaczego miałbym jej zaufać?",
-            "a": "Tworzymy ją od podstaw zgodnie z dzisiejszymi standardami, bez starego kodu obciążonego wieloletnimi kompromisami. Nie musisz wierzyć nam na słowo: zacznij od darmowego planu i w każdej chwili zabierz swoje dane ze sobą w formacie PDF lub CSV. Jeśli ci nie odpowiada, nic cię nie zatrzymuje."
+            "a": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy. Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie. support@fakturo.online"
           },
           {
             "q": "Czy aplikacja jest zgodna z przepisami podatkowymi w moim kraju?",
@@ -12328,7 +12442,7 @@
           },
           {
             "q": "Czy moje dane są bezpieczne?",
-            "a": "Szyfrowanie danych podczas przesyłania i przechowywania, zgodność z RODO oraz kody logowania wysyłane e-mailem. Dane są przechowywane w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych."
+            "a": "Zaloguj się przez Google lub za pomocą adresu e-mail i hasła. Dane są szyfrowane podczas przesyłania i przechowywania. Baza danych działa w Supabase w Londynie (Wielka Brytania), poza UE. To lokalizacja bazy danych, nie wszystkich dostawców usług. Transmisja jest szyfrowana, a dane kont rozdzielone."
           },
           {
             "q": "Co stanie się z moimi danymi, jeśli przestanę korzystać z aplikacji?",
@@ -12361,20 +12475,22 @@
         ],
         "accountantTitle": "Masz księgowego?",
         "accountantText": "Wyślij księgowej link, a sama pobierze wszystko — UBL, Xero, QuickBooks, CSV i PDF. Bez przepisywania.",
-        "trustA": "Bez żadnych zobowiązań. Wypróbuj za darmo i przekonaj się sam, czy to coś dla ciebie – nie musisz wierzyć nikomu na słowo.",
-        "trustB": "A jeśli tak się nie stanie: twoje dane należą do ciebie. Eksportuj je do plików PDF i CSV w dowolnym momencie, jednym kliknięciem. Nic cię nie powstrzymuje.",
-        "trustEu": "Dane w Europie",
+        "trustA": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy.",
+        "trustB": "Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie.",
+        "trustEu": "Baza danych w Londynie (UK)",
         "trustEncrypted": "Dane są szyfrowane zarówno podczas przesyłania, jak i przechowywania",
-        "trustGdpr": "RODO",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Przechodzisz z innej aplikacji? Prześlij plik CSV z danymi, a Twoi klienci i faktury <strong>przeniosą się same</strong>. Jeśli coś nie zadziała, przeniesiemy to za Ciebie za darmo.",
         "pricingKicker": "Ceny",
         "pricingTitle": "Ceny bez haczyków",
         "pricingText": "Zacznij za darmo, zapłać dopiero wtedy, gdy aplikacja naprawdę się opłaci.",
-        "ctaTitle": "Wyślij swoją pierwszą fakturę w 30 sekund",
+        "ctaTitle": "Przygotuj kolejną fakturę online",
         "ctaText": "Nielimitowane faktury za darmo. Bez zobowiązań. Bez niespodzianek.",
-        "ctaButton": "Utwórz fakturę za darmo",
-        "ldDescription": "Fakturowanie online dla freelancerów i małych firm w całej Europie i USA. Faktura w 30 sekund, płatności QR, dopasowywanie płatności z wyciągów bankowych, automatyczne przypomnienia, wydatki i faktury cykliczne.",
-        "ldSubCategory": "Fakturowanie"
+        "ctaButton": "Utwórz bezpłatne konto",
+        "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
+        "ldSubCategory": "Fakturowanie",
+        "trustDetails": "Operator i dane",
+        "trustContact": "Kontakt i pomoc"
       },
       "reminders": {
         "tones": {
@@ -12478,7 +12594,7 @@
         "groups": [
           {
             "title": "Tworzenie faktur",
-            "desc": "Faktura w 30 sekund — bez zbędnego klikania.",
+            "desc": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu.",
             "items": [
               "Autouzupełnianie klientów i pozycji z twojego katalogu",
               "Szablony faktur, które wysyłasz wielokrotnie",
@@ -12656,7 +12772,7 @@
         "principles": [
           {
             "title": "Szybkość przede wszystkim",
-            "text": "Każda dodatkowa sekunda spędzona w aplikacji to sekunda, której nie poświęcasz na swoją prawdziwą pracę. Dlatego naszym celem jest wystawienie faktury w 30 sekund."
+            "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
           },
           {
             "title": "Mniej znaczy więcej",
@@ -12683,7 +12799,7 @@
           },
           {
             "title": "Gdzie są dane",
-            "text": "Baza danych działa w Supabase w Londynie, w Wielkiej Brytanii, wobec której UE uznała odpowiedni stopień ochrony danych. Transmisja jest szyfrowana, a dane każdego użytkownika są oddzielone."
+            "text": "Baza danych działa w Supabase w Londynie (Wielka Brytania), poza UE. To lokalizacja bazy danych, nie wszystkich dostawców usług. Transmisja jest szyfrowana, a dane kont rozdzielone."
           },
           {
             "title": "Twoje dane zabierzesz ze sobą",
@@ -12776,7 +12892,7 @@
         "unknownImport": "Nieznany typ importu",
         "importFailed": "Nie udało się zapisać importu",
         "templatesPro": "Szablony pozycji są dostępne w ramach planu Pro.",
-        "logoPro": "Logo na fakturze jest częścią planu Pro.",
+        "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
         "logoFormats": "Obsługiwane formaty: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Logo może mieć maksymalnie 2 MB",
         "logoUploadFailed": "Nie udało się załadować logo",
@@ -12841,7 +12957,8 @@
         "alreadyCancelled": "Dokument jest już stornowany.",
         "stornoReason": "Storno faktury {number}",
         "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
-        "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą."
+        "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą.",
+        "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -13053,7 +13170,14 @@
           "open": "Otwórz"
         },
         "correctionReason": "Przyczyna korekty",
-        "correctionReasonPlaceholder": "Np. rabat po reklamacji, błędna cena, zwrot towaru"
+        "correctionReasonPlaceholder": "Np. rabat po reklamacji, błędna cena, zwrot towaru",
+        "viesLookup": "Sprawdź NIP UE w VIES",
+        "viesLoading": "Sprawdzam…",
+        "viesValid": "NIP UE jest ważny w VIES.",
+        "viesValidNamed": "NIP UE jest ważny w VIES ({name}).",
+        "viesInvalid": "NIP UE nie jest ważny w VIES.",
+        "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
+        "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to."
       },
       "recurringForm": {
         "title": "Nowa faktura cykliczna",
@@ -13520,7 +13644,7 @@
         "changeLogo": "Zmień logo",
         "uploadLogo": "Prześlij logo",
         "removeLogo": "Usuń logo",
-        "logoPro": "Logo na fakturze jest częścią planu Pro.",
+        "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
         "upgrade": "Aktualizacja",
         "countryHint": "W tym profilu można ustawić stawkę VAT, opcję płatności QR oraz informacje prawne na fakturach.",
         "color": "Kolor faktury",
@@ -13630,7 +13754,9 @@
         "matches": " {count, plural, one { · znaleziono wynik dla # faktury} few { · znaleziono dopasowanie dla # faktur} many { · znaleziono dopasowanie dla # faktur} other { · znaleziono dopasowanie dla # faktur}}",
         "noMatches": " · brak zgodności z otwartymi fakturami",
         "markPaid": "{count, plural, one {Oznacz fakturę nr # jako opłaconą} few {Oznacz # faktury jako opłacone} many {Oznacz # faktur jako opłacone} other {Oznacz # faktur jako opłacone}}",
-        "uploadOther": "Prześlij inne oświadczenie"
+        "uploadOther": "Prześlij inne oświadczenie",
+        "noneUpdated": "Nie zaktualizowano żadnej faktury. Odśwież ich status i ponów dopasowanie.",
+        "notUpdated": "Nie zaktualizowano {count} faktur. Odśwież ich status przed kolejną próbą."
       },
       "countrySettings": {
         "country": "Kraj prowadzenia działalności",
@@ -14146,10 +14272,10 @@
         "foreverFree": "Voor altijd gratis",
         "perYear": "CZK {amount}/jaar",
         "youSave": "Je bespaart CZK {amount}",
-        "startFree": "Probeer het gratis",
+        "startFree": "Gratis account aanmaken",
         "loading": "Bezig met laden…",
         "choose": "Kies ’{plan}’",
-        "badgeStart": "MEEST POPULAIR",
+        "badgeStart": "VOOR REGELMATIG FACTUREREN",
         "badgePro": "ALLES IN ÉÉN",
         "footnote": "Heb je een kortingscode? Voer die dan in bij het afrekenen voor een maandelijks abonnement. Schakel verlenging uit met één schakelaar in Instellingen — je abonnement loopt dan door tot het einde van de betaalde periode.",
         "currencyNote": "Abonnementen worden in Tsjechische kroon (CZK) in rekening gebracht; je bank rekent dit om naar jouw valuta.",
@@ -14186,32 +14312,38 @@
           "logo": "Logo op facturen",
           "templates": "Sjablonen voor facturen en meerdere afzenderprofielen",
           "accounting": "Exports voor boekhoudsoftware en een link voor je boekhouder"
-        }
+        },
+        "compareAll": "Alle functies vergelijken",
+        "comparisonFeature": "Functie",
+        "comparisonClients": "Aantal klanten",
+        "included": "Inbegrepen",
+        "notIncluded": "Niet inbegrepen",
+        "dashboard": "Ga naar het dashboard"
       },
       "home": {
-        "metaTitle": "Fakturo – een factuur in 30 seconden | factureren voor freelancers",
-        "metaDescription": "Maak een factuur in 30 seconden, in plaats van 30 minuten. Fakturo houdt de vervaldata bij en verstuurt betalingsherinneringen voor je. Onbeperkt facturen gratis.",
-        "ogTitle": "Fakturo – een factuur in 30 seconden",
-        "heroTitleA": "Een factuur in ",
-        "heroTitleAccent": "30 seconden",
-        "heroTitleB": "Niet in 30 minuten",
-        "heroText": "Maak binnen een halve minuut een factuur aan. Fakturo houdt zelf de vervaldata bij en gaat achter achterstallige betalingen aan. Voor freelancers en zelfstandigen die liever niet in boekhoudsoftware willen leven.",
-        "heroCta": "Probeer het nu gratis uit",
+        "metaTitle": "Gratis online factureren voor freelancers | Fakturo",
+        "metaDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+        "ogTitle": "Gratis online factureren voor freelancers | Fakturo",
+        "heroTitleA": "Facturen en betalingen",
+        "heroTitleAccent": "op één plek",
+        "heroTitleB": "",
+        "heroText": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+        "heroCta": "Factuur maken zonder registratie",
         "toDashboard": "Ga naar het dashboard",
-        "heroSecondary": "Bekijk hoe het werkt",
+        "heroSecondary": "Gratis account aanmaken",
         "heroBadges": [
           "Onbeperkt facturen gratis",
           "Op elk moment annuleren",
           "Je gegevens altijd exporteren"
         ],
         "howKicker": "Hoe het werkt",
-        "howTitle": "Een factuur in 30 seconden",
+        "howTitle": "Zo maak je een online factuur",
         "howText": "Van het dashboard tot de betaling. Bekijk hoe het allemaal werkt.",
         "learnMore": "Meer informatie",
         "highlights": [
           {
-            "title": "Van uren naar minuten",
-            "text": "Maak en verstuur een factuur in 30 seconden. Wat vroeger een hele avond met een spreadsheet kostte, lukt nu tussendoor, tussen twee vergaderingen door."
+            "title": "Van je gegevens naar een complete factuur",
+            "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
           },
           {
             "title": "Betalingen worden automatisch gekoppeld",
@@ -14226,7 +14358,7 @@
         "featuresTitle": "Minder klikken, meer tijd voor je eigen werk",
         "featuresText": "Alles wat een freelancer nodig heeft voor professionele facturering. Niets wat je niet nodig hebt.",
         "rowSpeedTag": "Snelheid",
-        "rowSpeedTitle": "Maak een factuur in 30 seconden",
+        "rowSpeedTitle": "Van je gegevens naar een complete factuur",
         "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Betalingen worden automatisch gekoppeld",
@@ -14257,7 +14389,7 @@
           },
           {
             "title": "Beveiliging",
-            "text": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail."
+            "text": "Log in met Google of met je e-mailadres en wachtwoord. Gegevens worden versleuteld tijdens verzending en opslag."
           }
         ],
         "faqKicker": "Veelgestelde vragen",
@@ -14269,7 +14401,7 @@
           },
           {
             "q": "Fakturo Het is nieuw — waarom zou ik het vertrouwen?",
-            "a": "We bouwen het helemaal vanaf nul volgens de regels van vandaag, zonder oude code die jaren aan compromissen met zich meebrengt. Je hoeft ons niet op ons woord te geloven: begin met het gratis abonnement en neem je gegevens op elk moment mee als PDF of CSV. Als het je niet bevalt, houdt niets je tegen."
+            "a": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië. Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd. support@fakturo.online"
           },
           {
             "q": "Voldoet het aan de belastingregels van mijn land?",
@@ -14297,7 +14429,7 @@
           },
           {
             "q": "Zijn mijn gegevens veilig?",
-            "a": "Versleuteling tijdens verzending en opslag, AVG en inlogcodes via e-mail. Gegevens worden opgeslagen in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt."
+            "a": "Log in met Google of met je e-mailadres en wachtwoord. Gegevens worden versleuteld tijdens verzending en opslag. De database draait bij Supabase in Londen (Verenigd Koninkrijk), buiten de EU. Dit is de locatie van de database, niet van alle dienstverleners. Verkeer is versleuteld en accountgegevens zijn gescheiden."
           },
           {
             "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
@@ -14330,20 +14462,22 @@
         ],
         "accountantTitle": "Heb je een boekhouder?",
         "accountantText": "Stuur je boekhouder een link en die downloadt alles zelf: UBL, Xero, QuickBooks, CSV en PDF. Zonder overtypen.",
-        "trustA": "Geen verplichtingen. Probeer het gratis uit en kijk zelf of het bij je past — je hoeft niemand op zijn woord te geloven.",
-        "trustB": "En als dat niet lukt: je gegevens zijn van jou. Exporteer ze op elk moment naar PDF en CSV, met één klik. Niets houdt je tegen.",
-        "trustEu": "Gegevens in Europa",
+        "trustA": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië.",
+        "trustB": "Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd.",
+        "trustEu": "Database in Londen (UK)",
         "trustEncrypted": "Versleuteld tijdens verzending en opslag",
-        "trustGdpr": "AVG",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Stap je over van een andere app? Upload een CSV-bestand en je klanten en facturen <strong>worden automatisch overgezet</strong>. Als er iets niet lukt, zetten we het gratis voor je over.",
         "pricingKicker": "Prijzen",
         "pricingTitle": "Prijzen zonder addertjes onder het gras",
         "pricingText": "Begin gratis, betaal pas als de app echt zijn geld waard is.",
-        "ctaTitle": "Stuur je eerste factuur binnen 30 seconden",
+        "ctaTitle": "Bereid je volgende factuur online voor",
         "ctaText": "Onbeperkt facturen gratis. Geen verplichtingen. Geen verrassingen.",
-        "ctaButton": "Maak gratis een factuur",
-        "ldDescription": "Online factureren voor freelancers en kleine bedrijven in heel Europa en de VS. Een factuur in 30 seconden, betalen via QR-code, koppelen van betalingen aan bankafschriften, automatische herinneringen, onkosten en terugkerende facturen.",
-        "ldSubCategory": "Factureren"
+        "ctaButton": "Gratis account aanmaken",
+        "ldDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
+        "ldSubCategory": "Factureren",
+        "trustDetails": "Beheerder en gegevens",
+        "trustContact": "Contact en ondersteuning"
       },
       "reminders": {
         "tones": {
@@ -14447,7 +14581,7 @@
         "groups": [
           {
             "title": "Facturen aanmaken",
-            "desc": "Een factuur in 30 seconden — zonder onnodig geklik.",
+            "desc": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht.",
             "items": [
               "Automatisch aanvullen van klanten en artikelen uit je adresboek",
               "Sjablonen voor facturen die je steeds weer verstuurt",
@@ -14625,7 +14759,7 @@
         "principles": [
           {
             "title": "Snelheid boven alles",
-            "text": "Elke extra seconde die je in de app doorbrengt, is een seconde die je niet aan je echte werk kunt besteden. Daarom streven we ernaar om een factuur binnen 30 seconden te maken."
+            "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
           },
           {
             "title": "Minder is meer",
@@ -14652,7 +14786,7 @@
           },
           {
             "title": "Waar je gegevens staan",
-            "text": "De database draait bij Supabase in Londen (Verenigd Koninkrijk), dat volgens de EU passende bescherming biedt. Verkeer is versleuteld en de gegevens van elke gebruiker zijn gescheiden."
+            "text": "De database draait bij Supabase in Londen (Verenigd Koninkrijk), buiten de EU. Dit is de locatie van de database, niet van alle dienstverleners. Verkeer is versleuteld en accountgegevens zijn gescheiden."
           },
           {
             "title": "Je gegevens neem je mee",
@@ -14745,7 +14879,7 @@
         "unknownImport": "Onbekend importtype",
         "importFailed": "De import kon niet worden opgeslagen",
         "templatesPro": "Itemsjablonen zitten in het ’Pro’-abonnement.",
-        "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+        "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
         "logoFormats": "Ondersteunde formaten: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Een logo mag maximaal 2 MB groot zijn",
         "logoUploadFailed": "Het logo kon niet worden geüpload",
@@ -14810,7 +14944,8 @@
         "alreadyCancelled": "Dit document is al geannuleerd.",
         "stornoReason": "Annulering van factuur {number}",
         "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
-        "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald."
+        "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
+        "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -15022,7 +15157,14 @@
           "open": "Openen"
         },
         "correctionReason": "Reden van correctie",
-        "correctionReasonPlaceholder": "Bijv. korting na een klacht, verkeerde prijs, geretourneerde goederen"
+        "correctionReasonPlaceholder": "Bijv. korting na een klacht, verkeerde prijs, geretourneerde goederen",
+        "viesLookup": "Btw-nummer controleren in VIES",
+        "viesLoading": "Controleren…",
+        "viesValid": "Btw-nummer is geldig in VIES.",
+        "viesValidNamed": "Btw-nummer is geldig in VIES ({name}).",
+        "viesInvalid": "Btw-nummer is niet geldig in VIES.",
+        "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
+        "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen."
       },
       "recurringForm": {
         "title": "Nieuwe terugkerende factuur",
@@ -15489,7 +15631,7 @@
         "changeLogo": "Logo wijzigen",
         "uploadLogo": "Logo uploaden",
         "removeLogo": "Logo verwijderen",
-        "logoPro": "Een factuurlogo zit in het Pro-pakket.",
+        "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
         "upgrade": "Upgrade",
         "countryHint": "Via dit profiel stel je de btw, QR-betalingen en wettelijke vermeldingen op facturen in.",
         "color": "Kleur van de factuur",
@@ -15599,7 +15741,9 @@
         "matches": " {count, plural, one { · er is # overeenkomst gevonden voor 1 factuur} other { · er is een match gevonden voor # facturen}}",
         "noMatches": " · geen overeenkomst met openstaande facturen",
         "markPaid": "{count, plural, one {Markeer # factuur als betaald} other {Markeer # facturen als betaald}}",
-        "uploadOther": "Een ander afschrift uploaden"
+        "uploadOther": "Een ander afschrift uploaden",
+        "noneUpdated": "Er zijn geen facturen bijgewerkt. Vernieuw hun status en probeer opnieuw te koppelen.",
+        "notUpdated": "{count} facturen zijn niet bijgewerkt. Vernieuw hun status voordat je het opnieuw probeert."
       },
       "countrySettings": {
         "country": "Land waar je actief bent",
@@ -16115,10 +16259,10 @@
         "foreverFree": "Gratuito para sempre",
         "perYear": "CZK {amount}/ano",
         "youSave": "podes guardar em CZK {amount}",
-        "startFree": "Começa de graça",
+        "startFree": "Criar conta gratuita",
         "loading": "A carregar…",
         "choose": "Escolhe o {plan}",
-        "badgeStart": "MAIS POPULARES",
+        "badgeStart": "PARA FATURAÇÃO REGULAR",
         "badgePro": "TUDO NUM SÓ LUGAR",
         "footnote": "Tens um código de desconto? Introduz-o no momento do pagamento para uma subscrição mensal. Desativa a renovação com um simples clique nas Definições — o teu plano mantém-se ativo até ao final do período pago.",
         "currencyNote": "As assinaturas são cobradas em coroas checas (CZK); o teu banco converte o valor para a tua moeda.",
@@ -16155,32 +16299,38 @@
           "logo": "Logótipo nas faturas",
           "templates": "Modelos de itens e vários perfis de remetente",
           "accounting": "Exportações para software de contabilidade e link para o contabilista"
-        }
+        },
+        "compareAll": "Comparar todas as funcionalidades",
+        "comparisonFeature": "Funcionalidade",
+        "comparisonClients": "Número de clientes",
+        "included": "Incluído",
+        "notIncluded": "Não incluído",
+        "dashboard": "Ir para o painel"
       },
       "home": {
-        "metaTitle": "Fakturo – uma fatura em 30 segundos | faturação para freelancers",
-        "metaDescription": "Cria uma fatura em 30 segundos, em vez de 30 minutos. O Fakturo controla as datas de vencimento e envia lembretes de pagamento por ti. Faturas ilimitadas grátis.",
-        "ogTitle": "Fakturo – uma fatura em 30 segundos",
-        "heroTitleA": "Uma fatura em ",
-        "heroTitleAccent": "30 segundos",
-        "heroTitleB": "Não em 30 minutos",
-        "heroText": "Cria uma fatura em meio minuto. O Fakturo controla as datas de vencimento e cobra os pagamentos em atraso sozinho. Para freelancers e trabalhadores independentes que preferem não passar a vida num software de contabilidade.",
-        "heroCta": "Experimenta já, de graça",
+        "metaTitle": "Faturação online gratuita para freelancers | Fakturo",
+        "metaDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+        "ogTitle": "Faturação online gratuita para freelancers | Fakturo",
+        "heroTitleA": "Faturas e pagamentos",
+        "heroTitleAccent": "num só lugar",
+        "heroTitleB": "",
+        "heroText": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+        "heroCta": "Criar fatura sem registo",
         "toDashboard": "Ir para o painel",
-        "heroSecondary": "Vê como funciona",
+        "heroSecondary": "Criar conta gratuita",
         "heroBadges": [
           "Faturas ilimitadas grátis",
           "Podes cancelar a qualquer momento",
           "Exporta os teus dados quando quiseres"
         ],
         "howKicker": "Como funciona",
-        "howTitle": "Uma fatura em 30 segundos",
+        "howTitle": "Como criar uma fatura online",
         "howText": "Do painel de controlo ao pagamento. Vê como tudo funciona.",
         "learnMore": "Saber mais",
         "highlights": [
           {
-            "title": "De horas a minutos",
-            "text": "Cria e envia uma fatura em 30 segundos. O que antes demorava uma noite inteira com uma folha de cálculo, agora dá para fazer entre duas reuniões."
+            "title": "Dos teus dados à fatura concluída",
+            "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
           },
           {
             "title": "Os pagamentos combinam-se automaticamente",
@@ -16195,7 +16345,7 @@
         "featuresTitle": "Menos cliques, mais tempo para o teu próprio trabalho",
         "featuresText": "Tudo o que um freelancer precisa para uma faturação profissional. Nada que não precise.",
         "rowSpeedTag": "Rapidez",
-        "rowSpeedTitle": "Cria uma fatura em 30 segundos",
+        "rowSpeedTitle": "Dos teus dados à fatura concluída",
         "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
         "rowBankTag": "Banco",
         "rowBankTitle": "Os pagamentos são associados automaticamente",
@@ -16226,7 +16376,7 @@
           },
           {
             "title": "Segurança",
-            "text": "Encriptação em trânsito e em repouso, RGPD e códigos de acesso por e-mail."
+            "text": "Inicia sessão com Google ou com e-mail e palavra-passe. Os dados são encriptados durante a transmissão e o armazenamento."
           }
         ],
         "faqKicker": "Perguntas frequentes",
@@ -16238,7 +16388,7 @@
           },
           {
             "q": "O Fakturo é novo — por que é que devia confiar nele?",
-            "a": "Estamos a desenvolvê-lo do zero, de acordo com as regras atuais, sem código antigo que arraste anos de compromissos. Não precisas acreditar apenas na nossa palavra: começa com o plano gratuito e leva os teus dados contigo em PDF ou CSV quando quiseres. Se não te agradar, nada te impede de sair."
+            "a": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa. Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração. support@fakturo.online"
           },
           {
             "q": "Segue as regras fiscais do meu país?",
@@ -16266,7 +16416,7 @@
           },
           {
             "q": "Os meus dados estão seguros?",
-            "a": "Encriptação em trânsito e em repouso, RGPD e códigos de acesso por e-mail. Os dados são armazenados em Londres (Reino Unido), que a UE reconhece como tendo proteção adequada."
+            "a": "Inicia sessão com Google ou com e-mail e palavra-passe. Os dados são encriptados durante a transmissão e o armazenamento. A base de dados está na Supabase em Londres (Reino Unido), fora da UE. Esta é a localização da base de dados, não de todos os fornecedores. A transmissão é encriptada e os dados das contas são separados."
           },
           {
             "q": "O que acontece aos meus dados se eu deixar de usar a aplicação?",
@@ -16299,20 +16449,22 @@
         ],
         "accountantTitle": "Tens um contabilista?",
         "accountantText": "Envia um link ao teu contabilista e ele descarrega tudo sozinho — UBL, Xero, QuickBooks, CSV e PDF. Sem voltar a digitar nada.",
-        "trustA": "Sem compromisso. Experimenta de graça e vê por ti próprio se te convém — não precisas de acreditar na palavra de ninguém.",
-        "trustB": "E se não for o caso: os teus dados são teus. Exporta para PDF e CSV a qualquer momento, com um clique. Nada te impede.",
-        "trustEu": "Dados na Europa",
+        "trustA": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa.",
+        "trustB": "Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração.",
+        "trustEu": "Base de dados em Londres (UK)",
         "trustEncrypted": "Encriptado em trânsito e em repouso",
-        "trustGdpr": "RGPD",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Estás a mudar de outra aplicação? Carrega um ficheiro CSV exportado e os teus clientes e faturas <strong>são transferidos automaticamente</strong>. Se algo não funcionar, nós tratamos disso por ti, sem custos.",
         "pricingKicker": "Preços",
         "pricingTitle": "Preços sem surpresas",
         "pricingText": "Começa de graça e só pagas quando a aplicação realmente se justificar.",
-        "ctaTitle": "Envia a tua primeira fatura em 30 segundos",
+        "ctaTitle": "Prepara a tua próxima fatura online",
         "ctaText": "Faturas ilimitadas grátis. Sem compromisso. Sem surpresas.",
-        "ctaButton": "Cria uma fatura grátis",
-        "ldDescription": "Faturação online para freelancers e pequenas empresas na Europa e nos EUA. Uma fatura em 30 segundos, pagamentos por QR, correspondência de pagamentos a partir de extratos bancários, lembretes automáticos, despesas e faturas recorrentes.",
-        "ldSubCategory": "Faturação"
+        "ctaButton": "Criar conta gratuita",
+        "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
+        "ldSubCategory": "Faturação",
+        "trustDetails": "Responsável e dados",
+        "trustContact": "Contacto e apoio"
       },
       "reminders": {
         "tones": {
@@ -16416,7 +16568,7 @@
         "groups": [
           {
             "title": "Criar faturas",
-            "desc": "Uma fatura em 30 segundos — sem cliques desnecessários.",
+            "desc": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho.",
             "items": [
               "Preenchimento automático de clientes e artigos a partir do teu diretório",
               "Modelos para faturas que envias repetidamente",
@@ -16594,7 +16746,7 @@
         "principles": [
           {
             "title": "Rapidez acima de tudo",
-            "text": "Cada segundo extra que passas na aplicação é um segundo a menos para o teu trabalho de verdade. É por isso que o nosso objetivo é emitir uma fatura em 30 segundos."
+            "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
           },
           {
             "title": "Menos é mais",
@@ -16621,7 +16773,7 @@
           },
           {
             "title": "Onde estão os dados",
-            "text": "A base de dados corre na Supabase em Londres (Reino Unido), que a UE reconhece como tendo proteção adequada. A transmissão é encriptada e os dados de cada utilizador estão separados."
+            "text": "A base de dados está na Supabase em Londres (Reino Unido), fora da UE. Esta é a localização da base de dados, não de todos os fornecedores. A transmissão é encriptada e os dados das contas são separados."
           },
           {
             "title": "Os teus dados vão contigo",
@@ -16714,7 +16866,7 @@
         "unknownImport": "Tipo de importação desconhecido",
         "importFailed": "Não foi possível guardar a importação",
         "templatesPro": "Os modelos de itens fazem parte do plano Pro.",
-        "logoPro": "Um logótipo de fatura faz parte do plano Pro.",
+        "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
         "logoFormats": "Formatos suportados: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Um logótipo pode ter, no máximo, 2 MB",
         "logoUploadFailed": "Não foi possível carregar o logótipo",
@@ -16779,7 +16931,8 @@
         "alreadyCancelled": "O documento já está anulado.",
         "stornoReason": "Anulação da fatura {number}",
         "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
-        "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga."
+        "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
+        "viesInvalidInput": "Formato de NIF IVA inválido para o VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -16991,7 +17144,14 @@
           "open": "Abrir"
         },
         "correctionReason": "Motivo da correção",
-        "correctionReasonPlaceholder": "Ex.: desconto após reclamação, preço errado, mercadoria devolvida"
+        "correctionReasonPlaceholder": "Ex.: desconto após reclamação, preço errado, mercadoria devolvida",
+        "viesLookup": "Validar NIF IVA no VIES",
+        "viesLoading": "A verificar…",
+        "viesValid": "O NIF IVA é válido no VIES.",
+        "viesValidNamed": "O NIF IVA é válido no VIES ({name}).",
+        "viesInvalid": "O NIF IVA não é válido no VIES.",
+        "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
+        "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma."
       },
       "recurringForm": {
         "title": "Nova fatura recorrente",
@@ -17458,7 +17618,7 @@
         "changeLogo": "Alterar logótipo",
         "uploadLogo": "Carregar logótipo",
         "removeLogo": "Retira o logótipo",
-        "logoPro": "Um logótipo de fatura faz parte do plano Pro.",
+        "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
         "upgrade": "Atualizar",
         "countryHint": "É a partir deste perfil que se definem o IVA, o pagamento por QR e as notas legais nas faturas.",
         "color": "Cor da fatura",
@@ -17568,7 +17728,9 @@
         "matches": " {count, plural, one { · encontrei uma correspondência para # fatura} other { · encontrei uma correspondência para # faturas}}",
         "noMatches": " · sem correspondência com faturas em aberto",
         "markPaid": "{count, plural, one {Marcar # fatura como paga} other {Marcar # faturas como pagas}}",
-        "uploadOther": "Carregar um extrato diferente"
+        "uploadOther": "Carregar um extrato diferente",
+        "noneUpdated": "Nenhuma fatura foi atualizada. Atualize o estado das faturas e tente a conciliação novamente.",
+        "notUpdated": "{count} faturas não foram atualizadas. Atualize o estado antes de tentar novamente."
       },
       "countrySettings": {
         "country": "País onde a empresa opera",
@@ -18084,10 +18246,10 @@
         "foreverFree": "Navždy zadarmo",
         "perYear": "CZK {amount}/rok",
         "youSave": "Ušetríte CZK {amount}",
-        "startFree": "Začnite zadarmo",
+        "startFree": "Vytvoriť účet zadarmo",
         "loading": "Načítava sa…",
         "choose": "Vyberte si {plan}",
-        "badgeStart": "NAJOBĽÚBENEJŠIE",
+        "badgeStart": "PRE PRAVIDELNÚ FAKTURÁCIU",
         "badgePro": "VŠETKO V JEDNOM",
         "footnote": "Máte zľavový kód? Zadajte ho pri platbe za mesačné predplatné. Obnovenie predplatného môžete vypnúť jedným prepínačom v nastaveniach – váš tarif bude platiť až do konca zaplateného obdobia.",
         "currencyNote": "Predplatné sa účtuje v českých korunách (CZK); vaša banka ho prepočíta na vašu menu.",
@@ -18124,32 +18286,38 @@
           "logo": "Logo na faktúrach",
           "templates": "Šablóny položiek a viacero profilov odosielateľov",
           "accounting": "Exporty do účtovných programov a odkaz pre účtovníka"
-        }
+        },
+        "compareAll": "Porovnať všetky funkcie",
+        "comparisonFeature": "Funkcia",
+        "comparisonClients": "Počet klientov",
+        "included": "Zahrnuté",
+        "notIncluded": "Nie je súčasťou",
+        "dashboard": "Prejsť na hlavnú obrazovku"
       },
       "home": {
-        "metaTitle": "Fakturo – faktúra za 30 sekúnd | fakturácia pre freelancerov",
-        "metaDescription": "Vytvorte faktúru za 30 sekúnd, nie za 30 minút. Aplikácia Fakturo sleduje termíny splatnosti a za vás posiela upomienky na platbu. Neobmedzený počet faktúr zadarmo.",
-        "ogTitle": "Fakturo – faktúra za 30 sekúnd",
-        "heroTitleA": "Faktúra za ",
-        "heroTitleAccent": "30 sekúnd",
-        "heroTitleB": "Nie za 30 minút",
-        "heroText": "Vytvorte faktúru za pol minúty. Aplikácia „Fakturo“ sama sleduje termíny splatnosti a upomína za oneskorené platby. Pre freelancerov a živnostníkov, ktorí sa nechcú strácať v účtovnom softvéri.",
-        "heroCta": "Vyskúšajte ju teraz zadarmo",
+        "metaTitle": "Faktúry online zadarmo pre živnostníkov | Fakturo",
+        "metaDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+        "ogTitle": "Faktúry online zadarmo pre živnostníkov | Fakturo",
+        "heroTitleA": "Faktúry a platby",
+        "heroTitleAccent": "na jednom mieste",
+        "heroTitleB": "",
+        "heroText": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+        "heroCta": "Vystaviť faktúru bez registrácie",
         "toDashboard": "Prejsť na hlavnú obrazovku",
-        "heroSecondary": "Pozrite si, ako to funguje",
+        "heroSecondary": "Vytvoriť účet zadarmo",
         "heroBadges": [
           "Neobmedzený počet faktúr zadarmo",
           "Zrušiť kedykoľvek",
           "Údaje si kedykoľvek stiahnete"
         ],
         "howKicker": "Ako to funguje",
-        "howTitle": "Faktúra za 30 sekúnd",
+        "howTitle": "Ako vystaviť faktúru online",
         "howText": "Od hlavnej obrazovky až po platbu. Pozrite sa, ako to celé funguje.",
         "learnMore": "Zistiť viac",
         "highlights": [
           {
-            "title": "Z hodín na minúty",
-            "text": "Vytvorte a odošlite faktúru za 30 sekúnd. Čo vám kedysi zabralo celý večer s tabuľkovým procesorom, teraz stihnete medzi dvoma schôdzkami."
+            "title": "Od údajov k hotovej faktúre",
+            "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
           },
           {
             "title": "Platby sa zosúlaďujú automaticky",
@@ -18164,7 +18332,7 @@
         "featuresTitle": "Menej klikania, viac času na vašu prácu",
         "featuresText": "Všetko, čo freelancer potrebuje na profesionálne fakturovanie. Nič, čo nepotrebuje.",
         "rowSpeedTag": "Rýchlosť",
-        "rowSpeedTitle": "Vytvorte faktúru za 30 sekúnd",
+        "rowSpeedTitle": "Od údajov k hotovej faktúre",
         "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
         "rowBankTag": "Banka",
         "rowBankTitle": "Platby sa automaticky zosúlaďujú",
@@ -18195,7 +18363,7 @@
           },
           {
             "title": "Bezpečnosť",
-            "text": "Šifrovanie pri prenose aj v úložisku, GDPR a prihlasovacie kódy zasielané e-mailom."
+            "text": "Prihláste sa cez Google alebo e-mailom a heslom. Prenos aj uloženie údajov sú šifrované."
           }
         ],
         "faqKicker": "Často kladené otázky",
@@ -18207,7 +18375,7 @@
           },
           {
             "q": "Fakturo je novinka – prečo by som jej mal dôverovať?",
-            "a": "Vytvárame ju od základov podľa súčasných štandardov, bez starého kódu, ktorý so sebou ťahá roky kompromisov. Nemusíte nám veriť na slovo: začnite s bezplatným tarifom a svoje údaje si kedykoľvek môžete exportovať vo formáte PDF alebo CSV. Ak vám to nevyhovuje, nič vám nebráni v tom, aby ste odišli."
+            "a": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu. support@fakturo.online"
           },
           {
             "q": "Je to v súlade s daňovými predpismi mojej krajiny?",
@@ -18235,7 +18403,7 @@
           },
           {
             "q": "Sú moje údaje v bezpečí?",
-            "a": "Šifrovanie pri prenose aj v úložisku, súlad s nariadením GDPR a prihlasovacie kódy zasielané e-mailom. Údaje sa ukladajú v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov."
+            "a": "Prihláste sa cez Google alebo e-mailom a heslom. Prenos aj uloženie údajov sú šifrované. Databáza beží v Supabase v Londýne (Spojené kráľovstvo), mimo EÚ. Ide o umiestnenie databázy, nie všetkých dodávateľov služby. Prenos je šifrovaný a údaje účtov oddelené."
           },
           {
             "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
@@ -18268,20 +18436,22 @@
         ],
         "accountantTitle": "Máte účtovníka?",
         "accountantText": "Pošlite účtovníkovi odkaz a podklady si stiahne sám — UBL, Xero, QuickBooks, CSV aj PDF. Bez prepisovania.",
-        "trustA": "Žiadne záväzky. Vyskúšajte si ju zadarmo a presvedčte sa sami, či vám vyhovuje – nemusíte veriť len slovám iných.",
-        "trustB": "A ak nie: vaše údaje sú vaše. Kedykoľvek ich môžete jedným kliknutím exportovať do formátov PDF a CSV. Nič vás neobmedzuje.",
-        "trustEu": "Údaje v Európe",
+        "trustA": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+        "trustB": "Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu.",
+        "trustEu": "Databáza v Londýne (UK)",
         "trustEncrypted": "Šifrované počas prenosu aj v úložisku",
-        "trustGdpr": "GDPR",
+        "trustGdpr": "PDF / CSV",
         "trustImport": "Prechádzate z inej aplikácie? Nahrajte export v formáte CSV a vaši klienti a faktúry <strong>sa prenesú automaticky</strong>. Ak niečo nefunguje, prenesieme to za vás bezplatne.",
         "pricingKicker": "Ceny",
         "pricingTitle": "Ceny bez háčikov",
         "pricingText": "Začnite zadarmo, platíte až vtedy, keď sa aplikácia skutočne oplatí.",
-        "ctaTitle": "Odošlite svoju prvú faktúru za 30 sekúnd",
+        "ctaTitle": "Pripravte si ďalšiu faktúru online",
         "ctaText": "Neobmedzený počet faktúr zadarmo. Bez záväzkov. Bez prekvapení.",
-        "ctaButton": "Vytvorte faktúru zadarmo",
-        "ldDescription": "Online fakturácia pre freelancerov a malé podniky v Európe a USA. Vystavenie faktúry za 30 sekúnd, platby prostredníctvom QR kódov, priraďovanie platieb z výpisov z bankových účtov, automatické upomienky, výdavky a opakované faktúry.",
-        "ldSubCategory": "Fakturácia"
+        "ctaButton": "Vytvoriť účet zadarmo",
+        "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
+        "ldSubCategory": "Fakturácia",
+        "trustDetails": "Prevádzkovateľ a údaje",
+        "trustContact": "Kontakt a podpora"
       },
       "reminders": {
         "tones": {
@@ -18385,7 +18555,7 @@
         "groups": [
           {
             "title": "Vytváranie faktúr",
-            "desc": "Faktúra za 30 sekúnd – bez zbytočného klikania.",
+            "desc": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova.",
             "items": [
               "Automatické dopĺňanie klientov a položiek z vášho adresára",
               "Šablóny pre faktúry, ktoré posielate opakovane",
@@ -18563,7 +18733,7 @@
         "principles": [
           {
             "title": "Rýchlosť nadovšetko",
-            "text": "Každá sekunda strávená v aplikácii je sekundou, ktorú nemôžete venovať svojej skutočnej práci. Preto sa snažíme, aby vystavenie faktúry trvalo len 30 sekúnd."
+            "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
           },
           {
             "title": "Menej je viac",
@@ -18590,7 +18760,7 @@
           },
           {
             "title": "Kde sú údaje",
-            "text": "Databáza beží u Supabase v Londýne (Spojené kráľovstvo), pre ktoré platí rozhodnutie EÚ o primeranej ochrane údajov. Prenos je šifrovaný a údaje každého používateľa sú oddelené."
+            "text": "Databáza beží v Supabase v Londýne (Spojené kráľovstvo), mimo EÚ. Ide o umiestnenie databázy, nie všetkých dodávateľov služby. Prenos je šifrovaný a údaje účtov oddelené."
           },
           {
             "title": "Svoje údaje si odnesiete",
@@ -18683,7 +18853,7 @@
         "unknownImport": "Neznámy typ importu",
         "importFailed": "Import sa nepodarilo uložiť",
         "templatesPro": "Šablóny položiek sú súčasťou plánu „Pro“.",
-        "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+        "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
         "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
         "logoTooLarge": "Veľkosť loga nesmie presiahnuť 2 MB",
         "logoUploadFailed": "Logo sa nepodarilo nahrať",
@@ -18748,7 +18918,8 @@
         "alreadyCancelled": "Doklad je už stornovaný.",
         "stornoReason": "Storno faktúry {number}",
         "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
-        "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú."
+        "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú.",
+        "viesInvalidInput": "Neplatný formát IČ DPH pre VIES."
       },
       "invoiceDoc": {
         "titles": {
@@ -18960,7 +19131,14 @@
           "open": "Otvoriť"
         },
         "correctionReason": "Dôvod opravy",
-        "correctionReasonPlaceholder": "Napr. zľava po reklamácii, chybná cena, vrátený tovar"
+        "correctionReasonPlaceholder": "Napr. zľava po reklamácii, chybná cena, vrátený tovar",
+        "viesLookup": "Overiť IČ DPH vo VIES",
+        "viesLoading": "Overujem…",
+        "viesValid": "IČ DPH je vo VIES platné.",
+        "viesValidNamed": "IČ DPH je vo VIES platné ({name}).",
+        "viesInvalid": "IČ DPH vo VIES nie je platné.",
+        "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
+        "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak."
       },
       "recurringForm": {
         "title": "Nová opakovaná faktúra",
@@ -19427,7 +19605,7 @@
         "changeLogo": "Zmeniť logo",
         "uploadLogo": "Nahrať logo",
         "removeLogo": "Odstrániť logo",
-        "logoPro": "Logo na faktúre je súčasťou balíka „Pro“.",
+        "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
         "upgrade": "Aktualizácia",
         "countryHint": "V tomto profile sa nastavuje sadzba DPH, platba prostredníctvom QR kódu a zákonné poznámky na faktúrach.",
         "color": "Farba faktúry",
@@ -19537,7 +19715,9 @@
         "matches": " {count, plural, one { · našiel sa zhodný záznam pre # faktúru} few { · našiel zhodu pre # faktúry} other { · našlo sa # zhodných faktúr}}",
         "noMatches": " · žiadna zhoda s otvorenými faktúrami",
         "markPaid": "{count, plural, one {Označiť faktúru č. # ako zaplatenú} few {Označiť # faktúry ako zaplatené} other {Označiť # faktúr ako zaplatené}}",
-        "uploadOther": "Nahrať iný výpis"
+        "uploadOther": "Nahrať iný výpis",
+        "noneUpdated": "Žiadna faktúra sa nezmenila. Obnov stav faktúr a skús párovanie znova.",
+        "notUpdated": "{count} faktúr sa nepodarilo aktualizovať. Pred ďalším pokusom obnov ich stav."
       },
       "countrySettings": {
         "country": "Krajina pôsobenia",

@@ -1138,7 +1138,7 @@
     "unknownImport": "Tipo de importação desconhecido",
     "importFailed": "Não foi possível guardar a importação",
     "templatesPro": "Os modelos de itens fazem parte do plano Pro.",
-    "logoPro": "Um logótipo de fatura faz parte do plano Pro.",
+    "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
     "logoFormats": "Formatos suportados: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Um logótipo pode ter, no máximo, 2 MB",
     "logoUploadFailed": "Não foi possível carregar o logótipo",
@@ -1203,7 +1203,8 @@
     "alreadyCancelled": "O documento já está anulado.",
     "stornoReason": "Anulação da fatura {number}",
     "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
-    "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga."
+    "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
+    "viesInvalidInput": "Formato de NIF IVA inválido para o VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1415,7 +1416,14 @@
       "open": "Abrir"
     },
     "correctionReason": "Motivo da correção",
-    "correctionReasonPlaceholder": "Ex.: desconto após reclamação, preço errado, mercadoria devolvida"
+    "correctionReasonPlaceholder": "Ex.: desconto após reclamação, preço errado, mercadoria devolvida",
+    "viesLookup": "Validar NIF IVA no VIES",
+    "viesLoading": "A verificar…",
+    "viesValid": "O NIF IVA é válido no VIES.",
+    "viesValidNamed": "O NIF IVA é válido no VIES ({name}).",
+    "viesInvalid": "O NIF IVA não é válido no VIES.",
+    "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
+    "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma."
   },
   "recurringForm": {
     "title": "Nova fatura recorrente",
@@ -1882,7 +1890,7 @@
     "changeLogo": "Alterar logótipo",
     "uploadLogo": "Carregar logótipo",
     "removeLogo": "Retira o logótipo",
-    "logoPro": "Um logótipo de fatura faz parte do plano Pro.",
+    "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
     "upgrade": "Atualizar",
     "countryHint": "É a partir deste perfil que se definem o IVA, o pagamento por QR e as notas legais nas faturas.",
     "color": "Cor da fatura",

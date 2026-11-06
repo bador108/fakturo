@@ -1161,7 +1161,7 @@
     "unknownImport": "Neznámý typ importu",
     "importFailed": "Import se nepodařilo uložit",
     "templatesPro": "Šablony položek jsou součástí Pro plánu.",
-    "logoPro": "Logo na faktuře je součástí Pro plánu.",
+    "logoPro": "Logo na faktuře je součástí plánů Start a Pro.",
     "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
     "logoTooLarge": "Logo může mít max. 2 MB",
     "logoUploadFailed": "Nahrání loga se nezdařilo",
@@ -1226,7 +1226,8 @@
     "alreadyCancelled": "Doklad už je stornovaný.",
     "stornoReason": "Storno faktury {number}",
     "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
-    "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou."
+    "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
+    "viesInvalidInput": "Neplatný formát DIČ pro VIES."
   },
   "invoiceDoc": {
     "titles": {
@@ -1438,7 +1439,14 @@
       "open": "Otevřít"
     },
     "correctionReason": "Důvod opravy",
-    "correctionReasonPlaceholder": "Např. sleva po reklamaci, chybná cena, vrácené zboží"
+    "correctionReasonPlaceholder": "Např. sleva po reklamaci, chybná cena, vrácené zboží",
+    "viesLookup": "Ověřit DIČ ve VIES",
+    "viesLoading": "Ověřuji…",
+    "viesValid": "DIČ je ve VIES platné.",
+    "viesValidNamed": "DIČ je ve VIES platné ({name}).",
+    "viesInvalid": "DIČ ve VIES není platné.",
+    "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
+    "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak."
   },
   "recurringForm": {
     "title": "Nová opakující se faktura",
@@ -1905,7 +1913,7 @@
     "changeLogo": "Změnit logo",
     "uploadLogo": "Nahrát logo",
     "removeLogo": "Odebrat logo",
-    "logoPro": "Logo na faktuře je součástí Pro plánu.",
+    "logoPro": "Logo na faktuře je součástí plánů Start a Pro.",
     "upgrade": "Upgradovat",
     "countryHint": "Podle země se na fakturách z tohoto profilu řídí DPH, QR platba a zákonné poznámky.",
     "color": "Barva faktury",

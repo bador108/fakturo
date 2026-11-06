@@ -400,7 +400,7 @@
         "Jak přidám logo na fakturu?",
         "Ve kterém tarifu změním barvu faktury?"
       ],
-      "answer": "Vlastní barva faktury je od Startu, logo a více dodavatelských profilů jsou v Pro. Vzhled a údaje upravíš u dodavatele v Nastavení. Faktík ti ukáže cestu, ale obrázek loga ani profil v chatu neupravuje.",
+      "answer": "Vlastní barva faktury a logo jsou od Startu, více dodavatelských profilů je v Pro. Vzhled a údaje upravíš u dodavatele v Nastavení. Faktík ti ukáže cestu, ale obrázek loga ani profil v chatu neupravuje.",
       "route": "/settings#dodavatel"
     },
     {
@@ -492,7 +492,7 @@
         "Co je ve Startu a co v Pro?",
         "Kolik stojí Start a Pro?"
       ],
-      "answer": "Free má neomezené faktury až pro 5 klientů a párování bankovního výpisu. Start za {startMonthly} Kč měsíčně přidává mimo jiné neomezené klienty, výdaje, nabídky, finance, odhad daní a účetní exporty. Pro za {proMonthly} Kč měsíčně zahrnuje Start a přidává pravidelné faktury, automatické upomínky, šablony, logo a více profilů. Při roční platbě předem vychází Start na {startAnnual} a Pro na {proAnnual} Kč za měsíc. Změnu tarifu dokončíš v předplatném, nikoli příkazem v chatu.",
+      "answer": "Free má neomezené faktury až pro 5 klientů a párování bankovního výpisu. Start za {startMonthly} Kč měsíčně přidává mimo jiné neomezené klienty, výdaje, nabídky, finance, odhad daní, účetní exporty a logo. Pro za {proMonthly} Kč měsíčně zahrnuje Start a přidává pravidelné faktury, automatické upomínky, šablony a více profilů. Při roční platbě předem vychází Start na {startAnnual} a Pro na {proAnnual} Kč za měsíc. Změnu tarifu dokončíš v předplatném, nikoli příkazem v chatu.",
       "route": "/cenik"
     },
     {
@@ -660,7 +660,7 @@
         "Where do I change my supplier details?",
         "Can I have multiple supplier profiles?"
       ],
-      "answer": "Manage supplier details and the default profile in Settings. Multiple profiles and a logo require Pro; an invoice colour requires Start or Pro. For a chat draft I use the verified default or only supplier profile. Edit profiles and bank details in the form; I do not change them in chat.",
+      "answer": "Manage supplier details and the default profile in Settings. A logo and invoice colour require Start or Pro; multiple profiles require Pro. For a chat draft I use the verified default or only supplier profile. Edit profiles and bank details in the form; I do not change them in chat.",
       "route": "/settings#dodavatel"
     },
     {
@@ -690,7 +690,7 @@
         "Which plan includes expenses and taxes?",
         "How much do Start and Pro cost?"
       ],
-      "answer": "Free has unlimited invoices for up to 5 clients and bank statement matching. Start is CZK {startMonthly} monthly and includes expenses, quotes, financial and tax estimates, and accounting exports. Pro is CZK {proMonthly} monthly and adds recurring invoices, reminders, templates, a logo and more profiles. Annual payment upfront equals CZK {startAnnual}/{proAnnual} per month.",
+      "answer": "Free has unlimited invoices for up to 5 clients and bank statement matching. Start is CZK {startMonthly} monthly and includes expenses, quotes, financial and tax estimates, accounting exports, and a logo. Pro is CZK {proMonthly} monthly and adds recurring invoices, reminders, templates and more profiles. Annual payment upfront equals CZK {startAnnual}/{proAnnual} per month.",
       "route": "/cenik"
     },
     {
@@ -858,7 +858,7 @@
         "Wo ändere ich meine Firmendaten?",
         "Kann ich mehrere Ausstellerprofile haben?"
       ],
-      "answer": "Firmendaten und Standardprofil verwaltest du in den Einstellungen. Mehrere Profile und ein Logo gibt es mit Pro, eine eigene Rechnungsfarbe ab Start. Für Chatentwürfe nutze ich das geprüfte Standardprofil oder dein einziges Profil. Profil- und Bankdaten änderst du im Formular, nicht im Chat.",
+      "answer": "Firmendaten und Standardprofil verwaltest du in den Einstellungen. Logo und eigene Rechnungsfarbe gibt es ab Start, mehrere Profile mit Pro. Für Chatentwürfe nutze ich das geprüfte Standardprofil oder dein einziges Profil. Profil- und Bankdaten änderst du im Formular, nicht im Chat.",
       "route": "/settings#dodavatel"
     },
     {
@@ -888,7 +888,7 @@
         "Welcher Tarif enthält Ausgaben und Steuern?",
         "Was kosten Start und Pro?"
       ],
-      "answer": "Free bietet unbegrenzte Rechnungen für bis zu 5 Kunden und die Zuordnung von Bankauszügen. Start kostet {startMonthly} CZK monatlich und umfasst Ausgaben, Angebote, Finanz- und Steuerschätzungen sowie Buchhaltungsexporte. Pro kostet {proMonthly} CZK und ergänzt Serien, Erinnerungen, Vorlagen, Logo und weitere Profile. Jährliche Vorauszahlung entspricht {startAnnual}/{proAnnual} CZK pro Monat.",
+      "answer": "Free bietet unbegrenzte Rechnungen für bis zu 5 Kunden und die Zuordnung von Bankauszügen. Start kostet {startMonthly} CZK monatlich und umfasst Ausgaben, Angebote, Finanz- und Steuerschätzungen, Buchhaltungsexporte und Logo. Pro kostet {proMonthly} CZK und ergänzt Serien, Erinnerungen, Vorlagen und weitere Profile. Jährliche Vorauszahlung entspricht {startAnnual}/{proAnnual} CZK pro Monat.",
       "route": "/cenik"
     },
     {
@@ -1056,7 +1056,7 @@
         "Où modifier les coordonnées de mon entreprise ?",
         "Puis-je avoir plusieurs profils d’émetteur ?"
       ],
-      "answer": "Gère tes coordonnées et ton profil par défaut dans Paramètres. Plusieurs profils et le logo nécessitent Pro ; la couleur de facture est disponible dès Start. Pour un brouillon dans le chat, j’utilise le profil par défaut vérifié ou ton seul profil. Modifie profil et coordonnées bancaires dans le formulaire.",
+      "answer": "Gère tes coordonnées et ton profil par défaut dans Paramètres. Le logo et la couleur de facture sont disponibles dès Start ; plusieurs profils nécessitent Pro. Pour un brouillon dans le chat, j’utilise le profil par défaut vérifié ou ton seul profil. Modifie profil et coordonnées bancaires dans le formulaire.",
       "route": "/settings#dodavatel"
     },
     {
@@ -1086,7 +1086,7 @@
         "Quel forfait comprend dépenses et impôts ?",
         "Combien coûtent Start et Pro ?"
       ],
-      "answer": "Free propose des factures illimitées pour 5 clients maximum et le rapprochement bancaire. Start coûte {startMonthly} CZK par mois : dépenses, devis, estimations financières et fiscales, exports comptables. Pro coûte {proMonthly} CZK : fonctions Start plus récurrences, rappels, modèles, logo et profils supplémentaires. Le paiement annuel anticipé revient à {startAnnual}/{proAnnual} CZK par mois.",
+      "answer": "Free propose des factures illimitées pour 5 clients maximum et le rapprochement bancaire. Start coûte {startMonthly} CZK par mois : dépenses, devis, estimations financières et fiscales, exports comptables et logo. Pro coûte {proMonthly} CZK : fonctions Start plus récurrences, rappels, modèles et profils supplémentaires. Le paiement annuel anticipé revient à {startAnnual}/{proAnnual} CZK par mois.",
       "route": "/cenik"
     },
     {
@@ -1254,7 +1254,7 @@
         "¿Dónde cambio los datos de mi empresa?",
         "¿Puedo tener varios perfiles de emisor?"
       ],
-      "answer": "Gestiona tus datos y el perfil predeterminado en Ajustes. Varios perfiles y el logotipo requieren Pro; el color de factura está desde Start. Para un borrador en el chat uso el perfil verificado predeterminado o único. Cambia perfiles y datos bancarios en el formulario, no en el chat.",
+      "answer": "Gestiona tus datos y el perfil predeterminado en Ajustes. El logotipo y el color de factura están desde Start; varios perfiles requieren Pro. Para un borrador en el chat uso el perfil verificado predeterminado o único. Cambia perfiles y datos bancarios en el formulario, no en el chat.",
       "route": "/settings#dodavatel"
     },
     {
@@ -1284,7 +1284,7 @@
         "¿Qué plan incluye gastos e impuestos?",
         "¿Cuánto cuestan Start y Pro?"
       ],
-      "answer": "Free incluye facturas ilimitadas para hasta 5 clientes y conciliación bancaria. Start cuesta {startMonthly} CZK al mes: gastos, presupuestos, estimaciones financieras y fiscales, exportaciones contables. Pro cuesta {proMonthly} CZK: todo Start más recurrencias, recordatorios, plantillas, logotipo y perfiles adicionales. El pago anual anticipado equivale a {startAnnual}/{proAnnual} CZK al mes.",
+      "answer": "Free incluye facturas ilimitadas para hasta 5 clientes y conciliación bancaria. Start cuesta {startMonthly} CZK al mes: gastos, presupuestos, estimaciones financieras y fiscales, exportaciones contables y logotipo. Pro cuesta {proMonthly} CZK: todo Start más recurrencias, recordatorios, plantillas y perfiles adicionales. El pago anual anticipado equivale a {startAnnual}/{proAnnual} CZK al mes.",
       "route": "/cenik"
     },
     {
@@ -1452,7 +1452,7 @@
         "Dove modifico i dati della mia azienda?",
         "Posso avere più profili emittente?"
       ],
-      "answer": "Gestisci i dati e il profilo predefinito in Impostazioni. Più profili e il logo richiedono Pro; il colore della fattura è disponibile da Start. Per le bozze in chat uso il profilo predefinito verificato o l’unico profilo. Modifica profili e coordinate bancarie nel modulo, non in chat.",
+      "answer": "Gestisci i dati e il profilo predefinito in Impostazioni. Logo e colore della fattura sono disponibili da Start; più profili richiedono Pro. Per le bozze in chat uso il profilo predefinito verificato o l’unico profilo. Modifica profili e coordinate bancarie nel modulo, non in chat.",
       "route": "/settings#dodavatel"
     },
     {
@@ -1482,7 +1482,7 @@
         "Quale piano include spese e imposte?",
         "Quanto costano Start e Pro?"
       ],
-      "answer": "Free offre fatture illimitate per un massimo di 5 clienti e abbinamento degli estratti bancari. Start costa {startMonthly} CZK al mese: spese, preventivi, stime finanziarie e fiscali, esportazioni contabili. Pro costa {proMonthly} CZK: tutto Start più ricorrenze, solleciti, modelli, logo e profili aggiuntivi. Il pagamento annuale anticipato equivale a {startAnnual}/{proAnnual} CZK al mese.",
+      "answer": "Free offre fatture illimitate per un massimo di 5 clienti e abbinamento degli estratti bancari. Start costa {startMonthly} CZK al mese: spese, preventivi, stime finanziarie e fiscali, esportazioni contabili e logo. Pro costa {proMonthly} CZK: tutto Start più ricorrenze, solleciti, modelli e profili aggiuntivi. Il pagamento annuale anticipato equivale a {startAnnual}/{proAnnual} CZK al mese.",
       "route": "/cenik"
     },
     {
@@ -1650,7 +1650,7 @@
         "Gdzie zmienić dane mojej firmy?",
         "Czy mogę mieć kilka profili wystawcy?"
       ],
-      "answer": "Dane firmy i profil domyślny zmienisz w Ustawieniach. Kilka profili i logo wymagają Pro; własny kolor faktury jest od Start. Do projektu w czacie używam zweryfikowanego profilu domyślnego lub jedynego. Profile i dane bankowe edytujesz w formularzu, nie w czacie.",
+      "answer": "Dane firmy i profil domyślny zmienisz w Ustawieniach. Logo i własny kolor faktury są od Start; kilka profili wymaga Pro. Do projektu w czacie używam zweryfikowanego profilu domyślnego lub jedynego. Profile i dane bankowe edytujesz w formularzu, nie w czacie.",
       "route": "/settings#dodavatel"
     },
     {
@@ -1680,7 +1680,7 @@
         "Który plan zawiera wydatki i podatki?",
         "Ile kosztują Start i Pro?"
       ],
-      "answer": "Free obejmuje nieograniczone faktury dla maksymalnie 5 klientów i dopasowanie wyciągu bankowego. Start kosztuje {startMonthly} CZK miesięcznie: wydatki, oferty, szacunki finansowe i podatkowe, eksporty księgowe. Pro kosztuje {proMonthly} CZK: wszystko ze Start oraz cykle, przypomnienia, szablony, logo i dodatkowe profile. Roczna płatność z góry to równowartość {startAnnual}/{proAnnual} CZK miesięcznie.",
+      "answer": "Free obejmuje nieograniczone faktury dla maksymalnie 5 klientów i dopasowanie wyciągu bankowego. Start kosztuje {startMonthly} CZK miesięcznie: wydatki, oferty, szacunki finansowe i podatkowe, eksporty księgowe i logo. Pro kosztuje {proMonthly} CZK: wszystko ze Start oraz cykle, przypomnienia, szablony i dodatkowe profile. Roczna płatność z góry to równowartość {startAnnual}/{proAnnual} CZK miesięcznie.",
       "route": "/cenik"
     },
     {
@@ -1848,7 +1848,7 @@
         "Waar wijzig ik mijn bedrijfsgegevens?",
         "Kan ik meerdere afzenderprofielen hebben?"
       ],
-      "answer": "Beheer je gegevens en standaardprofiel in Instellingen. Meerdere profielen en een logo vereisen Pro; een factuurkleur is beschikbaar vanaf Start. Voor chatconcepten gebruik ik het gecontroleerde standaardprofiel of je enige profiel. Profielen en bankgegevens wijzig je in het formulier, niet in de chat.",
+      "answer": "Beheer je gegevens en standaardprofiel in Instellingen. Logo en factuurkleur zijn beschikbaar vanaf Start; meerdere profielen vereisen Pro. Voor chatconcepten gebruik ik het gecontroleerde standaardprofiel of je enige profiel. Profielen en bankgegevens wijzig je in het formulier, niet in de chat.",
       "route": "/settings#dodavatel"
     },
     {
@@ -1878,7 +1878,7 @@
         "Welk abonnement omvat uitgaven en belastingen?",
         "Wat kosten Start en Pro?"
       ],
-      "answer": "Free biedt onbeperkt facturen voor maximaal 5 klanten en het koppelen van bankafschriften. Start kost {startMonthly} CZK per maand: uitgaven, offertes, financiële en belastingschattingen en boekhoudexports. Pro kost {proMonthly} CZK: alles van Start plus herhalingen, herinneringen, sjablonen, logo en extra profielen. Jaarlijkse vooruitbetaling komt neer op {startAnnual}/{proAnnual} CZK per maand.",
+      "answer": "Free biedt onbeperkt facturen voor maximaal 5 klanten en het koppelen van bankafschriften. Start kost {startMonthly} CZK per maand: uitgaven, offertes, financiële en belastingschattingen, boekhoudexports en logo. Pro kost {proMonthly} CZK: alles van Start plus herhalingen, herinneringen, sjablonen en extra profielen. Jaarlijkse vooruitbetaling komt neer op {startAnnual}/{proAnnual} CZK per maand.",
       "route": "/cenik"
     },
     {
@@ -2244,7 +2244,7 @@
         "Kde zmením údaje svojej firmy?",
         "Môžem mať viac profilov dodávateľa?"
       ],
-      "answer": "Údaje firmy a predvolený profil spravuješ v Nastaveniach. Viac profilov a logo sú v Pro, vlastná farba faktúry od Startu. Pre koncept v chate použijem overený predvolený alebo jediný profil. Profily a bankové údaje meníš vo formulári, nie v chate.",
+      "answer": "Údaje firmy a predvolený profil spravuješ v Nastaveniach. Logo a vlastná farba faktúry sú od Startu, viac profilov je v Pro. Pre koncept v chate použijem overený predvolený alebo jediný profil. Profily a bankové údaje meníš vo formulári, nie v chate.",
       "route": "/settings#dodavatel"
     },
     {
@@ -2274,7 +2274,7 @@
         "Ktorá tarifa obsahuje výdavky a dane?",
         "Koľko stoja Start a Pro?"
       ],
-      "answer": "Free má neobmedzené faktúry pre najviac 5 klientov a párovanie bankových výpisov. Start stojí {startMonthly} CZK mesačne: výdavky, ponuky, finančné a daňové odhady a účtovné exporty. Pro stojí {proMonthly} CZK: všetko zo Startu plus opakovania, upomienky, šablóny, logo a ďalšie profily. Ročná platba vopred vychádza na {startAnnual}/{proAnnual} CZK mesačne.",
+      "answer": "Free má neobmedzené faktúry pre najviac 5 klientov a párovanie bankových výpisov. Start stojí {startMonthly} CZK mesačne: výdavky, ponuky, finančné a daňové odhady, účtovné exporty a logo. Pro stojí {proMonthly} CZK: všetko zo Startu plus opakovania, upomienky, šablóny a ďalšie profily. Ročná platba vopred vychádza na {startAnnual}/{proAnnual} CZK mesačne.",
       "route": "/cenik"
     },
     {

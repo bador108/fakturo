@@ -2,7 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase'
 import { getEffectivePlan } from '@/lib/stripe'
-import { isPro } from '@/lib/plan'
+import { isPro, isPaid } from '@/lib/plan'
 import { apiT } from '@/lib/apiLocale'
 import { parseSenderProfileInput } from '@/lib/accountInput'
 
@@ -34,8 +34,13 @@ export async function POST(req: Request) {
     db.from('users').select('plan, email').eq('id', userId).single(),
     db.from('sender_profiles').select('*', { count: 'exact', head: true }).eq('user_id', userId),
   ])
-  if (!isPro(getEffectivePlan(user?.plan ?? 'free', user?.email)) && (count ?? 0) >= 1) {
+  const effectivePlan = getEffectivePlan(user?.plan ?? 'free', user?.email)
+  if (!isPro(effectivePlan) && (count ?? 0) >= 1) {
     return NextResponse.json({ error: t('profilesPro'), code: 'PRO_REQUIRED' }, { status: 403 })
+  }
+  // Logo is Start+Pro; Free must not persist a (forged) logo URL on create.
+  if (parsed.data.logo_url && !isPaid(effectivePlan)) {
+    return NextResponse.json({ error: t('logoPro'), code: 'START_REQUIRED' }, { status: 403 })
   }
 
   const { data, error } = await db
