@@ -40,6 +40,7 @@ const isPublicApi = createRouteMatcher([
   '/api/clerk(.*)',
   '/api/stripe/webhook(.*)',
   '/api/ares(.*)',
+  '/api/vies(.*)',
   '/api/assistant/chat',
   '/api/assistant/session',
   '/api/pdf/generate(.*)',
