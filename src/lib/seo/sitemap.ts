@@ -11,23 +11,21 @@ const abs = (path: string) => `${BASE_URL}${path === '/' ? '' : path}`
 
 type Route = { path: string; locales: readonly Locale[]; lastModified?: Partial<Record<Locale, string>> }
 
-// Skutečná změna obsahu, odkazů nebo strukturovaných dat v nasazení z 19. 10.
-// Při další úpravě aktualizuj jen dotčenou stránku a jazyk, nikdy datum buildu.
-const SEO_RELEASE_MODIFIED = { cs: '2026-10-19', en: '2026-10-19' } as const
-// Poslední změna stránek podle git historie (21. 10.).
+// Data posledních obsahových změn podle git historie, nezávisle na datu buildu.
 const LEGAL_MODIFIED = { cs: '2026-10-21', en: '2026-10-21' } as const
-const LANDINGS_MODIFIED = { cs: '2026-11-04', en: '2026-11-04' } as const
+const PRODUCT_SCHEMA_MODIFIED = { cs: '2026-11-05', en: '2026-11-05' } as const
+const PRICING_CONTENT_MODIFIED = { cs: '2026-11-06', en: '2026-11-06' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
-  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: LANDINGS_MODIFIED })),
-  { path: '/', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
-  { path: '/funkce', locales: LOCALES, lastModified: LANDINGS_MODIFIED },
-  { path: '/cenik', locales: LOCALES, lastModified: SEO_RELEASE_MODIFIED },
-  { path: '/generator', locales: LOCALES, lastModified: { ...SEO_RELEASE_MODIFIED, cs: '2026-11-04' } },
-  { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: { cs: '2026-11-03', en: '2026-11-03' } },
-  { path: '/o-nas', locales: LOCALES, lastModified: LEGAL_MODIFIED },
-  { path: '/kontakt', locales: LOCALES, lastModified: LEGAL_MODIFIED },
+  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED })),
+  { path: '/', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
+  { path: '/funkce', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
+  { path: '/cenik', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
+  { path: '/generator', locales: LOCALES, lastModified: { cs: '2026-11-04', en: '2026-11-05' } },
+  { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
+  { path: '/o-nas', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
+  { path: '/kontakt', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/gdpr', locales: ['cs', 'en'], lastModified: LEGAL_MODIFIED },
   { path: '/obchodni-podminky', locales: ['cs', 'en'], lastModified: LEGAL_MODIFIED },
 ]
