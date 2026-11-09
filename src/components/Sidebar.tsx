@@ -9,7 +9,6 @@ import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { LayoutDashboard, FileText, Plus, Settings, Users, RefreshCw, Receipt, Menu, X, LogOut, Mail, Calculator, Import } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { InstallAppButton } from '@/components/pwa/InstallAppButton'
-import { WindowsApp } from '@/components/desktop/WindowsApp'
 
 // Stejné tokeny jako plovoucí pilulka na marketingu (SiteNav) — sidebar je
 // druhé "chrome" místo appky, má vypadat jako ze stejné rodiny, ne jako
@@ -110,7 +109,6 @@ function SidebarFooter({ planLabel }: { planLabel?: string }) {
         <CountrySwitcher className="-mr-1" placement="top-start" />
       </div>
       <InstallAppButton color={C.muted} hover={C.pill} />
-      <WindowsApp variant="menu" color={C.muted} hover={C.pill} />
       <button
         onClick={() => signOut({ redirectUrl: getPathname({ href: '/sign-in', locale }) })}
         className="flex items-center gap-3 w-full px-3 rounded-xl text-sm font-medium transition-colors duration-150"

@@ -92,10 +92,11 @@ aktualizaci odkazu v distribučním `index.html` a serverové proměnné hlavní
 FAKTURO_WINDOWS_DOWNLOAD_URL=https://fakturo-windows.vercel.app/FAKTURO-Desktop-Setup-1.1.0.exe
 ```
 
-V dashboardu a sidebaru na Windows je nabídka stažení; uvnitř aplikace se skryje.
-`/api/desktop/release` a `/api/desktop/download` ověřují účet, mají `no-store`
-a stahování přesměrují na statické úložiště. Instalační soubor neobsahuje osobní
-data a lze jej sdílet. Každý přístup k datům stále vyžaduje Clerk přihlášení.
+Web fakturo.online stažení od listopadu 2026 nenabízí: nabídka v dashboardu a
+sidebaru je odstraněná, `/api/desktop/release` je smazaný a `/api/desktop/download`
+vrací `410 Gone`. Už nainstalované aplikace se dál přihlašují přes `/desktop/*`,
+`/api/desktop/status` a `/api/desktop/connect`. Samostatný projekt fakturo-windows
+(statické úložiště instalátoru) se touto změnou nemění.
 Velký instalátor se nepřenáší přes serverless funkci a není v jejím bundle.
 
 Webové změny se zobrazí bez nového instalátoru. Upgrade samotného Electronu

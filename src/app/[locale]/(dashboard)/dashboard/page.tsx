@@ -8,14 +8,14 @@ import { convert, getCnbRates } from '@/lib/fx'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid, distinctClients, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { formatCurrency, formatDate } from '@/lib/utils'
-import { Plus, AlertCircle, FileText } from 'lucide-react'
+import { Plus, FileText } from 'lucide-react'
 import type { Invoice, Expense } from '@/types'
 import { FinanceDashboardGrid } from '@/components/FinanceDashboardGrid'
 import { ProUpsell } from '@/components/ProUpsell'
 import { StatusBadge } from '@/components/ui/badge'
 import { FirstInvoiceGuide } from '@/components/onboarding/FirstInvoiceGuide'
 import { supplierOnboardingProgress } from '@/lib/onboarding'
-import { WindowsApp } from '@/components/desktop/WindowsApp'
+import { OverdueAlert } from '@/components/dashboard/OverdueAlert'
 
 interface MonthRow {
   month: string
@@ -94,7 +94,8 @@ export default async function DashboardPage() {
   // Součty v domácí měně uživatele — faktury v jiných měnách se přepočtou kurzem ČNB
   const rates = await getCnbRates()
   const toHome = (amount: number, currency: string) => convert(amount, currency || 'CZK', home.currency, rates)
-  const overdueCount = invoices.filter(i => i.status === 'sent' && i.due_date < today).length
+  const overdueIds = invoices.filter(i => i.status === 'sent' && i.due_date < today).map(i => String(i.id)).sort()
+  const overdueCount = overdueIds.length
 
   const header = (
     <div>
@@ -104,13 +105,13 @@ export default async function DashboardPage() {
   )
 
   const overdueAlert = overdueCount > 0 && (
-    <Link href="/invoices?filter=overdue" className="flex items-center gap-3 bg-red-50 border border-red-100 rounded-xl px-4 py-3 hover:bg-red-100/60 transition">
-      <AlertCircle className="h-4 w-4 text-red-500 shrink-0" />
-      <span className="text-sm text-red-700 font-medium">
-        {t('overdueAlert', { count: overdueCount })}
-      </span>
-      <span className="ml-auto text-xs text-red-500">{t('show')}</span>
-    </Link>
+    <OverdueAlert
+      scope={createHash('sha256').update(userId).digest('hex')}
+      overdueIds={overdueIds}
+      label={t('overdueAlert', { count: overdueCount })}
+      showLabel={t('show')}
+      dismissLabel={t('overdueDismiss')}
+    />
   )
 
   // Free: jen holé počty a poslední faktury z invoices — bez výdajů/marže/grafů, to je Start+Pro.
@@ -127,7 +128,6 @@ export default async function DashboardPage() {
       <div className="space-y-8 max-w-page">
         {header}
         {onboarding}
-        <WindowsApp />
         {overdueAlert}
 
         {/* Jedno velké číslo (příjem), zbytek tichý. */}
@@ -300,7 +300,6 @@ export default async function DashboardPage() {
     <div className="space-y-6 max-w-page">
       {header}
       {onboarding}
-      <WindowsApp />
       {overdueAlert}
 
       <FinanceDashboardGrid

@@ -1204,7 +1204,8 @@
     "stornoReason": "Annulation de la facture {number}",
     "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
     "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
-    "viesInvalidInput": "Format de n° de TVA invalide pour VIES."
+    "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
+    "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Récapitulatif mensuel",
         "desc": "Facturation par mois"
       }
-    }
+    },
+    "overdueDismiss": "Masquer l’alerte"
   },
   "expenseCategories": {
     "software": "Logiciels",
@@ -1796,7 +1798,22 @@
     "colIssued": "Émise le",
     "colDue": "Échéance",
     "colStatus": "Statut",
-    "colAmount": "Montant"
+    "colAmount": "Montant",
+    "bulk": {
+      "selectAll": "Tout sélectionner",
+      "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+      "selectInvoice": "Sélectionner le document {number}",
+      "clear": "Annuler la sélection",
+      "delete": "Supprimer",
+      "hint": "Les brouillons et les devis peuvent être supprimés. Les factures émises s’annulent par un avoir.",
+      "confirmTitle": "{count, plural, one {Supprimer # facture ?} other {Supprimer # factures ?}}",
+      "confirmBody": "Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer",
+      "deleted": "{count, plural, one {# facture supprimée} other {# factures supprimées}}",
+      "skipped": "{count, plural, one {# document n’a pas été supprimé} other {# documents n’ont pas été supprimés}} (émis ou introuvable).",
+      "failed": "Impossible de supprimer les factures. Réessayez."
+    }
   },
   "clientDetail": {
     "back": "Retour aux clients",

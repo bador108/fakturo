@@ -1204,7 +1204,8 @@
     "stornoReason": "Storno der Rechnung {number}",
     "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
     "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
-    "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES."
+    "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
+    "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Monatsübersicht",
         "desc": "Rechnungsstellung nach Monat"
       }
-    }
+    },
+    "overdueDismiss": "Hinweis ausblenden"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Ausgestellt",
     "colDue": "Fällig",
     "colStatus": "Status",
-    "colAmount": "Betrag"
+    "colAmount": "Betrag",
+    "bulk": {
+      "selectAll": "Alle auswählen",
+      "selected": "{count} ausgewählt",
+      "selectInvoice": "Beleg {number} auswählen",
+      "clear": "Auswahl aufheben",
+      "delete": "Löschen",
+      "hint": "Entwürfe und Angebote lassen sich löschen. Ausgestellte Rechnungen werden storniert.",
+      "confirmTitle": "{count, plural, one {# Rechnung wirklich löschen?} other {# Rechnungen wirklich löschen?}}",
+      "confirmBody": "Diese Aktion kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen",
+      "confirm": "Löschen",
+      "deleted": "{count, plural, one {# Rechnung gelöscht} other {# Rechnungen gelöscht}}",
+      "skipped": "{count, plural, one {# Beleg wurde nicht gelöscht} other {# Belege wurden nicht gelöscht}} (ausgestellt oder nicht mehr vorhanden).",
+      "failed": "Die Rechnungen konnten nicht gelöscht werden. Bitte versuche es erneut."
+    }
   },
   "clientDetail": {
     "back": "Zurück zu den Kunden",

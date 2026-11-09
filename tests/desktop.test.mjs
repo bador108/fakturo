@@ -52,20 +52,11 @@ test('Ticket endpoint authenticates, rejects CSRF and encrypts only the current 
   assert.equal(calls, 1)
 })
 
-test('Downloads require authentication and unavailable releases never redirect to a missing installer', async () => {
-  let userId = null, url = null
-  const { GET } = compile('src/app/api/desktop/download/route.ts', {
-    '@clerk/nextjs/server': { auth: async () => ({ userId }) }, 'next/server': { NextResponse: nextResponse },
-    'node:fs': { createReadStream: () => { throw Error('Must not read') } },
-    'node:fs/promises': { stat: async () => { throw Error('No installer') } }, 'node:stream': require('node:stream'),
-    '@/lib/desktop-release': { windowsRelease: () => ({ url }), WINDOWS_INSTALLER: 'FAKTURO-Desktop-Setup-1.0.0.exe', WINDOWS_INSTALLER_PATH: 'missing' },
-  })
-  assert.equal((await GET()).status, 401)
-  userId = 'user_verified'
-  assert.equal((await GET()).status, 503)
-  url = 'https://releases.example.test/FAKTURO-Desktop-Setup-1.0.0.exe'
+test('Desktop download is no longer offered and never serves or redirects to an installer', async () => {
+  const { GET } = compile('src/app/api/desktop/download/route.ts', { 'next/server': { NextResponse: nextResponse } })
   const response = await GET()
-  assert.equal(response.status, 307)
-  assert.equal(response.headers.get('Location'), url)
+  assert.equal(response.status, 410)
+  assert.equal(response.headers.get('Location'), null)
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store')
+  assert.equal(fs.existsSync('src/app/api/desktop/release/route.ts'), false)
 })

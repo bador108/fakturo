@@ -1204,7 +1204,8 @@
     "stornoReason": "Anulación de la factura {number}",
     "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
     "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
-    "viesInvalidInput": "Formato de NIF-IVA no válido para VIES."
+    "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
+    "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Resumen mensual",
         "desc": "Facturación mensual"
       }
-    }
+    },
+    "overdueDismiss": "Ocultar aviso"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Publicado",
     "colDue": "Fecha de entrega",
     "colStatus": "Estado",
-    "colAmount": "Importe"
+    "colAmount": "Importe",
+    "bulk": {
+      "selectAll": "Seleccionar todo",
+      "selected": "{count, plural, one {# seleccionada} other {# seleccionadas}}",
+      "selectInvoice": "Seleccionar documento {number}",
+      "clear": "Quitar selección",
+      "delete": "Eliminar",
+      "hint": "Se pueden eliminar borradores y presupuestos. Las facturas emitidas se anulan.",
+      "confirmTitle": "{count, plural, one {¿Eliminar # factura?} other {¿Eliminar # facturas?}}",
+      "confirmBody": "Esta acción no se puede deshacer.",
+      "cancel": "Cancelar",
+      "confirm": "Eliminar",
+      "deleted": "{count, plural, one {# factura eliminada} other {# facturas eliminadas}}",
+      "skipped": "{count, plural, one {# documento no se eliminó} other {# documentos no se eliminaron}} (emitido o ya no existe).",
+      "failed": "No se pudieron eliminar las facturas. Inténtalo de nuevo."
+    }
   },
   "clientDetail": {
     "back": "Volver a clientes",

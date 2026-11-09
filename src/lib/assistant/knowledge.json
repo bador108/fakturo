@@ -1036,7 +1036,8 @@
         "stornoReason": "Storno faktury {number}",
         "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
         "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
-        "viesInvalidInput": "Neplatný formát DIČ pro VIES."
+        "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
+        "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů."
       },
       "invoiceDoc": {
         "titles": {
@@ -1597,7 +1598,8 @@
             "title": "Měsíční přehled",
             "desc": "Tabulka fakturace po měsících"
           }
-        }
+        },
+        "overdueDismiss": "Skrýt upozornění"
       },
       "expenseCategories": {
         "software": "Software",
@@ -1628,7 +1630,22 @@
         "colIssued": "Vystaveno",
         "colDue": "Splatnost",
         "colStatus": "Stav",
-        "colAmount": "Částka"
+        "colAmount": "Částka",
+        "bulk": {
+          "selectAll": "Vybrat vše",
+          "selected": "{count, plural, one {# vybraná} few {# vybrané} other {# vybraných}}",
+          "selectInvoice": "Vybrat doklad {number}",
+          "clear": "Zrušit výběr",
+          "delete": "Smazat",
+          "hint": "Smazat jde koncepty a nabídky. Vystavené faktury se ruší stornem.",
+          "confirmTitle": "{count, plural, one {Opravdu smazat # fakturu?} few {Opravdu smazat # faktury?} other {Opravdu smazat # faktur?}}",
+          "confirmBody": "Tuto akci nelze vrátit.",
+          "cancel": "Zrušit",
+          "confirm": "Smazat",
+          "deleted": "{count, plural, one {Smazána # faktura} few {Smazány # faktury} other {Smazáno # faktur}}",
+          "skipped": "{count, plural, one {# doklad se nesmazal} few {# doklady se nesmazaly} other {# dokladů se nesmazalo}} (vystavený nebo už neexistuje).",
+          "failed": "Faktury se nepodařilo smazat. Zkus to znovu."
+        }
       },
       "clientDetail": {
         "back": "Zpět na klienty",
@@ -1954,7 +1971,10 @@
         "ctaTitle": "Chceš ukládat faktury a sledovat platby?",
         "ctaText": "Registrace zdarma · neomezeně faktur bez poplatku",
         "generatingPdf": "Generuji PDF…",
-        "downloadFree": "Stáhnout PDF zdarma"
+        "downloadFree": "Stáhnout PDF zdarma",
+        "missingSender": "Doplň jméno dodavatele.",
+        "missingClient": "Doplň jméno odběratele.",
+        "missingBoth": "Doplň jméno dodavatele i odběratele."
       },
       "importPage": {
         "metaTitle": "Převod dat",
@@ -3023,7 +3043,8 @@
         "stornoReason": "Cancellation of invoice {number}",
         "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
         "ddppNeedsPaid": "Mark the advance invoice as paid first.",
-        "viesInvalidInput": "Invalid VAT format for VIES."
+        "viesInvalidInput": "Invalid VAT format for VIES.",
+        "bulkDeleteTooMany": "You can delete at most {max} documents at once."
       },
       "invoiceDoc": {
         "titles": {
@@ -3584,7 +3605,8 @@
             "title": "Monthly overview",
             "desc": "Invoicing by month"
           }
-        }
+        },
+        "overdueDismiss": "Hide alert"
       },
       "expenseCategories": {
         "software": "Software",
@@ -3615,7 +3637,22 @@
         "colIssued": "Issued",
         "colDue": "Due",
         "colStatus": "Status",
-        "colAmount": "Amount"
+        "colAmount": "Amount",
+        "bulk": {
+          "selectAll": "Select all",
+          "selected": "{count} selected",
+          "selectInvoice": "Select document {number}",
+          "clear": "Clear selection",
+          "delete": "Delete",
+          "hint": "Drafts and quotes can be deleted. Issued invoices are cancelled instead.",
+          "confirmTitle": "{count, plural, one {Delete # invoice?} other {Delete # invoices?}}",
+          "confirmBody": "This action cannot be undone.",
+          "cancel": "Cancel",
+          "confirm": "Delete",
+          "deleted": "{count, plural, one {# invoice deleted} other {# invoices deleted}}",
+          "skipped": "{count, plural, one {# document was not deleted} other {# documents were not deleted}} (issued or no longer exists).",
+          "failed": "The invoices could not be deleted. Please try again."
+        }
       },
       "clientDetail": {
         "back": "Back to clients",
@@ -4089,7 +4126,10 @@
         "ctaTitle": "Want to save invoices and track payments?",
         "ctaText": "Free sign-up · unlimited invoices at no cost",
         "generatingPdf": "Generating PDF…",
-        "downloadFree": "Download PDF free"
+        "downloadFree": "Download PDF free",
+        "missingSender": "Add the supplier name.",
+        "missingClient": "Add the customer name.",
+        "missingBoth": "Add the supplier and customer names."
       },
       "accountantPage": {
         "metaTitle": "Records for your accountant – Fakturo",
@@ -5010,7 +5050,8 @@
         "stornoReason": "Storno der Rechnung {number}",
         "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
         "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
-        "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES."
+        "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
+        "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen."
       },
       "invoiceDoc": {
         "titles": {
@@ -5571,7 +5612,8 @@
             "title": "Monatsübersicht",
             "desc": "Rechnungsstellung nach Monat"
           }
-        }
+        },
+        "overdueDismiss": "Hinweis ausblenden"
       },
       "expenseCategories": {
         "software": "Software",
@@ -5602,7 +5644,22 @@
         "colIssued": "Ausgestellt",
         "colDue": "Fällig",
         "colStatus": "Status",
-        "colAmount": "Betrag"
+        "colAmount": "Betrag",
+        "bulk": {
+          "selectAll": "Alle auswählen",
+          "selected": "{count} ausgewählt",
+          "selectInvoice": "Beleg {number} auswählen",
+          "clear": "Auswahl aufheben",
+          "delete": "Löschen",
+          "hint": "Entwürfe und Angebote lassen sich löschen. Ausgestellte Rechnungen werden storniert.",
+          "confirmTitle": "{count, plural, one {# Rechnung wirklich löschen?} other {# Rechnungen wirklich löschen?}}",
+          "confirmBody": "Diese Aktion kann nicht rückgängig gemacht werden.",
+          "cancel": "Abbrechen",
+          "confirm": "Löschen",
+          "deleted": "{count, plural, one {# Rechnung gelöscht} other {# Rechnungen gelöscht}}",
+          "skipped": "{count, plural, one {# Beleg wurde nicht gelöscht} other {# Belege wurden nicht gelöscht}} (ausgestellt oder nicht mehr vorhanden).",
+          "failed": "Die Rechnungen konnten nicht gelöscht werden. Bitte versuche es erneut."
+        }
       },
       "clientDetail": {
         "back": "Zurück zu den Kunden",
@@ -5928,7 +5985,10 @@
         "ctaTitle": "Du möchtest Rechnungen speichern und Zahlungen verfolgen?",
         "ctaText": "Kostenlos registrieren · unbegrenzt Rechnungen ohne Kosten",
         "generatingPdf": "PDF wird erstellt…",
-        "downloadFree": "PDF kostenlos herunterladen"
+        "downloadFree": "PDF kostenlos herunterladen",
+        "missingSender": "Trag den Namen des Lieferanten ein.",
+        "missingClient": "Trag den Namen des Kunden ein.",
+        "missingBoth": "Trag die Namen von Lieferant und Kunde ein."
       },
       "importPage": {
         "metaTitle": "Daten importieren",
@@ -6997,7 +7057,8 @@
         "stornoReason": "Annulation de la facture {number}",
         "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
         "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
-        "viesInvalidInput": "Format de n° de TVA invalide pour VIES."
+        "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
+        "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois."
       },
       "invoiceDoc": {
         "titles": {
@@ -7558,7 +7619,8 @@
             "title": "Récapitulatif mensuel",
             "desc": "Facturation par mois"
           }
-        }
+        },
+        "overdueDismiss": "Masquer l’alerte"
       },
       "expenseCategories": {
         "software": "Logiciels",
@@ -7589,7 +7651,22 @@
         "colIssued": "Émise le",
         "colDue": "Échéance",
         "colStatus": "Statut",
-        "colAmount": "Montant"
+        "colAmount": "Montant",
+        "bulk": {
+          "selectAll": "Tout sélectionner",
+          "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+          "selectInvoice": "Sélectionner le document {number}",
+          "clear": "Annuler la sélection",
+          "delete": "Supprimer",
+          "hint": "Les brouillons et les devis peuvent être supprimés. Les factures émises s’annulent par un avoir.",
+          "confirmTitle": "{count, plural, one {Supprimer # facture ?} other {Supprimer # factures ?}}",
+          "confirmBody": "Cette action est irréversible.",
+          "cancel": "Annuler",
+          "confirm": "Supprimer",
+          "deleted": "{count, plural, one {# facture supprimée} other {# factures supprimées}}",
+          "skipped": "{count, plural, one {# document n’a pas été supprimé} other {# documents n’ont pas été supprimés}} (émis ou introuvable).",
+          "failed": "Impossible de supprimer les factures. Réessayez."
+        }
       },
       "clientDetail": {
         "back": "Retour aux clients",
@@ -7915,7 +7992,10 @@
         "ctaTitle": "Envie d’enregistrer vos factures et de suivre les paiements ?",
         "ctaText": "Inscription gratuite · factures illimitées sans frais",
         "generatingPdf": "Génération du PDF…",
-        "downloadFree": "Télécharger le PDF gratuitement"
+        "downloadFree": "Télécharger le PDF gratuitement",
+        "missingSender": "Ajoutez le nom du fournisseur.",
+        "missingClient": "Ajoutez le nom du client.",
+        "missingBoth": "Ajoutez le nom du fournisseur et du client."
       },
       "importPage": {
         "metaTitle": "Importer des données",
@@ -8984,7 +9064,8 @@
         "stornoReason": "Anulación de la factura {number}",
         "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
         "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
-        "viesInvalidInput": "Formato de NIF-IVA no válido para VIES."
+        "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
+        "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez."
       },
       "invoiceDoc": {
         "titles": {
@@ -9545,7 +9626,8 @@
             "title": "Resumen mensual",
             "desc": "Facturación mensual"
           }
-        }
+        },
+        "overdueDismiss": "Ocultar aviso"
       },
       "expenseCategories": {
         "software": "Software",
@@ -9576,7 +9658,22 @@
         "colIssued": "Publicado",
         "colDue": "Fecha de entrega",
         "colStatus": "Estado",
-        "colAmount": "Importe"
+        "colAmount": "Importe",
+        "bulk": {
+          "selectAll": "Seleccionar todo",
+          "selected": "{count, plural, one {# seleccionada} other {# seleccionadas}}",
+          "selectInvoice": "Seleccionar documento {number}",
+          "clear": "Quitar selección",
+          "delete": "Eliminar",
+          "hint": "Se pueden eliminar borradores y presupuestos. Las facturas emitidas se anulan.",
+          "confirmTitle": "{count, plural, one {¿Eliminar # factura?} other {¿Eliminar # facturas?}}",
+          "confirmBody": "Esta acción no se puede deshacer.",
+          "cancel": "Cancelar",
+          "confirm": "Eliminar",
+          "deleted": "{count, plural, one {# factura eliminada} other {# facturas eliminadas}}",
+          "skipped": "{count, plural, one {# documento no se eliminó} other {# documentos no se eliminaron}} (emitido o ya no existe).",
+          "failed": "No se pudieron eliminar las facturas. Inténtalo de nuevo."
+        }
       },
       "clientDetail": {
         "back": "Volver a clientes",
@@ -10050,7 +10147,10 @@
         "ctaTitle": "¿Quieres guardar facturas y hacer un seguimiento de los pagos?",
         "ctaText": "Registro gratuito · facturas ilimitadas sin coste alguno",
         "generatingPdf": "Generando PDF…",
-        "downloadFree": "Descarga el PDF gratis"
+        "downloadFree": "Descarga el PDF gratis",
+        "missingSender": "Añade el nombre del proveedor.",
+        "missingClient": "Añade el nombre del cliente.",
+        "missingBoth": "Añade el nombre del proveedor y del cliente."
       },
       "accountantPage": {
         "metaTitle": "Documentación para el gestor – Fakturo",
@@ -10971,7 +11071,8 @@
         "stornoReason": "Annullamento della fattura {number}",
         "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
         "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata.",
-        "viesInvalidInput": "Formato partita IVA non valido per VIES."
+        "viesInvalidInput": "Formato partita IVA non valido per VIES.",
+        "bulkDeleteTooMany": "Puoi eliminare al massimo {max} documenti alla volta."
       },
       "invoiceDoc": {
         "titles": {
@@ -11532,7 +11633,8 @@
             "title": "Panoramica mensile",
             "desc": "Fatturazione mensile"
           }
-        }
+        },
+        "overdueDismiss": "Nascondi avviso"
       },
       "expenseCategories": {
         "software": "Software",
@@ -11563,7 +11665,22 @@
         "colIssued": "Eseguito",
         "colDue": "Scadenza",
         "colStatus": "Stato",
-        "colAmount": "Importo"
+        "colAmount": "Importo",
+        "bulk": {
+          "selectAll": "Seleziona tutto",
+          "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
+          "selectInvoice": "Seleziona documento {number}",
+          "clear": "Annulla selezione",
+          "delete": "Elimina",
+          "hint": "Si possono eliminare bozze e preventivi. Le fatture emesse si annullano con uno storno.",
+          "confirmTitle": "{count, plural, one {Eliminare # fattura?} other {Eliminare # fatture?}}",
+          "confirmBody": "Questa azione non può essere annullata.",
+          "cancel": "Annulla",
+          "confirm": "Elimina",
+          "deleted": "{count, plural, one {# fattura eliminata} other {# fatture eliminate}}",
+          "skipped": "{count, plural, one {# documento non è stato eliminato} other {# documenti non sono stati eliminati}} (emesso o non più esistente).",
+          "failed": "Impossibile eliminare le fatture. Riprova."
+        }
       },
       "clientDetail": {
         "back": "Torna ai clienti",
@@ -12037,7 +12154,10 @@
         "ctaTitle": "Vuoi salvare le fatture e tenere traccia dei pagamenti?",
         "ctaText": "Iscrizione gratuita · fatture illimitate senza alcun costo",
         "generatingPdf": "Generazione PDF in corso…",
-        "downloadFree": "Scarica il PDF gratis"
+        "downloadFree": "Scarica il PDF gratis",
+        "missingSender": "Aggiungi il nome del fornitore.",
+        "missingClient": "Aggiungi il nome del cliente.",
+        "missingBoth": "Aggiungi il nome del fornitore e del cliente."
       },
       "accountantPage": {
         "metaTitle": "Documenti per il commercialista – Fakturo",
@@ -12958,7 +13078,8 @@
         "stornoReason": "Storno faktury {number}",
         "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
         "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą.",
-        "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES."
+        "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
+        "bulkDeleteTooMany": "Jednorazowo można usunąć najwyżej {max} dokumentów."
       },
       "invoiceDoc": {
         "titles": {
@@ -13519,7 +13640,8 @@
             "title": "Przegląd miesięczny",
             "desc": "Fakturowanie miesięczne"
           }
-        }
+        },
+        "overdueDismiss": "Ukryj powiadomienie"
       },
       "expenseCategories": {
         "software": "Oprogramowanie",
@@ -13550,7 +13672,22 @@
         "colIssued": "Zrealizowane",
         "colDue": "Termin",
         "colStatus": "Status",
-        "colAmount": "Kwota"
+        "colAmount": "Kwota",
+        "bulk": {
+          "selectAll": "Zaznacz wszystko",
+          "selected": "{count, plural, one {# zaznaczona} few {# zaznaczone} other {# zaznaczonych}}",
+          "selectInvoice": "Zaznacz dokument {number}",
+          "clear": "Odznacz",
+          "delete": "Usuń",
+          "hint": "Usunąć można wersje robocze i oferty. Wystawione faktury anuluje się korektą (storno).",
+          "confirmTitle": "{count, plural, one {Na pewno usunąć # fakturę?} few {Na pewno usunąć # faktury?} other {Na pewno usunąć # faktur?}}",
+          "confirmBody": "Tej operacji nie można cofnąć.",
+          "cancel": "Anuluj",
+          "confirm": "Usuń",
+          "deleted": "{count, plural, one {Usunięto # fakturę} few {Usunięto # faktury} other {Usunięto # faktur}}",
+          "skipped": "{count, plural, one {# dokument nie został usunięty} few {# dokumenty nie zostały usunięte} other {# dokumentów nie zostało usuniętych}} (wystawiony lub już nie istnieje).",
+          "failed": "Nie udało się usunąć faktur. Spróbuj ponownie."
+        }
       },
       "clientDetail": {
         "back": "Powrót do klientów",
@@ -14024,7 +14161,10 @@
         "ctaTitle": "Chcesz zapisywać faktury i śledzić płatności?",
         "ctaText": "Bezpłatna rejestracja · nielimitowane faktury za darmo",
         "generatingPdf": "Tworzenie pliku PDF…",
-        "downloadFree": "Pobierz PDF za darmo"
+        "downloadFree": "Pobierz PDF za darmo",
+        "missingSender": "Uzupełnij nazwę sprzedawcy.",
+        "missingClient": "Uzupełnij nazwę nabywcy.",
+        "missingBoth": "Uzupełnij nazwę sprzedawcy i nabywcy."
       },
       "accountantPage": {
         "metaTitle": "Dokumenty dla księgowej – Fakturo",
@@ -14945,7 +15085,8 @@
         "stornoReason": "Annulering van factuur {number}",
         "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
         "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
-        "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES."
+        "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
+        "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen."
       },
       "invoiceDoc": {
         "titles": {
@@ -15506,7 +15647,8 @@
             "title": "Maandoverzicht",
             "desc": "Factureren per maand"
           }
-        }
+        },
+        "overdueDismiss": "Melding verbergen"
       },
       "expenseCategories": {
         "software": "Software",
@@ -15537,7 +15679,22 @@
         "colIssued": "Uitgegeven",
         "colDue": "Vervaldatum",
         "colStatus": "Status",
-        "colAmount": "Bedrag"
+        "colAmount": "Bedrag",
+        "bulk": {
+          "selectAll": "Alles selecteren",
+          "selected": "{count} geselecteerd",
+          "selectInvoice": "Document {number} selecteren",
+          "clear": "Selectie wissen",
+          "delete": "Verwijderen",
+          "hint": "Concepten en offertes kun je verwijderen. Uitgereikte facturen worden geannuleerd.",
+          "confirmTitle": "{count, plural, one {# factuur verwijderen?} other {# facturen verwijderen?}}",
+          "confirmBody": "Deze actie kan niet ongedaan worden gemaakt.",
+          "cancel": "Annuleren",
+          "confirm": "Verwijderen",
+          "deleted": "{count, plural, one {# factuur verwijderd} other {# facturen verwijderd}}",
+          "skipped": "{count, plural, one {# document is niet verwijderd} other {# documenten zijn niet verwijderd}} (uitgereikt of bestaat niet meer).",
+          "failed": "De facturen konden niet worden verwijderd. Probeer het opnieuw."
+        }
       },
       "clientDetail": {
         "back": "Terug naar klanten",
@@ -16011,7 +16168,10 @@
         "ctaTitle": "Wil je facturen opslaan en betalingen bijhouden?",
         "ctaText": "Gratis aanmelden · onbeperkt facturen zonder kosten",
         "generatingPdf": "PDF wordt gegenereerd…",
-        "downloadFree": "Download de PDF gratis"
+        "downloadFree": "Download de PDF gratis",
+        "missingSender": "Vul de naam van de leverancier in.",
+        "missingClient": "Vul de naam van de klant in.",
+        "missingBoth": "Vul de naam van de leverancier en de klant in."
       },
       "accountantPage": {
         "metaTitle": "Stukken voor de boekhouder – Fakturo",
@@ -16932,7 +17092,8 @@
         "stornoReason": "Anulação da fatura {number}",
         "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
         "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
-        "viesInvalidInput": "Formato de NIF IVA inválido para o VIES."
+        "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
+        "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez."
       },
       "invoiceDoc": {
         "titles": {
@@ -17493,7 +17654,8 @@
             "title": "Visão geral mensal",
             "desc": "Faturação mensal"
           }
-        }
+        },
+        "overdueDismiss": "Ocultar aviso"
       },
       "expenseCategories": {
         "software": "Software",
@@ -17524,7 +17686,22 @@
         "colIssued": "Concluído",
         "colDue": "Prazo",
         "colStatus": "Estado",
-        "colAmount": "Valor"
+        "colAmount": "Valor",
+        "bulk": {
+          "selectAll": "Selecionar tudo",
+          "selected": "{count, plural, one {# selecionada} other {# selecionadas}}",
+          "selectInvoice": "Selecionar documento {number}",
+          "clear": "Limpar seleção",
+          "delete": "Apagar",
+          "hint": "Podes apagar rascunhos e orçamentos. As faturas emitidas são anuladas.",
+          "confirmTitle": "{count, plural, one {Apagar # fatura?} other {Apagar # faturas?}}",
+          "confirmBody": "Esta ação não pode ser anulada.",
+          "cancel": "Cancelar",
+          "confirm": "Apagar",
+          "deleted": "{count, plural, one {# fatura apagada} other {# faturas apagadas}}",
+          "skipped": "{count, plural, one {# documento não foi apagado} other {# documentos não foram apagados}} (emitido ou já não existe).",
+          "failed": "Não foi possível apagar as faturas. Tenta novamente."
+        }
       },
       "clientDetail": {
         "back": "Voltar aos clientes",
@@ -17998,7 +18175,10 @@
         "ctaTitle": "Queres guardar faturas e acompanhar os pagamentos?",
         "ctaText": "Inscrição gratuita · faturas ilimitadas sem custos",
         "generatingPdf": "A gerar PDF…",
-        "downloadFree": "Descarrega o PDF gratuitamente"
+        "downloadFree": "Descarrega o PDF gratuitamente",
+        "missingSender": "Preencha o nome do fornecedor.",
+        "missingClient": "Preencha o nome do cliente.",
+        "missingBoth": "Preencha o nome do fornecedor e do cliente."
       },
       "accountantPage": {
         "metaTitle": "Documentos para o contabilista – Fakturo",
@@ -18919,7 +19099,8 @@
         "stornoReason": "Storno faktúry {number}",
         "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
         "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú.",
-        "viesInvalidInput": "Neplatný formát IČ DPH pre VIES."
+        "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
+        "bulkDeleteTooMany": "Naraz možno zmazať najviac {max} dokladov."
       },
       "invoiceDoc": {
         "titles": {
@@ -19480,7 +19661,8 @@
             "title": "Mesačný prehľad",
             "desc": "Fakturácia podľa mesiacov"
           }
-        }
+        },
+        "overdueDismiss": "Skryť upozornenie"
       },
       "expenseCategories": {
         "software": "Softvér",
@@ -19511,7 +19693,22 @@
         "colIssued": "Vydané",
         "colDue": "Termín",
         "colStatus": "Stav",
-        "colAmount": "Suma"
+        "colAmount": "Suma",
+        "bulk": {
+          "selectAll": "Vybrať všetko",
+          "selected": "{count, plural, one {# vybraná} few {# vybrané} other {# vybraných}}",
+          "selectInvoice": "Vybrať doklad {number}",
+          "clear": "Zrušiť výber",
+          "delete": "Zmazať",
+          "hint": "Zmazať možno koncepty a ponuky. Vystavené faktúry sa rušia stornom.",
+          "confirmTitle": "{count, plural, one {Naozaj zmazať # faktúru?} few {Naozaj zmazať # faktúry?} other {Naozaj zmazať # faktúr?}}",
+          "confirmBody": "Túto akciu nemožno vrátiť.",
+          "cancel": "Zrušiť",
+          "confirm": "Zmazať",
+          "deleted": "{count, plural, one {Zmazaná # faktúra} few {Zmazané # faktúry} other {Zmazaných # faktúr}}",
+          "skipped": "{count, plural, one {# doklad sa nezmazal} few {# doklady sa nezmazali} other {# dokladov sa nezmazalo}} (vystavený alebo už neexistuje).",
+          "failed": "Faktúry sa nepodarilo zmazať. Skús to znova."
+        }
       },
       "clientDetail": {
         "back": "Späť na klientov",
@@ -19985,7 +20182,10 @@
         "ctaTitle": "Chcete ukladať faktúry a sledovať platby?",
         "ctaText": "Bezplatná registrácia · neobmedzený počet faktúr zadarmo",
         "generatingPdf": "Vytváranie PDF…",
-        "downloadFree": "Stiahnite si PDF zadarmo"
+        "downloadFree": "Stiahnite si PDF zadarmo",
+        "missingSender": "Doplň meno dodávateľa.",
+        "missingClient": "Doplň meno odberateľa.",
+        "missingBoth": "Doplň meno dodávateľa aj odberateľa."
       },
       "accountantPage": {
         "metaTitle": "Podklady pre účtovníka – Fakturo",

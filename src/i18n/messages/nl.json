@@ -1204,7 +1204,8 @@
     "stornoReason": "Annulering van factuur {number}",
     "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
     "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
-    "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES."
+    "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
+    "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Maandoverzicht",
         "desc": "Factureren per maand"
       }
-    }
+    },
+    "overdueDismiss": "Melding verbergen"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Uitgegeven",
     "colDue": "Vervaldatum",
     "colStatus": "Status",
-    "colAmount": "Bedrag"
+    "colAmount": "Bedrag",
+    "bulk": {
+      "selectAll": "Alles selecteren",
+      "selected": "{count} geselecteerd",
+      "selectInvoice": "Document {number} selecteren",
+      "clear": "Selectie wissen",
+      "delete": "Verwijderen",
+      "hint": "Concepten en offertes kun je verwijderen. Uitgereikte facturen worden geannuleerd.",
+      "confirmTitle": "{count, plural, one {# factuur verwijderen?} other {# facturen verwijderen?}}",
+      "confirmBody": "Deze actie kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirm": "Verwijderen",
+      "deleted": "{count, plural, one {# factuur verwijderd} other {# facturen verwijderd}}",
+      "skipped": "{count, plural, one {# document is niet verwijderd} other {# documenten zijn niet verwijderd}} (uitgereikt of bestaat niet meer).",
+      "failed": "De facturen konden niet worden verwijderd. Probeer het opnieuw."
+    }
   },
   "clientDetail": {
     "back": "Terug naar klanten",

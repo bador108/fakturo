@@ -1204,7 +1204,8 @@
     "stornoReason": "Annullamento della fattura {number}",
     "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
     "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata.",
-    "viesInvalidInput": "Formato partita IVA non valido per VIES."
+    "viesInvalidInput": "Formato partita IVA non valido per VIES.",
+    "bulkDeleteTooMany": "Puoi eliminare al massimo {max} documenti alla volta."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Panoramica mensile",
         "desc": "Fatturazione mensile"
       }
-    }
+    },
+    "overdueDismiss": "Nascondi avviso"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Eseguito",
     "colDue": "Scadenza",
     "colStatus": "Stato",
-    "colAmount": "Importo"
+    "colAmount": "Importo",
+    "bulk": {
+      "selectAll": "Seleziona tutto",
+      "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
+      "selectInvoice": "Seleziona documento {number}",
+      "clear": "Annulla selezione",
+      "delete": "Elimina",
+      "hint": "Si possono eliminare bozze e preventivi. Le fatture emesse si annullano con uno storno.",
+      "confirmTitle": "{count, plural, one {Eliminare # fattura?} other {Eliminare # fatture?}}",
+      "confirmBody": "Questa azione non può essere annullata.",
+      "cancel": "Annulla",
+      "confirm": "Elimina",
+      "deleted": "{count, plural, one {# fattura eliminata} other {# fatture eliminate}}",
+      "skipped": "{count, plural, one {# documento non è stato eliminato} other {# documenti non sono stati eliminati}} (emesso o non più esistente).",
+      "failed": "Impossibile eliminare le fatture. Riprova."
+    }
   },
   "clientDetail": {
     "back": "Torna ai clienti",
