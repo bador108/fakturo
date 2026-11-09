@@ -7,7 +7,7 @@ import { useDemoLocale } from '../demo/useDemoLocale'
 type Ymd = [number, number, number]
 // Stejná tabulka jako v appce (invoices/page.tsx): odběratel, číslo, vystaveno, splatnost, stav, částka.
 // name: index do appDemo.clientNames nebo klíč jména ze sdílených ukázek (demo.*)
-const INVOICES: { name: string; num: string; issued: Ymd; due: Ymd; status: 'draft' | 'sent' | 'paid' | 'overdue'; czk: number }[] = [
+export const INVOICES: { name: string; num: string; issued: Ymd; due: Ymd; status: 'draft' | 'sent' | 'paid' | 'overdue'; czk: number }[] = [
   { name: 'c0', num: '2026/044', issued: [2026, 9, 24], due: [2026, 10, 8], status: 'draft', czk: 10890 },
   { name: 'c1', num: '2026/043', issued: [2026, 9, 24], due: [2026, 10, 8], status: 'sent', czk: 15730 },
   { name: 'customerName', num: '2026/042', issued: [2026, 9, 24], due: [2026, 10, 4], status: 'paid', czk: 24850 },
@@ -17,7 +17,7 @@ const INVOICES: { name: string; num: string; issued: Ymd; due: Ymd; status: 'dra
 ]
 
 // Jména z ukázek: c0…c4 = appDemo.clientNames, jinak demo.<klíč>
-function useDemoName() {
+export function useDemoName() {
   const tr = useTranslations('appDemo')
   const td = useTranslations('demo')
   const names = tr.raw('clientNames') as string[]
@@ -25,7 +25,7 @@ function useDemoName() {
 }
 const COLS = 'grid grid-cols-[minmax(0,1fr)_5.5rem_5.75rem_5.75rem_7rem_6.5rem] items-center gap-3'
 
-const BADGE = {
+export const BADGE = {
   draft: ['statusDraft', 'bg-slate-100 text-slate-500'],
   sent: ['tabSent', 'bg-blue-50 text-blue-600'],
   paid: ['tabPaid', 'bg-emerald-50 text-emerald-600'],
@@ -87,7 +87,7 @@ export function InvoicesPage({ t }: { t: number }) {
   )
 }
 
-const CLIENTS = [
+export const CLIENTS = [
   { name: 'customerName', ico: '31415926' },
   { name: 'c1', ico: '16180339' },
   { name: 'payer2', ico: '14142135' },

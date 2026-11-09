@@ -13,6 +13,27 @@
      na <html> podle localStorage, viz src/lib/cursor.ts. */
   --cursor-arrow: url('/cursor-arrow.svg') 5 5;
   --cursor-hand: url('/cursor-hand.svg') 11 3;
+
+  /* Jednotný vzhled veřejného webu (src/lib/design/tokens.ts). Kanály RGB, aby šla v Tailwindu
+     průhlednost (bg-fk-canvas/90). */
+  --fk-canvas: 255 252 246;
+  --fk-surface: 255 255 255;
+  --fk-sunken: 246 243 236;
+  --fk-line: 236 231 220;
+  --fk-line-strong: 221 215 202;
+  --fk-ink: 12 12 14;
+  --fk-ink-2: 31 31 35;
+  --fk-body: 68 64 59;
+  --fk-muted: 107 102 93;
+  --fk-subtle: 168 162 158;
+  --fk-accent: 21 128 61;
+  --fk-accent-strong: 22 101 52;
+  --fk-accent-soft: 220 252 231;
+  --fk-accent-tint: 240 253 244;
+  --fk-radius-card: 16px;
+  --fk-radius-control: 10px;
+  --fk-shadow-card: 0 1px 2px rgba(41,37,36,0.04), 0 8px 24px rgba(41,37,36,0.05);
+  --fk-shadow-raised: 0 2px 8px rgba(41,37,36,0.05), 0 24px 64px rgba(41,37,36,0.12);
 }
 
 @layer base {

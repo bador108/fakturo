@@ -4,17 +4,18 @@ import { SelectHTMLAttributes, forwardRef, useId } from 'react'
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string
+  labelClassName?: string
   error?: string
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, error, id, children, ...props }, ref) => {
+  ({ className, label, labelClassName, error, id, children, ...props }, ref) => {
     const autoId = useId()
     const selectId = id ?? autoId
     return (
       <div className="flex flex-col gap-1">
         {label && (
-          <label htmlFor={selectId} className="text-sm font-medium text-slate-600">
+          <label htmlFor={selectId} className={cn('text-sm font-medium text-slate-600', labelClassName)}>
             {label}
           </label>
         )}

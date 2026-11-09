@@ -6,11 +6,11 @@ import { useDemoLocale } from '../demo/useDemoLocale'
 
 type Ymd = [number, number, number]
 type ExpenseRow = { vendor: string; date: Ymd; note: 'wework' | 'metaAds' | 'adobe'; cat: 'catOffice' | 'catMarketing' | 'catSoftware'; vat: boolean; czk: number }
-const ROWS: ExpenseRow[] = [
+export const ROWS: ExpenseRow[] = [
   { vendor: 'WeWork', date: [2026, 9, 1], note: 'wework', cat: 'catOffice', vat: true, czk: 4500 },
   { vendor: 'Meta Ads', date: [2026, 9, 12], note: 'metaAds', cat: 'catMarketing', vat: false, czk: 2500 },
 ]
-const ADOBE: ExpenseRow = { vendor: 'Adobe', date: [2026, 9, 23], note: 'adobe', cat: 'catSoftware', vat: false, czk: 899 }
+export const ADOBE: ExpenseRow = { vendor: 'Adobe', date: [2026, 9, 23], note: 'adobe', cat: 'catSoftware', vat: false, czk: 899 }
 
 function Row({ r }: { r: ExpenseRow }) {
   const tr = useTranslations('appDemo')

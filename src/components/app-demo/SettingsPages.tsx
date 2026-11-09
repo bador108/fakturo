@@ -8,7 +8,7 @@ import { T, seg, easeInOut } from './timeline'
 import { useDemoLocale } from '../demo/useDemoLocale'
 
 type Ymd = [number, number, number]
-const TEMPLATES: { name: 'tplWeb' | 'tplHosting' | 'tplLicense'; client: 'customerName' | 'payer3' | 'c0'; freq: 'monthlyFreq' | 'quarterly' | 'yearly'; next: Ymd; paused?: boolean }[] = [
+export const TEMPLATES: { name: 'tplWeb' | 'tplHosting' | 'tplLicense'; client: 'customerName' | 'payer3' | 'c0'; freq: 'monthlyFreq' | 'quarterly' | 'yearly'; next: Ymd; paused?: boolean }[] = [
   { name: 'tplWeb', client: 'customerName', freq: 'monthlyFreq', next: [2026, 10, 1] },
   { name: 'tplHosting', client: 'payer3', freq: 'quarterly', next: [2026, 10, 1] },
   { name: 'tplLicense', client: 'c0', freq: 'yearly', next: [2027, 1, 15], paused: true },
