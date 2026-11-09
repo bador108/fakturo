@@ -2270,7 +2270,10 @@
     "ctaTitle": "Queres guardar faturas e acompanhar os pagamentos?",
     "ctaText": "Inscrição gratuita · faturas ilimitadas sem custos",
     "generatingPdf": "A gerar PDF…",
-    "downloadFree": "Descarrega o PDF gratuitamente"
+    "downloadFree": "Descarrega o PDF gratuitamente",
+    "missingSender": "Preencha o nome do fornecedor.",
+    "missingClient": "Preencha o nome do cliente.",
+    "missingBoth": "Preencha o nome do fornecedor e do cliente."
   },
   "accountantPage": {
     "metaTitle": "Documentos para o contabilista – Fakturo",

@@ -2122,7 +2122,10 @@
     "ctaTitle": "Du möchtest Rechnungen speichern und Zahlungen verfolgen?",
     "ctaText": "Kostenlos registrieren · unbegrenzt Rechnungen ohne Kosten",
     "generatingPdf": "PDF wird erstellt…",
-    "downloadFree": "PDF kostenlos herunterladen"
+    "downloadFree": "PDF kostenlos herunterladen",
+    "missingSender": "Trag den Namen des Lieferanten ein.",
+    "missingClient": "Trag den Namen des Kunden ein.",
+    "missingBoth": "Trag die Namen von Lieferant und Kunde ein."
   },
   "importPage": {
     "metaTitle": "Daten importieren",

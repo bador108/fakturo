@@ -2270,7 +2270,10 @@
     "ctaTitle": "Vuoi salvare le fatture e tenere traccia dei pagamenti?",
     "ctaText": "Iscrizione gratuita · fatture illimitate senza alcun costo",
     "generatingPdf": "Generazione PDF in corso…",
-    "downloadFree": "Scarica il PDF gratis"
+    "downloadFree": "Scarica il PDF gratis",
+    "missingSender": "Aggiungi il nome del fornitore.",
+    "missingClient": "Aggiungi il nome del cliente.",
+    "missingBoth": "Aggiungi il nome del fornitore e del cliente."
   },
   "accountantPage": {
     "metaTitle": "Documenti per il commercialista – Fakturo",

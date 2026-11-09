@@ -2270,7 +2270,10 @@
     "ctaTitle": "Wil je facturen opslaan en betalingen bijhouden?",
     "ctaText": "Gratis aanmelden · onbeperkt facturen zonder kosten",
     "generatingPdf": "PDF wordt gegenereerd…",
-    "downloadFree": "Download de PDF gratis"
+    "downloadFree": "Download de PDF gratis",
+    "missingSender": "Vul de naam van de leverancier in.",
+    "missingClient": "Vul de naam van de klant in.",
+    "missingBoth": "Vul de naam van de leverancier en de klant in."
   },
   "accountantPage": {
     "metaTitle": "Stukken voor de boekhouder – Fakturo",

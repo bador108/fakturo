@@ -2270,7 +2270,10 @@
     "ctaTitle": "Chcete ukladať faktúry a sledovať platby?",
     "ctaText": "Bezplatná registrácia · neobmedzený počet faktúr zadarmo",
     "generatingPdf": "Vytváranie PDF…",
-    "downloadFree": "Stiahnite si PDF zadarmo"
+    "downloadFree": "Stiahnite si PDF zadarmo",
+    "missingSender": "Doplň meno dodávateľa.",
+    "missingClient": "Doplň meno odberateľa.",
+    "missingBoth": "Doplň meno dodávateľa aj odberateľa."
   },
   "accountantPage": {
     "metaTitle": "Podklady pre účtovníka – Fakturo",
