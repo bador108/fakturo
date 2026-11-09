@@ -27,10 +27,10 @@ const plans: Plan[] = [
     id: 'free',
     monthly: PRICES.free.monthly,
     annual: PRICES.free.annual,
-    accentColor: 'text-slate-900',
-    cardClass: 'border border-slate-200 bg-white shadow-sm',
-    btnClass: 'border-2 border-slate-200 text-slate-700 hover:border-brand-soft hover:text-brand',
-    checkColor: 'text-slate-400',
+    accentColor: 'text-fk-ink',
+    cardClass: 'border border-fk-line bg-fk-surface shadow-fk-card',
+    btnClass: 'border-2 border-fk-line-strong text-fk-body hover:border-fk-accent-soft hover:text-fk-accent-strong',
+    checkColor: 'text-fk-muted',
   },
   {
     id: 'start',
@@ -38,9 +38,10 @@ const plans: Plan[] = [
     badgeColor: 'bg-green-700',
     monthly: PRICES.start.monthly,
     annual: PRICES.start.annual,
-    accentColor: 'text-green-600',
+    // Text v zelené na světle zeleném podkladu potřebuje kontrast aspoň 4,5:1 (green-600 měl 3,2:1).
+    accentColor: 'text-fk-accent',
     cardClass: 'border-2 border-green-500 bg-gradient-to-b from-green-50 to-white shadow-xl shadow-green-100',
-    btnClass: 'bg-green-600 text-white hover:bg-green-700 shadow-lg shadow-green-200',
+    btnClass: 'bg-fk-accent text-white hover:bg-fk-accent-strong shadow-lg shadow-green-200',
     checkColor: 'text-green-600',
   },
   {
@@ -49,7 +50,7 @@ const plans: Plan[] = [
     badgeColor: 'bg-yellow-500',
     monthly: PRICES.pro.monthly,
     annual: PRICES.pro.annual,
-    accentColor: 'text-yellow-600',
+    accentColor: 'text-yellow-700',
     cardClass: 'border-2 border-yellow-400 bg-gradient-to-b from-yellow-50 to-white shadow-xl shadow-yellow-100',
     btnClass: 'bg-yellow-500 text-slate-900 hover:bg-yellow-400 shadow-lg shadow-yellow-200',
     checkColor: 'text-yellow-600',
@@ -87,19 +88,19 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
   }
 
   return (
-    <section className="bg-white border-y border-slate-100 py-20" id={anchorId ?? undefined}>
+    <section className="bg-fk-surface border-y border-fk-line py-20" id={anchorId ?? undefined}>
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Toggle */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-1 bg-slate-100 rounded-full p-1">
+          <div className="inline-flex items-center gap-1 bg-fk-sunken rounded-full p-1">
             <button
               type="button"
               aria-pressed={!annual}
               onClick={() => setAnnual(false)}
               className={cn(
                 'text-sm font-medium px-5 py-1.5 rounded-full transition-all',
-                !annual ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+                !annual ? 'bg-fk-surface text-fk-ink shadow-sm' : 'text-fk-muted hover:text-fk-body',
               )}
             >
               {t('monthly')}
@@ -110,7 +111,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
               onClick={() => setAnnual(true)}
               className={cn(
                 'text-sm font-medium px-5 py-1.5 rounded-full transition-all flex items-center gap-2',
-                annual ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700',
+                annual ? 'bg-fk-surface text-fk-ink shadow-sm' : 'text-fk-muted hover:text-fk-body',
               )}
             >
               {t('annually')}
@@ -150,30 +151,30 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     {name}
                   </p>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-bold text-slate-900 tabular-nums">{czk(price)}</span>
-                    <span className="text-lg font-bold text-slate-900 mb-0.5">{t('currency')}</span>
-                    <span className="text-slate-400 mb-0.5 text-sm">{t('perMonth')}</span>
+                    <span className="text-4xl font-bold text-fk-ink tabular-nums">{czk(price)}</span>
+                    <span className="text-lg font-bold text-fk-ink mb-0.5">{t('currency')}</span>
+                    <span className="text-fk-muted mb-0.5 text-sm">{t('perMonth')}</span>
                   </div>
                   {plan.id === 'free' ? (
-                    <p className="text-sm text-slate-400 mt-1.5">{t('foreverFree')}</p>
+                    <p className="text-sm text-fk-muted mt-1.5">{t('foreverFree')}</p>
                   ) : annual && saving > 0 ? (
-                    <p className="text-sm text-slate-400 mt-1.5">
+                    <p className="text-sm text-fk-muted mt-1.5">
                       {t('perYear', { amount: czk(price * 12) })} ·{' '}
-                      <span className="text-emerald-600 font-medium">{t('youSave', { amount: czk(saving) })}</span>
+                      <span className="text-emerald-700 font-medium">{t('youSave', { amount: czk(saving) })}</span>
                     </p>
                   ) : (
-                    <p className="text-sm text-slate-400 mt-1.5">
+                    <p className="text-sm text-fk-muted mt-1.5">
                       {t(`${plan.id}.subtitle`)}
                     </p>
                   )}
                 </div>
 
-                <p className="text-sm text-slate-500 leading-relaxed mb-6">{t(`${plan.id}.description`)}</p>
+                <p className="text-sm text-fk-muted leading-relaxed mb-6">{t(`${plan.id}.description`)}</p>
 
                 {/* Features */}
                 <ul className="space-y-2 text-sm mb-7 flex-1 md:content-start">
                   {keyBenefitsFor(plan.id, locale).map(f => (
-                    <li key={f.key} className="flex items-start gap-2 text-slate-600">
+                    <li key={f.key} className="flex items-start gap-2 text-fk-body">
                       <CheckCircle2 aria-hidden className={cn('mt-0.5 h-4 w-4 shrink-0', plan.checkColor)} />
                       {t(`features.${f.key}` as 'features.invoices')}
                     </li>
@@ -207,32 +208,32 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
           })}
         </div>
 
-        <details className="group mt-10 rounded-2xl border border-slate-200 bg-white">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 [&::-webkit-details-marker]:hidden">
+        <details className="group mt-10 rounded-fk-card border border-fk-line bg-fk-surface">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-fk-ink-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700 [&::-webkit-details-marker]:hidden">
             {t('compareAll')}
             <ChevronDown aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
           </summary>
-          <div className="overflow-x-auto border-t border-slate-200">
+          <div className="overflow-x-auto border-t border-fk-line">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">{t('compareAll')}</caption>
               <thead>
-                <tr className="bg-slate-50">
-                  <th scope="col" className="p-4 font-semibold text-slate-600">{t('comparisonFeature')}</th>
-                  {plans.map(plan => <th key={plan.id} scope="col" className="p-4 font-semibold text-slate-900">{t(`${plan.id}.name`)}</th>)}
+                <tr className="bg-fk-sunken">
+                  <th scope="col" className="p-4 font-semibold text-fk-body">{t('comparisonFeature')}</th>
+                  {plans.map(plan => <th key={plan.id} scope="col" className="p-4 font-semibold text-fk-ink">{t(`${plan.id}.name`)}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {featureKeysFor('start', locale).map((feature, index) => (
-                  <tr key={feature.key} className="border-t border-slate-100">
-                    <th scope="row" className="p-4 font-medium text-slate-700">
+                  <tr key={feature.key} className="border-t border-fk-line">
+                    <th scope="row" className="p-4 font-medium text-fk-body">
                       {feature.key === 'clients' ? t('comparisonClients') : t(`features.${feature.key}` as 'features.invoices')}
                     </th>
                     {plans.map(plan => {
                       const value = featureKeysFor(plan.id, locale)[index]
                       return (
-                        <td key={plan.id} className="p-4 text-slate-600">
+                        <td key={plan.id} className="p-4 text-fk-body">
                           <span className="inline-flex items-center gap-2">
-                            {value.included ? <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-green-700" /> : <Minus aria-hidden className="h-4 w-4 shrink-0 text-slate-500" />}
+                            {value.included ? <CheckCircle2 aria-hidden className="h-4 w-4 shrink-0 text-green-700" /> : <Minus aria-hidden className="h-4 w-4 shrink-0 text-fk-muted" />}
                             {feature.key === 'clients' ? t(`features.${value.key}` as 'features.invoices') : t(value.included ? 'included' : 'notIncluded')}
                           </span>
                         </td>
@@ -245,11 +246,11 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
           </div>
         </details>
 
-        <p className="text-center text-sm text-slate-400 mt-8 max-w-xl mx-auto leading-relaxed">
+        <p className="text-center text-sm text-fk-muted mt-8 max-w-xl mx-auto leading-relaxed">
           {t('footnote')}
         </p>
         {locale !== 'cs' && (
-          <p className="text-center text-sm text-slate-400 mt-2 max-w-xl mx-auto leading-relaxed">{t('currencyNote')}</p>
+          <p className="text-center text-sm text-fk-muted mt-2 max-w-xl mx-auto leading-relaxed">{t('currencyNote')}</p>
         )}
 
       </div>

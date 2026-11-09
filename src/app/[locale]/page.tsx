@@ -24,6 +24,7 @@ import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES } from '@/lib/pricing'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
+import { FK } from '@/lib/design/tokens'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -42,20 +43,21 @@ export const revalidate = 86400
 // přeskakuje) by jinak spustili render s neplatným jazykem a next-intl by sáhl na hlavičky → 500.
 export const dynamicParams = false
 
+// Barvy z jednotné sady vzhledu (src/lib/design/tokens.ts), stejné jako v generátoru a ceníku.
 const C = {
-  bg: '#ffffff', bgSoft: '#fafafa', bgDark: '#0c0c0e',
-  fg: '#0c0c0e', fg2: '#1f1f23',
-  muted: '#6b7280', muted2: '#9ca3af',
-  border: '#ececef', borderStrong: '#d4d4d8',
+  bg: FK.surface, bgSoft: FK.sunken, bgDark: FK.ink,
+  fg: FK.ink, fg2: FK.ink2,
+  muted: FK.muted, muted2: FK.subtle,
+  border: FK.line, borderStrong: FK.lineStrong,
   // Text a tlačítka v brand zelené musí mít na bílé kontrast aspoň 4,5:1 (#16a34a měl jen 3,3:1).
-  primary: '#15803d', primaryDark: '#166534', primarySoft: '#dcfce7',
+  primary: FK.accent, primaryDark: FK.accentStrong, primarySoft: FK.accentSoft,
   green: '#16a34a', greenSoft: '#dcfce7',
   gold: '#EAB308', goldDark: '#A16207', goldSoft: '#FEF9C3',
 }
 const disp = { letterSpacing: -2, fontWeight: 600 }
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 const pageStyle: React.CSSProperties = {
-  background: '#fafaf8', color: C.fg,
+  background: FK.canvas, color: C.fg,
   fontFamily: "var(--font-dm-sans), -apple-system, system-ui, sans-serif",
   width: '100%', minHeight: '100%', WebkitFontSmoothing: 'antialiased',
   position: 'relative',

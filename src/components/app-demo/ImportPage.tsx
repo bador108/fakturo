@@ -7,7 +7,7 @@ import { useDemoLocale } from '../demo/useDemoLocale'
 
 // Ukázka stránky Převod dat (components/import): export z Fakturoidu → náhled → převedeno.
 // name: klíč demo.customerName nebo index do appDemo.clientNames; poslední řádek je faktura v eurech.
-const ROWS: [string, string, [number, number, number], number | null][] = [
+export const IMPORT_ROWS: [string, string, [number, number, number], number | null][] = [
   ['2026-0142', 'customerName', [2026, 9, 12], 14520],
   ['2026-0141', 'c3', [2026, 9, 10], 4250],
   ['2026-0140', 'c4', [2026, 9, 2], 2904],
@@ -52,7 +52,7 @@ export function ImportPage({ t }: { t: number }) {
                 </div>
               </div>
               <div className="divide-y divide-slate-50 border-y border-slate-100">
-                {ROWS.map(([num, client, d, czk]) => (
+                {IMPORT_ROWS.map(([num, client, d, czk]) => (
                   <div key={num} className="flex items-center gap-3 px-4 py-2 text-sm">
                     <span className="w-24 font-medium tabular-nums text-slate-700">{num}</span>
                     <span className="min-w-0 flex-1 truncate text-slate-600">{nameOf(client)}</span>

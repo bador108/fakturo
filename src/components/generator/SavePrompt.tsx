@@ -10,13 +10,13 @@ import { savePromptCopy, type SavePromptCopy } from '@/lib/forms/save-prompt-cop
 // Inline (not fixed) so it never covers the form, the cookie bar or Faktík on mobile.
 export function SavePrompt({ copy, busy, onSave, onClose }: { copy: SavePromptCopy; busy: boolean; onSave: () => void; onClose: () => void }) {
   return (
-    <div role="status" aria-live="polite" data-testid="generator-save-prompt" className="relative w-full rounded-2xl border border-brand-soft bg-white p-4 pr-12 shadow-sm">
-      <p className="font-semibold text-slate-900">{copy.title}</p>
-      <p className="mt-1 text-sm text-slate-600">{copy.text}</p>
-      <button type="button" onClick={onSave} disabled={busy} className="mt-3 min-h-11 rounded-xl bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-brand-dark disabled:opacity-50">
+    <div role="status" aria-live="polite" data-testid="generator-save-prompt" className="relative w-full rounded-fk-card border border-fk-accent-soft bg-fk-surface p-4 pr-12 shadow-fk-card">
+      <p className="font-semibold text-fk-ink">{copy.title}</p>
+      <p className="mt-1 text-sm text-fk-body">{copy.text}</p>
+      <button type="button" onClick={onSave} disabled={busy} className="mt-3 min-h-11 rounded-xl bg-fk-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-fk-accent-strong disabled:opacity-50">
         {copy.save}
       </button>
-      <button type="button" onClick={onClose} aria-label={copy.close} title={copy.close} className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-50 hover:text-slate-900">
+      <button type="button" onClick={onClose} aria-label={copy.close} title={copy.close} className="absolute right-1.5 top-1.5 flex h-11 w-11 items-center justify-center rounded-xl text-fk-muted transition hover:bg-fk-sunken hover:text-fk-ink">
         <X className="h-5 w-5" />
       </button>
     </div>

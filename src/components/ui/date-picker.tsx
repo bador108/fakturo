@@ -14,13 +14,16 @@ interface DatePickerProps {
   onChange: (iso: string) => void
   shortcuts?: CalendarShortcut[]
   className?: string
+  labelClassName?: string
+  /** Doplňkové třídy tlačítka (např. tokeny veřejného webu v generátoru). */
+  triggerClassName?: string
 }
 
 const POPOVER_WIDTH = 310
 const POPOVER_HEIGHT = 420
 
 // Výběr data místo systémového kalendáře prohlížeče. Hodnota je pořád YYYY-MM-DD, jako u <input type="date">.
-export function DatePicker({ label, value, onChange, shortcuts, className }: DatePickerProps) {
+export function DatePicker({ label, value, onChange, shortcuts, className, labelClassName, triggerClassName }: DatePickerProps) {
   const t = useTranslations('common')
   const { formatLocale } = useAppCountry()
   const id = useId()
@@ -67,7 +70,7 @@ export function DatePicker({ label, value, onChange, shortcuts, className }: Dat
 
   return (
     <div ref={rootRef} className={cn('relative flex flex-col gap-1', className)}>
-      {label && <label htmlFor={id} className="text-sm font-medium text-slate-600">{label}</label>}
+      {label && <label htmlFor={id} className={cn('text-sm font-medium text-slate-600', labelClassName)}>{label}</label>}
       <button
         ref={triggerRef}
         id={id}
@@ -78,7 +81,7 @@ export function DatePicker({ label, value, onChange, shortcuts, className }: Dat
         className={cn(
           'flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left text-sm tabular-nums text-slate-900 transition',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:border-transparent',
-          open ? 'border-transparent ring-2 ring-brand' : 'border-slate-200 hover:border-slate-300',
+          open ? 'border-transparent ring-2 ring-brand' : cn('border-slate-200 hover:border-slate-300', triggerClassName),
         )}
       >
         <span className={cn('truncate', !value && 'text-slate-300')}>{value ? formatShort(value, formatLocale) : t('pickDate')}</span>
