@@ -2145,7 +2145,10 @@
     "ctaTitle": "Chceš ukládat faktury a sledovat platby?",
     "ctaText": "Registrace zdarma · neomezeně faktur bez poplatku",
     "generatingPdf": "Generuji PDF…",
-    "downloadFree": "Stáhnout PDF zdarma"
+    "downloadFree": "Stáhnout PDF zdarma",
+    "missingSender": "Doplň jméno dodavatele.",
+    "missingClient": "Doplň jméno odběratele.",
+    "missingBoth": "Doplň jméno dodavatele i odběratele."
   },
   "importPage": {
     "metaTitle": "Převod dat",

@@ -545,6 +545,20 @@
   .notificationDescription { font-size: 11px; }
 }
 
+/* Phones: the offer is a normal card in the page flow under the hero CTA. */
+.notification.inline {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  z-index: auto;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  margin: 0 16px 40px;
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .notification {
     animation: none;

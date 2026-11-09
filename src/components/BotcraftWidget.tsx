@@ -260,7 +260,7 @@ export function BotcraftWidget({ locale = 'cs', inApp = false, page = '' }: Prop
   }
 
   return (
-    <div className={inApp ? styles.appWidget : undefined}>
+    <div className={inApp ? styles.appWidget : page === 'generator' ? styles.generatorWidget : undefined}>
       <button
         ref={launcherRef}
         type="button"
