@@ -2270,7 +2270,10 @@
     "ctaTitle": "¿Quieres guardar facturas y hacer un seguimiento de los pagos?",
     "ctaText": "Registro gratuito · facturas ilimitadas sin coste alguno",
     "generatingPdf": "Generando PDF…",
-    "downloadFree": "Descarga el PDF gratis"
+    "downloadFree": "Descarga el PDF gratis",
+    "missingSender": "Añade el nombre del proveedor.",
+    "missingClient": "Añade el nombre del cliente.",
+    "missingBoth": "Añade el nombre del proveedor y del cliente."
   },
   "accountantPage": {
     "metaTitle": "Documentación para el gestor – Fakturo",

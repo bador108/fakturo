@@ -2270,7 +2270,10 @@
     "ctaTitle": "Chcesz zapisywać faktury i śledzić płatności?",
     "ctaText": "Bezpłatna rejestracja · nielimitowane faktury za darmo",
     "generatingPdf": "Tworzenie pliku PDF…",
-    "downloadFree": "Pobierz PDF za darmo"
+    "downloadFree": "Pobierz PDF za darmo",
+    "missingSender": "Uzupełnij nazwę sprzedawcy.",
+    "missingClient": "Uzupełnij nazwę nabywcy.",
+    "missingBoth": "Uzupełnij nazwę sprzedawcy i nabywcy."
   },
   "accountantPage": {
     "metaTitle": "Dokumenty dla księgowej – Fakturo",

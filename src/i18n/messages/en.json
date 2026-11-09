@@ -2270,7 +2270,10 @@
     "ctaTitle": "Want to save invoices and track payments?",
     "ctaText": "Free sign-up · unlimited invoices at no cost",
     "generatingPdf": "Generating PDF…",
-    "downloadFree": "Download PDF free"
+    "downloadFree": "Download PDF free",
+    "missingSender": "Add the supplier name.",
+    "missingClient": "Add the customer name.",
+    "missingBoth": "Add the supplier and customer names."
   },
   "accountantPage": {
     "metaTitle": "Records for your accountant – Fakturo",

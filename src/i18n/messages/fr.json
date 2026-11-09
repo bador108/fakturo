@@ -2122,7 +2122,10 @@
     "ctaTitle": "Envie d’enregistrer vos factures et de suivre les paiements ?",
     "ctaText": "Inscription gratuite · factures illimitées sans frais",
     "generatingPdf": "Génération du PDF…",
-    "downloadFree": "Télécharger le PDF gratuitement"
+    "downloadFree": "Télécharger le PDF gratuitement",
+    "missingSender": "Ajoutez le nom du fournisseur.",
+    "missingClient": "Ajoutez le nom du client.",
+    "missingBoth": "Ajoutez le nom du fournisseur et du client."
   },
   "importPage": {
     "metaTitle": "Importer des données",

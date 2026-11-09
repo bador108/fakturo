@@ -5,18 +5,19 @@ import { ControlledNumberInput } from './number-input'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
+  labelClassName?: string
   error?: string
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, id, ...props }, ref) => {
+  ({ className, label, labelClassName, error, id, ...props }, ref) => {
     const autoId = useId()
     const inputId = id ?? autoId
     const Element = props.type === 'number' && props.value !== undefined && props.onChange ? ControlledNumberInput : 'input'
     return (
       <div className="flex flex-col gap-1">
         {label && (
-          <label htmlFor={inputId} className="text-sm font-medium text-slate-600">
+          <label htmlFor={inputId} className={cn('text-sm font-medium text-slate-600', labelClassName)}>
             {label}
           </label>
         )}

@@ -62,10 +62,12 @@ export function CountryChooser() {
     if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    // Faktík's launcher hides while this dialog is open (see BotcraftWidget.module.css).
+    document.documentElement.dataset.countryChooser = 'open'
     ctaRef.current?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss() }
     document.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = prev; document.removeEventListener('keydown', onKey) }
+    return () => { document.body.style.overflow = prev; delete document.documentElement.dataset.countryChooser; document.removeEventListener('keydown', onKey) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 

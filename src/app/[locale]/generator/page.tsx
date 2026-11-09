@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Trash2, FileDown, Search } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { Input } from '@/components/ui/input'
+import { DecimalInput } from '@/components/ui/decimal-input'
 import { Select } from '@/components/ui/select'
 import { DatePicker } from '@/components/ui/date-picker'
 import { addDays, todayIso } from '@/components/ui/calendar-utils'
@@ -26,6 +27,7 @@ import { SavePrompt, useSavePrompt } from '@/components/generator/SavePrompt'
 import type { SavePromptAnchor } from '@/lib/forms/save-prompt'
 
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
+const decimalClass = 'block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition aria-[invalid=true]:border-red-400'
 
 // Prázdná faktura pro zemi návštěvníka: měna, základní sazba DPH, jednotka v jazyce stránky.
 // Stránka je statická (vykreslená při buildu) — první render proto bez data (today = ''), jinak by se
@@ -199,6 +201,12 @@ export default function GeneratorPage() {
   const removeItem = (i: number) => { markEdited(); setForm(f => ({ ...f, items: f.items.filter((_, idx) => idx !== i) })) }
 
   const { subtotal, total, vatBreakdown } = calcTotals(form.items, form.vat_payer, form.reverse_charge)
+  // A disabled download button says exactly which name is still missing.
+  const missingSender = !form.sender_name.trim()
+  const missingClient = !form.client_name.trim()
+  const missingName = missingSender && missingClient ? t('missingBoth') : missingSender ? t('missingSender') : missingClient ? t('missingClient') : ''
+  const decimalSeparator: ',' | '.' = locale === 'en' ? '.' : ','
+  const itemLabel = 'text-xs md:sr-only'
 
   async function lookupAres(type: 'sender' | 'client') {
     const ico = type === 'sender' ? form.sender_ico : form.client_ico
@@ -313,14 +321,18 @@ export default function GeneratorPage() {
             <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
             <p className="text-sm text-slate-400 mt-0.5">{t('subtitle')}</p>
           </div>
-          <button
-            onClick={() => downloadPdf('top')}
-            disabled={session.status !== 'ready' || loading || !form.sender_name || !form.client_name}
-            className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
-          >
-            <FileDown className="h-4 w-4" />
-            {loading ? t('generating') : t('download')}
-          </button>
+          <div className="flex flex-col items-start gap-1.5 sm:items-end">
+            <button
+              onClick={() => downloadPdf('top')}
+              disabled={session.status !== 'ready' || loading || !!missingName}
+              aria-describedby={missingName ? 'pdf-missing-top' : undefined}
+              className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
+            >
+              <FileDown className="h-4 w-4" />
+              {loading ? t('generating') : t('download')}
+            </button>
+            {missingName && session.status === 'ready' && <p id="pdf-missing-top" className="text-xs text-amber-700">{missingName}</p>}
+          </div>
         </div>
         {savePrompt.visible === 'top' && <SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} />}
 
@@ -408,12 +420,22 @@ export default function GeneratorPage() {
             <span>{tf('colDescription')}</span><span>{tf('colQty')}</span><span>{tf('colUnit')}</span><span className="text-right">{tf('colPrice')}</span><span />
           </div>
           {form.items.map((item, i) => (
-            <div key={i} className="grid md:grid-cols-[1fr_80px_90px_110px_40px] gap-3 items-end">
-              <Input placeholder={tf('itemPlaceholder')} aria-label={tf('itemPlaceholder')} value={item.description} onChange={e => setItem(i, 'description', e.target.value)} />
-              <Input type="number" min={0} step="0.001" aria-label={tf('colQty')} value={item.quantity} onChange={e => setItem(i, 'quantity', e.target.value)} />
-              <Input placeholder={tf('defaultUnit')} aria-label={tf('unitLabel')} value={item.unit} onChange={e => setItem(i, 'unit', e.target.value)} />
-              <Input type="number" min={0} step="0.01" aria-label={tf('priceAria')} className="text-right" value={item.unit_price} onChange={e => setItem(i, 'unit_price', e.target.value)} />
-              <button type="button" onClick={() => removeItem(i)} disabled={form.items.length === 1} aria-label={tf('removeItem', { n: i + 1 })} className="p-2 text-slate-300 hover:text-red-400 transition disabled:opacity-30">
+            <div key={i} className="grid grid-cols-6 gap-3 items-end border-b border-slate-100 pb-4 last:border-b-0 last:pb-0 md:grid-cols-[1fr_80px_90px_110px_40px] md:border-b-0 md:pb-0">
+              <div className="col-span-5 row-start-1 md:col-span-1 md:row-start-auto">
+                <Input label={tf('colDescription')} labelClassName={itemLabel} placeholder={tf('itemPlaceholder')} aria-label={tf('itemPlaceholder')} value={item.description} onChange={e => setItem(i, 'description', e.target.value)} />
+              </div>
+              <label className="col-span-2 flex flex-col gap-1 md:col-span-1">
+                <span className={`font-medium text-slate-600 ${itemLabel}`}>{tf('colQty')}</span>
+                <DecimalInput aria-label={tf('colQty')} decimalSeparator={decimalSeparator} value={item.quantity} onValueChange={v => setItem(i, 'quantity', v)} className={decimalClass} />
+              </label>
+              <div className="col-span-2 md:col-span-1">
+                <Input label={tf('unitLabel')} labelClassName={itemLabel} placeholder={tf('defaultUnit')} aria-label={tf('unitLabel')} value={item.unit} onChange={e => setItem(i, 'unit', e.target.value)} />
+              </div>
+              <label className="col-span-2 flex flex-col gap-1 md:col-span-1">
+                <span className={`font-medium text-slate-600 ${itemLabel}`}>{tf('colPrice')}</span>
+                <DecimalInput aria-label={tf('priceAria')} decimalSeparator={decimalSeparator} value={item.unit_price} onValueChange={v => setItem(i, 'unit_price', v)} className={`${decimalClass} text-right`} />
+              </label>
+              <button type="button" onClick={() => removeItem(i)} disabled={form.items.length === 1} aria-label={tf('removeItem', { n: i + 1 })} className="col-start-6 row-start-1 grid h-10 w-10 place-items-center justify-self-end text-slate-300 hover:text-red-400 transition disabled:opacity-30 md:col-start-auto md:row-start-auto md:justify-self-auto">
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
@@ -461,15 +483,17 @@ export default function GeneratorPage() {
           </button>
         </div>
 
-        <div className="pb-8 flex justify-center">
+        <div className="pb-8 flex flex-col items-center gap-2">
           <button
             onClick={() => downloadPdf('bottom')}
-            disabled={loading || !form.sender_name || !form.client_name}
+            disabled={loading || !!missingName}
+            aria-describedby={missingName ? 'pdf-missing-bottom' : undefined}
             className="inline-flex items-center gap-2 bg-brand text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
           >
             <FileDown className="h-4 w-4" />
             {loading ? t('generatingPdf') : t('downloadFree')}
           </button>
+          {missingName && <p id="pdf-missing-bottom" className="text-sm text-amber-700 text-center">{missingName}</p>}
         </div>
         {savePrompt.visible === 'bottom' && <div className="pb-8" style={{ marginTop: '-0.75rem' }}><SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} /></div>}
         </fieldset>
