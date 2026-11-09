@@ -24,7 +24,7 @@ type AcquisitionSource = keyof typeof SOURCE_MEDIA
 type Acquisition = { source: AcquisitionSource; medium: typeof SOURCE_MEDIA[AcquisitionSource][number] }
 const LOCALES = ['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk'] as const
 const EVENTS = [
-  'generator_started', 'generator_pdf_downloaded', 'generator_transfer_started',
+  'generator_started', 'generator_pdf_downloaded', 'generator_save_prompt_shown', 'generator_transfer_started',
   'sign_up_completed', 'invoice_saved', 'first_invoice_saved',
   'onboarding_step_clicked', 'onboarding_completed',
   'marketing_cta_clicked', 'checkout_requested',
@@ -38,7 +38,7 @@ const VALUES = {
   action: ['create', 'update'],
   step: ['supplier', 'client', 'invoice', 'assistant'],
   target: ['generator', 'sign_up', 'dashboard', 'checkout'],
-  placement: ['hero', 'navigation', 'pricing', 'footer', 'landing', 'upgrade'],
+  placement: ['hero', 'navigation', 'pricing', 'footer', 'landing', 'upgrade', 'save_prompt'],
   plan: ['free', 'start', 'pro'],
   billing: ['monthly', 'annual'],
 } as const
