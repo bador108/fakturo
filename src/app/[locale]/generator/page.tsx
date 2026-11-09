@@ -23,6 +23,8 @@ import { clearGeneratorDraft, createInvoiceTransfer, readGeneratorDraft, saveGen
 import { generatorCopy } from '@/lib/forms/generator-copy'
 import { useGeneratorSession } from '@/lib/forms/use-generator-session'
 import { trackProductEvent } from '@/lib/analytics/product-events'
+import { SavePrompt, useSavePrompt } from '@/components/generator/SavePrompt'
+import type { SavePromptAnchor } from '@/lib/forms/save-prompt'
 
 const CURRENCIES: Currency[] = ['CZK', 'EUR', 'USD', 'GBP', 'PLN']
 const decimalClass = 'block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition aria-[invalid=true]:border-red-400'
@@ -67,6 +69,7 @@ export default function GeneratorPage() {
   const [transferring, setTransferring] = useState(false)
   const router = useRouter()
   const copy = generatorCopy(locale)
+  const resetSavePrompt = useRef<() => void>(() => {})
   const session = useGeneratorSession(() => {
     dirty.current = false
     initializedCountry.current = null
@@ -75,8 +78,11 @@ export default function GeneratorPage() {
     setRestored(false)
     setAresLoading(null)
     setAresError(null)
+    resetSavePrompt.current()
     setForm(emptyForm(country, tf('defaultUnit'), todayIso()))
   })
+  const savePrompt = useSavePrompt(session, locale)
+  resetSavePrompt.current = savePrompt.reset
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
   const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
   const { showError } = useToast()
@@ -223,7 +229,7 @@ export default function GeneratorPage() {
     finally { setAresLoading(null) }
   }
 
-  async function downloadPdf() {
+  async function downloadPdf(anchor: SavePromptAnchor) {
     const requestScope = initializedScope.current
     setLoading(true)
     try {
@@ -248,12 +254,13 @@ export default function GeneratorPage() {
       a.click()
       URL.revokeObjectURL(url)
       trackProductEvent('generator_pdf_downloaded', { locale, invoice_type: form.invoice_type === 'zalohova' ? 'zalohova' : 'faktura' })
+      savePrompt.downloaded(anchor, requestScope)
     } finally {
       setLoading(false)
     }
   }
 
-  async function continueInAccount() {
+  async function continueInAccount(placement?: 'save_prompt') {
     if (transferring) return
     setTransferring(true)
     try {
@@ -263,7 +270,7 @@ export default function GeneratorPage() {
       if (!saveGeneratorDraft(form, verifiedScope)) { showError(copy.storageFailed); return }
       const id = createInvoiceTransfer({ ...form, language: locale }, verifiedScope)
       if (!id) { showError(copy.storageFailed); return }
-      trackProductEvent('generator_transfer_started', { locale })
+      trackProductEvent('generator_transfer_started', placement ? { locale, placement } : { locale })
       const target = invoiceTransferTarget(id)
       router.push(verifiedScope ? target : authReturnHref('/sign-up', target))
     } catch { showError(copy.sessionFailed) }
@@ -277,6 +284,7 @@ export default function GeneratorPage() {
     setRestored(false)
     setAssistantDraftApplied(false)
     setCacheFailed(false)
+    savePrompt.reset()
     const reset = emptyForm(country, tf('defaultUnit'), todayIso())
     setCurrentVatRate(reset.items[0].vat_rate)
     setForm(reset)
@@ -298,7 +306,7 @@ export default function GeneratorPage() {
           <Link href="/" className="text-lg font-bold text-brand tracking-tight">Fakturo</Link>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline text-sm text-slate-500">{t('badge')}</span>
-            <button type="button" onClick={continueInAccount} disabled={transferring || session.status !== 'ready'} className="text-sm bg-brand text-white px-3 py-1.5 rounded-lg hover:bg-brand-dark transition font-medium disabled:opacity-50">
+            <button type="button" onClick={() => continueInAccount()} disabled={transferring || session.status !== 'ready'} className="text-sm bg-brand text-white px-3 py-1.5 rounded-lg hover:bg-brand-dark transition font-medium disabled:opacity-50">
               {copy.continue}
             </button>
           </div>
@@ -315,7 +323,7 @@ export default function GeneratorPage() {
           </div>
           <div className="flex flex-col items-start gap-1.5 sm:items-end">
             <button
-              onClick={downloadPdf}
+              onClick={() => downloadPdf('top')}
               disabled={session.status !== 'ready' || loading || !!missingName}
               aria-describedby={missingName ? 'pdf-missing-top' : undefined}
               className="inline-flex items-center gap-2 bg-brand text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
@@ -326,6 +334,7 @@ export default function GeneratorPage() {
             {missingName && session.status === 'ready' && <p id="pdf-missing-top" className="text-xs text-amber-700">{missingName}</p>}
           </div>
         </div>
+        {savePrompt.visible === 'top' && <SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} />}
 
         <fieldset disabled={session.status !== 'ready'} className="min-w-0 space-y-6" style={session.status !== 'ready' ? { visibility: 'hidden' } : undefined}>
         <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-500 space-y-2">
@@ -469,14 +478,14 @@ export default function GeneratorPage() {
             <p className="font-semibold text-slate-900">{t('ctaTitle')}</p>
             <p className="text-sm text-brand mt-1">{copy.transferNote}</p>
           </div>
-          <button type="button" onClick={continueInAccount} disabled={transferring} className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm disabled:opacity-50">
+          <button type="button" onClick={() => continueInAccount()} disabled={transferring} className="bg-brand text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm disabled:opacity-50">
             {copy.continue}
           </button>
         </div>
 
         <div className="pb-8 flex flex-col items-center gap-2">
           <button
-            onClick={downloadPdf}
+            onClick={() => downloadPdf('bottom')}
             disabled={loading || !!missingName}
             aria-describedby={missingName ? 'pdf-missing-bottom' : undefined}
             className="inline-flex items-center gap-2 bg-brand text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-brand-dark transition shadow-sm shadow-brand-soft disabled:opacity-50"
@@ -486,6 +495,7 @@ export default function GeneratorPage() {
           </button>
           {missingName && <p id="pdf-missing-bottom" className="text-sm text-amber-700 text-center">{missingName}</p>}
         </div>
+        {savePrompt.visible === 'bottom' && <div className="pb-8" style={{ marginTop: '-0.75rem' }}><SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} /></div>}
         </fieldset>
       </main>
     </div>
