@@ -471,7 +471,7 @@ export default function GeneratorPage() {
             {loading ? t('generatingPdf') : t('downloadFree')}
           </button>
         </div>
-        {savePrompt.visible === 'bottom' && <div className="pb-8"><SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} /></div>}
+        {savePrompt.visible === 'bottom' && <div className="pb-8" style={{ marginTop: '-0.75rem' }}><SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} /></div>}
         </fieldset>
       </main>
     </div>

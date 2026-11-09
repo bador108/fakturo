@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import type { Locale } from '@/lib/countries'
 import { trackProductEvent } from '@/lib/analytics/product-events'
@@ -29,13 +29,17 @@ export function useSavePrompt(session: { scope: string | null | undefined; statu
   const [dismissed, setDismissed] = useState(false)
   const visible = visibleSavePrompt({ scope: session.scope, status: session.status, anchor, dismissed })
   const shown = visible !== null
+  // Session re-verification (focus, transfer click) briefly hides the prompt; report one opening only.
+  const reported = useRef(false)
   useEffect(() => {
-    if (shown) trackProductEvent('generator_save_prompt_shown', { locale })
+    if (!shown || reported.current) return
+    reported.current = true
+    trackProductEvent('generator_save_prompt_shown', { locale })
   }, [shown, locale])
   const downloaded = useCallback((at: SavePromptAnchor, requestScope: string | null | undefined) => {
     setAnchor(current => savePromptAfterDownload(true, requestScope, at, current))
   }, [])
-  const reset = useCallback(() => setAnchor(null), [])
+  const reset = useCallback(() => { reported.current = false; setAnchor(null) }, [])
   const dismiss = useCallback(() => setDismissed(true), [])
   return { visible, downloaded, reset, dismiss, copy: savePromptCopy(locale) }
 }

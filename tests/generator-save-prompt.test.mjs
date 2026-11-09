@@ -193,6 +193,12 @@ test('Browser: prompt shows once after download, closes, stays hidden for signed
     await tab.evaluate(() => window.fixture.downloaded('top', null))
     await new Promise(resolve => setTimeout(resolve, 50))
     assert.equal((await events()).length, 1)
+    // Session re-verification (e.g. clicking save, regaining focus) hides it briefly; still one event.
+    await tab.evaluate(() => { window.fixture.setSession({ scope: null, status: 'verifying' }) })
+    await tab.waitForFunction(selector => !document.querySelector(selector), {}, prompt)
+    await tab.evaluate(() => { window.fixture.setSession({ scope: null, status: 'ready' }) })
+    await tab.waitForSelector(prompt)
+    assert.equal((await events()).length, 1)
 
     // Touch targets and layout at the smallest supported phone width.
     const boxes = await tab.$$eval(`${prompt} button`, buttons => buttons.map(button => { const r = button.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right } }))
