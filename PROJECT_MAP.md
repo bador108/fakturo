@@ -21,8 +21,8 @@ Generováno z reálného stavu repa + živé Supabase schéma (ne z paměti/doha
   Verze 1.1 má vlastní WPF instalátor, lokální shell a oddělený WebContentsView;
   začíná na existujícím `/dashboard`, ne na `/desktop/start`. Instalátor hostuje
   samostatný projekt `fakturo-windows` na Vercelu.
-  Dashboard nabízí instalátor přes ověřené `/api/desktop/release` a
-  `/api/desktop/download`. Propojení účtu: `/desktop/start`, `/desktop/connect`,
+  Web stažení instalátoru nenabízí (od 2026-11; `/api/desktop/download` vrací 410,
+  `/api/desktop/release` je odstraněný). Propojení účtu pro už nainstalované aplikace: `/desktop/start`, `/desktop/connect`,
   `/desktop/callback`, `/api/desktop/connect` (Clerk jednorázový ticket šifrovaný
   pro konkrétní instanci aplikace). Podrobnosti: `docs/windows-app.md`.
 

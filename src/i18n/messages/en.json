@@ -1204,7 +1204,8 @@
     "stornoReason": "Cancellation of invoice {number}",
     "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
     "ddppNeedsPaid": "Mark the advance invoice as paid first.",
-    "viesInvalidInput": "Invalid VAT format for VIES."
+    "viesInvalidInput": "Invalid VAT format for VIES.",
+    "bulkDeleteTooMany": "You can delete at most {max} documents at once."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Monthly overview",
         "desc": "Invoicing by month"
       }
-    }
+    },
+    "overdueDismiss": "Hide alert"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Issued",
     "colDue": "Due",
     "colStatus": "Status",
-    "colAmount": "Amount"
+    "colAmount": "Amount",
+    "bulk": {
+      "selectAll": "Select all",
+      "selected": "{count} selected",
+      "selectInvoice": "Select document {number}",
+      "clear": "Clear selection",
+      "delete": "Delete",
+      "hint": "Drafts and quotes can be deleted. Issued invoices are cancelled instead.",
+      "confirmTitle": "{count, plural, one {Delete # invoice?} other {Delete # invoices?}}",
+      "confirmBody": "This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "deleted": "{count, plural, one {# invoice deleted} other {# invoices deleted}}",
+      "skipped": "{count, plural, one {# document was not deleted} other {# documents were not deleted}} (issued or no longer exists).",
+      "failed": "The invoices could not be deleted. Please try again."
+    }
   },
   "clientDetail": {
     "back": "Back to clients",

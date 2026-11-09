@@ -1204,7 +1204,8 @@
     "stornoReason": "Anulação da fatura {number}",
     "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
     "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
-    "viesInvalidInput": "Formato de NIF IVA inválido para o VIES."
+    "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
+    "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Visão geral mensal",
         "desc": "Faturação mensal"
       }
-    }
+    },
+    "overdueDismiss": "Ocultar aviso"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1796,7 +1798,22 @@
     "colIssued": "Concluído",
     "colDue": "Prazo",
     "colStatus": "Estado",
-    "colAmount": "Valor"
+    "colAmount": "Valor",
+    "bulk": {
+      "selectAll": "Selecionar tudo",
+      "selected": "{count, plural, one {# selecionada} other {# selecionadas}}",
+      "selectInvoice": "Selecionar documento {number}",
+      "clear": "Limpar seleção",
+      "delete": "Apagar",
+      "hint": "Podes apagar rascunhos e orçamentos. As faturas emitidas são anuladas.",
+      "confirmTitle": "{count, plural, one {Apagar # fatura?} other {Apagar # faturas?}}",
+      "confirmBody": "Esta ação não pode ser anulada.",
+      "cancel": "Cancelar",
+      "confirm": "Apagar",
+      "deleted": "{count, plural, one {# fatura apagada} other {# faturas apagadas}}",
+      "skipped": "{count, plural, one {# documento não foi apagado} other {# documentos não foram apagados}} (emitido ou já não existe).",
+      "failed": "Não foi possível apagar as faturas. Tenta novamente."
+    }
   },
   "clientDetail": {
     "back": "Voltar aos clientes",

@@ -1227,7 +1227,8 @@
     "stornoReason": "Storno faktury {number}",
     "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
     "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
-    "viesInvalidInput": "Neplatný formát DIČ pro VIES."
+    "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
+    "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů."
   },
   "invoiceDoc": {
     "titles": {
@@ -1788,7 +1789,8 @@
         "title": "Měsíční přehled",
         "desc": "Tabulka fakturace po měsících"
       }
-    }
+    },
+    "overdueDismiss": "Skrýt upozornění"
   },
   "expenseCategories": {
     "software": "Software",
@@ -1819,7 +1821,22 @@
     "colIssued": "Vystaveno",
     "colDue": "Splatnost",
     "colStatus": "Stav",
-    "colAmount": "Částka"
+    "colAmount": "Částka",
+    "bulk": {
+      "selectAll": "Vybrat vše",
+      "selected": "{count, plural, one {# vybraná} few {# vybrané} other {# vybraných}}",
+      "selectInvoice": "Vybrat doklad {number}",
+      "clear": "Zrušit výběr",
+      "delete": "Smazat",
+      "hint": "Smazat jde koncepty a nabídky. Vystavené faktury se ruší stornem.",
+      "confirmTitle": "{count, plural, one {Opravdu smazat # fakturu?} few {Opravdu smazat # faktury?} other {Opravdu smazat # faktur?}}",
+      "confirmBody": "Tuto akci nelze vrátit.",
+      "cancel": "Zrušit",
+      "confirm": "Smazat",
+      "deleted": "{count, plural, one {Smazána # faktura} few {Smazány # faktury} other {Smazáno # faktur}}",
+      "skipped": "{count, plural, one {# doklad se nesmazal} few {# doklady se nesmazaly} other {# dokladů se nesmazalo}} (vystavený nebo už neexistuje).",
+      "failed": "Faktury se nepodařilo smazat. Zkus to znovu."
+    }
   },
   "clientDetail": {
     "back": "Zpět na klienty",

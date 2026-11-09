@@ -1204,7 +1204,8 @@
     "stornoReason": "Storno faktury {number}",
     "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
     "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą.",
-    "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES."
+    "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
+    "bulkDeleteTooMany": "Jednorazowo można usunąć najwyżej {max} dokumentów."
   },
   "invoiceDoc": {
     "titles": {
@@ -1765,7 +1766,8 @@
         "title": "Przegląd miesięczny",
         "desc": "Fakturowanie miesięczne"
       }
-    }
+    },
+    "overdueDismiss": "Ukryj powiadomienie"
   },
   "expenseCategories": {
     "software": "Oprogramowanie",
@@ -1796,7 +1798,22 @@
     "colIssued": "Zrealizowane",
     "colDue": "Termin",
     "colStatus": "Status",
-    "colAmount": "Kwota"
+    "colAmount": "Kwota",
+    "bulk": {
+      "selectAll": "Zaznacz wszystko",
+      "selected": "{count, plural, one {# zaznaczona} few {# zaznaczone} other {# zaznaczonych}}",
+      "selectInvoice": "Zaznacz dokument {number}",
+      "clear": "Odznacz",
+      "delete": "Usuń",
+      "hint": "Usunąć można wersje robocze i oferty. Wystawione faktury anuluje się korektą (storno).",
+      "confirmTitle": "{count, plural, one {Na pewno usunąć # fakturę?} few {Na pewno usunąć # faktury?} other {Na pewno usunąć # faktur?}}",
+      "confirmBody": "Tej operacji nie można cofnąć.",
+      "cancel": "Anuluj",
+      "confirm": "Usuń",
+      "deleted": "{count, plural, one {Usunięto # fakturę} few {Usunięto # faktury} other {Usunięto # faktur}}",
+      "skipped": "{count, plural, one {# dokument nie został usunięty} few {# dokumenty nie zostały usunięte} other {# dokumentów nie zostało usuniętych}} (wystawiony lub już nie istnieje).",
+      "failed": "Nie udało się usunąć faktur. Spróbuj ponownie."
+    }
   },
   "clientDetail": {
     "back": "Powrót do klientów",
