@@ -2,13 +2,12 @@ import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
-import { FK, FK_LAYOUT } from '@/lib/design/tokens'
 
 const C = {
-  bg: FK.surface,
-  fg: FK.ink,
-  muted: FK.muted,
-  border: FK.line,
+  bg: '#ffffff',
+  fg: '#0c0c0e',
+  muted: '#6b7280',
+  border: '#ececef',
 }
 
 const cols = [
@@ -51,7 +50,7 @@ export function PublicFooter() {
   const t = useTranslations('footer')
   const locale = useLocale()
   return (
-    <footer style={{ borderTop: `1px solid ${C.border}`, paddingTop: 56, paddingBottom: 32, paddingLeft: FK_LAYOUT.gutter, paddingRight: FK_LAYOUT.gutter, maxWidth: FK_LAYOUT.maxWidth, margin: '0 auto' }}>
+    <footer style={{ borderTop: `1px solid ${C.border}`, padding: '64px 32px 32px', maxWidth: 1280, margin: '0 auto' }}>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-8 md:gap-12" style={{ marginBottom: 48 }}>
         <div>
           <div style={{ marginBottom: 16 }}>
@@ -63,14 +62,13 @@ export function PublicFooter() {
         </div>
         {cols.map(col => (
           <div key={col.title}>
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14, color: C.fg }}>{t(col.title)}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(col.title)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {col.items.filter(it => locale === 'cs' || !CS_ONLY.some(p => it.href.startsWith(p))).map(it => (
                 <Link
                   key={it.href}
                   href={it.href}
-                  className="hover:text-fk-ink"
-                  style={{ fontSize: 14, color: C.muted, textDecoration: 'none', padding: '2px 0' }}
+                  style={{ fontSize: 14, color: C.muted, textDecoration: 'none' }}
                 >
                   {t(it.label)}
                 </Link>

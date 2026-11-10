@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Check, CheckCircle2, ArrowRight, Minus, Loader2, ChevronDown } from 'lucide-react'
+import { CheckCircle2, ArrowRight, Zap, Minus, Loader2, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Link, getPathname } from '@/i18n/navigation'
 import { PRICES, featureKeysFor, type Tier } from '@/lib/pricing'
@@ -28,33 +28,32 @@ const plans: Plan[] = [
     monthly: PRICES.free.monthly,
     annual: PRICES.free.annual,
     accentColor: 'text-fk-ink',
-    // Karty dělí linky, ne barevné záře a přechody; doporučený Start má jen silnější zelený rámeček.
-    cardClass: 'border border-fk-line-strong bg-fk-surface',
-    btnClass: 'border border-fk-line-strong text-fk-ink hover:border-fk-ink',
+    cardClass: 'border border-fk-line bg-fk-surface shadow-fk-card',
+    btnClass: 'border-2 border-fk-line-strong text-fk-body hover:border-fk-accent-soft hover:text-fk-accent-strong',
     checkColor: 'text-fk-muted',
   },
   {
     id: 'start',
     badge: 'badgeStart',
-    badgeColor: 'text-fk-accent-strong',
+    badgeColor: 'bg-green-700',
     monthly: PRICES.start.monthly,
     annual: PRICES.start.annual,
     // Text v zelené na světle zeleném podkladu potřebuje kontrast aspoň 4,5:1 (green-600 měl 3,2:1).
     accentColor: 'text-fk-accent',
-    cardClass: 'border-2 border-fk-accent bg-fk-surface',
-    btnClass: 'bg-fk-accent text-white hover:bg-fk-accent-strong',
-    checkColor: 'text-fk-accent',
+    cardClass: 'border-2 border-green-500 bg-gradient-to-b from-green-50 to-white shadow-xl shadow-green-100',
+    btnClass: 'bg-fk-accent text-white hover:bg-fk-accent-strong shadow-lg shadow-green-200',
+    checkColor: 'text-green-600',
   },
   {
     id: 'pro',
     badge: 'badgePro',
-    badgeColor: 'text-fk-muted',
+    badgeColor: 'bg-yellow-500',
     monthly: PRICES.pro.monthly,
     annual: PRICES.pro.annual,
-    accentColor: 'text-fk-ink',
-    cardClass: 'border border-fk-line-strong bg-fk-surface',
-    btnClass: 'bg-fk-ink text-white hover:bg-fk-ink-2',
-    checkColor: 'text-fk-ink-2',
+    accentColor: 'text-yellow-700',
+    cardClass: 'border-2 border-yellow-400 bg-gradient-to-b from-yellow-50 to-white shadow-xl shadow-yellow-100',
+    btnClass: 'bg-yellow-500 text-slate-900 hover:bg-yellow-400 shadow-lg shadow-yellow-200',
+    checkColor: 'text-yellow-600',
   },
 ]
 
@@ -116,7 +115,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
               )}
             >
               {t('annually')}
-              <span className="text-fk-accent-strong text-xs font-semibold">
+              <span className="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                 {t('annualSave')}
               </span>
             </button>
@@ -133,25 +132,35 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
             return (
               <div
                 key={plan.id}
-                className={cn('rounded-fk-control p-7 flex flex-col relative md:grid md:grid-rows-subgrid md:row-span-4', plan.cardClass)}
+                className={cn('rounded-2xl p-7 flex flex-col relative md:grid md:grid-rows-subgrid md:row-span-4', plan.cardClass)}
               >
+                {plan.badge && (
+                  <div className={cn(
+                    'absolute -top-3.5 left-1/2 -translate-x-1/2 text-slate-900 text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 whitespace-nowrap',
+                    plan.id === 'start' && 'text-white',
+                    plan.badgeColor,
+                  )}>
+                    <Zap className="h-2.5 w-2.5" />
+                    {t(plan.badge)}
+                  </div>
+                )}
+
                 {/* Price */}
                 <div className="mb-5">
-                  <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
-                    <span className={cn('text-base font-semibold', plan.accentColor)}>{name}</span>
-                    {plan.badge && <span className={cn('text-xs font-medium', plan.badgeColor)}>{t(plan.badge)}</span>}
+                  <p className={cn('text-xs font-bold uppercase tracking-widest mb-3', plan.accentColor)}>
+                    {name}
                   </p>
                   <div className="flex items-end gap-1">
-                    <span className="text-4xl font-semibold tracking-tight text-fk-ink tabular-nums">{czk(price)}</span>
-                    <span className="text-lg font-semibold text-fk-ink mb-0.5">{t('currency')}</span>
+                    <span className="text-4xl font-bold text-fk-ink tabular-nums">{czk(price)}</span>
+                    <span className="text-lg font-bold text-fk-ink mb-0.5">{t('currency')}</span>
                     <span className="text-fk-muted mb-0.5 text-sm">{t('perMonth')}</span>
                   </div>
                   {plan.id === 'free' ? (
                     <p className="text-sm text-fk-muted mt-1.5">{t('foreverFree')}</p>
                   ) : annual && saving > 0 ? (
                     <p className="text-sm text-fk-muted mt-1.5">
-                      {t('perYear', { amount: czk(price * 12) })}
-                      <span className="block text-fk-accent-strong font-medium">{t('youSave', { amount: czk(saving) })}</span>
+                      {t('perYear', { amount: czk(price * 12) })} ·{' '}
+                      <span className="text-emerald-700 font-medium">{t('youSave', { amount: czk(saving) })}</span>
                     </p>
                   ) : (
                     <p className="text-sm text-fk-muted mt-1.5">
@@ -166,7 +175,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                 <ul className="space-y-2 text-sm mb-7 flex-1 md:content-start">
                   {keyBenefitsFor(plan.id, locale).map(f => (
                     <li key={f.key} className="flex items-start gap-2 text-fk-body">
-                      <Check aria-hidden strokeWidth={2.5} className={cn('mt-0.5 h-4 w-4 shrink-0', plan.checkColor)} />
+                      <CheckCircle2 aria-hidden className={cn('mt-0.5 h-4 w-4 shrink-0', plan.checkColor)} />
                       {t(`features.${f.key}` as 'features.invoices')}
                     </li>
                   ))}
@@ -177,7 +186,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                   <Link
                     href={isSignedIn ? '/dashboard' : '/sign-up'}
                     onClick={() => trackMarketingCta(isSignedIn ? 'dashboard' : 'sign_up', 'pricing', { locale, plan: 'free' })}
-                    className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-fk-control font-semibold transition-colors text-sm', plan.btnClass)}
+                    className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm', plan.btnClass)}
                   >
                     {isSignedIn ? t('dashboard') : t('startFree')}
                   </Link>
@@ -186,7 +195,7 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     type="button"
                     onClick={() => handleUpgrade(plan.id as 'start' | 'pro')}
                     disabled={loading === plan.id}
-                    className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-fk-control font-semibold transition-colors text-sm w-full disabled:opacity-70', plan.btnClass)}
+                    className={cn('flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition text-sm w-full disabled:opacity-70', plan.btnClass)}
                   >
                     {loading === plan.id
                       ? <><Loader2 className="h-4 w-4 animate-spin" /> {t('loading')}</>

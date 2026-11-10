@@ -261,8 +261,8 @@
     "startFree": "Crear cuenta gratis",
     "loading": "Cargando…",
     "choose": "Elige «{plan}»",
-    "badgeStart": "Para facturar regularmente",
-    "badgePro": "Todo en uno",
+    "badgeStart": "PARA FACTURAR REGULARMENTE",
+    "badgePro": "TODO EN UNO",
     "footnote": "¿Tienes un código de descuento? Introdúcelo al finalizar la compra para una suscripción mensual. Desactiva la renovación con un solo clic en «Configuración»: tu plan seguirá vigente hasta el final del periodo pagado.",
     "currencyNote": "Las suscripciones se cobran en coronas checas (CZK); tu banco las convierte a tu moneda.",
     "free": {
@@ -317,9 +317,14 @@
     "heroCta": "Crear factura sin registrarse",
     "toDashboard": "Ir al panel de control",
     "heroSecondary": "Crear cuenta gratis",
+    "heroBadges": [
+      "Facturas ilimitadas gratis",
+      "Cancela cuando quieras",
+      "Exporta tus datos cuando quieras"
+    ],
     "howKicker": "Cómo funciona",
     "howTitle": "Cómo crear una factura online",
-    "howText": "Cuatro pasos en el móvil: el panel, una factura nueva, el envío por correo con código QR de pago y el pago conciliado.",
+    "howText": "Desde el panel de control hasta el pago. Echa un vistazo a cómo funciona todo.",
     "learnMore": "Más información",
     "highlights": [
       {
@@ -337,7 +342,7 @@
     ],
     "featuresKicker": "Características",
     "featuresTitle": "Menos clics y más tiempo para tu trabajo",
-    "featuresText": "Las tres cosas que más haces: emitir una factura, conciliar pagos desde el extracto bancario y dejar que las facturas recurrentes se envíen solas (plan Pro).",
+    "featuresText": "Todo lo que un autónomo necesita para facturar de forma profesional. Nada que no necesite.",
     "rowSpeedTag": "Rapidez",
     "rowSpeedTitle": "De tus datos a una factura terminada",
     "rowSpeedText": "Plantillas, autocompletado de clientes y artículos, tipos de IVA de tu país. Fakturo recuerda cómo trabajas y te ofrece lo que realmente usas.",
@@ -450,25 +455,15 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "¿Te cambias de otra app? Sube un archivo CSV y tus clientes y facturas <strong>se transferirán solos</strong>. Si algo no funciona, nosotros nos encargaremos de transferirlo por ti sin coste alguno.",
     "pricingKicker": "Precios",
-    "pricingTitle": "Cuánto cuesta Fakturo",
-    "pricingText": "Free es gratis para siempre: facturas ilimitadas para hasta 5 clientes. Start cuesta {start} y Pro {pro} al mes, menos con pago anual.",
+    "pricingTitle": "Precios sin trampa alguna",
+    "pricingText": "Empieza gratis y paga solo cuando la app realmente te resulte rentable.",
     "ctaTitle": "Prepara tu próxima factura online",
-    "ctaText": "Cuenta gratuita para hasta 5 clientes, sin tarjeta. Cancela cuando quieras y descarga tus facturas en PDF y CSV.",
+    "ctaText": "Facturas ilimitadas gratis. Sin compromiso. Sin sorpresas.",
     "ctaButton": "Crear cuenta gratis",
     "ldDescription": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
     "ldSubCategory": "Facturación",
     "trustDetails": "Operador y datos",
-    "trustContact": "Contacto y soporte",
-    "proofCaption": "Un PDF real del generador de Fakturo. Todos los datos y la cuenta son inventados.",
-    "shotInvoiceAlt": "Factura n.º 2026042 creada en Fakturo como PDF: proveedora Jana Nováková, cliente Studio Pixel s.r.o., tres conceptos, código QR de pago e importe a pagar. Los datos son inventados.",
-    "shotDashboardAlt": "El panel de Fakturo: ingresos, gastos, beneficio neto, gráfico anual de ingresos y gastos y gastos por categoría.",
-    "shotInvoicesAlt": "La lista de facturas de Fakturo con los estados Enviada, Pagada, Vencida y Borrador y pestañas de filtro.",
-    "shotEditorAlt": "El editor de facturas de Fakturo: datos del documento, proveedor, cliente y resumen con el código QR de pago.",
-    "shotClientAlt": "El formulario de cliente de Fakturo con número de empresa, NIF-IVA y comprobación en VIES.",
-    "shotTabDashboard": "Panel",
-    "shotTabInvoices": "Facturas",
-    "shotTabEditor": "Nueva factura",
-    "shotsLabel": "Capturas de la aplicación Fakturo"
+    "trustContact": "Contacto y soporte"
   },
   "phoneDemo": {
     "steps": [

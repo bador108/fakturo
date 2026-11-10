@@ -261,8 +261,8 @@
     "startFree": "Vytvoriť účet zadarmo",
     "loading": "Načítava sa…",
     "choose": "Vyberte si {plan}",
-    "badgeStart": "Pre pravidelnú fakturáciu",
-    "badgePro": "Všetko v jednom",
+    "badgeStart": "PRE PRAVIDELNÚ FAKTURÁCIU",
+    "badgePro": "VŠETKO V JEDNOM",
     "footnote": "Máte zľavový kód? Zadajte ho pri platbe za mesačné predplatné. Obnovenie predplatného môžete vypnúť jedným prepínačom v nastaveniach – váš tarif bude platiť až do konca zaplateného obdobia.",
     "currencyNote": "Predplatné sa účtuje v českých korunách (CZK); vaša banka ho prepočíta na vašu menu.",
     "free": {
@@ -317,9 +317,14 @@
     "heroCta": "Vystaviť faktúru bez registrácie",
     "toDashboard": "Prejsť na hlavnú obrazovku",
     "heroSecondary": "Vytvoriť účet zadarmo",
+    "heroBadges": [
+      "Neobmedzený počet faktúr zadarmo",
+      "Zrušiť kedykoľvek",
+      "Údaje si kedykoľvek stiahnete"
+    ],
     "howKicker": "Ako to funguje",
     "howTitle": "Ako vystaviť faktúru online",
-    "howText": "Štyri kroky v telefóne: prehľad, nová faktúra, odoslanie e-mailom s QR platbou a spárovaná platba z výpisu.",
+    "howText": "Od hlavnej obrazovky až po platbu. Pozrite sa, ako to celé funguje.",
     "learnMore": "Zistiť viac",
     "highlights": [
       {
@@ -337,7 +342,7 @@
     ],
     "featuresKicker": "Funkcie",
     "featuresTitle": "Menej klikania, viac času na vašu prácu",
-    "featuresText": "Tri veci, ktoré vo Fakture robíte najčastejšie: vystavíte faktúru, spárujete platby z výpisu a opakované faktúry necháte odchádzať samé (v pláne Pro).",
+    "featuresText": "Všetko, čo freelancer potrebuje na profesionálne fakturovanie. Nič, čo nepotrebuje.",
     "rowSpeedTag": "Rýchlosť",
     "rowSpeedTitle": "Od údajov k hotovej faktúre",
     "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
@@ -450,25 +455,15 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Prechádzate z inej aplikácie? Nahrajte export v formáte CSV a vaši klienti a faktúry <strong>sa prenesú automaticky</strong>. Ak niečo nefunguje, prenesieme to za vás bezplatne.",
     "pricingKicker": "Ceny",
-    "pricingTitle": "Koľko Fakturo stojí",
-    "pricingText": "Free je zadarmo natrvalo: neobmedzene faktúr pre až 5 klientov. Start stojí {start} a Pro {pro} mesačne, pri ročnej platbe menej.",
+    "pricingTitle": "Ceny bez háčikov",
+    "pricingText": "Začnite zadarmo, platíte až vtedy, keď sa aplikácia skutočne oplatí.",
     "ctaTitle": "Pripravte si ďalšiu faktúru online",
-    "ctaText": "Účet zadarmo pre až 5 klientov, bez platobnej karty. Zrušíte ho kedykoľvek a faktúry si stiahnete v PDF aj CSV.",
+    "ctaText": "Neobmedzený počet faktúr zadarmo. Bez záväzkov. Bez prekvapení.",
     "ctaButton": "Vytvoriť účet zadarmo",
     "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
     "ldSubCategory": "Fakturácia",
     "trustDetails": "Prevádzkovateľ a údaje",
-    "trustContact": "Kontakt a podpora",
-    "proofCaption": "Skutočné PDF z generátora Fakturo. Údaje aj účet sú vymyslené.",
-    "shotInvoiceAlt": "Faktúra č. 2026042 vytvorená vo Fakture ako PDF: dodávateľ Jana Nováková, odberateľ Studio Pixel s.r.o., tri položky, QR platba a suma na úhradu. Údaje sú vymyslené.",
-    "shotDashboardAlt": "Prehľad v aplikácii Fakturo: celkové príjmy, výdavky, čistý zisk, graf príjmov a výdavkov za rok a výdavky podľa kategórií.",
-    "shotInvoicesAlt": "Zoznam faktúr v aplikácii Fakturo so stavmi Odoslané, Zaplatené, Po splatnosti a Koncept a so záložkami na filtrovanie.",
-    "shotEditorAlt": "Editor faktúry v aplikácii Fakturo: údaje dokladu, dodávateľ, odberateľ a súhrn s QR platbou.",
-    "shotClientAlt": "Formulár odberateľa v aplikácii Fakturo s IČO, DIČ a overením DIČ vo VIES.",
-    "shotTabDashboard": "Prehľad",
-    "shotTabInvoices": "Faktúry",
-    "shotTabEditor": "Nová faktúra",
-    "shotsLabel": "Snímky z aplikácie Fakturo"
+    "trustContact": "Kontakt a podpora"
   },
   "phoneDemo": {
     "steps": [
