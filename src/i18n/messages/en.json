@@ -80,7 +80,11 @@
     "gdpr": "Privacy policy",
     "terms": "Terms of service",
     "rights": "© {year} Fakturo. All rights reserved.",
-    "generator": "Invoice generator"
+    "generator": "Invoice generator",
+    "freeInvoice": "Free online invoice",
+    "onlineInvoices": "Online invoicing",
+    "createInvoice": "How to create an invoice",
+    "guideNoVat": "Invoice without VAT"
   },
   "sidebar": {
     "groupMain": "Main",
@@ -941,7 +945,7 @@
     "metaTitle": "Recurring invoices: automatic monthly invoicing – Fakturo",
     "metaDescription": "Create an invoice once. Send it every month automatically. Ideal for retainers, subscriptions and repeat work.",
     "badge": "Part of the Pro plan",
-    "titleA": "Create an invoice once",
+    "titleA": "Recurring invoices: automatic monthly invoicing",
     "titleB": "Send it every month automatically",
     "text": "Ideal for retainers, subscriptions and repeat work. Set it up once, then look after your work — not the paperwork.",
     "cta": "Try it free",

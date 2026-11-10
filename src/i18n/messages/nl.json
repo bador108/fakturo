@@ -80,7 +80,11 @@
     "gdpr": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
     "rights": "© {year} Fakturo. Alle rechten voorbehouden.",
-    "generator": "Factuurgenerator"
+    "generator": "Factuurgenerator",
+    "freeInvoice": "Gratis online factuur",
+    "onlineInvoices": "Online facturen",
+    "createInvoice": "Factuur online maken",
+    "guideNoVat": "Factuur zonder btw"
   },
   "sidebar": {
     "groupMain": "Hoofdpagina",
@@ -941,7 +945,7 @@
     "metaTitle": "Terugkerende facturen: elke maand automatisch factureren – Fakturo",
     "metaDescription": "Maak één keer een factuur aan. Verstuur die elke maand automatisch. Ideaal voor vaste opdrachten, abonnementen en terugkerend werk.",
     "badge": "Onderdeel van het Pro-abonnement",
-    "titleA": "Maak één keer een factuur aan",
+    "titleA": "Periodieke facturatie: automatische herhalingsfacturen",
     "titleB": "Stuur het elke maand automatisch",
     "text": "Ideaal voor vaste opdrachten, abonnementen en terugkerend werk. Stel het een keer in, en houd je daarna bezig met je werk — niet met het papierwerk.",
     "cta": "Probeer het gratis",

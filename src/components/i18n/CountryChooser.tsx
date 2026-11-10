@@ -109,7 +109,7 @@ export function CountryChooser() {
             </button>
           </div>
 
-          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">{c.country}</p>
+          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-600">{c.country}</p>
           <div role="radiogroup" aria-label={c.country} className="stagger mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {order.map(code => {
               const on = code === country
@@ -133,7 +133,7 @@ export function CountryChooser() {
             })}
           </div>
 
-          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-400">{c.language}</p>
+          <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-600">{c.language}</p>
           <div role="radiogroup" aria-label={c.language} className="mt-3 flex flex-wrap gap-1.5">
             {LOCALES.map(l => (
               <button

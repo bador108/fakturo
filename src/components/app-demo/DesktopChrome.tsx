@@ -28,7 +28,7 @@ export function DesktopSidebar({ active, hover }: { active: string; hover?: stri
   const t = useTranslations('appDemo')
   return (
     <aside className="w-[232px] shrink-0 flex flex-col px-3 pt-5 pb-4" style={{ background: SURFACE, borderRight: `1px solid ${BORDER}` }}>
-      <div className="px-3 h-8 flex items-center"><Image src="/logo.png" alt="" width={118} height={24} /></div>
+      <div className="px-3 h-8 flex items-center"><Image src="/logo.png" alt="Fakturo" width={118} height={24} /></div>
       <div
         className="mt-5 mx-1 flex items-center justify-center gap-2 rounded-full text-sm font-semibold text-white"
         style={{ height: 40, background: '#15803d', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px rgba(21,128,61,0.25)' }}

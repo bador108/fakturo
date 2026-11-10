@@ -87,7 +87,11 @@
     "guideCorrection": "Opravný doklad a dobropis",
     "guideWhat": "Co je faktura",
     "guideAbroad": "Faktura do zahraničí",
-    "vatCalculator": "Kalkulačka DPH"
+    "vatCalculator": "Kalkulačka DPH",
+    "freeInvoice": "Faktura online zdarma",
+    "onlineInvoices": "Faktury online",
+    "createInvoice": "Vystavit fakturu online",
+    "guideNoVat": "Faktura bez DPH"
   },
   "sidebar": {
     "groupMain": "Hlavní",
@@ -964,7 +968,7 @@
     "metaTitle": "Pravidelná fakturace: opakované faktury automaticky každý měsíc – Fakturo",
     "metaDescription": "Vystav fakturu jednou. Posílej ji každý měsíc automaticky. Ideální pro retainery, předplatné a opakované zakázky.",
     "badge": "Součást Pro plánu",
-    "titleA": "Vystav fakturu jednou",
+    "titleA": "Pravidelná fakturace: opakované faktury automaticky",
     "titleB": "Posílej ji každý měsíc automaticky",
     "text": "Ideální pro retainery, předplatné a opakované zakázky. Jednou nastavíš, pak se staráš o práci — ne o papírování.",
     "cta": "Vyzkoušet zdarma",

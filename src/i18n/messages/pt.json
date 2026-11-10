@@ -80,7 +80,11 @@
     "gdpr": "Política de privacidade",
     "terms": "Termos de serviço",
     "rights": "© {year} Fakturo. Todos os direitos reservados.",
-    "generator": "Gerador de faturas"
+    "generator": "Gerador de faturas",
+    "freeInvoice": "Fatura online grátis",
+    "onlineInvoices": "Faturas online",
+    "createInvoice": "Criar uma fatura online",
+    "guideNoVat": "Fatura sem IVA"
   },
   "sidebar": {
     "groupMain": "Página principal",
@@ -941,7 +945,7 @@
     "metaTitle": "Faturas recorrentes: faturação automática todos os meses – Fakturo",
     "metaDescription": "Cria uma fatura uma vez. Envia-a automaticamente todos os meses. Ideal para contratos de prestação de serviços, assinaturas e trabalhos recorrentes.",
     "badge": "Parte do plano Pro",
-    "titleA": "Cria uma fatura uma vez",
+    "titleA": "Faturação recorrente: faturas automáticas todos os meses",
     "titleB": "Envia-o automaticamente todos os meses",
     "text": "Ideal para contratos de prestação de serviços, assinaturas e trabalhos recorrentes. Configura uma vez e depois dedica-te ao teu trabalho — não à papelada.",
     "cta": "Experimenta grátis",

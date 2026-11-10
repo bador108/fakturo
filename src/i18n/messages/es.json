@@ -80,7 +80,11 @@
     "gdpr": "Política de privacidad",
     "terms": "Condiciones de uso",
     "rights": "© {year} Fakturo. Todos los derechos reservados.",
-    "generator": "Generador de facturas"
+    "generator": "Generador de facturas",
+    "freeInvoice": "Factura online gratis",
+    "onlineInvoices": "Facturas online",
+    "createInvoice": "Crear una factura online",
+    "guideNoVat": "Factura sin IVA"
   },
   "sidebar": {
     "groupMain": "Principal",
@@ -941,7 +945,7 @@
     "metaTitle": "Facturas periódicas: facturación automática cada mes – Fakturo",
     "metaDescription": "Crea una factura una vez. Envíala cada mes automáticamente. Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes.",
     "badge": "Parte del plan Pro",
-    "titleA": "Crea una factura de una vez",
+    "titleA": "Facturación periódica: facturas recurrentes automáticamente",
     "titleB": "Envíalo cada mes automáticamente",
     "text": "Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes. Configúralo una vez y luego dedícate a tu trabajo, no al papeleo.",
     "cta": "Pruébala gratis",

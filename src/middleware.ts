@@ -81,6 +81,12 @@ function localize(req: NextRequest): NextResponse {
   const pageLocale = localeOf(pathname)
   const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
   const barePath = pageLocale ? pathname.slice(pageLocale.length + 1) || '/' : pathname
+  // Čeština je bez prefixu. /cs a /cs/cenik musí jít trvale na / a /cenik, ne dočasně (307).
+  if (pageLocale === DEFAULT_LOCALE) {
+    const url = req.nextUrl.clone()
+    url.pathname = barePath
+    return NextResponse.redirect(url, 308)
+  }
   const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph'
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.

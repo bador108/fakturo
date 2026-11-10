@@ -80,7 +80,11 @@
     "gdpr": "Politique de confidentialité",
     "terms": "Conditions générales",
     "rights": "© {year} Fakturo. Tous droits réservés.",
-    "generator": "Générateur de factures"
+    "generator": "Générateur de factures",
+    "freeInvoice": "Facture en ligne gratuite",
+    "onlineInvoices": "Factures en ligne",
+    "createInvoice": "Créer une facture en ligne",
+    "guideNoVat": "Facture sans TVA"
   },
   "sidebar": {
     "groupMain": "Principal",
@@ -941,7 +945,7 @@
     "metaTitle": "Factures récurrentes : facturation automatique chaque mois – Fakturo",
     "metaDescription": "Créez une facture une fois. Envoyez-la chaque mois automatiquement. Idéal pour les forfaits, les abonnements et les missions répétées.",
     "badge": "Inclus dans la formule Pro",
-    "titleA": "Créez une facture une fois",
+    "titleA": "Facturation récurrente : factures automatiques chaque mois",
     "titleB": "Envoyez-la chaque mois automatiquement",
     "text": "Idéal pour les forfaits, les abonnements et les missions répétées. Configurez-le une fois, puis occupez-vous de votre travail, pas de la paperasse.",
     "cta": "Essayer gratuitement",
