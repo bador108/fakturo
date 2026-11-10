@@ -2028,6 +2028,15 @@
     "save": "Speichern und neu laden",
     "hint": "Bestehende Rechnungen ändern sich nicht."
   },
+  "messagesPage": {
+    "title": "Nachrichten",
+    "subtitle": "Deine Nachrichten mit Fakturo: Supportfragen, Ideen, Anfragen zur Datenübernahme und Nachrichten aus dem Kontaktformular. Neueste zuerst.",
+    "empty": "Noch keine Nachrichten.",
+    "loadFailed": "Die Nachrichten konnten gerade nicht geladen werden. Versuche es gleich noch einmal.",
+    "sourceContact": "Kontaktformular",
+    "sourceApp": "Aus der App",
+    "sourceImport": "Datenübernahme"
+  },
   "settingsPage": {
     "yourName": "Dein Name",
     "navSubscription": "Abonnement",
@@ -2038,6 +2047,7 @@
     "navMatching": "Zahlungsabgleich",
     "navExport": "Datenexport",
     "navCursor": "Cursor",
+    "navAdmin": "Verwaltung",
     "navAria": "Bereiche der Einstellungen",
     "title": "Einstellungen",
     "subtitle": "Abonnement, Rechnungsangaben und Automatisierung",
@@ -2067,6 +2077,8 @@
     "accountant": "Unterlagen für deine Steuerberatung",
     "cursorTitle": "Cursor",
     "cursorText": "Wie der Cursor in der App aussieht. Gilt nur für diesen Browser und dieses Gerät.",
+    "adminTitle": "Fakturo-Verwaltung",
+    "adminText": "Sammel-Mahnungen und Rabattgutscheine. Nur für Administratoren sichtbar.",
     "exportYear": "Exportjahr",
     "accountingTitle": "Exporte für Buchhaltungsprogramme",
     "accountingUpsell": "UBL, Xero, QuickBooks und ein Link, über den deine Buchhaltung alles selbst lädt – ab dem Tarif Start.",

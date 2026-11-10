@@ -2028,6 +2028,15 @@
     "save": "Zapisz i odśwież",
     "hint": "Istniejące faktury pozostaną bez zmian."
   },
+  "messagesPage": {
+    "title": "Wiadomości",
+    "subtitle": "Twoje wiadomości z Fakturo: pytania do wsparcia, pomysły, prośby o przeniesienie danych i wiadomości z formularza kontaktowego. Najnowsze na górze.",
+    "empty": "Brak wiadomości.",
+    "loadFailed": "Nie udało się teraz wczytać wiadomości. Spróbuj ponownie za chwilę.",
+    "sourceContact": "Formularz kontaktowy",
+    "sourceApp": "Z aplikacji",
+    "sourceImport": "Przeniesienie danych"
+  },
   "settingsPage": {
     "yourName": "Twoje imię",
     "navSubscription": "Subskrypcja",
@@ -2038,6 +2047,7 @@
     "navMatching": "Porównywanie płatności",
     "navExport": "Eksport danych",
     "navCursor": "Kursor",
+    "navAdmin": "Administracja",
     "navAria": "Sekcje ustawień",
     "title": "Ustawienia",
     "subtitle": "Subskrypcja, szczegóły faktur i automatyzacja",
@@ -2067,6 +2077,8 @@
     "accountant": "Dokumenty dla księgowego",
     "cursorTitle": "Kursor",
     "cursorText": "Jak wygląda kursor w aplikacji. Dotyczy tylko tej przeglądarki i tego urządzenia.",
+    "adminTitle": "Administracja Fakturo",
+    "adminText": "Zbiorcze przypomnienia i kupony rabatowe. Widoczne tylko dla administratora.",
     "exportYear": "Rok eksportu",
     "accountingTitle": "Eksport do programów księgowych",
     "accountingUpsell": "UBL, Xero, QuickBooks i link, przez który księgowa sama pobierze dokumenty — od planu Start.",

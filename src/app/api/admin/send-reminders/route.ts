@@ -21,7 +21,7 @@ export async function GET() {
 }
 
 // Owner-only manual trigger for the reminders cron — no CRON_SECRET needed,
-// gated by the same isAdmin() check as /zpravy.
+// gated by isAdmin(); the button lives in Settings → Správa (admin only).
 export async function POST(req: Request) {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

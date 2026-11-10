@@ -9,7 +9,7 @@ import { Sidebar } from '@/components/Sidebar'
 import { AppClerkProvider } from '@/components/auth/AppClerkProvider'
 import { TopbarAccount } from '@/components/TopbarAccount'
 import { createServiceClient } from '@/lib/supabase'
-import { isAdmin, getEffectivePlan } from '@/lib/stripe'
+import { getEffectivePlan } from '@/lib/stripe'
 import { insertUser, regionForNewUser } from '@/lib/ensureUser'
 import { AppCountryProvider } from '@/components/i18n/AppCountry'
 import { PwaRouteLoading } from '@/components/pwa/PwaLaunchScreen'
@@ -54,7 +54,7 @@ async function DashboardAccountLayout({ children }: { children: React.ReactNode 
     <AppCountryProvider country={country}>
     <AppClerkProvider>
     <div className="flex h-dvh md:overflow-hidden bg-paper">
-      <Sidebar isOwner={isAdmin(email)} planLabel={planLabel} mobileActions={<TopbarAccount planLabel={planLabel} compact />} />
+      <Sidebar planLabel={planLabel} mobileActions={<TopbarAccount planLabel={planLabel} compact />} />
       <main className="flex-1 pt-20 px-4 pb-6 md:pt-10 md:px-10 md:pb-10 overflow-auto">
         <div className="hidden md:flex justify-end mb-6">
           <TopbarAccount planLabel={planLabel} />

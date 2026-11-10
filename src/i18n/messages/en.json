@@ -2028,6 +2028,15 @@
     "save": "Save and reload",
     "hint": "Existing invoices won’t change."
   },
+  "messagesPage": {
+    "title": "Messages",
+    "subtitle": "Your messages with Fakturo: support questions, ideas, data import requests and contact form messages. Newest first.",
+    "empty": "No messages yet.",
+    "loadFailed": "Messages could not be loaded right now. Please try again shortly.",
+    "sourceContact": "Contact form",
+    "sourceApp": "From the app",
+    "sourceImport": "Data import"
+  },
   "settingsPage": {
     "yourName": "Your name",
     "navSubscription": "Subscription",
@@ -2038,6 +2047,7 @@
     "navMatching": "Payment matching",
     "navExport": "Data export",
     "navCursor": "Cursor",
+    "navAdmin": "Admin",
     "navAria": "Settings sections",
     "title": "Settings",
     "subtitle": "Subscription, invoice details and automation",
@@ -2067,6 +2077,8 @@
     "accountant": "Records for your accountant",
     "cursorTitle": "Cursor",
     "cursorText": "How the cursor looks in the app. Applies to this browser and device only.",
+    "adminTitle": "Fakturo admin",
+    "adminText": "Bulk reminders and discount coupons. Visible to admins only.",
     "exportYear": "Export year",
     "accountingTitle": "Accounting software exports",
     "accountingUpsell": "UBL, Xero, QuickBooks and a link your accountant downloads everything from — from the Start plan.",

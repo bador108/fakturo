@@ -1,57 +1,43 @@
 import { auth } from '@clerk/nextjs/server'
-import { redirect } from 'next/navigation'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { createServiceClient } from '@/lib/supabase'
-import { isAppOwner, isAdmin } from '@/lib/stripe'
+import { loadOwnMessages, type InboxDb, type OwnMessage } from '@/lib/inbox/own-messages'
+import { logRuntimeError } from '@/lib/runtime-log'
 import { cn } from '@/lib/utils'
-import { SendRemindersButton } from '@/components/SendRemindersButton'
-import { CouponsPanel } from '@/components/CouponsPanel'
 
-interface InboxMessage {
-  id: string
-  source: 'contact' | 'support'
-  category: string
-  name: string | null
-  email: string | null
-  subject: string
-  message: string
-  status: 'new' | 'read' | 'resolved'
-  created_at: string
-}
-
-const sourceLabel: Record<string, string> = { contact: 'Kontakt', support: 'In-app' }
-
+// Osobní schránka: každý přihlášený vidí jen svoje zprávy s Fakturem.
 export default async function ZpravyPage() {
   const { userId } = await auth()
   if (!userId) return null
 
+  const t = await getTranslations('messagesPage')
+  const locale = await getLocale()
   const db = createServiceClient()
   const { data: user } = await db.from('users').select('email').eq('id', userId).single()
-  if (!isAdmin(user?.email)) redirect('/dashboard')
 
-  const { data } = await db
-    .from('inbox_messages')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100)
+  let messages: OwnMessage[] = []
+  let failed = false
+  try {
+    messages = await loadOwnMessages(db as unknown as InboxDb, { userId, email: user?.email })
+  } catch {
+    failed = true
+    logRuntimeError({ source: 'handled', area: 'database', code: 'DATABASE_QUERY_FAILED', method: 'GET' })
+  }
 
-  const messages = (data ?? []) as InboxMessage[]
+  const sourceLabel = { contact: t('sourceContact'), support: t('sourceApp'), import: t('sourceImport') }
 
   return (
     <div className="max-w-page">
-      <h1 className="text-xl font-bold text-slate-900 mb-1">Zprávy</h1>
-      <p className="text-sm text-slate-500 mb-4">Kontaktní formulář a zpětná vazba z aplikace. Zpráv celkem: {messages.length}.</p>
-      <div className="mb-6">
-        <SendRemindersButton />
-      </div>
-      {isAppOwner(user?.email) && (
-        <div className="mb-6">
-          <CouponsPanel />
-        </div>
-      )}
+      <h1 className="text-xl font-bold text-slate-900 mb-1">{t('title')}</h1>
+      <p className="text-sm text-slate-500 mb-6">{t('subtitle')}</p>
 
-      {messages.length === 0 ? (
+      {failed ? (
+        <div role="alert" className="bg-white rounded-xl border border-slate-100 shadow-sm p-8 text-center text-sm text-slate-500">
+          {t('loadFailed')}
+        </div>
+      ) : messages.length === 0 ? (
         <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-8 text-center text-sm text-slate-400">
-          Zatím žádné zprávy.
+          {t('empty')}
         </div>
       ) : (
         <div className="space-y-3">
@@ -62,17 +48,11 @@ export default async function ZpravyPage() {
                   'text-xs font-medium px-2 py-0.5 rounded-full',
                   m.source === 'contact' ? 'bg-slate-100 text-slate-600' : 'bg-emerald-50 text-emerald-600'
                 )}>
-                  {sourceLabel[m.source] ?? m.source}
+                  {sourceLabel[m.source]}
                 </span>
-                <span className="text-xs text-slate-400">{new Date(m.created_at).toLocaleString('cs-CZ')}</span>
-                {m.status === 'new' && (
-                  <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-500">Nová</span>
-                )}
+                <span className="text-xs text-slate-400">{new Date(m.created_at).toLocaleString(locale)}</span>
               </div>
               <p className="text-sm font-semibold text-slate-900 mb-1">{m.subject}</p>
-              {(m.name || m.email) && (
-                <p className="text-xs text-slate-400 mb-2">{[m.name, m.email].filter(Boolean).join(' · ')}</p>
-              )}
               <p className="text-sm text-slate-600 whitespace-pre-wrap">{m.message}</p>
             </div>
           ))}
