@@ -1428,7 +1428,10 @@
     "viesValidNamed": "IČ DPH je vo VIES platné ({name}).",
     "viesInvalid": "IČ DPH vo VIES nie je platné.",
     "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
-    "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak."
+    "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak.",
+    "savedButton": "Uložené",
+    "savedDraft": "Koncept uložený",
+    "savedIssued": "Faktúra uložená"
   },
   "recurringForm": {
     "title": "Nová opakovaná faktúra",
@@ -1817,7 +1820,19 @@
       "deleted": "{count, plural, one {Zmazaná # faktúra} few {Zmazané # faktúry} other {Zmazaných # faktúr}}",
       "skipped": "{count, plural, one {# doklad sa nezmazal} few {# doklady sa nezmazali} other {# dokladov sa nezmazalo}} (vystavený alebo už neexistuje).",
       "failed": "Faktúry sa nepodarilo zmazať. Skús to znova."
-    }
+    },
+    "searchShort": "Klient alebo číslo",
+    "periodLabel": "Obdobie",
+    "statusLabel": "Stav dokladu",
+    "period": {
+      "year": "Tento rok",
+      "month": "Tento mesiac",
+      "lastMonth": "Minulý mesiac",
+      "lastYear": "Vlani",
+      "all": "Celé obdobie"
+    },
+    "summary": "{count, plural, one {# doklad} few {# doklady} other {# dokladov}}",
+    "summaryOverdue": "po splatnosti <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Späť na klientov",
@@ -2309,5 +2324,51 @@
     "invoicesTitle": "Vystavené faktúry {year}",
     "empty": "V tomto roku nie sú žiadne vystavené faktúry.",
     "footer": "Odkaz je len na čítanie. Majiteľ účtu ho môže kedykoľvek zrušiť."
+  },
+  "onboarding": {
+    "stepOf": "Krok {step} z {total}",
+    "steps": {
+      "supplier": "Tvoje údaje",
+      "client": "Prvý klient",
+      "invoice": "Prvá faktúra"
+    },
+    "close": "Zavrieť sprievodcu",
+    "later": "Doplním neskôr",
+    "continue": "Pokračovať",
+    "aresLoad": "Načítať z ARES",
+    "aresFailed": "Firmu sa v ARES nepodarilo nájsť. Vyplň údaje ručne.",
+    "saveFailed": "Uložiť sa nepodarilo. Skús to znova alebo to doplň neskôr.",
+    "nameRequired": "Vyplň meno alebo názov firmy.",
+    "reopen": "Zobraziť sprievodcu prvou faktúrou",
+    "name": "Meno alebo názov firmy",
+    "address": "Ulica a číslo",
+    "city": "Mesto",
+    "zip": "PSČ",
+    "supplier": {
+      "bubble": "Ahoj, ja som Faktík! Začneme tvojimi údajmi. Vyplníš ich len raz a potom sa na faktúry doplnia samy.",
+      "hintAres": "Stačí IČO, zvyšok doplníme z ARES.",
+      "hint": "Objavia sa na každej tvojej faktúre.",
+      "bank": "Číslo účtu",
+      "bankPlaceholder": "napr. SK31 1200 0000 1987 4263 7541"
+    },
+    "client": {
+      "bubble": "Super! Komu budeš fakturovať? Ulož si prvého klienta a nabudúce ho len vyberieš zo zoznamu.",
+      "hint": "Stačí meno alebo názov firmy, zvyšok doplníš kedykoľvek.",
+      "email": "E-mail pre faktúry"
+    },
+    "invoice": {
+      "bubble": "Posledný krok! Tvoje údaje sa na faktúru doplnia samy, klienta vyberieš zo zoznamu.",
+      "hint": "Doplníš položky a cenu, zvyšok je pripravený.",
+      "cta": "Vytvoriť prvú faktúru"
+    },
+    "praise": {
+      "title": "Prvá faktúra je hotová!",
+      "text": "Faktúra {number} pre {client} je uložená. Išlo ti to skvele.",
+      "textShort": "Faktúra {number} je uložená. Išlo ti to skvele.",
+      "stepsDone": "Splnené kroky: 3 z 3",
+      "email": "Poslať klientovi e-mailom",
+      "pdf": "Stiahnuť PDF",
+      "close": "Zavrieť"
+    }
   }
 }

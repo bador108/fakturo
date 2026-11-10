@@ -1428,7 +1428,10 @@
     "viesValidNamed": "USt-IdNr. ist in VIES gültig ({name}).",
     "viesInvalid": "USt-IdNr. ist in VIES ungültig.",
     "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
-    "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen."
+    "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen.",
+    "savedButton": "Gespeichert",
+    "savedDraft": "Entwurf gespeichert",
+    "savedIssued": "Rechnung gespeichert"
   },
   "recurringForm": {
     "title": "Neue wiederkehrende Rechnung",
@@ -1817,7 +1820,19 @@
       "deleted": "{count, plural, one {# Rechnung gelöscht} other {# Rechnungen gelöscht}}",
       "skipped": "{count, plural, one {# Beleg wurde nicht gelöscht} other {# Belege wurden nicht gelöscht}} (ausgestellt oder nicht mehr vorhanden).",
       "failed": "Die Rechnungen konnten nicht gelöscht werden. Bitte versuche es erneut."
-    }
+    },
+    "searchShort": "Kunde oder Nummer",
+    "periodLabel": "Zeitraum",
+    "statusLabel": "Belegstatus",
+    "period": {
+      "year": "Dieses Jahr",
+      "month": "Dieser Monat",
+      "lastMonth": "Letzter Monat",
+      "lastYear": "Letztes Jahr",
+      "all": "Gesamter Zeitraum"
+    },
+    "summary": "{count, plural, one {# Beleg} other {# Belege}}",
+    "summaryOverdue": "überfällig <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Zurück zu den Kunden",
@@ -2309,5 +2324,51 @@
     "invoicesTitle": "Ausgestellte Rechnungen {year}",
     "empty": "In diesem Jahr gibt es keine ausgestellten Rechnungen.",
     "footer": "Der Link ist schreibgeschützt. Der Kontoinhaber kann ihn jederzeit widerrufen."
+  },
+  "onboarding": {
+    "stepOf": "Schritt {step} von {total}",
+    "steps": {
+      "supplier": "Deine Daten",
+      "client": "Erster Kunde",
+      "invoice": "Erste Rechnung"
+    },
+    "close": "Anleitung schließen",
+    "later": "Später ergänzen",
+    "continue": "Weiter",
+    "aresLoad": "Aus ARES laden",
+    "aresFailed": "Die Firma wurde in ARES nicht gefunden. Bitte gib die Daten manuell ein.",
+    "saveFailed": "Speichern fehlgeschlagen. Versuche es erneut oder ergänze es später.",
+    "nameRequired": "Gib einen Namen oder Firmennamen ein.",
+    "reopen": "Anleitung zur ersten Rechnung anzeigen",
+    "name": "Name oder Firmenname",
+    "address": "Straße und Hausnummer",
+    "city": "Ort",
+    "zip": "PLZ",
+    "supplier": {
+      "bubble": "Hallo, ich bin Faktík! Wir beginnen mit deinen Daten. Du gibst sie einmal ein, danach stehen sie auf jeder Rechnung.",
+      "hintAres": "Die IČO genügt, den Rest ergänzen wir aus ARES.",
+      "hint": "Sie erscheinen auf jeder deiner Rechnungen.",
+      "bank": "Bankkonto",
+      "bankPlaceholder": "z. B. DE89 3704 0044 0532 0130 00"
+    },
+    "client": {
+      "bubble": "Super! Wem stellst du Rechnungen? Speichere deinen ersten Kunden, beim nächsten Mal wählst du ihn einfach aus.",
+      "hint": "Ein Name genügt, den Rest kannst du jederzeit ergänzen.",
+      "email": "E-Mail für Rechnungen"
+    },
+    "invoice": {
+      "bubble": "Letzter Schritt! Deine Daten werden automatisch ergänzt, den Kunden wählst du aus der Liste.",
+      "hint": "Ergänze Positionen und Preis, der Rest ist vorbereitet.",
+      "cta": "Erste Rechnung erstellen"
+    },
+    "praise": {
+      "title": "Deine erste Rechnung ist fertig!",
+      "text": "Rechnung {number} für {client} ist gespeichert. Super gemacht.",
+      "textShort": "Rechnung {number} ist gespeichert. Super gemacht.",
+      "stepsDone": "Erledigte Schritte: 3 von 3",
+      "email": "Per E-Mail an den Kunden senden",
+      "pdf": "PDF herunterladen",
+      "close": "Schließen"
+    }
   }
 }

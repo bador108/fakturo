@@ -1428,7 +1428,10 @@
     "viesValidNamed": "Btw-nummer is geldig in VIES ({name}).",
     "viesInvalid": "Btw-nummer is niet geldig in VIES.",
     "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
-    "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen."
+    "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen.",
+    "savedButton": "Opgeslagen",
+    "savedDraft": "Concept opgeslagen",
+    "savedIssued": "Factuur opgeslagen"
   },
   "recurringForm": {
     "title": "Nieuwe terugkerende factuur",
@@ -1817,7 +1820,19 @@
       "deleted": "{count, plural, one {# factuur verwijderd} other {# facturen verwijderd}}",
       "skipped": "{count, plural, one {# document is niet verwijderd} other {# documenten zijn niet verwijderd}} (uitgereikt of bestaat niet meer).",
       "failed": "De facturen konden niet worden verwijderd. Probeer het opnieuw."
-    }
+    },
+    "searchShort": "Klant of nummer",
+    "periodLabel": "Periode",
+    "statusLabel": "Documentstatus",
+    "period": {
+      "year": "Dit jaar",
+      "month": "Deze maand",
+      "lastMonth": "Vorige maand",
+      "lastYear": "Vorig jaar",
+      "all": "Alle periodes"
+    },
+    "summary": "{count, plural, one {# document} other {# documenten}}",
+    "summaryOverdue": "achterstallig <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Terug naar klanten",
@@ -2309,5 +2324,51 @@
     "invoicesTitle": "Verstuurde facturen {year}",
     "empty": "Er zijn dit jaar geen verstuurde facturen.",
     "footer": "Deze link is alleen-lezen. De accounthouder kan hem op elk moment intrekken."
+  },
+  "onboarding": {
+    "stepOf": "Stap {step} van {total}",
+    "steps": {
+      "supplier": "Je gegevens",
+      "client": "Eerste klant",
+      "invoice": "Eerste factuur"
+    },
+    "close": "Handleiding sluiten",
+    "later": "Later aanvullen",
+    "continue": "Doorgaan",
+    "aresLoad": "Laden uit ARES",
+    "aresFailed": "Bedrijf niet gevonden in ARES. Vul de gegevens handmatig in.",
+    "saveFailed": "Opslaan mislukt. Probeer opnieuw of vul het later aan.",
+    "nameRequired": "Vul een naam of bedrijfsnaam in.",
+    "reopen": "Handleiding voor je eerste factuur tonen",
+    "name": "Naam of bedrijfsnaam",
+    "address": "Straat en huisnummer",
+    "city": "Plaats",
+    "zip": "Postcode",
+    "supplier": {
+      "bubble": "Hoi, ik ben Faktík! We beginnen met je gegevens. Je vult ze één keer in en daarna staan ze op elke factuur.",
+      "hintAres": "Je IČO is genoeg, de rest vullen we aan uit ARES.",
+      "hint": "Ze staan op elke factuur die je maakt.",
+      "bank": "Rekeningnummer",
+      "bankPlaceholder": "bijv. NL91 ABNA 0417 1643 00"
+    },
+    "client": {
+      "bubble": "Top! Aan wie ga je factureren? Sla je eerste klant op en kies hem de volgende keer gewoon uit de lijst.",
+      "hint": "Een naam is genoeg, de rest vul je later aan.",
+      "email": "E-mail voor facturen"
+    },
+    "invoice": {
+      "bubble": "Laatste stap! Je gegevens worden automatisch ingevuld en je kiest de klant uit de lijst.",
+      "hint": "Vul de regels en prijs in, de rest staat klaar.",
+      "cta": "Eerste factuur maken"
+    },
+    "praise": {
+      "title": "Je eerste factuur is klaar!",
+      "text": "Factuur {number} voor {client} is opgeslagen. Goed gedaan.",
+      "textShort": "Factuur {number} is opgeslagen. Goed gedaan.",
+      "stepsDone": "Voltooide stappen: 3 van 3",
+      "email": "Naar de klant e-mailen",
+      "pdf": "PDF downloaden",
+      "close": "Sluiten"
+    }
   }
 }

@@ -189,6 +189,10 @@
 :global(html[data-country-chooser='open']) .launcher,
 :global(html[data-country-chooser='open']) .panel { display: none; }
 
+/* Průvodce po registraci a pochvala po první faktuře mají vlastní spodní tlačítka. */
+:global(html[data-onboarding='open']) .launcher,
+:global(html[data-onboarding='open']) .panel { display: none; }
+
 /* On the phone generator Faktík docks into the right gutter (outside the form cards),
    so it never covers the right edge of a field. */
 @media (max-width: 600px) {
