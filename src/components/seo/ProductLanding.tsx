@@ -8,6 +8,8 @@ import { ProductLinks } from '@/components/seo/ProductLinks'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
+import { InvoiceProof } from '@/components/home/InvoiceProof'
+import { FK, FK_LAYOUT, FK_RADIUS, FK_TYPE } from '@/lib/design/tokens'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
   return LANDING_LOCALES.some(l => l === locale)
@@ -33,8 +35,10 @@ export function landingMetadata(slug: LandingSlug, locale: string): Metadata {
   }
 }
 
-const C = { bg: '#ffffff', soft: '#fafafa', fg: '#0c0c0e', muted: '#6b7280', border: '#ececef', primary: '#15803d' }
-const button = { padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-block' } as const
+// Barvy a typografie z jednotné sady vzhledu (src/lib/design/tokens.ts), stejně jako na homepage.
+const C = { bg: FK.surface, soft: FK.sunken, fg: FK.ink, body: FK.body, muted: FK.muted, border: FK.line, borderStrong: FK.lineStrong, primary: FK.accent, primaryDark: FK.accentStrong }
+const button = { padding: '13px 20px', borderRadius: FK_RADIUS.control, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } as const
+const cont = { maxWidth: FK_LAYOUT.maxWidth, margin: '0 auto', paddingLeft: FK_LAYOUT.gutter, paddingRight: FK_LAYOUT.gutter } as const
 
 export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: string }) {
   if (!isLandingLocale(locale)) notFound()
@@ -74,41 +78,55 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         <JsonLd data={howTo(content.heading, content.description, howToSteps)} />
       )}
 
-      <section style={{ maxWidth: 1180, margin: '0 auto', padding: '96px 32px 64px', textAlign: 'center' }}>
-        <nav aria-label={cs ? 'Drobečková navigace' : 'Breadcrumbs'} style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>
+      {/* Úvod: jedna věta, co stránka nabízí, hlavní tlačítko a hned vedle skutečná faktura. Vše zarovnané vlevo. */}
+      <section style={{ ...cont, paddingTop: 'clamp(32px, 7vw, 80px)', paddingBottom: 'clamp(32px, 6vw, 64px)' }}>
+        <nav aria-label={cs ? 'Drobečková navigace' : 'Breadcrumbs'} style={{ fontSize: 14, color: C.muted, marginBottom: 24 }}>
           <Link href={path('/')} style={{ color: C.muted }}>Fakturo</Link>
           <span aria-hidden style={{ margin: '0 8px' }}>/</span>
           <span>{content.heading}</span>
         </nav>
-        <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: -3, maxWidth: 860, margin: '0 auto 24px' }}>{content.heading}</h1>
-        <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, maxWidth: 640, margin: '0 auto 32px' }}>{content.intro}</p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-          <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
-            {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
-          </Link>
-          <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
-            {accountFirst ? (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up') : (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices')}
-          </Link>
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-20" style={{ alignItems: 'center' }}>
+          <div>
+            <h1 style={{ ...FK_TYPE.display, fontSize: 'clamp(2.2rem, 5.2vw, 3.75rem)', maxWidth: '14ch', margin: '0 0 22px', textWrap: 'balance' }}>{content.heading}</h1>
+            <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.2rem)', lineHeight: 1.6, color: C.body, maxWidth: '32em', margin: '0 0 30px' }}>{content.intro}</p>
+            <div className="flex flex-col min-[420px]:flex-row flex-wrap" style={{ gap: 10 }}>
+              <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="transition-colors duration-150 hover:bg-fk-accent-strong" style={{ ...button, background: C.primary, color: C.bg }}>
+                {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
+              </Link>
+              <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="transition-colors duration-150 hover:border-fk-ink" style={{ ...button, color: C.fg, border: `1px solid ${C.borderStrong}` }}>
+                {accountFirst ? (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up') : (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices')}
+              </Link>
+            </div>
+          </div>
+          <InvoiceProof compact />
         </div>
       </section>
 
-      <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 64px' }}>
-        <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
-        <p style={{ fontSize: 16, lineHeight: 1.75, color: C.muted, marginTop: 32 }}>
-          {cs ? 'Prohlédni si ' : 'Explore the '}
-          <Link href={path('/funkce')} style={{ color: C.primary }}>{cs ? 'všechny funkce' : 'features'}</Link>
-          {cs ? ', porovnej ' : ', compare '}
-          <Link href={path('/cenik')} style={{ color: C.primary }}>{cs ? 'plány v ceníku' : 'pricing plans'}</Link>
-          {cs ? ' nebo se začti do ' : ' or read our '}
-          <Link href="/blog" style={{ color: C.primary }}>{cs ? 'návodů na blogu' : 'Czech invoicing guides'}</Link>.
-        </p>
+      <div style={{ ...cont, paddingBottom: 56 }}>
+        <div style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 8 }}>
+          <div style={{ maxWidth: 720 }}>
+            <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
+            <p style={{ fontSize: 16, lineHeight: 1.75, color: C.body, marginTop: 32 }}>
+              {cs ? 'Prohlédni si ' : 'Explore the '}
+              <Link href={path('/funkce')} style={{ color: C.primaryDark }}>{cs ? 'všechny funkce' : 'features'}</Link>
+              {cs ? ', porovnej ' : ', compare '}
+              <Link href={path('/cenik')} style={{ color: C.primaryDark }}>{cs ? 'plány v ceníku' : 'pricing plans'}</Link>
+              {cs ? ' nebo se začti do ' : ' or read our '}
+              <Link href="/blog" style={{ color: C.primaryDark }}>{cs ? 'návodů na blogu' : 'Czech invoicing guides'}</Link>.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <section style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 64px' }}>
-        <div style={{ padding: 32, borderRadius: 18, background: C.soft, border: `1px solid ${C.border}` }}>
-          <h2 style={{ fontSize: 26, fontWeight: 600, letterSpacing: -1, margin: '0 0 12px' }}>{cs ? 'Další fakturu už bez přepisování' : 'Make the next invoice easier'}</h2>
-          <p style={{ color: C.muted, fontSize: 16, lineHeight: 1.6, margin: '0 0 22px' }}>{cs ? 'Ulož si klienty. Měj faktury i platby na jednom místě. Free plán je zdarma pro až 5 klientů.' : 'Save your clients. Keep invoices and payments together. The Free plan supports up to 5 clients.'}</p>
-          <Link href={path('/sign-up')} style={{ ...button, background: C.primary, color: C.bg }}>{cs ? 'Vyzkoušej zdarma' : 'Try it free'}</Link>
+      <section style={{ ...cont, paddingBottom: 64 }}>
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-5 md:gap-16" style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 28, alignItems: 'end' }}>
+          <div>
+            <h2 style={{ ...FK_TYPE.h2, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: '0 0 12px' }}>{cs ? 'Další fakturu už bez přepisování' : 'Make the next invoice easier'}</h2>
+            <p style={{ color: C.body, fontSize: 16, lineHeight: 1.6, margin: 0, maxWidth: FK_LAYOUT.measure }}>{cs ? 'Ulož si klienty. Měj faktury i platby na jednom místě. Free plán je zdarma pro až 5 klientů.' : 'Save your clients. Keep invoices and payments together. The Free plan supports up to 5 clients.'}</p>
+          </div>
+          <div className="md:justify-self-end">
+            <Link href={path('/sign-up')} className="transition-colors duration-150 hover:bg-fk-accent-strong" style={{ ...button, background: C.primary, color: C.bg }}>{cs ? 'Vyzkoušej zdarma' : 'Try it free'}</Link>
+          </div>
         </div>
       </section>
       <ProductLinks locale={locale} exclude={slug} />

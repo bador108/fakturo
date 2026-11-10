@@ -18,13 +18,13 @@ import { HomeGuidesEn } from '@/components/home/HomeGuidesEn'
 import { ProMonthOffer } from '@/components/home/ProMonthOffer'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
-import { Reveal } from '@/components/Reveal'
+import { InvoiceProof } from '@/components/home/InvoiceProof'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
-import { FEATURES } from '@/lib/pricing'
+import { FEATURES, PRICES } from '@/lib/pricing'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
-import { FK } from '@/lib/design/tokens'
+import { FK, FK_LAYOUT, FK_RADIUS, FK_TYPE } from '@/lib/design/tokens'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -44,33 +44,24 @@ export const revalidate = 86400
 export const dynamicParams = false
 
 // Barvy z jednotné sady vzhledu (src/lib/design/tokens.ts), stejné jako v generátoru a ceníku.
+// Vzhled stojí na typografii, linkách a skutečném produktu: žádné rozmazané barevné skvrny,
+// sklo, záře ani mřížky stejných karet s ikonami.
 const C = {
   bg: FK.surface, bgSoft: FK.sunken, bgDark: FK.ink,
-  fg: FK.ink, fg2: FK.ink2,
+  fg: FK.ink, fg2: FK.ink2, body: FK.body,
   muted: FK.muted, muted2: FK.subtle,
   border: FK.line, borderStrong: FK.lineStrong,
   // Text a tlačítka v brand zelené musí mít na bílé kontrast aspoň 4,5:1 (#16a34a měl jen 3,3:1).
-  primary: FK.accent, primaryDark: FK.accentStrong, primarySoft: FK.accentSoft,
-  green: '#16a34a', greenSoft: '#dcfce7',
-  gold: '#EAB308', goldDark: '#A16207', goldSoft: '#FEF9C3',
+  primary: FK.accent, primaryDark: FK.accentStrong, primarySoft: FK.accentSoft, primaryTint: FK.accentTint,
 }
-const disp = { letterSpacing: -2, fontWeight: 600 }
-const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
+const disp: React.CSSProperties = { ...FK_TYPE.display }
+const h2Style: React.CSSProperties = { ...FK_TYPE.h2, fontSize: 'clamp(1.75rem, 3.6vw, 2.75rem)', margin: 0 }
+const cont: React.CSSProperties = { maxWidth: FK_LAYOUT.maxWidth, margin: '0 auto', paddingLeft: FK_LAYOUT.gutter, paddingRight: FK_LAYOUT.gutter }
 const pageStyle: React.CSSProperties = {
   background: FK.canvas, color: C.fg,
-  fontFamily: "var(--font-dm-sans), -apple-system, system-ui, sans-serif",
+  fontFamily: FK_TYPE.font,
   width: '100%', minHeight: '100%', WebkitFontSmoothing: 'antialiased',
   position: 'relative',
-}
-const meshBg: React.CSSProperties = {
-  position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
-  background: [
-    `radial-gradient(900px 700px at 10% 0%, ${C.primary}22, transparent 62%)`,
-    `radial-gradient(820px 640px at 100% 10%, ${C.gold}1c, transparent 60%)`,
-    `radial-gradient(760px 620px at 90% 90%, ${C.primary}1e, transparent 58%)`,
-    `radial-gradient(700px 580px at 0% 85%, ${C.fg}14, transparent 58%)`,
-    `radial-gradient(1000px 800px at 50% 45%, ${C.primary}0a, transparent 65%)`,
-  ].join(', '),
 }
 
 type Item = { title: string; text: string }
@@ -81,44 +72,45 @@ function useDemoMoney() {
   return (czk: number) => formatMoney(demoAmount(czk, country.currency), country.currency, country.formatLocale)
 }
 
-function CheckIcon({ small }: { small?: boolean }) {
-  const s = small ? 14 : 16
+const heroPrimaryStyle: React.CSSProperties = { background: C.primary, color: C.bg, padding: '14px 22px', borderRadius: FK_RADIUS.control, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }
+const heroSecondaryStyle: React.CSSProperties = { background: 'transparent', color: C.fg, border: `1px solid ${C.borderStrong}`, padding: '13px 20px', borderRadius: FK_RADIUS.control, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }
+const ctaPrimaryStyle: React.CSSProperties = { ...heroPrimaryStyle }
+
+// Hlavička sekce: nadpis vlevo, vysvětlení vpravo (na mobilu pod sebou). Nahoře tenká linka místo „kickeru“.
+function SectionHead({ title, text, id }: { title: React.ReactNode; text?: React.ReactNode; id?: string }) {
   return (
-    <svg width={s} height={s} viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
-      <circle cx="8" cy="8" r="8" fill={C.greenSoft} />
-      <path d="M5 8L7 10L11 6" stroke={C.green} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div className="grid grid-cols-1 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-4 md:gap-16" style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 24, marginBottom: 40, alignItems: 'start' }}>
+      <h2 id={id} style={h2Style}>{title}</h2>
+      {text && <p style={{ fontSize: 17, lineHeight: 1.6, color: C.body, margin: 0, maxWidth: FK_LAYOUT.measure }}>{text}</p>}
+    </div>
   )
 }
-
-const heroPrimaryStyle: React.CSSProperties = { background: C.primary, color: C.bg, padding: '14px 24px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', boxShadow: `inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px ${C.primary}40` }
-const ctaPrimaryStyle: React.CSSProperties = { background: C.bg, color: C.fg, padding: '14px 26px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-block' }
 
 function Hero() {
   const t = useTranslations('home')
   return (
-    <section style={{ padding: '88px 0 64px', position: 'relative', overflow: 'hidden' }}>
-      <div style={{
-        position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)',
-        width: 900, height: 560, pointerEvents: 'none',
-        background: `radial-gradient(closest-side, ${C.primary}1f, transparent 72%)`,
-        filter: 'blur(10px)',
-      }} />
-      <div style={{ ...cont, textAlign: 'center', position: 'relative' }}>
-        <h1 style={{ ...disp, fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 24px', maxWidth: 900 }}>
-          {t('heroTitleA')}<br /><span style={{ color: C.primary }}>{t('heroTitleAccent')}</span>{t('heroTitleB')}
-        </h1>
-        <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, margin: '0 auto 36px', maxWidth: 580 }}>
-          {t('heroText')}
-        </p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
-          <HeroAuthLinks primaryStyle={heroPrimaryStyle} secondaryStyle={{ background: C.bg, color: C.fg, border: `1.5px solid ${C.borderStrong}`, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }} generatorLabel={t('heroCta')} accountLabel={t('heroSecondary')} dashboardLabel={t('toDashboard')} />
+    <section style={{ ...cont, paddingTop: 'clamp(40px, 8vw, 88px)', paddingBottom: 'clamp(32px, 6vw, 72px)' }}>
+      {/* Na desktopu je faktura vlevo a text s tlačítky vpravo: plovoucí promo karta vlevo dole by jinak
+          zakrývala hlavní tlačítko (na mobilu je promo v toku stránky a pořadí je text → promo → faktura). */}
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16" style={{ alignItems: 'center' }}>
+        <div className="md:order-2">
+          <h1 style={{ ...disp, fontSize: 'clamp(2.4rem, 4.2vw, 3.4rem)', margin: '0 0 24px', textWrap: 'balance' }}>
+            {t('heroTitleA')}<br />{t('heroTitleAccent')}{t('heroTitleB')}
+          </h1>
+          <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.2rem)', lineHeight: 1.6, color: C.body, margin: '0 0 32px', maxWidth: '32em' }}>
+            {t('heroText')}
+          </p>
+          <div className="flex flex-col min-[420px]:flex-row" style={{ gap: 10, marginBottom: 28 }}>
+            <HeroAuthLinks primaryStyle={heroPrimaryStyle} secondaryStyle={heroSecondaryStyle} generatorLabel={t('heroCta')} accountLabel={t('heroSecondary')} dashboardLabel={t('toDashboard')} />
+          </div>
+          <ul style={{ listStyle: 'none', margin: 0, padding: '16px 0 0', borderTop: `1px solid ${C.border}`, display: 'flex', flexWrap: 'wrap', gap: '6px 20px', fontSize: 14, color: C.body }}>
+            {(t.raw('heroBadges') as string[]).map(b => (
+              <li key={b} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span aria-hidden style={{ width: 6, height: 6, background: C.primary, display: 'block' }} />{b}</li>
+            ))}
+          </ul>
         </div>
-        <div style={{ display: 'inline-flex', gap: 24, fontSize: 13, color: C.muted, fontWeight: 500, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {(t.raw('heroBadges') as string[]).map(b => (
-            <span key={b} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><CheckIcon small /> {b}</span>
-          ))}
-        </div>
+        {/* Na mobilu je faktura až pod promo kartou (promo musí zůstat hned pod hlavní výzvou, PR #20). */}
+        <div className="hidden md:block md:order-1"><InvoiceProof /></div>
       </div>
     </section>
   )
@@ -126,40 +118,58 @@ function Hero() {
 
 function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title:string; text:string; reverse?:boolean; children:React.ReactNode }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: '64px 0', borderBottom: `1px solid ${C.border}` }}>
-      <div style={{ order: reverse ? 2 : 1 }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{tag}</div>
-        <h3 style={{ ...disp, fontSize: 40, margin: 0, marginBottom: 16, lineHeight: 1.1, letterSpacing: -1.5 }}>{title}</h3>
-        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: 24, maxWidth: 460 }}>{text}</p>
+    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: '48px 0', borderTop: `1px solid ${C.border}` }}>
+      <div className={reverse ? 'md:order-2' : undefined}>
+        <div style={{ fontSize: 13, color: C.muted, fontWeight: 500, marginBottom: 12 }}>{tag}</div>
+        <h3 style={{ ...FK_TYPE.h2, fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', margin: '0 0 14px' }}>{title}</h3>
+        <p style={{ fontSize: 17, lineHeight: 1.6, color: C.body, margin: 0, maxWidth: 460 }}>{text}</p>
       </div>
-      <div aria-hidden data-nosnippet="" style={{ order: reverse ? 1 : 2 }}>{children}</div>
+      <div aria-hidden data-nosnippet="" className={reverse ? 'md:order-1' : undefined}>{children}</div>
     </div>
   )
 }
 
-function InvoiceMock() {
-  const t = useTranslations('demo')
+const mockBox: React.CSSProperties = { background: C.bg, borderRadius: FK_RADIUS.doc, border: `1px solid ${C.borderStrong}`, padding: 'clamp(16px, 4vw, 24px)' }
+const numStyle: React.CSSProperties = { fontVariantNumeric: 'tabular-nums' }
+
+// Formulář odběratele: IČO → údaje z ARES (jen česky, ARES je český rejstřík), pod tím položka.
+// Hotová faktura je už v úvodu stránky, tady se ukazuje, jak k ní člověk dojde.
+function ClientFormMock() {
+  const t = useTranslations('phoneDemo')
+  const d = useTranslations('demo')
   const money = useDemoMoney()
-  const items: [string, number][] = [[t('item1'), 20000], [t('item2'), 4000], [t('item3'), 850]]
+  const cs = useLocale() === 'cs'
+  const field = (labelText: string, value: string, filled?: boolean) => (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ fontSize: 11, color: C.muted, marginBottom: 4 }}>{labelText}</div>
+      <div style={{ fontSize: 13, padding: '8px 10px', border: `1px solid ${C.borderStrong}`, borderRadius: 6, background: filled ? C.primaryTint : C.bg, color: C.fg, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...numStyle }}>{value}</div>
+    </div>
+  )
   return (
-    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
-        <div><div style={{ fontSize: 11, color: C.muted, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 1, fontWeight: 600 }}>{t('invoice')}</div><div style={{ fontSize: 22, fontWeight: 700 }}>2026/042</div></div>
+    <div style={mockBox}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, paddingBottom: 12, marginBottom: 14, borderBottom: `1px solid ${C.fg}` }}>
+        <span style={{ fontSize: 15, fontWeight: 600 }}>{t('customer')}</span>
+        <span style={{ fontSize: 12, color: C.muted }}>{t('pickClient')}</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16, paddingBottom: 16, borderBottom: `1px solid ${C.border}` }}>
-        <div><div style={{ fontSize: 11, color: C.muted, marginBottom: 4 }}>{t('supplier')}</div><div style={{ fontSize: 13, fontWeight: 600 }}>{t('supplierName')}</div><div style={{ fontSize: 12, color: C.muted }}>{t('companyId', { id: '12345678' })}</div></div>
-        <div><div style={{ fontSize: 11, color: C.muted, marginBottom: 4 }}>{t('customer')}</div><div style={{ fontSize: 13, fontWeight: 600 }}>{t('customerName')}</div><div style={{ fontSize: 12, color: C.muted }}>{t('companyId', { id: '87654321' })}</div></div>
+      <div style={{ display: 'grid', gridTemplateColumns: cs ? 'minmax(0,1fr) auto' : 'minmax(0,1fr)', gap: 8, alignItems: 'end', marginBottom: 12 }}>
+        {field(t('companyId'), '87654321')}
+        {cs && (
+          <span style={{ fontSize: 12, fontWeight: 600, color: C.primaryDark, padding: '9px 10px', border: `1px solid ${C.primary}`, borderRadius: 6, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <Check size={12} strokeWidth={2.75} aria-hidden />{t('lookup')}
+          </span>
+        )}
       </div>
-      <div style={{ marginBottom: 16 }}>
-        {items.map(([k, v], i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', fontSize: 13 }}>
-            <span style={{ color: C.fg2 }}>{k}</span><span style={{ fontWeight: 500 }}>{money(v)}</span>
-          </div>
-        ))}
+      <div style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
+        {field(t('name'), d('customerName'), true)}
+        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,3fr) minmax(0,2fr)', gap: 8 }}>
+          {field(t('address'), `${t('customerAddress')}, ${t('customerCity')}`, true)}
+          {field(t('vatId'), t('customerVatId'), true)}
+        </div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 16px', background: C.primarySoft, borderRadius: 8 }}>
-        <span style={{ fontSize: 13, fontWeight: 600 }}>{t('total')}</span>
-        <span style={{ fontSize: 22, fontWeight: 700, color: C.primary, letterSpacing: -0.5 }}>{money(24850)}</span>
+      <div style={{ fontSize: 11, color: C.muted, marginBottom: 6 }}>{t('items')}</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '10px 0', borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, fontSize: 13 }}>
+        <span style={{ color: C.fg2, minWidth: 0 }}>{t('itemValue')} <span style={{ color: C.muted }}>· 1 {t('unitValue')}</span></span>
+        <span style={{ fontWeight: 600, ...numStyle }}>{money(24850)}</span>
       </div>
     </div>
   )
@@ -169,24 +179,21 @@ function BankMock() {
   const t = useTranslations('demo')
   const money = useDemoMoney()
   const txs = [
-    { from: t('customerName'), amount: 24850, vs: '2026042', match: '2026/042', hl: true },
-    { from: t('payer2'), amount: 18200, vs: '2026041', match: '2026/041', hl: false },
-    { from: t('payer3'), amount: 12000, vs: '2026040', match: '2026/040', hl: false },
-    { from: t('payer4'), amount: -849, vs: '—', match: null, hl: false },
+    { from: t('customerName'), amount: 24850, vs: '2026042', match: '2026/042' },
+    { from: t('payer2'), amount: 18200, vs: '2026041', match: '2026/041' },
+    { from: t('payer3'), amount: 12000, vs: '2026040', match: '2026/040' },
+    { from: t('payer4'), amount: -849, vs: '—', match: null },
   ]
   return (
-    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
-        <span style={{ width: 8, height: 8, borderRadius: 999, background: C.green, display: 'block' }} />
-        <span style={{ fontSize: 12, color: C.muted, fontWeight: 500 }}>{t('bankUploaded')}</span>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div style={mockBox}>
+      <div style={{ fontSize: 12, color: C.muted, fontWeight: 500, paddingBottom: 12, borderBottom: `1px solid ${C.fg}` }}>{t('bankUploaded')}</div>
+      <div>
         {txs.map((tx, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderRadius: 10, background: tx.hl ? C.primarySoft : C.bgSoft, border: tx.hl ? `1px solid ${C.primary}33` : `1px solid ${C.border}` }}>
-            <div><div style={{ fontSize: 13, fontWeight: 600 }}>{tx.from}</div><div style={{ fontSize: 11, color: C.muted }}>{t('reference', { ref: tx.vs })}</div></div>
+          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: i < txs.length - 1 ? `1px solid ${C.border}` : 'none' }}>
+            <div style={{ minWidth: 0 }}><div style={{ fontSize: 13, fontWeight: 600 }}>{tx.from}</div><div style={{ fontSize: 11, color: C.muted, ...numStyle }}>{t('reference', { ref: tx.vs })}</div></div>
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: tx.amount > 0 ? C.green : C.fg2 }}>{tx.amount > 0 ? '+' : '−'}{money(Math.abs(tx.amount))}</div>
-              {tx.match ? <div style={{ fontSize: 10, color: C.primary, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}><Check size={11} strokeWidth={2.75} aria-hidden />{t('matched', { number: tx.match })}</div> : <div style={{ fontSize: 10, color: C.muted }}>—</div>}
+              <div style={{ fontSize: 14, fontWeight: 600, color: tx.amount > 0 ? C.primaryDark : C.fg2, ...numStyle }}>{tx.amount > 0 ? '+' : '−'}{money(Math.abs(tx.amount))}</div>
+              {tx.match ? <div style={{ fontSize: 11, color: C.primaryDark, fontWeight: 500, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}><Check size={11} strokeWidth={2.75} aria-hidden />{t('matched', { number: tx.match })}</div> : <div style={{ fontSize: 11, color: C.muted }}>—</div>}
             </div>
           </div>
         ))}
@@ -206,70 +213,44 @@ function AutoMock() {
     { date: dates[3], num: '—', paid: false },
   ]
   return (
-    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 16, borderBottom: `1px solid ${C.border}` }}>
+    <div style={mockBox}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, paddingBottom: 12, borderBottom: `1px solid ${C.fg}` }}>
         <div><div style={{ fontSize: 14, fontWeight: 600, marginBottom: 2 }}>{t('retainer')}</div><div style={{ fontSize: 12, color: C.muted }}>{t('retainerTerms', { amount: money(20000) })}</div></div>
-        <span style={{ padding: '4px 10px', borderRadius: 999, background: C.greenSoft, color: C.green, fontSize: 11, fontWeight: 600 }}>{t('active')}</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: C.primaryDark, whiteSpace: 'nowrap' }}>{t('active')}</span>
       </div>
       {rows.map((row, i) => (
-        <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 90px 1fr', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: i < 3 ? `1px dashed ${C.border}` : 'none', opacity: !row.paid ? 0.65 : 1 }}>
-          <span style={{ fontSize: 12, color: C.muted }}>{row.date}</span>
-          <span style={{ fontSize: 12, fontWeight: 600 }}>{row.num}</span>
-          <span style={{ textAlign: 'right' }}>
-            {row.paid
-              ? <span style={{ display:'inline-block',padding:'2px 8px',borderRadius:999,background:C.greenSoft,color:C.green,fontSize:11,fontWeight:600 }}>{t('paid')}</span>
-              : <span style={{ display:'inline-block',padding:'2px 8px',borderRadius:999,background:C.bgSoft,color:C.muted,fontSize:11,fontWeight:600,border:`1px dashed ${C.borderStrong}` }}>{t('scheduled')}</span>
-            }
-          </span>
+        <div key={i} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto auto', alignItems: 'center', gap: 16, padding: '10px 0', borderBottom: i < 3 ? `1px solid ${C.border}` : 'none', color: row.paid ? C.fg : C.muted }}>
+          <span style={{ fontSize: 12, color: C.muted, ...numStyle }}>{row.date}</span>
+          <span style={{ fontSize: 12, fontWeight: 600, ...numStyle }}>{row.num}</span>
+          <span style={{ fontSize: 12, fontWeight: 500, textAlign: 'right', minWidth: 80, color: row.paid ? C.primaryDark : C.muted }}>{row.paid ? t('paid') : t('scheduled')}</span>
         </div>
       ))}
     </div>
   )
 }
 
-function Highlights() {
-  const t = useTranslations('home')
-  const items = t.raw('highlights') as Item[]
-  return (
-    <section style={{ ...cont, padding: '0 32px 64px' }}>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {items.map((it, i) => (
-          <div key={it.title} style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 16, padding: 28 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: C.primaryDark, marginBottom: 14, letterSpacing: 1 }}>{String(i + 1).padStart(2, '0')}</div>
-            <h3 style={{ fontSize: 18, fontWeight: 700, color: C.fg, margin: '0 0 8px', letterSpacing: -0.3 }}>{it.title}</h3>
-            <p style={{ fontSize: 14, color: C.fg2, margin: 0, lineHeight: 1.6 }}>{it.text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 function Features() {
   const t = useTranslations('home')
   return (
-    <section id="funkce" style={{ ...cont, padding: '32px 32px 64px' }}>
-      <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto 24px' }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('featuresKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 52, margin: 0, lineHeight: 1.05, letterSpacing: -2 }}>{t('featuresTitle')}</h2>
-        <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
-      </div>
-      <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><InvoiceMock /></FeatureRow>
+    <section id="funkce" style={{ ...cont, paddingTop: 56, paddingBottom: 24, scrollMarginTop: 80 }}>
+      <SectionHead title={t('featuresTitle')} text={t('featuresText')} />
+      <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><ClientFormMock /></FeatureRow>
       <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')}><BankMock /></FeatureRow>
       <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
     </section>
   )
 }
 
+// Dřív mřížka šesti stejných karet; teď přehled jako technický list: název vlevo, popis vpravo, mezi řádky linka.
 function FeatureGrid() {
   const t = useTranslations('home')
   return (
-    <section style={{ ...cont, padding: '64px 32px 80px' }}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <section style={{ ...cont, paddingTop: 8, paddingBottom: 72 }}>
+      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-16">
         {(t.raw('grid') as Item[]).map(f => (
-          <div key={f.title} style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
-            <h3 style={{ fontSize: 17, fontWeight: 600, margin: 0, marginBottom: 8, letterSpacing: -0.3 }}>{f.title}</h3>
-            <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.55 }}>{f.text}</p>
+          <div key={f.title} className="grid grid-cols-1 min-[480px]:grid-cols-[10rem_minmax(0,1fr)] gap-1 min-[480px]:gap-6" style={{ padding: '18px 0', borderTop: `1px solid ${C.border}` }}>
+            <h3 style={{ fontSize: 15, fontWeight: 600, margin: 0, color: C.fg }}>{f.title}</h3>
+            <p style={{ fontSize: 15, color: C.body, margin: 0, lineHeight: 1.55 }}>{f.text}</p>
           </div>
         ))}
       </div>
@@ -282,26 +263,27 @@ function FAQ() {
   const locale = useLocale()
   const items = t.raw('faq') as { q: string; a: string }[]
   return (
-    <section id="faq" style={{ ...cont, padding: '32px 32px 80px', maxWidth: 880 }}>
-      <div style={{ textAlign: 'center', marginBottom: 48 }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('faqKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 44, margin: 0, lineHeight: 1.05, letterSpacing: -1.5 }}>{t('faqTitle')}</h2>
+    <section id="faq" style={{ ...cont, paddingTop: 56, paddingBottom: 72, scrollMarginTop: 80 }}>
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-6 md:gap-16" style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 24 }}>
+        <h2 style={h2Style}>{t('faqTitle')}</h2>
+        <div>
+          {items.map(({ q, a }, i) => (
+            <details key={i} className="group" style={{ borderBottom: `1px solid ${C.border}`, padding: '18px 0' }}>
+              <summary className="[&::-webkit-details-marker]:hidden" style={{ fontSize: 16, fontWeight: 600, listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, cursor: 'pointer' }}>
+                {q}<span aria-hidden className="group-open:rotate-45 transition-transform" style={{ fontSize: 20, color: C.muted, fontWeight: 400, lineHeight: 1 }}>+</span>
+              </summary>
+              <div style={{ fontSize: 15, color: C.body, marginTop: 10, lineHeight: 1.65, maxWidth: FK_LAYOUT.measure }}>{a}</div>
+            </details>
+          ))}
+          {locale === 'cs' && (
+            <p style={{ fontSize: 15, color: C.body, lineHeight: 1.7, margin: '24px 0 0' }}>
+              Vyzkoušej <Link href="/generator" style={{ color: C.primaryDark, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
+              {' '}prohlédni si <Link href="/funkce" style={{ color: C.primaryDark, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
+              {' '}nebo <Link href="/cenik" style={{ color: C.primaryDark, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
+            </p>
+          )}
+        </div>
       </div>
-      {items.map(({ q, a }, i) => (
-        <details key={i} style={{ borderTop: `1px solid ${C.border}`, borderBottom: i===items.length-1 ? `1px solid ${C.border}` : 'none', padding: '20px 0' }}>
-          <summary style={{ fontSize: 17, fontWeight: 600, listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            {q}<span style={{ fontSize: 20, color: C.muted, fontWeight: 400 }}>+</span>
-          </summary>
-          <div style={{ fontSize: 15, color: C.muted, marginTop: 12, lineHeight: 1.6, maxWidth: 700 }}>{a}</div>
-        </details>
-      ))}
-      {locale === 'cs' && (
-        <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
-          Vyzkoušej <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
-          {' '}prohlédni si <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
-          {' '}nebo <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
-        </p>
-      )}
     </section>
   )
 }
@@ -309,16 +291,9 @@ function FAQ() {
 function FeatureShowcaseSection() {
   const t = useTranslations('home')
   return (
-    <section style={{ background: C.bgSoft, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: '88px 0', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', top: '5%', left: '50%', transform: 'translateX(-50%)', width: 900, height: 500, background: 'radial-gradient(ellipse, rgba(10,10,10,0.08), transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
-      <div style={{ ...cont, position: 'relative' }}>
-        <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto 56px' }}>
-          <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('showcaseKicker')}</div>
-          <h2 style={{ ...disp, fontSize: 44, margin: 0, lineHeight: 1.05, letterSpacing: -1.5 }}>{t('showcaseTitle')}</h2>
-          <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('showcaseText')}</p>
-        </div>
-        <AppDemo />
-      </div>
+    <section style={{ ...cont, paddingTop: 56, paddingBottom: 72 }}>
+      <SectionHead title={t('showcaseTitle')} text={t('showcaseText')} />
+      <AppDemo />
     </section>
   )
 }
@@ -328,28 +303,24 @@ function Comparison() {
   const t = useTranslations('compare')
   const rows = t.raw('rows') as { label: string; fakturo: string; fakturoid: string; idoklad: string }[]
   return (
-    <section id="srovnani" style={{ ...cont, padding: '88px 32px' }}>
-      <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('kicker')}</div>
-        <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('title')}</h2>
-        <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('text')}</p>
-      </div>
-      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-          <caption id="comparison-caption" className="px-4 py-4 text-left font-semibold">{t('caption')}</caption>
-          <thead className="border-y border-slate-200 bg-slate-50">
+    <section id="srovnani" style={{ ...cont, paddingTop: 56, paddingBottom: 72, scrollMarginTop: 80 }}>
+      <SectionHead title={t('title')} text={t('text')} />
+      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto">
+        <table className="w-full min-w-[540px] border-collapse text-left text-sm" style={{ color: C.fg2 }}>
+          <caption id="comparison-caption" className="pb-3 text-left font-semibold" style={{ color: C.fg }}>{t('caption')}</caption>
+          <thead style={{ borderBottom: `1px solid ${C.fg}` }}>
             <tr>
-              <th scope="col" className="px-4 py-3">Parametr</th>
-              <th scope="col" className="px-4 py-3"><Link className="text-emerald-800 underline underline-offset-4" href="/cenik">Fakturo</Link></th>
+              <th scope="col" className="py-3 pr-4 font-medium" style={{ color: C.muted }}>Parametr</th>
+              <th scope="col" className="px-4 py-3" style={{ background: C.primaryTint }}><Link className="underline underline-offset-4" style={{ color: C.primaryDark }} href="/cenik">Fakturo</Link></th>
               <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
               <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={IDOKLAD_PRICING.url}>iDoklad</a></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody>
             {rows.map(row => (
-              <tr key={row.label}>
-                <th scope="row" className="px-4 py-3 font-medium">{row.label}</th>
-                <td className="px-4 py-3">{row.fakturo}</td>
+              <tr key={row.label} style={{ borderBottom: `1px solid ${C.border}` }}>
+                <th scope="row" className="py-3 pr-4 font-medium" style={{ color: C.fg }}>{row.label}</th>
+                <td className="px-4 py-3 font-medium" style={{ background: C.primaryTint, color: C.fg }}>{row.fakturo}</td>
                 <td className="px-4 py-3">{row.fakturoid}</td>
                 <td className="px-4 py-3">{row.idoklad}</td>
               </tr>
@@ -357,11 +328,9 @@ function Comparison() {
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: 13, color: C.muted, margin: '14px 0 24px', textAlign: 'center' }}>
-        {t('note')}
-      </p>
-      <div style={{ textAlign: 'center' }}>
-        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, marginTop: 14 }}>
+        <p style={{ fontSize: 13, color: C.muted, margin: 0 }}>{t('note')}</p>
+        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ color: C.primaryDark, fontSize: 15, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4 }}>{t('details')} →</Link>
       </div>
     </section>
   )
@@ -371,66 +340,54 @@ function UseCases() {
   const t = useTranslations('home')
   const nav = useTranslations('nav')
   return (
-    <section style={{ ...cont, padding: '88px 32px' }}>
-      <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('useCasesKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('useCasesTitle')}</h2>
-        <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('useCasesText')}</p>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" style={{ marginBottom: 20 }}>
+    <section style={{ ...cont, paddingTop: 56, paddingBottom: 72 }}>
+      <SectionHead title={t('useCasesTitle')} text={t('useCasesText')} />
+      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-16">
         {(t.raw('useCases') as Item[]).map(g => (
-          <div key={g.title} style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
-            <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 10px', letterSpacing: -0.3 }}>{g.title}</h3>
-            <p style={{ fontSize: 14, color: C.muted, lineHeight: 1.65, margin: 0 }}>{g.text}</p>
+          <div key={g.title} style={{ padding: '20px 0', borderTop: `1px solid ${C.border}` }}>
+            <h3 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 6px' }}>{g.title}</h3>
+            <p style={{ fontSize: 15, color: C.body, lineHeight: 1.6, margin: 0, maxWidth: FK_LAYOUT.measure }}>{g.text}</p>
           </div>
         ))}
       </div>
-      <div style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 18, padding: '24px 30px', display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+      <div style={{ borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: '20px 0', display: 'flex', alignItems: 'baseline', gap: '8px 24px', flexWrap: 'wrap', justifyContent: 'space-between' }}>
         <div>
-          <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', letterSpacing: -0.2 }}>{t('accountantTitle')}</h3>
-          <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.6, maxWidth: 480 }}>{t('accountantText')}</p>
+          <h3 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 6px' }}>{t('accountantTitle')}</h3>
+          <p style={{ fontSize: 15, color: C.body, margin: 0, lineHeight: 1.6, maxWidth: FK_LAYOUT.measure }}>{t('accountantText')}</p>
         </div>
-        <Link href="/funkce" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: C.primaryDark, fontSize: 14, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-          {nav('features')}
+        <Link href="/funkce" style={{ color: C.primaryDark, fontSize: 15, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4, whiteSpace: 'nowrap' }}>
+          {nav('features')} →
         </Link>
       </div>
     </section>
   )
 }
 
-function TrustBadge({ icon, text }: { icon: React.ReactNode; text: string }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 999, maxWidth: '100%' }}>
-      <span style={{ width: 28, height: 28, borderRadius: 999, background: C.primarySoft, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{icon}</span>
-      {/* dlouhé texty (it, pl) se na mobilu musí zalomit, jinak stránka přeteče do strany */}
-      <span style={{ fontSize: 13, fontWeight: 600, color: C.fg2, minWidth: 0 }}>{text}</span>
-    </div>
-  )
-}
-
+// Kdo za appkou stojí, konkrétně jako tiráž: provozovatel, IČO, kde jsou data. Bez odznaků s ikonami.
 function TrustBlock() {
   const t = useTranslations('home')
+  const facts = [t('trustEu'), t('trustEncrypted'), t('trustGdpr')]
   return (
-    <section style={{ ...cont, padding: '0 32px 80px' }}>
-      <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
-        <p style={{ fontSize: 17, lineHeight: 1.65, color: C.fg2, margin: '0 0 16px' }}>
-          {t('trustA')}
-        </p>
-        <p style={{ fontSize: 17, lineHeight: 1.65, color: C.fg2, margin: '0 0 32px' }}>
-          {t('trustB')}
-        </p>
-        <p style={{ fontSize: 14, color: C.primaryDark, margin: '0 0 28px' }}>
-          <Link href="/o-nas" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustDetails')}</Link>
-          {' · '}<Link href="/kontakt" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustContact')}</Link>
-        </p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 28 }}>
-          <TrustBadge text={t('trustEu')} icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M12 3a9 9 0 0 1 0 18 9 9 0 0 1 0-18Z" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M3 12h18" stroke={C.primaryDark} strokeWidth="1.8" /></svg>} />
-          <TrustBadge text={t('trustEncrypted')} icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke={C.primaryDark} strokeWidth="1.8" /><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke={C.primaryDark} strokeWidth="1.8" /></svg>} />
-          <TrustBadge text={t('trustGdpr')} icon={<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6l-8-3Z" stroke={C.primaryDark} strokeWidth="1.8" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" stroke={C.primaryDark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>} />
+    <section style={{ ...cont, paddingTop: 24, paddingBottom: 72 }}>
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 md:gap-16" style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: FK_RADIUS.doc, padding: 'clamp(20px, 4vw, 40px)' }}>
+        <div>
+          <p style={{ fontSize: 'clamp(1.15rem, 2vw, 1.4rem)', lineHeight: 1.45, color: C.fg, fontWeight: 600, margin: '0 0 12px', letterSpacing: '-0.01em' }}>{t('trustA')}</p>
+          <p style={{ fontSize: 16, lineHeight: 1.65, color: C.body, margin: '0 0 20px' }}>{t('trustB')}</p>
+          <p style={{ fontSize: 15, color: C.primaryDark, margin: 0, fontWeight: 500 }}>
+            <Link href="/o-nas" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustDetails')}</Link>
+            {' · '}<Link href="/kontakt" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{t('trustContact')}</Link>
+          </p>
         </div>
-        <p style={{ fontSize: 14, color: C.muted, margin: 0 }}>
-          {t.rich('trustImport', { strong: chunks => <strong style={{ color: C.fg2 }}>{chunks}</strong> })}
-        </p>
+        <div>
+          <ul style={{ listStyle: 'none', margin: '0 0 16px', padding: 0 }}>
+            {facts.map((f, i) => (
+              <li key={f} style={{ fontSize: 15, fontWeight: 500, color: C.fg2, padding: '10px 0', borderTop: i ? `1px solid ${C.borderStrong}` : 'none' }}>{f}</li>
+            ))}
+          </ul>
+          <p style={{ fontSize: 14, color: C.body, margin: 0, lineHeight: 1.6 }}>
+            {t.rich('trustImport', { strong: chunks => <strong style={{ color: C.fg }}>{chunks}</strong> })}
+          </p>
+        </div>
       </div>
     </section>
   )
@@ -439,12 +396,13 @@ function TrustBlock() {
 function CTA() {
   const t = useTranslations('home')
   return (
-    <section style={{ padding: '0 32px 80px' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', background: C.bgDark, color: C.bg, borderRadius: 24, padding: '72px 48px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', top: -200, left: '50%', transform: 'translateX(-50%)', width: 800, height: 600, background: `radial-gradient(ellipse, ${C.primary}33, transparent 70%)`, filter: 'blur(40px)' }} />
-        <div style={{ position: 'relative' }}>
-          <h2 style={{ ...disp, fontSize: 'clamp(2rem,4.5vw,3.5rem)', margin: 0, marginBottom: 16, lineHeight: 1.05, letterSpacing: -2, color: C.bg }}>{t('ctaTitle')}</h2>
-          <p style={{ fontSize: 17, opacity: 0.7, marginBottom: 32, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.55 }}>{t('ctaText')}</p>
+    <section style={{ ...cont, paddingTop: 24, paddingBottom: 88 }}>
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-6 md:gap-16" style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 32, alignItems: 'end' }}>
+        <div>
+          <h2 style={{ ...disp, fontSize: 'clamp(2rem, 4.5vw, 3.25rem)', margin: '0 0 14px' }}>{t('ctaTitle')}</h2>
+          <p style={{ fontSize: 17, color: C.body, margin: 0, maxWidth: FK_LAYOUT.measure, lineHeight: 1.6 }}>{t('ctaText')}</p>
+        </div>
+        <div className="md:justify-self-end">
           <AuthLink style={ctaPrimaryStyle} signedOutLabel={t('ctaButton')} signedInLabel={t('toDashboard')} />
         </div>
       </div>
@@ -502,64 +460,45 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
   setRequestLocale(locale)
   const t = await getTranslations('home')
   const faq = t.raw('faq') as { q: string; a: string }[]
+  // Předplatné se platí v Kč (viz PricingSection), ceny bere text přímo z lib/pricing.
+  const czk = (n: number) => formatMoney(n, 'CZK', localeCountry(locale).formatLocale)
   return (
     <IntlScope namespaces={PUBLIC_NAMESPACES}>
     <div style={pageStyle}>
-      <div style={meshBg} />
       {jsonLd(locale, key => t(key as 'ldDescription'), faq).map((ld, i) => (
         <JsonLd key={i} data={ld} />
       ))}
-      <div style={{ position: 'relative', zIndex: 1 }}>
       <SiteNav />
       <main>
       <Hero />
       {locale === 'cs' && <ProMonthOffer />}
-      <Reveal><FeatureShowcaseSection /></Reveal>
-      <Reveal>
-        <section style={{ ...cont, padding: '80px 32px', overflowX: 'clip' }}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16" style={{ alignItems: 'end', marginBottom: 56 }}>
-            <div>
-              <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('howKicker')}</div>
-              <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 4vw, 3.2rem)', margin: 0, maxWidth: 420 }}>
-                {t('howTitle')}
-              </h2>
-            </div>
-            <div>
-              <p style={{ fontSize: 17, color: C.muted, margin: '0 0 16px', lineHeight: 1.6, maxWidth: 460 }}>
-                {t('howText')}
-              </p>
-              <Link href="/generator" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
-                {t('heroCta')}
-              </Link>
-            </div>
-          </div>
-          <PhoneDemo />
-        </section>
-      </Reveal>
-      <Reveal><Highlights /></Reveal>
-      <Reveal><Features /></Reveal>
-      <Reveal><FeatureGrid /></Reveal>
-      <Reveal><UseCases /></Reveal>
-      {locale === 'cs' && <Reveal><Comparison /></Reveal>}
-      <Reveal><TrustBlock /></Reveal>
-      <Reveal>
-        <section id="cenik" style={{ ...cont, padding: '80px 32px' }}>
-          <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 56px' }}>
-            <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('pricingKicker')}</div>
-            <h2 style={{ ...disp, fontSize: 52, margin: 0, lineHeight: 1.05, letterSpacing: -2, marginBottom: 16 }}>{t('pricingTitle')}</h2>
-            <p style={{ fontSize: 17, color: C.muted, margin: 0, lineHeight: 1.55 }}>{t('pricingText')}</p>
-          </div>
-          <PricingSection anchorId={null} />
-        </section>
-      </Reveal>
-      <Reveal><FAQ /></Reveal>
+      <section className="md:hidden" style={{ ...cont, paddingBottom: 48 }}><InvoiceProof compact /></section>
+      <FeatureShowcaseSection />
+      <section style={{ ...cont, paddingTop: 56, paddingBottom: 72, overflowX: 'clip' }}>
+        <SectionHead
+          title={t('howTitle')}
+          text={<>{t('howText')}{' '}<Link href="/generator" style={{ color: C.primaryDark, fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 4, whiteSpace: 'nowrap' }}>{t('heroCta')} →</Link></>}
+        />
+        <PhoneDemo />
+      </section>
+      <Features />
+      <FeatureGrid />
+      <UseCases />
+      {locale === 'cs' && <Comparison />}
+      <TrustBlock />
+      <section id="cenik" style={{ paddingTop: 56, scrollMarginTop: 80 }}>
+        <div style={cont}>
+          <SectionHead title={t('pricingTitle')} text={t('pricingText', { start: czk(PRICES.start.monthly), pro: czk(PRICES.pro.monthly) })} />
+        </div>
+        <PricingSection anchorId={null} />
+      </section>
+      <FAQ />
       {locale === 'cs' && <HomeGuidesCs />}
       {locale === 'en' && <HomeGuidesEn />}
       <ProductLinks locale={locale} />
-      <Reveal><CTA /></Reveal>
+      <CTA />
       </main>
       <PublicFooter />
-      </div>
     </div>
     </IntlScope>
   )

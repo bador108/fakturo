@@ -261,8 +261,8 @@
     "startFree": "Criar conta gratuita",
     "loading": "A carregar…",
     "choose": "Escolhe o {plan}",
-    "badgeStart": "PARA FATURAÇÃO REGULAR",
-    "badgePro": "TUDO NUM SÓ LUGAR",
+    "badgeStart": "Para faturação regular",
+    "badgePro": "Tudo num só lugar",
     "footnote": "Tens um código de desconto? Introduz-o no momento do pagamento para uma subscrição mensal. Desativa a renovação com um simples clique nas Definições — o teu plano mantém-se ativo até ao final do período pago.",
     "currencyNote": "As assinaturas são cobradas em coroas checas (CZK); o teu banco converte o valor para a tua moeda.",
     "free": {
@@ -324,7 +324,7 @@
     ],
     "howKicker": "Como funciona",
     "howTitle": "Como criar uma fatura online",
-    "howText": "Do painel de controlo ao pagamento. Vê como tudo funciona.",
+    "howText": "Quatro passos no telemóvel: o painel, uma fatura nova, o envio por e-mail com código QR de pagamento e o pagamento associado.",
     "learnMore": "Saber mais",
     "highlights": [
       {
@@ -342,7 +342,7 @@
     ],
     "featuresKicker": "Funcionalidades",
     "featuresTitle": "Menos cliques, mais tempo para o teu próprio trabalho",
-    "featuresText": "Tudo o que um freelancer precisa para uma faturação profissional. Nada que não precise.",
+    "featuresText": "As três coisas que mais faz: emitir uma fatura, associar pagamentos do extrato bancário e deixar as faturas recorrentes saírem sozinhas (plano Pro).",
     "rowSpeedTag": "Rapidez",
     "rowSpeedTitle": "Dos teus dados à fatura concluída",
     "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
@@ -455,15 +455,23 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Estás a mudar de outra aplicação? Carrega um ficheiro CSV exportado e os teus clientes e faturas <strong>são transferidos automaticamente</strong>. Se algo não funcionar, nós tratamos disso por ti, sem custos.",
     "pricingKicker": "Preços",
-    "pricingTitle": "Preços sem surpresas",
-    "pricingText": "Começa de graça e só pagas quando a aplicação realmente se justificar.",
+    "pricingTitle": "Quanto custa o Fakturo",
+    "pricingText": "O Free é gratuito para sempre: faturas ilimitadas para até 5 clientes. O Start custa {start} e o Pro {pro} por mês, menos com pagamento anual.",
     "ctaTitle": "Prepara a tua próxima fatura online",
-    "ctaText": "Faturas ilimitadas grátis. Sem compromisso. Sem surpresas.",
+    "ctaText": "Conta gratuita para até 5 clientes, sem cartão. Cancele quando quiser e descarregue as faturas em PDF e CSV.",
     "ctaButton": "Criar conta gratuita",
     "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
     "ldSubCategory": "Faturação",
     "trustDetails": "Responsável e dados",
-    "trustContact": "Contacto e apoio"
+    "trustContact": "Contacto e apoio",
+    "proofNoteAres": "Introduza o número da empresa do cliente e o nome e a morada vêm do ARES.",
+    "proofNoteQr": "Código QR de pagamento: o cliente lê-o na app do banco e o valor e a referência preenchem-se sozinhos.",
+    "proofNotePdf": "Descarregue a fatura em PDF ou envie-a por e-mail a partir da sua conta.",
+    "proofCaption": "Fatura de exemplo do gerador. Todos os dados são fictícios.",
+    "proofNonVat": "Isento de IVA",
+    "proofQr": "QR de pagamento",
+    "proofDue": "Vencimento",
+    "proofToPay": "A pagar"
   },
   "phoneDemo": {
     "steps": [

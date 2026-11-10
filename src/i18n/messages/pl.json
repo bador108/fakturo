@@ -261,8 +261,8 @@
     "startFree": "Utwórz bezpłatne konto",
     "loading": "Ładowanie…",
     "choose": "Wybierz „{plan}”",
-    "badgeStart": "DO REGULARNEGO FAKTUROWANIA",
-    "badgePro": "WSZYSTKO W JEDNYM",
+    "badgeStart": "Do regularnego fakturowania",
+    "badgePro": "Wszystko w jednym",
     "footnote": "Masz kod rabatowy? Wpisz go przy kasie, żeby wykupić miesięczną subskrypcję. Wyłącz automatyczne odnawianie jednym przełącznikiem w Ustawieniach – Twój plan będzie działał do końca opłaconego okresu.",
     "currencyNote": "Opłaty za subskrypcje są naliczane w koronach czeskich (CZK); twój bank przelicza je na twoją walutę.",
     "free": {
@@ -324,7 +324,7 @@
     ],
     "howKicker": "Jak to działa",
     "howTitle": "Jak wystawić fakturę online",
-    "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
+    "howText": "Cztery kroki w telefonie: pulpit, nowa faktura, wysyłka e-mailem z kodem QR do płatności i dopasowana płatność.",
     "learnMore": "Dowiedz się więcej",
     "highlights": [
       {
@@ -342,7 +342,7 @@
     ],
     "featuresKicker": "Funkcje",
     "featuresTitle": "Mniej klikania, więcej czasu na własną pracę",
-    "featuresText": "Wszystko, czego freelancer potrzebuje do profesjonalnego fakturowania. Nic zbędnego.",
+    "featuresText": "Trzy rzeczy, które robisz najczęściej: wystawiasz fakturę, dopasowujesz płatności z wyciągu i pozwalasz fakturom cyklicznym wychodzić samym (plan Pro).",
     "rowSpeedTag": "Szybkość",
     "rowSpeedTitle": "Od danych do gotowej faktury",
     "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
@@ -455,15 +455,23 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Przechodzisz z innej aplikacji? Prześlij plik CSV z danymi, a Twoi klienci i faktury <strong>przeniosą się same</strong>. Jeśli coś nie zadziała, przeniesiemy to za Ciebie za darmo.",
     "pricingKicker": "Ceny",
-    "pricingTitle": "Ceny bez haczyków",
-    "pricingText": "Zacznij za darmo, zapłać dopiero wtedy, gdy aplikacja naprawdę się opłaci.",
+    "pricingTitle": "Ile kosztuje Fakturo",
+    "pricingText": "Free jest bezpłatny na stałe: nieograniczona liczba faktur dla maksymalnie 5 klientów. Start kosztuje {start}, a Pro {pro} miesięcznie, taniej przy płatności rocznej.",
     "ctaTitle": "Przygotuj kolejną fakturę online",
-    "ctaText": "Nielimitowane faktury za darmo. Bez zobowiązań. Bez niespodzianek.",
+    "ctaText": "Darmowe konto dla maksymalnie 5 klientów, bez karty. Zrezygnujesz w każdej chwili, a faktury pobierzesz w PDF i CSV.",
     "ctaButton": "Utwórz bezpłatne konto",
     "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
     "ldSubCategory": "Fakturowanie",
     "trustDetails": "Operator i dane",
-    "trustContact": "Kontakt i pomoc"
+    "trustContact": "Kontakt i pomoc",
+    "proofNoteAres": "Wpisz numer firmy klienta, a nazwa i adres uzupełnią się z ARES.",
+    "proofNoteQr": "Kod QR do płatności: klient skanuje go w aplikacji banku, a kwota i tytuł przelewu uzupełniają się same.",
+    "proofNotePdf": "Pobierz fakturę jako PDF albo wyślij ją e-mailem z konta.",
+    "proofCaption": "Przykładowa faktura z generatora. Wszystkie dane są zmyślone.",
+    "proofNonVat": "Zwolniony z VAT",
+    "proofQr": "Płatność QR",
+    "proofDue": "Termin płatności",
+    "proofToPay": "Do zapłaty"
   },
   "phoneDemo": {
     "steps": [

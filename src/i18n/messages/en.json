@@ -261,8 +261,8 @@
     "startFree": "Create a free account",
     "loading": "Loading…",
     "choose": "Choose {plan}",
-    "badgeStart": "FOR REGULAR INVOICING",
-    "badgePro": "ALL IN ONE",
+    "badgeStart": "For regular invoicing",
+    "badgePro": "All in one",
     "footnote": "Have a discount code? Enter it at checkout for a monthly subscription. Turn off renewal with one switch in Settings — your plan runs until the end of the paid period.",
     "currencyNote": "Subscriptions are charged in Czech koruna (CZK); your bank converts it to your currency.",
     "free": {
@@ -324,7 +324,7 @@
     ],
     "howKicker": "How it works",
     "howTitle": "How to create an invoice online",
-    "howText": "From dashboard to payment. See how the whole thing works.",
+    "howText": "Four steps on a phone: the dashboard, a new invoice, sending it by email with a payment QR code, and the matched payment.",
     "learnMore": "Learn more",
     "highlights": [
       {
@@ -342,7 +342,7 @@
     ],
     "featuresKicker": "Features",
     "featuresTitle": "Less clicking more of your own work",
-    "featuresText": "Everything a freelancer needs for professional invoicing. Nothing they don’t.",
+    "featuresText": "The three things you do most: issue an invoice, match payments from a bank statement and let recurring invoices go out on their own (Pro plan).",
     "rowSpeedTag": "Speed",
     "rowSpeedTitle": "From your details to a finished invoice",
     "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
@@ -455,15 +455,23 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Switching from another app? Upload a CSV export and your clients and invoices <strong>move over by themselves</strong>. If something doesn’t work, we’ll move it for you free of charge.",
     "pricingKicker": "Pricing",
-    "pricingTitle": "Pricing without the catch",
-    "pricingText": "Start free, pay only once the app really earns its keep.",
+    "pricingTitle": "What Fakturo costs",
+    "pricingText": "Free stays free: unlimited invoices for up to 5 clients. Start costs {start} and Pro {pro} a month, less with annual billing.",
     "ctaTitle": "Prepare your next invoice online",
-    "ctaText": "Unlimited invoices free. No commitment. No surprises.",
+    "ctaText": "A free account for up to 5 clients, no card required. Cancel any time and download your invoices as PDF and CSV.",
     "ctaButton": "Create a free account",
     "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
     "ldSubCategory": "Invoicing",
     "trustDetails": "Operator and data",
-    "trustContact": "Contact and support"
+    "trustContact": "Contact and support",
+    "proofNoteAres": "Enter the client’s company ID and the name and address fill in from ARES.",
+    "proofNoteQr": "Payment QR code: your client scans it in their banking app and the amount and reference fill in by themselves.",
+    "proofNotePdf": "Download the invoice as a PDF or email it from your account.",
+    "proofCaption": "Sample invoice from the generator. All details are made up.",
+    "proofNonVat": "Not VAT registered",
+    "proofQr": "Payment QR",
+    "proofDue": "Due",
+    "proofToPay": "Amount due"
   },
   "phoneDemo": {
     "steps": [
