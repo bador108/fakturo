@@ -2047,6 +2047,15 @@
     "save": "Uložiť a znovu načítať",
     "hint": "Existujúce faktúry sa nezmenia."
   },
+  "messagesPage": {
+    "title": "Správy",
+    "subtitle": "Tvoje správy s Fakturom: otázky na podporu, nápady, žiadosti o prevod dát a správy z kontaktného formulára. Najnovšie hore.",
+    "empty": "Zatiaľ žiadne správy.",
+    "loadFailed": "Správy sa teraz nepodarilo načítať. Skús to o chvíľu znova.",
+    "sourceContact": "Kontaktný formulár",
+    "sourceApp": "Z aplikácie",
+    "sourceImport": "Prevod dát"
+  },
   "settingsPage": {
     "yourName": "Vaše meno",
     "navSubscription": "Predplatné",
@@ -2057,6 +2066,7 @@
     "navMatching": "Zosúlaďovanie platieb",
     "navExport": "Export údajov",
     "navCursor": "Kurzor",
+    "navAdmin": "Správa",
     "navAria": "Sekcie nastavení",
     "title": "Nastavenia",
     "subtitle": "Predplatné, podrobnosti faktúry a automatizácia",
@@ -2086,6 +2096,8 @@
     "accountant": "Záznamy pre vášho účtovníka",
     "cursorTitle": "Kurzor",
     "cursorText": "Vzhľad kurzora v aplikácii. Platí iba pre tento prehliadač a toto zariadenie.",
+    "adminTitle": "Správa Fakturo",
+    "adminText": "Hromadné upomienky a zľavové kupóny. Vidí ich len správca.",
     "exportYear": "Rok exportu",
     "accountingTitle": "Export do účtovných programov",
     "accountingUpsell": "UBL, Xero, QuickBooks a odkaz, cez ktorý si účtovník podklady stiahne sám — od balíka „Start“.",

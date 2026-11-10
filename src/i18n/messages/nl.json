@@ -2047,6 +2047,15 @@
     "save": "Opslaan en opnieuw laden",
     "hint": "Bestaande facturen blijven ongewijzigd."
   },
+  "messagesPage": {
+    "title": "Berichten",
+    "subtitle": "Je berichten met Fakturo: supportvragen, ideeën, verzoeken om gegevensimport en berichten via het contactformulier. Nieuwste eerst.",
+    "empty": "Nog geen berichten.",
+    "loadFailed": "De berichten konden nu niet worden geladen. Probeer het zo opnieuw.",
+    "sourceContact": "Contactformulier",
+    "sourceApp": "Vanuit de app",
+    "sourceImport": "Gegevensimport"
+  },
   "settingsPage": {
     "yourName": "Je naam",
     "navSubscription": "Abonnement",
@@ -2057,6 +2066,7 @@
     "navMatching": "Betalingen koppelen",
     "navExport": "Gegevens exporteren",
     "navCursor": "Cursor",
+    "navAdmin": "Beheer",
     "navAria": "Instellingssecties",
     "title": "Instellingen",
     "subtitle": "Abonnement, factuurgegevens en automatisering",
@@ -2086,6 +2096,8 @@
     "accountant": "Gegevens voor je boekhouder",
     "cursorTitle": "Cursor",
     "cursorText": "Zo ziet de cursor eruit in de app. Dit geldt alleen voor deze browser en dit apparaat.",
+    "adminTitle": "Fakturo-beheer",
+    "adminText": "Bulkherinneringen en kortingscoupons. Alleen zichtbaar voor beheerders.",
     "exportYear": "Exportjaar",
     "accountingTitle": "Exports voor boekhoudsoftware",
     "accountingUpsell": "UBL, Xero, QuickBooks en een link waarmee je boekhouder alles zelf downloadt — vanaf het Start-abonnement.",

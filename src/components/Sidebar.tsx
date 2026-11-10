@@ -49,22 +49,20 @@ const groups: Group[] = [
     title: 'groupSystem',
     items: [
       { href: '/settings', label: 'settings', icon: Settings },
+      // Osobní schránka — každý přihlášený vidí jen svoje zprávy s Fakturem.
+      { href: '/zpravy', label: 'messages', icon: Mail },
     ],
   },
 ]
 
-function NavLinks({ onNavigate, isOwner }: { onNavigate?: () => void; isOwner?: boolean }) {
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations('sidebar')
   const path = usePathname()
   const isActive = (href: string) => (href === '/dashboard' ? path === href : path.startsWith(href))
 
-  const withOwner: Group[] = isOwner
-    ? groups.map(g => (g.title === 'groupSystem' ? { ...g, items: [...g.items, { href: '/zpravy', label: 'messages' as const, icon: Mail }] } : g))
-    : groups
-
   return (
     <nav className="flex-1 overflow-y-auto">
-      {withOwner.map((group, gi) => (
+      {groups.map((group, gi) => (
         <div key={group.title} className={cn(gi > 0 && 'mt-5')}>
           <div className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: C.muted }}>
             {t(group.title)}
@@ -148,7 +146,7 @@ function NewInvoiceCta({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boolean; planLabel?: string; mobileActions?: ReactNode }) {
+export function Sidebar({ planLabel, mobileActions }: { planLabel?: string; mobileActions?: ReactNode }) {
   const tc = useTranslations('common')
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -161,7 +159,7 @@ export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boole
       >
         <div className="px-3"><SidebarLogo /></div>
         <div className="px-1"><NewInvoiceCta /></div>
-        <NavLinks isOwner={isOwner} />
+        <NavLinks />
         <SidebarFooter planLabel={planLabel} />
       </aside>
 
@@ -212,7 +210,7 @@ export function Sidebar({ isOwner, planLabel, mobileActions }: { isOwner?: boole
               </button>
             </div>
             <div className="px-1"><NewInvoiceCta onNavigate={() => setMobileOpen(false)} /></div>
-            <NavLinks onNavigate={() => setMobileOpen(false)} isOwner={isOwner} />
+            <NavLinks onNavigate={() => setMobileOpen(false)} />
             <SidebarFooter planLabel={planLabel} />
           </aside>
         </div>

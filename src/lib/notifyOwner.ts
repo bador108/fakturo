@@ -21,7 +21,6 @@ export async function notifyOwner(subject: string, fromLabel: string, message: s
           <h2 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">${esc(subject)}</h2>
           <p style="color: #94a3b8; font-size: 12px; margin-bottom: 20px;">Od: ${esc(fromLabel)}</p>
           <div style="background: #f8fafc; border-radius: 8px; padding: 16px; font-size: 14px; white-space: pre-wrap;">${esc(message)}</div>
-          <p style="color: #94a3b8; font-size: 12px; margin-top: 20px;">Celý přehled: fakturo.online/zpravy</p>
         </div>
       `,
     })

@@ -2070,6 +2070,15 @@
     "save": "Uložit a přenačíst",
     "hint": "Existující faktury se nezmění."
   },
+  "messagesPage": {
+    "title": "Zprávy",
+    "subtitle": "Tvoje zprávy s Fakturem: dotazy na podporu, nápady, žádosti o převod dat a zprávy z kontaktního formuláře. Nejnovější nahoře.",
+    "empty": "Zatím žádné zprávy.",
+    "loadFailed": "Zprávy se teď nepodařilo načíst. Zkus to za chvíli znovu.",
+    "sourceContact": "Kontaktní formulář",
+    "sourceApp": "Z aplikace",
+    "sourceImport": "Převod dat"
+  },
   "settingsPage": {
     "yourName": "Tvoje jméno",
     "navSubscription": "Předplatné",
@@ -2080,6 +2089,7 @@
     "navMatching": "Párování plateb",
     "navExport": "Export dat",
     "navCursor": "Kurzor",
+    "navAdmin": "Správa",
     "navAria": "Sekce nastavení",
     "title": "Nastavení",
     "subtitle": "Předplatné, údaje na fakturách a automatizace",
@@ -2109,6 +2119,8 @@
     "accountant": "Podklady pro účetní",
     "cursorTitle": "Kurzor",
     "cursorText": "Vzhled kurzoru v appce. Platí jen pro tento prohlížeč a zařízení.",
+    "adminTitle": "Správa Fakturo",
+    "adminText": "Hromadné upomínky a slevové kupony. Vidí je jen správce.",
     "exportYear": "Rok exportu",
     "accountingTitle": "Export pro účetní programy",
     "accountingUpsell": "Pohoda, ISDOC, UBL a odkaz, přes který si účetní podklady stáhne sama — od plánu Start.",

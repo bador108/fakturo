@@ -17,7 +17,9 @@ import { AccountingExport } from '@/components/AccountingExport'
 import { AccountantLink } from '@/components/AccountantLink'
 import { exportFormatsFor } from '@/lib/exportFormats'
 import { Link } from '@/i18n/navigation'
-import { isAdmin } from '@/lib/stripe'
+import { isAdmin, isAppOwner } from '@/lib/stripe'
+import { SendRemindersButton } from '@/components/SendRemindersButton'
+import { CouponsPanel } from '@/components/CouponsPanel'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPaid, isPro, invoicedClients, FREE_CLIENT_LIMIT } from '@/lib/plan'
 import { getSubscriptionSummary } from '@/lib/subscription'
@@ -53,6 +55,10 @@ export default async function SettingsPage() {
   // jméno do náhledu upomínky — výchozí profil dodavatele, jinak jméno účtu
   const reminderSender = profiles?.[0]?.name || user?.full_name || t('yourName')
 
+  // Nástroje správy (hromadné upomínky, slevové kupony) — jen admin / vlastník, jako dřív ve Zprávách.
+  const admin = isAdmin(user?.email)
+  const owner = isAppOwner(user?.email)
+
   const sections = [
     { id: 'predplatne', label: t('navSubscription') },
     { id: 'zeme', label: t('navCountry') },
@@ -62,6 +68,7 @@ export default async function SettingsPage() {
     { id: 'parovani', label: t('navMatching') },
     { id: 'export', label: t('navExport') },
     { id: 'kurzor', label: t('navCursor') },
+    ...(admin ? [{ id: 'sprava', label: t('navAdmin') }] : []),
   ]
 
   return (
@@ -69,7 +76,7 @@ export default async function SettingsPage() {
       <div className="mb-8">
         <h1 className="text-2xl font-semibold text-slate-900">{t('title')}</h1>
         <p className="mt-0.5 text-sm text-slate-400">{t('subtitle')}</p>
-        {isAdmin(user?.email) && <Link href="/settings/ai" className="mt-3 inline-block text-sm font-medium text-emerald-700">Připojení Faktíka a kontrola AI</Link>}
+        {admin && <Link href="/settings/ai" className="mt-3 inline-block text-sm font-medium text-emerald-700">Připojení Faktíka a kontrola AI</Link>}
       </div>
 
       {/* Karta pro nastavení hesla (jen u účtů přes Google); když se nevykreslí, obal zmizí. */}
@@ -168,6 +175,17 @@ export default async function SettingsPage() {
           <SettingsSection id="kurzor" title={t('cursorTitle')} description={t('cursorText')}>
             <CursorSettings />
           </SettingsSection>
+
+          {admin && (
+            <SettingsSection id="sprava" title={t('adminTitle')} description={t('adminText')}>
+              <SendRemindersButton />
+              {owner && (
+                <div className="mt-6 border-t border-slate-100 pt-6">
+                  <CouponsPanel />
+                </div>
+              )}
+            </SettingsSection>
+          )}
         </div>
       </div>
     </div>

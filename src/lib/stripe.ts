@@ -9,7 +9,7 @@ export const OWNER_EMAIL = 'vaclav.urbanec2@gmail.com'
 
 const normEmail = (email?: string | null) => (email ?? '').trim().toLowerCase()
 
-// Adminská práva — stránka Zprávy (zprávy od všech uživatelů) a ruční spuštění upomínek.
+// Adminská práva — ruční spuštění upomínek (Nastavení → Správa) a diagnostika AI.
 // Jen vlastník a provozovatel appky.
 const ADMIN_EMAILS = [OWNER_EMAIL, 'vaclav.urbanec3@gmail.com', 'jirizahradka95@gmail.com']
 

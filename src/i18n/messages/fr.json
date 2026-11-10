@@ -2047,6 +2047,15 @@
     "save": "Enregistrer et recharger",
     "hint": "Les factures existantes ne changent pas."
   },
+  "messagesPage": {
+    "title": "Messages",
+    "subtitle": "Vos messages avec Fakturo : questions au support, idées, demandes d’import de données et messages du formulaire de contact. Les plus récents en premier.",
+    "empty": "Aucun message pour l’instant.",
+    "loadFailed": "Impossible de charger les messages pour le moment. Réessayez dans un instant.",
+    "sourceContact": "Formulaire de contact",
+    "sourceApp": "Depuis l’application",
+    "sourceImport": "Import de données"
+  },
   "settingsPage": {
     "yourName": "Votre nom",
     "navSubscription": "Abonnement",
@@ -2057,6 +2066,7 @@
     "navMatching": "Rapprochement des paiements",
     "navExport": "Export des données",
     "navCursor": "Curseur",
+    "navAdmin": "Administration",
     "navAria": "Sections des paramètres",
     "title": "Paramètres",
     "subtitle": "Abonnement, informations de facturation et automatisation",
@@ -2086,6 +2096,8 @@
     "accountant": "Justificatifs pour votre comptable",
     "cursorTitle": "Curseur",
     "cursorText": "L’apparence du curseur dans l’application. S’applique uniquement à ce navigateur et à cet appareil.",
+    "adminTitle": "Administration Fakturo",
+    "adminText": "Relances groupées et codes de réduction. Visible uniquement par les administrateurs.",
     "exportYear": "Année d’export",
     "accountingTitle": "Exports vers les logiciels comptables",
     "accountingUpsell": "UBL, Xero, QuickBooks et un lien pour que votre comptable télécharge tout lui-même — dès la formule Start.",

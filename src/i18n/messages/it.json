@@ -2047,6 +2047,15 @@
     "save": "Salva e ricarica",
     "hint": "Le fatture già esistenti non subiranno alcuna modifica."
   },
+  "messagesPage": {
+    "title": "Messaggi",
+    "subtitle": "I tuoi messaggi con Fakturo: domande al supporto, idee, richieste di importazione dati e messaggi dal modulo di contatto. I più recenti in alto.",
+    "empty": "Ancora nessun messaggio.",
+    "loadFailed": "Non è stato possibile caricare i messaggi. Riprova tra poco.",
+    "sourceContact": "Modulo di contatto",
+    "sourceApp": "Dall’app",
+    "sourceImport": "Importazione dati"
+  },
   "settingsPage": {
     "yourName": "Il tuo nome",
     "navSubscription": "Abbonamento",
@@ -2057,6 +2066,7 @@
     "navMatching": "Abbinamento dei pagamenti",
     "navExport": "Esportazione dei dati",
     "navCursor": "Cursore",
+    "navAdmin": "Amministrazione",
     "navAria": "Sezioni delle impostazioni",
     "title": "Impostazioni",
     "subtitle": "Abbonamento, dettagli della fattura e automazione",
@@ -2086,6 +2096,8 @@
     "accountant": "Documenti per il tuo commercialista",
     "cursorTitle": "Cursore",
     "cursorText": "Ecco come appare il cursore nell’app. Vale solo per questo browser e questo dispositivo.",
+    "adminTitle": "Amministrazione Fakturo",
+    "adminText": "Solleciti collettivi e coupon sconto. Visibile solo agli amministratori.",
     "exportYear": "Anno dell’esportazione",
     "accountingTitle": "Esportazioni per i software contabili",
     "accountingUpsell": "UBL, Xero, QuickBooks e un link da cui il commercialista scarica tutto da solo, dal piano Start.",
