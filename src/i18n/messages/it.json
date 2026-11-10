@@ -261,8 +261,8 @@
     "startFree": "Crea un account gratuito",
     "loading": "Caricamento in corso…",
     "choose": "Scegli \"{plan}\"",
-    "badgeStart": "Per fatturare regolarmente",
-    "badgePro": "Tutto in uno",
+    "badgeStart": "PER FATTURARE REGOLARMENTE",
+    "badgePro": "TUTTO IN UNO",
     "footnote": "Hai un codice sconto? Inseriscilo al momento del pagamento per un abbonamento mensile. Disattiva il rinnovo con un semplice clic nelle Impostazioni: il tuo piano resterà attivo fino alla fine del periodo pagato.",
     "currencyNote": "Gli abbonamenti vengono addebitati in corone ceche (CZK); la tua banca provvederà a convertirle nella tua valuta.",
     "free": {
@@ -317,9 +317,14 @@
     "heroCta": "Crea fattura senza registrazione",
     "toDashboard": "Vai alla dashboard",
     "heroSecondary": "Crea un account gratuito",
+    "heroBadges": [
+      "Fatture illimitate gratis",
+      "Annulla in qualsiasi momento",
+      "Esporta i tuoi dati quando vuoi"
+    ],
     "howKicker": "Come funziona",
     "howTitle": "Come creare una fattura online",
-    "howText": "Quattro passaggi sul telefono: la panoramica, una nuova fattura, l’invio via e-mail con QR code di pagamento e il pagamento abbinato.",
+    "howText": "Dalla dashboard al pagamento. Scopri come funziona il tutto.",
     "learnMore": "Scopri di più",
     "highlights": [
       {
@@ -337,7 +342,7 @@
     ],
     "featuresKicker": "Funzionalità",
     "featuresTitle": "Meno clic, più tempo per il tuo lavoro",
-    "featuresText": "Le tre cose che fai più spesso: emettere una fattura, abbinare i pagamenti dall’estratto conto e far partire da sole le fatture ricorrenti (piano Pro).",
+    "featuresText": "Tutto ciò di cui un libero professionista ha bisogno per una fatturazione professionale. Niente di superfluo.",
     "rowSpeedTag": "Velocità",
     "rowSpeedTitle": "Dai tuoi dati alla fattura completa",
     "rowSpeedText": "Modelli, completamento automatico di clienti e articoli, aliquote IVA del tuo Paese. Fakturo ricorda come lavori e ti propone proprio quello che usi davvero.",
@@ -450,25 +455,15 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Stai passando da un’altra app? Carica un file CSV di esportazione e i tuoi clienti e le tue fatture <strong>verranno trasferiti automaticamente</strong>. Se qualcosa non dovesse funzionare, ci penseremo noi a trasferirlo gratuitamente.",
     "pricingKicker": "Prezzi",
-    "pricingTitle": "Quanto costa Fakturo",
-    "pricingText": "Free resta gratuito: fatture illimitate per un massimo di 5 clienti. Start costa {start} e Pro {pro} al mese, meno con il pagamento annuale.",
+    "pricingTitle": "Prezzi senza trucchi",
+    "pricingText": "Inizia gratis, paga solo quando l’app si ripaga davvero.",
     "ctaTitle": "Prepara la tua prossima fattura online",
-    "ctaText": "Account gratuito per un massimo di 5 clienti, senza carta. Disdici quando vuoi e scarica le fatture in PDF e CSV.",
+    "ctaText": "Fatture illimitate gratis. Nessun impegno. Nessuna sorpresa.",
     "ctaButton": "Crea un account gratuito",
     "ldDescription": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
     "ldSubCategory": "Fatturazione",
     "trustDetails": "Gestore e dati",
-    "trustContact": "Contatti e assistenza",
-    "proofCaption": "Un vero PDF dal generatore di Fakturo. Tutti i dati e il conto sono inventati.",
-    "shotInvoiceAlt": "Fattura n. 2026042 creata in Fakturo come PDF: fornitrice Jana Nováková, cliente Studio Pixel s.r.o., tre voci, QR code di pagamento e importo da pagare. I dati sono inventati.",
-    "shotDashboardAlt": "La panoramica di Fakturo: entrate, spese, utile netto, grafico annuale di entrate e spese e spese per categoria.",
-    "shotInvoicesAlt": "L'elenco fatture di Fakturo con gli stati Inviata, Pagata, Scaduta e Bozza e le schede di filtro.",
-    "shotEditorAlt": "L'editor delle fatture di Fakturo: dati del documento, fornitore, cliente e riepilogo con QR code di pagamento.",
-    "shotClientAlt": "Il modulo cliente di Fakturo con numero aziendale, partita IVA e verifica VIES.",
-    "shotTabDashboard": "Panoramica",
-    "shotTabInvoices": "Fatture",
-    "shotTabEditor": "Nuova fattura",
-    "shotsLabel": "Schermate dell'app Fakturo"
+    "trustContact": "Contatti e assistenza"
   },
   "phoneDemo": {
     "steps": [

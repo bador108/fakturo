@@ -261,8 +261,8 @@
     "startFree": "Gratis account aanmaken",
     "loading": "Bezig met laden…",
     "choose": "Kies ’{plan}’",
-    "badgeStart": "Voor regelmatig factureren",
-    "badgePro": "Alles in één",
+    "badgeStart": "VOOR REGELMATIG FACTUREREN",
+    "badgePro": "ALLES IN ÉÉN",
     "footnote": "Heb je een kortingscode? Voer die dan in bij het afrekenen voor een maandelijks abonnement. Schakel verlenging uit met één schakelaar in Instellingen — je abonnement loopt dan door tot het einde van de betaalde periode.",
     "currencyNote": "Abonnementen worden in Tsjechische kroon (CZK) in rekening gebracht; je bank rekent dit om naar jouw valuta.",
     "free": {
@@ -317,9 +317,14 @@
     "heroCta": "Factuur maken zonder registratie",
     "toDashboard": "Ga naar het dashboard",
     "heroSecondary": "Gratis account aanmaken",
+    "heroBadges": [
+      "Onbeperkt facturen gratis",
+      "Op elk moment annuleren",
+      "Je gegevens altijd exporteren"
+    ],
     "howKicker": "Hoe het werkt",
     "howTitle": "Zo maak je een online factuur",
-    "howText": "Vier stappen op je telefoon: het overzicht, een nieuwe factuur, versturen per e-mail met een betaal-QR-code en de gekoppelde betaling.",
+    "howText": "Van het dashboard tot de betaling. Bekijk hoe het allemaal werkt.",
     "learnMore": "Meer informatie",
     "highlights": [
       {
@@ -337,7 +342,7 @@
     ],
     "featuresKicker": "Functies",
     "featuresTitle": "Minder klikken, meer tijd voor je eigen werk",
-    "featuresText": "De drie dingen die je het vaakst doet: een factuur maken, betalingen uit een bankafschrift koppelen en terugkerende facturen vanzelf laten versturen (Pro-abonnement).",
+    "featuresText": "Alles wat een freelancer nodig heeft voor professionele facturering. Niets wat je niet nodig hebt.",
     "rowSpeedTag": "Snelheid",
     "rowSpeedTitle": "Van je gegevens naar een complete factuur",
     "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
@@ -450,25 +455,15 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Stap je over van een andere app? Upload een CSV-bestand en je klanten en facturen <strong>worden automatisch overgezet</strong>. Als er iets niet lukt, zetten we het gratis voor je over.",
     "pricingKicker": "Prijzen",
-    "pricingTitle": "Wat Fakturo kost",
-    "pricingText": "Free blijft gratis: onbeperkt facturen voor maximaal 5 klanten. Start kost {start} en Pro {pro} per maand, minder bij jaarlijkse betaling.",
+    "pricingTitle": "Prijzen zonder addertjes onder het gras",
+    "pricingText": "Begin gratis, betaal pas als de app echt zijn geld waard is.",
     "ctaTitle": "Bereid je volgende factuur online voor",
-    "ctaText": "Gratis account voor maximaal 5 klanten, zonder creditcard. Altijd opzegbaar, je facturen download je als PDF en CSV.",
+    "ctaText": "Onbeperkt facturen gratis. Geen verplichtingen. Geen verrassingen.",
     "ctaButton": "Gratis account aanmaken",
     "ldDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
     "ldSubCategory": "Factureren",
     "trustDetails": "Beheerder en gegevens",
-    "trustContact": "Contact en ondersteuning",
-    "proofCaption": "Een echte pdf uit de Fakturo-generator. Alle gegevens en het rekeningnummer zijn verzonnen.",
-    "shotInvoiceAlt": "Factuur nr. 2026042 gemaakt in Fakturo als pdf: leverancier Jana Nováková, klant Studio Pixel s.r.o., drie regels, betaal-QR-code en te betalen bedrag. De gegevens zijn verzonnen.",
-    "shotDashboardAlt": "Het overzicht in Fakturo: inkomsten, uitgaven, nettowinst, een jaargrafiek van inkomsten en uitgaven en uitgaven per categorie.",
-    "shotInvoicesAlt": "De factuurlijst in Fakturo met de statussen Verzonden, Betaald, Achterstallig en Concept en filtertabbladen.",
-    "shotEditorAlt": "De factuureditor van Fakturo: documentgegevens, leverancier, klant en een samenvatting met betaal-QR-code.",
-    "shotClientAlt": "Het klantformulier in Fakturo met bedrijfsnummer, btw-nummer en VIES-controle.",
-    "shotTabDashboard": "Overzicht",
-    "shotTabInvoices": "Facturen",
-    "shotTabEditor": "Nieuwe factuur",
-    "shotsLabel": "Schermafbeeldingen van de Fakturo-app"
+    "trustContact": "Contact en ondersteuning"
   },
   "phoneDemo": {
     "steps": [

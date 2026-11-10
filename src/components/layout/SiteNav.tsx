@@ -7,17 +7,18 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { useSignedIn } from '@/lib/useSignedIn'
 import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { cn } from '@/lib/utils'
-import { FK, FK_RADIUS } from '@/lib/design/tokens'
 
-// Stejné tokeny jako zbytek marketingu (src/lib/design/tokens.ts) — appka
+// Stejné tokeny jako zbytek marketingu (viz page.tsx / PublicFooter) — appka
 // vlastní bg-brand/ink/paper v tailwind.config je pro dashboard (skoro černá),
-// sem nepatří. Plná lišta s linkou dole místo plovoucí skleněné „pilulky“ se stínem.
+// sem nepatří.
 const C = {
-  surface: FK.canvas,
-  ink: FK.ink,
-  muted: FK.muted,
-  primary: FK.accent,
-  border: FK.line,
+  surface: 'rgba(255,252,246,0.82)',
+  pill: 'rgba(242,242,239,0.75)',
+  chip: '#fffcf6',
+  ink: '#0c0c0e',
+  muted: '#6b7280',
+  primary: '#15803d',
+  border: 'rgba(220,215,200,0.7)',
 }
 
 const NAV_LINKS = [
@@ -67,6 +68,7 @@ export function SiteNav() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
+  const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
   // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek);
   // v liště je písmo menší jen pod lg, aby se odkazy vešly i do malého okna
   const linkItems = (compact = false) => links.map(l => {
@@ -78,11 +80,10 @@ export function SiteNav() {
         href={l.href}
         aria-current={isCurrentPage ? 'page' : undefined}
         className={cn(
-          'shrink-0 whitespace-nowrap py-2 font-medium underline-offset-[6px] transition-colors duration-150 hover:text-fk-ink',
-          compact ? 'px-2 text-[14px] sm:px-3' : 'px-2.5 text-[14px] lg:px-3',
-          isActive && 'underline decoration-1',
+          'shrink-0 whitespace-nowrap rounded-full py-1.5 font-medium transition-colors duration-150',
+          compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-2.5 text-[13px] lg:px-3.5 lg:text-sm',
         )}
-        style={{ color: isActive ? C.ink : C.muted }}
+        style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
       >
         {t(l.label)}
       </Link>
@@ -90,17 +91,17 @@ export function SiteNav() {
   })
 
   return (
-    <header className="sticky top-0 z-40 border-b transition-colors duration-200" style={{ background: C.surface, borderColor: scrolled ? FK.lineStrong : C.border }}>
+    <header className="sticky top-0 z-40 px-3 transition-[padding-top] duration-200" style={{ paddingTop: scrolled ? 8 : 12 }}>
       <nav
-        className="mx-auto flex max-w-[1180px] items-center justify-between gap-2"
-        style={{ padding: '10px clamp(16px, 5vw, 32px)' }}
+        className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border backdrop-blur-md transition-shadow duration-200"
+        style={{ background: C.surface, borderColor: C.border, boxShadow: shadow, padding: '6px 6px 6px 16px' }}
       >
         <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label={tc('homeAria')}>
           <Image src="/logo.png" alt="Fakturo" width={130} height={26} className="hidden h-6 w-auto min-[420px]:block" />
           <Image src="/icon.png" alt="Fakturo" width={28} height={28} className="h-7 w-7 min-[420px]:hidden" />
         </Link>
 
-        <div className={cn('hidden items-center gap-1', fitsMd ? 'md:flex' : 'lg:flex')}>
+        <div className={cn('hidden items-center gap-0.5 rounded-full p-1', fitsMd ? 'md:flex' : 'lg:flex')} style={{ background: C.pill }}>
           {linkItems()}
         </div>
 
@@ -111,8 +112,8 @@ export function SiteNav() {
           {isSignedIn ? (
             <Link
               href="/dashboard"
-              className="inline-flex items-center whitespace-nowrap px-3.5 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-fk-accent-strong sm:px-4"
-              style={{ background: C.primary, borderRadius: FK_RADIUS.control }}
+              className="inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
+              style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
             >
               {t('dashboard')}
             </Link>
@@ -123,8 +124,8 @@ export function SiteNav() {
               </Link>
               <Link
                 href="/sign-up"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-fk-accent-strong sm:px-4"
-                style={{ background: C.primary, borderRadius: FK_RADIUS.control }}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
+                style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
               >
                 {t('signUp')}
               </Link>
@@ -135,14 +136,14 @@ export function SiteNav() {
 
       {/* Když se odkazy nevejdou vedle loga — místo hamburgeru druhý řádek, vše vidět hned.
           Dlouhé překlady (pl, es…) se zalomí do dvou řádků, nic se neschová. Na úzkém displeji tu je i přihlášení. */}
-      <div className={cn('border-t', fitsMd ? 'md:hidden' : 'lg:hidden')} style={{ borderColor: C.border }}>
+      <div className={cn('mx-auto mt-2 flex max-w-5xl justify-center', fitsMd ? 'md:hidden' : 'lg:hidden')}>
         <div
-          className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-1"
-          style={{ padding: '2px clamp(8px, 4vw, 24px)' }}
+          className="flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border p-1 backdrop-blur-md"
+          style={{ background: C.surface, borderColor: C.border, boxShadow: shadow }}
         >
           {linkItems(true)}
           {!isSignedIn && (
-            <Link href="/sign-in" className="ml-auto shrink-0 whitespace-nowrap px-2 py-2 text-[14px] font-semibold sm:hidden" style={{ color: C.ink }}>
+            <Link href="/sign-in" className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:hidden" style={{ color: C.ink }}>
               {t('signIn')}
             </Link>
           )}
