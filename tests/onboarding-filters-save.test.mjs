@@ -23,7 +23,8 @@ const memoryStorage = () => {
   const values = new Map()
   return { values, getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) }
 }
-const read = file => fs.readFileSync(file, 'utf8')
+// CI běží na Windows (CRLF checkout) – sjednotit konce řádků, aby regexy platily všude.
+const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
 const uuid = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 const scope = 'a'.repeat(64)
 
