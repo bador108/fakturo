@@ -78,7 +78,6 @@ export function PhoneDemo() {
 
       <div className="flex flex-col items-center gap-8">
         <div className="relative [--s:0.6] sm:[--s:0.68] lg:[--s:0.72]" style={{ width: `calc(${DEVICE.w}px * var(--s))`, height: `calc(${DEVICE.h}px * var(--s))`, perspective: 1600 }}>
-          <span className="absolute -inset-x-16 top-1/4 bottom-0 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden />
           <motion.div className="absolute inset-0" style={reduced ? undefined : { rotateX, rotateY, y }}>
             <div className="absolute left-0 top-0 origin-top-left" style={{ transform: 'scale(var(--s))' }}>
               <DeviceFrame t={t} touches={reduced ? [] : TOUCHES}>

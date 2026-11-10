@@ -261,8 +261,8 @@
     "startFree": "Utwórz bezpłatne konto",
     "loading": "Ładowanie…",
     "choose": "Wybierz „{plan}”",
-    "badgeStart": "DO REGULARNEGO FAKTUROWANIA",
-    "badgePro": "WSZYSTKO W JEDNYM",
+    "badgeStart": "Do regularnego fakturowania",
+    "badgePro": "Wszystko w jednym",
     "footnote": "Masz kod rabatowy? Wpisz go przy kasie, żeby wykupić miesięczną subskrypcję. Wyłącz automatyczne odnawianie jednym przełącznikiem w Ustawieniach – Twój plan będzie działał do końca opłaconego okresu.",
     "currencyNote": "Opłaty za subskrypcje są naliczane w koronach czeskich (CZK); twój bank przelicza je na twoją walutę.",
     "free": {
@@ -317,14 +317,9 @@
     "heroCta": "Wystaw fakturę bez rejestracji",
     "toDashboard": "Przejdź do pulpitu nawigacyjnego",
     "heroSecondary": "Utwórz bezpłatne konto",
-    "heroBadges": [
-      "Nielimitowane faktury za darmo",
-      "Możesz zrezygnować w dowolnym momencie",
-      "Eksport danych w każdej chwili"
-    ],
     "howKicker": "Jak to działa",
     "howTitle": "Jak wystawić fakturę online",
-    "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
+    "howText": "Cztery kroki w telefonie: pulpit, nowa faktura, wysyłka e-mailem z kodem QR do płatności i dopasowana płatność.",
     "learnMore": "Dowiedz się więcej",
     "highlights": [
       {
@@ -342,7 +337,7 @@
     ],
     "featuresKicker": "Funkcje",
     "featuresTitle": "Mniej klikania, więcej czasu na własną pracę",
-    "featuresText": "Wszystko, czego freelancer potrzebuje do profesjonalnego fakturowania. Nic zbędnego.",
+    "featuresText": "Trzy rzeczy, które robisz najczęściej: wystawiasz fakturę, dopasowujesz płatności z wyciągu i pozwalasz fakturom cyklicznym wychodzić samym (plan Pro).",
     "rowSpeedTag": "Szybkość",
     "rowSpeedTitle": "Od danych do gotowej faktury",
     "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
@@ -455,15 +450,25 @@
     "trustGdpr": "PDF / CSV",
     "trustImport": "Przechodzisz z innej aplikacji? Prześlij plik CSV z danymi, a Twoi klienci i faktury <strong>przeniosą się same</strong>. Jeśli coś nie zadziała, przeniesiemy to za Ciebie za darmo.",
     "pricingKicker": "Ceny",
-    "pricingTitle": "Ceny bez haczyków",
-    "pricingText": "Zacznij za darmo, zapłać dopiero wtedy, gdy aplikacja naprawdę się opłaci.",
+    "pricingTitle": "Ile kosztuje Fakturo",
+    "pricingText": "Free jest bezpłatny na stałe: nieograniczona liczba faktur dla maksymalnie 5 klientów. Start kosztuje {start}, a Pro {pro} miesięcznie, taniej przy płatności rocznej.",
     "ctaTitle": "Przygotuj kolejną fakturę online",
-    "ctaText": "Nielimitowane faktury za darmo. Bez zobowiązań. Bez niespodzianek.",
+    "ctaText": "Darmowe konto dla maksymalnie 5 klientów, bez karty. Zrezygnujesz w każdej chwili, a faktury pobierzesz w PDF i CSV.",
     "ctaButton": "Utwórz bezpłatne konto",
     "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
     "ldSubCategory": "Fakturowanie",
     "trustDetails": "Operator i dane",
-    "trustContact": "Kontakt i pomoc"
+    "trustContact": "Kontakt i pomoc",
+    "proofCaption": "Prawdziwy PDF z generatora Fakturo. Wszystkie dane i konto są zmyślone.",
+    "shotInvoiceAlt": "Faktura nr 2026042 utworzona w Fakturo jako PDF: sprzedawca Jana Nováková, nabywca Studio Pixel s.r.o., trzy pozycje, kod QR płatności i kwota do zapłaty. Dane są zmyślone.",
+    "shotDashboardAlt": "Pulpit Fakturo: przychody, wydatki, zysk netto, roczny wykres przychodów i wydatków oraz wydatki według kategorii.",
+    "shotInvoicesAlt": "Lista faktur w Fakturo ze statusami Wysłana, Opłacona, Po terminie i Szkic oraz zakładkami filtrów.",
+    "shotEditorAlt": "Edytor faktury w Fakturo: dane dokumentu, sprzedawca, nabywca i podsumowanie z kodem QR płatności.",
+    "shotClientAlt": "Formularz nabywcy w Fakturo z numerem firmy, NIP UE i weryfikacją w VIES.",
+    "shotTabDashboard": "Pulpit",
+    "shotTabInvoices": "Faktury",
+    "shotTabEditor": "Nowa faktura",
+    "shotsLabel": "Zrzuty ekranu aplikacji Fakturo"
   },
   "phoneDemo": {
     "steps": [
