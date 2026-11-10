@@ -31,7 +31,7 @@ export function LinkIndex({ id, label, title, text, more, links, itemHeading = '
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-10">
         {links.map(l => (
           <Link key={l.href} href={l.href} className="group block" style={{ padding: '16px 0', borderTop: `1px solid ${FK.line}`, textDecoration: 'none', color: FK.ink }}>
-            <Heading className="group-hover:underline underline-offset-4" style={{ fontSize: 16, fontWeight: 600, margin: '0 0 4px' }}>{l.title} <span aria-hidden style={{ color: FK.accent }}>→</span></Heading>
+            <Heading className="group-hover:underline underline-offset-4" style={{ fontSize: 16, fontWeight: 600, margin: '0 0 4px' }}>{l.title} <span aria-hidden className="fk-arrow" style={{ color: FK.accent }}>→</span></Heading>
             <div style={{ fontSize: 14, lineHeight: 1.55, color: FK.body }}>{l.text}</div>
           </Link>
         ))}

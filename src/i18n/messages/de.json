@@ -187,11 +187,6 @@
     "heroCta": "Rechnung ohne Registrierung erstellen",
     "toDashboard": "Zum Dashboard",
     "heroSecondary": "Kostenloses Konto erstellen",
-    "heroBadges": [
-      "Unbegrenzt Rechnungen kostenlos",
-      "Jederzeit kündbar",
-      "Daten jederzeit exportieren"
-    ],
     "howKicker": "So funktioniert es",
     "howTitle": "So erstellst du eine Online-Rechnung",
     "howText": "Vier Schritte auf dem Handy: Übersicht, neue Rechnung, Versand per E-Mail mit QR-Code zum Bezahlen und die zugeordnete Zahlung.",
@@ -334,9 +329,6 @@
     "ldSubCategory": "Rechnungsstellung",
     "trustDetails": "Betreiber und Daten",
     "trustContact": "Kontakt und Support",
-    "proofNoteAres": "Gib die Firmennummer des Kunden ein, Name und Adresse kommen aus ARES.",
-    "proofNoteQr": "QR-Code zum Bezahlen: Dein Kunde scannt ihn in der Banking-App, Betrag und Verwendungszweck füllen sich von selbst aus.",
-    "proofNotePdf": "Lade die Rechnung als PDF herunter oder schicke sie aus deinem Konto per E-Mail.",
     "proofCaption": "Beispielrechnung aus dem Generator. Alle Angaben sind erfunden.",
     "proofNonVat": "Kleinunternehmer, ohne USt.",
     "proofQr": "QR-Zahlung",

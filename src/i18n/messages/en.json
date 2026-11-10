@@ -317,11 +317,6 @@
     "heroCta": "Create an invoice without signing up",
     "toDashboard": "Go to dashboard",
     "heroSecondary": "Create a free account",
-    "heroBadges": [
-      "Unlimited invoices free",
-      "Cancel anytime",
-      "Export your data anytime"
-    ],
     "howKicker": "How it works",
     "howTitle": "How to create an invoice online",
     "howText": "Four steps on a phone: the dashboard, a new invoice, sending it by email with a payment QR code, and the matched payment.",
@@ -464,9 +459,6 @@
     "ldSubCategory": "Invoicing",
     "trustDetails": "Operator and data",
     "trustContact": "Contact and support",
-    "proofNoteAres": "Enter the client’s company ID and the name and address fill in from ARES.",
-    "proofNoteQr": "Payment QR code: your client scans it in their banking app and the amount and reference fill in by themselves.",
-    "proofNotePdf": "Download the invoice as a PDF or email it from your account.",
     "proofCaption": "Sample invoice from the generator. All details are made up.",
     "proofNonVat": "Not VAT registered",
     "proofQr": "Payment QR",

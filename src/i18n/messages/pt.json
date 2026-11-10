@@ -317,11 +317,6 @@
     "heroCta": "Criar fatura sem registo",
     "toDashboard": "Ir para o painel",
     "heroSecondary": "Criar conta gratuita",
-    "heroBadges": [
-      "Faturas ilimitadas grátis",
-      "Podes cancelar a qualquer momento",
-      "Exporta os teus dados quando quiseres"
-    ],
     "howKicker": "Como funciona",
     "howTitle": "Como criar uma fatura online",
     "howText": "Quatro passos no telemóvel: o painel, uma fatura nova, o envio por e-mail com código QR de pagamento e o pagamento associado.",
@@ -464,9 +459,6 @@
     "ldSubCategory": "Faturação",
     "trustDetails": "Responsável e dados",
     "trustContact": "Contacto e apoio",
-    "proofNoteAres": "Introduza o número da empresa do cliente e o nome e a morada vêm do ARES.",
-    "proofNoteQr": "Código QR de pagamento: o cliente lê-o na app do banco e o valor e a referência preenchem-se sozinhos.",
-    "proofNotePdf": "Descarregue a fatura em PDF ou envie-a por e-mail a partir da sua conta.",
     "proofCaption": "Fatura de exemplo do gerador. Todos os dados são fictícios.",
     "proofNonVat": "Isento de IVA",
     "proofQr": "QR de pagamento",

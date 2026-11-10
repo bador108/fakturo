@@ -194,11 +194,6 @@
     "heroCta": "Vystavit fakturu bez registrace",
     "toDashboard": "Přejít do dashboardu",
     "heroSecondary": "Vytvořit účet zdarma",
-    "heroBadges": [
-      "Neomezeně faktur zdarma",
-      "Data si kdykoli stáhneš",
-      "Zruš kdykoliv"
-    ],
     "howKicker": "Jak to funguje",
     "howTitle": "Od vystavení faktury k úhradě",
     "howText": "Čtyři kroky v telefonu: přehled, nová faktura s IČO z ARES, odeslání e-mailem s QR platbou a spárovaná platba z výpisu.",
@@ -357,9 +352,6 @@
     "ldSubCategory": "Fakturace",
     "trustDetails": "Provozovatel a data",
     "trustContact": "Kontakt a podpora",
-    "proofNoteAres": "Zadáš IČO odběratele a název s adresou se doplní z ARES.",
-    "proofNoteQr": "QR platba: klient kód naskenuje v bankovní appce a částka i variabilní symbol se vyplní samy.",
-    "proofNotePdf": "Fakturu stáhneš jako PDF, nebo ji z účtu pošleš e-mailem.",
     "proofCaption": "Ukázka faktury z generátoru. Údaje jsou vymyšlené.",
     "proofNonVat": "Neplátce DPH",
     "proofQr": "QR platba",

@@ -317,11 +317,6 @@
     "heroCta": "Wystaw fakturę bez rejestracji",
     "toDashboard": "Przejdź do pulpitu nawigacyjnego",
     "heroSecondary": "Utwórz bezpłatne konto",
-    "heroBadges": [
-      "Nielimitowane faktury za darmo",
-      "Możesz zrezygnować w dowolnym momencie",
-      "Eksport danych w każdej chwili"
-    ],
     "howKicker": "Jak to działa",
     "howTitle": "Jak wystawić fakturę online",
     "howText": "Cztery kroki w telefonie: pulpit, nowa faktura, wysyłka e-mailem z kodem QR do płatności i dopasowana płatność.",
@@ -464,9 +459,6 @@
     "ldSubCategory": "Fakturowanie",
     "trustDetails": "Operator i dane",
     "trustContact": "Kontakt i pomoc",
-    "proofNoteAres": "Wpisz numer firmy klienta, a nazwa i adres uzupełnią się z ARES.",
-    "proofNoteQr": "Kod QR do płatności: klient skanuje go w aplikacji banku, a kwota i tytuł przelewu uzupełniają się same.",
-    "proofNotePdf": "Pobierz fakturę jako PDF albo wyślij ją e-mailem z konta.",
     "proofCaption": "Przykładowa faktura z generatora. Wszystkie dane są zmyślone.",
     "proofNonVat": "Zwolniony z VAT",
     "proofQr": "Płatność QR",

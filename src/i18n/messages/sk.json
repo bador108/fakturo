@@ -317,11 +317,6 @@
     "heroCta": "Vystaviť faktúru bez registrácie",
     "toDashboard": "Prejsť na hlavnú obrazovku",
     "heroSecondary": "Vytvoriť účet zadarmo",
-    "heroBadges": [
-      "Neobmedzený počet faktúr zadarmo",
-      "Zrušiť kedykoľvek",
-      "Údaje si kedykoľvek stiahnete"
-    ],
     "howKicker": "Ako to funguje",
     "howTitle": "Ako vystaviť faktúru online",
     "howText": "Štyri kroky v telefóne: prehľad, nová faktúra, odoslanie e-mailom s QR platbou a spárovaná platba z výpisu.",
@@ -464,9 +459,6 @@
     "ldSubCategory": "Fakturácia",
     "trustDetails": "Prevádzkovateľ a údaje",
     "trustContact": "Kontakt a podpora",
-    "proofNoteAres": "Zadáte IČO odberateľa a názov s adresou sa doplní z ARES.",
-    "proofNoteQr": "QR platba: klient kód naskenuje v bankovej aplikácii a suma aj referencia sa vyplnia samé.",
-    "proofNotePdf": "Faktúru stiahnete ako PDF alebo ju z účtu pošlete e-mailom.",
     "proofCaption": "Ukážka faktúry z generátora. Údaje sú vymyslené.",
     "proofNonVat": "Neplatiteľ DPH",
     "proofQr": "QR platba",

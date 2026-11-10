@@ -21,7 +21,7 @@ export function HomeGuidesEn() {
       id="guides"
       title="Generator, features and pricing"
       text="Start with a free PDF, compare plans, or see how recurring invoices and payment tracking work."
-      more={<Link href="/en/funkce" style={{ fontSize: 15, fontWeight: 600, color: FK.accentStrong, textDecoration: 'underline', textUnderlineOffset: 4 }}>All features →</Link>}
+      more={<Link href="/en/funkce" style={{ fontSize: 15, fontWeight: 600, color: FK.accentStrong, textDecoration: 'underline', textUnderlineOffset: 4 }}>All features <span aria-hidden className="fk-arrow">→</span></Link>}
       links={GUIDES}
     />
   )

@@ -37,7 +37,8 @@ export function landingMetadata(slug: LandingSlug, locale: string): Metadata {
 
 // Barvy a typografie z jednotné sady vzhledu (src/lib/design/tokens.ts), stejně jako na homepage.
 const C = { bg: FK.surface, soft: FK.sunken, fg: FK.ink, body: FK.body, muted: FK.muted, border: FK.line, borderStrong: FK.lineStrong, primary: FK.accent, primaryDark: FK.accentStrong }
-const button = { padding: '13px 20px', borderRadius: FK_RADIUS.control, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } as const
+// Barvy, najetí a stisk řeší třídy .fk-btn-primary / .fk-btn-secondary v globals.css.
+const button = { padding: '14px 20px', borderRadius: FK_RADIUS.control, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } as const
 const cont = { maxWidth: FK_LAYOUT.maxWidth, margin: '0 auto', paddingLeft: FK_LAYOUT.gutter, paddingRight: FK_LAYOUT.gutter } as const
 
 export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: string }) {
@@ -87,13 +88,13 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         </nav>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-20" style={{ alignItems: 'center' }}>
           <div>
-            <h1 style={{ ...FK_TYPE.display, fontSize: 'clamp(2.2rem, 5.2vw, 3.75rem)', maxWidth: '14ch', margin: '0 0 22px', textWrap: 'balance' }}>{content.heading}</h1>
-            <p style={{ fontSize: 'clamp(1.05rem, 1.6vw, 1.2rem)', lineHeight: 1.6, color: C.body, maxWidth: '32em', margin: '0 0 30px' }}>{content.intro}</p>
+            <h1 style={{ ...FK_TYPE.display, fontSize: 'clamp(2.3rem, 5.2vw, 3.75rem)', maxWidth: '14ch', margin: '0 0 20px', textWrap: 'balance' }}>{content.heading}</h1>
+            <p style={{ fontSize: 'clamp(1.0625rem, 1.5vw, 1.1875rem)', lineHeight: 1.55, color: C.body, maxWidth: '30em', margin: '0 0 32px' }}>{content.intro}</p>
             <div className="flex flex-col min-[420px]:flex-row flex-wrap" style={{ gap: 10 }}>
-              <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="transition-colors duration-150 hover:bg-fk-accent-strong" style={{ ...button, background: C.primary, color: C.bg }}>
+              <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="fk-btn fk-btn-primary" style={button}>
                 {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
               </Link>
-              <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="transition-colors duration-150 hover:border-fk-ink" style={{ ...button, color: C.fg, border: `1px solid ${C.borderStrong}` }}>
+              <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="fk-btn fk-btn-secondary" style={button}>
                 {accountFirst ? (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up') : (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices')}
               </Link>
             </div>
@@ -105,7 +106,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
       <div style={{ ...cont, paddingBottom: 56 }}>
         <div style={{ borderTop: `1px solid ${C.fg}`, paddingTop: 8 }}>
           <div style={{ maxWidth: 720 }}>
-            <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
+            <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} plainLists />
             <p style={{ fontSize: 16, lineHeight: 1.75, color: C.body, marginTop: 32 }}>
               {cs ? 'Prohlédni si ' : 'Explore the '}
               <Link href={path('/funkce')} style={{ color: C.primaryDark }}>{cs ? 'všechny funkce' : 'features'}</Link>
@@ -125,7 +126,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
             <p style={{ color: C.body, fontSize: 16, lineHeight: 1.6, margin: 0, maxWidth: FK_LAYOUT.measure }}>{cs ? 'Ulož si klienty. Měj faktury i platby na jednom místě. Free plán je zdarma pro až 5 klientů.' : 'Save your clients. Keep invoices and payments together. The Free plan supports up to 5 clients.'}</p>
           </div>
           <div className="md:justify-self-end">
-            <Link href={path('/sign-up')} className="transition-colors duration-150 hover:bg-fk-accent-strong" style={{ ...button, background: C.primary, color: C.bg }}>{cs ? 'Vyzkoušej zdarma' : 'Try it free'}</Link>
+            <Link href={path('/sign-up')} className="fk-btn fk-btn-primary" style={button}>{cs ? 'Vyzkoušej zdarma' : 'Try it free'}</Link>
           </div>
         </div>
       </section>

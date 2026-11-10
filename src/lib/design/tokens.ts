@@ -27,9 +27,10 @@ export const FK_RADIUS = { card: '16px', control: '10px', doc: '6px' } as const
 export const FK_TYPE = {
   font: "var(--font-dm-sans), -apple-system, system-ui, sans-serif",
   mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-  // Nadpisy: menší tracking než dřív (-3 px působilo jako šablona), čitelné i na 375 px.
-  display: { fontWeight: 600, letterSpacing: '-0.025em', lineHeight: 1.04 },
-  h2: { fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1 },
+  // Nadpisy jako u Stripe/Linear: velký nadpis těsněji (-0,03 em, řádkování 1,03), menší nadpisy volněji.
+  // Tracking roste s velikostí písma; text pod nadpisem má 1,55–1,6 a nejvýš ~34 znaků na em šířky.
+  display: { fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.03 },
+  h2: { fontWeight: 600, letterSpacing: '-0.022em', lineHeight: 1.08 },
 } as const
 
 export const FK_LAYOUT = { maxWidth: 1180, gutter: 'clamp(20px, 5vw, 32px)', measure: '34em' } as const

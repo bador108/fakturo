@@ -317,11 +317,6 @@
     "heroCta": "Crea fattura senza registrazione",
     "toDashboard": "Vai alla dashboard",
     "heroSecondary": "Crea un account gratuito",
-    "heroBadges": [
-      "Fatture illimitate gratis",
-      "Annulla in qualsiasi momento",
-      "Esporta i tuoi dati quando vuoi"
-    ],
     "howKicker": "Come funziona",
     "howTitle": "Come creare una fattura online",
     "howText": "Quattro passaggi sul telefono: la panoramica, una nuova fattura, l’invio via e-mail con QR code di pagamento e il pagamento abbinato.",
@@ -464,9 +459,6 @@
     "ldSubCategory": "Fatturazione",
     "trustDetails": "Gestore e dati",
     "trustContact": "Contatti e assistenza",
-    "proofNoteAres": "Inserisci il numero d’impresa del cliente e nome e indirizzo arrivano da ARES.",
-    "proofNoteQr": "QR code di pagamento: il cliente lo scansiona nell’app della banca e importo e causale si compilano da soli.",
-    "proofNotePdf": "Scarica la fattura in PDF o inviala via e-mail dal tuo account.",
     "proofCaption": "Fattura di esempio dal generatore. Tutti i dati sono inventati.",
     "proofNonVat": "Senza IVA",
     "proofQr": "QR di pagamento",

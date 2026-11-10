@@ -83,10 +83,42 @@ test('Copy facts come from pricing.ts and every language has the new texts', () 
   assert.match(home, /t\('pricingText', \{ start: czk\(PRICES\.start\.monthly\), pro: czk\(PRICES\.pro\.monthly\) \}\)/)
   for (const l of LOCALES) {
     const h = messages[l].home
-    for (const key of ['proofNoteQr', 'proofNotePdf', 'proofCaption', 'proofQr', 'proofDue', 'proofToPay', 'pricingTitle', 'ctaText']) assert(h[key], `${l}: home.${key}`)
+    for (const key of ['proofCaption', 'proofQr', 'proofDue', 'proofToPay', 'pricingTitle', 'ctaText']) assert(h[key], `${l}: home.${key}`)
     assert.match(h.pricingText, /\{start\}[\s\S]*\{pro\}/, `${l}: prices are parameters, not typed numbers`)
     assert.doesNotMatch(h.pricingText, /\b(99|249|79|199)\b/, `${l}: no hardcoded prices`)
   }
-  assert(messages.cs.home.proofNoteAres.includes('ARES'))
-  assert.match(proof, /cs && \{ key: 'ares'/, 'ARES note only in Czech (czOnly in pricing.ts)')
+})
+
+// Majitel 10. 11. 2026: „nechci tam ty tečky a k tomu ten text“. Pod tlačítky v úvodu nesmí být řádek
+// odrážek s tečkami, pod ukázkovou fakturou očíslované kroužky s poznámkami a na landingách zelené tečky.
+test('No dot bullets or numbered markers on the homepage and landing pages', () => {
+  const postBody = read('src/components/blog/PostBody.tsx')
+  const pricing = read('src/components/PricingSection.tsx')
+  assert.doesNotMatch(home, /heroBadges/, 'hero has no badge row under the CTAs')
+  for (const l of LOCALES) {
+    const h = messages[l].home
+    for (const key of ['heroBadges', 'proofNoteAres', 'proofNoteQr', 'proofNotePdf']) assert.equal(h[key], undefined, `${l}: home.${key} removed`)
+  }
+  assert.doesNotMatch(proof, /function Marker|<Marker|<ol[\s>]/, 'invoice has no numbered circles or notes list')
+  // Tečka jako odrážka: malý čtverec/kolečko 4–8 px v barvě značky před textem.
+  const dotBullet = /width: [4-8], height: [4-8],[^}]*background: (C\.primary|FK\.accent)/
+  for (const [name, src] of [['homepage', home], ['landing', landing], ['proof', proof]]) {
+    assert.doesNotMatch(src, dotBullet, `${name} has no dot bullets`)
+    assert.doesNotMatch(src, /'\s*·\s*'|>\s*·\s|·\{' '\}/, `${name} has no middle-dot separators in markup`)
+  }
+  assert.doesNotMatch(pricing, /·\{' '\}/, 'pricing has no middle-dot separator')
+  assert.match(landing, /<PostBody blocks=[\s\S]*?faqTitle=\{[^}]*\} plainLists \/>/, 'landing lists render without dots')
+  const plainUl = postBody.slice(postBody.indexOf("case 'ul':"), postBody.indexOf('return (', postBody.indexOf("case 'ul':") + 30))
+  assert.match(plainUl, /if \(plainLists\)/)
+  assert.doesNotMatch(plainUl, /borderRadius: 999/, 'plain list has no dot')
+  const plainOl = postBody.slice(postBody.indexOf("case 'ol':"), postBody.indexOf("case 'quote':"))
+  assert.match(plainOl, /if \(plainLists\)[\s\S]*?\{j \+ 1\}\.<\/span>/, 'landing steps use plain numbers')
+})
+
+test('Buttons on public pages give hover, press and focus feedback without lifting', () => {
+  const css = read('src/app/globals.css')
+  for (const rule of ['.fk-btn:active { transform: scale(0.98); }', '.fk-btn:focus-visible', '.fk-btn-primary:hover', '.fk-btn-secondary:hover', 'prefers-reduced-motion']) assert(css.includes(rule), rule)
+  assert.doesNotMatch(authLinks, /hover:-translate-y/, 'hero buttons do not jump up on hover')
+  assert.match(authLinks, /className=\{PRIMARY\} style=\{primaryStyle\}/)
+  assert.match(landing, /className="fk-btn fk-btn-primary"/)
 })

@@ -147,3 +147,23 @@
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* Tlačítka veřejného webu: jemná odezva místo zvedání a záře. Najetí ztmaví barvu, stisk tlačítko
+   o 2 % zmenší, klávesnice dostane zřetelný obrys. Barva pozadí je tu (ne v inline stylu), aby šla přebarvit. */
+.fk-btn { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms cubic-bezier(0.2, 0, 0, 1); -webkit-tap-highlight-color: transparent; }
+.fk-btn:active { transform: scale(0.98); }
+.fk-btn:focus-visible { outline: 2px solid rgb(var(--fk-accent)); outline-offset: 3px; }
+.fk-btn-primary { background-color: rgb(var(--fk-accent)); color: rgb(var(--fk-surface)); border: 1px solid transparent; }
+.fk-btn-primary:hover { background-color: rgb(var(--fk-accent-strong)); }
+.fk-btn-secondary { background-color: transparent; color: rgb(var(--fk-ink)); border: 1px solid rgb(var(--fk-line-strong)); }
+.fk-btn-secondary:hover { border-color: rgb(var(--fk-ink)); background-color: rgb(var(--fk-surface)); }
+/* Šipka u odkazu se při najetí posune o 2 px doprava. */
+.fk-arrow { display: inline-block; transition: transform 150ms ease; }
+a:hover .fk-arrow, .group:hover .fk-arrow { transform: translateX(2px); }
+.fk-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 150ms ease, color 150ms ease; }
+.fk-link:hover { text-decoration-thickness: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .fk-btn, .fk-arrow { transition: none; }
+  .fk-btn:active { transform: none; }
+  a:hover .fk-arrow, .group:hover .fk-arrow { transform: none; }
+}

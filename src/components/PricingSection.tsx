@@ -150,8 +150,8 @@ export function PricingSection({ anchorId = 'pricing' }: { anchorId?: string | n
                     <p className="text-sm text-fk-muted mt-1.5">{t('foreverFree')}</p>
                   ) : annual && saving > 0 ? (
                     <p className="text-sm text-fk-muted mt-1.5">
-                      {t('perYear', { amount: czk(price * 12) })} ·{' '}
-                      <span className="text-fk-accent-strong font-medium">{t('youSave', { amount: czk(saving) })}</span>
+                      {t('perYear', { amount: czk(price * 12) })}
+                      <span className="block text-fk-accent-strong font-medium">{t('youSave', { amount: czk(saving) })}</span>
                     </p>
                   ) : (
                     <p className="text-sm text-fk-muted mt-1.5">

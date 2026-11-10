@@ -187,11 +187,6 @@
     "heroCta": "Créer une facture sans inscription",
     "toDashboard": "Aller au tableau de bord",
     "heroSecondary": "Créer un compte gratuit",
-    "heroBadges": [
-      "Factures illimitées gratuites",
-      "Résiliable à tout moment",
-      "Vos données exportables à tout moment"
-    ],
     "howKicker": "Comment ça marche",
     "howTitle": "Comment créer une facture en ligne",
     "howText": "Quatre étapes sur le téléphone : le tableau de bord, une nouvelle facture, l’envoi par e-mail avec un QR code de paiement et le paiement rapproché.",
@@ -334,9 +329,6 @@
     "ldSubCategory": "Facturation",
     "trustDetails": "Exploitant et données",
     "trustContact": "Contact et assistance",
-    "proofNoteAres": "Saisissez le numéro d’entreprise du client : le nom et l’adresse viennent d’ARES.",
-    "proofNoteQr": "QR code de paiement : votre client le scanne dans son appli bancaire, le montant et la référence se remplissent seuls.",
-    "proofNotePdf": "Téléchargez la facture en PDF ou envoyez-la par e-mail depuis votre compte.",
     "proofCaption": "Exemple de facture du générateur. Toutes les données sont fictives.",
     "proofNonVat": "TVA non applicable",
     "proofQr": "QR de paiement",

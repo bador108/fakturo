@@ -24,7 +24,7 @@ export function HomeGuidesCs() {
       id="pruvodci"
       title="Generátor, návody a vzory faktur"
       text="Stáhni si šablonu, ověř údaje pro svůj režim DPH nebo rovnou vyplň fakturu online."
-      more={<Link href="/blog" style={{ fontSize: 15, fontWeight: 600, color: FK.accentStrong, textDecoration: 'underline', textUnderlineOffset: 4 }}>Všechny návody →</Link>}
+      more={<Link href="/blog" style={{ fontSize: 15, fontWeight: 600, color: FK.accentStrong, textDecoration: 'underline', textUnderlineOffset: 4 }}>Všechny návody <span aria-hidden className="fk-arrow">→</span></Link>}
       links={GUIDES}
     />
   )

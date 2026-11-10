@@ -58,7 +58,11 @@ export function PostToc({ blocks }: { blocks: Block[] }) {
   )
 }
 
-export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Block[]; faqTitle?: string }) {
+// plainLists (landing stránky): seznamy bez zelených teček a bez čísel v kroužcích. Odrážka je
+// řádek oddělený linkou, krok má číslo obyčejným písmem. Blog zůstává beze změny.
+const plainItem = { ...bodyText, display: 'grid', gridTemplateColumns: '2rem minmax(0,1fr)', gap: 8, padding: '14px 0', borderTop: `1px solid ${C.border}` } as const
+
+export function PostBody({ blocks, faqTitle = 'Časté otázky', plainLists = false }: { blocks: Block[]; faqTitle?: string; plainLists?: boolean }) {
   return (
     <div>
       {blocks.map((block, i) => {
@@ -72,6 +76,13 @@ export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Blo
           case 'p':
             return <p key={i} style={{ ...bodyText, margin: '0 0 20px' }}><Inline text={block.text} /></p>
           case 'ul':
+            if (plainLists) return (
+              <ul key={i} style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', borderBottom: `1px solid ${C.border}` }}>
+                {block.items.map((item, j) => (
+                  <li key={j} style={{ ...bodyText, padding: '14px 0', borderTop: `1px solid ${C.border}` }}><Inline text={item} /></li>
+                ))}
+              </ul>
+            )
             return (
               <ul key={i} style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'grid', gap: 10 }}>
                 {block.items.map((item, j) => (
@@ -83,6 +94,16 @@ export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Blo
               </ul>
             )
           case 'ol':
+            if (plainLists) return (
+              <ol key={i} style={{ listStyle: 'none', padding: 0, margin: '0 0 28px', borderBottom: `1px solid ${C.border}` }}>
+                {block.items.map((item, j) => (
+                  <li key={j} style={plainItem}>
+                    <span aria-hidden style={{ color: C.muted, fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>{j + 1}.</span>
+                    <span><Inline text={item} /></span>
+                  </li>
+                ))}
+              </ol>
+            )
             return (
               <ol key={i} style={{ listStyle: 'none', padding: 0, margin: '0 0 24px', display: 'grid', gap: 12 }}>
                 {block.items.map((item, j) => (
