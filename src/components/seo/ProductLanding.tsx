@@ -8,7 +8,7 @@ import { ProductLinks } from '@/components/seo/ProductLinks'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
-import { InvoiceProof } from '@/components/home/InvoiceProof'
+import { InvoiceShot } from '@/components/home/ProductShots'
 import { FK, FK_LAYOUT, FK_RADIUS, FK_TYPE } from '@/lib/design/tokens'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
@@ -88,9 +88,9 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         </nav>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-20" style={{ alignItems: 'center' }}>
           <div>
-            <h1 style={{ ...FK_TYPE.display, fontSize: 'clamp(2.3rem, 5.2vw, 3.75rem)', maxWidth: '14ch', margin: '0 0 20px', textWrap: 'balance' }}>{content.heading}</h1>
-            <p style={{ fontSize: 'clamp(1.0625rem, 1.5vw, 1.1875rem)', lineHeight: 1.55, color: C.body, maxWidth: '30em', margin: '0 0 32px' }}>{content.intro}</p>
-            <div className="flex flex-col min-[420px]:flex-row flex-wrap" style={{ gap: 10 }}>
+            <h1 className="fk-settle" style={{ ...FK_TYPE.display, fontSize: 'clamp(2.3rem, 5.2vw, 3.75rem)', maxWidth: '14ch', margin: '0 0 20px', textWrap: 'balance' }}>{content.heading}</h1>
+            <p className="fk-rise fk-rise-2" style={{ fontSize: 'clamp(1.0625rem, 1.5vw, 1.1875rem)', lineHeight: 1.55, color: C.body, maxWidth: '30em', margin: '0 0 32px' }}>{content.intro}</p>
+            <div className="flex flex-col min-[420px]:flex-row flex-wrap fk-rise fk-rise-3" style={{ gap: 10 }}>
               <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="fk-btn fk-btn-primary" style={button}>
                 {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
               </Link>
@@ -99,7 +99,9 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
               </Link>
             </div>
           </div>
-          <InvoiceProof compact />
+          <InvoiceShot priority className="fk-settle" sizes="(min-width: 768px) 420px, 100vw"
+            alt={cs ? 'Faktura č. 2026042 vytvořená ve Fakturu jako PDF: dodavatel Jana Nováková, odběratel Studio Pixel s.r.o., tři položky, QR platba a částka k úhradě 24 850 Kč. Údaje jsou vymyšlené.' : 'Invoice no. 2026042 created in Fakturo as a PDF: supplier Jana Nováková, client Studio Pixel s.r.o., three items, a payment QR code and the amount due. The details are made up.'}
+            caption={cs ? 'Skutečné PDF z generátoru Fakturo. Údaje i účet jsou vymyšlené.' : 'A real PDF from the Fakturo generator. All details and the account are made up.'} />
         </div>
       </section>
 

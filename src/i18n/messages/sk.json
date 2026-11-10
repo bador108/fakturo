@@ -459,11 +459,16 @@
     "ldSubCategory": "Fakturácia",
     "trustDetails": "Prevádzkovateľ a údaje",
     "trustContact": "Kontakt a podpora",
-    "proofCaption": "Ukážka faktúry z generátora. Údaje sú vymyslené.",
-    "proofNonVat": "Neplatiteľ DPH",
-    "proofQr": "QR platba",
-    "proofDue": "Splatnosť",
-    "proofToPay": "Na úhradu"
+    "proofCaption": "Skutočné PDF z generátora Fakturo. Údaje aj účet sú vymyslené.",
+    "shotInvoiceAlt": "Faktúra č. 2026042 vytvorená vo Fakture ako PDF: dodávateľ Jana Nováková, odberateľ Studio Pixel s.r.o., tri položky, QR platba a suma na úhradu. Údaje sú vymyslené.",
+    "shotDashboardAlt": "Prehľad v aplikácii Fakturo: celkové príjmy, výdavky, čistý zisk, graf príjmov a výdavkov za rok a výdavky podľa kategórií.",
+    "shotInvoicesAlt": "Zoznam faktúr v aplikácii Fakturo so stavmi Odoslané, Zaplatené, Po splatnosti a Koncept a so záložkami na filtrovanie.",
+    "shotEditorAlt": "Editor faktúry v aplikácii Fakturo: údaje dokladu, dodávateľ, odberateľ a súhrn s QR platbou.",
+    "shotClientAlt": "Formulár odberateľa v aplikácii Fakturo s IČO, DIČ a overením DIČ vo VIES.",
+    "shotTabDashboard": "Prehľad",
+    "shotTabInvoices": "Faktúry",
+    "shotTabEditor": "Nová faktúra",
+    "shotsLabel": "Snímky z aplikácie Fakturo"
   },
   "phoneDemo": {
     "steps": [

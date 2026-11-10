@@ -459,11 +459,16 @@
     "ldSubCategory": "Facturación",
     "trustDetails": "Operador y datos",
     "trustContact": "Contacto y soporte",
-    "proofCaption": "Factura de ejemplo del generador. Todos los datos son inventados.",
-    "proofNonVat": "Sin IVA",
-    "proofQr": "QR de pago",
-    "proofDue": "Vencimiento",
-    "proofToPay": "Importe a pagar"
+    "proofCaption": "Un PDF real del generador de Fakturo. Todos los datos y la cuenta son inventados.",
+    "shotInvoiceAlt": "Factura n.º 2026042 creada en Fakturo como PDF: proveedora Jana Nováková, cliente Studio Pixel s.r.o., tres conceptos, código QR de pago e importe a pagar. Los datos son inventados.",
+    "shotDashboardAlt": "El panel de Fakturo: ingresos, gastos, beneficio neto, gráfico anual de ingresos y gastos y gastos por categoría.",
+    "shotInvoicesAlt": "La lista de facturas de Fakturo con los estados Enviada, Pagada, Vencida y Borrador y pestañas de filtro.",
+    "shotEditorAlt": "El editor de facturas de Fakturo: datos del documento, proveedor, cliente y resumen con el código QR de pago.",
+    "shotClientAlt": "El formulario de cliente de Fakturo con número de empresa, NIF-IVA y comprobación en VIES.",
+    "shotTabDashboard": "Panel",
+    "shotTabInvoices": "Facturas",
+    "shotTabEditor": "Nueva factura",
+    "shotsLabel": "Capturas de la aplicación Fakturo"
   },
   "phoneDemo": {
     "steps": [

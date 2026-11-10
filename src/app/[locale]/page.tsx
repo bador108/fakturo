@@ -18,7 +18,9 @@ import { HomeGuidesEn } from '@/components/home/HomeGuidesEn'
 import { ProMonthOffer } from '@/components/home/ProMonthOffer'
 import { PhoneDemo } from '@/components/phone-demo/PhoneDemo'
 import { AppDemo } from '@/components/app-demo/AppDemo'
-import { InvoiceProof } from '@/components/home/InvoiceProof'
+import { ClientShot, InvoiceShot } from '@/components/home/ProductShots'
+import { AppShots } from '@/components/home/AppShots'
+import { RevealOnScroll } from '@/components/motion/RevealOnScroll'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES, PRICES } from '@/lib/pricing'
@@ -90,6 +92,9 @@ function SectionHead({ title, text, id }: { title: React.ReactNode; text?: React
   )
 }
 
+// Faktura v úvodu: na desktopu ~460 px široká, na mobilu přes celou šířku.
+const INVOICE_SIZES = '(min-width: 768px) 460px, 100vw'
+
 function Hero() {
   const t = useTranslations('home')
   return (
@@ -98,25 +103,27 @@ function Hero() {
           zakrývala hlavní tlačítko (na mobilu je promo v toku stránky a pořadí je text → promo → faktura). */}
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-16" style={{ alignItems: 'center' }}>
         <div className="md:order-2">
-          <h1 style={{ ...disp, fontSize: 'clamp(2.5rem, 4.3vw, 3.4rem)', margin: '0 0 20px', textWrap: 'balance' }}>
+          {/* Úvod při načtení najede (globals.css .fk-rise / .fk-settle, čisté CSS bez JS). H1 a faktura se jen
+              posunou, průhlednost se jim nemění, aby se nezdrželo vykreslení největšího prvku (LCP). */}
+          <h1 className="fk-settle" style={{ ...disp, fontSize: 'clamp(2.5rem, 4.3vw, 3.4rem)', margin: '0 0 20px', textWrap: 'balance' }}>
             {t('heroTitleA')}<br />{t('heroTitleAccent')}{t('heroTitleB')}
           </h1>
-          <p style={{ fontSize: 'clamp(1.0625rem, 1.5vw, 1.1875rem)', lineHeight: 1.55, color: C.body, margin: '0 0 32px', maxWidth: '30em' }}>
+          <p className="fk-rise fk-rise-2" style={{ fontSize: 'clamp(1.0625rem, 1.5vw, 1.1875rem)', lineHeight: 1.55, color: C.body, margin: '0 0 32px', maxWidth: '30em' }}>
             {t('heroText')}
           </p>
           {/* Pod tlačítky už nic: žádný řádek odrážek s tečkami. Zrušení a export dat říká závěrečná výzva. */}
-          <div className="flex flex-col min-[420px]:flex-row" style={{ gap: 10 }}>
+          <div className="flex flex-col min-[420px]:flex-row fk-rise fk-rise-3" style={{ gap: 10 }}>
             <HeroAuthLinks primaryStyle={heroPrimaryStyle} secondaryStyle={heroSecondaryStyle} generatorLabel={t('heroCta')} accountLabel={t('heroSecondary')} dashboardLabel={t('toDashboard')} />
           </div>
         </div>
         {/* Na mobilu je faktura až pod promo kartou (promo musí zůstat hned pod hlavní výzvou, PR #20). */}
-        <div className="hidden md:block md:order-1"><InvoiceProof /></div>
+        <div className="hidden md:block md:order-1 fk-settle"><InvoiceShot priority sizes={INVOICE_SIZES} alt={t('shotInvoiceAlt')} caption={t('proofCaption')} /></div>
       </div>
     </section>
   )
 }
 
-function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title:string; text:string; reverse?:boolean; children:React.ReactNode }) {
+function FeatureRow({ tag, title, text, reverse, real, children }: { tag:string; title:string; text:string; reverse?:boolean; real?:boolean; children:React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: '48px 0', borderTop: `1px solid ${C.border}` }}>
       <div className={reverse ? 'md:order-2' : undefined}>
@@ -124,56 +131,16 @@ function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title
         <h3 style={{ ...FK_TYPE.h2, fontSize: 'clamp(1.5rem, 2.8vw, 2.1rem)', margin: '0 0 14px' }}>{title}</h3>
         <p style={{ fontSize: 17, lineHeight: 1.6, color: C.body, margin: 0, maxWidth: 460 }}>{text}</p>
       </div>
-      <div aria-hidden data-nosnippet="" className={reverse ? 'md:order-1' : undefined}>{children}</div>
+      {/* Skutečný snímek má alt text, ilustrační ukázka je pro čtečky skrytá. Obojí se při posouvání jednou objeví. */}
+      <RevealOnScroll className={reverse ? 'md:order-1' : undefined}>
+        <div aria-hidden={real ? undefined : true} data-nosnippet="">{children}</div>
+      </RevealOnScroll>
     </div>
   )
 }
 
 const mockBox: React.CSSProperties = { background: C.bg, borderRadius: FK_RADIUS.doc, border: `1px solid ${C.borderStrong}`, padding: 'clamp(16px, 4vw, 24px)' }
 const numStyle: React.CSSProperties = { fontVariantNumeric: 'tabular-nums' }
-
-// Formulář odběratele: IČO → údaje z ARES (jen česky, ARES je český rejstřík), pod tím položka.
-// Hotová faktura je už v úvodu stránky, tady se ukazuje, jak k ní člověk dojde.
-function ClientFormMock() {
-  const t = useTranslations('phoneDemo')
-  const d = useTranslations('demo')
-  const money = useDemoMoney()
-  const cs = useLocale() === 'cs'
-  const field = (labelText: string, value: string, filled?: boolean) => (
-    <div style={{ minWidth: 0 }}>
-      <div style={{ fontSize: 11, color: C.muted, marginBottom: 4 }}>{labelText}</div>
-      <div style={{ fontSize: 13, padding: '8px 10px', border: `1px solid ${C.borderStrong}`, borderRadius: 6, background: filled ? C.primaryTint : C.bg, color: C.fg, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...numStyle }}>{value}</div>
-    </div>
-  )
-  return (
-    <div style={mockBox}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, paddingBottom: 12, marginBottom: 14, borderBottom: `1px solid ${C.fg}` }}>
-        <span style={{ fontSize: 15, fontWeight: 600 }}>{t('customer')}</span>
-        <span style={{ fontSize: 12, color: C.muted }}>{t('pickClient')}</span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: cs ? 'minmax(0,1fr) auto' : 'minmax(0,1fr)', gap: 8, alignItems: 'end', marginBottom: 12 }}>
-        {field(t('companyId'), '87654321')}
-        {cs && (
-          <span style={{ fontSize: 12, fontWeight: 600, color: C.primaryDark, padding: '9px 10px', border: `1px solid ${C.primary}`, borderRadius: 6, whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Check size={12} strokeWidth={2.75} aria-hidden />{t('lookup')}
-          </span>
-        )}
-      </div>
-      <div style={{ display: 'grid', gap: 10, marginBottom: 16 }}>
-        {field(t('name'), d('customerName'), true)}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,3fr) minmax(0,2fr)', gap: 8 }}>
-          {field(t('address'), `${t('customerAddress')}, ${t('customerCity')}`, true)}
-          {field(t('vatId'), t('customerVatId'), true)}
-        </div>
-      </div>
-      <div style={{ fontSize: 11, color: C.muted, marginBottom: 6 }}>{t('items')}</div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '10px 0', borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, fontSize: 13 }}>
-        <span style={{ color: C.fg2, minWidth: 0 }}>{t('itemValue')}<span style={{ color: C.muted, marginLeft: 10 }}>1 {t('unitValue')}</span></span>
-        <span style={{ fontWeight: 600, ...numStyle }}>{money(24850)}</span>
-      </div>
-    </div>
-  )
-}
 
 function BankMock() {
   const t = useTranslations('demo')
@@ -234,7 +201,7 @@ function Features() {
   return (
     <section id="funkce" style={{ ...cont, paddingTop: SECTION_Y, paddingBottom: 24, scrollMarginTop: 80 }}>
       <SectionHead title={t('featuresTitle')} text={t('featuresText')} />
-      <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><ClientFormMock /></FeatureRow>
+      <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse real><ClientShot alt={t('shotClientAlt')} /></FeatureRow>
       <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')}><BankMock /></FeatureRow>
       <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
     </section>
@@ -284,6 +251,21 @@ function FAQ() {
           )}
         </div>
       </div>
+    </section>
+  )
+}
+
+// Skutečné snímky aplikace hned pod úvodem (jako produktový snímek u Linear/Stripe). Při posouvání se jednou objeví.
+function AppShotsSection() {
+  const t = useTranslations('home')
+  return (
+    <section aria-label={t('shotsLabel')} style={{ ...cont, paddingTop: SECTION_Y }}>
+      <RevealOnScroll>
+        <AppShots
+          labels={{ dashboard: t('shotTabDashboard'), invoices: t('shotTabInvoices'), editor: t('shotTabEditor') }}
+          alts={{ dashboard: t('shotDashboardAlt'), invoices: t('shotInvoicesAlt'), editor: t('shotEditorAlt') }}
+        />
+      </RevealOnScroll>
     </section>
   )
 }
@@ -472,7 +454,8 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <main>
       <Hero />
       {locale === 'cs' && <ProMonthOffer />}
-      <section className="md:hidden" style={{ ...cont, paddingBottom: 0 }}><InvoiceProof compact /></section>
+      <section className="md:hidden" style={{ ...cont, paddingBottom: 0 }}><InvoiceShot sizes={INVOICE_SIZES} alt={t('shotInvoiceAlt')} caption={t('proofCaption')} /></section>
+      <AppShotsSection />
       <FeatureShowcaseSection />
       <section style={{ ...cont, ...section, overflowX: 'clip' }}>
         <SectionHead

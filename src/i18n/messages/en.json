@@ -459,11 +459,16 @@
     "ldSubCategory": "Invoicing",
     "trustDetails": "Operator and data",
     "trustContact": "Contact and support",
-    "proofCaption": "Sample invoice from the generator. All details are made up.",
-    "proofNonVat": "Not VAT registered",
-    "proofQr": "Payment QR",
-    "proofDue": "Due",
-    "proofToPay": "Amount due"
+    "proofCaption": "A real PDF from the Fakturo generator. All details and the account are made up.",
+    "shotInvoiceAlt": "Invoice no. 2026042 created in Fakturo as a PDF: supplier Jana Nováková, client Studio Pixel s.r.o., three items, a payment QR code and the amount due. The details are made up.",
+    "shotDashboardAlt": "The Fakturo dashboard: total income, expenses, net profit, a yearly income and expenses chart and expenses by category.",
+    "shotInvoicesAlt": "The invoice list in Fakturo with Sent, Paid, Overdue and Draft statuses and filter tabs.",
+    "shotEditorAlt": "The Fakturo invoice editor: document details, supplier, client and a summary with the payment QR code.",
+    "shotClientAlt": "The client form in Fakturo with company ID, VAT ID and a VIES VAT check.",
+    "shotTabDashboard": "Dashboard",
+    "shotTabInvoices": "Invoices",
+    "shotTabEditor": "New invoice",
+    "shotsLabel": "Screenshots of the Fakturo app"
   },
   "phoneDemo": {
     "steps": [

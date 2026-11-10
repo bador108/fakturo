@@ -329,11 +329,16 @@
     "ldSubCategory": "Rechnungsstellung",
     "trustDetails": "Betreiber und Daten",
     "trustContact": "Kontakt und Support",
-    "proofCaption": "Beispielrechnung aus dem Generator. Alle Angaben sind erfunden.",
-    "proofNonVat": "Kleinunternehmer, ohne USt.",
-    "proofQr": "QR-Zahlung",
-    "proofDue": "Fällig",
-    "proofToPay": "Zu zahlen"
+    "proofCaption": "Ein echtes PDF aus dem Fakturo-Generator. Alle Angaben und das Konto sind erfunden.",
+    "shotInvoiceAlt": "Rechnung Nr. 2026042 als PDF aus Fakturo: Lieferantin Jana Nováková, Kunde Studio Pixel s.r.o., drei Positionen, Zahlungs-QR-Code und offener Betrag. Die Angaben sind erfunden.",
+    "shotDashboardAlt": "Die Übersicht in Fakturo: Einnahmen, Ausgaben, Gewinn, ein Jahresdiagramm der Einnahmen und Ausgaben und Ausgaben nach Kategorie.",
+    "shotInvoicesAlt": "Die Rechnungsliste in Fakturo mit den Status Gesendet, Bezahlt, Überfällig und Entwurf sowie Filter-Tabs.",
+    "shotEditorAlt": "Der Rechnungseditor in Fakturo: Belegdaten, Lieferant, Kunde und eine Zusammenfassung mit Zahlungs-QR-Code.",
+    "shotClientAlt": "Das Kundenformular in Fakturo mit Firmennummer, USt-IdNr. und VIES-Prüfung.",
+    "shotTabDashboard": "Übersicht",
+    "shotTabInvoices": "Rechnungen",
+    "shotTabEditor": "Neue Rechnung",
+    "shotsLabel": "Screenshots der Fakturo-App"
   },
   "compare": {
     "kicker": "Vergleich",

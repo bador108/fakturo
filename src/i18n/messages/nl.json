@@ -459,11 +459,16 @@
     "ldSubCategory": "Factureren",
     "trustDetails": "Beheerder en gegevens",
     "trustContact": "Contact en ondersteuning",
-    "proofCaption": "Voorbeeldfactuur uit de generator. Alle gegevens zijn verzonnen.",
-    "proofNonVat": "Geen btw",
-    "proofQr": "Betaal-QR",
-    "proofDue": "Vervaldatum",
-    "proofToPay": "Te betalen"
+    "proofCaption": "Een echte pdf uit de Fakturo-generator. Alle gegevens en het rekeningnummer zijn verzonnen.",
+    "shotInvoiceAlt": "Factuur nr. 2026042 gemaakt in Fakturo als pdf: leverancier Jana Nováková, klant Studio Pixel s.r.o., drie regels, betaal-QR-code en te betalen bedrag. De gegevens zijn verzonnen.",
+    "shotDashboardAlt": "Het overzicht in Fakturo: inkomsten, uitgaven, nettowinst, een jaargrafiek van inkomsten en uitgaven en uitgaven per categorie.",
+    "shotInvoicesAlt": "De factuurlijst in Fakturo met de statussen Verzonden, Betaald, Achterstallig en Concept en filtertabbladen.",
+    "shotEditorAlt": "De factuureditor van Fakturo: documentgegevens, leverancier, klant en een samenvatting met betaal-QR-code.",
+    "shotClientAlt": "Het klantformulier in Fakturo met bedrijfsnummer, btw-nummer en VIES-controle.",
+    "shotTabDashboard": "Overzicht",
+    "shotTabInvoices": "Facturen",
+    "shotTabEditor": "Nieuwe factuur",
+    "shotsLabel": "Schermafbeeldingen van de Fakturo-app"
   },
   "phoneDemo": {
     "steps": [

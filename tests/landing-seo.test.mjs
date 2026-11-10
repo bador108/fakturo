@@ -9,7 +9,10 @@ const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
 const home = read('src/app/[locale]/page.tsx')
 const landing = read('src/components/seo/ProductLanding.tsx')
 const authLinks = read('src/components/home/HomeAuthLinks.tsx')
-const proof = read('src/components/home/InvoiceProof.tsx')
+const proof = read('src/components/home/ProductShots.tsx')
+const appShots = read('src/components/home/AppShots.tsx')
+const reveal = read('src/components/motion/RevealOnScroll.tsx')
+const css = read('src/app/globals.css')
 const LOCALES = ['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk']
 const messages = Object.fromEntries(LOCALES.map(l => [l, JSON.parse(read(`src/i18n/messages/${l}.json`))]))
 
@@ -55,11 +58,11 @@ test('Homepage CTAs keep their targets and GA events', () => {
 test('Mobile order stays hero, promo, then the invoice (PR #20)', () => {
   const hero = home.indexOf('<Hero />'), promo = home.indexOf("{locale === 'cs' && <ProMonthOffer />}"), mobileProof = home.indexOf('<section className="md:hidden"')
   assert(hero > 0 && promo > hero && mobileProof > promo, 'promo card stays right under the hero CTA on phones')
-  assert.match(home, /<div className="hidden md:block md:order-1"><InvoiceProof \/><\/div>/)
+  assert.match(home, /<div className="hidden md:block md:order-1 fk-settle"><InvoiceShot priority sizes=\{INVOICE_SIZES\} alt=\{t\('shotInvoiceAlt'\)\} caption=\{t\('proofCaption'\)\} \/><\/div>/)
 })
 
 test('No blurred blobs, glass or glow on the public pages', () => {
-  for (const [name, src] of [['homepage', home], ['landing', landing], ['proof', proof], ['nav', read('src/components/layout/SiteNav.tsx')]]) {
+  for (const [name, src] of [['homepage', home], ['landing', landing], ['shots', proof], ['appShots', appShots], ['nav', read('src/components/layout/SiteNav.tsx')]]) {
     assert.doesNotMatch(src, /radial-gradient|filter: 'blur|backdrop-blur|blur-3xl/, `${name} has no blob/glass effects`)
   }
   assert.doesNotMatch(home, /<Reveal>/, 'sections are not faded in one by one')
@@ -83,7 +86,7 @@ test('Copy facts come from pricing.ts and every language has the new texts', () 
   assert.match(home, /t\('pricingText', \{ start: czk\(PRICES\.start\.monthly\), pro: czk\(PRICES\.pro\.monthly\) \}\)/)
   for (const l of LOCALES) {
     const h = messages[l].home
-    for (const key of ['proofCaption', 'proofQr', 'proofDue', 'proofToPay', 'pricingTitle', 'ctaText']) assert(h[key], `${l}: home.${key}`)
+    for (const key of ['proofCaption', 'pricingTitle', 'ctaText']) assert(h[key], `${l}: home.${key}`)
     assert.match(h.pricingText, /\{start\}[\s\S]*\{pro\}/, `${l}: prices are parameters, not typed numbers`)
     assert.doesNotMatch(h.pricingText, /\b(99|249|79|199)\b/, `${l}: no hardcoded prices`)
   }
@@ -100,9 +103,10 @@ test('No dot bullets or numbered markers on the homepage and landing pages', () 
     for (const key of ['heroBadges', 'proofNoteAres', 'proofNoteQr', 'proofNotePdf']) assert.equal(h[key], undefined, `${l}: home.${key} removed`)
   }
   assert.doesNotMatch(proof, /function Marker|<Marker|<ol[\s>]/, 'invoice has no numbered circles or notes list')
+  assert.doesNotMatch(proof + appShots, /borderRadius: 999/, 'browser frame has no traffic-light dots')
   // Tečka jako odrážka: malý čtverec/kolečko 4–8 px v barvě značky před textem.
   const dotBullet = /width: [4-8], height: [4-8],[^}]*background: (C\.primary|FK\.accent)/
-  for (const [name, src] of [['homepage', home], ['landing', landing], ['proof', proof]]) {
+  for (const [name, src] of [['homepage', home], ['landing', landing], ['shots', proof], ['appShots', appShots]]) {
     assert.doesNotMatch(src, dotBullet, `${name} has no dot bullets`)
     assert.doesNotMatch(src, /'\s*·\s*'|>\s*·\s|·\{' '\}/, `${name} has no middle-dot separators in markup`)
   }
@@ -121,4 +125,43 @@ test('Buttons on public pages give hover, press and focus feedback without lifti
   assert.doesNotMatch(authLinks, /hover:-translate-y/, 'hero buttons do not jump up on hover')
   assert.match(authLinks, /className=\{PRIMARY\} style=\{primaryStyle\}/)
   assert.match(landing, /className="fk-btn fk-btn-primary"/)
+})
+
+// Majitel 10. 11. 2026 (kolo 3): „chci přímo ukázku z aplikace a z faktury, ne to co jsi tam vytvořil“.
+test('Hero and app sections use real screenshots, not hand-drawn HTML', () => {
+  assert(!fs.existsSync('src/components/home/InvoiceProof.tsx'), 'hand-drawn invoice is gone')
+  assert.doesNotMatch(home + landing, /InvoiceProof|ClientFormMock/)
+  const size = f => { const b = fs.readFileSync(f); assert.equal(b.toString('ascii', 0, 4), 'RIFF', `${f} is webp`); assert.equal(b.toString('ascii', 8, 12), 'WEBP'); return b.length }
+  for (const m of proof.matchAll(/src: '(\/product\/[\w-]+\.webp)', width: (\d+), height: (\d+)/g)) {
+    assert(size(`public${m[1]}`) < 150_000, `${m[1]} stays small`)
+    assert(Number(m[2]) > 0 && Number(m[3]) > 0, `${m[1]} has explicit size (no CLS)`)
+  }
+  for (const f of ['faktura-pdf', 'app-prehled', 'app-faktury', 'app-nova-faktura', 'app-odberatel']) assert(proof.includes(`/product/${f}.webp`), f)
+  assert.match(proof, /import Image from 'next\/image'/)
+  assert.match(proof, /priority=\{priority\}/)
+  assert.match(landing, /<InvoiceShot priority /, 'landing hero image is not lazy')
+  assert.match(home, /<AppShotsSection \/>/)
+  assert.match(appShots, /aspect-\[4\/3\] md:aspect-\[16\/10\]/, 'switching screenshots never changes height')
+  for (const l of LOCALES) {
+    const h = messages[l].home
+    for (const key of ['shotInvoiceAlt', 'shotDashboardAlt', 'shotInvoicesAlt', 'shotEditorAlt', 'shotClientAlt', 'shotTabDashboard', 'shotTabInvoices', 'shotTabEditor', 'shotsLabel']) assert(h[key] && h[key].length > 3, `${l}: home.${key}`)
+    for (const key of ['proofQr', 'proofDue', 'proofToPay', 'proofNonVat']) assert.equal(h[key], undefined, `${l}: home.${key} removed`)
+  }
+})
+
+test('Animations are CSS/IntersectionObserver, gentle, and respect reduced motion', () => {
+  assert.match(css, /@keyframes fk-rise \{\s*from \{ opacity: 0; transform: translateY\(10px\); \}/)
+  assert.match(css, /@keyframes fk-settle \{\s*from \{ transform: translateY\(12px\); \}/, 'LCP image only moves, never starts transparent')
+  for (const m of css.matchAll(/animation: fk-(?:rise|settle) (\d+)ms/g)) assert(Number(m[1]) >= 400 && Number(m[1]) <= 600, `duration ${m[1]}ms`)
+  const reduced = css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce)'))
+  assert.match(reduced, /\.fk-rise, \.fk-settle \{ animation: none; \}/)
+  assert.match(reduced, /\.fk-reveal-pending \{ opacity: 1; transform: none; \}/)
+  // Obsah je v HTML viditelný: skrývací třída se přidává až v prohlížeči a jen pod okrajem okna.
+  assert.match(reveal, /useEffect\(/)
+  assert.match(reveal, /getBoundingClientRect\(\)\.top < window\.innerHeight\) return/)
+  assert.match(reveal, /prefers-reduced-motion: reduce/)
+  assert.doesNotMatch(reveal + appShots, /framer-motion/, 'no animation library for the landing')
+  assert.match(appShots, /prefers-reduced-motion: reduce/)
+  assert.match(home, /<h1 className="fk-settle"/)
+  assert.doesNotMatch(home, /<Reveal>/)
 })
