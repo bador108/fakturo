@@ -22,9 +22,9 @@ export function GeneratorGuideCs() {
       <JsonLd data={faqPage(FAQ)} />
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
         <div className="space-y-4">
-          <h2 className={h2}>Faktura online zdarma bez registrace</h2>
+          <h2 className={h2}>Generátor faktur bez registrace</h2>
           <p className={p}>
-            V generátoru Fakturo vystavíš běžnou nebo zálohovou fakturu a stáhneš ji v PDF zdarma bez registrace. Pokud chceš ukládat doklady a používat stejné klienty opakovaně, účet zdarma umožňuje vystavovat neomezeně faktur až pro 5 klientů. Rozdíly mezi tarify najdeš v <Link className={a} href="/cenik">ceníku Fakturo</Link>.
+            V generátoru Fakturo vystavíš běžnou nebo zálohovou fakturu a stáhneš ji v PDF zdarma bez registrace. Kdy stačí jednorázové PDF a kdy se hodí účet, popisuje stránka <Link className={a} href="/faktura-online-zdarma">faktura online zdarma</Link>. Pokud chceš ukládat doklady a používat stejné klienty opakovaně, účet zdarma umožňuje vystavovat neomezeně faktur až pro 5 klientů. Rozdíly mezi tarify najdeš v <Link className={a} href="/cenik">ceníku Fakturo</Link>.
           </p>
           <h2 className={`${h2} pt-4`}>Jak vystavit fakturu online</h2>
           <ol className={`${p} list-decimal pl-5 space-y-2`}>

@@ -7,6 +7,7 @@ import { PostBody, PostToc } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
 import { posts, getPost, readingMinutes, formatBlogDate, lastModified, wordCount, anchorId } from '@/lib/blog'
+import { OPERATOR_NAME, personJsonLd } from '@/lib/seo/product'
 
 const BASE = 'https://fakturo.online'
 
@@ -75,7 +76,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
     wordCount: wordCount(post),
     citation: post.sources?.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })),
     mainEntityOfPage: url,
-    author: { '@type': 'Organization', name: 'Fakturo', url: BASE },
+    author: personJsonLd(),
     publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
   }
 
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
         </h1>
         <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 20px' }}>{post.description}</p>
         <div style={{ fontSize: 14, color: C.muted, paddingBottom: 32, marginBottom: 40, borderBottom: `1px solid ${C.border}` }}>
-          Autor: <Link href="/o-nas" rel="author" style={{ color: C.primary }}>Fakturo</Link> · Publikováno <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
+          Autor: <Link href="/o-nas" rel="author" style={{ color: C.primary }}>{OPERATOR_NAME}</Link> · Publikováno <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
           {post.updated && <> · Aktualizováno <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time></>} · {readingMinutes(post)} min čtení
         </div>
 
@@ -137,6 +138,9 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
               Založit účet zdarma
             </Link>
           </div>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '18px 0 0' }}>
+            Více o možnostech: <Link href="/faktura-online-zdarma" style={{ color: C.primary }}>faktura online zdarma</Link>, <Link href="/vystavit-fakturu-online" style={{ color: C.primary }}>jak vystavit fakturu online</Link> a <Link href="/faktury-online" style={{ color: C.primary }}>faktury online</Link>.
+          </p>
         </div>
       </section>
 

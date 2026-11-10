@@ -80,7 +80,11 @@
     "gdpr": "Informativa sulla privacy",
     "terms": "Condizioni d’uso",
     "rights": "© {year} Fakturo. Tutti i diritti riservati.",
-    "generator": "Generatore di fatture"
+    "generator": "Generatore di fatture",
+    "freeInvoice": "Fattura online gratuita",
+    "onlineInvoices": "Fatture online",
+    "createInvoice": "Creare una fattura online",
+    "guideNoVat": "Fattura senza IVA"
   },
   "sidebar": {
     "groupMain": "Home",
@@ -941,7 +945,7 @@
     "metaTitle": "Fatture ricorrenti: fatturazione automatica ogni mese – Fakturo",
     "metaDescription": "Crea una fattura una volta sola. Inviala automaticamente ogni mese. Ideale per compensi forfettari, abbonamenti e lavori ricorrenti.",
     "badge": "Parte del piano Pro",
-    "titleA": "Crea una fattura una volta sola",
+    "titleA": "Fatturazione ricorrente: fatture automatiche ogni mese",
     "titleB": "Invia automaticamente ogni mese",
     "text": "Ideale per contratti a forfait, abbonamenti e lavori ricorrenti. Configuralo una volta sola, poi concentrati sul tuo lavoro — non sulle scartoffie.",
     "cta": "Provala gratis",

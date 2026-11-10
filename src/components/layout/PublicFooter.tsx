@@ -17,6 +17,9 @@ const cols = [
       { label: 'features', href: '/funkce' },
       { label: 'pricing', href: '/cenik' },
       { label: 'generator', href: '/generator' },
+      { label: 'freeInvoice', href: '/faktura-online-zdarma' },
+      { label: 'onlineInvoices', href: '/faktury-online' },
+      { label: 'createInvoice', href: '/vystavit-fakturu-online' },
       { label: 'recurring', href: '/pravidelne-fakturace' },
     ],
   },
@@ -35,6 +38,7 @@ const cols = [
       { label: 'guideTemplate', href: '/blog/vzor-faktury' },
       { label: 'guideHowTo', href: '/blog/jak-vystavit-fakturu' },
       { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
+      { label: 'guideNoVat', href: '/blog/faktura-bez-dph' },
       { label: 'guideAbroad', href: '/blog/faktura-do-zahranici' },
       { label: 'vatCalculator', href: '/kalkulacka-dph' },
       { label: 'gdpr', href: '/gdpr' },
@@ -45,6 +49,8 @@ const cols = [
 
 // Blog, návody a kalkulačka jsou o českých předpisech, v jiných jazycích je nenabízíme.
 const CS_ONLY = ['/blog', '/kalkulacka-dph']
+// Vstupní stránky existují jen česky a anglicky.
+const LANDING_ONLY = ['/faktura-online-zdarma', '/faktury-online', '/vystavit-fakturu-online']
 
 export function PublicFooter() {
   const t = useTranslations('footer')
@@ -64,7 +70,10 @@ export function PublicFooter() {
           <div key={col.title}>
             <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(col.title)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {col.items.filter(it => locale === 'cs' || !CS_ONLY.some(p => it.href.startsWith(p))).map(it => (
+              {col.items.filter(it =>
+                (locale === 'cs' || !CS_ONLY.some(p => it.href.startsWith(p)))
+                && (locale === 'cs' || locale === 'en' || !LANDING_ONLY.includes(it.href))
+              ).map(it => (
                 <Link
                   key={it.href}
                   href={it.href}

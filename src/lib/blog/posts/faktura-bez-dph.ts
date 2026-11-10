@@ -9,13 +9,13 @@ export const fakturaBezDph: Post = {
     'Postupy pro neplátce DPH, reverse charge, zahraničí a osvobozená plnění. Vyber svou situaci a zjisti, jaký text na fakturu bez DPH patří.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-10-26',
+  updated: '2026-11-10',
   related: ['faktura-neplatce-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici'],
   sources: [VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK],
   blocks: [
     {
       t: 'p',
-      text: 'Faktura bez DPH může znamenat fakturu neplátce, přenesenou daňovou povinnost nebo osvobozené plnění. Nejde o jeden společný režim. Pokud jsi neplátce a fakturuješ běžné tuzemské plnění, vyzkoušej [generátor faktury bez DPH zdarma](/generator?neplatce=1). Pro ostatní situace si nejdřív ověř důvod neúčtování daně a potřebný text níže.',
+      text: 'Faktura bez DPH může znamenat fakturu neplátce, přenesenou daňovou povinnost nebo osvobozené plnění. Nejde o jeden společný režim. Pokud jsi neplátce a fakturuješ běžné tuzemské plnění, vyzkoušej [generátor faktury bez DPH zdarma](/generator?neplatce=1) nebo postup na stránce [jak vystavit fakturu online](/vystavit-fakturu-online). Pro ostatní situace si nejdřív ověř důvod neúčtování daně a potřebný text níže.',
     },
     { t: 'h2', text: 'Vyber postup podle své situace' },
     {
