@@ -8,12 +8,12 @@ export const pravidelnaFakturace: Post = {
     'Kdy se vyplatí opakované faktury, na co si dát pozor a jak nastavit pravidelnou fakturaci krok za krokem, aby se odesílala sama.',
   category: 'Automatizace',
   published: '2026-09-21',
-  updated: '2026-10-13',
+  updated: '2026-11-10',
   related: ['upominka-nezaplacena-faktura', 'qr-platba-na-fakture', 'nalezitosti-faktury'],
   blocks: [
     {
       t: 'p',
-      text: 'Pokud každý měsíc vystavuješ stejné faktury stejným klientům, děláš práci, kterou má za tebe dělat počítač. Pravidelná fakturace je nejjednodušší způsob, jak si uvolnit ruce a na žádnou fakturu nezapomenout.',
+      text: 'Tento návod ukazuje, jak nastavit pravidelnou fakturaci, aby se stejné faktury odesílaly samy. Pokud každý měsíc vystavuješ stejné doklady stejným klientům, děláš práci, kterou má za tebe dělat počítač. Co umí automatické opakované faktury ve Fakturu, je na stránce [pravidelné fakturace](/pravidelne-fakturace).',
     },
     { t: 'h2', text: 'Kdy se pravidelná fakturace hodí' },
     {

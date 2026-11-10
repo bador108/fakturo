@@ -80,7 +80,11 @@
     "gdpr": "Zásady ochrany osobných údajov",
     "terms": "Podmienky používania",
     "rights": "© {year} Fakturo. Všetky práva vyhradené.",
-    "generator": "Generátor faktúr"
+    "generator": "Generátor faktúr",
+    "freeInvoice": "Faktúra online zadarmo",
+    "onlineInvoices": "Faktúry online",
+    "createInvoice": "Vystaviť faktúru online",
+    "guideNoVat": "Faktúra bez DPH"
   },
   "sidebar": {
     "groupMain": "Hlavná stránka",
@@ -941,7 +945,7 @@
     "metaTitle": "Opakované faktúry: automatická fakturácia každý mesiac – Fakturo",
     "metaDescription": "Vytvorte faktúru raz. Posielajte ju každý mesiac automaticky. Ideálne pre paušálne platby, predplatné a opakované práce.",
     "badge": "Súčasť balíka „Pro“",
-    "titleA": "Vytvorte faktúru jednorazovo",
+    "titleA": "Pravidelná fakturácia: opakované faktúry automaticky",
     "titleB": "Odosielajte to každý mesiac automaticky",
     "text": "Ideálne pre paušálne platby, predplatné a opakované zákazky. Nastavte si to raz a potom sa venujte svojej práci – nie papierovačkám.",
     "cta": "Vyskúšajte zadarmo",

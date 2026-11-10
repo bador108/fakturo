@@ -22,7 +22,7 @@ import { Reveal } from '@/components/Reveal'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES } from '@/lib/pricing'
-import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
+import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers, organizationJsonLd } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
 import { FK } from '@/lib/design/tokens'
 
@@ -101,8 +101,7 @@ function Hero() {
       <div style={{
         position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)',
         width: 900, height: 560, pointerEvents: 'none',
-        background: `radial-gradient(closest-side, ${C.primary}1f, transparent 72%)`,
-        filter: 'blur(10px)',
+        background: `radial-gradient(closest-side, ${C.primary}28, transparent 72%)`,
       }} />
       <div style={{ ...cont, textAlign: 'center', position: 'relative' }}>
         <h1 style={{ ...disp, fontSize: 'clamp(2.5rem, 5.5vw, 4.75rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 auto 24px', maxWidth: 900 }}>
@@ -459,15 +458,7 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
   return [
     {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      '@id': ORGANIZATION_ID,
-      name: 'Fakturo',
-      url: SITE_URL,
-      logo: 'https://fakturo.online/icons/icon-512.png',
-      email: 'support@fakturo.online',
-      // Oficiální profily — Google podle nich pozná, že „Fakturo“ je samostatná značka
-      sameAs: ['https://www.tiktok.com/@fakturo.online'],
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
+      ...organizationJsonLd(),
     },
     // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Fakturo', alternateName: 'fakturo.online', url: `${SITE_URL}/`, inLanguage: country.formatLocale, publisher: { '@id': ORGANIZATION_ID } },

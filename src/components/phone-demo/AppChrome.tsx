@@ -10,7 +10,7 @@ const BORDER = 'rgba(220,215,200,0.7)'
 export function AppTopBar() {
   return (
     <div className="h-14 flex items-center justify-between px-4 shrink-0" style={{ background: SURFACE, borderBottom: `1px solid ${BORDER}` }}>
-      <Image src="/logo.png" alt="" width={112} height={23} />
+      <Image src="/logo.png" alt="Fakturo" width={112} height={23} />
       <span className="h-10 w-10 flex items-center justify-center text-slate-900"><Menu className="h-5 w-5" /></span>
     </div>
   )
@@ -47,7 +47,7 @@ export function AppDrawer({ p, pressCta }: { p: number; pressCta: boolean }) {
         style={{ background: SURFACE, transform: `translateX(${(p - 1) * 100}%)` }}
       >
         <div className="px-3 flex items-center justify-between">
-          <Image src="/logo.png" alt="" width={112} height={23} />
+          <Image src="/logo.png" alt="Fakturo" width={112} height={23} />
           <X className="h-4 w-4 text-slate-500" />
         </div>
         <div className="px-1">

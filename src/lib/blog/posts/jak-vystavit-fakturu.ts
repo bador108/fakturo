@@ -9,14 +9,14 @@ export const jakVystavitFakturu: Post = {
     'Co vyplnit na první faktuře, jak ji očíslovat, kdy ji vystavit a jak dlouho ji uchovat. Postup pro OSVČ, plátce i neplátce DPH.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-04',
+  updated: '2026-11-10',
   related: ['vzor-faktury', 'nalezitosti-faktury', 'qr-platba-na-fakture'],
   howTo: true,
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT],
   blocks: [
     {
       t: 'p',
-      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/vystavit-fakturu-online).',
+      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/vystavit-fakturu-online). Jednorázové PDF bez registrace je na stránce [faktura online zdarma](/faktura-online-zdarma); uložené doklady a úhrady najdeš v přehledu [faktur online](/faktury-online).',
     },
     { t: 'h2', text: 'Co potřebuješ než začneš' },
     {

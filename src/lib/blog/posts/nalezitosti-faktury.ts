@@ -9,7 +9,7 @@ export const nalezitostiFaktury: Post = {
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-22',
+  updated: '2026-11-10',
   related: ['faktura-neplatce-dph', 'duzp-datum-zdanitelneho-plneni', 'cislovani-faktur'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
@@ -33,7 +33,7 @@ export const nalezitostiFaktury: Post = {
     },
     {
       t: 'p',
-      text: 'Seznam výše je praktický checklist, ne výčet povinných údajů každého dokladu. **Splatnost, bankovní účet a variabilní symbol nejsou obecně povinné zákonné náležitosti faktury.** Pro obchodní listiny podnikatele řeší § 435 občanského zákoníku jeho identifikaci a zápis v rejstříku nebo evidenci. Pokud jde o účetní doklad, použije se i § 11 zákona o účetnictví. Daňový doklad plátce DPH se řídí § 29 zákona o DPH. Vlastní doklad vyplníš v [generátoru faktur zdarma](/generator); níže je vzor pro neplátce.',
+      text: 'Seznam výše je praktický checklist, ne výčet povinných údajů každého dokladu. **Splatnost, bankovní účet a variabilní symbol nejsou obecně povinné zákonné náležitosti faktury.** Pro obchodní listiny podnikatele řeší § 435 občanského zákoníku jeho identifikaci a zápis v rejstříku nebo evidenci. Pokud jde o účetní doklad, použije se i § 11 zákona o účetnictví. Daňový doklad plátce DPH se řídí § 29 zákona o DPH. Vlastní doklad vyplníš v [generátoru faktur zdarma](/generator) nebo podle návodu [jak vystavit fakturu online](/vystavit-fakturu-online); níže je vzor pro neplátce. Přehled vystavených dokladů máš ve [fakturách online](/faktury-online).',
     },
     {
       t: 'figure',

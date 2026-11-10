@@ -80,7 +80,11 @@
     "gdpr": "Datenschutzerklärung",
     "terms": "AGB",
     "rights": "© {year} Fakturo. Alle Rechte vorbehalten.",
-    "generator": "Rechnungsgenerator"
+    "generator": "Rechnungsgenerator",
+    "freeInvoice": "Kostenlose Online-Rechnung",
+    "onlineInvoices": "Online-Rechnungen",
+    "createInvoice": "Rechnung online erstellen",
+    "guideNoVat": "Rechnung ohne USt."
   },
   "sidebar": {
     "groupMain": "Hauptmenü",
@@ -941,7 +945,7 @@
     "metaTitle": "Wiederkehrende Rechnungen: jeden Monat automatisch – Fakturo",
     "metaDescription": "Erstelle eine Rechnung einmal und versende sie jeden Monat automatisch. Ideal für Retainer, Abos und Folgeaufträge.",
     "badge": "Teil des Pro-Tarifs",
-    "titleA": "Eine Rechnung einmal erstellen",
+    "titleA": "Regelmäßige Rechnungsstellung: automatische Wiederholungsrechnungen",
     "titleB": "Jeden Monat automatisch versenden",
     "text": "Ideal für Retainer, Abos und Folgeaufträge. Richte es einmal ein und kümmere dich dann um deine Arbeit – nicht um den Papierkram.",
     "cta": "Kostenlos ausprobieren",

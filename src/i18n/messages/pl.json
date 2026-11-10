@@ -80,7 +80,11 @@
     "gdpr": "Polityka prywatności",
     "terms": "Warunki korzystania z usługi",
     "rights": "© {year} Fakturo. Wszelkie prawa zastrzeżone.",
-    "generator": "Generator faktur"
+    "generator": "Generator faktur",
+    "freeInvoice": "Darmowa faktura online",
+    "onlineInvoices": "Faktury online",
+    "createInvoice": "Wystaw fakturę online",
+    "guideNoVat": "Faktura bez VAT"
   },
   "sidebar": {
     "groupMain": "Strona główna",
@@ -941,7 +945,7 @@
     "metaTitle": "Faktury cykliczne: automatyczne fakturowanie co miesiąc – Fakturo",
     "metaDescription": "Wystaw fakturę tylko raz. Wysyłaj ją co miesiąc automatycznie. Idealne rozwiązanie w przypadku umów ryczałtowych, subskrypcji i powtarzających się zleceń.",
     "badge": "Część planu Pro",
-    "titleA": "Utwórz fakturę raz",
+    "titleA": "Cykliczne fakturowanie: automatyczne faktury cykliczne",
     "titleB": "Wysyłaj to co miesiąc automatycznie",
     "text": "Idealna do umów ryczałtowych, subskrypcji i powtarzających się zleceń. Skonfiguruj ją raz, a potem skup się na pracy – a nie na papierkowej robocie.",
     "cta": "Wypróbuj za darmo",
