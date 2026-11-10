@@ -9,13 +9,13 @@ export const fakturaNeplatceDph: Post = {
     'Faktura neplátce DPH v Česku: vzor PDF, šablona Word a Excel, kontrola údajů a vystavení online zdarma bez registrace.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-10-25',
+  updated: '2026-11-10',
   related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
       t: 'p',
-      text: 'Tento postup je pro běžnou tuzemskou fakturu českého neplátce DPH. Faktura neobsahuje vyčíslenou daň. Vlastní doklad vytvoříš v [generátoru pro neplátce zdarma](/generator?neplatce=1), nebo si níže stáhni vzor a vyplň šablonu.',
+      text: 'Tento postup je pro běžnou tuzemskou fakturu českého neplátce DPH. Faktura neobsahuje vyčíslenou daň. Vlastní doklad vytvoříš v [generátoru pro neplátce zdarma](/generator?neplatce=1), nebo si níže stáhni vzor a vyplň šablonu. Jednorázové PDF bez registrace popisuje stránka [faktura online zdarma](/faktura-online-zdarma), krok za krokem pak [jak vystavit fakturu online](/vystavit-fakturu-online).',
     },
     {
       t: 'downloads',

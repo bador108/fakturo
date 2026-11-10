@@ -8,7 +8,8 @@ export function sitemapXml(entries: MetadataRoute.Sitemap): string {
   const urls = entries.map(entry => {
     const lines = [`    <loc>${escapeXml(entry.url)}</loc>`]
     if (entry.lastModified) {
-      const date = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : entry.lastModified
+      const raw = entry.lastModified instanceof Date ? entry.lastModified.toISOString() : String(entry.lastModified)
+      const date = raw.slice(0, 10)
       lines.push(`    <lastmod>${escapeXml(date)}</lastmod>`)
     }
     for (const [language, href] of Object.entries(entry.alternates?.languages ?? {})) {

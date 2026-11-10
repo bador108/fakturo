@@ -62,7 +62,7 @@ export function FakturoAvatar({ animation = 'idle', animated = true }: Props) {
 
   return (
     <span className={`${styles.avatar} ${animated && reducedMotion === false ? styles.animated : ''}`} aria-hidden="true" data-animation={animated && reducedMotion === false ? animation : 'static'}>
-      <Image className={styles.fallback} src="/assistant/faktik.svg" alt="" width={152} height={152} />
+      <Image className={styles.fallback} src="/assistant/faktik.svg" alt="Faktík, asistent Fakturo" width={152} height={152} />
       <span ref={hostRef} className={styles.runtime} />
     </span>
   )

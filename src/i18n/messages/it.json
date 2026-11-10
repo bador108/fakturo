@@ -80,7 +80,11 @@
     "gdpr": "Informativa sulla privacy",
     "terms": "Condizioni d’uso",
     "rights": "© {year} Fakturo. Tutti i diritti riservati.",
-    "generator": "Generatore di fatture"
+    "generator": "Generatore di fatture",
+    "freeInvoice": "Fattura online gratuita",
+    "onlineInvoices": "Fatture online",
+    "createInvoice": "Creare una fattura online",
+    "guideNoVat": "Fattura senza IVA"
   },
   "sidebar": {
     "groupMain": "Home",
@@ -941,7 +945,7 @@
     "metaTitle": "Fatture ricorrenti: fatturazione automatica ogni mese – Fakturo",
     "metaDescription": "Crea una fattura una volta sola. Inviala automaticamente ogni mese. Ideale per compensi forfettari, abbonamenti e lavori ricorrenti.",
     "badge": "Parte del piano Pro",
-    "titleA": "Crea una fattura una volta sola",
+    "titleA": "Fatturazione ricorrente: fatture automatiche ogni mese",
     "titleB": "Invia automaticamente ogni mese",
     "text": "Ideale per contratti a forfait, abbonamenti e lavori ricorrenti. Configuralo una volta sola, poi concentrati sul tuo lavoro — non sulle scartoffie.",
     "cta": "Provala gratis",
@@ -1424,7 +1428,10 @@
     "viesValidNamed": "La partita IVA è valida in VIES ({name}).",
     "viesInvalid": "La partita IVA non è valida in VIES.",
     "viesInvalidInput": "Formato partita IVA non valido per VIES.",
-    "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura."
+    "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura.",
+    "savedButton": "Salvato",
+    "savedDraft": "Bozza salvata",
+    "savedIssued": "Fattura salvata"
   },
   "recurringForm": {
     "title": "Nuova fattura ricorrente",
@@ -1813,7 +1820,19 @@
       "deleted": "{count, plural, one {# fattura eliminata} other {# fatture eliminate}}",
       "skipped": "{count, plural, one {# documento non è stato eliminato} other {# documenti non sono stati eliminati}} (emesso o non più esistente).",
       "failed": "Impossibile eliminare le fatture. Riprova."
-    }
+    },
+    "searchShort": "Cliente o numero",
+    "periodLabel": "Periodo",
+    "statusLabel": "Stato del documento",
+    "period": {
+      "year": "Quest’anno",
+      "month": "Questo mese",
+      "lastMonth": "Il mese scorso",
+      "lastYear": "L’anno scorso",
+      "all": "Tutto il periodo"
+    },
+    "summary": "{count, plural, one {# documento} other {# documenti}}",
+    "summaryOverdue": "scaduto <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Torna ai clienti",
@@ -2317,5 +2336,51 @@
     "invoicesTitle": "Fatture emesse nel {year}",
     "empty": "Nessuna fattura emessa in quest’anno.",
     "footer": "Questo link è di sola lettura. Il titolare dell’account può revocarlo in qualsiasi momento."
+  },
+  "onboarding": {
+    "stepOf": "Passo {step} di {total}",
+    "steps": {
+      "supplier": "I tuoi dati",
+      "client": "Primo cliente",
+      "invoice": "Prima fattura"
+    },
+    "close": "Chiudi la guida",
+    "later": "Lo farò più tardi",
+    "continue": "Continua",
+    "aresLoad": "Carica da ARES",
+    "aresFailed": "Azienda non trovata in ARES. Compila i dati a mano.",
+    "saveFailed": "Salvataggio non riuscito. Riprova o completa più tardi.",
+    "nameRequired": "Inserisci un nome o una ragione sociale.",
+    "reopen": "Mostra la guida alla prima fattura",
+    "name": "Nome o ragione sociale",
+    "address": "Via e numero civico",
+    "city": "Città",
+    "zip": "CAP",
+    "supplier": {
+      "bubble": "Ciao, sono Faktík! Iniziamo dai tuoi dati. Li inserisci una volta e compaiono su ogni fattura.",
+      "hintAres": "Basta l’IČO, il resto lo completiamo da ARES.",
+      "hint": "Compariranno su ogni tua fattura.",
+      "bank": "Conto bancario",
+      "bankPlaceholder": "es. IT60 X054 2811 1010 0000 0123 456"
+    },
+    "client": {
+      "bubble": "Ottimo! A chi fatturerai? Salva il tuo primo cliente e la prossima volta basterà sceglierlo.",
+      "hint": "Basta un nome, il resto puoi completarlo quando vuoi.",
+      "email": "E-mail per le fatture"
+    },
+    "invoice": {
+      "bubble": "Ultimo passo! I tuoi dati si compilano da soli e scegli il cliente dall’elenco.",
+      "hint": "Aggiungi voci e prezzo, il resto è pronto.",
+      "cta": "Crea la prima fattura"
+    },
+    "praise": {
+      "title": "La tua prima fattura è pronta!",
+      "text": "La fattura {number} per {client} è salvata. Ottimo lavoro.",
+      "textShort": "La fattura {number} è salvata. Ottimo lavoro.",
+      "stepsDone": "Passaggi completati: 3 di 3",
+      "email": "Invia al cliente via e-mail",
+      "pdf": "Scarica PDF",
+      "close": "Chiudi"
+    }
   }
 }

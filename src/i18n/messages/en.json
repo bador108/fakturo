@@ -80,7 +80,11 @@
     "gdpr": "Privacy policy",
     "terms": "Terms of service",
     "rights": "© {year} Fakturo. All rights reserved.",
-    "generator": "Invoice generator"
+    "generator": "Invoice generator",
+    "freeInvoice": "Free online invoice",
+    "onlineInvoices": "Online invoicing",
+    "createInvoice": "How to create an invoice",
+    "guideNoVat": "Invoice without VAT"
   },
   "sidebar": {
     "groupMain": "Main",
@@ -941,7 +945,7 @@
     "metaTitle": "Recurring invoices: automatic monthly invoicing – Fakturo",
     "metaDescription": "Create an invoice once. Send it every month automatically. Ideal for retainers, subscriptions and repeat work.",
     "badge": "Part of the Pro plan",
-    "titleA": "Create an invoice once",
+    "titleA": "Recurring invoices: automatic monthly invoicing",
     "titleB": "Send it every month automatically",
     "text": "Ideal for retainers, subscriptions and repeat work. Set it up once, then look after your work — not the paperwork.",
     "cta": "Try it free",
@@ -1424,7 +1428,10 @@
     "viesValidNamed": "VAT number is valid in VIES ({name}).",
     "viesInvalid": "VAT number is not valid in VIES.",
     "viesInvalidInput": "Invalid VAT format for VIES.",
-    "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice."
+    "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice.",
+    "savedButton": "Saved",
+    "savedDraft": "Draft saved",
+    "savedIssued": "Invoice saved"
   },
   "recurringForm": {
     "title": "New recurring invoice",
@@ -1813,7 +1820,19 @@
       "deleted": "{count, plural, one {# invoice deleted} other {# invoices deleted}}",
       "skipped": "{count, plural, one {# document was not deleted} other {# documents were not deleted}} (issued or no longer exists).",
       "failed": "The invoices could not be deleted. Please try again."
-    }
+    },
+    "searchShort": "Client or number",
+    "periodLabel": "Period",
+    "statusLabel": "Document status",
+    "period": {
+      "year": "This year",
+      "month": "This month",
+      "lastMonth": "Last month",
+      "lastYear": "Last year",
+      "all": "All time"
+    },
+    "summary": "{count, plural, one {# document} other {# documents}}",
+    "summaryOverdue": "overdue <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Back to clients",
@@ -2317,5 +2336,51 @@
     "invoicesTitle": "Issued invoices {year}",
     "empty": "There are no issued invoices in this year.",
     "footer": "This link is read-only. The account owner can revoke it at any time."
+  },
+  "onboarding": {
+    "stepOf": "Step {step} of {total}",
+    "steps": {
+      "supplier": "Your details",
+      "client": "First client",
+      "invoice": "First invoice"
+    },
+    "close": "Close the guide",
+    "later": "I’ll do it later",
+    "continue": "Continue",
+    "aresLoad": "Load from ARES",
+    "aresFailed": "We couldn’t find the company in ARES. Please fill in the details manually.",
+    "saveFailed": "Saving failed. Try again or finish it later.",
+    "nameRequired": "Enter a name or company name.",
+    "reopen": "Show the first invoice guide",
+    "name": "Name or company name",
+    "address": "Street and number",
+    "city": "City",
+    "zip": "Postcode",
+    "supplier": {
+      "bubble": "Hi, I’m Faktík! Let’s start with your details. You enter them once and they fill in on every invoice.",
+      "hintAres": "Your company ID is enough, we’ll fill in the rest from ARES.",
+      "hint": "They appear on every invoice you send.",
+      "bank": "Bank account",
+      "bankPlaceholder": "e.g. GB29 NWBK 6016 1331 9268 19"
+    },
+    "client": {
+      "bubble": "Great! Who will you invoice? Save your first client and next time just pick them from the list.",
+      "hint": "A name is enough, you can add the rest any time.",
+      "email": "Email for invoices"
+    },
+    "invoice": {
+      "bubble": "Last step! Your details fill in automatically and you pick the client from the list.",
+      "hint": "Add the items and price, everything else is ready.",
+      "cta": "Create my first invoice"
+    },
+    "praise": {
+      "title": "Your first invoice is done!",
+      "text": "Invoice {number} for {client} is saved. Great job.",
+      "textShort": "Invoice {number} is saved. Great job.",
+      "stepsDone": "Steps completed: 3 of 3",
+      "email": "Email it to the client",
+      "pdf": "Download PDF",
+      "close": "Close"
+    }
   }
 }

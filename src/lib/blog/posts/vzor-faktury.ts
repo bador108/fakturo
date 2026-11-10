@@ -9,13 +9,13 @@ export const vzorFaktury: Post = {
     'Vzory faktur pro plátce i neplátce DPH v PDF, Wordu a Excelu. Zálohová faktura v PDF. Vyber správný soubor, uprav údaje a zkontroluj doklad před odesláním.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-10-25',
+  updated: '2026-11-10',
   related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'faktura-excel-word', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
       t: 'p',
-      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/generator).',
+      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/generator). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
     },
     {
       t: 'downloads',

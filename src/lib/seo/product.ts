@@ -6,6 +6,41 @@ export const SITE_URL = 'https://fakturo.online'
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
 export const SOFTWARE_ID = `${SITE_URL}/#software`
 
+// Údaje provozovatele už zveřejněné na /o-nas, v FAQ a v obchodních podmínkách.
+// Ulice a PSČ v repu nejsou — do schema je nedoplňujeme.
+export const OPERATOR_NAME = 'Jiří Zahrádka'
+export const OPERATOR_ICO = '29695759'
+export const FOUNDER_ID = `${SITE_URL}/#founder`
+
+export function organizationJsonLd() {
+  return {
+    '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
+    name: 'Fakturo',
+    legalName: OPERATOR_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/icons/icon-512.png`,
+    email: 'support@fakturo.online',
+    identifier: { '@type': 'PropertyValue', name: 'IČO', value: OPERATOR_ICO },
+    founder: { '@type': 'Person', '@id': FOUNDER_ID, name: OPERATOR_NAME, url: `${SITE_URL}/o-nas` },
+    // Oficiální profily — další sítě doplníme, až je majitel potvrdí.
+    sameAs: ['https://www.tiktok.com/@fakturo.online'],
+    address: { '@type': 'PostalAddress', addressCountry: 'CZ' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@fakturo.online', availableLanguage: ['cs', 'en'] },
+  }
+}
+
+export function personJsonLd() {
+  return {
+    '@type': 'Person',
+    '@id': FOUNDER_ID,
+    name: OPERATOR_NAME,
+    url: `${SITE_URL}/o-nas`,
+    jobTitle: 'Zakladatel',
+    worksFor: { '@id': ORGANIZATION_ID },
+  }
+}
+
 // Stejný zdroj cen pro ceník, homepage i schema. Jde o měsíční platbu, ne roční slevu.
 export function planOffers(locale: Locale) {
   return (['free', 'start', 'pro'] as const).map(tier => ({

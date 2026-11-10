@@ -70,19 +70,37 @@ test('Build-time blog identifiers agree with every registered post and its canon
 })
 
 test('Unknown Czech blog slugs use the response-only 404 destination without reflecting paths or query tokens', () => {
-  for (const prefix of ['', '/cs']) {
-    for (const slug of ['missing-fixture', 'missing.json', 'VZOR-FAKTURY', '%E0%A4', '%3Cscript%3E', 'vzor-faktury%2Fchild']) {
-      for (const method of ['GET', 'HEAD']) {
-        const { default: middleware, calls } = fixture()
-        const request = new NextRequest(`https://fakturo.test${prefix}/blog/${slug}?token=private-fixture`, { method })
-        const response = middleware(request, {})
-        assert.equal(response.headers.get('location'), null)
-        assert.equal(response.headers.get('x-middleware-rewrite'), 'https://fakturo.test/cs/__missing-blog-post')
-        assert.equal(calls.intl, 0)
-        assert.equal(calls.clerk, 0)
-      }
+  for (const slug of ['missing-fixture', 'missing.json', 'VZOR-FAKTURY', '%E0%A4', '%3Cscript%3E', 'vzor-faktury%2Fchild']) {
+    for (const method of ['GET', 'HEAD']) {
+      const { default: middleware, calls } = fixture()
+      const request = new NextRequest(`https://fakturo.test/blog/${slug}?token=private-fixture`, { method })
+      const response = middleware(request, {})
+      assert.equal(response.headers.get('location'), null)
+      assert.equal(response.headers.get('x-middleware-rewrite'), 'https://fakturo.test/cs/__missing-blog-post')
+      assert.equal(calls.intl, 0)
+      assert.equal(calls.clerk, 0)
     }
   }
+})
+
+test('Default-locale /cs prefix redirects permanently to the unprefixed URL', () => {
+  const { default: middleware, calls } = fixture()
+  const cases = [
+    ['/cs', '/'],
+    ['/cs/', '/'],
+    ['/cs/cenik', '/cenik'],
+    ['/cs/cenik?ref=audit', '/cenik?ref=audit'],
+    ['/cs/blog/missing-fixture?token=private-fixture', '/blog/missing-fixture?token=private-fixture'],
+    ['/cs/blog/vzor-faktury', '/blog/vzor-faktury'],
+  ]
+  for (const [from, to] of cases) {
+    const response = middleware(new NextRequest(`https://fakturo.test${from}`), {})
+    assert.equal(response.status, 308, from)
+    assert.equal(response.headers.get('x-middleware-rewrite'), null, from)
+    assert.equal(response.headers.get('location'), `https://fakturo.test${to}`, from)
+  }
+  assert.equal(calls.intl, 0)
+  assert.equal(calls.clerk, 0)
 })
 
 test('All published slugs, encoded valid slugs and trailing slashes retain existing locale routing', () => {

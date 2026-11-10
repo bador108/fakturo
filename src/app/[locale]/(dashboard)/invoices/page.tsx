@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { useTranslations } from 'next-intl'
-import { FileText, Plus, Search, Trash2 } from 'lucide-react'
+import { CalendarDays, ChevronDown, FileText, Plus, Search, Trash2 } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { StatusBadge } from '@/components/ui/badge'
@@ -10,20 +10,18 @@ import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import { useToast } from '@/components/Toast'
 import { BulkDeleteDialog } from '@/components/invoices/BulkDeleteDialog'
 import { isBulkDeletable, MAX_BULK_DELETE, type BulkDeleteResult } from '@/lib/invoices/bulk-delete'
-import type { Invoice, InvoiceFilter } from '@/types'
-
-type ExtendedFilter = InvoiceFilter | 'nabidka'
-
-const FILTERS: ExtendedFilter[] = ['all', 'sent', 'paid', 'overdue', 'draft', 'nabidka']
+import { DEFAULT_PERIOD, PERIOD_FILTERS, STATUS_FILTERS, countByStatus, initialPeriod, matchesPeriod, matchesSearch, matchesStatus, overdueTotals, parseStatusFilter, type PeriodFilter, type StatusFilter } from '@/lib/invoices/list-filters'
+import type { Invoice } from '@/types'
 
 export default function InvoicesPage() {
   const t = useTranslations('invoiceList')
   const { money, date } = useFormat()
-  const filters = FILTERS.map(key => ({ key, label: t(`filters.${key}`) }))
+  const filters = STATUS_FILTERS.map(key => ({ key, label: t(`filters.${key}`) }))
   const [invoices, setInvoices] = useState<Invoice[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
-  const [filter, setFilter] = useState<ExtendedFilter>('all')
+  const [filter, setFilter] = useState<StatusFilter>('all')
+  const [period, setPeriod] = useState<PeriodFilter>(DEFAULT_PERIOD)
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Set<string>>(() => new Set())
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -44,27 +42,18 @@ export default function InvoicesPage() {
   useEffect(() => {
     // Read filter from URL
     const params = new URLSearchParams(window.location.search)
-    const f = params.get('filter') as ExtendedFilter | null
-    if (f && FILTERS.includes(f)) setFilter(f)
+    const f = parseStatusFilter(params.get('filter'))
+    if (f) setFilter(f)
+    setPeriod(initialPeriod(params))
     load()
   }, [load])
 
   const today = new Date().toISOString().slice(0, 10)
 
-  const filtered = invoices.filter(inv => {
-    const matchSearch = !search ||
-      inv.client_name.toLowerCase().includes(search.toLowerCase()) ||
-      inv.invoice_number.toLowerCase().includes(search.toLowerCase())
-
-    if (!matchSearch) return false
-
-    if (filter === 'overdue') return inv.status === 'sent' && inv.due_date < today && inv.invoice_type !== 'nabidka'
-    if (filter === 'sent') return inv.status === 'sent' && inv.due_date >= today && inv.invoice_type !== 'nabidka'
-    if (filter === 'paid') return inv.status === 'paid'
-    if (filter === 'draft') return inv.status === 'draft' && inv.invoice_type !== 'nabidka'
-    if (filter === 'nabidka') return inv.invoice_type === 'nabidka'
-    return true
-  })
+  // Období a hledání omezí všechno (i počty na tlačítkách); stav pak vybere jen tlačítko.
+  const scoped = invoices.filter(inv => matchesPeriod(inv, period, today) && matchesSearch(inv, search))
+  const filtered = scoped.filter(inv => matchesStatus(inv, filter, today))
+  const overdueSum = overdueTotals(scoped, today).map(({ currency, total }) => money(total, currency)).join(' + ')
 
   // Hromadně jde smazat jen to, co jde smazat i jednotlivě: koncepty a nabídky.
   const deletable = filtered.filter(isBulkDeletable)
@@ -73,7 +62,7 @@ export default function InvoicesPage() {
   const allSelected = selectable && selectedIds.length === deletable.length
   const someSelected = selectedIds.length > 0 && !allSelected
 
-  useEffect(() => { setSelected(new Set()) }, [filter, search])
+  useEffect(() => { setSelected(new Set()) }, [filter, search, period])
   useEffect(() => { if (selectAllRef.current) selectAllRef.current.indeterminate = someSelected }, [someSelected])
 
   function toggle(id: string) {
@@ -115,14 +104,7 @@ export default function InvoicesPage() {
     }
   }
 
-  const counts: Record<ExtendedFilter, number> = {
-    all: invoices.length,
-    sent: invoices.filter(i => i.status === 'sent' && i.due_date >= today && i.invoice_type !== 'nabidka').length,
-    paid: invoices.filter(i => i.status === 'paid').length,
-    overdue: invoices.filter(i => i.status === 'sent' && i.due_date < today && i.invoice_type !== 'nabidka').length,
-    draft: invoices.filter(i => i.status === 'draft' && i.invoice_type !== 'nabidka').length,
-    nabidka: invoices.filter(i => i.invoice_type === 'nabidka').length,
-  }
+  const counts = countByStatus(scoped, today)
 
   return (
     <div className="space-y-6 max-w-page">
@@ -138,44 +120,66 @@ export default function InvoicesPage() {
         </Link>
       </div>
 
-      {/* Filters + search */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-        <div className="flex items-center gap-1 px-4 pt-4 pb-0 border-b border-slate-100 overflow-x-auto">
-          {filters.map(f => (
-            <button
-              key={f.key}
-              onClick={() => setFilter(f.key)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-t-lg border-b-2 transition whitespace-nowrap ${
-                filter === f.key
-                  ? 'border-brand text-brand'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
-              }`}
-            >
-              {f.label}
-              {counts[f.key] > 0 && (
-                <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-                  filter === f.key ? 'bg-brand-soft text-brand' : 'bg-slate-100 text-slate-400'
-                }`}>
-                  {counts[f.key]}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Search */}
-        <div className="px-4 py-3 border-b border-slate-50">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+      {/* Hledání + období v jednom řádku, pod nimi všechny stavy najednou (na mobilu se zalomí, nic se neschová) */}
+      <div className="space-y-3">
+        <div className="flex gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
+              type="search"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder={t('search')}
-              className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-100 rounded-lg text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-soft"
+              placeholder={t('searchShort')}
+              aria-label={t('search')}
+              className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3 text-[15px] text-slate-700 shadow-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-soft"
             />
           </div>
+          <label className="relative inline-flex h-12 shrink-0 items-center rounded-xl border border-slate-200 bg-white text-sm text-slate-700 shadow-sm focus-within:ring-2 focus-within:ring-brand-soft">
+            <span className="sr-only">{t('periodLabel')}</span>
+            <CalendarDays className="pointer-events-none absolute left-3 h-4 w-4 text-slate-400" />
+            <select
+              data-testid="period-filter"
+              value={period}
+              onChange={e => setPeriod(e.target.value as PeriodFilter)}
+              className="h-full cursor-pointer appearance-none rounded-xl bg-transparent pl-9 pr-8 focus:outline-none"
+            >
+              {PERIOD_FILTERS.map(key => <option key={key} value={key}>{t(`period.${key}`)}</option>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3 h-3.5 w-3.5 text-slate-400" />
+          </label>
         </div>
+        <div role="group" aria-label={t('statusLabel')} className="flex flex-wrap gap-2">
+          {filters.map(f => {
+            const active = filter === f.key
+            const danger = f.key === 'overdue' && counts.overdue > 0
+            return (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={active}
+                data-filter={f.key}
+                onClick={() => setFilter(f.key)}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition duration-150 active:scale-[0.98] ${
+                  active ? 'border-brand bg-brand text-white'
+                    : danger ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
+                }`}
+              >
+                {f.label}
+                <span className={`text-xs tabular-nums ${active ? 'text-white/70' : danger ? 'text-red-500' : 'text-slate-400'}`}>{counts[f.key]}</span>
+              </button>
+            )
+          })}
+        </div>
+        {!loading && !failed && (
+          <p data-testid="invoice-summary" className="text-xs text-slate-500">
+            {t('summary', { count: filtered.length })}
+            {overdueSum && <> · {t.rich('summaryOverdue', { amount: overdueSum, b: chunks => <span className="font-semibold text-red-600">{chunks}</span> })}</>}
+          </p>
+        )}
+      </div>
 
+      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
         {/* Hromadný výběr: vybrat vše, počet vybraných a smazání */}
         {!loading && !failed && selectable && (
           <div data-testid="bulk-toolbar" className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-100 px-2 py-1.5 md:px-4">
@@ -205,8 +209,8 @@ export default function InvoicesPage() {
           <div className="flex flex-col items-center py-16">
             <FileText className="h-10 w-10 text-slate-200 mb-3" />
             <p className="text-sm text-slate-500">{t('empty')}</p>
-            {filter !== 'all' && (
-              <button onClick={() => setFilter('all')} className="mt-2 text-xs text-brand hover:underline">
+            {(filter !== 'all' || period !== 'all') && (
+              <button onClick={() => { setFilter('all'); setPeriod('all') }} className="mt-2 text-xs text-brand hover:underline">
                 {t('showAll')}
               </button>
             )}

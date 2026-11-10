@@ -1,5 +1,8 @@
+import { organizationJsonLd } from '@/lib/seo/product'
+
 // Strukturovaná data (schema.org) pro vyhledávače a AI odpovědi. `<` escapujeme, aby text
 // nemohl ukončit <script> a vložit do stránky vlastní HTML.
+
 export function JsonLd({ data }: { data: object }) {
   return (
     <script
@@ -11,6 +14,11 @@ export function JsonLd({ data }: { data: object }) {
 
 const BASE = 'https://fakturo.online'
 
+function breadcrumbUrl(path: string) {
+  if (!path || path === '/') return BASE
+  return `${BASE}${path}`
+}
+
 export function breadcrumbs(items: { name: string; path: string }[], homePath = '/') {
   return {
     '@context': 'https://schema.org',
@@ -19,7 +27,7 @@ export function breadcrumbs(items: { name: string; path: string }[], homePath = 
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      item: `${BASE}${item.path}`,
+      item: breadcrumbUrl(item.path),
     })),
   }
 }
@@ -66,9 +74,7 @@ export function contactPage(name: string, description: string, url: string, emai
     description,
     url: url.startsWith('http') ? url : `${BASE}${url}`,
     mainEntity: {
-      '@type': 'Organization',
-      name: 'Fakturo',
-      url: BASE,
+      ...organizationJsonLd(),
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer support',

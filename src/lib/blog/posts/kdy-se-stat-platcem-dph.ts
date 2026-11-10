@@ -9,13 +9,13 @@ export const kdyStatPlatcemDph: Post = {
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-10-19',
+  updated: '2026-11-10',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
   sources: [VAT_REGISTRATION],
   blocks: [
     {
       t: 'p',
-      text: 'U běžného tuzemského plnění jako neplátce DPH nevyčísluješ. Povinnosti ale mohou vzniknout i neplátci, například u přeshraničních služeb jako identifikované osobě. Jakmile obrat překročí limit, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
+      text: 'U běžného tuzemského plnění jako neplátce DPH nevyčísluješ, viz [faktura bez DPH](/blog/faktura-bez-dph). Povinnosti ale mohou vzniknout i neplátci, například u přeshraničních služeb jako identifikované osobě. Jakmile obrat překročí limit, registrace k DPH je povinná. Chyba se tu může opravdu prodražit, protože DPH by se ti počítala zpětně z faktur, které jsi už vystavil bez ní.',
     },
     { t: 'h2', text: 'Limit dva miliony korun' },
     {

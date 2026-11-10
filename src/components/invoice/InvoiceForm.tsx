@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert, ShieldCheck } from 'lucide-react'
+import { Check, Plus, Trash2, Save, Send, FileDown, Search, Mail, Copy, FileText, User, Download, Link2, TriangleAlert, ShieldCheck } from 'lucide-react'
 import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,6 +29,9 @@ import { LocalDraftNotice, type LocalDraftNoticeState } from '@/components/forms
 import { claimInvoiceTransfer, completeInvoiceTransfer } from '@/lib/forms/invoice-transfer'
 import { generatorCopy } from '@/lib/forms/generator-copy'
 import { trackProductEvent } from '@/lib/analytics/product-events'
+import { FirstInvoiceCelebration } from '@/components/onboarding/FirstInvoiceCelebration'
+import { markFirstInvoiceCelebration, readOnboardingPreference, takeFirstInvoiceCelebration, writeOnboardingPreference } from '@/lib/onboarding'
+import { SAVED_FEEDBACK_MS, markJustSaved, savedToastDetail, takeJustSaved } from '@/lib/invoices/save-feedback'
 import type { InvoiceFormData, InvoiceItemDraft, Currency, VatRate, InvoiceType, InvoiceStatus, SenderProfile, Client } from '@/types'
 
 interface InvoiceFormProps {
@@ -70,7 +73,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const locale = useLocale() as Locale
   const { country: home, date } = useFormat()
   const router = useRouter()
-  const { showError } = useToast()
+  const { showError, showSuccess } = useToast()
 
   const isProPlan = plan === 'pro'
   const isPaidPlan = plan === 'start' || plan === 'pro'
@@ -103,6 +106,10 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   // Chybějící údaje se ukazují u polí až po pokusu o vystavení, pak se přepočítávají při psaní
   const [showIssues, setShowIssues] = useState(false)
   const [assistantDraftApplied, setAssistantDraftApplied] = useState(false)
+  // „✓ Uloženo“ na tlačítku konceptu krátce po úspěšném uložení; pochvala po první faktuře
+  const [savedFlash, setSavedFlash] = useState(false)
+  const savedFlashTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [celebrate, setCelebrate] = useState(false)
 
   const [form, setForm] = useState<InvoiceFormData>(() => {
     const base: InvoiceFormData = {
@@ -231,6 +238,29 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
     document.addEventListener('visibilitychange', flush)
     return () => { clearTimeout(timer); window.removeEventListener('pagehide', flush); document.removeEventListener('visibilitychange', flush); flush() }
   }, [form, persist, locked, session.status])
+
+  const flashSaved = useCallback(() => {
+    setSavedFlash(true)
+    if (savedFlashTimer.current) clearTimeout(savedFlashTimer.current)
+    savedFlashTimer.current = setTimeout(() => setSavedFlash(false), SAVED_FEEDBACK_MS)
+  }, [])
+  useEffect(() => () => { if (savedFlashTimer.current) clearTimeout(savedFlashTimer.current) }, [])
+
+  // Po přesměrování z nové faktury na její detail: krátké „✓ Uloženo“ a jednorázová pochvala po první faktuře.
+  useEffect(() => {
+    if (session.status !== 'ready' || !invoiceId) return
+    let storage: Storage | null = null, session_: Storage | null = null
+    try { storage = window.localStorage; session_ = window.sessionStorage } catch { /* blocked storage = no extras */ }
+    if (takeJustSaved(invoiceId, session_)) flashSaved()
+    if (!assistantScope || !takeFirstInvoiceCelebration(assistantScope, invoiceId, storage)) return
+    setCelebrate(true)
+    // Onboarding končí první fakturou; přehled pak už událost znovu neodešle.
+    const preference = readOnboardingPreference(assistantScope, storage)
+    if (preference.enrolled && !preference.completed) {
+      writeOnboardingPreference(assistantScope, { ...preference, completed: true }, storage)
+      trackProductEvent('onboarding_completed', { source: 'onboarding', locale })
+    }
+  }, [session.status, invoiceId, assistantScope, flashSaved, locale])
 
   function discardLocalDraft() {
     persistenceGeneration.current++
@@ -567,6 +597,16 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       }
       trackProductEvent('invoice_saved', { action: invoiceId ? 'update' : 'create', invoice_type: form.invoice_type, status, locale, source: source.current })
       if (!invoiceId && data.isFirstInvoice === true) trackProductEvent('first_invoice_saved', { source: source.current, locale })
+      // Potvrzení až po skutečném úspěchu (chyby výše skončí returnem). První faktura místo toastu dostane pochvalu.
+      const firstInvoice = !invoiceId && data.isFirstInvoice === true && form.invoice_type !== 'nabidka' && !!assistantScope
+      let storage: Storage | null = null, session_: Storage | null = null
+      try { storage = window.localStorage; session_ = window.sessionStorage } catch { /* best effort */ }
+      if (firstInvoice) markFirstInvoiceCelebration(assistantScope!, String(data.id), storage)
+      else showSuccess(t(status === 'draft' ? 'savedDraft' : 'savedIssued'), { detail: savedToastDetail(data.invoice_number ?? form.invoice_number, data.client_name ?? form.client_name), placement: 'bottom' })
+      if (status === 'draft') {
+        if (invoiceId && String(data.id) === invoiceId) flashSaved()
+        else markJustSaved(String(data.id), session_)
+      }
       router.push(`/invoices/${data.id}`)
     } catch {
       if (session.ready() && generation === session.generation.current) showError(t('saveFailed'))
@@ -575,6 +615,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       setSaving(false)
     }
   }
+
+  const closeCelebration = useCallback(() => setCelebrate(false), [])
 
   async function downloadPdf() {
     if (!invoiceId) return
@@ -604,6 +646,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const eInvoicing = sender.eInvoicing
   // Vystavený daňový doklad je uzamčený — opravy jen opravným dokladem, zrušení stornem (nabídka zůstává upravitelná)
   const derivedType = form.invoice_type === 'opravny' || form.invoice_type === 'ddpp'
+  // Zelená jen jako potvrzení (hlavní barva tlačítek zůstává černá)
+  const savedClass = '!bg-emerald-50 !border-emerald-200 !text-emerald-700'
 
   if (session.status !== 'ready') {
     const copy = formDraftCopy(locale)
@@ -655,9 +699,9 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
           )}
           {!locked && (
             <>
-              <Button variant="secondary" size="sm" onClick={() => save('draft')} loading={saving}>
-                <Save className="h-4 w-4" />
-                {t('saveDraft')}
+              <Button variant="secondary" size="sm" onClick={() => save('draft')} loading={saving} data-saved={savedFlash || undefined} className={savedFlash ? savedClass : undefined}>
+                {savedFlash ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
+                {savedFlash ? t('savedButton') : t('saveDraft')}
               </Button>
               <Button size="sm" onClick={() => save('sent')} loading={saving}>
                 <Send className="h-4 w-4" />
@@ -1058,15 +1102,26 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       </div>
       </fieldset>
 
+      {celebrate && invoiceId && (
+        <FirstInvoiceCelebration
+          invoiceNumber={form.invoice_number}
+          clientName={form.client_name}
+          pdfLoading={generatingPdf}
+          onEmail={() => { setCelebrate(false); setSendModal(true) }}
+          onPdf={() => { void downloadPdf() }}
+          onClose={closeCelebration}
+        />
+      )}
+
       {sendModal && invoiceId && (
         <SendInvoiceModal invoiceId={invoiceId} defaultEmail={form.client_email || ''} onClose={() => setSendModal(false)} />
       )}
 
       {/* Bottom actions */}
       {!locked && <div className="flex justify-end gap-3 pb-8">
-        <Button variant="secondary" onClick={() => save('draft')} loading={saving}>
-          <Save className="h-4 w-4" />
-          {t('saveDraft')}
+        <Button variant="secondary" onClick={() => save('draft')} loading={saving} data-saved={savedFlash || undefined} className={savedFlash ? savedClass : undefined}>
+          {savedFlash ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />}
+          {savedFlash ? t('savedButton') : t('saveDraft')}
         </Button>
         <Button onClick={() => save('sent')} loading={saving}>
           <Send className="h-4 w-4" />
