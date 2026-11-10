@@ -1424,7 +1424,10 @@
     "viesValidNamed": "NIP UE jest ważny w VIES ({name}).",
     "viesInvalid": "NIP UE nie jest ważny w VIES.",
     "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
-    "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to."
+    "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to.",
+    "savedButton": "Zapisano",
+    "savedDraft": "Szkic zapisany",
+    "savedIssued": "Faktura zapisana"
   },
   "recurringForm": {
     "title": "Nowa faktura cykliczna",
@@ -1813,7 +1816,19 @@
       "deleted": "{count, plural, one {Usunięto # fakturę} few {Usunięto # faktury} other {Usunięto # faktur}}",
       "skipped": "{count, plural, one {# dokument nie został usunięty} few {# dokumenty nie zostały usunięte} other {# dokumentów nie zostało usuniętych}} (wystawiony lub już nie istnieje).",
       "failed": "Nie udało się usunąć faktur. Spróbuj ponownie."
-    }
+    },
+    "searchShort": "Klient lub numer",
+    "periodLabel": "Okres",
+    "statusLabel": "Status dokumentu",
+    "period": {
+      "year": "W tym roku",
+      "month": "W tym miesiącu",
+      "lastMonth": "W zeszłym miesiącu",
+      "lastYear": "W zeszłym roku",
+      "all": "Cały okres"
+    },
+    "summary": "{count, plural, one {# dokument} few {# dokumenty} other {# dokumentów}}",
+    "summaryOverdue": "po terminie <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Powrót do klientów",
@@ -2305,5 +2320,51 @@
     "invoicesTitle": "Wystawione faktury {year}",
     "empty": "W tym roku nie ma wystawionych faktur.",
     "footer": "Link jest tylko do odczytu. Właściciel konta może go w każdej chwili unieważnić."
+  },
+  "onboarding": {
+    "stepOf": "Krok {step} z {total}",
+    "steps": {
+      "supplier": "Twoje dane",
+      "client": "Pierwszy klient",
+      "invoice": "Pierwsza faktura"
+    },
+    "close": "Zamknij przewodnik",
+    "later": "Uzupełnię później",
+    "continue": "Dalej",
+    "aresLoad": "Wczytaj z ARES",
+    "aresFailed": "Nie znaleźliśmy firmy w ARES. Uzupełnij dane ręcznie.",
+    "saveFailed": "Nie udało się zapisać. Spróbuj ponownie lub uzupełnij później.",
+    "nameRequired": "Wpisz imię i nazwisko lub nazwę firmy.",
+    "reopen": "Pokaż przewodnik pierwszej faktury",
+    "name": "Imię i nazwisko lub nazwa firmy",
+    "address": "Ulica i numer",
+    "city": "Miasto",
+    "zip": "Kod pocztowy",
+    "supplier": {
+      "bubble": "Cześć, jestem Faktík! Zacznijmy od Twoich danych. Wpisujesz je raz, a potem uzupełnią się na każdej fakturze.",
+      "hintAres": "Wystarczy IČO, resztę uzupełnimy z ARES.",
+      "hint": "Pojawią się na każdej Twojej fakturze.",
+      "bank": "Numer konta",
+      "bankPlaceholder": "np. PL61 1090 1014 0000 0712 1981 2874"
+    },
+    "client": {
+      "bubble": "Super! Komu wystawisz fakturę? Zapisz pierwszego klienta, a następnym razem po prostu go wybierzesz.",
+      "hint": "Wystarczy nazwa, resztę uzupełnisz w dowolnej chwili.",
+      "email": "E-mail do faktur"
+    },
+    "invoice": {
+      "bubble": "Ostatni krok! Twoje dane uzupełnią się same, a klienta wybierzesz z listy.",
+      "hint": "Dodaj pozycje i cenę, reszta jest gotowa.",
+      "cta": "Utwórz pierwszą fakturę"
+    },
+    "praise": {
+      "title": "Pierwsza faktura gotowa!",
+      "text": "Faktura {number} dla {client} jest zapisana. Świetna robota.",
+      "textShort": "Faktura {number} jest zapisana. Świetna robota.",
+      "stepsDone": "Ukończone kroki: 3 z 3",
+      "email": "Wyślij klientowi e-mailem",
+      "pdf": "Pobierz PDF",
+      "close": "Zamknij"
+    }
   }
 }

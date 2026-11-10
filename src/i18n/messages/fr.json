@@ -1424,7 +1424,10 @@
     "viesValidNamed": "Le n° de TVA est valide dans VIES ({name}).",
     "viesInvalid": "Le n° de TVA n’est pas valide dans VIES.",
     "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
-    "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture."
+    "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture.",
+    "savedButton": "Enregistré",
+    "savedDraft": "Brouillon enregistré",
+    "savedIssued": "Facture enregistrée"
   },
   "recurringForm": {
     "title": "Nouvelle facture récurrente",
@@ -1813,7 +1816,19 @@
       "deleted": "{count, plural, one {# facture supprimée} other {# factures supprimées}}",
       "skipped": "{count, plural, one {# document n’a pas été supprimé} other {# documents n’ont pas été supprimés}} (émis ou introuvable).",
       "failed": "Impossible de supprimer les factures. Réessayez."
-    }
+    },
+    "searchShort": "Client ou numéro",
+    "periodLabel": "Période",
+    "statusLabel": "Statut du document",
+    "period": {
+      "year": "Cette année",
+      "month": "Ce mois-ci",
+      "lastMonth": "Le mois dernier",
+      "lastYear": "L’année dernière",
+      "all": "Toute la période"
+    },
+    "summary": "{count, plural, one {# document} other {# documents}}",
+    "summaryOverdue": "en retard <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Retour aux clients",
@@ -2305,5 +2320,51 @@
     "invoicesTitle": "Factures émises en {year}",
     "empty": "Aucune facture émise cette année.",
     "footer": "Ce lien est en lecture seule. Le titulaire du compte peut le révoquer à tout moment."
+  },
+  "onboarding": {
+    "stepOf": "Étape {step} sur {total}",
+    "steps": {
+      "supplier": "Vos coordonnées",
+      "client": "Premier client",
+      "invoice": "Première facture"
+    },
+    "close": "Fermer le guide",
+    "later": "Je le ferai plus tard",
+    "continue": "Continuer",
+    "aresLoad": "Charger depuis ARES",
+    "aresFailed": "Entreprise introuvable dans ARES. Saisissez les informations manuellement.",
+    "saveFailed": "L’enregistrement a échoué. Réessayez ou complétez plus tard.",
+    "nameRequired": "Saisissez un nom ou une raison sociale.",
+    "reopen": "Afficher le guide de première facture",
+    "name": "Nom ou raison sociale",
+    "address": "Adresse",
+    "city": "Ville",
+    "zip": "Code postal",
+    "supplier": {
+      "bubble": "Bonjour, je suis Faktík ! Commençons par vos coordonnées. Saisies une fois, elles se rempliront sur chaque facture.",
+      "hintAres": "Le numéro IČO suffit, nous compléterons le reste depuis ARES.",
+      "hint": "Elles figureront sur chacune de vos factures.",
+      "bank": "Compte bancaire",
+      "bankPlaceholder": "ex. FR76 3000 6000 0112 3456 7890 189"
+    },
+    "client": {
+      "bubble": "Super ! À qui allez-vous facturer ? Enregistrez votre premier client, la prochaine fois il suffira de le choisir.",
+      "hint": "Un nom suffit, le reste peut être complété à tout moment.",
+      "email": "E-mail pour les factures"
+    },
+    "invoice": {
+      "bubble": "Dernière étape ! Vos coordonnées se remplissent toutes seules et vous choisissez le client dans la liste.",
+      "hint": "Ajoutez les lignes et le prix, le reste est prêt.",
+      "cta": "Créer ma première facture"
+    },
+    "praise": {
+      "title": "Votre première facture est prête !",
+      "text": "La facture {number} pour {client} est enregistrée. Bravo.",
+      "textShort": "La facture {number} est enregistrée. Bravo.",
+      "stepsDone": "Étapes terminées : 3 sur 3",
+      "email": "Envoyer au client par e-mail",
+      "pdf": "Télécharger le PDF",
+      "close": "Fermer"
+    }
   }
 }

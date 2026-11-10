@@ -1424,7 +1424,10 @@
     "viesValidNamed": "O NIF IVA é válido no VIES ({name}).",
     "viesInvalid": "O NIF IVA não é válido no VIES.",
     "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
-    "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma."
+    "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma.",
+    "savedButton": "Guardado",
+    "savedDraft": "Rascunho guardado",
+    "savedIssued": "Fatura guardada"
   },
   "recurringForm": {
     "title": "Nova fatura recorrente",
@@ -1813,7 +1816,19 @@
       "deleted": "{count, plural, one {# fatura apagada} other {# faturas apagadas}}",
       "skipped": "{count, plural, one {# documento não foi apagado} other {# documentos não foram apagados}} (emitido ou já não existe).",
       "failed": "Não foi possível apagar as faturas. Tenta novamente."
-    }
+    },
+    "searchShort": "Cliente ou número",
+    "periodLabel": "Período",
+    "statusLabel": "Estado do documento",
+    "period": {
+      "year": "Este ano",
+      "month": "Este mês",
+      "lastMonth": "Mês passado",
+      "lastYear": "Ano passado",
+      "all": "Todo o período"
+    },
+    "summary": "{count, plural, one {# documento} other {# documentos}}",
+    "summaryOverdue": "em atraso <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Voltar aos clientes",
@@ -2305,5 +2320,51 @@
     "invoicesTitle": "Faturas emitidas em {year}",
     "empty": "Não há faturas emitidas neste ano.",
     "footer": "Este link é só de leitura. O titular da conta pode revogá-lo a qualquer momento."
+  },
+  "onboarding": {
+    "stepOf": "Passo {step} de {total}",
+    "steps": {
+      "supplier": "Os teus dados",
+      "client": "Primeiro cliente",
+      "invoice": "Primeira fatura"
+    },
+    "close": "Fechar o guia",
+    "later": "Faço isto depois",
+    "continue": "Continuar",
+    "aresLoad": "Carregar do ARES",
+    "aresFailed": "Não encontrámos a empresa no ARES. Preenche os dados manualmente.",
+    "saveFailed": "Não foi possível guardar. Tenta de novo ou completa mais tarde.",
+    "nameRequired": "Indica um nome ou nome da empresa.",
+    "reopen": "Mostrar o guia da primeira fatura",
+    "name": "Nome ou nome da empresa",
+    "address": "Rua e número",
+    "city": "Cidade",
+    "zip": "Código postal",
+    "supplier": {
+      "bubble": "Olá, eu sou o Faktík! Vamos começar pelos teus dados. Preenches uma vez e aparecem em todas as faturas.",
+      "hintAres": "Basta o IČO, o resto preenchemos a partir do ARES.",
+      "hint": "Aparecem em todas as tuas faturas.",
+      "bank": "Conta bancária",
+      "bankPlaceholder": "ex. PT50 0002 0123 1234 5678 9015 4"
+    },
+    "client": {
+      "bubble": "Ótimo! A quem vais faturar? Guarda o primeiro cliente e da próxima vez é só escolhê-lo.",
+      "hint": "Basta um nome, o resto podes completar a qualquer momento.",
+      "email": "E-mail para faturas"
+    },
+    "invoice": {
+      "bubble": "Último passo! Os teus dados preenchem-se sozinhos e escolhes o cliente na lista.",
+      "hint": "Adiciona os itens e o preço, o resto está pronto.",
+      "cta": "Criar a primeira fatura"
+    },
+    "praise": {
+      "title": "A tua primeira fatura está pronta!",
+      "text": "A fatura {number} para {client} está guardada. Muito bem.",
+      "textShort": "A fatura {number} está guardada. Muito bem.",
+      "stepsDone": "Passos concluídos: 3 de 3",
+      "email": "Enviar ao cliente por e-mail",
+      "pdf": "Descarregar PDF",
+      "close": "Fechar"
+    }
   }
 }

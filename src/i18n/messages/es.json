@@ -1424,7 +1424,10 @@
     "viesValidNamed": "El NIF-IVA es válido en VIES ({name}).",
     "viesInvalid": "El NIF-IVA no es válido en VIES.",
     "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
-    "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente."
+    "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente.",
+    "savedButton": "Guardado",
+    "savedDraft": "Borrador guardado",
+    "savedIssued": "Factura guardada"
   },
   "recurringForm": {
     "title": "Nueva factura periódica",
@@ -1813,7 +1816,19 @@
       "deleted": "{count, plural, one {# factura eliminada} other {# facturas eliminadas}}",
       "skipped": "{count, plural, one {# documento no se eliminó} other {# documentos no se eliminaron}} (emitido o ya no existe).",
       "failed": "No se pudieron eliminar las facturas. Inténtalo de nuevo."
-    }
+    },
+    "searchShort": "Cliente o número",
+    "periodLabel": "Periodo",
+    "statusLabel": "Estado del documento",
+    "period": {
+      "year": "Este año",
+      "month": "Este mes",
+      "lastMonth": "El mes pasado",
+      "lastYear": "El año pasado",
+      "all": "Todo el periodo"
+    },
+    "summary": "{count, plural, one {# documento} other {# documentos}}",
+    "summaryOverdue": "vencido <b>{amount}</b>"
   },
   "clientDetail": {
     "back": "Volver a clientes",
@@ -2305,5 +2320,51 @@
     "invoicesTitle": "Facturas emitidas en {year}",
     "empty": "No hay facturas emitidas este año.",
     "footer": "Este enlace es de solo lectura. El titular de la cuenta puede revocarlo en cualquier momento."
+  },
+  "onboarding": {
+    "stepOf": "Paso {step} de {total}",
+    "steps": {
+      "supplier": "Tus datos",
+      "client": "Primer cliente",
+      "invoice": "Primera factura"
+    },
+    "close": "Cerrar la guía",
+    "later": "Lo haré más tarde",
+    "continue": "Continuar",
+    "aresLoad": "Cargar de ARES",
+    "aresFailed": "No encontramos la empresa en ARES. Rellena los datos a mano.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo o complétalo más tarde.",
+    "nameRequired": "Introduce un nombre o razón social.",
+    "reopen": "Mostrar la guía de primera factura",
+    "name": "Nombre o razón social",
+    "address": "Calle y número",
+    "city": "Ciudad",
+    "zip": "Código postal",
+    "supplier": {
+      "bubble": "¡Hola, soy Faktík! Empecemos con tus datos. Los introduces una vez y se rellenan solos en cada factura.",
+      "hintAres": "Basta el IČO, el resto lo completamos desde ARES.",
+      "hint": "Aparecerán en cada una de tus facturas.",
+      "bank": "Cuenta bancaria",
+      "bankPlaceholder": "p. ej. ES91 2100 0418 4502 0005 1332"
+    },
+    "client": {
+      "bubble": "¡Genial! ¿A quién vas a facturar? Guarda tu primer cliente y la próxima vez solo tendrás que elegirlo.",
+      "hint": "Basta un nombre, el resto lo puedes completar cuando quieras.",
+      "email": "Correo para facturas"
+    },
+    "invoice": {
+      "bubble": "¡Último paso! Tus datos se rellenan solos y eliges el cliente de la lista.",
+      "hint": "Añade los conceptos y el precio, lo demás está listo.",
+      "cta": "Crear mi primera factura"
+    },
+    "praise": {
+      "title": "¡Tu primera factura está lista!",
+      "text": "La factura {number} para {client} está guardada. ¡Buen trabajo!",
+      "textShort": "La factura {number} está guardada. ¡Buen trabajo!",
+      "stepsDone": "Pasos completados: 3 de 3",
+      "email": "Enviar al cliente por correo",
+      "pdf": "Descargar PDF",
+      "close": "Cerrar"
+    }
   }
 }
