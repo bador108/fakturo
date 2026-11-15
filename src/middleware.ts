@@ -117,7 +117,9 @@ function localize(req: NextRequest): NextResponse {
   const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
   const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
   // Bots must see the requested public URL, regardless of visitor preference cookies.
-  if (!isSeoCrawler && wanted) {
+  // People get at most one redirect: only URLs without a locale prefix are prefixed
+  // (an already prefixed /en/… must never become /en/en/…). Czech guides and /f/ stay.
+  if (!isSeoCrawler && wanted && !pageLocale && !czechGuide && !pathname.startsWith('/f/')) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`
