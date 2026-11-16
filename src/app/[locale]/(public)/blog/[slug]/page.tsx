@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { ArticleSources } from '@/components/blog/ArticleSources'
+import { AuthorBox } from '@/components/blog/AuthorBox'
 import { PostBody, PostToc } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
@@ -27,6 +28,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     title: post.seoTitle ?? `${post.title} – Fakturo`,
     description: post.description,
     alternates: { canonical: url },
+    ...(post.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -77,6 +79,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
     citation: post.sources?.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })),
     mainEntityOfPage: url,
     author: personJsonLd(),
+    ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy.name, jobTitle: post.reviewedBy.role, ...(post.reviewedBy.url ? { url: post.reviewedBy.url } : {}) } } : {}),
     publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
   }
 
@@ -110,9 +113,10 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
         <PostToc blocks={post.blocks} />
         <PostBody blocks={post.blocks} />
         {post.sources && <ArticleSources sources={post.sources} />}
+        <AuthorBox />
 
-        <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '40px 0 0' }}>
-          Článek je obecný přehled a nenahrazuje daňové ani právní poradenství. Předpisy se mění, ve své konkrétní situaci si informace ověř na webu Finanční správy nebo u účetní či daňového poradce.
+        <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '24px 0 0' }}>
+          Text je obecný přehled, ne daňová ani právní rada. Jak články vznikají a jak je aktualizujeme, popisuje stránka <Link href="/jak-pisu-navody" style={{ color: C.primary }}>Jak píšeme návody</Link>.
         </p>
       </article>
 

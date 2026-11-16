@@ -116,6 +116,7 @@ export function wordCount(post: Post): number {
       if (b.t === 'faq') return b.items.map(i => `${i.q} ${i.a}`).join(' ')
       if (b.t === 'figure') return b.caption ?? ''
       if (b.t === 'downloads') return `${b.title} ${b.items.map(i => i.label).join(' ')}`
+      if (b.t === 'tool') return ''
       return b.text
     })
     .map(stripInline)

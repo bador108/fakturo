@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Dashboard",
     "signIn": "Sign in",
-    "signUp": "Start free"
+    "signUp": "Start free",
+    "generator": "Invoice generator",
+    "templates": "Invoice templates",
+    "guides": "Guides"
   },
   "footer": {
     "tagline": "Invoicing for freelancers and the self-employed.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Free online invoice",
     "onlineInvoices": "Online invoicing",
     "createInvoice": "How to create an invoice",
-    "guideNoVat": "Invoice without VAT"
+    "guideNoVat": "Invoice without VAT",
+    "editorial": "How we write guides"
   },
   "sidebar": {
     "groupMain": "Main",

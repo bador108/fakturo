@@ -3,34 +3,24 @@ import { VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK } from '../sources'
 
 export const fakturaBezDph: Post = {
   slug: 'faktura-bez-dph',
-  title: 'Faktura bez DPH: kdy ji vystavit a co na ni napsat',
-  seoTitle: 'Faktura bez DPH: kdy ji vystavit a co napsat – Fakturo',
+  title: 'Faktura bez DPH: reverse charge, zahraničí a osvobození',
+  seoTitle: 'Faktura bez DPH: reverse charge, zahraničí, osvobození – Fakturo',
   description:
-    'Postupy pro neplátce DPH, reverse charge, zahraničí a osvobozená plnění. Vyber svou situaci a zjisti, jaký text na fakturu bez DPH patří.',
+    'Faktura bez DPH u plátce: přenesená daňová povinnost, zahraničí a osvobozená plnění. Jaký text na doklad patří a na co si dát pozor.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['faktura-neplatce-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici'],
   sources: [VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK],
   blocks: [
     {
       t: 'p',
-      text: 'Faktura bez DPH může znamenat fakturu neplátce, přenesenou daňovou povinnost nebo osvobozené plnění. Nejde o jeden společný režim. Pokud jsi neplátce a fakturuješ běžné tuzemské plnění, vyzkoušej [generátor faktury bez DPH zdarma](/generator?neplatce=1) nebo postup na stránce [jak vystavit fakturu online](/vystavit-fakturu-online). Pro ostatní situace si nejdřív ověř důvod neúčtování daně a potřebný text níže.',
+      text: 'Plátce DPH může vystavit fakturu bez vyčíslené české daně, ale jen z konkrétního důvodu: přenesená daňová povinnost, místo plnění mimo tuzemsko, nebo plnění osvobozené od daně. Samotný zahraniční zákazník nebo cenovka „bez DPH“ v nabídce k tomu nestačí. Níže je, co na doklad napsat a jaké chyby jsou nejčastější.',
     },
-    { t: 'h2', text: 'Vyber postup podle své situace' },
-    {
-      t: 'ul',
-      items: [
-        'Jsi neplátce a vystavuješ běžnou tuzemskou fakturu: otevři [vzor a postup pro neplátce DPH](/blog/faktura-neplatce-dph).',
-        'Řešíš přenesenou daňovou povinnost: ověř podmínky a znění dokladu v průvodci [reverse charge](/blog/prenesena-danova-povinnost).',
-        'Fakturuješ zákazníkovi v jiném státě: začni postupem pro [fakturu do zahraničí](/blog/faktura-do-zahranici).',
-        'Potřebuješ upravitelný soubor: [vzory faktur v PDF, Wordu a Excelu](/blog/vzor-faktury) jsou rozdělené podle typu dokladu. Výběr šablony sám neurčuje daňový režim.',
-      ],
-    },
-    { t: 'h2', text: 'Neplátce DPH' },
+    { t: 'h2', text: 'Když nejsi plátce DPH' },
     {
       t: 'p',
-      text: 'Neplátce DPH neúčtuje a na faktuře ji vyčíslit nesmí, jinak by ji mohl muset odvést. Stačí jedna cena a poznámka, že dodavatel není plátcem DPH. Zákon ji nevyžaduje, ale odběratel díky ní hned ví, proč DPH chybí. Vzor najdeš v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph).',
+      text: 'Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit. Podrobný vzor a kontrolu údajů najdeš v článku [faktura neplátce DPH](/blog/faktura-neplatce-dph).',
     },
     { t: 'h2', text: 'Přenesená daňová povinnost' },
     {

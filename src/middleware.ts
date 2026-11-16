@@ -87,7 +87,7 @@ function localize(req: NextRequest): NextResponse {
     url.pathname = barePath
     return NextResponse.redirect(url, 308)
   }
-  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph'
+  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph' || barePath === '/jak-pisu-navody'
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.

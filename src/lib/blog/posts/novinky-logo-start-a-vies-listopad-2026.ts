@@ -9,6 +9,7 @@ export const novinkyLogoStartVies: Post = {
     'Ve Fakturu je logo na faktuře od plánu Start a ověření EU DIČ ve VIES pro všechny tarify včetně Free. Jak to funguje a na co si dát pozor.',
   category: 'Šablony a nástroje',
   published: '2026-11-06',
+  noindex: true,
   related: ['faktura-do-zahranici', 'faktura-online-zdarma-srovnani-2026', 'qr-platba-na-fakture'],
   sources: [{ ...VIES_CHECK, checked: '2026-11-06' }],
   blocks: [

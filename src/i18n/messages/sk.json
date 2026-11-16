@@ -64,7 +64,10 @@
     "faq": "Často kladené otázky",
     "dashboard": "Nástenná tabuľa",
     "signIn": "Prihlásiť sa",
-    "signUp": "Začnite zadarmo"
+    "signUp": "Začnite zadarmo",
+    "generator": "Generátor faktúr",
+    "templates": "Vzory faktúr",
+    "guides": "Návody"
   },
   "footer": {
     "tagline": "Fakturácia pre freelancerov a živnostníkov.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Faktúra online zadarmo",
     "onlineInvoices": "Faktúry online",
     "createInvoice": "Vystaviť faktúru online",
-    "guideNoVat": "Faktúra bez DPH"
+    "guideNoVat": "Faktúra bez DPH",
+    "editorial": "Ako píšeme návody"
   },
   "sidebar": {
     "groupMain": "Hlavná stránka",

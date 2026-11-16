@@ -1,3 +1,5 @@
+export type BlogToolId = 'invoice-checker' | 'late-payment' | 'vat-threshold'
+
 export type Block =
   | { t: 'h2'; text: string }
   | { t: 'p'; text: string }
@@ -14,6 +16,8 @@ export type Block =
   | { t: 'downloads'; title: string; items: { href: string; label: string; format: 'PDF' | 'Word' | 'Excel' }[] }
   // Časté otázky — vykreslí se jako sekce a zároveň jako FAQPage pro vyhledávače
   | { t: 'faq'; items: { q: string; a: string }[] }
+  // Interaktivní nástroj v článku (kontrola údajů, úrok z prodlení, limit DPH)
+  | { t: 'tool'; id: BlogToolId }
 
 export interface ArticleSource {
   title: string
@@ -21,6 +25,12 @@ export interface ArticleSource {
   detail: string
   // Datum porovnání konkrétních tvrzení se zdrojem, nikoli odborný posudek.
   checked?: string
+}
+
+export interface PostReviewer {
+  name: string
+  role: string
+  url?: string
 }
 
 export interface Post {
@@ -37,4 +47,8 @@ export interface Post {
   // Citace předpisu není potvrzením odborné kontroly článku.
   sources?: ArticleSource[]
   howTo?: boolean
+  // Vyplnit jen tehdy, když článek skutečně zkontroloval jmenovaný účetní nebo daňový poradce.
+  reviewedBy?: PostReviewer
+  // Changelog a podobné texty, které nepatří mezi návody.
+  noindex?: boolean
 }

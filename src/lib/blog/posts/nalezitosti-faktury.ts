@@ -9,7 +9,7 @@ export const nalezitostiFaktury: Post = {
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['faktura-neplatce-dph', 'duzp-datum-zdanitelneho-plneni', 'cislovani-faktur'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
@@ -17,6 +17,22 @@ export const nalezitostiFaktury: Post = {
       t: 'p',
       text: '[Faktura](/blog/co-je-faktura) je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Chyby v daňovém dokladu mohou zkomplikovat prokazování nároku na odpočet DPH.',
     },
+    { t: 'h2', text: 'Údaj podle typu dodavatele' },
+    {
+      t: 'table',
+      caption: 'Přehled podle § 29 zákona o DPH, § 435 občanského zákoníku a § 11 zákona o účetnictví. Nejde o úplný výčet každé situace.',
+      headers: ['Údaj', 'Plátce DPH (§ 29 ZDPH)', 'Neplátce (§ 435 OZ)', 'Účetní jednotka (§ 11 ZÚ)'],
+      rows: [
+        ['Identifikace dodavatele', 'Jméno nebo firma, adresa, IČO a DIČ', 'Jméno nebo firma, adresa, IČO a údaj o zápisu v rejstříku nebo evidenci', 'Označení účastníků a identifikace, která umožňuje pojednat o účetním případu'],
+        ['Identifikace odběratele', 'Označení a DIČ, pokud mu bylo přiděleno; u zjednodušeného dokladu se rozsah liší', 'Označení odběratele je na obchodní listině praktické a obvyklé; rozsah závisí na druhu dokladu', 'Účastníky účetního případu je potřeba určit tak, aby byl doklad srozumitelný'],
+        ['Číslo dokladu', 'Evidenční číslo daňového dokladu', 'Jedinečné číslo je praktické a obvyklé', 'Označení účetního dokladu'],
+        ['Data', 'Datum vystavení a datum uskutečnění plnění nebo přijetí úplaty, liší-li se', 'Datum vystavení; DUZP zákon o DPH u běžného tuzemského neplátce nevyžaduje', 'Datum vyhotovení a okamžik uskutečnění účetního případu, není-li shodný'],
+        ['Popis plnění a částky', 'Množství, jednotková cena bez DPH, základ, sazba, daň a celková částka', 'Popis plnění a částka k úhradě, bez vyčísleného DPH', 'Popis obsahu účetního případu a jeho peněžní částka'],
+        ['Splatnost, účet, variabilní symbol', 'Pro platbu praktické, obecně to není povinná náležitost daňového dokladu', 'Pro platbu praktické, obecně to není povinná náležitost každé faktury', 'Nejsou samy o sobě náležitostí účetního dokladu'],
+        ['Podpis', 'Zákon o DPH podpis na daňovém dokladu nevyžaduje', 'Obecně se nevyžaduje', 'Podpisový záznam osoby odpovědné za účetní případ a za zaúčtování; nemusí být na zákaznickém PDF'],
+      ],
+    },
+    { t: 'tool', id: 'invoice-checker' },
     { t: 'h2', text: 'Co na fakturu uvést a co vyžaduje zákon' },
     {
       t: 'ul',

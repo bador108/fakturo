@@ -64,7 +64,10 @@
     "faq": "Preguntas frecuentes",
     "dashboard": "Panel de control",
     "signIn": "Iniciar sesión",
-    "signUp": "Empieza gratis"
+    "signUp": "Empieza gratis",
+    "generator": "Generador de facturas",
+    "templates": "Plantillas de facturas",
+    "guides": "Guías"
   },
   "footer": {
     "tagline": "Facturación para autónomos y trabajadores por cuenta propia.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Factura online gratis",
     "onlineInvoices": "Facturas online",
     "createInvoice": "Crear una factura online",
-    "guideNoVat": "Factura sin IVA"
+    "guideNoVat": "Factura sin IVA",
+    "editorial": "Cómo escribimos las guías"
   },
   "sidebar": {
     "groupMain": "Principal",

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { Block } from '@/lib/blog/types'
 import { anchorId } from '@/lib/blog'
 import { CopyTemplate } from './CopyTemplate'
+import { BlogTool } from './BlogTool'
 
 const C = {
   fg: '#0c0c0e', fg2: '#1f1f23', muted: '#6b7280', border: '#ececef', primary: '#15803d', soft: '#fafafa',
@@ -184,6 +185,8 @@ export function PostBody({ blocks, faqTitle = 'Časté otázky' }: { blocks: Blo
                 </div>
               </aside>
             )
+          case 'tool':
+            return <BlogTool key={i} id={block.id} />
           case 'faq':
             return (
               <section key={i} style={{ margin: '48px 0 8px' }}>

@@ -118,16 +118,58 @@ export const VIES_CHECK: ArticleSource = {
   checked: '2026-10-22',
 }
 
+export const FAKTURO_PRICING: ArticleSource = {
+  title: 'Fakturo: ceník',
+  url: 'https://fakturo.online/cenik',
+  detail: 'Vlastní ceny a rozsah plánů ze společné konfigurace produktu. Provozovatel není plátce DPH, uvedené ceny jsou konečné. Zdarma: neomezené faktury až pro 5 klientů. Start 99 Kč měsíčně, při roční platbě 79 Kč měsíčně.',
+  checked: '2026-11-16',
+}
+
 export const FAKTUROID_PRICING: ArticleSource = {
   title: 'Fakturoid: oficiální ceník',
   url: 'https://www.fakturoid.cz/cenik',
-  detail: 'Tarif Zdarma: neomezeně faktur nejvýše pěti různým odběratelům; QR faktura a mobilní aplikace. Podmínky dalších funkcí závisejí na tarifu.',
-  checked: '2026-10-22',
+  detail: 'Tarif Zdarma: do 5 odběratelů. Na lehko při měsíční platbě 164 Kč bez DPH / 199 Kč s DPH, při roční platbě 151 Kč bez DPH / 182 Kč s DPH. Automatické párování plateb je u tarifu Na každý den. QR faktura a mobilní aplikace v tarifu Zdarma byly uvedeny při porovnání 22. 10. 2026; 16. 11. 2026 jsme znovu otevřeli ceník kvůli cenám.',
+  checked: '2026-11-16',
 }
 
 export const IDOKLAD_PRICING: ArticleSource = {
   title: 'iDoklad: oficiální ceník',
   url: 'https://www.idoklad.cz/cenik',
-  detail: 'Tarif Zdarma pro pět kontaktů je odlišný od 60denního vyzkoušení Prémiového předplatného. Ceník placených plánů uvádí ceny bez DPH.',
-  checked: '2026-10-22',
+  detail: 'Tarif Zdarma: adresář s 5 kontakty, 1 uživatel, mobilní aplikace. Ceny placených plánů jsou bez DPH. Základní při měsíční platbě 240 Kč, při roční 187 Kč/měsíc. Automatické párování plateb je u tarifu Oblíbený. 60denní vyzkoušení Prémiového předplatného je odlišné od trvalého tarifu Zdarma. Našeptávač z ARESu je v podrobném srovnání na ceníku.',
+  checked: '2026-11-16',
+}
+
+export const VYFAKTURUJ_PRICING: ArticleSource = {
+  title: 'Vyfakturuj.cz: oficiální ceník',
+  url: 'https://www.vyfakturuj.cz/cenik/',
+  detail: 'Tarif Zdarma: adresář s 5 kontakty. Mini byl 16. 11. 2026 na ceníku zobrazen jako 175 Kč/měsíc; ceník přepíná měsíční a roční platbu a zobrazení s DPH / bez DPH, výchozí zobrazení bylo bez DPH. Ceník uvádí načtení údajů podle IČO, QR kód, fakturu v ISDOC a mobilní aplikaci pro Android a iOS. Párování s bankovním účtem je u tarifu Mini.',
+  checked: '2026-11-16',
+}
+
+export const SUPERFAKTURA_PRICING: ArticleSource = {
+  title: 'SuperFaktura.cz: oficiální ceník',
+  url: 'https://www.superfaktura.cz/cenik/',
+  detail: 'Uvedené ceny jsou bez DPH. Zadarmo balík: 0 Kč, maximálně 5 kontaktů, mobilní aplikace. Základní balík byl 16. 11. 2026 zobrazen jako 129 Kč/měsíc se slevou 480 Kč (ceník přepíná délku platby). Automatické párování plateb je od Základního balíku. ARES, QR a ISDOC ceník výslovně neuvádí.',
+  checked: '2026-11-16',
+}
+
+export const MPOHODA_PRICING: ArticleSource = {
+  title: 'mPohoda: oficiální ceník',
+  url: 'https://www.mpohoda.cz/cenik/',
+  detail: 'Verze Start zdarma do vyčerpání limitů: 5 kontaktů, 100 vydaných faktur, web i mobilní aplikace. Basic 1 990 Kč/rok, na ceníku zobrazeno také jako 166 Kč/měsíc. Fakturace na ceníku zmiňuje napojení na ARES. Ceník u Basic neuvádí, zda je částka s DPH, nebo bez DPH.',
+  checked: '2026-11-16',
+}
+
+export const TAXORIO_PRICING: ArticleSource = {
+  title: 'Taxorio: oficiální ceník',
+  url: 'https://www.taxorio.cz/cenik',
+  detail: 'FREE: neomezené faktury pro 5 klientů, QR platba, ARES. PRO 69 Kč měsíčně bez DPH (83,49 Kč s DPH); při roční platbě 690 Kč bez DPH. Párování plateb z banky a export do Pohody / Money S3 jsou v PRO. ISDOC ceník výslovně neuvádí.',
+  checked: '2026-11-16',
+}
+
+export const FAKTURYON_PRICING: ArticleSource = {
+  title: 'Fakturyon: oficiální web a ceník',
+  url: 'https://www.fakturyon.cz/',
+  detail: 'Jeden tarif: 70 Kč s DPH měsíčně, při roční platbě 60 Kč s DPH / měsíc (720 Kč za rok). 30 dní zdarma bez platební karty; trvalý bezplatný tarif pro vystavování faktur web neuvádí. Web uvádí ARES, QR platby, export do ISDOC, párování plateb z banky a mobilní aplikaci iOS i Android.',
+  checked: '2026-11-16',
 }

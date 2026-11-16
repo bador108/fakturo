@@ -9,7 +9,7 @@ export const fakturaNeplatceDph: Post = {
     'Faktura neplátce DPH v Česku: vzor PDF, šablona Word a Excel, kontrola údajů a vystavení online zdarma bez registrace.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
@@ -39,6 +39,23 @@ export const fakturaNeplatceDph: Post = {
       caption: 'Vzor faktury neplátce DPH vystavené ve Fakturu.',
       pdf: '/blog/vzory/vzor-faktura-neplatce-dph.pdf',
     },
+    { t: 'h2', text: 'Povinné, doporučené a zakázané údaje' },
+    {
+      t: 'table',
+      caption: 'Běžná tuzemská faktura českého neplátce DPH. U účetního dokladu se přidají náležitosti § 11 zákona o účetnictví.',
+      headers: ['Údaj', 'Zařazení', 'Poznámka'],
+      rows: [
+        ['Jméno nebo firma, adresa a IČO dodavatele', 'Potřebné', 'Na obchodní listině i údaj o zápisu podle § 435 občanského zákoníku'],
+        ['Označení odběratele (název nebo jméno, adresa, IČO)', 'Potřebné', 'Aby bylo jasné, komu doklad patří'],
+        ['Číslo faktury a datum vystavení', 'Potřebné', 'Číslo musí být jedinečné a navazovat na tvoji řadu'],
+        ['Popis plnění, množství, cena a částka k úhradě', 'Potřebné', 'Bez vyčísleného DPH'],
+        ['Datum splatnosti, účet a variabilní symbol', 'Doporučené', 'Pomáhají s platbou, obecně to není povinná náležitost každé faktury'],
+        ['Poznámka „Dodavatel není plátcem DPH“', 'Doporučené', 'Zákon ji nevyžaduje, odběrateli ale ušetří dotaz'],
+        ['DIČ dodavatele', 'Není nutné', 'Neplátce ho na faktuře uvádět nemusí; pokud ho uvede, nesmí z faktury vyplývat, že je plátcem'],
+        ['Vyčíslené DPH nebo nadpis „daňový doklad“', 'Zakázané', 'Neplátce daň vyčíslit nesmí, jinak by ji mohl muset odvést'],
+      ],
+    },
+    { t: 'tool', id: 'invoice-checker' },
     { t: 'h2', text: 'Co na ni napsat' },
     {
       t: 'ul',

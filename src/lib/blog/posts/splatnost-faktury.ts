@@ -9,7 +9,7 @@ export const splatnostFaktury: Post = {
     'Jakou splatnost dát na fakturu, jaká je zákonná splatnost mezi firmami, kdy smí být delší než 60 dní a kolik je úrok z prodlení v roce 2026. S příkladem výpočtu.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
-  updated: '2026-10-22',
+  updated: '2026-11-16',
   related: ['upominka-nezaplacena-faktura', 'qr-platba-na-fakture', 'jak-vystavit-fakturu'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, REPO_RATE_HISTORY, LATE_PAYMENT_DECREE],
   blocks: [
@@ -43,7 +43,7 @@ export const splatnostFaktury: Post = {
     { t: 'h2', text: 'Splatnost u soukromé osoby' },
     {
       t: 'p',
-      text: 'U spotřebitelů pravidlo 30 dní neplatí. Když splatnost nesjednáte, můžeš zaplacení požadovat hned a zákazník má zaplatit bez zbytečného odkladu. Proto na fakturu pro soukromou osobu vždy napiš konkrétní datum splatnosti.',
+      text: 'U spotřebitelů pravidlo 30 dní neplatí. Když splatnost nesjednáte, můžeš zaplacení požadovat hned a zákazník má zaplatit bez zbytečného odkladu. Proto na fakturu pro soukromou osobu vždy napiš konkrétní datum splatnosti. Údaje na dokladu pro nepodnikatele rozebírá článek [faktura fyzické osobě](/blog/faktura-fyzicke-osobe).',
     },
     { t: 'h2', text: 'Kdy je faktura zaplacená včas' },
     {
@@ -70,6 +70,7 @@ export const splatnostFaktury: Post = {
       t: 'p',
       text: 'Výpočet: dlužná částka × roční sazba × počet dní prodlení / 365. Faktura na **50 000 Kč** splatná 15. září 2026, kterou klient zaplatí o 30 dní později, nese úrok 50 000 × 11,75 % × 30 / 365 = **482,88 Kč**. Mezi podnikateli můžeš navíc chtít paušální náhradu nákladů spojených s vymáháním, **1 200 Kč** za každou pohledávku.',
     },
+    { t: 'tool', id: 'late-payment' },
     { t: 'h2', text: 'Jak dostat zaplaceno včas' },
     {
       t: 'ol',

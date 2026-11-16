@@ -24,7 +24,7 @@ const ROUTES: Route[] = [
   { path: '/cenik', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
   { path: '/generator', locales: LOCALES, lastModified: { cs: '2026-11-04', en: '2026-11-05' } },
   { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
-  { path: '/o-nas', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
+  { path: '/o-nas', locales: LOCALES, lastModified: { cs: '2026-11-16', en: '2026-11-05' } },
   { path: '/kontakt', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/gdpr', locales: ['cs', 'en'], lastModified: LEGAL_MODIFIED },
   { path: '/obchodni-podminky', locales: ['cs', 'en'], lastModified: LEGAL_MODIFIED },
@@ -44,16 +44,20 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     }))
   })
 
-  // Blog a kalkulačka DPH jsou jen česky
-  const newest = posts.map(lastModified).sort().at(-1)
+  // Blog, kalkulačka DPH a redakční zásady jsou jen česky. Do sitemapy nepatří články s noindex.
+  const indexedPosts = posts.filter(post => !post.noindex)
+  const newest = indexedPosts.map(lastModified).sort().at(-1)
   const articles = [
     { url: `${BASE_URL}/blog`, lastModified: newest ? new Date(newest) : undefined },
-    ...posts.map(post => ({
+    ...indexedPosts.map(post => ({
       url: `${BASE_URL}/blog/${post.slug}`,
       lastModified: new Date(lastModified(post)),
     })),
   ]
-  const tools = [{ url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-10-21' }]
+  const tools = [
+    { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-10-21' },
+    { url: `${BASE_URL}/jak-pisu-navody`, lastModified: '2026-11-16' },
+  ]
 
   return [...pages, ...tools, ...articles]
 }

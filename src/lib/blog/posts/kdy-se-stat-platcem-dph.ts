@@ -9,7 +9,7 @@ export const kdyStatPlatcemDph: Post = {
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
   sources: [VAT_REGISTRATION],
   blocks: [
@@ -32,6 +32,7 @@ export const kdyStatPlatcemDph: Post = {
         'Příklad: v září přesáhneš 2 miliony, přihlášku podáš do 10 pracovních dnů a plátcem jsi od 1. ledna. Kdyby obrat do konce roku přesáhl 2 536 500 Kč, stal by ses plátcem hned následující den',
       ],
     },
+    { t: 'tool', id: 'vat-threshold' },
     { t: 'h2', text: 'Dobrovolná registrace' },
     {
       t: 'p',

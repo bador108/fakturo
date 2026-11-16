@@ -9,7 +9,7 @@ export const vzorFaktury: Post = {
     'Vzory faktur pro plátce i neplátce DPH v PDF, Wordu a Excelu. Zálohová faktura v PDF. Vyber správný soubor, uprav údaje a zkontroluj doklad před odesláním.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'faktura-excel-word', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
@@ -28,6 +28,20 @@ export const vzorFaktury: Post = {
         { href: '/blog/vzory/vzor-faktura-neplatce-dph.pdf', label: 'Faktura neplátce DPH – vzor v PDF', format: 'PDF' },
         { href: '/blog/vzory/vzor-faktura-platce-dph.pdf', label: 'Faktura plátce DPH – vzor v PDF', format: 'PDF' },
         { href: '/blog/vzory/vzor-zalohova-faktura.pdf', label: 'Zálohová faktura – vzor v PDF', format: 'PDF' },
+        { href: '/blog/vzory/vzor-zalohova-faktura.xlsx', label: 'Zálohová faktura – šablona v Excelu', format: 'Excel' },
+        { href: '/blog/vzory/vzor-zalohova-faktura.docx', label: 'Zálohová faktura – šablona ve Wordu', format: 'Word' },
+      ],
+    },
+    { t: 'h2', text: 'Který vzor pro koho' },
+    {
+      t: 'table',
+      caption: 'Vyber soubor podle režimu DPH a toho, jestli žádáš o zálohu. Samotný název souboru neurčuje daňový režim zahraničí nebo reverse charge.',
+      headers: ['Situace', 'Vzor', 'Formáty', 'Kam dál'],
+      rows: [
+        ['Běžná tuzemská faktura neplátce DPH', 'Faktura neplátce DPH', 'PDF, Word, Excel', '[Postup a kontrola údajů](/blog/faktura-neplatce-dph)'],
+        ['Faktura plátce DPH (daňový doklad)', 'Faktura plátce DPH', 'PDF, Word, Excel', '[Náležitosti a DUZP](/blog/nalezitosti-faktury)'],
+        ['Platba předem', 'Zálohová faktura', 'PDF, Word, Excel', '[Zálohová faktura a daňový doklad](/blog/zalohova-faktura-nebo-danovy-doklad)'],
+        ['Nabídka před zakázkou', 'Cenová nabídka není faktura', 'Postup v samostatném článku', '[Vzor cenové nabídky](/blog/cenova-nabidka-vzor)'],
       ],
     },
     { t: 'h2', text: 'Jaký vzor faktury zvolit' },
@@ -36,7 +50,7 @@ export const vzorFaktury: Post = {
       items: [
         'Běžná tuzemská faktura neplátce DPH: vyber soubor označený „neplátce DPH“. Údaje a postup vysvětluje [faktura neplátce DPH](/blog/faktura-neplatce-dph).',
         'Faktura plátce DPH: vyber variantu pro plátce s rozpisem daně. K datům dokladu pomůže vysvětlení [DUZP](/blog/duzp-datum-zdanitelneho-plneni).',
-        'Platba předem: stáhni vzor zálohové faktury v PDF. Další kroky najdeš v průvodci [zálohovou fakturou a daňovým dokladem](/blog/zalohova-faktura-nebo-danovy-doklad).',
+        'Platba předem: stáhni vzor zálohové faktury v PDF, Wordu nebo Excelu. Další kroky najdeš v průvodci [zálohovou fakturou a daňovým dokladem](/blog/zalohova-faktura-nebo-danovy-doklad).',
       ],
     },
     {
@@ -102,9 +116,24 @@ export const vzorFaktury: Post = {
       t: 'ul',
       items: [
         'PDF je vyplněný vzor pro kontrolu vzhledu a údajů. Vlastní PDF se svými údaji vytvoříš v [online generátoru](/generator).',
-        'Word se hodí, když chceš upravovat text a rozvržení. Částky a jejich součet počítáš ručně.',
-        'Excel využij pro položky a součty. U plátce šablona počítá také DPH; po změnách zkontroluj, že vzorce zahrnují všechny položky.',
+        'Word se hodí, když chceš upravovat text a rozvržení. Částky a jejich součet počítáš ručně. Před odesláním je zkontroluj, nejčastější chybou je součet, který nesedí s položkami. Pomoct může [kalkulačka DPH](/kalkulacka-dph).',
+        'Excel využij pro položky a součty. U plátce šablona počítá také DPH; po změnách zkontroluj, že vzorce zahrnují všechny položky. Splatnost v excelové šabloně běžné faktury se z data vystavení dopočítá na 14 dní, můžeš ji přepsat.',
       ],
+    },
+    { t: 'h2', text: 'Jak šablonu vyplnit a uložit do PDF' },
+    {
+      t: 'ol',
+      items: [
+        'Přepiš ukázkové údaje dodavatele a odběratele. Název a adresu firmy najdeš podle IČO v registru ARES.',
+        'Dej faktuře číslo, které navazuje na předchozí, a stejné číslo použij jako variabilní symbol.',
+        'Vyplň datum vystavení a splatnosti. Plátce DPH přidá DUZP a u položek sazbu DPH.',
+        'Zapiš položky. V Excelu se součty spočítají samy, ve Wordu je spočítej a přepiš.',
+        'Ulož soubor jako PDF: v Excelu a Wordu přes Soubor → Uložit jako → PDF, v Google Dokumentech přes Soubor → Stáhnout → Dokument PDF, v LibreOffice přes Exportovat jako PDF.',
+      ],
+    },
+    {
+      t: 'p',
+      text: 'Klientovi posílej vždy PDF, ne soubor .xlsx nebo .docx. Podrobný postup pro šablony, včetně častých chyb, je také v článku [faktura v Excelu a Wordu](/blog/faktura-excel-word).',
     },
     {
       t: 'p',

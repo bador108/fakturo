@@ -52,6 +52,7 @@ export function llmsSummary(): string {
     `- [Srovnání Fakturo, Fakturoidu a iDokladu](${BASE}/blog/faktura-online-zdarma-srovnani-2026): bezplatné tarify, jejich limity a odkazy na oficiální ceníky`,
     `- [Kalkulačka DPH](${BASE}/kalkulacka-dph): výpočet ceny s DPH a bez DPH pro sazby 21 % a 12 %`,
     `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
+    `- [Jak píšeme návody](${BASE}/jak-pisu-navody): zdroje, datum porovnání a aktualizace článků`,
     `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,
     '',
     '## Jak vystavit fakturu ve Fakturu',
@@ -92,6 +93,7 @@ function blockToMarkdown(b: Block): string {
     case 'figure': return `![${b.alt}](${b.src})${b.pdf ? ` — [vzor v PDF](${b.pdf})` : ''}`
     case 'faq': return b.items.map(i => `**${i.q}** ${i.a}`).join('\n\n')
     case 'downloads': return [`**${b.title}:**`, ...b.items.map(i => `- [${i.label} (${i.format})](${i.href})`)].join('\n')
+    case 'tool': return '_Interaktivní nástroj je v článku na webu._'
   }
 }
 
@@ -113,7 +115,7 @@ export function llmsFull(): string {
       '',
       ...p.sources.map(source => `- [${source.title}](${new URL(source.url, BASE).href}): ${source.detail}${source.checked ? ` Porovnáno se zdrojem ${source.checked}.` : ''}`),
       '',
-      'U předpisů vyber znění účinné pro konkrétní plnění. Porovnání se zdroji není odborný daňový ani právní posudek.',
+      'Datum u zdroje je datum porovnání údajů, ne posudek. Podrobnosti: https://fakturo.online/jak-pisu-navody',
       '',
     ] : []),
   ].join('\n'))

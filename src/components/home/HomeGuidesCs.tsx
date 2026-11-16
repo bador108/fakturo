@@ -3,16 +3,12 @@ import Link from 'next/link'
 // Praktické vstupy podle toho, zda návštěvník potřebuje šablonu, vysvětlení
 // režimu DPH nebo rovnou formulář. Návody k českým předpisům jsou jen česky.
 const GUIDES = [
-  { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Vyber si šablonu pro plátce, neplátce nebo zálohu. PDF, Word a Excel zdarma.' },
-  { href: '/blog/faktura-neplatce-dph', title: 'Faktura pro neplátce DPH', text: 'Vzor běžné tuzemské faktury, potřebné údaje a vystavení PDF bez registrace.' },
-  { href: '/blog/faktura-bez-dph', title: 'Kdy vystavit fakturu bez DPH', text: 'Rozlišení neplátce, přenesené daňové povinnosti a dalších režimů bez české DPH.' },
-  { href: '/generator', title: 'Generátor faktur online zdarma', text: 'Jednorázová faktura bez registrace, PDF a QR platba s vyplněným IBANem.' },
-  { href: '/blog/upominka-nezaplacena-faktura', title: 'Upomínka nezaplacené faktury', text: 'Tři vzory ke zkopírování: první upomínka, druhá upomínka a podklad výzvy.' },
-  { href: '/blog/zalohova-faktura-nebo-danovy-doklad', title: 'Zálohová faktura: vzor a postup', text: 'Vzor ke stažení, online generátor a rozdíl oproti daňovému dokladu.' },
-  { href: '/blog/co-je-faktura', title: 'Co je faktura', text: 'Druhy faktur, kdo je vystavuje a co na nich musí být.' },
-  { href: '/blog/jak-vystavit-fakturu', title: 'Jak vystavit fakturu jako OSVČ', text: 'Postup krok za krokem od čísla faktury po splatnost.' },
-  { href: '/blog/nalezitosti-faktury', title: 'Náležitosti faktury', text: 'Povinné údaje na faktuře plátce i neplátce DPH.' },
-  { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena s DPH a bez DPH pro sazby 21 % a 12 %.' },
+  { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Šablony pro plátce, neplátce i zálohu v PDF, Wordu a Excelu.' },
+  { href: '/blog/jak-vystavit-fakturu', title: 'Jak vystavit fakturu jako OSVČ', text: 'Kompletní příklad s čísly a postup od čísla faktury po splatnost.' },
+  { href: '/blog/nalezitosti-faktury', title: 'Náležitosti faktury', text: 'Povinné údaje na faktuře plátce, neplátce i účetní jednotky.' },
+  { href: '/blog/faktura-neplatce-dph', title: 'Faktura pro neplátce DPH', text: 'Vzor, kontrola údajů a vystavení PDF bez registrace.' },
+  { href: '/blog/zalohova-faktura-nebo-danovy-doklad', title: 'Zálohová faktura: vzor a postup', text: 'Rozdíl oproti daňovému dokladu, šablony a příklad zálohy 50 %.' },
+  { href: '/blog/fakturacni-program-pro-osvc', title: 'Fakturační program pro OSVČ', text: 'Srovnání nástrojů podle veřejných ceníků: limit zdarma, cena, ARES, QR a ISDOC.' },
 ]
 
 const C = { fg: '#0c0c0e', muted: '#6b7280', border: '#ececef', primary: '#15803d' }
@@ -27,7 +23,7 @@ export function HomeGuidesCs() {
             Generátor, návody a vzory faktur
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '14px 0 0', maxWidth: 640 }}>
-            Stáhni si šablonu, ověř údaje pro svůj režim DPH nebo rovnou vyplň fakturu online.
+            Šest hlavních průvodců. Další návody najdeš na blogu podle kategorií: základy fakturace, šablony, DPH, platby a další.
           </p>
         </div>
         <Link href="/blog" style={{ fontSize: 15, fontWeight: 600, color: C.primary, textDecoration: 'none' }}>

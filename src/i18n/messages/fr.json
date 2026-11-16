@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Tableau de bord",
     "signIn": "Se connecter",
-    "signUp": "Commencer gratuitement"
+    "signUp": "Commencer gratuitement",
+    "generator": "Générateur de factures",
+    "templates": "Modèles de factures",
+    "guides": "Guides"
   },
   "footer": {
     "tagline": "La facturation pour indépendants et freelances.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Facture en ligne gratuite",
     "onlineInvoices": "Factures en ligne",
     "createInvoice": "Créer une facture en ligne",
-    "guideNoVat": "Facture sans TVA"
+    "guideNoVat": "Facture sans TVA",
+    "editorial": "Comment nous rédigeons les guides"
   },
   "sidebar": {
     "groupMain": "Principal",

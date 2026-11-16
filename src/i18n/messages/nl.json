@@ -64,7 +64,10 @@
     "faq": "Veelgestelde vragen",
     "dashboard": "Dashboard",
     "signIn": "Inloggen",
-    "signUp": "Probeer het gratis"
+    "signUp": "Probeer het gratis",
+    "generator": "Factuurgenerator",
+    "templates": "Factuursjablonen",
+    "guides": "Handleidingen"
   },
   "footer": {
     "tagline": "Factureren voor freelancers en zelfstandigen.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Gratis online factuur",
     "onlineInvoices": "Online facturen",
     "createInvoice": "Factuur online maken",
-    "guideNoVat": "Factuur zonder btw"
+    "guideNoVat": "Factuur zonder btw",
+    "editorial": "Hoe we handleidingen schrijven"
   },
   "sidebar": {
     "groupMain": "Hoofdpagina",

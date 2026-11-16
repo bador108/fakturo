@@ -28,6 +28,7 @@ const cols = [
     items: [
       { label: 'about', href: '/o-nas' },
       { label: 'blog', href: '/blog' },
+      { label: 'editorial', href: '/jak-pisu-navody' },
       { label: 'contact', href: '/kontakt' },
     ],
   },
@@ -48,7 +49,7 @@ const cols = [
 ] as const
 
 // Blog, návody a kalkulačka jsou o českých předpisech, v jiných jazycích je nenabízíme.
-const CS_ONLY = ['/blog', '/kalkulacka-dph']
+const CS_ONLY = ['/blog', '/kalkulacka-dph', '/jak-pisu-navody']
 // Vstupní stránky existují jen česky a anglicky.
 const LANDING_ONLY = ['/faktura-online-zdarma', '/faktury-online', '/vystavit-fakturu-online']
 

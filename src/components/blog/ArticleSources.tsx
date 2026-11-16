@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ArticleSource } from '@/lib/blog/types'
 import { formatBlogDate } from '@/lib/blog'
 
@@ -16,7 +17,7 @@ export function ArticleSources({ sources }: { sources: ArticleSource[] }) {
         ))}
       </ul>
       <p style={{ fontSize: 13, lineHeight: 1.6, color: '#6b7280', margin: '16px 0 0' }}>
-        U předpisů zvol znění účinné pro tvoje plnění. Datum u zdroje označuje porovnání uvedených údajů, nikoli odborný daňový nebo právní posudek. Ceníky a další údaje se mohou změnit.
+        Datum u zdroje je datum porovnání uvedených údajů, ne posudek. Podrobnosti jsou na stránce <Link href="/jak-pisu-navody" style={{ color: '#15803d', textDecoration: 'underline', textUnderlineOffset: 3 }}>Jak píšeme návody</Link>.
       </p>
     </section>
   )

@@ -64,7 +64,10 @@
     "faq": "Domande frequenti",
     "dashboard": "Dashboard",
     "signIn": "Accedi",
-    "signUp": "Inizia gratis"
+    "signUp": "Inizia gratis",
+    "generator": "Generatore di fatture",
+    "templates": "Modelli di fattura",
+    "guides": "Guide"
   },
   "footer": {
     "tagline": "Fatturazione per liberi professionisti e lavoratori autonomi.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Fattura online gratuita",
     "onlineInvoices": "Fatture online",
     "createInvoice": "Creare una fattura online",
-    "guideNoVat": "Fattura senza IVA"
+    "guideNoVat": "Fattura senza IVA",
+    "editorial": "Come scriviamo le guide"
   },
   "sidebar": {
     "groupMain": "Home",

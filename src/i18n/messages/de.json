@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Dashboard",
     "signIn": "Anmelden",
-    "signUp": "Kostenlos starten"
+    "signUp": "Kostenlos starten",
+    "generator": "Rechnungsgenerator",
+    "templates": "Rechnungsvorlagen",
+    "guides": "Anleitungen"
   },
   "footer": {
     "tagline": "Rechnungen für Freelancer und Selbstständige.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Kostenlose Online-Rechnung",
     "onlineInvoices": "Online-Rechnungen",
     "createInvoice": "Rechnung online erstellen",
-    "guideNoVat": "Rechnung ohne USt."
+    "guideNoVat": "Rechnung ohne USt.",
+    "editorial": "Wie wir Anleitungen schreiben"
   },
   "sidebar": {
     "groupMain": "Hauptmenü",

@@ -64,7 +64,10 @@
     "faq": "Perguntas frequentes",
     "dashboard": "Painel de controlo",
     "signIn": "Iniciar sessão",
-    "signUp": "Começa de graça"
+    "signUp": "Começa de graça",
+    "generator": "Gerador de faturas",
+    "templates": "Modelos de fatura",
+    "guides": "Guias"
   },
   "footer": {
     "tagline": "Faturação para freelancers e trabalhadores independentes.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Fatura online grátis",
     "onlineInvoices": "Faturas online",
     "createInvoice": "Criar uma fatura online",
-    "guideNoVat": "Fatura sem IVA"
+    "guideNoVat": "Fatura sem IVA",
+    "editorial": "Como escrevemos os guias"
   },
   "sidebar": {
     "groupMain": "Página principal",

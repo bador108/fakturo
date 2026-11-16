@@ -64,7 +64,10 @@
     "faq": "Często zadawane pytania",
     "dashboard": "Pulpit nawigacyjny",
     "signIn": "Zaloguj się",
-    "signUp": "Zacznij za darmo"
+    "signUp": "Zacznij za darmo",
+    "generator": "Generator faktur",
+    "templates": "Wzory faktur",
+    "guides": "Poradniki"
   },
   "footer": {
     "tagline": "Fakturowanie dla freelancerów i osób prowadzących jednoosobową działalność gospodarczą.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Darmowa faktura online",
     "onlineInvoices": "Faktury online",
     "createInvoice": "Wystaw fakturę online",
-    "guideNoVat": "Faktura bez VAT"
+    "guideNoVat": "Faktura bez VAT",
+    "editorial": "Jak piszemy poradniki"
   },
   "sidebar": {
     "groupMain": "Strona główna",
