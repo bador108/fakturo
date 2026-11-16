@@ -33,10 +33,10 @@ export function HeroAuthLinks({ primaryStyle, secondaryStyle, generatorLabel, ac
   const locale = useLocale()
   return (
     <>
-      <Link href={isSignedIn ? '/dashboard' : '/generator'} onClick={() => trackMarketingCta(isSignedIn ? 'dashboard' : 'generator', 'hero', { locale })} className={LIFT} style={primaryStyle}>
+      <Link href={isSignedIn ? '/dashboard' : '/faktura-online-zdarma'} onClick={() => trackMarketingCta(isSignedIn ? 'dashboard' : 'generator', 'hero', { locale })} className={LIFT} style={primaryStyle}>
         {isSignedIn ? dashboardLabel : generatorLabel}
       </Link>
-      <Link href={isSignedIn ? '/generator' : '/sign-up'} onClick={() => trackMarketingCta(isSignedIn ? 'generator' : 'sign_up', 'hero', { locale })} className={LIFT} style={secondaryStyle}>
+      <Link href={isSignedIn ? '/faktura-online-zdarma' : '/sign-up'} onClick={() => trackMarketingCta(isSignedIn ? 'generator' : 'sign_up', 'hero', { locale })} className={LIFT} style={secondaryStyle}>
         {isSignedIn ? generatorLabel : accountLabel}
       </Link>
     </>

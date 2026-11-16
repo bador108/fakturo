@@ -296,7 +296,7 @@ function FAQ() {
       ))}
       {locale === 'cs' && (
         <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
-          Vyzkoušej <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
+          Vyzkoušej <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
           {' '}prohlédni si <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
           {' '}nebo <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
         </p>
@@ -360,7 +360,7 @@ function Comparison() {
         {t('note')}
       </p>
       <div style={{ textAlign: 'center' }}>
-        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
+        <Link href="/blog/fakturacni-program-pro-osvc" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
       </div>
     </section>
   )
@@ -519,7 +519,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
               <p style={{ fontSize: 17, color: C.muted, margin: '0 0 16px', lineHeight: 1.6, maxWidth: 460 }}>
                 {t('howText')}
               </p>
-              <Link href="/generator" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
+              <Link href="/faktura-online-zdarma" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
                 {t('heroCta')}
               </Link>
             </div>

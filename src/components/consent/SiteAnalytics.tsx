@@ -33,7 +33,7 @@ export function SiteAnalytics() {
     // Marketing pages work before a country is selected. Only the invoice
     // generator lets its first-use country dialog finish before offering consent.
     function offerWhenReady() {
-      setOpen(Boolean(GA_ID && !readConsent() && (pathname !== '/generator' || readCookie(COUNTRY_COOKIE))))
+      setOpen(Boolean(GA_ID && !readConsent() && (pathname !== '/faktura-online-zdarma' || readCookie(COUNTRY_COOKIE))))
     }
     offerWhenReady()
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen)

@@ -22,7 +22,6 @@ const ROUTES: Route[] = [
   { path: '/', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
   { path: '/funkce', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/cenik', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
-  { path: '/generator', locales: LOCALES, lastModified: { cs: '2026-11-04', en: '2026-11-05' } },
   { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/o-nas', locales: LOCALES, lastModified: { cs: '2026-11-16', en: '2026-11-05' } },
   { path: '/kontakt', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },

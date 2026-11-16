@@ -81,7 +81,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Jak si upomínky ulehčit' },
     {
       t: 'p',
-      text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/generator). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
+      text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/faktura-online-zdarma). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
     },
     {
       t: 'faq',

@@ -114,7 +114,7 @@ test('Every FAQ alias resolves to its own guide and the guest entry opens the pu
     }
   }
   const guest = directKnowledgeAnswer('Můžu začít bez registrace?', 'cs')
-  assert(guest.actions.some(action => action.url === 'https://fakturo.online/generator'))
+  assert(guest.actions.some(action => action.url === 'https://fakturo.online/faktura-online-zdarma'))
 })
 
 test('Page suggestions expose useful supported requests and keep public guidance', () => {

@@ -127,7 +127,7 @@ function FunkceContent({ locale }: { locale: Locale }) {
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '0 32px 40px' }}>
           <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
-            Chceš si nejdřív vyzkoušet jednu fakturu? <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur online zdarma</Link> funguje bez registrace.
+            Chceš si nejdřív vyzkoušet jednu fakturu? <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur online zdarma</Link> funguje bez registrace.
             {' '}Funkce účtu porovnáš v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>ceníku Fakturo</Link>.
           </p>
         </div>

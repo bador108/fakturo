@@ -68,7 +68,7 @@ export const cislovaniFaktur: Post = {
     {
       t: 'tip',
       title: 'Čísla přiděluje Fakturo',
-      text: 'Fakturo vezme číslo tvé poslední faktury a zvýší ho o jedna, ať používáš jakýkoli formát. Variabilní symbol se doplní sám. Vyzkoušej to v [generátoru faktur](/generator) nebo si [založ účet zdarma](/sign-up).',
+      text: 'Fakturo vezme číslo tvé poslední faktury a zvýší ho o jedna, ať používáš jakýkoli formát. Variabilní symbol se doplní sám. Vyzkoušej to v [generátoru faktur](/faktura-online-zdarma) nebo si [založ účet zdarma](/sign-up).',
     },
   ],
 }

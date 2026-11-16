@@ -66,6 +66,7 @@ test('Only the exact monitor route bypasses Clerk middleware, so Clerk failure r
     '@/i18n/routing': { routing: { locales: ['cs', 'en'] } },
     '@/lib/countries': countries,
     '@/lib/seo/landing-routes': { LANDING_LOCALES: ['cs', 'en'], LANDING_SLUGS: [] },
+    '@/lib/seo/consolidations': { consolidationDestination: () => null },
     '@/lib/auth/return-to': { safeAuthReturnTo: () => '/dashboard' },
   })
   assert.equal(middleware({ nextUrl: { pathname: '/api/health' } }, {}), 'continue')

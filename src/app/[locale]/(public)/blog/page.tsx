@@ -30,9 +30,9 @@ const START_HERE = [
   { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Faktura plátce i neplátce DPH v PDF, Wordu a Excelu.' },
   { href: '/blog/faktura-neplatce-dph', title: 'Faktura pro neplátce DPH', text: 'Vzor běžné tuzemské faktury a kontrola údajů před odesláním.' },
   { href: '/blog/faktura-bez-dph', title: 'Faktura bez DPH: jaký režim zvolit', text: 'Neplátce, přenesená daňová povinnost a další důvody fakturace bez české DPH.' },
-  { href: '/generator', title: 'Generátor faktur zdarma', text: 'Vyplň dodavatele, odběratele a položky a stáhni PDF bez registrace.' },
+  { href: '/faktura-online-zdarma', title: 'Generátor faktur zdarma', text: 'Vyplň dodavatele, odběratele a položky a stáhni PDF bez registrace.' },
   { href: '/faktura-online-zdarma', title: 'Faktura online zdarma', text: 'Co můžeš vystavit bez účtu a co získáš s účtem zdarma.' },
-  { href: '/faktury-online', title: 'Správa faktur a úhrad', text: 'Jak ukládat klienty, sledovat splatnosti a přiřazovat platby.' },
+  { href: '/', title: 'Správa faktur a úhrad', text: 'Jak ukládat klienty, sledovat splatnosti a přiřazovat platby.' },
   { href: '/blog/nalezitosti-faktury', title: 'Náležitosti faktury', text: 'Přehled údajů pro plátce i neplátce DPH s odkazy na zdroje.' },
   { href: '/kalkulacka-dph', title: 'Kalkulačka DPH', text: 'Cena bez DPH na cenu s DPH a obráceně, sazby 21 % a 12 %.' },
 ]

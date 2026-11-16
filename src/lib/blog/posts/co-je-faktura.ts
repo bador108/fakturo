@@ -61,8 +61,8 @@ export const coJeFaktura: Post = {
     {
       t: 'ul',
       items: [
-        '**Šablona ve Wordu nebo Excelu** – stáhneš si [vzor faktury](/blog/faktura-excel-word) a vyplníš ho ručně',
-        '**Online generátor** – v [generátoru faktur](/generator) vyplníš údaje a stáhneš PDF zdarma a bez registrace',
+        '**Šablona ve Wordu nebo Excelu** – stáhneš si [vzor faktury](/blog/vzor-faktury) a vyplníš ho ručně',
+        '**Online generátor** – v [generátoru faktur](/faktura-online-zdarma) vyplníš údaje a stáhneš PDF zdarma a bez registrace',
         '**Fakturační program** – faktury se ukládají, čísla přidělují samy a hlídá se i splatnost, viz [jak vybrat fakturační program](/blog/fakturacni-program-pro-osvc)',
       ],
     },
@@ -83,7 +83,7 @@ export const coJeFaktura: Post = {
         { q: 'Je faktura daňový doklad?', a: 'Faktura plátce DPH ano. Faktura neplátce a zálohová faktura daňovým dokladem pro účely DPH nejsou.' },
         { q: 'Musí být faktura podepsaná nebo orazítkovaná?', a: 'Ne. Podpis ani razítko zákon nevyžaduje. Faktura v PDF poslaná e-mailem je plnohodnotná.' },
         { q: 'Jaký je rozdíl mezi fakturou a účtenkou?', a: 'Účtenka dokládá platbu na místě a zákazník na ní obvykle není. Faktura se vystavuje konkrétnímu odběrateli a obvykle se platí převodem do data splatnosti.' },
-        { q: 'Jak vystavit fakturu online zdarma?', a: 'V [generátoru faktur](/generator) vyplníš dodavatele, odběratele a položky a stáhneš hotové PDF s QR platbou. Bez registrace.' },
+        { q: 'Jak vystavit fakturu online zdarma?', a: 'V [generátoru faktur](/faktura-online-zdarma) vyplníš dodavatele, odběratele a položky a stáhneš hotové PDF s QR platbou. Bez registrace.' },
       ],
     },
     {

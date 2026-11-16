@@ -48,7 +48,7 @@ export const qrPlatba: Post = {
     {
       t: 'tip',
       title: 'QR platba ve Fakturu',
-      text: 'Když máš ve Fakturu vyplněný bankovní účet, doklad obsahuje QR platbu s částkou a variabilním symbolem. Žádný kód nekreslíš ručně, stačí [vystavit fakturu](/generator).',
+      text: 'Když máš ve Fakturu vyplněný bankovní účet, doklad obsahuje QR platbu s částkou a variabilním symbolem. Žádný kód nekreslíš ručně, stačí [vystavit fakturu](/faktura-online-zdarma).',
     },
   ],
 }

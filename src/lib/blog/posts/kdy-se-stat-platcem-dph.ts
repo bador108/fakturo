@@ -70,7 +70,7 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'tip',
       title: 'Limit si pohlídáš v přehledu',
-      text: 'Přehled příjmů není automatický výpočet zákonného obratu pro DPH. Zahrnutí konkrétních plnění si ověř s účetní. Pro první doklad použij [generátor faktur](/generator), a když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
+      text: 'Přehled příjmů není automatický výpočet zákonného obratu pro DPH. Zahrnutí konkrétních plnění si ověř s účetní. Pro první doklad použij [generátor faktur](/faktura-online-zdarma), a když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
     },
   ],
 }

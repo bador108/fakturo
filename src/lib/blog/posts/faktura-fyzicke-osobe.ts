@@ -76,7 +76,7 @@ export const fakturaFyzickeOsobe: Post = {
     {
       t: 'tip',
       title: 'Soukromí zákazníci ve Fakturu',
-      text: 'Zákazníka bez IČO uložíš jen se jménem a adresou a příště ho vybereš jedním kliknutím. Na faktuře je QR platba, takže zákazník zaplatí rovnou z mobilu. Jednorázovou fakturu vystavíš i v [generátoru faktur](/generator).',
+      text: 'Zákazníka bez IČO uložíš jen se jménem a adresou a příště ho vybereš jedním kliknutím. Na faktuře je QR platba, takže zákazník zaplatí rovnou z mobilu. Jednorázovou fakturu vystavíš i v [generátoru faktur](/faktura-online-zdarma).',
     },
   ],
 }

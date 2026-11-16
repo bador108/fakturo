@@ -13,7 +13,7 @@ export const fakturaVMobilu: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Řemeslník dokončí práci u zákazníka, grafik odevzdá návrh na schůzce, lektor skončí kurz. Ve všech případech je nejlepší vystavit fakturu hned, ne večer u počítače. Jednorázovou fakturu vytvoříš v [generátoru faktur z mobilu](/generator) bez registrace. Vyplníš údaje, zkontroluješ částku a stáhneš PDF.',
+      text: 'Řemeslník dokončí práci u zákazníka, grafik odevzdá návrh na schůzce, lektor skončí kurz. Ve všech případech je nejlepší vystavit fakturu hned, ne večer u počítače. Jednorázovou fakturu vytvoříš v [generátoru faktur z mobilu](/faktura-online-zdarma) bez registrace. Vyplníš údaje, zkontroluješ částku a stáhneš PDF.',
     },
     { t: 'h2', text: 'Aplikace nebo web' },
     {
@@ -36,7 +36,7 @@ export const fakturaVMobilu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři [generátor faktur](/generator), nebo v přihlášeném účtu zvol novou fakturu.',
+        'Otevři [generátor faktur](/faktura-online-zdarma), nebo v přihlášeném účtu zvol novou fakturu.',
         'V účtu vyber uloženého klienta. V generátoru zadej IČO a spusť vyhledání v ARES.',
         'Přidej položky. Uložené šablony ušetří psaní.',
         'Zkontroluj datum splatnosti a částku.',
@@ -73,7 +73,7 @@ export const fakturaVMobilu: Post = {
       t: 'faq',
       items: [
         { q: 'Jak vystavit fakturu v mobilu?', a: 'V aplikaci nebo webové aplikaci pro fakturaci. Vybereš klienta, přidáš položky a fakturu pošleš e-mailem nebo necháš klienta zaplatit přes QR kód.' },
-        { q: 'Existuje aplikace na faktury zdarma?', a: 'Ano. Fakturo je zdarma pro neomezeně faktur až pro 5 klientů a funguje v mobilu i na počítači. Jednorázovou fakturu vystavíš i v [generátoru faktur](/generator) bez registrace.' },
+        { q: 'Existuje aplikace na faktury zdarma?', a: 'Ano. Fakturo je zdarma pro neomezeně faktur až pro 5 klientů a funguje v mobilu i na počítači. Jednorázovou fakturu vystavíš i v [generátoru faktur](/faktura-online-zdarma) bez registrace.' },
         { q: 'Musím aplikaci stahovat z obchodu?', a: 'U Fakturo ne. Otevřeš ho v prohlížeči a přidáš na plochu, chová se pak jako běžná aplikace.' },
         { q: 'Je faktura vystavená v mobilu platná?', a: 'Ano. Na zařízení nezáleží, rozhoduje, jestli faktura obsahuje všechny povinné údaje, viz [náležitosti faktury](/blog/nalezitosti-faktury).' },
         { q: 'Uvidím faktury z mobilu i na počítači?', a: 'Ano. Faktury jsou uložené v účtu, takže je máš všude, kde se přihlásíš.' },

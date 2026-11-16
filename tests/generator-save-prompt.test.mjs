@@ -20,7 +20,7 @@ const load = (file, globals = {}) => {
 }
 const owner = 'a'.repeat(64)
 const LOCALES = ['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk']
-const page = fs.readFileSync('src/app/[locale]/generator/page.tsx', 'utf8')
+const page = fs.readFileSync('src/components/generator/InvoiceGenerator.tsx', 'utf8')
 const component = fs.readFileSync('src/components/generator/SavePrompt.tsx', 'utf8')
 
 test('Prompt is visible only for a verified anonymous visitor after a successful download, until closed', () => {
@@ -82,7 +82,7 @@ test('GA4 accepts the funnel events and keeps only allowlisted labels', () => {
   const consent = { exports: {} }, landing = { exports: {} }, analytics = { exports: {} }
   const document = { cookie: 'fakturo_consent=granted', referrer: '' }
   const cache = new Map()
-  const window = { location: { pathname: '/generator', href: 'https://fakturo.online/generator' }, sessionStorage: { getItem: key => cache.get(key) ?? null, setItem: (key, value) => cache.set(key, value) } }
+  const window = { location: { pathname: '/faktura-online-zdarma', href: 'https://fakturo.online/faktura-online-zdarma' }, sessionStorage: { getItem: key => cache.get(key) ?? null, setItem: (key, value) => cache.set(key, value) } }
   const globals = { window, document, URL, TextEncoder, Uint8Array, process: { env: {} } }
   vm.runInNewContext(compile('src/components/consent/consent.ts'), { ...globals, module: consent, exports: consent.exports })
   vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), { module: landing, exports: landing.exports })
@@ -159,13 +159,13 @@ test('Browser: prompt shows once after download, closes, stays hidden for signed
     await tab.setRequestInterception(true)
     tab.on('request', request => {
       const url = request.url()
-      if (url === 'https://fakturo.online/generator') return request.respond({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><html lang="cs"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body style="margin:0"><div id="root"></div><script>window.process = { env: { NODE_ENV: \'development\' } }</script><script src="/bundle.js"></script></body></html>' })
+      if (url === 'https://fakturo.online/faktura-online-zdarma') return request.respond({ contentType: 'text/html; charset=utf-8', body: '<!doctype html><html lang="cs"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/app.css"></head><body style="margin:0"><div id="root"></div><script>window.process = { env: { NODE_ENV: \'development\' } }</script><script src="/bundle.js"></script></body></html>' })
       if (url === 'https://fakturo.online/app.css') return request.respond({ contentType: 'text/css; charset=utf-8', body: css })
       if (url === 'https://fakturo.online/bundle.js') return request.respond({ contentType: 'text/javascript; charset=utf-8', body: bundle })
       return request.abort()
     })
     await tab.setCookie({ name: 'fakturo_consent', value: 'granted', domain: 'fakturo.online', path: '/' })
-    await tab.goto('https://fakturo.online/generator')
+    await tab.goto('https://fakturo.online/faktura-online-zdarma')
     await tab.waitForFunction(() => Boolean(window.fixture), { timeout: 10_000 }).catch(error => { throw new Error(`${error.message}: ${errors.join('; ')}`) })
     const state = () => tab.$eval('#state', element => JSON.parse(element.textContent))
     const events = () => tab.evaluate(() => Array.from(window.dataLayer ?? [], row => JSON.parse(JSON.stringify(Array.from(row)))).filter(row => row[0] === 'event'))
@@ -187,7 +187,7 @@ test('Browser: prompt shows once after download, closes, stays hidden for signed
     const shown = await events()
     assert.equal(shown.length, 1)
     assert.equal(shown[0][1], 'generator_save_prompt_shown')
-    assert.deepEqual(shown[0][2], { locale: 'cs', page_location: 'https://fakturo.online/generator', page_referrer: '', page_title: 'Fakturo', send_to: 'G-9EVBD9KGW0' })
+    assert.deepEqual(shown[0][2], { locale: 'cs', page_location: 'https://fakturo.online/faktura-online-zdarma', page_referrer: '', page_title: 'Fakturo', send_to: 'G-9EVBD9KGW0' })
 
     // A repeated download while it is already open does not repeat the event.
     await tab.evaluate(() => window.fixture.downloaded('top', null))

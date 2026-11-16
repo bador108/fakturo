@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { PostBody } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage, howTo } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
+import { GeneratorOnLanding } from '@/components/generator/GeneratorOnLanding'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
 import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
@@ -42,7 +43,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const content = LANDINGS[slug][locale]
   const cs = locale === 'cs'
   const path = (p: string) => localizedPath(locale, p)
-  const accountFirst = slug === 'faktury-online'
+  const hasForm = slug === 'faktura-online-zdarma'
   const pagePath = path(`/${slug}`)
   const stripMdLinks = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   const howToSteps = content.blocks
@@ -70,6 +71,21 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         offers: planOffers(locale as 'cs' | 'en'),
         provider: { '@id': ORGANIZATION_ID },
       }} />
+      {hasForm && (
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: cs ? 'Generátor faktur Fakturo' : 'Fakturo invoice generator',
+          url: `${SITE_URL}${pagePath}`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web',
+          inLanguage: locale,
+          isAccessibleForFree: true,
+          description: content.description,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
+          provider: { '@id': ORGANIZATION_ID },
+        }} />
+      )}
       {howToSteps.length > 0 && (
         <JsonLd data={howTo(content.heading, content.description, howToSteps)} />
       )}
@@ -83,14 +99,21 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
         <h1 style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: -3, maxWidth: 860, margin: '0 auto 24px' }}>{content.heading}</h1>
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, maxWidth: 640, margin: '0 auto 32px' }}>{content.intro}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
-          <Link href={path(accountFirst ? '/sign-up' : '/generator')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
-            {accountFirst ? (cs ? 'Založit účet zdarma' : 'Create a free account') : (cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up')}
-          </Link>
-          <Link href={path(accountFirst ? '/generator' : '/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
-            {accountFirst ? (cs ? 'Jedna faktura bez registrace' : 'One invoice without signing up') : (cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices')}
+          {hasForm ? (
+            <a href="#generator" className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
+              {cs ? 'Vyplnit fakturu bez registrace' : 'Fill in an invoice without signing up'}
+            </a>
+          ) : (
+            <Link href={path('/faktura-online-zdarma')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, background: C.primary, color: C.bg }}>
+              {cs ? 'Vystavit fakturu bez registrace' : 'Create an invoice without signing up'}
+            </Link>
+          )}
+          <Link href={path('/sign-up')} className="transition-transform duration-150 ease-out hover:-translate-y-0.5" style={{ ...button, color: C.fg, border: `1px solid ${C.border}` }}>
+            {cs ? 'Účet pro další faktury zdarma' : 'Free account for repeat invoices'}
           </Link>
         </div>
       </section>
+      {hasForm && <GeneratorOnLanding locale={locale} />}
 
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 64px' }}>
         <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />

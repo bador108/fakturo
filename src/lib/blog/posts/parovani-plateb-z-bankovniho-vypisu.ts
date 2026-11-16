@@ -19,7 +19,7 @@ export const parovaniPlateb: Post = {
     { t: 'h2', text: 'Částečná platba nebo jiná měna' },
     { t: 'p', text: 'Platba nemusí přesně odpovídat faktuře. Klient mohl poslat jen část, zaplatit víc dokladů najednou nebo odečíst poplatek. Takovou úhradu nejdřív ověř v bance. Nepotvrzuj celou fakturu jen proto, že sedí jméno odesílatele.' },
     { t: 'h2', text: 'Co zkontrolovat před upomínkou' },
-    { t: 'p', text: 'Nejdřív nahraj aktuální výpis a ověř poslední platby. Až pak řeš [upomínku nezaplacené faktury](/blog/upominka-nezaplacena-faktura). V přehledu [faktur online](/faktury-online) tak budeš pracovat s čerstvými údaji.' },
+    { t: 'p', text: 'Nejdřív nahraj aktuální výpis a ověř poslední platby. Až pak řeš [upomínku nezaplacené faktury](/blog/upominka-nezaplacena-faktura). V přehledu [faktur online](/) tak budeš pracovat s čerstvými údaji.' },
     { t: 'tip', title: 'Párování máš i zdarma', text: 'Párování z výpisu je součástí Free plánu. Vystavuj neomezeně faktur pro až 5 klientů a kontroluj úhrady na jednom místě. [Vyzkoušej zdarma](/sign-up).' },
     { t: 'faq', items: [
       { q: 'Musím Fakturu dát přístup do banky?', a: 'Ne. Stáhneš výpis z internetového bankovnictví a nahraješ soubor. Přímé bankovní připojení tento postup nepoužívá.' },

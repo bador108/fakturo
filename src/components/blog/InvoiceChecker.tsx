@@ -155,7 +155,7 @@ export function InvoiceChecker() {
       </div>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '12px 0 0' }}>
         Vlastní PDF vyplníš v{' '}
-        <Link href={mode === 'neplatce' ? '/generator?neplatce=1' : '/generator'} style={{ color: C.primary }}>
+        <Link href={mode === 'neplatce' ? '/faktura-online-zdarma?neplatce=1' : '/faktura-online-zdarma'} style={{ color: C.primary }}>
           {mode === 'neplatce' ? 'generátoru pro neplátce' : 'generátoru faktur'}
         </Link>
         . Formulář hlídá alespoň jméno dodavatele, odběratele a položku s cenou.

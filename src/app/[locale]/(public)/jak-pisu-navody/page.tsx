@@ -42,7 +42,7 @@ export default async function EditorialPage({ params: paramsPromise }: { params:
         <h2 style={h2}>Kdo texty píše</h2>
         <p style={p}>
           Na článcích je jako autor uveden provozovatel webu, {OPERATOR_NAME}. Podrobnější představení, praxi a fotografii doplníme,
-          až je autor potvrdí — v boxu pod článkem proto zatím zůstávají pole <strong>[jméno autora]</strong>, <strong>[krátké představení]</strong> a <strong>[fotka]</strong>.
+          až je autor potvrdí. Do té doby se pod článkem žádný rámeček o autorovi nezobrazuje.
           Víc o provozu je na stránce <Link href="/o-nas" style={a}>O nás</Link>.
         </p>
 

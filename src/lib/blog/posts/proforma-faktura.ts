@@ -64,7 +64,7 @@ export const proformaFaktura: Post = {
         { q: 'Jaký je rozdíl mezi proformou a zálohovou fakturou?', a: 'V Česku žádný, oba názvy se používají pro výzvu k zaplacení zálohy. V mezinárodním obchodě je proforma i předběžný doklad pro celníky, podle kterého se platit nemusí.' },
         { q: 'Musí se proforma faktura zaplatit?', a: 'Povinnost zaplatit plyne ze smlouvy nebo objednávky, ne ze samotné proformy. Proforma jen říká, kolik a kam poslat.' },
         { q: 'Účtuje se proforma faktura?', a: 'Sama o sobě ne. Do evidence se dostane až přijatá platba a konečná faktura. U plátce DPH i daňový doklad k přijaté platbě.' },
-        { q: 'Kde vystavím proformu zdarma?', a: 'V [generátoru zálohové faktury](/generator?typ=zalohova) bez registrace. Vyplníš údaje a stáhneš PDF s QR platbou.' },
+        { q: 'Kde vystavím proformu zdarma?', a: 'V [generátoru zálohové faktury](/faktura-online-zdarma?typ=zalohova) bez registrace. Vyplníš údaje a stáhneš PDF s QR platbou.' },
       ],
     },
     {

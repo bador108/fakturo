@@ -15,7 +15,7 @@ export const zalohovaFaktura: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Zálohová faktura je výzva k platbě předem, ne daňový doklad. Potřebuješ ji vystavit? Otevři [generátor zálohové faktury zdarma](/generator?typ=zalohova) nebo si stáhni [vzor v PDF](/blog/vzory/vzor-zalohova-faktura.pdf). Níže najdeš rozdíl mezi zálohou, dokladem k přijaté platbě a konečnou fakturou.',
+      text: 'Zálohová faktura je výzva k platbě předem, ne daňový doklad. Potřebuješ ji vystavit? Otevři [generátor zálohové faktury zdarma](/faktura-online-zdarma?typ=zalohova) nebo si stáhni [vzor v PDF](/blog/vzory/vzor-zalohova-faktura.pdf). Níže najdeš rozdíl mezi zálohou, dokladem k přijaté platbě a konečnou fakturou.',
     },
     { t: 'h2', text: 'Co je zálohová faktura' },
     {
@@ -42,7 +42,7 @@ export const zalohovaFaktura: Post = {
     },
     {
       t: 'p',
-      text: 'Zálohovou fakturu si můžeš vystavit hned a zdarma v [generátoru zálohové faktury](/generator?typ=zalohova), bez registrace.',
+      text: 'Zálohovou fakturu si můžeš vystavit hned a zdarma v [generátoru zálohové faktury](/faktura-online-zdarma?typ=zalohova), bez registrace.',
     },
     { t: 'h2', text: 'Zálohová faktura, proforma a daňový doklad k přijaté platbě' },
     {
@@ -97,7 +97,7 @@ export const zalohovaFaktura: Post = {
         { q: 'Musí být na zálohové faktuře DPH?', a: 'Zálohová faktura je výzva k platbě, nikoli daňový doklad. Při přijetí zálohy plátce posoudí vznik povinnosti přiznat daň podle § 20a zákona o DPH. Záleží mimo jiné na dostatečné určitosti budoucího plnění.' },
         { q: 'Musí neplátce vystavit doklad k přijaté záloze?', a: 'Daňový doklad k přijaté platbě podle zákona o DPH běžný tuzemský neplátce nevystavuje. Přijatou zálohu ale musí zachytit ve své evidenci. Povinnost potvrdit přijetí platby nebo vystavit jiný doklad záleží na situaci a smlouvě.' },
         { q: 'Jak se záloha odečte na konečné faktuře?', a: 'Na konečnou fakturu napíšeš celou cenu a pod ni zaplacenou zálohu se záporným znaménkem. K úhradě pak zůstane jen rozdíl.' },
-        { q: 'Kde vystavím zálohovou fakturu online zdarma?', a: 'V [generátoru faktur](/generator?typ=zalohova), kde zvolíš typ dokladu Zálohová faktura a stáhneš PDF bez registrace.' },
+        { q: 'Kde vystavím zálohovou fakturu online zdarma?', a: 'V [generátoru faktur](/faktura-online-zdarma?typ=zalohova), kde zvolíš typ dokladu Zálohová faktura a stáhneš PDF bez registrace.' },
       ],
     },
     {

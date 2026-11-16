@@ -80,7 +80,7 @@ export const fakturaExcelWord: Post = {
     { t: 'h2', text: 'Excel nebo faktura online' },
     {
       t: 'p',
-      text: 'Šablona stačí na pár faktur ročně. Jakmile fakturuješ pravidelně, vyplatí se online nástroj. Údaje o firmě doplní podle IČO, čísla přidělí sám, přidá na fakturu QR platbu a hlídá, kdo zaplatil. Jednorázovou fakturu vystavíš v [generátoru faktur](/generator) zdarma a bez registrace.',
+      text: 'Šablona stačí na pár faktur ročně. Jakmile fakturuješ pravidelně, vyplatí se online nástroj. Údaje o firmě doplní podle IČO, čísla přidělí sám, přidá na fakturu QR platbu a hlídá, kdo zaplatil. Jednorázovou fakturu vystavíš v [generátoru faktur](/faktura-online-zdarma) zdarma a bez registrace.',
     },
     {
       t: 'faq',
@@ -88,7 +88,7 @@ export const fakturaExcelWord: Post = {
         { q: 'Kde stáhnu šablonu faktury v Excelu zdarma?', a: 'Nahoře v tomto článku, pro plátce i neplátce DPH. Excelová šablona sama sečte položky a spočítá DPH.' },
         { q: 'Funguje šablona v Google Tabulkách nebo LibreOffice?', a: 'Ano. Šablona používá jen běžné vzorce, které Google Tabulky i LibreOffice umí.' },
         { q: 'Můžu fakturu poslat jako soubor Word nebo Excel?', a: 'Můžeš, ale lepší je PDF. Nedá se omylem upravit a otevře se na každém zařízení.' },
-        { q: 'Jde do faktury v Excelu přidat QR platbu?', a: 'Jednoduše ne. Fakturu s QR platbou vytvoříš v [generátoru faktur](/generator), kde se QR kód doplní sám podle čísla účtu, částky a variabilního symbolu.' },
+        { q: 'Jde do faktury v Excelu přidat QR platbu?', a: 'Jednoduše ne. Fakturu s QR platbou vytvoříš v [generátoru faktur](/faktura-online-zdarma), kde se QR kód doplní sám podle čísla účtu, částky a variabilního symbolu.' },
         { q: 'Je faktura z Wordu nebo Excelu platná?', a: 'Ano, pokud obsahuje všechny povinné údaje. Na nástroji, ve kterém fakturu vytvoříš, nezáleží.' },
       ],
     },

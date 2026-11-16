@@ -76,7 +76,7 @@ export const fakturaBezDph: Post = {
     {
       t: 'tip',
       title: 'Faktura bez DPH ve Fakturu',
-      text: 'U faktury přepneš, jestli jsi plátce DPH, nebo zaškrtneš přenesenou daňovou povinnost. Správný text se na faktuře objeví sám. Jednorázovou fakturu bez DPH vystavíš i v [generátoru pro neplátce](/generator?neplatce=1).',
+      text: 'U faktury přepneš, jestli jsi plátce DPH, nebo zaškrtneš přenesenou daňovou povinnost. Správný text se na faktuře objeví sám. Jednorázovou fakturu bez DPH vystavíš i v [generátoru pro neplátce](/faktura-online-zdarma?neplatce=1).',
     },
   ],
 }

@@ -128,7 +128,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
-              href="/generator"
+              href="/faktura-online-zdarma"
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.primary, color: C.bg, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
             >
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
             </Link>
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '18px 0 0' }}>
-            Více o možnostech: <Link href="/faktura-online-zdarma" style={{ color: C.primary }}>faktura online zdarma</Link>, <Link href="/vystavit-fakturu-online" style={{ color: C.primary }}>jak vystavit fakturu online</Link> a <Link href="/faktury-online" style={{ color: C.primary }}>faktury online</Link>.
+            Více o možnostech: <Link href="/faktura-online-zdarma" style={{ color: C.primary }}>faktura online zdarma</Link>, <Link href="/blog/jak-vystavit-fakturu" style={{ color: C.primary }}>jak vystavit fakturu online</Link> a <Link href="/" style={{ color: C.primary }}>faktury online</Link>.
           </p>
         </div>
       </section>

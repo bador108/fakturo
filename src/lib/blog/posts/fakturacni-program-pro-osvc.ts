@@ -34,7 +34,7 @@ export const fakturacniProgram: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Fakturu jde vystavit i ve [Wordu nebo Excelu](/blog/faktura-excel-word), ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program hlídá čísla faktur, DPH, splatnost i platby. Níže je srovnání osmi českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026 a checklist, podle čeho vybírat.',
+      text: 'Fakturu jde vystavit i ve [Wordu nebo Excelu](/blog/vzor-faktury), ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program hlídá čísla faktur, DPH, splatnost i platby. Níže je srovnání osmi českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026 a checklist, podle čeho vybírat.',
     },
     {
       t: 'p',
@@ -230,7 +230,7 @@ export const fakturacniProgram: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Existuje fakturační program zdarma?', a: 'Ano. Většina online nástrojů v tabulce má trvalý bezplatný tarif s omezením, typicky na pět kontaktů. Ve Fakturu je ve verzi zdarma neomezeně faktur pro až 5 klientů. Jednorázovou fakturu vystavíš i v [generátoru faktur](/generator) bez registrace. U některých služeb je vedle toho časově omezená zkouška vyššího tarifu.' },
+        { q: 'Existuje fakturační program zdarma?', a: 'Ano. Většina online nástrojů v tabulce má trvalý bezplatný tarif s omezením, typicky na pět kontaktů. Ve Fakturu je ve verzi zdarma neomezeně faktur pro až 5 klientů. Jednorázovou fakturu vystavíš i v [generátoru faktur](/faktura-online-zdarma) bez registrace. U některých služeb je vedle toho časově omezená zkouška vyššího tarifu.' },
         { q: 'Potřebuje OSVČ fakturační program?', a: 'Povinné to není, fakturu můžeš vystavit i ve Wordu nebo podle [vzoru](/blog/vzor-faktury). Program ale ohlídá povinné údaje, čísla, DPH a platby a ušetří čas.' },
         { q: 'Je online fakturace bezpečná?', a: 'Záleží na poskytovateli. Hledej šifrovaný přenos, oddělená data uživatelů, servery v EU nebo zemi s odpovídající ochranou a možnost kdykoli data exportovat.' },
         { q: 'Můžu přejít z jiného fakturačního programu?', a: 'Většinou ano. Do Fakturo převedeš faktury a klienty z Fakturoidu, iDokladu nebo Money S3 přes ISDOC nebo CSV, případně ti je převedeme zdarma. U ostatních služeb ověř import v jejich nápovědě.' },

@@ -51,7 +51,7 @@ export const novinkyLogoStartVies: Post = {
     },
     {
       t: 'p',
-      text: 'Jednorázovou fakturu bez účtu pořád vystavíš v [generátoru faktur](/generator). Účet s logem od Startu založíš [zdarma](/sign-up) a tarif zvolíš v [ceníku](/cenik).',
+      text: 'Jednorázovou fakturu bez účtu pořád vystavíš v [generátoru faktur](/faktura-online-zdarma). Účet s logem od Startu založíš [zdarma](/sign-up) a tarif zvolíš v [ceníku](/cenik).',
     },
     {
       t: 'faq',

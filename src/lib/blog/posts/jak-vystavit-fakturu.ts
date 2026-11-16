@@ -16,7 +16,7 @@ export const jakVystavitFakturu: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/vystavit-fakturu-online). Jednorázové PDF bez registrace je na stránce [faktura online zdarma](/faktura-online-zdarma); uložené doklady a úhrady najdeš v přehledu [faktur online](/faktury-online).',
+      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/blog/jak-vystavit-fakturu). Jednorázové PDF bez registrace je na stránce [faktura online zdarma](/faktura-online-zdarma); uložené doklady a úhrady najdeš v přehledu [faktur online](/).',
     },
     { t: 'h2', text: 'Co potřebuješ než začneš' },
     {
@@ -32,7 +32,7 @@ export const jakVystavitFakturu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři [generátor faktur](/generator), nebo si stáhni [vzor faktury](/blog/vzor-faktury) v PDF, [Wordu nebo Excelu](/blog/faktura-excel-word).',
+        'Otevři [generátor faktur](/faktura-online-zdarma), nebo si stáhni [vzor faktury](/blog/vzor-faktury) v PDF, [Wordu nebo Excelu](/blog/vzor-faktury).',
         'Vyplň své údaje: jméno, adresu a IČO. Plátce DPH doplní DIČ.',
         'Zadej IČO odběratele a klikni na vyhledání v ARES. Načtený název a adresu zkontroluj.',
         'Dej faktuře číslo z vlastní číselné řady a vyplň datum vystavení a splatnosti.',
@@ -48,7 +48,7 @@ export const jakVystavitFakturu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři [generátor faktur](/generator?neplatce=1) v režimu neplátce, nebo v účtu novou fakturu.',
+        'Otevři [generátor faktur](/faktura-online-zdarma?neplatce=1) v režimu neplátce, nebo v účtu novou fakturu.',
         'Vyplň dodavatele. Údaje firmy můžeš doplnit z ARESu podle IČO a potom je zkontrolovat.',
         'Stejně doplň odběratele a tři položky s cenami výše.',
         'Zkontroluj číslo 20260043, splatnost za 14 dní a variabilní symbol 20260043.',
@@ -57,7 +57,7 @@ export const jakVystavitFakturu: Post = {
     },
     {
       t: 'figure',
-      src: '/blog/ui/generator-formular.png',
+      src: '/blog/ui/faktura-online-zdarma-formular.png',
       width: 2880,
       height: 1800,
       alt: 'Ukázka veřejného generátoru faktur ve Fakturu s vyplněnými smyšlenými údaji dodavatele Jany Novákové a tlačítkem Stáhnout PDF',
@@ -116,7 +116,7 @@ export const jakVystavitFakturu: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Kolik stojí vystavit fakturu?', a: 'Nic. V [generátoru faktur](/generator) vystavíš fakturu zdarma a bez registrace.' },
+        { q: 'Kolik stojí vystavit fakturu?', a: 'Nic. V [generátoru faktur](/faktura-online-zdarma) vystavíš fakturu zdarma a bez registrace.' },
         { q: 'Musí být faktura podepsaná?', a: 'Zákon o DPH podpis na daňovém dokladu nevyžaduje a razítko obecně povinné není. Účetní doklad může vyžadovat podpisový záznam podle § 11 zákona o účetnictví, který nemusí být vytištěný na zákaznickém PDF.' },
         { q: 'Můžu fakturu vystavit v eurech?', a: 'Ano. Plátce DPH ale musí uvést DPH i v korunách, přepočtenou kurzem ČNB. Fakturo to na faktuře doplní samo. Víc v článku [faktura v eurech](/blog/faktura-v-eurech).' },
         { q: 'Co když na faktuře udělám chybu?', a: 'Záleží na chybě a stavu dokladu. Koncept opravíš před vystavením. U vystaveného dokladu zachovej dohledatelnost změn; ne každá oprava vyžaduje dobropis. Změnu ceny, plnění nebo DPH posuď podle konkrétní situace, viz [opravný daňový doklad](/blog/opravny-danovy-doklad-dobropis).' },

@@ -23,7 +23,7 @@ const C = {
 
 const NAV_LINKS = [
   { id: 'funkce', href: '/funkce', label: 'features' },
-  { id: 'generator', href: '/generator', label: 'generator' },
+  { id: 'generator', href: '/faktura-online-zdarma', label: 'generator' },
   { id: 'templates', href: '/blog/vzor-faktury', label: 'templates', csOnly: true },
   { id: 'guides', href: '/blog', label: 'guides', csOnly: true },
   { id: 'srovnani', href: '/#srovnani', label: 'compare', hideOnCompact: true },

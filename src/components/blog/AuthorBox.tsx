@@ -10,9 +10,32 @@ const C = {
   soft: '#fafafa',
 }
 
-// Text a fotku doplní majitel. Nevyplňujeme praxi, tituly ani jméno navíc oproti
-// už zveřejněnému provozovateli. Placeholdery zůstanou vidět, dokud je nenahradí.
-export function AuthorBox() {
+export type AuthorProfile = {
+  name: string
+  bio: string
+  photoSrc: string
+}
+
+// Vyplní majitel. Prázdné hodnoty znamenají, že se rámeček na webu vůbec nezobrazí.
+export const AUTHOR_PROFILE: AuthorProfile = {
+  name: '',
+  bio: '',
+  photoSrc: '',
+}
+
+const PLACEHOLDER = /^\[[^\]]+\]$/
+
+function filled(value: string): boolean {
+  const text = value.trim()
+  return Boolean(text) && !PLACEHOLDER.test(text)
+}
+
+export function isAuthorPublished(profile: AuthorProfile = AUTHOR_PROFILE): boolean {
+  return filled(profile.name) && filled(profile.bio) && filled(profile.photoSrc)
+}
+
+export function AuthorBox({ profile = AUTHOR_PROFILE }: { profile?: AuthorProfile }) {
+  if (!isAuthorPublished(profile)) return null
   return (
     <aside
       aria-label="O autorovi"
@@ -28,41 +51,30 @@ export function AuthorBox() {
         alignItems: 'start',
       }}
     >
-      <div
-        aria-label="[fotka]"
-        style={{
-          width: 88,
-          height: 88,
-          borderRadius: 12,
-          background: '#fff',
-          border: `1px dashed ${C.border}`,
-          color: C.muted,
-          fontSize: 12,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          padding: 8,
-        }}
-      >
-        [fotka]
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={profile.photoSrc}
+        alt=""
+        width={88}
+        height={88}
+        style={{ width: 88, height: 88, borderRadius: 12, objectFit: 'cover', background: '#fff' }}
+      />
       <div>
         <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 0.4, textTransform: 'uppercase', color: C.muted, marginBottom: 4 }}>
           Autor
         </div>
         <div style={{ fontSize: 18, fontWeight: 600, color: C.fg, marginBottom: 6 }}>
-          [jméno autora]
+          {profile.name}
         </div>
         <p style={{ fontSize: 15, lineHeight: 1.6, color: C.fg2, margin: '0 0 10px' }}>
-          [krátké představení]
+          {profile.bio}
         </p>
         <p style={{ fontSize: 13, lineHeight: 1.55, color: C.muted, margin: 0 }}>
-          Na webu je jako autor zatím uveden{' '}
+          Provozovatel webu je{' '}
           <Link href="/o-nas" rel="author" style={{ color: C.primary }}>
             {OPERATOR_NAME}
           </Link>
-          . Jméno, fotku a představení sem doplníme, až je majitel potvrdí. Jak články vznikají, je na stránce{' '}
+          . Jak články vznikají, je na stránce{' '}
           <Link href="/jak-pisu-navody" style={{ color: C.primary }}>
             Jak píšeme návody
           </Link>

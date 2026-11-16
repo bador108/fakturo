@@ -69,27 +69,6 @@ function Content() {
             {t('textB')}
           </p>
         </div>
-        {locale === 'cs' && (
-          <div style={{ marginTop: 48, padding: 28, borderRadius: 16, border: `1px solid ${C.border}`, background: C.bgSoft, maxWidth: 720 }}>
-            <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>Provozovatel</div>
-            <div style={{ display: 'grid', gridTemplateColumns: '96px 1fr', gap: 20, alignItems: 'start' }}>
-              <div
-                aria-label="[fotka]"
-                style={{ width: 96, height: 96, borderRadius: 12, background: '#fff', border: `1px dashed ${C.border}`, color: C.muted, fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 8 }}
-              >
-                [fotka]
-              </div>
-              <div style={{ fontSize: 16, lineHeight: 1.65, color: C.fg2 }}>
-                <p style={{ margin: '0 0 12px' }}>
-                  Údaje, které už na webu jsou: provozovatel Jiří Zahrádka, IČO 29695759, Česká republika, kontakt na stránce <Link href="/kontakt" style={{ color: C.primary }}>Kontakt</Link> a na support@fakturo.online. Oficiální profil, který je uvedený u organizace, je <a href="https://www.tiktok.com/@fakturo.online" style={{ color: C.primary }}>TikTok @fakturo.online</a>.
-                </p>
-                <p style={{ margin: '0 0 8px' }}><strong>Sídlo:</strong> [sídlo]</p>
-                <p style={{ margin: '0 0 8px' }}><strong>Příběh vzniku:</strong> [příběh vzniku]</p>
-                <p style={{ margin: 0 }}><strong>Další profily:</strong> [odkaz na LinkedIn]</p>
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* Principles */}

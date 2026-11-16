@@ -56,7 +56,7 @@ test('What is Fakturo has a useful localized answer even without AI, quota or da
     const result = await answerAssistant(input(questions[index], locale), { ...deps, config: nvidia(noCall) })
     assert.equal(result.source, 'knowledge')
     assert(result.answer.includes('Fakturo') && result.answer.length > 150)
-    assert(result.actions.some(a => a.url.endsWith('/generator')))
+    assert(result.actions.some(a => a.url.endsWith('/faktura-online-zdarma')))
     assert(result.actions.some(a => a.url.endsWith('/funkce')))
     assert(!result.answer.includes(assistantCopy(locale).unavailable))
   }
@@ -91,7 +91,7 @@ test('Every locale gets the correct invoice instructions, pricing and three usef
     const copy=assistantCopy(locale)
     const guide=await answerAssistant(input(copy.question,locale),deps)
     assert(guide.answer.includes('1.')&&guide.answer.includes('2.')&&guide.answer.includes('3.'))
-    assert(guide.actions.some(a=>a.url.endsWith('/generator')))
+    assert(guide.actions.some(a=>a.url.endsWith('/faktura-online-zdarma')))
     assert(guide.actions.some(a=>a.url.endsWith('/sign-up')))
     const pricing=await answerAssistant(input(copy.pricingQuestion,locale),deps)
     assert(pricing.answer.includes('99')&&pricing.answer.includes('249'))

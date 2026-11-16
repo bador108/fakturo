@@ -66,8 +66,8 @@ export function GeneratorGuideEn() {
             Want clients and invoices saved? <Link className={a} href="/en/sign-up">Create a free account</Link> and move a draft from the generator after you review it.
           </p>
           <p className={`${p} pt-2`}>
-            Prefer a walkthrough first? Read <Link className={a} href="/en/vystavit-fakturu-online">how to create an invoice online</Link>
-            {' '}or explore <Link className={a} href="/en/faktury-online">online invoicing with payment tracking</Link>.
+            Prefer a walkthrough first? Read <Link className={a} href="/blog/jak-vystavit-fakturu">how to create an invoice online</Link>
+            {' '}or explore <Link className={a} href="/en">online invoicing with payment tracking</Link>.
           </p>
         </div>
       </div>

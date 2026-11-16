@@ -7,7 +7,7 @@ import fs from 'node:fs'
 const tokens = fs.readFileSync('src/lib/design/tokens.ts', 'utf8')
 const css = fs.readFileSync('src/app/globals.css', 'utf8')
 const tailwind = fs.readFileSync('tailwind.config.ts', 'utf8')
-const generator = fs.readFileSync('src/app/[locale]/generator/page.tsx', 'utf8')
+const generator = fs.readFileSync('src/components/generator/InvoiceGenerator.tsx', 'utf8')
 const pricing = fs.readFileSync('src/components/PricingSection.tsx', 'utf8')
 const home = fs.readFileSync('src/app/[locale]/page.tsx', 'utf8')
 const kebab = k => k.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()

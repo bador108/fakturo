@@ -254,25 +254,25 @@ test('Failed account-country save leaves cookie and navigation unchanged', async
 test('Explicit Czech language is not redirected to the business country default', () => {
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const localize = handler('src/middleware.ts', 'localize', {
-    ...countries, localeOf, isUnknownBlogPost: () => false, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
+    ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
     NextResponse: { redirect: url => ({ redirected: url.pathname }) },
     intl: () => ({ localized: true, cookies: { set: () => {} } }),
     preserveEncodedClientPath: () => {},
   })
   const values = { fakturo_country: 'US', fakturo_locale: 'cs' }
-  const nextUrl = new URL('https://fakturo.test/generator')
+  const nextUrl = new URL('https://fakturo.test/faktura-online-zdarma')
   nextUrl.clone = () => new URL(nextUrl)
   const request = { nextUrl, cookies: { get: key => ({ value: values[key] }) }, headers: { get: () => null } }
   assert.equal(localize(request).localized, true)
   delete values.fakturo_locale
-  assert.equal(localize(request).redirected, '/en/generator')
+  assert.equal(localize(request).redirected, '/en/faktura-online-zdarma')
 })
 
 test('Client names containing percent survive the installed locale middleware without a second decode', () => {
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const preserveEncodedClientPath = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
   const intl = createIntlMiddleware({ locales: countries.LOCALES, defaultLocale: 'cs', localePrefix: 'as-needed', localeDetection: false, localeCookie: false, alternateLinks: false })
-  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
+  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
   for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', '100% ? # & + partner']) {
     const segment = encodeURIComponent(name)
     for (const prefix of ['', '/en', '/de', '/cs']) {
@@ -362,13 +362,13 @@ test('Consent waits for country selection even when navigating from an open mark
   }
   visit('/')
   assert.equal(open, true)
-  visit('/generator')
+  visit('/faktura-online-zdarma')
   assert.equal(open, false)
   country = 'CZ'
-  visit('/generator')
+  visit('/faktura-online-zdarma')
   assert.equal(open, true)
   consent = 'denied'
-  visit('/generator')
+  visit('/faktura-online-zdarma')
   assert.equal(open, false)
   visit('/cenik')
   assert.equal(open, false)
@@ -380,8 +380,8 @@ test('Consent waits for country selection even when navigating from an open mark
 test('The root country chooser stays off saved-account and shared-document routes', () => {
   const skip = handler('src/components/i18n/CountryChooser.tsx', 'skipCountryChooser')
   for (const path of ['/dashboard', '/settings', '/invoices/new', '/clients/any', '/checkout', '/desktop/connect', '/f/token', '/ucetni/token']) assert.equal(skip(path), true, path)
-  for (const path of ['/', '/sign-in', '/sign-up', '/cenik', '/kontakt', '/blog/jak-vystavit-fakturu', '/generator/unknown']) assert.equal(skip(path), true, path)
-  assert.equal(skip('/generator'), false)
+  for (const path of ['/', '/sign-in', '/sign-up', '/cenik', '/kontakt', '/blog/jak-vystavit-fakturu', '/faktura-online-zdarma/unknown', '/generator']) assert.equal(skip(path), true, path)
+  assert.equal(skip('/faktura-online-zdarma'), false)
 })
 
 test('Checkout intent survives custom authentication through a narrow normalized return allowlist', () => {
