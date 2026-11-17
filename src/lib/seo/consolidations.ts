@@ -66,14 +66,21 @@ export function consolidationDestination(
   return dest === current ? null : dest
 }
 
+type ConfigRedirect = { source: string; destination: string; statusCode: 301; missing?: { type: 'cookie'; key: string }[] }
+
+// Návštěvník s uloženým jazykem (cookie fakturo_locale) vynechá statické pravidlo bez prefixu a vyřídí ho middleware,
+// který zná jeho jazyk. Jinak by šel 301 na českou adresu a pak ještě 307 na jazykovou verzi.
+const SAVED_LOCALE_COOKIE = 'fakturo_locale'
+const NO_SAVED_LOCALE: ConfigRedirect['missing'] = [{ type: 'cookie', key: SAVED_LOCALE_COOKIE }]
+
 /** Pravidla pro next.config redirects(): každý zdroj jde jedním skokem na konečnou URL. */
-export function configRedirects(): { source: string; destination: string; statusCode: 301 }[] {
+export function configRedirects(): ConfigRedirect[] {
   const other = OTHER_LOCALES.join('|')
-  const rules: { source: string; destination: string; statusCode: 301 }[] = []
+  const rules: ConfigRedirect[] = []
   for (const [bare, rule] of Object.entries(PATH_CONSOLIDATIONS)) {
     const source = bare === '/' ? '/' : bare
     const destCs = destinationFor(rule, null)
-    rules.push({ source, destination: destCs, statusCode: 301 })
+    rules.push({ source, destination: destCs, statusCode: 301, missing: NO_SAVED_LOCALE })
     rules.push({ source: `/cs${source}`, destination: destCs, statusCode: 301 })
     if (rule.kind === 'czech') {
       rules.push({ source: `/:locale(${other})${source}`, destination: destCs, statusCode: 301 })
