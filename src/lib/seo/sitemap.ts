@@ -14,14 +14,17 @@ type Route = { path: string; locales: readonly Locale[]; lastModified?: Partial<
 // Data posledních obsahových změn podle git historie, nezávisle na datu buildu.
 const LEGAL_MODIFIED = { cs: '2026-10-21', en: '2026-10-21' } as const
 const PRODUCT_SCHEMA_MODIFIED = { cs: '2026-11-05', en: '2026-11-05' } as const
-const PRICING_CONTENT_MODIFIED = { cs: '2026-11-06', en: '2026-11-06' } as const
+// 2026-11-17: nové texty o párování plateb, roční ceny ve statickém HTML ceníku (cs/en), úprava úvodu.
+const HOME_PRICING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
+// 2026-11-17: jediný blok častých otázek a jediný H1 na stránce s generátorem.
+const LANDING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
-  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED })),
-  { path: '/', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
+  ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: LANDING_MODIFIED })),
+  { path: '/', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED },
   { path: '/funkce', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
-  { path: '/cenik', locales: LOCALES, lastModified: PRICING_CONTENT_MODIFIED },
+  { path: '/cenik', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED },
   { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/o-nas', locales: LOCALES, lastModified: { cs: '2026-11-16', en: '2026-11-05' } },
   { path: '/kontakt', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },

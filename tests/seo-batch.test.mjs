@@ -200,3 +200,29 @@ test('Legal pages point hreflang x-default at the Czech version like the rest of
     assert.doesNotMatch(source, /'x-default': '\/en\//)
   }
 })
+
+test('Language switcher does not offer landing pages in languages that have none', async () => {
+  const source = ts.transpileModule(fs.readFileSync('src/lib/seo/landing-routes.ts', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const mod = { exports: {} }
+  new Function('module', 'exports', source)(mod, mod.exports)
+  const { languageSwitchHref } = mod.exports
+  assert.equal(languageSwitchHref('de', '/faktura-online-zdarma', '?x=1#a'), '/')
+  assert.equal(languageSwitchHref('sk', '/faktura-online-zdarma/'), '/')
+  assert.equal(languageSwitchHref('en', '/faktura-online-zdarma', '?x=1'), '/faktura-online-zdarma?x=1')
+  assert.equal(languageSwitchHref('cs', '/faktura-online-zdarma'), '/faktura-online-zdarma')
+  assert.equal(languageSwitchHref('de', '/cenik', '#a'), '/cenik#a')
+  assert.match(fs.readFileSync('src/components/i18n/useCountry.ts', 'utf8'), /languageSwitchHref\(target, pathname/)
+})
+
+test('llms.txt skips noindex articles and /cenik prints the annual prices in static HTML', () => {
+  const llms = fs.readFileSync('src/lib/seo/llms.ts', 'utf8')
+  assert.match(llms, /posts\.filter\(p => !p\.noindex\)/)
+  assert.doesNotMatch(llms, /[^e]posts\.map\(/)
+  const cenik = fs.readFileSync('src/app/[locale]/(public)/cenik/page.tsx', 'utf8')
+  assert.match(cenik, /PRICES\.start\.annual/)
+  assert.match(cenik, /PRICES\.pro\.annual/)
+  const sitemap = fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8')
+  assert.match(sitemap, /\/cenik', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED/)
+})

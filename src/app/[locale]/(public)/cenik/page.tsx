@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
+import { PRICES } from '@/lib/pricing'
 import { softwareApplicationJsonLd } from '@/lib/seo/product'
 import { PricingSection } from '@/components/PricingSection'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
@@ -66,6 +67,15 @@ function CenikContent({ locale }: { locale: Locale }) {
       </section>
 
       <PricingSection />
+
+      {/* Přepínač Měsíčně/Ročně je klientský, roční ceny proto uvádíme i ve statickém HTML. Čísla jsou z pricing.ts. */}
+      <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
+        <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+          {locale === 'cs'
+            ? `Při roční platbě stojí Start ${PRICES.start.annual} Kč měsíčně (měsíčně ${PRICES.start.monthly} Kč) a Pro ${PRICES.pro.annual} Kč měsíčně (měsíčně ${PRICES.pro.monthly} Kč). Plán Zdarma je za 0 Kč.`
+            : `With annual billing Start costs ${PRICES.start.annual} CZK per month (${PRICES.start.monthly} CZK monthly) and Pro costs ${PRICES.pro.annual} CZK per month (${PRICES.pro.monthly} CZK monthly). The Free plan is 0 CZK.`}
+        </p>
+      </div>
 
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
