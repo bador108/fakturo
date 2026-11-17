@@ -199,6 +199,9 @@ function countryHook({ chosen = 'CZ', locale = 'en', account = null, fetch = asy
     useState: () => [index++ === 0 ? chosen : true, () => {}], useEffect: () => {}, useCallback: callback => callback,
     useAccountCountry: () => account, document, window: { location: { search, hash, replace: href => { replaced = href } }, dispatchEvent: () => { events++ } },
     fetch, COUNTRY_CHOSEN_EVENT: 'country-chosen',
+    languageSwitchHref: handler('src/lib/seo/landing-routes.ts', 'languageSwitchHref', {
+      LANDING_SLUGS: ['faktura-online-zdarma'], LANDING_LOCALES: ['cs', 'en'],
+    }),
   })
   return { hook: run(), replaced: () => replaced, pathnameRequest: () => pathnameRequest, refreshes: () => refreshes, cookie: () => document.cookie, events: () => events }
 }
