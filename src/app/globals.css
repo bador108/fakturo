@@ -373,3 +373,19 @@
     border-color: rgb(var(--fk-line-strong));
   }
 }
+
+/* Rozbalovací menu v horní liště: krátký vjezd, bez pohybu při omezených animacích. */
+.fk-nav-panel { animation: fk-nav-in 0.16s ease-out; }
+.fk-nav-section { animation: fk-nav-in 0.18s ease-out; }
+@keyframes fk-nav-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.fk-nav-panel.absolute { animation-name: fk-nav-in-centered; }
+@keyframes fk-nav-in-centered {
+  from { opacity: 0; transform: translate(-50%, -4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fk-nav-panel, .fk-nav-section { animation: none; }
+}

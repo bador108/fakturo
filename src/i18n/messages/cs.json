@@ -67,7 +67,87 @@
     "signUp": "Začít zdarma",
     "generator": "Generátor faktur",
     "templates": "Vzory faktur",
-    "guides": "Návody"
+    "guides": "Návody",
+    "menuFeatures": "Funkce",
+    "menuAudience": "Pro koho",
+    "menuResources": "Zdroje a blog",
+    "openMenu": "Otevřít menu",
+    "closeMenu": "Zavřít menu",
+    "mainLabel": "Hlavní navigace",
+    "items": {
+      "generator": {
+        "title": "Generátor faktur",
+        "desc": "Faktura s QR platbou bez registrace"
+      },
+      "overview": {
+        "title": "Přehled funkcí",
+        "desc": "Co všechno účet umí"
+      },
+      "recurring": {
+        "title": "Pravidelná fakturace",
+        "desc": "Opakované faktury podle plánu"
+      },
+      "matching": {
+        "title": "Párování plateb",
+        "desc": "Nahraj výpis a potvrď shody"
+      },
+      "accountant": {
+        "title": "Spolupráce s účetní",
+        "desc": "Podklady pro Pohodu, ISDOC a UBL"
+      },
+      "pricing": {
+        "title": "Ceník",
+        "desc": "Zdarma, Start a Pro"
+      },
+      "freelancers": {
+        "title": "OSVČ a freelanceři",
+        "desc": "Jak vybrat fakturační program"
+      },
+      "nonVat": {
+        "title": "Neplátci DPH",
+        "desc": "Vzor a vystavení faktury"
+      },
+      "abroad": {
+        "title": "Faktury do zahraničí",
+        "desc": "V EU i mimo EU"
+      },
+      "individuals": {
+        "title": "Fyzické osoby bez IČO",
+        "desc": "Faktura pro soukromého zákazníka"
+      },
+      "blog": {
+        "title": "Blog a návody",
+        "desc": "Průvodci fakturací pro OSVČ"
+      },
+      "template": {
+        "title": "Vzor faktury",
+        "desc": "PDF, Word a Excel ke stažení"
+      },
+      "requirements": {
+        "title": "Náležitosti faktury",
+        "desc": "Co musí faktura obsahovat"
+      },
+      "howTo": {
+        "title": "Jak vystavit fakturu",
+        "desc": "Krok za krokem pro OSVČ"
+      },
+      "vatCalc": {
+        "title": "Kalkulačka DPH",
+        "desc": "Cena s DPH i bez"
+      },
+      "editorial": {
+        "title": "Jak píšeme návody",
+        "desc": "Zdroje a ověřování"
+      },
+      "about": {
+        "title": "O nás",
+        "desc": "Kdo Fakturo provozuje"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "desc": "Podpora a dotazy"
+      }
+    }
   },
   "footer": {
     "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -95,7 +175,15 @@
     "onlineInvoices": "Faktury online",
     "createInvoice": "Vystavit fakturu online",
     "guideNoVat": "Faktura bez DPH",
-    "editorial": "Jak píšeme návody"
+    "editorial": "Jak píšeme návody",
+    "colFeatures": "Funkce",
+    "colAudience": "Pro koho",
+    "colResources": "Zdroje",
+    "colCompany": "Fakturo",
+    "ctaTitle": "Vystav první fakturu zdarma",
+    "ctaText": "Generátor funguje bez registrace. Účet je zdarma až pro 5 klientů.",
+    "ctaGenerator": "Otevřít generátor",
+    "ctaSignUp": "Vytvořit účet zdarma"
   },
   "sidebar": {
     "groupMain": "Hlavní",
