@@ -315,7 +315,8 @@ export default function GeneratorPage() {
   return (
     <div className="min-h-screen bg-fk-canvas text-fk-ink">
       <header className="bg-fk-canvas/90 backdrop-blur border-b border-fk-line sticky top-0 z-10">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        {/* Vpravo na mobilu zůstává místo pro Faktíka přichyceného k okraji, ať nepřekryje tlačítko. */}
+        <div className="max-w-5xl mx-auto py-3 pl-4 pr-12 sm:px-4 flex items-center justify-between">
           <Link href="/" className="text-lg font-bold text-fk-ink tracking-tight">Fakturo</Link>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline text-sm text-fk-muted">{t('badge')}</span>

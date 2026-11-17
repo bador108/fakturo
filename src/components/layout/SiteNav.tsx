@@ -1,19 +1,20 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Image from 'next/image'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useSignedIn } from '@/lib/useSignedIn'
 import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
+import { NAV_ITEMS, resolveNav, type NavItemId } from '@/lib/site-nav'
 import { cn } from '@/lib/utils'
 
 // Stejné tokeny jako zbytek marketingu (viz page.tsx / PublicFooter) — appka
 // vlastní bg-brand/ink/paper v tailwind.config je pro dashboard (skoro černá),
 // sem nepatří.
 const C = {
-  surface: 'rgba(255,252,246,0.82)',
-  pill: 'rgba(242,242,239,0.75)',
+  surface: 'rgba(255,252,246,0.86)',
   chip: '#fffcf6',
   ink: '#0c0c0e',
   muted: '#6b7280',
@@ -21,30 +22,119 @@ const C = {
   border: 'rgba(220,215,200,0.7)',
 }
 
-const NAV_LINKS = [
-  { id: 'funkce', href: '/funkce', label: 'features' },
-  { id: 'generator', href: '/faktura-online-zdarma', label: 'generator' },
-  { id: 'templates', href: '/blog/vzor-faktury', label: 'templates', csOnly: true },
-  { id: 'guides', href: '/blog', label: 'guides', csOnly: true },
-  { id: 'srovnani', href: '/#srovnani', label: 'compare', hideOnCompact: true },
-  { id: 'cenik', href: '/cenik', label: 'pricing' },
-  { id: 'faq', href: '/#faq', label: 'faq', hideOnCompact: true },
-] as const
+type MenuId = 'features' | 'audience' | 'resources'
+// Název menu Funkce je už přeložený do všech jazyků (nav.features), ostatní spadnou na angličtinu.
+const MENU_LABEL: Record<MenuId, 'features' | 'menuAudience' | 'menuResources'> = {
+  features: 'features', audience: 'menuAudience', resources: 'menuResources',
+}
 
-const MD_LABEL_CHARS = 46
+// Rozbalovací menu na počítači: otevře se najetím i kliknutím, ovládá se šipkami, Esc ho zavře
+// a vrátí fokus na tlačítko. Odkazy uvnitř jsou obyčejné <a>, takže fungují i bez JavaScriptu v indexu.
+function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent }: {
+  id: MenuId
+  items: NavItemId[]
+  open: boolean
+  onOpen: () => void
+  onClose: () => void
+  isCurrent: (href: string) => boolean
+}) {
+  const t = useTranslations('nav')
+  const panelId = useId()
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const hasCurrent = items.some(i => isCurrent(NAV_ITEMS[i].href))
+
+  const links = () => Array.from(wrapRef.current?.querySelectorAll<HTMLAnchorElement>('[data-menu-link]') ?? [])
+  const cancelClose = () => { if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null } }
+
+  useEffect(() => () => cancelClose(), [])
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const list = links()
+    const index = list.indexOf(document.activeElement as HTMLAnchorElement)
+    if (e.key === 'Escape' && open) {
+      e.preventDefault(); onClose(); buttonRef.current?.focus()
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      if (!open) { onOpen(); requestAnimationFrame(() => links()[0]?.focus()) }
+      else list[(index + 1) % list.length]?.focus()
+    } else if (e.key === 'ArrowUp' && open) {
+      e.preventDefault()
+      if (index <= 0) buttonRef.current?.focus()
+      else list[index - 1]?.focus()
+    } else if (e.key === 'Home' && open && index >= 0) {
+      e.preventDefault(); list[0]?.focus()
+    } else if (e.key === 'End' && open && index >= 0) {
+      e.preventDefault(); list[list.length - 1]?.focus()
+    }
+  }
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative"
+      onKeyDown={onKeyDown}
+      onPointerEnter={e => { if (e.pointerType === 'mouse') { cancelClose(); onOpen() } }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') { cancelClose(); closeTimer.current = setTimeout(onClose, 140) } }}
+      onBlur={e => { if (!wrapRef.current?.contains(e.relatedTarget as Node | null)) onClose() }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => (open ? onClose() : onOpen())}
+        className="fk-nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-black/[0.04]"
+        style={{ color: open || hasCurrent ? C.ink : C.muted, background: open ? C.chip : undefined }}
+      >
+        {t(MENU_LABEL[id])}
+        <ChevronDown size={14} aria-hidden="true" className="transition-transform duration-200" style={{ transform: open ? 'rotate(180deg)' : 'none' }} />
+      </button>
+      {open && (
+        <div
+          id={panelId}
+          className="fk-nav-panel absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-3"
+        >
+          <ul
+            className="m-0 list-none rounded-2xl border bg-white p-2"
+            style={{ borderColor: C.border, boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45), 0 2px 8px rgba(20,23,17,0.06)' }}
+          >
+            {items.map(item => (
+              <li key={item}>
+                <Link
+                  href={NAV_ITEMS[item].href}
+                  data-menu-link=""
+                  aria-current={isCurrent(NAV_ITEMS[item].href) ? 'page' : undefined}
+                  onClick={onClose}
+                  className="fk-nav-item block rounded-xl px-3.5 py-2.5 outline-none transition-colors duration-150 hover:bg-[#f4f2ec] focus-visible:bg-[#f4f2ec] focus-visible:ring-2 focus-visible:ring-[#15803d]"
+                >
+                  <span className="block text-sm font-semibold" style={{ color: C.ink }}>{t(`items.${item}.title`)}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug" style={{ color: C.muted }}>{t(`items.${item}.desc`)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  )
+}
 
 export function SiteNav() {
   const t = useTranslations('nav')
   const tc = useTranslations('common')
   const locale = useLocale()
-  // Srovnání s českými konkurenty je jen v české verzi webu.
-  const links = NAV_LINKS.filter(l => (!('csOnly' in l && l.csOnly) || locale === 'cs') && (l.id !== 'srovnani' || locale === 'cs'))
-  // Krátké překlady se vejdou do lišty už od md (malé okno na PC), dlouhé (es, pl…) až od lg — pod tím je druhý řádek.
-  const fitsMd = [...links.map(l => t(l.label)), t('signIn'), t('signUp')].join('').length <= MD_LABEL_CHARS
   const pathname = usePathname()
   const isSignedIn = useSignedIn()
+  const entries = resolveNav(locale)
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState<string | null>(null)
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [mobileSection, setMobileSection] = useState<MenuId | null>(null)
+  const mobileId = useId()
+  const mobileButtonRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -53,50 +143,48 @@ export function SiteNav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Scroll-spy jede jen tam, kde sekce fakt jsou (homepage) — na podstránkách
-  // observer nenajde nic a active zůstane null, což je v pořádku.
-  useEffect(() => {
-    if (pathname !== '/') { setActive(null); return }
-    const els = links.filter(l => l.href.startsWith('/#')).map(l => document.getElementById(l.id)).filter((el): el is HTMLElement => !!el)
-    if (!els.length) return
-    const observer = new IntersectionObserver(
-      entries => {
-        const hit = entries.find(e => e.isIntersecting)
-        if (hit) setActive(hit.target.id)
-      },
-      { rootMargin: '-40% 0px -50% 0px' },
-    )
-    els.forEach(el => observer.observe(el))
-    return () => observer.disconnect()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname])
+  // Po přechodu na jinou stránku se všechno zavře.
+  useEffect(() => { setOpenMenu(null); setMobileOpen(false); setMobileSection(null) }, [pathname])
 
+  // Esc zavře mobilní menu a vrátí fokus na hamburger; klik mimo lištu zavře cokoli otevřeného.
+  useEffect(() => {
+    if (!mobileOpen && !openMenu) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (mobileOpen) { setMobileOpen(false); mobileButtonRef.current?.focus() }
+      setOpenMenu(null)
+    }
+    const onDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) { setOpenMenu(null); setMobileOpen(false) }
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown) }
+  }, [mobileOpen, openMenu])
+
+  const isCurrent = useCallback((href: string) => pathname === href, [pathname])
   const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
-  // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek);
-  // v liště je písmo menší jen pod lg, aby se odkazy vešly i do malého okna
-  const linkItems = (compact = false) => links.filter(l => !(compact && 'hideOnCompact' in l && l.hideOnCompact)).map(l => {
-    const isCurrentPage = pathname === l.href
-    const isActive = isCurrentPage || (pathname === '/' && active === l.id)
-    return (
-      <Link
-        key={l.id}
-        href={l.href}
-        aria-current={isCurrentPage ? 'page' : undefined}
-        className={cn(
-          'shrink-0 whitespace-nowrap rounded-full py-1.5 font-medium transition-colors duration-150',
-          compact ? 'px-2.5 text-[13px] sm:px-3.5 sm:text-sm' : 'px-2.5 text-[13px] lg:px-3.5 lg:text-sm',
-        )}
-        style={{ color: isActive ? C.ink : C.muted, background: isActive ? C.chip : 'transparent', boxShadow: isActive ? '0 1px 4px rgba(20,23,17,0.1)' : 'none' }}
-      >
-        {t(l.label)}
-      </Link>
-    )
-  })
+
+  const plainLink = (id: NavItemId) => (
+    <Link
+      key={id}
+      href={NAV_ITEMS[id].href}
+      aria-current={isCurrent(NAV_ITEMS[id].href) ? 'page' : undefined}
+      className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-black/[0.04]"
+      style={{ color: isCurrent(NAV_ITEMS[id].href) ? C.ink : C.muted }}
+    >
+      {t(id === 'pricing' ? 'pricing' : `items.${id}.title`)}
+    </Link>
+  )
+
+  const ctaClass = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4'
+  const ctaStyle = { background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }
 
   return (
-    <header className="sticky top-0 z-40 px-3 transition-[padding-top] duration-200" style={{ paddingTop: scrolled ? 8 : 12 }}>
+    <header ref={headerRef} className="sticky top-0 z-40 px-3 transition-[padding-top] duration-200" style={{ paddingTop: scrolled ? 8 : 12 }}>
       <nav
-        className="mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border backdrop-blur-md transition-shadow duration-200"
+        aria-label={t('mainLabel')}
+        className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border backdrop-blur-md transition-shadow duration-200"
         style={{ background: C.surface, borderColor: C.border, boxShadow: shadow, padding: '6px 6px 6px 16px' }}
       >
         <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label={tc('homeAria')}>
@@ -104,8 +192,20 @@ export function SiteNav() {
           <Image src="/icon.png" alt="Fakturo" width={28} height={28} className="h-7 w-7 min-[420px]:hidden" />
         </Link>
 
-        <div className={cn('hidden items-center gap-0.5 rounded-full p-1', fitsMd ? 'md:flex' : 'lg:flex')} style={{ background: C.pill }}>
-          {linkItems()}
+        <div className="hidden items-center gap-0.5 lg:flex">
+          {entries.map(entry => entry.kind === 'link'
+            ? plainLink(entry.id)
+            : (
+              <DesktopMenu
+                key={entry.id}
+                id={entry.id}
+                items={entry.items}
+                open={openMenu === entry.id}
+                onOpen={() => setOpenMenu(entry.id)}
+                onClose={() => setOpenMenu(cur => (cur === entry.id ? null : cur))}
+                isCurrent={isCurrent}
+              />
+            ))}
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -113,45 +213,94 @@ export function SiteNav() {
           <CountrySwitcher className="sm:hidden" compact />
           <CountrySwitcher className="hidden sm:block" />
           {isSignedIn ? (
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
-              style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
-            >
-              {t('dashboard')}
-            </Link>
+            <Link href="/dashboard" className={ctaClass} style={ctaStyle}>{t('dashboard')}</Link>
           ) : (
             <>
-              <Link href="/sign-in" className="hidden whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-150 sm:inline-block" style={{ color: C.muted }}>
+              <Link href="/sign-in" className="hidden whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-150 hover:text-black sm:inline-block" style={{ color: C.muted }}>
                 {t('signIn')}
               </Link>
-              <Link
-                href="/sign-up"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4"
-                style={{ background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }}
-              >
-                {t('signUp')}
-              </Link>
+              <Link href="/sign-up" className={ctaClass} style={ctaStyle}>{t('signUp')}</Link>
             </>
           )}
+          <button
+            ref={mobileButtonRef}
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls={mobileId}
+            aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
+            onClick={() => setMobileOpen(o => !o)}
+            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 hover:bg-black/[0.05] lg:hidden"
+            style={{ color: C.ink }}
+          >
+            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
       </nav>
 
-      {/* Když se odkazy nevejdou vedle loga — místo hamburgeru druhý řádek, vše vidět hned.
-          Dlouhé překlady (pl, es…) se zalomí do dvou řádků, nic se neschová. Na úzkém displeji tu je i přihlášení. */}
-      <div className={cn('mx-auto mt-2 flex max-w-5xl justify-center', fitsMd ? 'md:hidden' : 'lg:hidden')}>
+      {mobileOpen && (
         <div
-          className="flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[22px] border p-1 backdrop-blur-md"
-          style={{ background: C.surface, borderColor: C.border, boxShadow: shadow }}
+          id={mobileId}
+          className="fk-nav-panel mx-auto mt-2 max-h-[calc(100dvh-84px)] max-w-6xl overflow-y-auto overscroll-contain rounded-3xl border bg-white p-2 lg:hidden"
+          style={{ borderColor: C.border, boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45)' }}
         >
-          {linkItems(true)}
-          {!isSignedIn && (
-            <Link href="/sign-in" className="shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:hidden" style={{ color: C.ink }}>
-              {t('signIn')}
-            </Link>
-          )}
+          <ul className="m-0 list-none p-0">
+            {entries.map(entry => (
+              <li key={entry.id} className="border-b last:border-b-0" style={{ borderColor: '#f0eee7' }}>
+                {entry.kind === 'link' ? (
+                  <Link
+                    href={NAV_ITEMS[entry.id].href}
+                    aria-current={isCurrent(NAV_ITEMS[entry.id].href) ? 'page' : undefined}
+                    className="block rounded-xl px-3 py-3.5 text-base font-semibold"
+                    style={{ color: C.ink }}
+                  >
+                    {t(entry.id === 'pricing' ? 'pricing' : `items.${entry.id}.title`)}
+                  </Link>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      aria-expanded={mobileSection === entry.id}
+                      aria-controls={`${mobileId}-${entry.id}`}
+                      onClick={() => setMobileSection(cur => (cur === entry.id ? null : entry.id))}
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left text-base font-semibold"
+                      style={{ color: C.ink }}
+                    >
+                      {t(MENU_LABEL[entry.id])}
+                      <ChevronDown size={18} aria-hidden="true" className="transition-transform duration-200" style={{ transform: mobileSection === entry.id ? 'rotate(180deg)' : 'none', color: C.muted }} />
+                    </button>
+                    {mobileSection === entry.id && (
+                      <ul id={`${mobileId}-${entry.id}`} className="fk-nav-section m-0 mb-2 list-none p-0">
+                        {entry.items.map(item => (
+                          <li key={item}>
+                            <Link
+                              href={NAV_ITEMS[item].href}
+                              aria-current={isCurrent(NAV_ITEMS[item].href) ? 'page' : undefined}
+                              className="block rounded-xl px-3 py-2.5 active:bg-[#f4f2ec]"
+                            >
+                              <span className="block text-[15px] font-medium" style={{ color: C.ink }}>{t(`items.${item}.title`)}</span>
+                              <span className="block text-[13px] leading-snug" style={{ color: C.muted }}>{t(`items.${item}.desc`)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-2 p-2 pt-3">
+            {isSignedIn ? (
+              <Link href="/dashboard" className={cn(ctaClass, 'justify-center py-3')} style={ctaStyle}>{t('dashboard')}</Link>
+            ) : (
+              <>
+                <Link href="/sign-up" className={cn(ctaClass, 'justify-center py-3')} style={ctaStyle}>{t('signUp')}</Link>
+                <Link href="/sign-in" className="block rounded-full border py-3 text-center text-sm font-semibold" style={{ borderColor: C.border, color: C.ink }}>{t('signIn')}</Link>
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }

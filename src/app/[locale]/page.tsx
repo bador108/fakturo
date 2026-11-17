@@ -25,6 +25,7 @@ import { FEATURES } from '@/lib/pricing'
 import { ORGANIZATION_ID, SITE_URL, organizationJsonLd, softwareApplicationJsonLd } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
 import { FK } from '@/lib/design/tokens'
+import { NAV_ITEMS, isAvailable, type NavItemId } from '@/lib/site-nav'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -129,7 +130,7 @@ function Hero() {
 
 function FeatureRow({ tag, title, text, reverse, extra, children }: { tag:string; title:string; text:string; reverse?:boolean; extra?:React.ReactNode; children:React.ReactNode }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: 'clamp(36px, 6vw, 64px) 0', borderBottom: `1px solid ${C.border}` }}>
+    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: 'clamp(40px, 6vw, 72px) 0' }}>
       <div className={reverse ? 'md:order-2' : undefined}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{tag}</div>
         <h3 style={displayH3}>{title}</h3>
@@ -290,6 +291,51 @@ function AutoMock() {
   )
 }
 
+function MoreLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className="fk-more" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 15, fontWeight: 600, color: C.primaryDark, textDecoration: 'none' }}>
+      {label}
+      <svg className="fk-more-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </Link>
+  )
+}
+
+// Formáty, které umí export pro účetní (viz AccountingExport). Názvy a přípony se nepřekládají.
+function AccountantMock() {
+  const t = useTranslations('home')
+  const rows = [
+    { name: 'Pohoda XML', ext: '.xml' },
+    { name: 'ISDOC', ext: '.isdoc' },
+    { name: 'UBL (Peppol)', ext: '.xml' },
+    { name: 'CSV', ext: '.csv' },
+    { name: 'PDF', ext: '.pdf' },
+  ]
+  return (
+    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
+      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 16, paddingBottom: 16, borderBottom: `1px solid ${C.border}` }}>{t('rowAccountantFormats')}</div>
+      {rows.map((row, i) => (
+        <div key={row.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '11px 0', borderBottom: i < rows.length - 1 ? `1px dashed ${C.border}` : 'none' }}>
+          <span style={{ fontSize: 14, fontWeight: 600 }}>{row.name}</span>
+          <span style={{ padding: '2px 10px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, color: C.muted, fontSize: 12, fontWeight: 600 }}>{row.ext}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Pás přes celou šířku jako u iDokladu: střídá se pozadí, uvnitř vždy text a ukázka vedle sebe.
+function Band({ tone, children }: { tone: 'plain' | 'soft' | 'accent'; children: React.ReactNode }) {
+  const bg = tone === 'soft' ? C.bgSoft : tone === 'accent' ? 'rgba(220,252,231,0.45)' : 'transparent'
+  const line = tone === 'plain' ? 'transparent' : C.border
+  return (
+    <Reveal>
+      <section style={{ background: bg, borderTop: `1px solid ${line}`, borderBottom: `1px solid ${line}` }}>
+        <div style={{ ...cont }}>{children}</div>
+      </section>
+    </Reveal>
+  )
+}
+
 function Highlights() {
   const t = useTranslations('home')
   const items = t.raw('highlights') as Item[]
@@ -310,24 +356,34 @@ function Highlights() {
 
 function Features() {
   const t = useTranslations('home')
+  const locale = useLocale()
+  const dest = (id: NavItemId) => (isAvailable(id, locale) ? NAV_ITEMS[id].href : NAV_ITEMS.overview.href)
+  const more = (id: NavItemId) => <MoreLink href={dest(id)} label={t('rowMore')} />
   return (
-    <section id="funkce" style={{ ...cont, padding: `clamp(24px, 4vw, 32px) ${padX} clamp(40px, 6vw, 64px)` }}>
-      <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto 24px' }}>
-        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('featuresKicker')}</div>
-        <h2 style={displayH2}>{t('featuresTitle')}</h2>
-        <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
-      </div>
-      <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><InvoiceMock /></FeatureRow>
-      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<BankDetails />}><BankMock /></FeatureRow>
-      <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
-    </section>
+    <>
+      <section id="funkce" style={{ ...cont, padding: `clamp(24px, 4vw, 32px) ${padX} clamp(16px, 3vw, 24px)` }}>
+        <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto' }}>
+          <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('featuresKicker')}</div>
+          <h2 style={displayH2}>{t('featuresTitle')}</h2>
+          <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
+        </div>
+      </section>
+      <Band tone="plain"><FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} extra={more('generator')} reverse><InvoiceMock /></FeatureRow></Band>
+      <Band tone="soft"><FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<><BankDetails /><div style={{ marginTop: 20 }}>{more('matching')}</div></>}><BankMock /></FeatureRow></Band>
+      <Band tone="plain"><FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} extra={more('recurring')} reverse><AutoMock /></FeatureRow></Band>
+      <Band tone="accent"><FeatureRow tag={t('rowAccountantTag')} title={t('accountantTitle')} text={t('accountantText')} extra={more('accountant')}><AccountantMock /></FeatureRow></Band>
+    </>
   )
 }
 
 function FeatureGrid() {
   const t = useTranslations('home')
   return (
-    <section style={{ ...cont, padding: `clamp(40px, 6vw, 64px) ${padX} clamp(48px, 8vw, 80px)` }}>
+    <section style={{ ...cont, padding: `clamp(48px, 8vw, 80px) ${padX} clamp(32px, 5vw, 48px)` }}>
+      <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
+        <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('benefitsKicker')}</div>
+        <h2 style={displayH2}>{t('benefitsTitle')}</h2>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {(t.raw('grid') as Item[]).map(f => (
           <div key={f.title} className="fk-lift-card" style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
@@ -435,30 +491,20 @@ function Comparison() {
 
 function UseCases() {
   const t = useTranslations('home')
-  const nav = useTranslations('nav')
   return (
-    <section style={{ ...cont, padding: `clamp(56px, 8vw, 88px) ${padX}` }}>
+    <section id="pro-koho" style={{ ...cont, padding: `clamp(56px, 8vw, 88px) ${padX}` }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('useCasesKicker')}</div>
         <h2 style={{ ...displayH2, marginBottom: 16 }}>{t('useCasesTitle')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('useCasesText')}</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" style={{ marginBottom: 20 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {(t.raw('useCases') as Item[]).map(g => (
           <div key={g.title} className="fk-lift-card" style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
             <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 10px', letterSpacing: -0.3 }}>{g.title}</h3>
             <p style={{ fontSize: 14, color: C.muted, lineHeight: 1.65, margin: 0 }}>{g.text}</p>
           </div>
         ))}
-      </div>
-      <div style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 18, padding: '24px 30px', display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap', justifyContent: 'space-between' }}>
-        <div>
-          <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', letterSpacing: -0.2 }}>{t('accountantTitle')}</h3>
-          <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.6, maxWidth: 480 }}>{t('accountantText')}</p>
-        </div>
-        <Link href="/funkce" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: C.primaryDark, fontSize: 14, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-          {nav('features')}
-        </Link>
       </div>
     </section>
   )
@@ -477,7 +523,7 @@ function TrustBadge({ icon, text }: { icon: React.ReactNode; text: string }) {
 function TrustBlock() {
   const t = useTranslations('home')
   return (
-    <section style={{ ...cont, padding: `0 ${padX} clamp(48px, 8vw, 80px)` }}>
+    <section style={{ ...cont, padding: `clamp(56px, 8vw, 88px) ${padX} 0` }}>
       <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
         <p style={{ fontSize: 17, lineHeight: 1.65, color: C.fg2, margin: '0 0 16px' }}>
           {t('trustA')}
@@ -563,7 +609,6 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <main>
       <Hero />
       {locale === 'cs' && <ProMonthOffer />}
-      <Reveal><FeatureShowcaseSection /></Reveal>
       <Reveal>
         <section style={{ ...cont, padding: `clamp(48px, 8vw, 80px) ${padX}`, overflowX: 'clip' }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16" style={{ alignItems: 'end', marginBottom: 56 }}>
@@ -586,11 +631,12 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
         </section>
       </Reveal>
       <Reveal><Highlights /></Reveal>
-      <Reveal><Features /></Reveal>
+      <Features />
+      <Reveal><FeatureShowcaseSection /></Reveal>
+      <Reveal><TrustBlock /></Reveal>
       <Reveal><FeatureGrid /></Reveal>
       <Reveal><UseCases /></Reveal>
       {locale === 'cs' && <Reveal><Comparison /></Reveal>}
-      <Reveal><TrustBlock /></Reveal>
       <Reveal>
         <section id="cenik" style={{ ...cont, padding: `clamp(48px, 8vw, 80px) ${padX}` }}>
           <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 56px' }}>
@@ -607,7 +653,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <ProductLinks locale={locale} />
       <Reveal><CTA /></Reveal>
       </main>
-      <PublicFooter />
+      <PublicFooter cta={false} />
       </div>
     </div>
     </IntlScope>

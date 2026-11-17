@@ -373,3 +373,33 @@
     border-color: rgb(var(--fk-line-strong));
   }
 }
+
+/* Rozbalovací menu v horní liště: krátký vjezd, bez pohybu při omezených animacích. */
+.fk-nav-panel { animation: fk-nav-in 0.16s ease-out; }
+.fk-nav-section { animation: fk-nav-in 0.18s ease-out; }
+@keyframes fk-nav-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.fk-nav-panel.absolute { animation-name: fk-nav-in-centered; }
+@keyframes fk-nav-in-centered {
+  from { opacity: 0; transform: translate(-50%, -4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fk-nav-panel, .fk-nav-section { animation: none; }
+}
+
+.fk-lift-btn { display: inline-block; transition: transform 0.15s ease-out, background-color 0.15s ease; }
+.fk-footer-link { transition: color 0.15s ease; }
+@media (hover: hover) {
+  .fk-lift-btn:hover { transform: translateY(-2px); }
+  .fk-footer-link:hover { color: #0c0c0e !important; }
+}
+
+/* Odkaz „Více o funkci“ v pásech na úvodní stránce: šipka popojede při najetí. */
+.fk-more-arrow { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+  .fk-more:hover .fk-more-arrow { transform: translateX(4px); }
+  .fk-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+}

@@ -6,6 +6,7 @@ import {
   LATE_PAYMENT_RATES_2026,
   type HalfYear,
   interestForPeriod,
+  paymentTimelineSentence,
 } from '@/lib/blog/late-payment'
 import { formatKc, parseAmount } from '@/lib/vat'
 
@@ -122,7 +123,7 @@ export function LatePaymentCalculator() {
             </p>
             {paidOn && (
               <p style={{ margin: '0 0 8px', fontSize: 14, color: C.muted }}>
-                Když byla splatnost {due.split('-').reverse().map(Number).join('. ')}. a prodlení trvalo {delay} dní, zaplaceno bylo {paidOn}.
+                {paymentTimelineSentence(due, delay, paidOn)}
               </p>
             )}
             {includePaushal && (

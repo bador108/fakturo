@@ -49,3 +49,29 @@ test('VAT threshold watcher uses the two statutory limits from the article', () 
 
   assert.equal(vat.vatThresholdStatus(-1), null)
 })
+
+test('Late-payment calculator writes the due date without a stray full stop before "a"', () => {
+  assert.equal(late.formatCzDate('2026-10-01'), '1. 10. 2026')
+  assert.equal(late.formatCzDate('nesmysl'), null)
+  const sentence = late.paymentTimelineSentence('2026-10-01', 30, '31. 10. 2026')
+  assert.equal(sentence, 'Když byla splatnost 1. 10. 2026 a prodlení trvalo 30 dní, zaplaceno bylo 31. 10. 2026.')
+  assert.ok(!/\d{4}\. a\b/.test(sentence))
+  const source = fs.readFileSync('src/components/blog/LatePaymentCalculator.tsx', 'utf8')
+  assert.ok(!/\)\}\. a\b/.test(source), 'komponenta nesmí skládat datum s tečkou za rokem')
+  assert.ok(source.includes('paymentTimelineSentence'))
+})
+
+test('Every image used in blog articles exists in public/', () => {
+  const dir = 'src/lib/blog'
+  const files = []
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name)))
+  walk(dir)
+  const missing = []
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8')
+    for (const m of text.matchAll(/src:\s*'(\/[^']+\.(?:png|webp|jpe?g|svg|gif))'/g)) {
+      if (!fs.existsSync(path.join('public', m[1]))) missing.push(`${file}: ${m[1]}`)
+    }
+  }
+  assert.deepEqual(missing, [])
+})

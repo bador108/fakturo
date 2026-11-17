@@ -67,7 +67,38 @@
     "signUp": "Start free",
     "generator": "Invoice generator",
     "templates": "Invoice templates",
-    "guides": "Guides"
+    "guides": "Guides",
+    "menuAudience": "Who it's for",
+    "menuResources": "Resources",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainLabel": "Main navigation",
+    "items": {
+      "generator": {
+        "title": "Invoice generator",
+        "desc": "Invoice with QR payment, no sign-up"
+      },
+      "overview": {
+        "title": "Features overview",
+        "desc": "Everything the account can do"
+      },
+      "recurring": {
+        "title": "Recurring invoices",
+        "desc": "Repeat invoices on a schedule"
+      },
+      "pricing": {
+        "title": "Pricing",
+        "desc": "Free, Start and Pro"
+      },
+      "about": {
+        "title": "About us",
+        "desc": "Who runs Fakturo"
+      },
+      "contact": {
+        "title": "Contact",
+        "desc": "Support and questions"
+      }
+    }
   },
   "footer": {
     "tagline": "Invoicing for freelancers and the self-employed.",
@@ -88,7 +119,14 @@
     "onlineInvoices": "Online invoicing",
     "createInvoice": "How to create an invoice",
     "guideNoVat": "Invoice without VAT",
-    "editorial": "How we write guides"
+    "editorial": "How we write guides",
+    "colAudience": "Who it's for",
+    "colResources": "Resources",
+    "colCompany": "Fakturo",
+    "ctaTitle": "Issue your first invoice for free",
+    "ctaText": "The generator works without sign-up. The account is free for up to 5 clients.",
+    "ctaGenerator": "Open the generator",
+    "ctaSignUp": "Create a free account"
   },
   "sidebar": {
     "groupMain": "Main",
@@ -498,7 +536,12 @@
     "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
     "ldSubCategory": "Invoicing",
     "trustDetails": "Operator and data",
-    "trustContact": "Contact and support"
+    "trustContact": "Contact and support",
+    "rowMore": "More about this",
+    "rowAccountantTag": "Accountant",
+    "rowAccountantFormats": "Export formats",
+    "benefitsKicker": "More benefits",
+    "benefitsTitle": "What else Fakturo does"
   },
   "phoneDemo": {
     "steps": [

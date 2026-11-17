@@ -24,3 +24,17 @@ export function halfYearOf(isoDate: string): HalfYear | null {
   if (month < 1 || month > 12) return null
   return month <= 6 ? 'h1' : 'h2'
 }
+
+// ISO datum (RRRR-MM-DD) česky bez nul: 2026-10-01 → „1. 10. 2026“. Za rokem se tečka nepíše.
+export function formatCzDate(isoDate: string): string | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate)
+  if (!match) return null
+  return `${Number(match[3])}. ${Number(match[2])}. ${match[1]}`
+}
+
+// Věta pod výsledkem: „Když byla splatnost 1. 10. 2026 a prodlení trvalo 30 dní, zaplaceno bylo 31. 10. 2026.“
+export function paymentTimelineSentence(dueIso: string, delay: number, paidOn: string): string | null {
+  const due = formatCzDate(dueIso)
+  if (!due) return null
+  return `Když byla splatnost ${due} a prodlení trvalo ${delay} dní, zaplaceno bylo ${paidOn}.`
+}

@@ -1,86 +1,86 @@
+import type React from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { CookieSettingsLink } from '@/components/consent/SiteAnalytics'
+import { AuthLink } from '@/components/home/HomeAuthLinks'
+import { NAV_ITEMS, isAvailable, resolveFooter, type NavItemId } from '@/lib/site-nav'
 
 const C = {
   bg: '#ffffff',
   fg: '#0c0c0e',
   muted: '#6b7280',
   border: '#ececef',
+  primary: '#15803d',
+  soft: '#f6f5f0',
 }
 
-const cols = [
-  {
-    title: 'product',
-    items: [
-      { label: 'features', href: '/funkce' },
-      { label: 'pricing', href: '/cenik' },
-      { label: 'generator', href: '/faktura-online-zdarma' },
-      { label: 'recurring', href: '/pravidelne-fakturace' },
-    ],
-  },
-  {
-    title: 'company',
-    items: [
-      { label: 'about', href: '/o-nas' },
-      { label: 'blog', href: '/blog' },
-      { label: 'editorial', href: '/jak-pisu-navody' },
-      { label: 'contact', href: '/kontakt' },
-    ],
-  },
-  {
-    title: 'help',
-    items: [
-      { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
-      { label: 'guideTemplate', href: '/blog/vzor-faktury' },
-      { label: 'guideHowTo', href: '/blog/jak-vystavit-fakturu' },
-      { label: 'guideNoVat', href: '/blog/faktura-bez-dph' },
-      { label: 'guideAbroad', href: '/blog/faktura-do-zahranici' },
-      { label: 'vatCalculator', href: '/kalkulacka-dph' },
-      { label: 'gdpr', href: '/gdpr' },
-      { label: 'terms', href: '/obchodni-podminky' },
-    ],
-  },
-] as const
+const COLUMN_TITLE = {
+  features: 'features', audience: 'colAudience', resources: 'colResources', company: 'colCompany',
+} as const
 
-// Blog, návody a kalkulačka jsou o českých předpisech, v jiných jazycích je nenabízíme.
-const CS_ONLY = ['/blog', '/kalkulacka-dph', '/jak-pisu-navody']
-// Vstupní stránky existují jen česky a anglicky.
-const LANDING_ONLY = ['/faktura-online-zdarma']
-
-export function PublicFooter() {
+// Sloupce odkazů jako u iDokladu (Vlastnosti, Užitečné, Blog, Komunita), jen s odkazy na stránky Fakturo.
+// Pruh nahoře s výzvou se na úvodní stránce nezobrazuje, tam je výzva hned nad patičkou.
+export function PublicFooter({ cta = true }: { cta?: boolean }) {
   const t = useTranslations('footer')
+  const tn = useTranslations('nav')
   const locale = useLocale()
+  const columns = resolveFooter(locale)
+  const label = (id: NavItemId) => (id === 'pricing' ? tn('pricing') : tn(`items.${id}.title`))
   return (
-    <footer style={{ borderTop: `1px solid ${C.border}`, padding: '64px 32px 32px', maxWidth: 1280, margin: '0 auto' }}>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-8 md:gap-12" style={{ marginBottom: 48 }}>
-        <div>
+    <footer style={{ borderTop: `1px solid ${C.border}`, padding: '48px clamp(20px, 5vw, 32px) 32px', maxWidth: 1280, margin: '0 auto' }}>
+      {cta && (
+        <div
+          className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"
+          style={{ background: C.soft, border: `1px solid ${C.border}`, borderRadius: 20, padding: 'clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px)', marginBottom: 48 }}
+        >
+          <div>
+            <div style={{ fontSize: 'clamp(1.15rem, 2.4vw, 1.4rem)', fontWeight: 600, letterSpacing: '-0.02em' }}>{t('ctaTitle')}</div>
+            <div style={{ fontSize: 14, color: C.muted, marginTop: 4, lineHeight: 1.55, maxWidth: 460 }}>{t('ctaText')}</div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {isAvailable('generator', locale) && (
+              <Link
+                href={NAV_ITEMS.generator.href}
+                className="fk-lift-btn"
+                style={{ padding: '12px 20px', borderRadius: 10, border: `1.5px solid #d4d4d8`, background: C.bg, fontSize: 14, fontWeight: 600, color: C.fg, textDecoration: 'none' }}
+              >
+                {t('ctaGenerator')}
+              </Link>
+            )}
+            <AuthLink
+              style={{ padding: '12px 20px', borderRadius: 10, background: C.primary, color: '#fff', fontSize: 14, fontWeight: 600, textDecoration: 'none' }}
+              signedOutLabel={t('ctaSignUp')}
+              signedInLabel={tn('dashboard')}
+            />
+          </div>
+        </div>
+      )}
+      <div
+        className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-10 md:[grid-template-columns:1.5fr_repeat(var(--cols),minmax(0,1fr))]"
+        style={{ '--cols': columns.length, marginBottom: 48 } as React.CSSProperties}
+      >
+        <div className="col-span-2 md:col-span-1">
           <div style={{ marginBottom: 16 }}>
             <Image src="/logo.png" alt="Fakturo" width={144} height={29} />
           </div>
-          <div style={{ fontSize: 14, color: C.muted, lineHeight: 1.6, maxWidth: 280 }}>
+          <div style={{ fontSize: 14, color: C.muted, lineHeight: 1.6, maxWidth: 260 }}>
             {t('tagline')}
           </div>
         </div>
-        {cols.map(col => (
-          <div key={col.title}>
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(col.title)}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {col.items.filter(it =>
-                (locale === 'cs' || !CS_ONLY.some(p => it.href.startsWith(p)))
-                && (locale === 'cs' || locale === 'en' || !LANDING_ONLY.includes(it.href))
-              ).map(it => (
-                <Link
-                  key={it.href}
-                  href={it.href}
-                  style={{ fontSize: 14, color: C.muted, textDecoration: 'none' }}
-                >
-                  {t(it.label)}
-                </Link>
+        {columns.map(col => (
+          <nav key={col.id} aria-label={t(COLUMN_TITLE[col.id])}>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>{t(COLUMN_TITLE[col.id])}</div>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 9, listStyle: 'none', margin: 0, padding: 0 }}>
+              {col.items.map(id => (
+                <li key={id}>
+                  <Link href={NAV_ITEMS[id].href} className="fk-footer-link" style={{ fontSize: 14, color: C.muted, textDecoration: 'none' }}>
+                    {label(id)}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
         ))}
       </div>
       <div style={{
@@ -89,7 +89,7 @@ export function PublicFooter() {
         fontSize: 13, color: C.muted, flexWrap: 'wrap', gap: 12,
       }}>
         <span>{t('rights', { year: 2026 })}</span>
-        <div style={{ display: 'flex', gap: 24 }}>
+        <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
           <Link href="/gdpr" style={{ color: 'inherit', textDecoration: 'none' }}>{t('gdpr')}</Link>
           <Link href="/obchodni-podminky" style={{ color: 'inherit', textDecoration: 'none' }}>{t('terms')}</Link>
           <CookieSettingsLink />
