@@ -396,3 +396,10 @@
   .fk-lift-btn:hover { transform: translateY(-2px); }
   .fk-footer-link:hover { color: #0c0c0e !important; }
 }
+
+/* Odkaz „Více o funkci“ v pásech na úvodní stránce: šipka popojede při najetí. */
+.fk-more-arrow { transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) {
+  .fk-more:hover .fk-more-arrow { transform: translateX(4px); }
+  .fk-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+}

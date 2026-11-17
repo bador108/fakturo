@@ -538,7 +538,12 @@
     "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
     "ldSubCategory": "Invoicing",
     "trustDetails": "Operator and data",
-    "trustContact": "Contact and support"
+    "trustContact": "Contact and support",
+    "rowMore": "More about this",
+    "rowAccountantTag": "Accountant",
+    "rowAccountantFormats": "Export formats",
+    "benefitsKicker": "More benefits",
+    "benefitsTitle": "What else Fakturo does"
   },
   "phoneDemo": {
     "steps": [

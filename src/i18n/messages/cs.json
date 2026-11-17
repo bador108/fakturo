@@ -472,7 +472,12 @@
     "ldDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
     "ldSubCategory": "Fakturace",
     "trustDetails": "Provozovatel a data",
-    "trustContact": "Kontakt a podpora"
+    "trustContact": "Kontakt a podpora",
+    "rowMore": "Více o funkci",
+    "rowAccountantTag": "Účetní",
+    "rowAccountantFormats": "Formáty exportu",
+    "benefitsKicker": "Další výhody",
+    "benefitsTitle": "Co dalšího Fakturo umí"
   },
   "compare": {
     "kicker": "Srovnání",
