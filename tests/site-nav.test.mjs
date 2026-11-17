@@ -55,10 +55,10 @@ test('Every link has a Czech and English title and description', () => {
       assert.ok(entry?.title && entry?.desc, `${lang}: nav.items.${id}`)
     }
   }
-  for (const key of ['menuFeatures', 'menuAudience', 'menuResources', 'openMenu', 'closeMenu', 'mainLabel']) {
+  for (const key of ['features', 'menuAudience', 'menuResources', 'openMenu', 'closeMenu', 'mainLabel']) {
     assert.ok(cs.nav[key] && en.nav[key], key)
   }
-  for (const key of ['colFeatures', 'colAudience', 'colResources', 'colCompany', 'ctaTitle', 'ctaText', 'ctaGenerator', 'ctaSignUp']) {
+  for (const key of ['features', 'colAudience', 'colResources', 'colCompany', 'ctaTitle', 'ctaText', 'ctaGenerator', 'ctaSignUp']) {
     assert.ok(cs.footer[key] && en.footer[key], key)
   }
 })

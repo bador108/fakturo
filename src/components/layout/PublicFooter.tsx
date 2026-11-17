@@ -16,7 +16,7 @@ const C = {
 }
 
 const COLUMN_TITLE = {
-  features: 'colFeatures', audience: 'colAudience', resources: 'colResources', company: 'colCompany',
+  features: 'features', audience: 'colAudience', resources: 'colResources', company: 'colCompany',
 } as const
 
 // Sloupce odkazů jako u iDokladu (Vlastnosti, Užitečné, Blog, Komunita), jen s odkazy na stránky Fakturo.

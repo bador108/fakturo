@@ -23,8 +23,9 @@ const C = {
 }
 
 type MenuId = 'features' | 'audience' | 'resources'
-const MENU_LABEL: Record<MenuId, 'menuFeatures' | 'menuAudience' | 'menuResources'> = {
-  features: 'menuFeatures', audience: 'menuAudience', resources: 'menuResources',
+// Název menu Funkce je už přeložený do všech jazyků (nav.features), ostatní spadnou na angličtinu.
+const MENU_LABEL: Record<MenuId, 'features' | 'menuAudience' | 'menuResources'> = {
+  features: 'features', audience: 'menuAudience', resources: 'menuResources',
 }
 
 // Rozbalovací menu na počítači: otevře se najetím i kliknutím, ovládá se šipkami, Esc ho zavře
