@@ -389,3 +389,10 @@
 @media (prefers-reduced-motion: reduce) {
   .fk-nav-panel, .fk-nav-section { animation: none; }
 }
+
+.fk-lift-btn { display: inline-block; transition: transform 0.15s ease-out, background-color 0.15s ease; }
+.fk-footer-link { transition: color 0.15s ease; }
+@media (hover: hover) {
+  .fk-lift-btn:hover { transform: translateY(-2px); }
+  .fk-footer-link:hover { color: #0c0c0e !important; }
+}
