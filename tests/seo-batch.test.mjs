@@ -159,5 +159,36 @@ test('FAQPage schema is emitted only next to a visible FAQ on the same page', ()
     assert.ok(visible(source), `${file} emits FAQPage but does not render a visible FAQ`)
   }
   const landing = fs.readFileSync('src/components/seo/ProductLanding.tsx', 'utf8')
-  assert.match(landing, /content\.faq\.length > 0 && <JsonLd data=\{faqPage\(content\.faq\)\}/)
+  assert.match(landing, /faqItems\.length > 0 && <JsonLd data=\{faqPage\(faqItems\)\}/)
+})
+
+test('Generator landing has one H1 and one FAQPage with a single visible FAQ block', () => {
+  const read = file => fs.readFileSync(file, 'utf8')
+  const landing = read('src/components/seo/ProductLanding.tsx')
+  assert.equal((landing.match(/<h1[\s>]/g) ?? []).length, 1, 'ProductLanding renders exactly one h1')
+  assert.equal((landing.match(/<JsonLd data=\{faqPage\(/g) ?? []).length, 1, 'ProductLanding emits exactly one FAQPage')
+  // Components rendered inside the landing must not add a second H1 or FAQPage.
+  for (const file of [
+    'src/components/generator/InvoiceGenerator.tsx',
+    'src/components/generator/GeneratorGuideCs.tsx',
+    'src/components/generator/GeneratorGuideEn.tsx',
+    'src/components/generator/GeneratorOnLanding.tsx',
+  ]) {
+    const source = read(file)
+    assert.doesNotMatch(source, /<h1[\s>]/, `${file} must not render an h1`)
+    assert.doesNotMatch(source, /faqPage\(|FAQPage/, `${file} must not emit FAQPage`)
+  }
+  // The FAQ of the form page is rendered once: by the guide, not again by PostBody.
+  assert.match(landing, /blocks=\{hasForm \? content\.blocks : \[\.\.\.content\.blocks, \{ t: 'faq'/)
+  // Merged FAQ has no repeated questions.
+  const norm = q => q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const landings = read('src/lib/seo/landing-pages.ts')
+  const slug = landings.slice(landings.indexOf("'faktura-online-zdarma': {"))
+  const questions = [...slug.matchAll(/faq: \[\[?'([^']+)'/g)].map(m => norm(m[1]))
+  assert.ok(questions.length >= 1)
+  for (const file of ['Cs', 'En']) {
+    const guide = [...read(`src/components/generator/GeneratorGuide${file}.tsx`).matchAll(/^  \['([^']+)'/gm)].map(m => norm(m[1]))
+    assert.equal(new Set(guide).size, guide.length)
+    assert.equal(guide.some(q => questions.includes(q)), false, `${file} guide repeats a landing question`)
+  }
 })

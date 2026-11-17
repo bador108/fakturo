@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { JsonLd, faqPage } from '@/components/seo/JsonLd'
 
 // English guide under the generator — the form alone is thin for search engines,
 // so we add FAQ schema plus internal links to pricing, free invoice and features.
-const FAQ: [string, string][] = [
+export const GENERATOR_GUIDE_FAQ: [string, string][] = [
   ['Is the invoice generator really free?', 'Yes. Fill in an invoice and download the PDF with no sign-up and no fee. When you want to save invoices, email them and track payments, create an account — the Free plan lets you issue unlimited invoices for up to 5 clients.'],
   ['Do you store the details I type into the generator?', 'Draft details stay temporarily in this browser for 24 hours so you do not lose them on refresh. You can clear them anytime with the button in the form. Data is sent only to create the PDF; the invoice is saved to an account after you sign in, review and confirm.'],
   ['Can I create an invoice without VAT?', 'Yes. Turn off the VAT payer option. The invoice then shows no VAT breakdown and notes that the supplier is not VAT-registered, where that applies.'],
@@ -16,10 +15,10 @@ const h2 = 'text-xl font-semibold text-slate-900 tracking-tight'
 const p = 'text-[15px] leading-7 text-slate-600'
 const a = 'text-brand underline underline-offset-2'
 
-export function GeneratorGuideEn() {
+// FAQ se vykresluje jednou, sloučené s FAQ stránky; strukturovaná data FAQ vydává jen ProductLanding.
+export function GeneratorGuideEn({ faq }: { faq: [string, string][] }) {
   return (
     <section className="max-w-5xl mx-auto px-4 pb-20 pt-4">
-      <JsonLd data={faqPage(FAQ)} />
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
         <div className="space-y-4">
           <h2 className={h2}>Free online invoice generator, no sign-up</h2>
@@ -55,7 +54,7 @@ export function GeneratorGuideEn() {
         <div>
           <h2 className={h2}>Frequently asked questions</h2>
           <div className="mt-2 divide-y divide-slate-100">
-            {FAQ.map(([q, ans]) => (
+            {faq.map(([q, ans]) => (
               <div key={q} className="py-4">
                 <h3 className="text-[15px] font-semibold text-slate-900">{q}</h3>
                 <p className={`${p} mt-1`}>{ans}</p>
