@@ -331,7 +331,7 @@ export default function GeneratorPage() {
         {/* Public page information is visible before session verification; only draft data needs the privacy boundary below. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-fk-ink">{t('title')}</h1>
+            <h2 className="text-2xl font-semibold tracking-tight text-fk-ink">{t('title')}</h2>
             <p className="text-sm text-fk-muted mt-0.5">{t('subtitle')}</p>
           </div>
           <div className="flex flex-col items-start gap-1.5 sm:items-end">

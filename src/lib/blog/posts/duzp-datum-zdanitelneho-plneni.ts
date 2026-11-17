@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const duzp: Post = {
   slug: 'duzp-datum-zdanitelneho-plneni',
   title: 'DUZP neboli datum uskutečnění zdanitelného plnění',
-  seoTitle: 'DUZP: datum uskutečnění zdanitelného plnění a jak ho určit – Fakturo',
+  seoTitle: 'DUZP: datum uskutečnění zdanitelného plnění – Fakturo',
   description:
     'Co znamená DUZP na faktuře, čím se liší od data vystavení a splatnosti, jak ho určit u zboží, služeb, záloh a měsíčních paušálů a jestli ho musí uvádět neplátce DPH.',
   answer:

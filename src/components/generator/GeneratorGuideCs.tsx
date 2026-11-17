@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { JsonLd, faqPage } from '@/components/seo/JsonLd'
 
 // Návod a časté otázky pod generátorem (jen česky) — stránka se samotným formulářem je pro vyhledávače „prázdná“
 // a lidé hledají „faktura online“, „pro neplátce DPH“ nebo „zálohová faktura online“.
-const FAQ: [string, string][] = [
+export const GENERATOR_GUIDE_FAQ: [string, string][] = [
   ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — ve Free plánu vystavíš neomezeně faktur pro až 5 klientů.'],
   ['Ukládáte údaje, které do generátoru vyplním?', 'Rozepsané údaje zůstávají dočasně v tomto prohlížeči na 24 hodin, abys je neztratil při obnovení stránky. Můžeš je kdykoliv vymazat tlačítkem ve formuláři. Pro vytvoření PDF se odešlou ke zpracování; do účtu se faktura uloží až po přihlášení, kontrole a potvrzení uložení.'],
   ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
@@ -16,10 +15,10 @@ const h2 = 'text-xl font-semibold text-slate-900 tracking-tight'
 const p = 'text-[15px] leading-7 text-slate-600'
 const a = 'text-brand underline underline-offset-2'
 
-export function GeneratorGuideCs() {
+// FAQ se vykresluje jednou, sloučené s FAQ stránky; strukturovaná data FAQ vydává jen ProductLanding.
+export function GeneratorGuideCs({ faq }: { faq: [string, string][] }) {
   return (
     <section className="max-w-5xl mx-auto px-4 pb-20 pt-4">
-      <JsonLd data={faqPage(FAQ)} />
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
         <div className="space-y-4">
           <h2 className={h2}>Generátor faktur bez registrace</h2>
@@ -64,7 +63,7 @@ export function GeneratorGuideCs() {
         <div>
           <h2 className={h2}>Časté otázky</h2>
           <div className="mt-2 divide-y divide-slate-100">
-            {FAQ.map(([q, ans]) => (
+            {faq.map(([q, ans]) => (
               <div key={q} className="py-4">
                 <h3 className="text-[15px] font-semibold text-slate-900">{q}</h3>
                 <p className={`${p} mt-1`}>{ans}</p>

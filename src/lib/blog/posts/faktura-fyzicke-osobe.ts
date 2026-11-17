@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const fakturaFyzickeOsobe: Post = {
   slug: 'faktura-fyzicke-osobe',
   title: 'Faktura pro fyzickou osobu bez IČO',
-  seoTitle: 'Faktura pro fyzickou osobu bez IČO (soukromníka): co na ni napsat – Fakturo',
+  seoTitle: 'Faktura pro fyzickou osobu bez IČO: co napsat – Fakturo',
   description:
     'Jak vystavit fakturu soukromé osobě, která nemá IČO: jaké údaje o odběrateli stačí, jak je to s DPH a splatností, platbou v hotovosti a kdy stačí účtenka.',
   answer:

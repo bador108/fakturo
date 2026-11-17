@@ -11,7 +11,7 @@ export const parovaniPlateb: Post = {
   published: '2026-10-19',
   related: ['qr-platba-na-fakture', 'variabilni-symbol', 'upominka-nezaplacena-faktura'],
   blocks: [
-    { t: 'p', text: 'Párování plateb z bankovního výpisu ti pomůže zjistit, které faktury už klienti zaplatili. Ve Fakturu nahraješ soubor z banky, prohlédneš návrhy a potvrdíš správné shody. Přímé připojení k účtu nepotřebuješ.' },
+    { t: 'p', text: 'Postup má pět částí: co si připravit, jak platby spárovat ve Fakturu, proč hlídat variabilní symbol, co dělat při částečné platbě nebo jiné měně a co zkontrolovat před upomínkou.' },
     { t: 'h2', text: 'Co si připravit' },
     { t: 'ul', items: ['Výpis příchozích plateb z internetového bankovnictví za zvolené období.', 'Soubor ve formátu CSV, ABO nebo GPC. U textového souboru záleží na jeho skutečném formátu.', 'Vystavené faktury označené jako odeslané a správné variabilní symboly.'] },
     { t: 'h2', text: 'Jak platby spárovat ve Fakturu' },

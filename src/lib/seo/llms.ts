@@ -10,6 +10,9 @@ import { OPERATOR_ICO, OPERATOR_NAME } from '@/lib/seo/product'
 
 const BASE = 'https://fakturo.online'
 
+// Stránky s noindex do llms.txt nepatří: odkaz by vedl na URL, kterou nechceme v indexu.
+const indexablePosts = posts.filter(p => !p.noindex)
+
 // Uprostřed výčtu malým písmenem, zkratky (PDF, EUR) nechá být.
 const lowerFirst = (s: string) => (/^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
 
@@ -63,7 +66,7 @@ export function llmsSummary(): string {
     '',
     '## Průvodci',
     '',
-    ...posts.map(p => `- [${p.title}](${BASE}/blog/${p.slug}): ${p.description}`),
+    ...indexablePosts.map(p => `- [${p.title}](${BASE}/blog/${p.slug}): ${p.description}`),
     '',
     '## Právní',
     '',
@@ -101,7 +104,7 @@ function blockToMarkdown(b: Block): string {
 const absolutize = (md: string) => md.replace(/\]\((\/[^)]*)\)/g, `](${BASE}$1)`)
 
 export function llmsFull(): string {
-  const articles = posts.map(p => [
+  const articles = indexablePosts.map(p => [
     `## ${p.title}`,
     '',
     `Zdroj: ${BASE}/blog/${p.slug} · publikováno ${p.published}${p.updated ? ` · aktualizováno ${p.updated}` : ''}`,

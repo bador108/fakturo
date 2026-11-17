@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const cislovaniFaktur: Post = {
   slug: 'cislovani-faktur',
   title: 'Číslování faktur a jak nastavit číselnou řadu',
-  seoTitle: 'Číslování faktur: pravidla, číselná řada a vzory formátů – Fakturo',
+  seoTitle: 'Číslování faktur: pravidla, číselná řada a vzory – Fakturo',
   description:
     'Jak číslovat faktury, jaký formát čísla zvolit, jestli smí být v řadě mezera, jak číslovat zálohy a dobropisy a jak to souvisí s variabilním symbolem.',
   answer:

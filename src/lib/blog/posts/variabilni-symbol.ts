@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const variabilniSymbol: Post = {
   slug: 'variabilni-symbol',
   title: 'Variabilní symbol a co napsat na fakturu',
-  seoTitle: 'Variabilní symbol: co to je, kolik má číslic a co napsat na fakturu – Fakturo',
+  seoTitle: 'Variabilní symbol: co to je a co napsat na fakturu – Fakturo',
   description:
     'Co je variabilní symbol, kolik může mít číslic, proč se na faktuře obvykle shoduje s číslem faktury a co dělat u platby ze zahraničí. Plus konstantní a specifický symbol.',
   answer:

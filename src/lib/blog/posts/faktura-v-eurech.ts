@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const fakturaVEurech: Post = {
   slug: 'faktura-v-eurech',
   title: 'Faktura v eurech a jiné cizí měně',
-  seoTitle: 'Faktura v eurech: kurz ČNB, DPH v korunách a jak ji vystavit – Fakturo',
+  seoTitle: 'Faktura v eurech: kurz ČNB, DPH a jak ji vystavit – Fakturo',
   description:
     'Jak vystavit fakturu v EUR nebo USD, jaký kurz ČNB použít, proč musí plátce uvést DPH v korunách a co je kurzový rozdíl. Pro plátce i neplátce DPH.',
   answer:

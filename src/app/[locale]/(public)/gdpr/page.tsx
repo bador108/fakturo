@@ -7,7 +7,7 @@ import type { Locale } from '@/lib/countries'
 // Česky závazné znění, ostatní jazyky dostanou anglický překlad (canonical na /en/gdpr).
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
-  const languages = { cs: '/gdpr', en: '/en/gdpr', 'x-default': '/en/gdpr' }
+  const languages = { cs: '/gdpr', en: '/en/gdpr', 'x-default': '/gdpr' }
   if (locale === 'cs') {
     return {
       alternates: { canonical: '/gdpr', languages },

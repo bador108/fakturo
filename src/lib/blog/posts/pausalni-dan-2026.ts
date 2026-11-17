@@ -4,7 +4,7 @@ import { FLAT_TAX_2026, FLAT_TAX_ENTRY } from '../sources'
 export const pausalniDan2026: Post = {
   slug: 'pausalni-dan-2026',
   title: 'Paušální daň 2026 a pro koho se vyplatí',
-  seoTitle: 'Paušální daň 2026: 9 162 Kč, pásma, limity a komu se vyplatí – Fakturo',
+  seoTitle: 'Paušální daň 2026: 9 162 Kč, pásma a limity – Fakturo',
   description:
     'Kolik je paušální daň v roce 2026 v prvním, druhém a třetím pásmu, jaké jsou limity příjmů, kdo do paušálního režimu smí, do kdy se přihlásit a kdy se paušál vyplatí.',
   answer:

@@ -31,7 +31,7 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
         { t: 'h2', text: 'Vyber si podle toho, jak fakturuješ' },
         { t: 'p', text: 'Jedna zakázka? Stačí formulář na této stránce. Víc zakázek každý měsíc? Hodí se uložená historie a přehled úhrad. S výběrem nástroje pomůže [srovnání fakturačních programů](/blog/fakturacni-program-pro-osvc).' },
       ],
-      faq: [['Je faktura online opravdu zdarma?', 'Ano. Jednorázové PDF ve formuláři na této stránce je zdarma bez registrace. Free účet je také zdarma a umožňuje neomezeně faktur pro až 5 klientů.'], ['Je Free jen zkušební verze?', 'Ne. Free plán není časově omezený. Je omezený počtem různých klientů, ne počtem faktur.'], ['Musím zadat platební kartu?', 'Ne. Formulář ani Free plán platební kartu nevyžadují.']],
+      faq: [['Je Free jen zkušební verze?', 'Ne. Free plán není časově omezený. Je omezený počtem různých klientů, ne počtem faktur.'], ['Musím zadat platební kartu?', 'Ne. Formulář ani Free plán platební kartu nevyžadují.']],
     },
     en: {
       title: 'Free online invoice without signing up | Fakturo',

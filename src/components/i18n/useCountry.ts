@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useLocale } from 'next-intl'
 import { getPathname, usePathname, useRouter } from '@/i18n/navigation'
 import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, LOCALE_DEFAULT_COUNTRY, isCountryCode, type CountryCode, type Locale } from '@/lib/countries'
+import { languageSwitchHref } from '@/lib/seo/landing-routes'
 import { useAccountCountry } from './AppCountry'
 
 export const COUNTRY_CHOSEN_EVENT = 'fakturo:country-chosen'
@@ -57,7 +58,7 @@ export function useCountry() {
       // next-intl's client router forces /cs/ before redirecting to the default
       // locale. The RSC redirect drops fragments; navigate to the canonical URL
       // directly so returning to Czech preserves the current settings section.
-      window.location.replace(getPathname({ locale: target, href: `${pathname}${window.location.search}${window.location.hash}` }))
+      window.location.replace(getPathname({ locale: target, href: languageSwitchHref(target, pathname, `${window.location.search}${window.location.hash}`) }))
     }
     else router.refresh()
   }, [account, locale, pathname, router])

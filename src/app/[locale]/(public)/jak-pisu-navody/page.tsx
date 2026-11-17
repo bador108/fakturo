@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
+import { isAuthorPublished } from '@/components/blog/AuthorBox'
 import { OPERATOR_NAME } from '@/lib/seo/product'
 
 const URL = 'https://fakturo.online/jak-pisu-navody'
@@ -41,9 +42,9 @@ export default async function EditorialPage({ params: paramsPromise }: { params:
 
         <h2 style={h2}>Kdo texty píše</h2>
         <p style={p}>
-          Na článcích je jako autor uveden provozovatel webu, {OPERATOR_NAME}. Podrobnější představení, praxi a fotografii doplníme,
-          až je autor potvrdí. Do té doby se pod článkem žádný rámeček o autorovi nezobrazuje.
-          Víc o provozu je na stránce <Link href="/o-nas" style={a}>O nás</Link>.
+          Na článcích je jako autor uveden provozovatel webu, {OPERATOR_NAME}.
+          {isAuthorPublished() && ' Představení autora je v rámečku pod každým článkem.'}
+          {' '}Víc o provozu je na stránce <Link href="/o-nas" style={a}>O nás</Link>.
         </p>
 
         <h2 style={h2}>Z jakých zdrojů vycházíme</h2>

@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const pravidelnaFakturace: Post = {
   slug: 'pravidelna-fakturace',
   title: 'Pravidelná fakturace a jak ji zautomatizovat',
-  seoTitle: 'Pravidelná fakturace: jak automatizovat opakované faktury – Fakturo',
+  seoTitle: 'Pravidelná fakturace: jak automatizovat faktury – Fakturo',
   description:
     'Kdy se vyplatí opakované faktury, na co si dát pozor a jak nastavit pravidelnou fakturaci krok za krokem, aby se odesílala sama.',
   answer:

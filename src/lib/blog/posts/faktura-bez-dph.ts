@@ -4,7 +4,7 @@ import { VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK } from '../sources'
 export const fakturaBezDph: Post = {
   slug: 'faktura-bez-dph',
   title: 'Faktura bez DPH: reverse charge, zahraničí a osvobození',
-  seoTitle: 'Faktura bez DPH: reverse charge, zahraničí, osvobození – Fakturo',
+  seoTitle: 'Faktura bez DPH: reverse charge a osvobození – Fakturo',
   description:
     'Faktura bez DPH u plátce: přenesená daňová povinnost, zahraničí a osvobozená plnění. Jaký text na doklad patří a na co si dát pozor.',
   answer:
@@ -17,7 +17,7 @@ export const fakturaBezDph: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Plátce DPH může vystavit fakturu bez vyčíslené české daně, ale jen z konkrétního důvodu: přenesená daňová povinnost, místo plnění mimo tuzemsko, nebo plnění osvobozené od daně. Samotný zahraniční zákazník nebo cenovka „bez DPH“ v nabídce k tomu nestačí. Níže je, co na doklad napsat a jaké chyby jsou nejčastější.',
+      text: 'Níže je, kdy nejsi plátce DPH, jak funguje přenesená daňová povinnost, jak je to se službami a zbožím do zahraničí a s plněními osvobozenými od DPH. Najdeš tu i to, co na fakturu bez DPH napsat, a nejčastější chyby. Cenovka „bez DPH“ v nabídce na fakturu bez DPH sama nestačí.',
     },
     { t: 'h2', text: 'Když nejsi plátce DPH' },
     {

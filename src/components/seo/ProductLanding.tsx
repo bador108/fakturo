@@ -6,6 +6,8 @@ import { PostBody } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage, howTo } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { GeneratorOnLanding } from '@/components/generator/GeneratorOnLanding'
+import { GENERATOR_GUIDE_FAQ as GUIDE_FAQ_CS } from '@/components/generator/GeneratorGuideCs'
+import { GENERATOR_GUIDE_FAQ as GUIDE_FAQ_EN } from '@/components/generator/GeneratorGuideEn'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
 import { ORGANIZATION_ID, SITE_URL, softwareApplicationJsonLd } from '@/lib/seo/product'
@@ -37,6 +39,12 @@ export function landingMetadata(slug: LandingSlug, locale: string): Metadata {
 const C = { bg: '#ffffff', soft: '#fafafa', fg: '#0c0c0e', muted: '#6b7280', border: '#ececef', primary: '#15803d' }
 const button = { padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-block' } as const
 
+function mergeFaq(primary: [string, string][], extra: [string, string][]): [string, string][] {
+  const norm = (q: string) => q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const seen = new Set(primary.map(([q]) => norm(q)))
+  return [...primary, ...extra.filter(([q]) => !seen.has(norm(q)))]
+}
+
 export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: string }) {
   if (!isLandingLocale(locale)) notFound()
   setRequestLocale(locale)
@@ -45,6 +53,8 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const path = (p: string) => localizedPath(locale, p)
   const hasForm = slug === 'faktura-online-zdarma'
   const pagePath = path(`/${slug}`)
+  // Stránka s generátorem má jediný FAQ blok: otázky stránky + otázky pod generátorem, bez duplicit.
+  const faqItems: [string, string][] = hasForm ? mergeFaq(locale === 'cs' ? GUIDE_FAQ_CS : GUIDE_FAQ_EN, content.faq) : content.faq
   const stripMdLinks = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   const howToSteps = content.blocks
     .filter((b): b is { t: 'ol'; items: string[] } => b.t === 'ol')
@@ -57,7 +67,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: content.heading, path: pagePath }], path('/'))} />
-      {content.faq.length > 0 && <JsonLd data={faqPage(content.faq)} />}
+      {faqItems.length > 0 && <JsonLd data={faqPage(faqItems)} />}
       <JsonLd data={softwareApplicationJsonLd({
         locale: locale as 'cs' | 'en',
         description: content.description,
@@ -104,10 +114,10 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
           </Link>
         </div>
       </section>
-      {hasForm && <GeneratorOnLanding locale={locale} />}
+      {hasForm && <GeneratorOnLanding locale={locale} faq={faqItems} />}
 
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 64px' }}>
-        <PostBody blocks={[...content.blocks, { t: 'faq', items: content.faq.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
+        <PostBody blocks={hasForm ? content.blocks : [...content.blocks, { t: 'faq', items: faqItems.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
         <p style={{ fontSize: 16, lineHeight: 1.75, color: C.muted, marginTop: 32 }}>
           {cs ? 'Prohlédni si ' : 'Explore the '}
           <Link href={path('/funkce')} style={{ color: C.primary }}>{cs ? 'všechny funkce' : 'features'}</Link>

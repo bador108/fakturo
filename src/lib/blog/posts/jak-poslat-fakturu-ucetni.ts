@@ -11,7 +11,7 @@ export const poslatFakturuUcetni: Post = {
   published: '2026-10-19',
   related: ['elektronicka-faktura-isdoc', 'nalezitosti-faktury', 'parovani-plateb-z-bankovniho-vypisu'],
   blocks: [
-    { t: 'p', text: 'Jak poslat fakturu účetní, aby ji nemusela přepisovat? Domluv si s ní formát a období. Jedno PDF se hodí pro kontrolu konkrétního dokladu. Pro víc faktur je praktičtější strukturovaný export nebo odkaz jen pro čtení.' },
+    { t: 'p', text: 'Jak poslat fakturu účetní, aby ji nemusela přepisovat? Článek porovnává PDF na kontrolu jednoho dokladu, Pohoda XML pro import do Pohody, ISDOC a UBL pro strukturovaná data a odkaz pro účetní místo hesla. Ukazuje také, jak faktury ve Fakturu vyexportovat.' },
     { t: 'h2', text: 'PDF na kontrolu jednoho dokladu' },
     { t: 'p', text: 'PDF si účetní otevře bez účetního programu. Pošli ho s číslem faktury a obdobím, ke kterému patří. Pokud řešíš opravu, přilož i související doklad. Soubor pojmenuj tak, aby šel později dohledat.' },
     { t: 'h2', text: 'Pohoda XML pro import do Pohody' },

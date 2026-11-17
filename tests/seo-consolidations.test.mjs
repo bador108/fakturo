@@ -105,3 +105,22 @@ test('Final URLs are not themselves redirected', async () => {
     assert.equal(final, dest, dest)
   }
 })
+
+test('Static redirects step aside for a saved language so the middleware answers in one hop', async () => {
+  const rules = await nextConfig.redirects()
+  for (const rule of rules.filter(r => !r.source.startsWith('/:locale') && !r.source.startsWith('/cs/'))) {
+    assert.equal(JSON.stringify(rule.missing), JSON.stringify([{ type: 'cookie', key: 'fakturo_locale' }]), rule.source)
+  }
+  for (const rule of rules.filter(r => r.source.startsWith('/:locale') || r.source.startsWith('/cs/'))) assert.equal(rule.missing, undefined, rule.source)
+  const human = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130.0 Safari/537.36'
+  for (const [from, to] of [
+    ['/generator', '/en/faktura-online-zdarma'],
+    ['/faktura-online', '/en/faktura-online-zdarma'],
+    ['/faktury-online', '/en'],
+    ['/blog/co-je-faktura', '/blog/nalezitosti-faktury'],
+  ]) {
+    const response = await middleware(new NextRequest(`https://fakturo.test${from}`, { headers: { 'user-agent': human, cookie: 'fakturo_locale=en' } }), {})
+    assert.equal(response.status, 301, from)
+    assert.equal(new URL(response.headers.get('location')).pathname, to, from)
+  }
+})

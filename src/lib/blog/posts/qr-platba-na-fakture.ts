@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const qrPlatba: Post = {
   slug: 'qr-platba-na-fakture',
   title: 'QR platba na faktuře',
-  seoTitle: 'QR platba na faktuře: jak funguje a jak ji vytvořit zdarma – Fakturo',
+  seoTitle: 'QR platba na faktuře: jak funguje, jak ji vytvořit – Fakturo',
   description:
     'Jak funguje QR platba, co v kódu je, proč se vyplatí dát ji na každou fakturu a na co si dát pozor, aby platba dorazila správně.',
   answer:

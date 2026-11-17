@@ -14,7 +14,7 @@ import {
 export const fakturacniProgram: Post = {
   slug: 'fakturacni-program-pro-osvc',
   title: 'Fakturační program pro OSVČ 2026: srovnání a jak vybrat',
-  seoTitle: 'Fakturační program pro OSVČ 2026: srovnání cen a funkcí – Fakturo',
+  seoTitle: 'Fakturační program pro OSVČ 2026: srovnání cen – Fakturo',
   description:
     'Srovnání fakturačních programů pro OSVČ podle veřejných ceníků z 16. 11. 2026: limit verze zdarma, cena nejlevnějšího placeného tarifu, ARES, QR, ISDOC, párování plateb a mobil.',
   answer:
