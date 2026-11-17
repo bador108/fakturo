@@ -237,7 +237,7 @@ function Highlights() {
     <section style={{ ...cont, padding: `0 ${padX} clamp(40px, 6vw, 64px)` }}>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {items.map((it, i) => (
-          <div key={it.title} style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 16, padding: 28 }}>
+          <div key={it.title} className="fk-lift-card" style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 16, padding: 28 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: C.primaryDark, marginBottom: 14, letterSpacing: 1 }}>{String(i + 1).padStart(2, '0')}</div>
             <h3 style={{ fontSize: 18, fontWeight: 700, color: C.fg, margin: '0 0 8px', letterSpacing: -0.3 }}>{it.title}</h3>
             <p style={{ fontSize: 14, color: C.fg2, margin: 0, lineHeight: 1.6 }}>{it.text}</p>
@@ -270,7 +270,7 @@ function FeatureGrid() {
     <section style={{ ...cont, padding: `clamp(40px, 6vw, 64px) ${padX} clamp(48px, 8vw, 80px)` }}>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {(t.raw('grid') as Item[]).map(f => (
-          <div key={f.title} style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
+          <div key={f.title} className="fk-lift-card" style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
             <h3 style={{ fontSize: 17, fontWeight: 600, margin: 0, marginBottom: 8, letterSpacing: -0.3 }}>{f.title}</h3>
             <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.55 }}>{f.text}</p>
           </div>
@@ -290,14 +290,17 @@ function FAQ() {
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('faqKicker')}</div>
         <h2 style={displayH2}>{t('faqTitle')}</h2>
       </div>
-      {items.map(({ q, a }, i) => (
-        <details key={i} style={{ borderTop: `1px solid ${C.border}`, borderBottom: i===items.length-1 ? `1px solid ${C.border}` : 'none', padding: '20px 0' }}>
-          <summary style={{ fontSize: 17, fontWeight: 600, listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            {q}<span style={{ fontSize: 20, color: C.muted, fontWeight: 400 }}>+</span>
+      <div className="fk-faq">
+      {items.map(({ q, a }) => (
+        <details key={q}>
+          <summary>
+            {q}
+            <span className="fk-faq-icon" aria-hidden="true"><i /><i /></span>
           </summary>
-          <div style={{ fontSize: 15, color: C.muted, marginTop: 12, lineHeight: 1.6, maxWidth: 700 }}>{a}</div>
+          <div className="fk-faq-body">{a}</div>
         </details>
       ))}
+      </div>
       {locale === 'cs' && (
         <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
           Vyzkoušej <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
@@ -382,7 +385,7 @@ function UseCases() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" style={{ marginBottom: 20 }}>
         {(t.raw('useCases') as Item[]).map(g => (
-          <div key={g.title} style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
+          <div key={g.title} className="fk-lift-card" style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
             <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 10px', letterSpacing: -0.3 }}>{g.title}</h3>
             <p style={{ fontSize: 14, color: C.muted, lineHeight: 1.65, margin: 0 }}>{g.text}</p>
           </div>

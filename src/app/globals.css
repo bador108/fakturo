@@ -288,3 +288,88 @@
     background: rgb(var(--fk-accent-tint));
   }
 }
+
+/* FAQ na úvodu: plus se otočí na křížek, odpověď najede. Karty se při najetí mírně zvednou. */
+.fk-faq details {
+  border-top: 1px solid rgb(var(--fk-line));
+  padding: 4px 0;
+}
+.fk-faq details:last-child {
+  border-bottom: 1px solid rgb(var(--fk-line));
+}
+.fk-faq summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.fk-faq summary::-webkit-details-marker,
+.fk-faq summary::marker {
+  display: none;
+  content: '';
+}
+.fk-faq-icon {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid rgb(var(--fk-line-strong));
+  border-radius: 999px;
+  color: rgb(var(--fk-muted));
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+.fk-faq-icon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: currentColor;
+  border-radius: 1px;
+}
+.fk-faq-icon i:first-child {
+  width: 10px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+}
+.fk-faq-icon i:last-child {
+  width: 1.5px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+.fk-faq details[open] > summary .fk-faq-icon {
+  transform: rotate(45deg);
+  background: rgb(var(--fk-sunken));
+  border-color: rgb(var(--fk-line-strong));
+}
+.fk-faq summary:hover .fk-faq-icon {
+  border-color: rgb(var(--fk-body));
+  color: rgb(var(--fk-ink));
+}
+.fk-faq-body {
+  font-size: 15px;
+  color: rgb(var(--fk-muted));
+  line-height: 1.6;
+  max-width: 700px;
+  padding: 0 0 16px;
+  animation: fk-faq-in 0.22s ease-out;
+}
+@keyframes fk-faq-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fk-lift-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+@media (hover: hover) {
+  .fk-lift-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--fk-shadow-card);
+    border-color: rgb(var(--fk-line-strong));
+  }
+}
