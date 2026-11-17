@@ -337,24 +337,24 @@ function Comparison() {
         <h2 style={{ ...displayH2, marginBottom: 16 }}>{t('title')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('text')}</p>
       </div>
-      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-          <caption id="comparison-caption" className="px-4 py-4 text-left font-semibold">{t('caption')}</caption>
-          <thead className="border-y border-slate-200 bg-slate-50">
+      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="fk-compare">
+        <table>
+          <caption id="comparison-caption">{t('caption')}</caption>
+          <thead>
             <tr>
-              <th scope="col" className="px-4 py-3">Parametr</th>
-              <th scope="col" className="px-4 py-3"><Link className="text-emerald-800 underline underline-offset-4" href="/cenik">Fakturo</Link></th>
-              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
-              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={IDOKLAD_PRICING.url}>iDoklad</a></th>
+              <th scope="col">Parametr</th>
+              <th scope="col" className="fk-compare-own"><Link href="/cenik">Fakturo</Link></th>
+              <th scope="col"><a href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
+              <th scope="col"><a href={IDOKLAD_PRICING.url}>iDoklad</a></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody>
             {rows.map(row => (
               <tr key={row.label}>
-                <th scope="row" className="px-4 py-3 font-medium">{row.label}</th>
-                <td className="px-4 py-3">{row.fakturo}</td>
-                <td className="px-4 py-3">{row.fakturoid}</td>
-                <td className="px-4 py-3">{row.idoklad}</td>
+                <th scope="row">{row.label}</th>
+                <td data-label="Fakturo" className="fk-compare-own">{row.fakturo}</td>
+                <td data-label="Fakturoid">{row.fakturoid}</td>
+                <td data-label="iDoklad">{row.idoklad}</td>
               </tr>
             ))}
           </tbody>
