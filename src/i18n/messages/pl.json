@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, wysyłanie e-maili i płatności QR",
       "clientLink": "Link do faktury dla klienta",
       "ares": "Wyszukiwanie firm w systemie ARES",
-      "bankMatching": "Porównywanie płatności na podstawie wyciągów bankowych",
+      "bankMatching": "Porównywanie płatności na podstawie wgranego wyciągu bankowego",
       "currencies": "Waluty zagraniczne z kursami wymiany na żywo",
       "quotes": "Oferty",
       "expenses": "Wydatki i paragony",
@@ -340,8 +340,8 @@
         "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
       },
       {
-        "title": "Płatności dopasowują się same",
-        "text": "Wystarczy wrzucić wyciąg bankowy, a „Fakturo” sam ustali, która płatność dotyczy której faktury. Nie musisz niczego sprawdzać ręcznie."
+        "title": "Opłacone? Zobaczysz to z wyciągu",
+        "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje, które faktury są opłacone. Ty to potwierdzasz."
       },
       {
         "title": "Żadnych zbędnych czynności",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "Od danych do gotowej faktury",
     "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Płatności dopasowują się automatycznie",
-    "rowBankText": "Wystarczy załadować wyciąg bankowy, a aplikacjFakturo sama rozpozna, która płatność dotyczy której faktury. Jednym kliknięciem możesz oznaczyć je jako opłacone.",
+    "rowBankTitle": "Kto zapłacił? Wgraj wyciąg i zobaczysz.",
+    "rowBankText": "Pobierz wyciąg z bankowości internetowej i wgraj go do Fakturo. Aplikacja porówna kwoty i waluty płatności z Twoimi fakturami i zaproponuje, które są opłacone. Sprawdzisz je i jednym kliknięciem oznaczysz.",
+    "rowBankBadge": "Działa także w wersji bezpłatnej",
+    "rowBankSteps": [
+      "Pobierz wyciąg bankowy (CSV, ABO, GPC lub TXT)",
+      "Wgraj go w Ustawieniach (Fakturo znajdzie dopasowania według kwoty i waluty)",
+      "Potwierdź dopasowania (faktury zostaną oznaczone jako opłacone dopiero po Twoim potwierdzeniu)"
+    ],
+    "rowBankNote": "Fakturo nie łączy się z Twoim bankiem i nie widzi Twojego konta. Pracuje tylko z wyciągiem, który sam wgrywasz.",
     "rowAutoTag": "Automatyzacja",
     "rowAutoTitle": "Faktury cykliczne bez zbędnej pracy",
     "rowAutoText": "Masz stałą współpracę z klientem? Ustaw harmonogram – aplikacja „Fakturo” sama wystawia i wysyła faktury.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Płatne",
-        "text": "Wystarczy wrzucić wyciąg bankowy, a „Fakturo” sam dopasuje płatności do faktur. Przegląd danych od razu się zaktualizuje."
+        "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje dopasowania do faktur. Po potwierdzeniu podsumowanie się przelicza."
       }
     ],
     "paperAlt": "Faktura nr 2026/042 dla Pixel Studio LLC utworzona w aplikacji „Fakturo”, z kodem QR do płatności",
@@ -874,7 +881,7 @@
         "title": "Śledzenie płatności",
         "desc": "Wiedz, co zostało opłacone, a co jeszcze jest do zapłaty – bez arkusza kalkulacyjnego.",
         "items": [
-          "Porównywanie płatności na podstawie przesłanych wyciągów bankowych (CSV)",
+          "Porównywanie z wgranego wyciągu (CSV, ABO, GPC lub TXT) według kwoty i waluty, dopiero po Twoim potwierdzeniu. To nie jest połączenie z bankiem.",
           "Przypomnienia – pierwsze, drugie, trzecie. To ty decydujesz o tonie.",
           "Przejrzysty pulpit nawigacyjny — opłacone, oczekujące, zaległe",
           "Link do faktury, którą klient może otworzyć i opłacić",
@@ -2033,7 +2040,7 @@
     "done": "Gotowe",
     "markedPaid": "{count, plural, one {# faktura oznaczona jako opłacona.} few {# faktury oznaczone jako opłacone.} many {# faktur oznaczonych jako opłacone.} other {# faktur oznaczonych jako opłacone.}}",
     "uploadAnother": "Prześlij kolejne zestawienie",
-    "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV) i wrzuć go tutaj. Fakturo wyszuka płatności za twoje faktury i oznaczy je jako opłacone po twoim potwierdzeniu.",
+    "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV, ABO, GPC lub TXT) i wrzuć go tutaj. Fakturo zaproponuje dopasowania według kwoty i waluty i oznaczy faktury jako opłacone po Twoim potwierdzeniu.",
     "processing": "Przetwarzanie oświadczenia…",
     "drop": "Wpisz tutaj swoją wypowiedź lub kliknij, żeby wybrać",
     "loaded": "Wczytano transakcje z <b>{count}</b>",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Automatyczne przypomnienia",
     "remindersUpsell": "Fakturo wysyła Twojemu klientowi przypomnienie przed i po terminie płatności — to część planu Pro.",
     "matchingTitle": "Ręczne dopasowywanie płatności",
-    "matchingText": "Wystarczy załadować wyciąg bankowy, a Twoje faktury zostaną automatycznie oznaczone jako opłacone.",
+    "matchingText": "Wgraj wyciąg bankowy, a Fakturo zaproponuje, które faktury są opłacone.",
     "exportTitle": "Eksport danych",
     "exportText": "Twoje dane należą do ciebie. Otwórz plik CSV w Excelu; pobierz pliki PDF z każdej faktury.",
     "exportInvoices": "Faktury (CSV)",

@@ -53,7 +53,7 @@
       },
       {
         "key": "bankMatching",
-        "text": "Párování plateb z výpisu banky",
+        "text": "Párování plateb z nahraného výpisu banky podle částky a měny, po potvrzení",
         "from": "free"
       },
       {
@@ -175,7 +175,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Přihlásit se",
-        "signUp": "Začít zdarma"
+        "signUp": "Začít zdarma",
+        "generator": "Generátor faktur",
+        "templates": "Vzory faktur",
+        "guides": "Návody"
       },
       "footer": {
         "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -198,7 +201,12 @@
         "guideCorrection": "Opravný doklad a dobropis",
         "guideWhat": "Co je faktura",
         "guideAbroad": "Faktura do zahraničí",
-        "vatCalculator": "Kalkulačka DPH"
+        "vatCalculator": "Kalkulačka DPH",
+        "freeInvoice": "Faktura online zdarma",
+        "onlineInvoices": "Faktury online",
+        "createInvoice": "Vystavit fakturu online",
+        "guideNoVat": "Faktura bez DPH",
+        "editorial": "Jak píšeme návody"
       },
       "sidebar": {
         "groupMain": "Hlavní",
@@ -320,8 +328,8 @@
             "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
           },
           {
-            "title": "Platby samy",
-            "text": "Nahraješ výpis z banky a Fakturo pozná, která platba patří ke které faktuře. Bez ručního hlídání."
+            "title": "Zaplaceno? Poznáš z výpisu",
+            "text": "Nahraješ výpis z banky a Fakturo navrhne, které faktury jsou zaplacené. Ty to potvrdíš."
           },
           {
             "title": "Bez ruční práce",
@@ -335,8 +343,15 @@
         "rowSpeedTitle": "Od údajů k hotové faktuře",
         "rowSpeedText": "Šablony, doplnění firmy podle IČO a našeptávání klientů i sazeb. Co fakturuješ nejčastěji, máš po ruce jako první.",
         "rowBankTag": "Banka",
-        "rowBankTitle": "Platby se párují automaticky",
-        "rowBankText": "Nahraješ výpis z banky a Fakturo samo pozná, která platba patří ke které faktuře. Jedním kliknutím je pak označíš jako zaplacené.",
+        "rowBankTitle": "Kdo zaplatil? Nahraj výpis a uvidíš.",
+        "rowBankText": "Stáhni si výpis z internetového bankovnictví a nahraj ho do Fakturo. Appka porovná částky a měnu plateb s tvými fakturami a navrhne, které jsou zaplacené. Ty je zkontroluješ a jedním kliknutím označíš.",
+        "rowBankBadge": "Funguje i ve verzi zdarma",
+        "rowBankSteps": [
+          "Stáhni výpis z banky (CSV, ABO, GPC nebo TXT)",
+          "Nahraj ho do Nastavení (Fakturo najde shody podle částky a měny)",
+          "Potvrď shody (faktury se označí jako zaplacené až po tvém potvrzení)"
+        ],
+        "rowBankNote": "Fakturo se k tvé bance nepřipojuje a nevidí tvůj účet. Pracuje jen s výpisem, který sám nahraješ.",
         "rowAutoTag": "Automatizace",
         "rowAutoTitle": "Pravidelné fakturace bez práce",
         "rowAutoText": "Měsíční retainer s klientem? Nastav opakování — Fakturo vystaví a pošle fakturu samo.",
@@ -541,7 +556,7 @@
           "pdfEmailQr": "PDF, odeslání e-mailem a QR platba",
           "clientLink": "Odkaz na fakturu pro klienta",
           "ares": "Doplnění firmy z ARESu",
-          "bankMatching": "Párování plateb z výpisu banky",
+          "bankMatching": "Párování plateb z nahraného výpisu banky",
           "currencies": "EUR a USD s kurzem ČNB",
           "quotes": "Cenové nabídky",
           "expenses": "Výdaje a účtenky",
@@ -687,7 +702,7 @@
             "title": "Sledování plateb",
             "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
             "items": [
-              "Párování plateb z nahraného výpisu banky (CSV i ABO)",
+              "Párování z nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny, až po tvém potvrzení. Nejde o napojení na banku.",
               "Upomínky — první, druhá, třetí. Tón si nastavíš.",
               "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
               "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
@@ -773,7 +788,7 @@
         "metaTitle": "Pravidelná fakturace: opakované faktury automaticky každý měsíc – Fakturo",
         "metaDescription": "Vystav fakturu jednou. Posílej ji každý měsíc automaticky. Ideální pro retainery, předplatné a opakované zakázky.",
         "badge": "Součást Pro plánu",
-        "titleA": "Vystav fakturu jednou",
+        "titleA": "Pravidelná fakturace: opakované faktury automaticky",
         "titleB": "Posílej ji každý měsíc automaticky",
         "text": "Ideální pro retainery, předplatné a opakované zakázky. Jednou nastavíš, pak se staráš o práci — ne o papírování.",
         "cta": "Vyzkoušet zdarma",
@@ -1256,7 +1271,10 @@
         "viesValidNamed": "DIČ je ve VIES platné ({name}).",
         "viesInvalid": "DIČ ve VIES není platné.",
         "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
-        "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak."
+        "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak.",
+        "savedButton": "Uloženo",
+        "savedDraft": "Koncept uložen",
+        "savedIssued": "Faktura uložena"
       },
       "recurringForm": {
         "title": "Nová opakující se faktura",
@@ -1645,7 +1663,19 @@
           "deleted": "{count, plural, one {Smazána # faktura} few {Smazány # faktury} other {Smazáno # faktur}}",
           "skipped": "{count, plural, one {# doklad se nesmazal} few {# doklady se nesmazaly} other {# dokladů se nesmazalo}} (vystavený nebo už neexistuje).",
           "failed": "Faktury se nepodařilo smazat. Zkus to znovu."
-        }
+        },
+        "searchShort": "Klient nebo číslo",
+        "periodLabel": "Období",
+        "statusLabel": "Stav dokladu",
+        "period": {
+          "year": "Letos",
+          "month": "Tento měsíc",
+          "lastMonth": "Minulý měsíc",
+          "lastYear": "Loni",
+          "all": "Celé období"
+        },
+        "summary": "{count, plural, one {# doklad} few {# doklady} other {# dokladů}}",
+        "summaryOverdue": "po splatnosti <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Zpět na klienty",
@@ -1842,7 +1872,7 @@
         "done": "Hotovo",
         "markedPaid": "Označeno jako zaplacené: {count, plural, one {# faktura} few {# faktury} other {# faktur}}.",
         "uploadAnother": "Nahrát další výpis",
-        "intro": "Vyexportuj výpis z internetového bankovnictví (CSV nebo ABO) a nahraj ho sem. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
+        "intro": "Vyexportuj výpis z internetového bankovnictví (CSV, ABO, GPC nebo TXT) a nahraj ho sem. Fakturo navrhne shody podle částky a měny a po tvém potvrzení označí faktury jako zaplacené.",
         "processing": "Zpracovávám výpis…",
         "drop": "Přetáhni výpis sem nebo klikni a vyber soubor",
         "loaded": "Načteno transakcí: <b>{count}</b>",
@@ -1860,6 +1890,15 @@
         "save": "Uložit a přenačíst",
         "hint": "Existující faktury se nezmění."
       },
+      "messagesPage": {
+        "title": "Zprávy",
+        "subtitle": "Tvoje zprávy s Fakturem: dotazy na podporu, nápady, žádosti o převod dat a zprávy z kontaktního formuláře. Nejnovější nahoře.",
+        "empty": "Zatím žádné zprávy.",
+        "loadFailed": "Zprávy se teď nepodařilo načíst. Zkus to za chvíli znovu.",
+        "sourceContact": "Kontaktní formulář",
+        "sourceApp": "Z aplikace",
+        "sourceImport": "Převod dat"
+      },
       "settingsPage": {
         "yourName": "Tvoje jméno",
         "navSubscription": "Předplatné",
@@ -1870,6 +1909,7 @@
         "navMatching": "Párování plateb",
         "navExport": "Export dat",
         "navCursor": "Kurzor",
+        "navAdmin": "Správa",
         "navAria": "Sekce nastavení",
         "title": "Nastavení",
         "subtitle": "Předplatné, údaje na fakturách a automatizace",
@@ -1890,7 +1930,7 @@
         "remindersUpsellTitle": "Automatické upomínky",
         "remindersUpsell": "Fakturo samo pošle klientovi upomínku před i po splatnosti — součást Pro plánu.",
         "matchingTitle": "Párování plateb z výpisu",
-        "matchingText": "Nahraj výpis z banky a faktury se samy označí jako zaplacené.",
+        "matchingText": "Nahraj výpis z banky a Fakturo navrhne, které faktury jsou zaplacené.",
         "exportTitle": "Export dat",
         "exportText": "Tvoje data jsou tvoje. CSV otevřeš v Excelu, faktury v PDF stáhneš u každé faktury zvlášť.",
         "exportInvoices": "Faktury (CSV)",
@@ -1899,6 +1939,8 @@
         "accountant": "Podklady pro účetní",
         "cursorTitle": "Kurzor",
         "cursorText": "Vzhled kurzoru v appce. Platí jen pro tento prohlížeč a zařízení.",
+        "adminTitle": "Správa Fakturo",
+        "adminText": "Hromadné upomínky a slevové kupony. Vidí je jen správce.",
         "exportYear": "Rok exportu",
         "accountingTitle": "Export pro účetní programy",
         "accountingUpsell": "Pohoda, ISDOC, UBL a odkaz, přes který si účetní podklady stáhne sama — od plánu Start.",
@@ -2137,6 +2179,52 @@
         "invoicesTitle": "Vystavené faktury {year}",
         "empty": "V tomhle roce nejsou žádné vystavené faktury.",
         "footer": "Odkaz je jen pro čtení. Majitel účtu ho může kdykoli zrušit."
+      },
+      "onboarding": {
+        "stepOf": "Krok {step} ze {total}",
+        "steps": {
+          "supplier": "Tvoje údaje",
+          "client": "První klient",
+          "invoice": "První faktura"
+        },
+        "close": "Zavřít průvodce",
+        "later": "Doplním později",
+        "continue": "Pokračovat",
+        "aresLoad": "Načíst z ARES",
+        "aresFailed": "Firmu se v ARES nepodařilo najít. Vyplň údaje ručně.",
+        "saveFailed": "Uložit se nepodařilo. Zkus to znovu, nebo to doplň později.",
+        "nameRequired": "Vyplň jméno nebo název firmy.",
+        "reopen": "Zobrazit průvodce první fakturou",
+        "name": "Jméno nebo název firmy",
+        "address": "Ulice a číslo",
+        "city": "Město",
+        "zip": "PSČ",
+        "supplier": {
+          "bubble": "Ahoj, já jsem Faktík! Začneme tvými údaji. Vyplníš je jen jednou a pak se na faktury doplní samy.",
+          "hintAres": "Stačí IČO, zbytek doplníme z ARES.",
+          "hint": "Objeví se na každé tvé faktuře.",
+          "bank": "Číslo účtu",
+          "bankPlaceholder": "např. 123456789/0800"
+        },
+        "client": {
+          "bubble": "Super! Komu budeš fakturovat? Ulož si prvního klienta a příště ho jen vybereš ze seznamu.",
+          "hint": "Stačí jméno nebo název firmy, zbytek doplníš kdykoli.",
+          "email": "E-mail pro faktury"
+        },
+        "invoice": {
+          "bubble": "Poslední krok! Tvoje údaje se na fakturu doplní samy, klienta vybereš ze seznamu.",
+          "hint": "Doplníš položky a cenu, zbytek je připravený.",
+          "cta": "Vytvořit první fakturu"
+        },
+        "praise": {
+          "title": "První faktura je hotová!",
+          "text": "Faktura {number} pro {client} je uložená. Šlo ti to skvěle.",
+          "textShort": "Faktura {number} je uložená. Šlo ti to skvěle.",
+          "stepsDone": "Splněné kroky: 3 ze 3",
+          "email": "Poslat klientovi e-mailem",
+          "pdf": "Stáhnout PDF",
+          "close": "Zavřít"
+        }
       }
     },
     "en": {
@@ -2205,7 +2293,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Sign in",
-        "signUp": "Start free"
+        "signUp": "Start free",
+        "generator": "Invoice generator",
+        "templates": "Invoice templates",
+        "guides": "Guides"
       },
       "footer": {
         "tagline": "Invoicing for freelancers and the self-employed.",
@@ -2221,7 +2312,12 @@
         "gdpr": "Privacy policy",
         "terms": "Terms of service",
         "rights": "© {year} Fakturo. All rights reserved.",
-        "generator": "Invoice generator"
+        "generator": "Invoice generator",
+        "freeInvoice": "Free online invoice",
+        "onlineInvoices": "Online invoicing",
+        "createInvoice": "How to create an invoice",
+        "guideNoVat": "Invoice without VAT",
+        "editorial": "How we write guides"
       },
       "sidebar": {
         "groupMain": "Main",
@@ -2399,7 +2495,7 @@
           "pdfEmailQr": "PDF, email sending and QR payment",
           "clientLink": "Invoice link for your client",
           "ares": "Company lookup in ARES",
-          "bankMatching": "Payment matching from bank statements",
+          "bankMatching": "Payment matching from an uploaded bank statement",
           "currencies": "Foreign currencies with live exchange rates",
           "quotes": "Quotes",
           "expenses": "Expenses and receipts",
@@ -2444,8 +2540,8 @@
             "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
           },
           {
-            "title": "Payments match themselves",
-            "text": "Upload a bank statement and Fakturo works out which payment belongs to which invoice. No manual checking."
+            "title": "Paid? You will see it from the statement",
+            "text": "Upload a bank statement and Fakturo suggests which invoices are paid. You confirm it."
           },
           {
             "title": "No busywork",
@@ -2459,8 +2555,15 @@
         "rowSpeedTitle": "From your details to a finished invoice",
         "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Payments match automatically",
-        "rowBankText": "Upload a bank statement and Fakturo recognises which payment belongs to which invoice. Mark them paid with a single click.",
+        "rowBankTitle": "Who paid? Upload a statement and you will see.",
+        "rowBankText": "Download a statement from your online banking and upload it to Fakturo. The app compares payment amounts and currencies with your invoices and suggests which ones are paid. You review them and mark them paid with one click.",
+        "rowBankBadge": "Works in the free plan too",
+        "rowBankSteps": [
+          "Download a bank statement (CSV, ABO, GPC or TXT)",
+          "Upload it in Settings (Fakturo finds matches by amount and currency)",
+          "Confirm the matches (invoices are marked paid only after you confirm)"
+        ],
+        "rowBankNote": "Fakturo does not connect to your bank and cannot see your account. It only works with the statement you upload yourself.",
         "rowAutoTag": "Automation",
         "rowAutoTitle": "Recurring invoices without the work",
         "rowAutoText": "A monthly retainer with a client? Set up a schedule — Fakturo issues and sends the invoice by itself.",
@@ -2705,7 +2808,7 @@
             "title": "Payment tracking",
             "desc": "Know what’s paid and what’s outstanding — without a spreadsheet.",
             "items": [
-              "Payment matching from uploaded bank statements (CSV)",
+              "Matching from an uploaded statement (CSV, ABO, GPC or TXT) by amount and currency, only after you confirm. This is not a bank connection.",
               "Reminders — first, second, third. You set the tone.",
               "A clear dashboard — paid, pending, overdue",
               "A link to the invoice your client can open and pay",
@@ -2780,7 +2883,7 @@
         "metaTitle": "Recurring invoices: automatic monthly invoicing – Fakturo",
         "metaDescription": "Create an invoice once. Send it every month automatically. Ideal for retainers, subscriptions and repeat work.",
         "badge": "Part of the Pro plan",
-        "titleA": "Create an invoice once",
+        "titleA": "Recurring invoices: automatic monthly invoicing",
         "titleB": "Send it every month automatically",
         "text": "Ideal for retainers, subscriptions and repeat work. Set it up once, then look after your work — not the paperwork.",
         "cta": "Try it free",
@@ -3263,7 +3366,10 @@
         "viesValidNamed": "VAT number is valid in VIES ({name}).",
         "viesInvalid": "VAT number is not valid in VIES.",
         "viesInvalidInput": "Invalid VAT format for VIES.",
-        "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice."
+        "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice.",
+        "savedButton": "Saved",
+        "savedDraft": "Draft saved",
+        "savedIssued": "Invoice saved"
       },
       "recurringForm": {
         "title": "New recurring invoice",
@@ -3652,7 +3758,19 @@
           "deleted": "{count, plural, one {# invoice deleted} other {# invoices deleted}}",
           "skipped": "{count, plural, one {# document was not deleted} other {# documents were not deleted}} (issued or no longer exists).",
           "failed": "The invoices could not be deleted. Please try again."
-        }
+        },
+        "searchShort": "Client or number",
+        "periodLabel": "Period",
+        "statusLabel": "Document status",
+        "period": {
+          "year": "This year",
+          "month": "This month",
+          "lastMonth": "Last month",
+          "lastYear": "Last year",
+          "all": "All time"
+        },
+        "summary": "{count, plural, one {# document} other {# documents}}",
+        "summaryOverdue": "overdue <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Back to clients",
@@ -3849,7 +3967,7 @@
         "done": "Done",
         "markedPaid": "{count, plural, one {# invoice marked} other {# invoices marked}} as paid.",
         "uploadAnother": "Upload another statement",
-        "intro": "Export a statement from your online banking (CSV) and upload it here. Fakturo finds the payments for your invoices and marks them as paid once you confirm.",
+        "intro": "Export a statement from your online banking (CSV, ABO, GPC or TXT) and upload it here. Fakturo suggests matches by amount and currency and marks invoices as paid after you confirm.",
         "processing": "Processing statement…",
         "drop": "Drop a statement here or click to choose",
         "loaded": "Loaded <b>{count}</b> transactions",
@@ -3867,6 +3985,15 @@
         "save": "Save and reload",
         "hint": "Existing invoices won’t change."
       },
+      "messagesPage": {
+        "title": "Messages",
+        "subtitle": "Your messages with Fakturo: support questions, ideas, data import requests and contact form messages. Newest first.",
+        "empty": "No messages yet.",
+        "loadFailed": "Messages could not be loaded right now. Please try again shortly.",
+        "sourceContact": "Contact form",
+        "sourceApp": "From the app",
+        "sourceImport": "Data import"
+      },
       "settingsPage": {
         "yourName": "Your name",
         "navSubscription": "Subscription",
@@ -3877,6 +4004,7 @@
         "navMatching": "Payment matching",
         "navExport": "Data export",
         "navCursor": "Cursor",
+        "navAdmin": "Admin",
         "navAria": "Settings sections",
         "title": "Settings",
         "subtitle": "Subscription, invoice details and automation",
@@ -3897,7 +4025,7 @@
         "remindersUpsellTitle": "Automatic reminders",
         "remindersUpsell": "Fakturo sends your client a reminder before and after the due date — part of the Pro plan.",
         "matchingTitle": "Manual payment matching",
-        "matchingText": "Upload a bank statement and your invoices are marked as paid automatically.",
+        "matchingText": "Upload a bank statement and Fakturo suggests which invoices are paid.",
         "exportTitle": "Data export",
         "exportText": "Your data is yours. Open the CSV in Excel; download PDFs from each invoice.",
         "exportInvoices": "Invoices (CSV)",
@@ -3906,6 +4034,8 @@
         "accountant": "Records for your accountant",
         "cursorTitle": "Cursor",
         "cursorText": "How the cursor looks in the app. Applies to this browser and device only.",
+        "adminTitle": "Fakturo admin",
+        "adminText": "Bulk reminders and discount coupons. Visible to admins only.",
         "exportYear": "Export year",
         "accountingTitle": "Accounting software exports",
         "accountingUpsell": "UBL, Xero, QuickBooks and a link your accountant downloads everything from — from the Start plan.",
@@ -4144,6 +4274,52 @@
         "invoicesTitle": "Issued invoices {year}",
         "empty": "There are no issued invoices in this year.",
         "footer": "This link is read-only. The account owner can revoke it at any time."
+      },
+      "onboarding": {
+        "stepOf": "Step {step} of {total}",
+        "steps": {
+          "supplier": "Your details",
+          "client": "First client",
+          "invoice": "First invoice"
+        },
+        "close": "Close the guide",
+        "later": "I’ll do it later",
+        "continue": "Continue",
+        "aresLoad": "Load from ARES",
+        "aresFailed": "We couldn’t find the company in ARES. Please fill in the details manually.",
+        "saveFailed": "Saving failed. Try again or finish it later.",
+        "nameRequired": "Enter a name or company name.",
+        "reopen": "Show the first invoice guide",
+        "name": "Name or company name",
+        "address": "Street and number",
+        "city": "City",
+        "zip": "Postcode",
+        "supplier": {
+          "bubble": "Hi, I’m Faktík! Let’s start with your details. You enter them once and they fill in on every invoice.",
+          "hintAres": "Your company ID is enough, we’ll fill in the rest from ARES.",
+          "hint": "They appear on every invoice you send.",
+          "bank": "Bank account",
+          "bankPlaceholder": "e.g. GB29 NWBK 6016 1331 9268 19"
+        },
+        "client": {
+          "bubble": "Great! Who will you invoice? Save your first client and next time just pick them from the list.",
+          "hint": "A name is enough, you can add the rest any time.",
+          "email": "Email for invoices"
+        },
+        "invoice": {
+          "bubble": "Last step! Your details fill in automatically and you pick the client from the list.",
+          "hint": "Add the items and price, everything else is ready.",
+          "cta": "Create my first invoice"
+        },
+        "praise": {
+          "title": "Your first invoice is done!",
+          "text": "Invoice {number} for {client} is saved. Great job.",
+          "textShort": "Invoice {number} is saved. Great job.",
+          "stepsDone": "Steps completed: 3 of 3",
+          "email": "Email it to the client",
+          "pdf": "Download PDF",
+          "close": "Close"
+        }
       }
     },
     "de": {
@@ -4212,7 +4388,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Anmelden",
-        "signUp": "Kostenlos starten"
+        "signUp": "Kostenlos starten",
+        "generator": "Rechnungsgenerator",
+        "templates": "Rechnungsvorlagen",
+        "guides": "Anleitungen"
       },
       "footer": {
         "tagline": "Rechnungen für Freelancer und Selbstständige.",
@@ -4228,7 +4407,12 @@
         "gdpr": "Datenschutzerklärung",
         "terms": "AGB",
         "rights": "© {year} Fakturo. Alle Rechte vorbehalten.",
-        "generator": "Rechnungsgenerator"
+        "generator": "Rechnungsgenerator",
+        "freeInvoice": "Kostenlose Online-Rechnung",
+        "onlineInvoices": "Online-Rechnungen",
+        "createInvoice": "Rechnung online erstellen",
+        "guideNoVat": "Rechnung ohne USt.",
+        "editorial": "Wie wir Anleitungen schreiben"
       },
       "sidebar": {
         "groupMain": "Hauptmenü",
@@ -4350,8 +4534,8 @@
             "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
           },
           {
-            "title": "Zahlungen ordnen sich selbst zu",
-            "text": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Ohne manuelles Abgleichen."
+            "title": "Bezahlt? Das siehst du am Auszug",
+            "text": "Du lädst einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
           },
           {
             "title": "Keine Handarbeit",
@@ -4365,8 +4549,15 @@
         "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
         "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Zahlungen werden automatisch zugeordnet",
-        "rowBankText": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Mit einem Klick markierst du sie als bezahlt.",
+        "rowBankTitle": "Wer hat bezahlt? Lade den Auszug hoch und du siehst es.",
+        "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Betrag und Währung der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
+        "rowBankBadge": "Funktioniert auch im kostenlosen Tarif",
+        "rowBankSteps": [
+          "Lade einen Kontoauszug herunter (CSV, ABO, GPC oder TXT)",
+          "Lade ihn in den Einstellungen hoch (Fakturo findet Übereinstimmungen nach Betrag und Währung)",
+          "Bestätige die Übereinstimmungen (Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert)"
+        ],
+        "rowBankNote": "Fakturo verbindet sich nicht mit deiner Bank und sieht dein Konto nicht. Es arbeitet nur mit dem Auszug, den du selbst hochlädst.",
         "rowAutoTag": "Automatisierung",
         "rowAutoTitle": "Wiederkehrende Rechnungen ohne Aufwand",
         "rowAutoText": "Monatliches Retainer mit einem Kunden? Lege einen Rhythmus fest – Fakturo erstellt und versendet die Rechnung von selbst.",
@@ -4565,7 +4756,7 @@
           "pdfEmailQr": "PDF, Versand per E-Mail und QR-Zahlung",
           "clientLink": "Rechnungslink für deinen Kunden",
           "ares": "Firmensuche in ARES",
-          "bankMatching": "Zahlungsabgleich per Kontoauszug",
+          "bankMatching": "Zahlungsabgleich aus einem hochgeladenen Kontoauszug",
           "currencies": "Fremdwährungen mit aktuellen Wechselkursen",
           "quotes": "Angebote",
           "expenses": "Ausgaben und Belege",
@@ -4712,7 +4903,7 @@
             "title": "Zahlungsverfolgung",
             "desc": "Du weißt, was bezahlt und was offen ist – ohne Tabelle.",
             "items": [
-              "Zahlungsabgleich per hochgeladenem Kontoauszug (CSV)",
+              "Abgleich aus einem hochgeladenen Kontoauszug (CSV, ABO, GPC oder TXT) nach Betrag und Währung, erst nach deiner Bestätigung. Keine Bankanbindung.",
               "Zahlungserinnerungen – erste, zweite, dritte. Den Ton legst du fest.",
               "Ein übersichtliches Dashboard – bezahlt, offen, überfällig",
               "Ein Link zur Rechnung, den dein Kunde öffnen und bezahlen kann",
@@ -4787,7 +4978,7 @@
         "metaTitle": "Wiederkehrende Rechnungen: jeden Monat automatisch – Fakturo",
         "metaDescription": "Erstelle eine Rechnung einmal und versende sie jeden Monat automatisch. Ideal für Retainer, Abos und Folgeaufträge.",
         "badge": "Teil des Pro-Tarifs",
-        "titleA": "Eine Rechnung einmal erstellen",
+        "titleA": "Regelmäßige Rechnungsstellung: automatische Wiederholungsrechnungen",
         "titleB": "Jeden Monat automatisch versenden",
         "text": "Ideal für Retainer, Abos und Folgeaufträge. Richte es einmal ein und kümmere dich dann um deine Arbeit – nicht um den Papierkram.",
         "cta": "Kostenlos ausprobieren",
@@ -5270,7 +5461,10 @@
         "viesValidNamed": "USt-IdNr. ist in VIES gültig ({name}).",
         "viesInvalid": "USt-IdNr. ist in VIES ungültig.",
         "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
-        "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen."
+        "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen.",
+        "savedButton": "Gespeichert",
+        "savedDraft": "Entwurf gespeichert",
+        "savedIssued": "Rechnung gespeichert"
       },
       "recurringForm": {
         "title": "Neue wiederkehrende Rechnung",
@@ -5659,7 +5853,19 @@
           "deleted": "{count, plural, one {# Rechnung gelöscht} other {# Rechnungen gelöscht}}",
           "skipped": "{count, plural, one {# Beleg wurde nicht gelöscht} other {# Belege wurden nicht gelöscht}} (ausgestellt oder nicht mehr vorhanden).",
           "failed": "Die Rechnungen konnten nicht gelöscht werden. Bitte versuche es erneut."
-        }
+        },
+        "searchShort": "Kunde oder Nummer",
+        "periodLabel": "Zeitraum",
+        "statusLabel": "Belegstatus",
+        "period": {
+          "year": "Dieses Jahr",
+          "month": "Dieser Monat",
+          "lastMonth": "Letzter Monat",
+          "lastYear": "Letztes Jahr",
+          "all": "Gesamter Zeitraum"
+        },
+        "summary": "{count, plural, one {# Beleg} other {# Belege}}",
+        "summaryOverdue": "überfällig <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Zurück zu den Kunden",
@@ -5856,7 +6062,7 @@
         "done": "Fertig",
         "markedPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markiert.",
         "uploadAnother": "Weiteren Kontoauszug hochladen",
-        "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV) und lade ihn hier hoch. Fakturo findet die Zahlungen zu deinen Rechnungen und markiert sie nach deiner Bestätigung als bezahlt.",
+        "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV, ABO, GPC oder TXT) und lade ihn hier hoch. Fakturo schlägt Übereinstimmungen nach Betrag und Währung vor und markiert Rechnungen nach deiner Bestätigung als bezahlt.",
         "processing": "Kontoauszug wird verarbeitet…",
         "drop": "Kontoauszug hier ablegen oder zum Auswählen klicken",
         "loaded": "<b>{count}</b> Transaktionen geladen",
@@ -5874,6 +6080,15 @@
         "save": "Speichern und neu laden",
         "hint": "Bestehende Rechnungen ändern sich nicht."
       },
+      "messagesPage": {
+        "title": "Nachrichten",
+        "subtitle": "Deine Nachrichten mit Fakturo: Supportfragen, Ideen, Anfragen zur Datenübernahme und Nachrichten aus dem Kontaktformular. Neueste zuerst.",
+        "empty": "Noch keine Nachrichten.",
+        "loadFailed": "Die Nachrichten konnten gerade nicht geladen werden. Versuche es gleich noch einmal.",
+        "sourceContact": "Kontaktformular",
+        "sourceApp": "Aus der App",
+        "sourceImport": "Datenübernahme"
+      },
       "settingsPage": {
         "yourName": "Dein Name",
         "navSubscription": "Abonnement",
@@ -5884,6 +6099,7 @@
         "navMatching": "Zahlungsabgleich",
         "navExport": "Datenexport",
         "navCursor": "Cursor",
+        "navAdmin": "Verwaltung",
         "navAria": "Bereiche der Einstellungen",
         "title": "Einstellungen",
         "subtitle": "Abonnement, Rechnungsangaben und Automatisierung",
@@ -5904,7 +6120,7 @@
         "remindersUpsellTitle": "Automatische Zahlungserinnerungen",
         "remindersUpsell": "Fakturo sendet deinem Kunden vor und nach dem Fälligkeitsdatum eine Erinnerung – Teil des Pro-Tarifs.",
         "matchingTitle": "Manueller Zahlungsabgleich",
-        "matchingText": "Lade einen Kontoauszug hoch, und deine Rechnungen werden automatisch als bezahlt markiert.",
+        "matchingText": "Lade einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind.",
         "exportTitle": "Datenexport",
         "exportText": "Deine Daten gehören dir. Öffne die CSV in Excel; PDFs lädst du bei jeder Rechnung herunter.",
         "exportInvoices": "Rechnungen (CSV)",
@@ -5913,6 +6129,8 @@
         "accountant": "Unterlagen für deine Steuerberatung",
         "cursorTitle": "Cursor",
         "cursorText": "Wie der Cursor in der App aussieht. Gilt nur für diesen Browser und dieses Gerät.",
+        "adminTitle": "Fakturo-Verwaltung",
+        "adminText": "Sammel-Mahnungen und Rabattgutscheine. Nur für Administratoren sichtbar.",
         "exportYear": "Exportjahr",
         "accountingTitle": "Exporte für Buchhaltungsprogramme",
         "accountingUpsell": "UBL, Xero, QuickBooks und ein Link, über den deine Buchhaltung alles selbst lädt – ab dem Tarif Start.",
@@ -6151,6 +6369,52 @@
         "invoicesTitle": "Ausgestellte Rechnungen {year}",
         "empty": "In diesem Jahr gibt es keine ausgestellten Rechnungen.",
         "footer": "Der Link ist schreibgeschützt. Der Kontoinhaber kann ihn jederzeit widerrufen."
+      },
+      "onboarding": {
+        "stepOf": "Schritt {step} von {total}",
+        "steps": {
+          "supplier": "Deine Daten",
+          "client": "Erster Kunde",
+          "invoice": "Erste Rechnung"
+        },
+        "close": "Anleitung schließen",
+        "later": "Später ergänzen",
+        "continue": "Weiter",
+        "aresLoad": "Aus ARES laden",
+        "aresFailed": "Die Firma wurde in ARES nicht gefunden. Bitte gib die Daten manuell ein.",
+        "saveFailed": "Speichern fehlgeschlagen. Versuche es erneut oder ergänze es später.",
+        "nameRequired": "Gib einen Namen oder Firmennamen ein.",
+        "reopen": "Anleitung zur ersten Rechnung anzeigen",
+        "name": "Name oder Firmenname",
+        "address": "Straße und Hausnummer",
+        "city": "Ort",
+        "zip": "PLZ",
+        "supplier": {
+          "bubble": "Hallo, ich bin Faktík! Wir beginnen mit deinen Daten. Du gibst sie einmal ein, danach stehen sie auf jeder Rechnung.",
+          "hintAres": "Die IČO genügt, den Rest ergänzen wir aus ARES.",
+          "hint": "Sie erscheinen auf jeder deiner Rechnungen.",
+          "bank": "Bankkonto",
+          "bankPlaceholder": "z. B. DE89 3704 0044 0532 0130 00"
+        },
+        "client": {
+          "bubble": "Super! Wem stellst du Rechnungen? Speichere deinen ersten Kunden, beim nächsten Mal wählst du ihn einfach aus.",
+          "hint": "Ein Name genügt, den Rest kannst du jederzeit ergänzen.",
+          "email": "E-Mail für Rechnungen"
+        },
+        "invoice": {
+          "bubble": "Letzter Schritt! Deine Daten werden automatisch ergänzt, den Kunden wählst du aus der Liste.",
+          "hint": "Ergänze Positionen und Preis, der Rest ist vorbereitet.",
+          "cta": "Erste Rechnung erstellen"
+        },
+        "praise": {
+          "title": "Deine erste Rechnung ist fertig!",
+          "text": "Rechnung {number} für {client} ist gespeichert. Super gemacht.",
+          "textShort": "Rechnung {number} ist gespeichert. Super gemacht.",
+          "stepsDone": "Erledigte Schritte: 3 von 3",
+          "email": "Per E-Mail an den Kunden senden",
+          "pdf": "PDF herunterladen",
+          "close": "Schließen"
+        }
       }
     },
     "fr": {
@@ -6219,7 +6483,10 @@
         "faq": "FAQ",
         "dashboard": "Tableau de bord",
         "signIn": "Se connecter",
-        "signUp": "Commencer gratuitement"
+        "signUp": "Commencer gratuitement",
+        "generator": "Générateur de factures",
+        "templates": "Modèles de factures",
+        "guides": "Guides"
       },
       "footer": {
         "tagline": "La facturation pour indépendants et freelances.",
@@ -6235,7 +6502,12 @@
         "gdpr": "Politique de confidentialité",
         "terms": "Conditions générales",
         "rights": "© {year} Fakturo. Tous droits réservés.",
-        "generator": "Générateur de factures"
+        "generator": "Générateur de factures",
+        "freeInvoice": "Facture en ligne gratuite",
+        "onlineInvoices": "Factures en ligne",
+        "createInvoice": "Créer une facture en ligne",
+        "guideNoVat": "Facture sans TVA",
+        "editorial": "Comment nous rédigeons les guides"
       },
       "sidebar": {
         "groupMain": "Principal",
@@ -6357,8 +6629,8 @@
             "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
           },
           {
-            "title": "Les paiements se rapprochent tout seuls",
-            "text": "Importez un relevé bancaire et Fakturo détermine quel paiement correspond à quelle facture. Sans pointage manuel."
+            "title": "Payée ? Vous le verrez sur le relevé",
+            "text": "Vous importez un relevé bancaire et Fakturo propose les factures payées. Vous confirmez."
           },
           {
             "title": "Zéro tâche manuelle",
@@ -6372,8 +6644,15 @@
         "rowSpeedTitle": "De vos coordonnées à la facture terminée",
         "rowSpeedText": "Modèles, saisie automatique des clients et des lignes, taux de TVA de votre pays. Fakturo retient votre façon de travailler et propose ce que vous utilisez vraiment.",
         "rowBankTag": "Banque",
-        "rowBankTitle": "Les paiements se rapprochent automatiquement",
-        "rowBankText": "Importez un relevé bancaire et Fakturo reconnaît quel paiement correspond à quelle facture. Marquez-les comme payées en un clic.",
+        "rowBankTitle": "Qui a payé ? Importez un relevé et vous le verrez.",
+        "rowBankText": "Téléchargez un relevé depuis votre banque en ligne et importez-le dans Fakturo. L’application compare les montants et les devises des paiements avec vos factures et propose celles qui sont payées. Vous les vérifiez et les marquez d’un clic.",
+        "rowBankBadge": "Fonctionne aussi dans la formule gratuite",
+        "rowBankSteps": [
+          "Téléchargez un relevé bancaire (CSV, ABO, GPC ou TXT)",
+          "Importez-le dans les paramètres (Fakturo trouve les correspondances selon le montant et la devise)",
+          "Confirmez les correspondances (les factures ne sont marquées comme payées qu’après votre confirmation)"
+        ],
+        "rowBankNote": "Fakturo ne se connecte pas à votre banque et ne voit pas votre compte. Il n’utilise que le relevé que vous importez vous-même.",
         "rowAutoTag": "Automatisation",
         "rowAutoTitle": "Des factures récurrentes sans effort",
         "rowAutoText": "Un forfait mensuel avec un client ? Définissez un rythme : Fakturo émet et envoie la facture de lui-même.",
@@ -6572,7 +6851,7 @@
           "pdfEmailQr": "PDF, envoi par e-mail et paiement par QR code",
           "clientLink": "Lien de facture pour votre client",
           "ares": "Recherche d’entreprise dans ARES",
-          "bankMatching": "Rapprochement des paiements depuis les relevés bancaires",
+          "bankMatching": "Rapprochement des paiements à partir d’un relevé bancaire importé",
           "currencies": "Devises étrangères avec taux de change en direct",
           "quotes": "Devis",
           "expenses": "Dépenses et justificatifs",
@@ -6719,7 +6998,7 @@
             "title": "Suivi des paiements",
             "desc": "Sachez ce qui est payé et ce qui reste dû, sans tableur.",
             "items": [
-              "Rapprochement des paiements depuis un relevé bancaire importé (CSV)",
+              "Rapprochement à partir d’un relevé importé (CSV, ABO, GPC ou TXT) selon le montant et la devise, uniquement après votre confirmation. Ce n’est pas une connexion bancaire.",
               "Relances : première, deuxième, troisième. Vous choisissez le ton.",
               "Un tableau de bord clair : payé, en attente, en retard",
               "Un lien vers la facture que votre client peut ouvrir et payer",
@@ -6794,7 +7073,7 @@
         "metaTitle": "Factures récurrentes : facturation automatique chaque mois – Fakturo",
         "metaDescription": "Créez une facture une fois. Envoyez-la chaque mois automatiquement. Idéal pour les forfaits, les abonnements et les missions répétées.",
         "badge": "Inclus dans la formule Pro",
-        "titleA": "Créez une facture une fois",
+        "titleA": "Facturation récurrente : factures automatiques chaque mois",
         "titleB": "Envoyez-la chaque mois automatiquement",
         "text": "Idéal pour les forfaits, les abonnements et les missions répétées. Configurez-le une fois, puis occupez-vous de votre travail, pas de la paperasse.",
         "cta": "Essayer gratuitement",
@@ -7277,7 +7556,10 @@
         "viesValidNamed": "Le n° de TVA est valide dans VIES ({name}).",
         "viesInvalid": "Le n° de TVA n’est pas valide dans VIES.",
         "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
-        "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture."
+        "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture.",
+        "savedButton": "Enregistré",
+        "savedDraft": "Brouillon enregistré",
+        "savedIssued": "Facture enregistrée"
       },
       "recurringForm": {
         "title": "Nouvelle facture récurrente",
@@ -7666,7 +7948,19 @@
           "deleted": "{count, plural, one {# facture supprimée} other {# factures supprimées}}",
           "skipped": "{count, plural, one {# document n’a pas été supprimé} other {# documents n’ont pas été supprimés}} (émis ou introuvable).",
           "failed": "Impossible de supprimer les factures. Réessayez."
-        }
+        },
+        "searchShort": "Client ou numéro",
+        "periodLabel": "Période",
+        "statusLabel": "Statut du document",
+        "period": {
+          "year": "Cette année",
+          "month": "Ce mois-ci",
+          "lastMonth": "Le mois dernier",
+          "lastYear": "L’année dernière",
+          "all": "Toute la période"
+        },
+        "summary": "{count, plural, one {# document} other {# documents}}",
+        "summaryOverdue": "en retard <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Retour aux clients",
@@ -7863,7 +8157,7 @@
         "done": "Terminé",
         "markedPaid": "{count, plural, one {# facture marquée comme payée} other {# factures marquées comme payées}}.",
         "uploadAnother": "Importer un autre relevé",
-        "intro": "Exportez un relevé depuis votre banque en ligne (CSV) et importez-le ici. Fakturo retrouve les paiements de vos factures et les marque comme payées après votre confirmation.",
+        "intro": "Exportez un relevé depuis votre banque en ligne (CSV, ABO, GPC ou TXT) et importez-le ici. Fakturo propose des correspondances selon le montant et la devise et marque les factures comme payées après votre confirmation.",
         "processing": "Traitement du relevé…",
         "drop": "Déposez un relevé ici ou cliquez pour en choisir un",
         "loaded": "<b>{count}</b> transactions chargées",
@@ -7881,6 +8175,15 @@
         "save": "Enregistrer et recharger",
         "hint": "Les factures existantes ne changent pas."
       },
+      "messagesPage": {
+        "title": "Messages",
+        "subtitle": "Vos messages avec Fakturo : questions au support, idées, demandes d’import de données et messages du formulaire de contact. Les plus récents en premier.",
+        "empty": "Aucun message pour l’instant.",
+        "loadFailed": "Impossible de charger les messages pour le moment. Réessayez dans un instant.",
+        "sourceContact": "Formulaire de contact",
+        "sourceApp": "Depuis l’application",
+        "sourceImport": "Import de données"
+      },
       "settingsPage": {
         "yourName": "Votre nom",
         "navSubscription": "Abonnement",
@@ -7891,6 +8194,7 @@
         "navMatching": "Rapprochement des paiements",
         "navExport": "Export des données",
         "navCursor": "Curseur",
+        "navAdmin": "Administration",
         "navAria": "Sections des paramètres",
         "title": "Paramètres",
         "subtitle": "Abonnement, informations de facturation et automatisation",
@@ -7911,7 +8215,7 @@
         "remindersUpsellTitle": "Relances automatiques",
         "remindersUpsell": "Fakturo envoie une relance à votre client avant et après l’échéance : inclus dans la formule Pro.",
         "matchingTitle": "Rapprochement manuel des paiements",
-        "matchingText": "Importez un relevé bancaire et vos factures sont marquées comme payées automatiquement.",
+        "matchingText": "Importez un relevé bancaire et Fakturo propose les factures qui sont payées.",
         "exportTitle": "Export des données",
         "exportText": "Vos données vous appartiennent. Ouvrez le CSV dans Excel ; téléchargez les PDF depuis chaque facture.",
         "exportInvoices": "Factures (CSV)",
@@ -7920,6 +8224,8 @@
         "accountant": "Justificatifs pour votre comptable",
         "cursorTitle": "Curseur",
         "cursorText": "L’apparence du curseur dans l’application. S’applique uniquement à ce navigateur et à cet appareil.",
+        "adminTitle": "Administration Fakturo",
+        "adminText": "Relances groupées et codes de réduction. Visible uniquement par les administrateurs.",
         "exportYear": "Année d’export",
         "accountingTitle": "Exports vers les logiciels comptables",
         "accountingUpsell": "UBL, Xero, QuickBooks et un lien pour que votre comptable télécharge tout lui-même — dès la formule Start.",
@@ -8158,6 +8464,52 @@
         "invoicesTitle": "Factures émises en {year}",
         "empty": "Aucune facture émise cette année.",
         "footer": "Ce lien est en lecture seule. Le titulaire du compte peut le révoquer à tout moment."
+      },
+      "onboarding": {
+        "stepOf": "Étape {step} sur {total}",
+        "steps": {
+          "supplier": "Vos coordonnées",
+          "client": "Premier client",
+          "invoice": "Première facture"
+        },
+        "close": "Fermer le guide",
+        "later": "Je le ferai plus tard",
+        "continue": "Continuer",
+        "aresLoad": "Charger depuis ARES",
+        "aresFailed": "Entreprise introuvable dans ARES. Saisissez les informations manuellement.",
+        "saveFailed": "L’enregistrement a échoué. Réessayez ou complétez plus tard.",
+        "nameRequired": "Saisissez un nom ou une raison sociale.",
+        "reopen": "Afficher le guide de première facture",
+        "name": "Nom ou raison sociale",
+        "address": "Adresse",
+        "city": "Ville",
+        "zip": "Code postal",
+        "supplier": {
+          "bubble": "Bonjour, je suis Faktík ! Commençons par vos coordonnées. Saisies une fois, elles se rempliront sur chaque facture.",
+          "hintAres": "Le numéro IČO suffit, nous compléterons le reste depuis ARES.",
+          "hint": "Elles figureront sur chacune de vos factures.",
+          "bank": "Compte bancaire",
+          "bankPlaceholder": "ex. FR76 3000 6000 0112 3456 7890 189"
+        },
+        "client": {
+          "bubble": "Super ! À qui allez-vous facturer ? Enregistrez votre premier client, la prochaine fois il suffira de le choisir.",
+          "hint": "Un nom suffit, le reste peut être complété à tout moment.",
+          "email": "E-mail pour les factures"
+        },
+        "invoice": {
+          "bubble": "Dernière étape ! Vos coordonnées se remplissent toutes seules et vous choisissez le client dans la liste.",
+          "hint": "Ajoutez les lignes et le prix, le reste est prêt.",
+          "cta": "Créer ma première facture"
+        },
+        "praise": {
+          "title": "Votre première facture est prête !",
+          "text": "La facture {number} pour {client} est enregistrée. Bravo.",
+          "textShort": "La facture {number} est enregistrée. Bravo.",
+          "stepsDone": "Étapes terminées : 3 sur 3",
+          "email": "Envoyer au client par e-mail",
+          "pdf": "Télécharger le PDF",
+          "close": "Fermer"
+        }
       }
     },
     "es": {
@@ -8226,7 +8578,10 @@
         "faq": "Preguntas frecuentes",
         "dashboard": "Panel de control",
         "signIn": "Iniciar sesión",
-        "signUp": "Empieza gratis"
+        "signUp": "Empieza gratis",
+        "generator": "Generador de facturas",
+        "templates": "Plantillas de facturas",
+        "guides": "Guías"
       },
       "footer": {
         "tagline": "Facturación para autónomos y trabajadores por cuenta propia.",
@@ -8242,7 +8597,12 @@
         "gdpr": "Política de privacidad",
         "terms": "Condiciones de uso",
         "rights": "© {year} Fakturo. Todos los derechos reservados.",
-        "generator": "Generador de facturas"
+        "generator": "Generador de facturas",
+        "freeInvoice": "Factura online gratis",
+        "onlineInvoices": "Facturas online",
+        "createInvoice": "Crear una factura online",
+        "guideNoVat": "Factura sin IVA",
+        "editorial": "Cómo escribimos las guías"
       },
       "sidebar": {
         "groupMain": "Principal",
@@ -8420,7 +8780,7 @@
           "pdfEmailQr": "PDF, envío por correo electrónico y pago mediante código QR",
           "clientLink": "Enlace a la factura para tu cliente",
           "ares": "Búsqueda de empresas en ARES",
-          "bankMatching": "Conciliación de pagos a partir de extractos bancarios",
+          "bankMatching": "Conciliación de pagos a partir de un extracto bancario subido",
           "currencies": "Divisas extranjeras con tipos de cambio en tiempo real",
           "quotes": "Presupuestos",
           "expenses": "Gastos y recibos",
@@ -8465,8 +8825,8 @@
             "text": "Guarda los datos del cliente, añade conceptos y descarga el PDF. Reutiliza los mismos datos en tu próximo trabajo."
           },
           {
-            "title": "Los pagos se emparejan automáticamente",
-            "text": "Sube un extracto bancario y Fakturo se encarga de asignar cada pago a la factura correspondiente. Sin necesidad de comprobarlo a mano."
+            "title": "¿Pagada? Lo verás en el extracto",
+            "text": "Subes un extracto bancario y Fakturo sugiere qué facturas están pagadas. Tú lo confirmas."
           },
           {
             "title": "Sin tareas rutinarias",
@@ -8480,8 +8840,15 @@
         "rowSpeedTitle": "De tus datos a una factura terminada",
         "rowSpeedText": "Plantillas, autocompletado de clientes y artículos, tipos de IVA de tu país. Fakturo recuerda cómo trabajas y te ofrece lo que realmente usas.",
         "rowBankTag": "Banco",
-        "rowBankTitle": "Los pagos se sincronizan automáticamente",
-        "rowBankText": "Sube un extracto bancario y Fakturo reconoce qué pago corresponde a cada factura. Márcalas como pagadas con un solo clic.",
+        "rowBankTitle": "¿Quién ha pagado? Sube el extracto y lo verás.",
+        "rowBankText": "Descarga un extracto de tu banca en línea y súbelo a Fakturo. La aplicación compara los importes y las divisas de los pagos con tus facturas y sugiere cuáles están pagadas. Tú las revisas y las marcas con un clic.",
+        "rowBankBadge": "También funciona en la versión gratuita",
+        "rowBankSteps": [
+          "Descarga un extracto bancario (CSV, ABO, GPC o TXT)",
+          "Súbelo en Ajustes (Fakturo encuentra coincidencias por importe y divisa)",
+          "Confirma las coincidencias (las facturas se marcan como pagadas solo después de tu confirmación)"
+        ],
+        "rowBankNote": "Fakturo no se conecta a tu banco ni ve tu cuenta. Solo trabaja con el extracto que subes tú.",
         "rowAutoTag": "Automatización",
         "rowAutoTitle": "Facturas periódicas sin trabajo extra",
         "rowAutoText": "¿Tienes un contrato mensual con un cliente? Configura un calendario: Fakturo se encarga de generar y enviar la factura automáticamente.",
@@ -8726,7 +9093,7 @@
             "title": "Seguimiento de pagos",
             "desc": "Entérate de lo que está pagado y lo que queda pendiente, sin necesidad de una hoja de cálculo.",
             "items": [
-              "Conciliación de pagos a partir de extractos bancarios subidos (CSV)",
+              "Conciliación a partir de un extracto subido (CSV, ABO, GPC o TXT) por importe y divisa, solo tras tu confirmación. No es una conexión con el banco.",
               "Recordatorios: primero, segundo, tercero. Tú marcas el tono.",
               "Un panel de control claro: pagadas, pendientes, vencidas",
               "Un enlace a la factura que tu cliente puede abrir y pagar",
@@ -8801,7 +9168,7 @@
         "metaTitle": "Facturas periódicas: facturación automática cada mes – Fakturo",
         "metaDescription": "Crea una factura una vez. Envíala cada mes automáticamente. Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes.",
         "badge": "Parte del plan Pro",
-        "titleA": "Crea una factura de una vez",
+        "titleA": "Facturación periódica: facturas recurrentes automáticamente",
         "titleB": "Envíalo cada mes automáticamente",
         "text": "Ideal para contratos de servicios fijos, suscripciones y trabajos recurrentes. Configúralo una vez y luego dedícate a tu trabajo, no al papeleo.",
         "cta": "Pruébala gratis",
@@ -9284,7 +9651,10 @@
         "viesValidNamed": "El NIF-IVA es válido en VIES ({name}).",
         "viesInvalid": "El NIF-IVA no es válido en VIES.",
         "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
-        "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente."
+        "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente.",
+        "savedButton": "Guardado",
+        "savedDraft": "Borrador guardado",
+        "savedIssued": "Factura guardada"
       },
       "recurringForm": {
         "title": "Nueva factura periódica",
@@ -9673,7 +10043,19 @@
           "deleted": "{count, plural, one {# factura eliminada} other {# facturas eliminadas}}",
           "skipped": "{count, plural, one {# documento no se eliminó} other {# documentos no se eliminaron}} (emitido o ya no existe).",
           "failed": "No se pudieron eliminar las facturas. Inténtalo de nuevo."
-        }
+        },
+        "searchShort": "Cliente o número",
+        "periodLabel": "Periodo",
+        "statusLabel": "Estado del documento",
+        "period": {
+          "year": "Este año",
+          "month": "Este mes",
+          "lastMonth": "El mes pasado",
+          "lastYear": "El año pasado",
+          "all": "Todo el periodo"
+        },
+        "summary": "{count, plural, one {# documento} other {# documentos}}",
+        "summaryOverdue": "vencido <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Volver a clientes",
@@ -9870,7 +10252,7 @@
         "done": "Hecho",
         "markedPaid": "{count, plural, one {# factura marcada como pagada.} other {# facturas marcadas como pagadas.}}",
         "uploadAnother": "Subir otro extracto",
-        "intro": "Exporta un extracto de tu banca online (CSV) y súbelo aquí. Fakturo busca los pagos correspondientes a tus facturas y los marca como pagados en cuanto lo confirmes.",
+        "intro": "Exporta un extracto de tu banca online (CSV, ABO, GPC o TXT) y súbelo aquí. Fakturo sugiere coincidencias por importe y divisa y marca las facturas como pagadas después de tu confirmación.",
         "processing": "Procesando el mensaje…",
         "drop": "Escribe algo aquí o haz clic para elegir",
         "loaded": "Se han cargado las transacciones de<b>{count}</b>",
@@ -9888,6 +10270,15 @@
         "save": "Guardar y volver a cargar",
         "hint": "Las facturas ya existentes no cambiarán."
       },
+      "messagesPage": {
+        "title": "Mensajes",
+        "subtitle": "Tus mensajes con Fakturo: consultas al soporte, ideas, solicitudes de importación de datos y mensajes del formulario de contacto. Los más recientes primero.",
+        "empty": "Aún no hay mensajes.",
+        "loadFailed": "No se han podido cargar los mensajes. Inténtalo de nuevo en un momento.",
+        "sourceContact": "Formulario de contacto",
+        "sourceApp": "Desde la app",
+        "sourceImport": "Importación de datos"
+      },
       "settingsPage": {
         "yourName": "Tu nombre",
         "navSubscription": "Suscripción",
@@ -9898,6 +10289,7 @@
         "navMatching": "Conciliación de pagos",
         "navExport": "Exportación de datos",
         "navCursor": "Cursor",
+        "navAdmin": "Administración",
         "navAria": "Secciones de configuración",
         "title": "Configuración",
         "subtitle": "Suscripción, detalles de la factura y automatización",
@@ -9918,7 +10310,7 @@
         "remindersUpsellTitle": "Recordatorios automáticos",
         "remindersUpsell": "Fakturo Envía a tu cliente un recordatorio antes y después de la fecha de vencimiento — forma parte del plan Pro.",
         "matchingTitle": "Conciliación manual de pagos",
-        "matchingText": "Sube un extracto bancario y tus facturas se marcarán como pagadas automáticamente.",
+        "matchingText": "Sube un extracto bancario y Fakturo sugiere qué facturas están pagadas.",
         "exportTitle": "Exportación de datos",
         "exportText": "Tus datos son tuyos. Abre el archivo CSV en Excel; descarga los PDF de cada factura.",
         "exportInvoices": "Facturas (CSV)",
@@ -9927,6 +10319,8 @@
         "accountant": "Documentación para tu contable",
         "cursorTitle": "Cursor",
         "cursorText": "Aspecto del cursor en la app. Solo se aplica a este navegador y a este dispositivo.",
+        "adminTitle": "Administración de Fakturo",
+        "adminText": "Recordatorios masivos y cupones de descuento. Solo visible para administradores.",
         "exportYear": "Año de exportación",
         "accountingTitle": "Exportaciones para programas contables",
         "accountingUpsell": "UBL, Xero, QuickBooks y un enlace para que tu gestor lo descargue todo, desde el plan Start.",
@@ -10165,6 +10559,52 @@
         "invoicesTitle": "Facturas emitidas en {year}",
         "empty": "No hay facturas emitidas este año.",
         "footer": "Este enlace es de solo lectura. El titular de la cuenta puede revocarlo en cualquier momento."
+      },
+      "onboarding": {
+        "stepOf": "Paso {step} de {total}",
+        "steps": {
+          "supplier": "Tus datos",
+          "client": "Primer cliente",
+          "invoice": "Primera factura"
+        },
+        "close": "Cerrar la guía",
+        "later": "Lo haré más tarde",
+        "continue": "Continuar",
+        "aresLoad": "Cargar de ARES",
+        "aresFailed": "No encontramos la empresa en ARES. Rellena los datos a mano.",
+        "saveFailed": "No se pudo guardar. Inténtalo de nuevo o complétalo más tarde.",
+        "nameRequired": "Introduce un nombre o razón social.",
+        "reopen": "Mostrar la guía de primera factura",
+        "name": "Nombre o razón social",
+        "address": "Calle y número",
+        "city": "Ciudad",
+        "zip": "Código postal",
+        "supplier": {
+          "bubble": "¡Hola, soy Faktík! Empecemos con tus datos. Los introduces una vez y se rellenan solos en cada factura.",
+          "hintAres": "Basta el IČO, el resto lo completamos desde ARES.",
+          "hint": "Aparecerán en cada una de tus facturas.",
+          "bank": "Cuenta bancaria",
+          "bankPlaceholder": "p. ej. ES91 2100 0418 4502 0005 1332"
+        },
+        "client": {
+          "bubble": "¡Genial! ¿A quién vas a facturar? Guarda tu primer cliente y la próxima vez solo tendrás que elegirlo.",
+          "hint": "Basta un nombre, el resto lo puedes completar cuando quieras.",
+          "email": "Correo para facturas"
+        },
+        "invoice": {
+          "bubble": "¡Último paso! Tus datos se rellenan solos y eliges el cliente de la lista.",
+          "hint": "Añade los conceptos y el precio, lo demás está listo.",
+          "cta": "Crear mi primera factura"
+        },
+        "praise": {
+          "title": "¡Tu primera factura está lista!",
+          "text": "La factura {number} para {client} está guardada. ¡Buen trabajo!",
+          "textShort": "La factura {number} está guardada. ¡Buen trabajo!",
+          "stepsDone": "Pasos completados: 3 de 3",
+          "email": "Enviar al cliente por correo",
+          "pdf": "Descargar PDF",
+          "close": "Cerrar"
+        }
       }
     },
     "it": {
@@ -10233,7 +10673,10 @@
         "faq": "Domande frequenti",
         "dashboard": "Dashboard",
         "signIn": "Accedi",
-        "signUp": "Inizia gratis"
+        "signUp": "Inizia gratis",
+        "generator": "Generatore di fatture",
+        "templates": "Modelli di fattura",
+        "guides": "Guide"
       },
       "footer": {
         "tagline": "Fatturazione per liberi professionisti e lavoratori autonomi.",
@@ -10249,7 +10692,12 @@
         "gdpr": "Informativa sulla privacy",
         "terms": "Condizioni d’uso",
         "rights": "© {year} Fakturo. Tutti i diritti riservati.",
-        "generator": "Generatore di fatture"
+        "generator": "Generatore di fatture",
+        "freeInvoice": "Fattura online gratuita",
+        "onlineInvoices": "Fatture online",
+        "createInvoice": "Creare una fattura online",
+        "guideNoVat": "Fattura senza IVA",
+        "editorial": "Come scriviamo le guide"
       },
       "sidebar": {
         "groupMain": "Home",
@@ -10427,7 +10875,7 @@
           "pdfEmailQr": "PDF, invio e-mail e pagamento tramite codice QR",
           "clientLink": "Link alla fattura per il tuo cliente",
           "ares": "Ricerca aziende in ARES",
-          "bankMatching": "Abbinamento dei pagamenti dagli estratti conto bancari",
+          "bankMatching": "Abbinamento dei pagamenti da un estratto conto caricato",
           "currencies": "Valute estere con tassi di cambio in tempo reale",
           "quotes": "Preventivi",
           "expenses": "Spese e ricevute",
@@ -10472,8 +10920,8 @@
             "text": "Salva i dati del cliente, aggiungi le voci e scarica il PDF. Riutilizza gli stessi dati per il prossimo lavoro."
           },
           {
-            "title": "I pagamenti si abbinano automaticamente",
-            "text": "Carica un estratto conto bancario e Fakturo individua automaticamente a quale fattura corrisponde ogni pagamento. Nessun controllo manuale."
+            "title": "Pagata? Lo vedi dall’estratto conto",
+            "text": "Carichi un estratto conto e Fakturo propone quali fatture sono pagate. Lo confermi tu."
           },
           {
             "title": "Niente lavoro superfluo",
@@ -10487,8 +10935,15 @@
         "rowSpeedTitle": "Dai tuoi dati alla fattura completa",
         "rowSpeedText": "Modelli, completamento automatico di clienti e articoli, aliquote IVA del tuo Paese. Fakturo ricorda come lavori e ti propone proprio quello che usi davvero.",
         "rowBankTag": "Banca",
-        "rowBankTitle": "I pagamenti vengono abbinati automaticamente",
-        "rowBankText": "Carica un estratto conto bancario e Fakturo riconosce a quale fattura corrisponde ogni pagamento. Contrassegnali come pagati con un solo clic.",
+        "rowBankTitle": "Chi ha pagato? Carica l’estratto conto e lo vedi.",
+        "rowBankText": "Scarica un estratto conto dal tuo internet banking e caricalo su Fakturo. L’app confronta importi e valute dei pagamenti con le tue fatture e propone quali sono pagate. Le controlli e le contrassegni con un clic.",
+        "rowBankBadge": "Funziona anche nella versione gratuita",
+        "rowBankSteps": [
+          "Scarica un estratto conto bancario (CSV, ABO, GPC o TXT)",
+          "Caricalo in Impostazioni (Fakturo trova le corrispondenze in base a importo e valuta)",
+          "Conferma le corrispondenze (le fatture vengono contrassegnate come pagate solo dopo la tua conferma)"
+        ],
+        "rowBankNote": "Fakturo non si collega alla tua banca e non vede il tuo conto. Lavora solo con l’estratto conto che carichi tu.",
         "rowAutoTag": "Automazione",
         "rowAutoTitle": "Fatture ricorrenti senza alcuno sforzo",
         "rowAutoText": "Hai un contratto mensile con un cliente? Imposta un calendario: Fakturo genera e invia la fattura in modo automatico.",
@@ -10733,7 +11188,7 @@
             "title": "Monitoraggio dei pagamenti",
             "desc": "Tieni sotto controllo cosa è stato pagato e cosa è ancora in sospeso — senza bisogno di un foglio di calcolo.",
             "items": [
-              "Abbinamento dei pagamenti dagli estratti conto bancari caricati (CSV)",
+              "Abbinamento da un estratto conto caricato (CSV, ABO, GPC o TXT) in base a importo e valuta, solo dopo la tua conferma. Non è un collegamento alla banca.",
               "Promemoria: primo, secondo, terzo. Sei tu a decidere il tono.",
               "Una dashboard chiara: pagate, in sospeso, scadute",
               "Un link alla fattura che il tuo cliente può aprire e pagare",
@@ -10808,7 +11263,7 @@
         "metaTitle": "Fatture ricorrenti: fatturazione automatica ogni mese – Fakturo",
         "metaDescription": "Crea una fattura una volta sola. Inviala automaticamente ogni mese. Ideale per compensi forfettari, abbonamenti e lavori ricorrenti.",
         "badge": "Parte del piano Pro",
-        "titleA": "Crea una fattura una volta sola",
+        "titleA": "Fatturazione ricorrente: fatture automatiche ogni mese",
         "titleB": "Invia automaticamente ogni mese",
         "text": "Ideale per contratti a forfait, abbonamenti e lavori ricorrenti. Configuralo una volta sola, poi concentrati sul tuo lavoro — non sulle scartoffie.",
         "cta": "Provala gratis",
@@ -11291,7 +11746,10 @@
         "viesValidNamed": "La partita IVA è valida in VIES ({name}).",
         "viesInvalid": "La partita IVA non è valida in VIES.",
         "viesInvalidInput": "Formato partita IVA non valido per VIES.",
-        "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura."
+        "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura.",
+        "savedButton": "Salvato",
+        "savedDraft": "Bozza salvata",
+        "savedIssued": "Fattura salvata"
       },
       "recurringForm": {
         "title": "Nuova fattura ricorrente",
@@ -11680,7 +12138,19 @@
           "deleted": "{count, plural, one {# fattura eliminata} other {# fatture eliminate}}",
           "skipped": "{count, plural, one {# documento non è stato eliminato} other {# documenti non sono stati eliminati}} (emesso o non più esistente).",
           "failed": "Impossibile eliminare le fatture. Riprova."
-        }
+        },
+        "searchShort": "Cliente o numero",
+        "periodLabel": "Periodo",
+        "statusLabel": "Stato del documento",
+        "period": {
+          "year": "Quest’anno",
+          "month": "Questo mese",
+          "lastMonth": "Il mese scorso",
+          "lastYear": "L’anno scorso",
+          "all": "Tutto il periodo"
+        },
+        "summary": "{count, plural, one {# documento} other {# documenti}}",
+        "summaryOverdue": "scaduto <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Torna ai clienti",
@@ -11877,7 +12347,7 @@
         "done": "Fatto",
         "markedPaid": "{count, plural, one {# fattura contrassegnata come pagata.} other {# fatture contrassegnate come pagate.}}",
         "uploadAnother": "Carica un altro estratto conto",
-        "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV) e caricalo qui. Fakturo individua i pagamenti relativi alle tue fatture e li contrassegna come pagati una volta che li confermi.",
+        "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV, ABO, GPC o TXT) e caricalo qui. Fakturo propone corrispondenze in base a importo e valuta e contrassegna le fatture come pagate dopo la tua conferma.",
         "processing": "Elaborazione in corso…",
         "drop": "Inserisci qui un messaggio o clicca per scegliere",
         "loaded": "Transazioni caricate c<b>{count}</b>",
@@ -11895,6 +12365,15 @@
         "save": "Salva e ricarica",
         "hint": "Le fatture già esistenti non subiranno alcuna modifica."
       },
+      "messagesPage": {
+        "title": "Messaggi",
+        "subtitle": "I tuoi messaggi con Fakturo: domande al supporto, idee, richieste di importazione dati e messaggi dal modulo di contatto. I più recenti in alto.",
+        "empty": "Ancora nessun messaggio.",
+        "loadFailed": "Non è stato possibile caricare i messaggi. Riprova tra poco.",
+        "sourceContact": "Modulo di contatto",
+        "sourceApp": "Dall’app",
+        "sourceImport": "Importazione dati"
+      },
       "settingsPage": {
         "yourName": "Il tuo nome",
         "navSubscription": "Abbonamento",
@@ -11905,6 +12384,7 @@
         "navMatching": "Abbinamento dei pagamenti",
         "navExport": "Esportazione dei dati",
         "navCursor": "Cursore",
+        "navAdmin": "Amministrazione",
         "navAria": "Sezioni delle impostazioni",
         "title": "Impostazioni",
         "subtitle": "Abbonamento, dettagli della fattura e automazione",
@@ -11925,7 +12405,7 @@
         "remindersUpsellTitle": "Promemoria automatici",
         "remindersUpsell": "Fakturo invia al tuo cliente un promemoria prima e dopo la data di scadenza — inclusa nel piano Pro.",
         "matchingTitle": "Abbinamento manuale dei pagamenti",
-        "matchingText": "Carica un estratto conto bancario e le tue fatture verranno contrassegnate automaticamente come pagate.",
+        "matchingText": "Carica un estratto conto e Fakturo propone quali fatture sono pagate.",
         "exportTitle": "Esportazione dei dati",
         "exportText": "I tuoi dati sono tuoi. Apri il file CSV in Excel; scarica i PDF di ogni fattura.",
         "exportInvoices": "Fatture (CSV)",
@@ -11934,6 +12414,8 @@
         "accountant": "Documenti per il tuo commercialista",
         "cursorTitle": "Cursore",
         "cursorText": "Ecco come appare il cursore nell’app. Vale solo per questo browser e questo dispositivo.",
+        "adminTitle": "Amministrazione Fakturo",
+        "adminText": "Solleciti collettivi e coupon sconto. Visibile solo agli amministratori.",
         "exportYear": "Anno dell’esportazione",
         "accountingTitle": "Esportazioni per i software contabili",
         "accountingUpsell": "UBL, Xero, QuickBooks e un link da cui il commercialista scarica tutto da solo, dal piano Start.",
@@ -12172,6 +12654,52 @@
         "invoicesTitle": "Fatture emesse nel {year}",
         "empty": "Nessuna fattura emessa in quest’anno.",
         "footer": "Questo link è di sola lettura. Il titolare dell’account può revocarlo in qualsiasi momento."
+      },
+      "onboarding": {
+        "stepOf": "Passo {step} di {total}",
+        "steps": {
+          "supplier": "I tuoi dati",
+          "client": "Primo cliente",
+          "invoice": "Prima fattura"
+        },
+        "close": "Chiudi la guida",
+        "later": "Lo farò più tardi",
+        "continue": "Continua",
+        "aresLoad": "Carica da ARES",
+        "aresFailed": "Azienda non trovata in ARES. Compila i dati a mano.",
+        "saveFailed": "Salvataggio non riuscito. Riprova o completa più tardi.",
+        "nameRequired": "Inserisci un nome o una ragione sociale.",
+        "reopen": "Mostra la guida alla prima fattura",
+        "name": "Nome o ragione sociale",
+        "address": "Via e numero civico",
+        "city": "Città",
+        "zip": "CAP",
+        "supplier": {
+          "bubble": "Ciao, sono Faktík! Iniziamo dai tuoi dati. Li inserisci una volta e compaiono su ogni fattura.",
+          "hintAres": "Basta l’IČO, il resto lo completiamo da ARES.",
+          "hint": "Compariranno su ogni tua fattura.",
+          "bank": "Conto bancario",
+          "bankPlaceholder": "es. IT60 X054 2811 1010 0000 0123 456"
+        },
+        "client": {
+          "bubble": "Ottimo! A chi fatturerai? Salva il tuo primo cliente e la prossima volta basterà sceglierlo.",
+          "hint": "Basta un nome, il resto puoi completarlo quando vuoi.",
+          "email": "E-mail per le fatture"
+        },
+        "invoice": {
+          "bubble": "Ultimo passo! I tuoi dati si compilano da soli e scegli il cliente dall’elenco.",
+          "hint": "Aggiungi voci e prezzo, il resto è pronto.",
+          "cta": "Crea la prima fattura"
+        },
+        "praise": {
+          "title": "La tua prima fattura è pronta!",
+          "text": "La fattura {number} per {client} è salvata. Ottimo lavoro.",
+          "textShort": "La fattura {number} è salvata. Ottimo lavoro.",
+          "stepsDone": "Passaggi completati: 3 di 3",
+          "email": "Invia al cliente via e-mail",
+          "pdf": "Scarica PDF",
+          "close": "Chiudi"
+        }
       }
     },
     "pl": {
@@ -12240,7 +12768,10 @@
         "faq": "Często zadawane pytania",
         "dashboard": "Pulpit nawigacyjny",
         "signIn": "Zaloguj się",
-        "signUp": "Zacznij za darmo"
+        "signUp": "Zacznij za darmo",
+        "generator": "Generator faktur",
+        "templates": "Wzory faktur",
+        "guides": "Poradniki"
       },
       "footer": {
         "tagline": "Fakturowanie dla freelancerów i osób prowadzących jednoosobową działalność gospodarczą.",
@@ -12256,7 +12787,12 @@
         "gdpr": "Polityka prywatności",
         "terms": "Warunki korzystania z usługi",
         "rights": "© {year} Fakturo. Wszelkie prawa zastrzeżone.",
-        "generator": "Generator faktur"
+        "generator": "Generator faktur",
+        "freeInvoice": "Darmowa faktura online",
+        "onlineInvoices": "Faktury online",
+        "createInvoice": "Wystaw fakturę online",
+        "guideNoVat": "Faktura bez VAT",
+        "editorial": "Jak piszemy poradniki"
       },
       "sidebar": {
         "groupMain": "Strona główna",
@@ -12434,7 +12970,7 @@
           "pdfEmailQr": "PDF, wysyłanie e-maili i płatności QR",
           "clientLink": "Link do faktury dla klienta",
           "ares": "Wyszukiwanie firm w systemie ARES",
-          "bankMatching": "Porównywanie płatności na podstawie wyciągów bankowych",
+          "bankMatching": "Porównywanie płatności na podstawie wgranego wyciągu bankowego",
           "currencies": "Waluty zagraniczne z kursami wymiany na żywo",
           "quotes": "Oferty",
           "expenses": "Wydatki i paragony",
@@ -12479,8 +13015,8 @@
             "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
           },
           {
-            "title": "Płatności dopasowują się same",
-            "text": "Wystarczy wrzucić wyciąg bankowy, a „Fakturo” sam ustali, która płatność dotyczy której faktury. Nie musisz niczego sprawdzać ręcznie."
+            "title": "Opłacone? Zobaczysz to z wyciągu",
+            "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje, które faktury są opłacone. Ty to potwierdzasz."
           },
           {
             "title": "Żadnych zbędnych czynności",
@@ -12494,8 +13030,15 @@
         "rowSpeedTitle": "Od danych do gotowej faktury",
         "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Płatności dopasowują się automatycznie",
-        "rowBankText": "Wystarczy załadować wyciąg bankowy, a aplikacjFakturo sama rozpozna, która płatność dotyczy której faktury. Jednym kliknięciem możesz oznaczyć je jako opłacone.",
+        "rowBankTitle": "Kto zapłacił? Wgraj wyciąg i zobaczysz.",
+        "rowBankText": "Pobierz wyciąg z bankowości internetowej i wgraj go do Fakturo. Aplikacja porówna kwoty i waluty płatności z Twoimi fakturami i zaproponuje, które są opłacone. Sprawdzisz je i jednym kliknięciem oznaczysz.",
+        "rowBankBadge": "Działa także w wersji bezpłatnej",
+        "rowBankSteps": [
+          "Pobierz wyciąg bankowy (CSV, ABO, GPC lub TXT)",
+          "Wgraj go w Ustawieniach (Fakturo znajdzie dopasowania według kwoty i waluty)",
+          "Potwierdź dopasowania (faktury zostaną oznaczone jako opłacone dopiero po Twoim potwierdzeniu)"
+        ],
+        "rowBankNote": "Fakturo nie łączy się z Twoim bankiem i nie widzi Twojego konta. Pracuje tylko z wyciągiem, który sam wgrywasz.",
         "rowAutoTag": "Automatyzacja",
         "rowAutoTitle": "Faktury cykliczne bez zbędnej pracy",
         "rowAutoText": "Masz stałą współpracę z klientem? Ustaw harmonogram – aplikacja „Fakturo” sama wystawia i wysyła faktury.",
@@ -12740,7 +13283,7 @@
             "title": "Śledzenie płatności",
             "desc": "Wiedz, co zostało opłacone, a co jeszcze jest do zapłaty – bez arkusza kalkulacyjnego.",
             "items": [
-              "Porównywanie płatności na podstawie przesłanych wyciągów bankowych (CSV)",
+              "Porównywanie z wgranego wyciągu (CSV, ABO, GPC lub TXT) według kwoty i waluty, dopiero po Twoim potwierdzeniu. To nie jest połączenie z bankiem.",
               "Przypomnienia – pierwsze, drugie, trzecie. To ty decydujesz o tonie.",
               "Przejrzysty pulpit nawigacyjny — opłacone, oczekujące, zaległe",
               "Link do faktury, którą klient może otworzyć i opłacić",
@@ -12815,7 +13358,7 @@
         "metaTitle": "Faktury cykliczne: automatyczne fakturowanie co miesiąc – Fakturo",
         "metaDescription": "Wystaw fakturę tylko raz. Wysyłaj ją co miesiąc automatycznie. Idealne rozwiązanie w przypadku umów ryczałtowych, subskrypcji i powtarzających się zleceń.",
         "badge": "Część planu Pro",
-        "titleA": "Utwórz fakturę raz",
+        "titleA": "Cykliczne fakturowanie: automatyczne faktury cykliczne",
         "titleB": "Wysyłaj to co miesiąc automatycznie",
         "text": "Idealna do umów ryczałtowych, subskrypcji i powtarzających się zleceń. Skonfiguruj ją raz, a potem skup się na pracy – a nie na papierkowej robocie.",
         "cta": "Wypróbuj za darmo",
@@ -13298,7 +13841,10 @@
         "viesValidNamed": "NIP UE jest ważny w VIES ({name}).",
         "viesInvalid": "NIP UE nie jest ważny w VIES.",
         "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
-        "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to."
+        "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to.",
+        "savedButton": "Zapisano",
+        "savedDraft": "Szkic zapisany",
+        "savedIssued": "Faktura zapisana"
       },
       "recurringForm": {
         "title": "Nowa faktura cykliczna",
@@ -13687,7 +14233,19 @@
           "deleted": "{count, plural, one {Usunięto # fakturę} few {Usunięto # faktury} other {Usunięto # faktur}}",
           "skipped": "{count, plural, one {# dokument nie został usunięty} few {# dokumenty nie zostały usunięte} other {# dokumentów nie zostało usuniętych}} (wystawiony lub już nie istnieje).",
           "failed": "Nie udało się usunąć faktur. Spróbuj ponownie."
-        }
+        },
+        "searchShort": "Klient lub numer",
+        "periodLabel": "Okres",
+        "statusLabel": "Status dokumentu",
+        "period": {
+          "year": "W tym roku",
+          "month": "W tym miesiącu",
+          "lastMonth": "W zeszłym miesiącu",
+          "lastYear": "W zeszłym roku",
+          "all": "Cały okres"
+        },
+        "summary": "{count, plural, one {# dokument} few {# dokumenty} other {# dokumentów}}",
+        "summaryOverdue": "po terminie <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Powrót do klientów",
@@ -13884,7 +14442,7 @@
         "done": "Gotowe",
         "markedPaid": "{count, plural, one {# faktura oznaczona jako opłacona.} few {# faktury oznaczone jako opłacone.} many {# faktur oznaczonych jako opłacone.} other {# faktur oznaczonych jako opłacone.}}",
         "uploadAnother": "Prześlij kolejne zestawienie",
-        "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV) i wrzuć go tutaj. Fakturo wyszuka płatności za twoje faktury i oznaczy je jako opłacone po twoim potwierdzeniu.",
+        "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV, ABO, GPC lub TXT) i wrzuć go tutaj. Fakturo zaproponuje dopasowania według kwoty i waluty i oznaczy faktury jako opłacone po Twoim potwierdzeniu.",
         "processing": "Przetwarzanie oświadczenia…",
         "drop": "Wpisz tutaj swoją wypowiedź lub kliknij, żeby wybrać",
         "loaded": "Wczytano transakcje z <b>{count}</b>",
@@ -13902,6 +14460,15 @@
         "save": "Zapisz i odśwież",
         "hint": "Istniejące faktury pozostaną bez zmian."
       },
+      "messagesPage": {
+        "title": "Wiadomości",
+        "subtitle": "Twoje wiadomości z Fakturo: pytania do wsparcia, pomysły, prośby o przeniesienie danych i wiadomości z formularza kontaktowego. Najnowsze na górze.",
+        "empty": "Brak wiadomości.",
+        "loadFailed": "Nie udało się teraz wczytać wiadomości. Spróbuj ponownie za chwilę.",
+        "sourceContact": "Formularz kontaktowy",
+        "sourceApp": "Z aplikacji",
+        "sourceImport": "Przeniesienie danych"
+      },
       "settingsPage": {
         "yourName": "Twoje imię",
         "navSubscription": "Subskrypcja",
@@ -13912,6 +14479,7 @@
         "navMatching": "Porównywanie płatności",
         "navExport": "Eksport danych",
         "navCursor": "Kursor",
+        "navAdmin": "Administracja",
         "navAria": "Sekcje ustawień",
         "title": "Ustawienia",
         "subtitle": "Subskrypcja, szczegóły faktur i automatyzacja",
@@ -13932,7 +14500,7 @@
         "remindersUpsellTitle": "Automatyczne przypomnienia",
         "remindersUpsell": "Fakturo wysyła Twojemu klientowi przypomnienie przed i po terminie płatności — to część planu Pro.",
         "matchingTitle": "Ręczne dopasowywanie płatności",
-        "matchingText": "Wystarczy załadować wyciąg bankowy, a Twoje faktury zostaną automatycznie oznaczone jako opłacone.",
+        "matchingText": "Wgraj wyciąg bankowy, a Fakturo zaproponuje, które faktury są opłacone.",
         "exportTitle": "Eksport danych",
         "exportText": "Twoje dane należą do ciebie. Otwórz plik CSV w Excelu; pobierz pliki PDF z każdej faktury.",
         "exportInvoices": "Faktury (CSV)",
@@ -13941,6 +14509,8 @@
         "accountant": "Dokumenty dla księgowego",
         "cursorTitle": "Kursor",
         "cursorText": "Jak wygląda kursor w aplikacji. Dotyczy tylko tej przeglądarki i tego urządzenia.",
+        "adminTitle": "Administracja Fakturo",
+        "adminText": "Zbiorcze przypomnienia i kupony rabatowe. Widoczne tylko dla administratora.",
         "exportYear": "Rok eksportu",
         "accountingTitle": "Eksport do programów księgowych",
         "accountingUpsell": "UBL, Xero, QuickBooks i link, przez który księgowa sama pobierze dokumenty — od planu Start.",
@@ -14179,6 +14749,52 @@
         "invoicesTitle": "Wystawione faktury {year}",
         "empty": "W tym roku nie ma wystawionych faktur.",
         "footer": "Link jest tylko do odczytu. Właściciel konta może go w każdej chwili unieważnić."
+      },
+      "onboarding": {
+        "stepOf": "Krok {step} z {total}",
+        "steps": {
+          "supplier": "Twoje dane",
+          "client": "Pierwszy klient",
+          "invoice": "Pierwsza faktura"
+        },
+        "close": "Zamknij przewodnik",
+        "later": "Uzupełnię później",
+        "continue": "Dalej",
+        "aresLoad": "Wczytaj z ARES",
+        "aresFailed": "Nie znaleźliśmy firmy w ARES. Uzupełnij dane ręcznie.",
+        "saveFailed": "Nie udało się zapisać. Spróbuj ponownie lub uzupełnij później.",
+        "nameRequired": "Wpisz imię i nazwisko lub nazwę firmy.",
+        "reopen": "Pokaż przewodnik pierwszej faktury",
+        "name": "Imię i nazwisko lub nazwa firmy",
+        "address": "Ulica i numer",
+        "city": "Miasto",
+        "zip": "Kod pocztowy",
+        "supplier": {
+          "bubble": "Cześć, jestem Faktík! Zacznijmy od Twoich danych. Wpisujesz je raz, a potem uzupełnią się na każdej fakturze.",
+          "hintAres": "Wystarczy IČO, resztę uzupełnimy z ARES.",
+          "hint": "Pojawią się na każdej Twojej fakturze.",
+          "bank": "Numer konta",
+          "bankPlaceholder": "np. PL61 1090 1014 0000 0712 1981 2874"
+        },
+        "client": {
+          "bubble": "Super! Komu wystawisz fakturę? Zapisz pierwszego klienta, a następnym razem po prostu go wybierzesz.",
+          "hint": "Wystarczy nazwa, resztę uzupełnisz w dowolnej chwili.",
+          "email": "E-mail do faktur"
+        },
+        "invoice": {
+          "bubble": "Ostatni krok! Twoje dane uzupełnią się same, a klienta wybierzesz z listy.",
+          "hint": "Dodaj pozycje i cenę, reszta jest gotowa.",
+          "cta": "Utwórz pierwszą fakturę"
+        },
+        "praise": {
+          "title": "Pierwsza faktura gotowa!",
+          "text": "Faktura {number} dla {client} jest zapisana. Świetna robota.",
+          "textShort": "Faktura {number} jest zapisana. Świetna robota.",
+          "stepsDone": "Ukończone kroki: 3 z 3",
+          "email": "Wyślij klientowi e-mailem",
+          "pdf": "Pobierz PDF",
+          "close": "Zamknij"
+        }
       }
     },
     "nl": {
@@ -14247,7 +14863,10 @@
         "faq": "Veelgestelde vragen",
         "dashboard": "Dashboard",
         "signIn": "Inloggen",
-        "signUp": "Probeer het gratis"
+        "signUp": "Probeer het gratis",
+        "generator": "Factuurgenerator",
+        "templates": "Factuursjablonen",
+        "guides": "Handleidingen"
       },
       "footer": {
         "tagline": "Factureren voor freelancers en zelfstandigen.",
@@ -14263,7 +14882,12 @@
         "gdpr": "Privacybeleid",
         "terms": "Gebruiksvoorwaarden",
         "rights": "© {year} Fakturo. Alle rechten voorbehouden.",
-        "generator": "Factuurgenerator"
+        "generator": "Factuurgenerator",
+        "freeInvoice": "Gratis online factuur",
+        "onlineInvoices": "Online facturen",
+        "createInvoice": "Factuur online maken",
+        "guideNoVat": "Factuur zonder btw",
+        "editorial": "Hoe we handleidingen schrijven"
       },
       "sidebar": {
         "groupMain": "Hoofdpagina",
@@ -14441,7 +15065,7 @@
           "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
           "clientLink": "Factuurlink voor je klant",
           "ares": "Bedrijf zoeken in ARES",
-          "bankMatching": "Betalingen koppelen aan bankafschriften",
+          "bankMatching": "Betalingen koppelen aan een geüpload bankafschrift",
           "currencies": "Vreemde valuta’s met actuele wisselkoersen",
           "quotes": "Offertes",
           "expenses": "Uitgaven en bonnen",
@@ -14486,8 +15110,8 @@
             "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
           },
           {
-            "title": "Betalingen worden automatisch gekoppeld",
-            "text": "Upload een bankafschrift en Fakturo bepaalt zelf welke betaling bij welke factuur hoort. Je hoeft het niet handmatig te controleren."
+            "title": "Betaald? Dat zie je op het afschrift",
+            "text": "Je uploadt een bankafschrift en Fakturo stelt voor welke facturen zijn betaald. Jij bevestigt het."
           },
           {
             "title": "Geen onnodig werk",
@@ -14501,8 +15125,15 @@
         "rowSpeedTitle": "Van je gegevens naar een complete factuur",
         "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Betalingen worden automatisch gekoppeld",
-        "rowBankText": "Upload een bankafschrift en Fakturo herkent welke betaling bij welke factuur hoort. Markeer ze met één klik als betaald.",
+        "rowBankTitle": "Wie heeft betaald? Upload een afschrift en je ziet het.",
+        "rowBankText": "Download een afschrift uit je internetbankieren en upload het naar Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
+        "rowBankBadge": "Werkt ook in de gratis versie",
+        "rowBankSteps": [
+          "Download een bankafschrift (CSV, ABO, GPC of TXT)",
+          "Upload het in Instellingen (Fakturo vindt overeenkomsten op bedrag en valuta)",
+          "Bevestig de overeenkomsten (facturen worden pas als betaald gemarkeerd na jouw bevestiging)"
+        ],
+        "rowBankNote": "Fakturo maakt geen verbinding met je bank en ziet je rekening niet. Het werkt alleen met het afschrift dat je zelf uploadt.",
         "rowAutoTag": "Automatisering",
         "rowAutoTitle": "Terugkerende facturen zonder al dat gedoe",
         "rowAutoText": "Heb je een maandelijkse vaste overeenkomst met een klant? Stel dan een schema in — Fakturo maakt de factuur automatisch aan en verstuurt deze zelf.",
@@ -14747,7 +15378,7 @@
             "title": "Betalingen bijhouden",
             "desc": "Weet wat er betaald is en wat er nog openstaat — zonder spreadsheet.",
             "items": [
-              "Betalingen koppelen aan geüploade bankafschriften (CSV)",
+              "Koppelen vanaf een geüpload afschrift (CSV, ABO, GPC of TXT) op bedrag en valuta, pas na jouw bevestiging. Dit is geen bankkoppeling.",
               "Herinneringen — eerste, tweede, derde. Jij bepaalt de toon.",
               "Een overzichtelijk dashboard — betaald, in behandeling, achterstallig",
               "Een link naar de factuur die je klant kan openen en betalen",
@@ -14822,7 +15453,7 @@
         "metaTitle": "Terugkerende facturen: elke maand automatisch factureren – Fakturo",
         "metaDescription": "Maak één keer een factuur aan. Verstuur die elke maand automatisch. Ideaal voor vaste opdrachten, abonnementen en terugkerend werk.",
         "badge": "Onderdeel van het Pro-abonnement",
-        "titleA": "Maak één keer een factuur aan",
+        "titleA": "Periodieke facturatie: automatische herhalingsfacturen",
         "titleB": "Stuur het elke maand automatisch",
         "text": "Ideaal voor vaste opdrachten, abonnementen en terugkerend werk. Stel het een keer in, en houd je daarna bezig met je werk — niet met het papierwerk.",
         "cta": "Probeer het gratis",
@@ -15305,7 +15936,10 @@
         "viesValidNamed": "Btw-nummer is geldig in VIES ({name}).",
         "viesInvalid": "Btw-nummer is niet geldig in VIES.",
         "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
-        "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen."
+        "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen.",
+        "savedButton": "Opgeslagen",
+        "savedDraft": "Concept opgeslagen",
+        "savedIssued": "Factuur opgeslagen"
       },
       "recurringForm": {
         "title": "Nieuwe terugkerende factuur",
@@ -15694,7 +16328,19 @@
           "deleted": "{count, plural, one {# factuur verwijderd} other {# facturen verwijderd}}",
           "skipped": "{count, plural, one {# document is niet verwijderd} other {# documenten zijn niet verwijderd}} (uitgereikt of bestaat niet meer).",
           "failed": "De facturen konden niet worden verwijderd. Probeer het opnieuw."
-        }
+        },
+        "searchShort": "Klant of nummer",
+        "periodLabel": "Periode",
+        "statusLabel": "Documentstatus",
+        "period": {
+          "year": "Dit jaar",
+          "month": "Deze maand",
+          "lastMonth": "Vorige maand",
+          "lastYear": "Vorig jaar",
+          "all": "Alle periodes"
+        },
+        "summary": "{count, plural, one {# document} other {# documenten}}",
+        "summaryOverdue": "achterstallig <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Terug naar klanten",
@@ -15891,7 +16537,7 @@
         "done": "Klaar",
         "markedPaid": "{count, plural, one {# factuur gemarkeerd als betaald.} other {# facturen gemarkeerd als betaald.}}",
         "uploadAnother": "Nog een afschrift uploaden",
-        "intro": "Exporteer een afschrift uit je internetbankieren (CSV) en upload het hier. Fakturo zoekt de betalingen voor je facturen op en markeert ze als betaald zodra je dit bevestigt.",
+        "intro": "Exporteer een afschrift uit je internetbankieren (CSV, ABO, GPC of TXT) en upload het hier. Fakturo stelt overeenkomsten voor op bedrag en valuta en markeert facturen als betaald nadat je dit bevestigt.",
         "processing": "Bezig met verwerken…",
         "drop": "Zet hier een opmerking of klik om te kiezen",
         "loaded": "<b>{count}</b>-transacties geladen",
@@ -15909,6 +16555,15 @@
         "save": "Opslaan en opnieuw laden",
         "hint": "Bestaande facturen blijven ongewijzigd."
       },
+      "messagesPage": {
+        "title": "Berichten",
+        "subtitle": "Je berichten met Fakturo: supportvragen, ideeën, verzoeken om gegevensimport en berichten via het contactformulier. Nieuwste eerst.",
+        "empty": "Nog geen berichten.",
+        "loadFailed": "De berichten konden nu niet worden geladen. Probeer het zo opnieuw.",
+        "sourceContact": "Contactformulier",
+        "sourceApp": "Vanuit de app",
+        "sourceImport": "Gegevensimport"
+      },
       "settingsPage": {
         "yourName": "Je naam",
         "navSubscription": "Abonnement",
@@ -15919,6 +16574,7 @@
         "navMatching": "Betalingen koppelen",
         "navExport": "Gegevens exporteren",
         "navCursor": "Cursor",
+        "navAdmin": "Beheer",
         "navAria": "Instellingssecties",
         "title": "Instellingen",
         "subtitle": "Abonnement, factuurgegevens en automatisering",
@@ -15939,7 +16595,7 @@
         "remindersUpsellTitle": "Automatische herinneringen",
         "remindersUpsell": "Fakturo stuurt je klant een herinnering voor en na de vervaldatum — onderdeel van het Pro-abonnement.",
         "matchingTitle": "Handmatig betalingen koppelen",
-        "matchingText": "Upload een bankafschrift en je facturen worden automatisch als betaald gemarkeerd.",
+        "matchingText": "Upload een bankafschrift en Fakturo stelt voor welke facturen zijn betaald.",
         "exportTitle": "Gegevens exporteren",
         "exportText": "Jouw gegevens zijn van jou. Open het CSV-bestand in Excel; download PDF’s van elke factuur.",
         "exportInvoices": "Facturen (CSV)",
@@ -15948,6 +16604,8 @@
         "accountant": "Gegevens voor je boekhouder",
         "cursorTitle": "Cursor",
         "cursorText": "Zo ziet de cursor eruit in de app. Dit geldt alleen voor deze browser en dit apparaat.",
+        "adminTitle": "Fakturo-beheer",
+        "adminText": "Bulkherinneringen en kortingscoupons. Alleen zichtbaar voor beheerders.",
         "exportYear": "Exportjaar",
         "accountingTitle": "Exports voor boekhoudsoftware",
         "accountingUpsell": "UBL, Xero, QuickBooks en een link waarmee je boekhouder alles zelf downloadt — vanaf het Start-abonnement.",
@@ -16186,6 +16844,52 @@
         "invoicesTitle": "Verstuurde facturen {year}",
         "empty": "Er zijn dit jaar geen verstuurde facturen.",
         "footer": "Deze link is alleen-lezen. De accounthouder kan hem op elk moment intrekken."
+      },
+      "onboarding": {
+        "stepOf": "Stap {step} van {total}",
+        "steps": {
+          "supplier": "Je gegevens",
+          "client": "Eerste klant",
+          "invoice": "Eerste factuur"
+        },
+        "close": "Handleiding sluiten",
+        "later": "Later aanvullen",
+        "continue": "Doorgaan",
+        "aresLoad": "Laden uit ARES",
+        "aresFailed": "Bedrijf niet gevonden in ARES. Vul de gegevens handmatig in.",
+        "saveFailed": "Opslaan mislukt. Probeer opnieuw of vul het later aan.",
+        "nameRequired": "Vul een naam of bedrijfsnaam in.",
+        "reopen": "Handleiding voor je eerste factuur tonen",
+        "name": "Naam of bedrijfsnaam",
+        "address": "Straat en huisnummer",
+        "city": "Plaats",
+        "zip": "Postcode",
+        "supplier": {
+          "bubble": "Hoi, ik ben Faktík! We beginnen met je gegevens. Je vult ze één keer in en daarna staan ze op elke factuur.",
+          "hintAres": "Je IČO is genoeg, de rest vullen we aan uit ARES.",
+          "hint": "Ze staan op elke factuur die je maakt.",
+          "bank": "Rekeningnummer",
+          "bankPlaceholder": "bijv. NL91 ABNA 0417 1643 00"
+        },
+        "client": {
+          "bubble": "Top! Aan wie ga je factureren? Sla je eerste klant op en kies hem de volgende keer gewoon uit de lijst.",
+          "hint": "Een naam is genoeg, de rest vul je later aan.",
+          "email": "E-mail voor facturen"
+        },
+        "invoice": {
+          "bubble": "Laatste stap! Je gegevens worden automatisch ingevuld en je kiest de klant uit de lijst.",
+          "hint": "Vul de regels en prijs in, de rest staat klaar.",
+          "cta": "Eerste factuur maken"
+        },
+        "praise": {
+          "title": "Je eerste factuur is klaar!",
+          "text": "Factuur {number} voor {client} is opgeslagen. Goed gedaan.",
+          "textShort": "Factuur {number} is opgeslagen. Goed gedaan.",
+          "stepsDone": "Voltooide stappen: 3 van 3",
+          "email": "Naar de klant e-mailen",
+          "pdf": "PDF downloaden",
+          "close": "Sluiten"
+        }
       }
     },
     "pt": {
@@ -16254,7 +16958,10 @@
         "faq": "Perguntas frequentes",
         "dashboard": "Painel de controlo",
         "signIn": "Iniciar sessão",
-        "signUp": "Começa de graça"
+        "signUp": "Começa de graça",
+        "generator": "Gerador de faturas",
+        "templates": "Modelos de fatura",
+        "guides": "Guias"
       },
       "footer": {
         "tagline": "Faturação para freelancers e trabalhadores independentes.",
@@ -16270,7 +16977,12 @@
         "gdpr": "Política de privacidade",
         "terms": "Termos de serviço",
         "rights": "© {year} Fakturo. Todos os direitos reservados.",
-        "generator": "Gerador de faturas"
+        "generator": "Gerador de faturas",
+        "freeInvoice": "Fatura online grátis",
+        "onlineInvoices": "Faturas online",
+        "createInvoice": "Criar uma fatura online",
+        "guideNoVat": "Fatura sem IVA",
+        "editorial": "Como escrevemos os guias"
       },
       "sidebar": {
         "groupMain": "Página principal",
@@ -16448,7 +17160,7 @@
           "pdfEmailQr": "PDF, envio de e-mails e pagamentos por QR",
           "clientLink": "Link da fatura para o teu cliente",
           "ares": "Pesquisa de empresas no ARES",
-          "bankMatching": "Correspondência de pagamentos a partir de extratos bancários",
+          "bankMatching": "Correspondência de pagamentos a partir de um extrato bancário carregado",
           "currencies": "Moedas estrangeiras com taxas de câmbio em tempo real",
           "quotes": "Orçamentos",
           "expenses": "Despesas e recibos",
@@ -16493,8 +17205,8 @@
             "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
           },
           {
-            "title": "Os pagamentos combinam-se automaticamente",
-            "text": "Carrega um extrato bancário e o Fakturo identifica qual o pagamento que corresponde a cada fatura. Sem necessidade de verificação manual."
+            "title": "Pago? Vês isso no extrato",
+            "text": "Carregas um extrato bancário e o Fakturo sugere quais as faturas pagas. Tu confirmas."
           },
           {
             "title": "Sem trabalho desnecessário",
@@ -16508,8 +17220,15 @@
         "rowSpeedTitle": "Dos teus dados à fatura concluída",
         "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
         "rowBankTag": "Banco",
-        "rowBankTitle": "Os pagamentos são associados automaticamente",
-        "rowBankText": "Carrega um extrato bancário e o Fakturo identifica qual o pagamento que corresponde a cada fatura. Marca-os como pagos com um único clique.",
+        "rowBankTitle": "Quem pagou? Carrega o extrato e vais ver.",
+        "rowBankText": "Transfere um extrato do teu banco online e carrega-o no Fakturo. A aplicação compara os montantes e as moedas dos pagamentos com as tuas faturas e sugere quais estão pagas. Tu verificas e marcas com um clique.",
+        "rowBankBadge": "Funciona também na versão gratuita",
+        "rowBankSteps": [
+          "Transfere um extrato bancário (CSV, ABO, GPC ou TXT)",
+          "Carrega-o nas Definições (o Fakturo encontra correspondências por montante e moeda)",
+          "Confirma as correspondências (as faturas só são marcadas como pagas depois da tua confirmação)"
+        ],
+        "rowBankNote": "O Fakturo não se liga ao teu banco e não vê a tua conta. Trabalha apenas com o extrato que tu próprio carregas.",
         "rowAutoTag": "Automação",
         "rowAutoTitle": "Faturas recorrentes sem trabalho",
         "rowAutoText": "Tens um contrato mensal com um cliente? Configura um calendário — o Fakturo emite e envia a fatura automaticamente.",
@@ -16754,7 +17473,7 @@
             "title": "Acompanhamento de pagamentos",
             "desc": "Sabe o que já foi pago e o que ainda está por pagar — sem precisares de uma folha de cálculo.",
             "items": [
-              "Correspondência de pagamentos a partir de extratos bancários carregados (CSV)",
+              "Correspondência a partir de um extrato carregado (CSV, ABO, GPC ou TXT) por montante e moeda, só depois da tua confirmação. Não é uma ligação ao banco.",
               "Lembretes — primeiro, segundo, terceiro. És tu que dás o tom.",
               "Um painel de controlo claro — pagas, pendentes, em atraso",
               "Um link para a fatura que o teu cliente pode abrir e pagar",
@@ -16829,7 +17548,7 @@
         "metaTitle": "Faturas recorrentes: faturação automática todos os meses – Fakturo",
         "metaDescription": "Cria uma fatura uma vez. Envia-a automaticamente todos os meses. Ideal para contratos de prestação de serviços, assinaturas e trabalhos recorrentes.",
         "badge": "Parte do plano Pro",
-        "titleA": "Cria uma fatura uma vez",
+        "titleA": "Faturação recorrente: faturas automáticas todos os meses",
         "titleB": "Envia-o automaticamente todos os meses",
         "text": "Ideal para contratos de prestação de serviços, assinaturas e trabalhos recorrentes. Configura uma vez e depois dedica-te ao teu trabalho — não à papelada.",
         "cta": "Experimenta grátis",
@@ -17312,7 +18031,10 @@
         "viesValidNamed": "O NIF IVA é válido no VIES ({name}).",
         "viesInvalid": "O NIF IVA não é válido no VIES.",
         "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
-        "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma."
+        "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma.",
+        "savedButton": "Guardado",
+        "savedDraft": "Rascunho guardado",
+        "savedIssued": "Fatura guardada"
       },
       "recurringForm": {
         "title": "Nova fatura recorrente",
@@ -17701,7 +18423,19 @@
           "deleted": "{count, plural, one {# fatura apagada} other {# faturas apagadas}}",
           "skipped": "{count, plural, one {# documento não foi apagado} other {# documentos não foram apagados}} (emitido ou já não existe).",
           "failed": "Não foi possível apagar as faturas. Tenta novamente."
-        }
+        },
+        "searchShort": "Cliente ou número",
+        "periodLabel": "Período",
+        "statusLabel": "Estado do documento",
+        "period": {
+          "year": "Este ano",
+          "month": "Este mês",
+          "lastMonth": "Mês passado",
+          "lastYear": "Ano passado",
+          "all": "Todo o período"
+        },
+        "summary": "{count, plural, one {# documento} other {# documentos}}",
+        "summaryOverdue": "em atraso <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Voltar aos clientes",
@@ -17898,7 +18632,7 @@
         "done": "Feito",
         "markedPaid": "{count, plural, one {# fatura marcada como paga.} other {# faturas marcadas como pagas.}}",
         "uploadAnother": "Carregar outro extrato",
-        "intro": "Exporta um extrato da tua conta bancária online (CSV) e carrega-o aqui. O Fakturo identifica os pagamentos relativos às tuas faturas e marca-os como pagos assim que confirmares.",
+        "intro": "Exporta um extrato da tua conta bancária online (CSV, ABO, GPC ou TXT) e carrega-o aqui. O Fakturo sugere correspondências por montante e moeda e marca as faturas como pagas depois da tua confirmação.",
         "processing": "A processar...",
         "drop": "Escreve aqui o que tens a dizer ou clica para escolher",
         "loaded": "Transações carregadas d<b>{count}</b>",
@@ -17916,6 +18650,15 @@
         "save": "Guardar e recarregar",
         "hint": "As faturas já existentes não vão sofrer alterações."
       },
+      "messagesPage": {
+        "title": "Mensagens",
+        "subtitle": "As suas mensagens com a Fakturo: perguntas ao suporte, ideias, pedidos de importação de dados e mensagens do formulário de contacto. As mais recentes primeiro.",
+        "empty": "Ainda não há mensagens.",
+        "loadFailed": "Não foi possível carregar as mensagens agora. Tente novamente daqui a pouco.",
+        "sourceContact": "Formulário de contacto",
+        "sourceApp": "Na aplicação",
+        "sourceImport": "Importação de dados"
+      },
       "settingsPage": {
         "yourName": "O teu nome",
         "navSubscription": "Subscrição",
@@ -17926,6 +18669,7 @@
         "navMatching": "Correspondência de pagamentos",
         "navExport": "Exportação de dados",
         "navCursor": "Cursor",
+        "navAdmin": "Administração",
         "navAria": "Secções de configurações",
         "title": "Definições",
         "subtitle": "Subscrição, detalhes da fatura e automatização",
@@ -17946,7 +18690,7 @@
         "remindersUpsellTitle": "Lembretes automáticos",
         "remindersUpsell": "Fakturo Envia um lembrete ao teu cliente antes e depois da data de vencimento — faz parte do plano Pro.",
         "matchingTitle": "Correspondência manual de pagamentos",
-        "matchingText": "Carrega um extrato bancário e as tuas faturas são marcadas automaticamente como pagas.",
+        "matchingText": "Carrega um extrato bancário e o Fakturo sugere quais as faturas pagas.",
         "exportTitle": "Exportação de dados",
         "exportText": "Os teus dados são teus. Abre o ficheiro CSV no Excel; descarrega os PDFs de cada fatura.",
         "exportInvoices": "Faturas (CSV)",
@@ -17955,6 +18699,8 @@
         "accountant": "Registos para o teu contabilista",
         "cursorTitle": "Cursor",
         "cursorText": "Aspetos do cursor na aplicação. Aplica-se apenas a este navegador e a este dispositivo.",
+        "adminTitle": "Administração Fakturo",
+        "adminText": "Lembretes em massa e cupões de desconto. Visível apenas para administradores.",
         "exportYear": "Ano de exportação",
         "accountingTitle": "Exportações para software de contabilidade",
         "accountingUpsell": "UBL, Xero, QuickBooks e um link para o teu contabilista descarregar tudo sozinho — a partir do plano Start.",
@@ -18193,6 +18939,52 @@
         "invoicesTitle": "Faturas emitidas em {year}",
         "empty": "Não há faturas emitidas neste ano.",
         "footer": "Este link é só de leitura. O titular da conta pode revogá-lo a qualquer momento."
+      },
+      "onboarding": {
+        "stepOf": "Passo {step} de {total}",
+        "steps": {
+          "supplier": "Os teus dados",
+          "client": "Primeiro cliente",
+          "invoice": "Primeira fatura"
+        },
+        "close": "Fechar o guia",
+        "later": "Faço isto depois",
+        "continue": "Continuar",
+        "aresLoad": "Carregar do ARES",
+        "aresFailed": "Não encontrámos a empresa no ARES. Preenche os dados manualmente.",
+        "saveFailed": "Não foi possível guardar. Tenta de novo ou completa mais tarde.",
+        "nameRequired": "Indica um nome ou nome da empresa.",
+        "reopen": "Mostrar o guia da primeira fatura",
+        "name": "Nome ou nome da empresa",
+        "address": "Rua e número",
+        "city": "Cidade",
+        "zip": "Código postal",
+        "supplier": {
+          "bubble": "Olá, eu sou o Faktík! Vamos começar pelos teus dados. Preenches uma vez e aparecem em todas as faturas.",
+          "hintAres": "Basta o IČO, o resto preenchemos a partir do ARES.",
+          "hint": "Aparecem em todas as tuas faturas.",
+          "bank": "Conta bancária",
+          "bankPlaceholder": "ex. PT50 0002 0123 1234 5678 9015 4"
+        },
+        "client": {
+          "bubble": "Ótimo! A quem vais faturar? Guarda o primeiro cliente e da próxima vez é só escolhê-lo.",
+          "hint": "Basta um nome, o resto podes completar a qualquer momento.",
+          "email": "E-mail para faturas"
+        },
+        "invoice": {
+          "bubble": "Último passo! Os teus dados preenchem-se sozinhos e escolhes o cliente na lista.",
+          "hint": "Adiciona os itens e o preço, o resto está pronto.",
+          "cta": "Criar a primeira fatura"
+        },
+        "praise": {
+          "title": "A tua primeira fatura está pronta!",
+          "text": "A fatura {number} para {client} está guardada. Muito bem.",
+          "textShort": "A fatura {number} está guardada. Muito bem.",
+          "stepsDone": "Passos concluídos: 3 de 3",
+          "email": "Enviar ao cliente por e-mail",
+          "pdf": "Descarregar PDF",
+          "close": "Fechar"
+        }
       }
     },
     "sk": {
@@ -18261,7 +19053,10 @@
         "faq": "Často kladené otázky",
         "dashboard": "Nástenná tabuľa",
         "signIn": "Prihlásiť sa",
-        "signUp": "Začnite zadarmo"
+        "signUp": "Začnite zadarmo",
+        "generator": "Generátor faktúr",
+        "templates": "Vzory faktúr",
+        "guides": "Návody"
       },
       "footer": {
         "tagline": "Fakturácia pre freelancerov a živnostníkov.",
@@ -18277,7 +19072,12 @@
         "gdpr": "Zásady ochrany osobných údajov",
         "terms": "Podmienky používania",
         "rights": "© {year} Fakturo. Všetky práva vyhradené.",
-        "generator": "Generátor faktúr"
+        "generator": "Generátor faktúr",
+        "freeInvoice": "Faktúra online zadarmo",
+        "onlineInvoices": "Faktúry online",
+        "createInvoice": "Vystaviť faktúru online",
+        "guideNoVat": "Faktúra bez DPH",
+        "editorial": "Ako píšeme návody"
       },
       "sidebar": {
         "groupMain": "Hlavná stránka",
@@ -18455,7 +19255,7 @@
           "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
           "clientLink": "Odkaz na faktúru pre vášho klienta",
           "ares": "Vyhľadávanie firiem v systéme ARES",
-          "bankMatching": "Porovnávanie platieb z výpisov z bankových účtov",
+          "bankMatching": "Párovanie platieb z nahratého výpisu z banky",
           "currencies": "Cudzie meny s aktuálnymi kurzami",
           "quotes": "Citáty",
           "expenses": "Výdavky a účtenky",
@@ -18500,8 +19300,8 @@
             "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
           },
           {
-            "title": "Platby sa zosúlaďujú automaticky",
-            "text": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ sama zistí, ktorá platba patrí ku ktorej faktúre. Bez ručnej kontroly."
+            "title": "Zaplatené? Uvidíte to z výpisu",
+            "text": "Nahráte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené. Vy to potvrdíte."
           },
           {
             "title": "Žiadna zbytočná práca",
@@ -18515,8 +19315,15 @@
         "rowSpeedTitle": "Od údajov k hotovej faktúre",
         "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
         "rowBankTag": "Banka",
-        "rowBankTitle": "Platby sa automaticky zosúlaďujú",
-        "rowBankText": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ rozpozná, ktorá platba patrí ku ktorej faktúre. Jedným kliknutím ich označte ako zaplatené.",
+        "rowBankTitle": "Kto zaplatil? Nahrajte výpis a uvidíte.",
+        "rowBankText": "Stiahnite si výpis z internetového bankovníctva a nahrajte ho do Fakturo. Aplikácia porovná sumy a meny platieb s vašimi faktúrami a navrhne, ktoré sú zaplatené. Skontrolujete ich a jedným kliknutím označíte.",
+        "rowBankBadge": "Funguje aj vo verzii zadarmo",
+        "rowBankSteps": [
+          "Stiahnite výpis z banky (CSV, ABO, GPC alebo TXT)",
+          "Nahrajte ho v Nastaveniach (Fakturo nájde zhody podľa sumy a meny)",
+          "Potvrďte zhody (faktúry sa označia ako zaplatené až po vašom potvrdení)"
+        ],
+        "rowBankNote": "Fakturo sa k vašej banke nepripája a nevidí váš účet. Pracuje len s výpisom, ktorý nahrajete sami.",
         "rowAutoTag": "Automatizácia",
         "rowAutoTitle": "Opakované faktúry bez námahy",
         "rowAutoText": "Máte s klientom dohodnutý mesačný paušál? Nastavte si harmonogram – aplikácia „Fakturo“ sama vystaví a odošle faktúru.",
@@ -18761,7 +19568,7 @@
             "title": "Sledovanie platieb",
             "desc": "Majte prehľad o tom, čo je zaplatené a čo je ešte nezaplatené – bez tabuľky.",
             "items": [
-              "Porovnávanie platieb na základe nahratých výpisov z bankových účtov (CSV)",
+              "Párovanie z nahratého výpisu (CSV, ABO, GPC alebo TXT) podľa sumy a meny, až po vašom potvrdení. Nejde o napojenie na banku.",
               "Upomienky – prvá, druhá, tretia. Tón určujete vy.",
               "Prehľadný prehľad – zaplatené, čakajúce, po splatnosti",
               "Odkaz na faktúru, ktorú si váš klient môže otvoriť a zaplatiť",
@@ -18836,7 +19643,7 @@
         "metaTitle": "Opakované faktúry: automatická fakturácia každý mesiac – Fakturo",
         "metaDescription": "Vytvorte faktúru raz. Posielajte ju každý mesiac automaticky. Ideálne pre paušálne platby, predplatné a opakované práce.",
         "badge": "Súčasť balíka „Pro“",
-        "titleA": "Vytvorte faktúru jednorazovo",
+        "titleA": "Pravidelná fakturácia: opakované faktúry automaticky",
         "titleB": "Odosielajte to každý mesiac automaticky",
         "text": "Ideálne pre paušálne platby, predplatné a opakované zákazky. Nastavte si to raz a potom sa venujte svojej práci – nie papierovačkám.",
         "cta": "Vyskúšajte zadarmo",
@@ -19319,7 +20126,10 @@
         "viesValidNamed": "IČ DPH je vo VIES platné ({name}).",
         "viesInvalid": "IČ DPH vo VIES nie je platné.",
         "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
-        "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak."
+        "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak.",
+        "savedButton": "Uložené",
+        "savedDraft": "Koncept uložený",
+        "savedIssued": "Faktúra uložená"
       },
       "recurringForm": {
         "title": "Nová opakovaná faktúra",
@@ -19708,7 +20518,19 @@
           "deleted": "{count, plural, one {Zmazaná # faktúra} few {Zmazané # faktúry} other {Zmazaných # faktúr}}",
           "skipped": "{count, plural, one {# doklad sa nezmazal} few {# doklady sa nezmazali} other {# dokladov sa nezmazalo}} (vystavený alebo už neexistuje).",
           "failed": "Faktúry sa nepodarilo zmazať. Skús to znova."
-        }
+        },
+        "searchShort": "Klient alebo číslo",
+        "periodLabel": "Obdobie",
+        "statusLabel": "Stav dokladu",
+        "period": {
+          "year": "Tento rok",
+          "month": "Tento mesiac",
+          "lastMonth": "Minulý mesiac",
+          "lastYear": "Vlani",
+          "all": "Celé obdobie"
+        },
+        "summary": "{count, plural, one {# doklad} few {# doklady} other {# dokladov}}",
+        "summaryOverdue": "po splatnosti <b>{amount}</b>"
       },
       "clientDetail": {
         "back": "Späť na klientov",
@@ -19905,7 +20727,7 @@
         "done": "Hotovo",
         "markedPaid": "{count, plural, one {# faktúra označená ako zaplatená.} few {# faktúry označené ako zaplatené.} other {# faktúr označených ako zaplatené.}}",
         "uploadAnother": "Nahrať ďalší výpis",
-        "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV) a nahrajte ho sem. Aplikácia Fakturo vyhľadá platby za vaše faktúry a po vašom potvrdení ich označí ako zaplatené.",
+        "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV, ABO, GPC alebo TXT) a nahrajte ho sem. Fakturo navrhne zhody podľa sumy a meny a po vašom potvrdení označí faktúry ako zaplatené.",
         "processing": "Spracovávanie výpisu…",
         "drop": "Napíšte sem svoj komentár alebo kliknite a vyberte si",
         "loaded": "Načítané transakcie z aplikácie<b>{count}</b>",
@@ -19923,6 +20745,15 @@
         "save": "Uložiť a znovu načítať",
         "hint": "Existujúce faktúry sa nezmenia."
       },
+      "messagesPage": {
+        "title": "Správy",
+        "subtitle": "Tvoje správy s Fakturom: otázky na podporu, nápady, žiadosti o prevod dát a správy z kontaktného formulára. Najnovšie hore.",
+        "empty": "Zatiaľ žiadne správy.",
+        "loadFailed": "Správy sa teraz nepodarilo načítať. Skús to o chvíľu znova.",
+        "sourceContact": "Kontaktný formulár",
+        "sourceApp": "Z aplikácie",
+        "sourceImport": "Prevod dát"
+      },
       "settingsPage": {
         "yourName": "Vaše meno",
         "navSubscription": "Predplatné",
@@ -19933,6 +20764,7 @@
         "navMatching": "Zosúlaďovanie platieb",
         "navExport": "Export údajov",
         "navCursor": "Kurzor",
+        "navAdmin": "Správa",
         "navAria": "Sekcie nastavení",
         "title": "Nastavenia",
         "subtitle": "Predplatné, podrobnosti faktúry a automatizácia",
@@ -19953,7 +20785,7 @@
         "remindersUpsellTitle": "Automatické upomienky",
         "remindersUpsell": "Fakturo zasiela vašim klientom upomienku pred a po dátume splatnosti — súčasť balíka „Pro“.",
         "matchingTitle": "Ručné priraďovanie platieb",
-        "matchingText": "Nahrajte výpis z bankového účtu a vaše faktúry sa automaticky označia ako zaplatené.",
+        "matchingText": "Nahrajte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené.",
         "exportTitle": "Export údajov",
         "exportText": "Vaše údaje patria vám. Otvorte súbor CSV v programe Excel; stiahnite si PDF súbory z každej faktúry.",
         "exportInvoices": "Faktúry (CSV)",
@@ -19962,6 +20794,8 @@
         "accountant": "Záznamy pre vášho účtovníka",
         "cursorTitle": "Kurzor",
         "cursorText": "Vzhľad kurzora v aplikácii. Platí iba pre tento prehliadač a toto zariadenie.",
+        "adminTitle": "Správa Fakturo",
+        "adminText": "Hromadné upomienky a zľavové kupóny. Vidí ich len správca.",
         "exportYear": "Rok exportu",
         "accountingTitle": "Export do účtovných programov",
         "accountingUpsell": "UBL, Xero, QuickBooks a odkaz, cez ktorý si účtovník podklady stiahne sám — od balíka „Start“.",
@@ -20200,6 +21034,52 @@
         "invoicesTitle": "Vystavené faktúry {year}",
         "empty": "V tomto roku nie sú žiadne vystavené faktúry.",
         "footer": "Odkaz je len na čítanie. Majiteľ účtu ho môže kedykoľvek zrušiť."
+      },
+      "onboarding": {
+        "stepOf": "Krok {step} z {total}",
+        "steps": {
+          "supplier": "Tvoje údaje",
+          "client": "Prvý klient",
+          "invoice": "Prvá faktúra"
+        },
+        "close": "Zavrieť sprievodcu",
+        "later": "Doplním neskôr",
+        "continue": "Pokračovať",
+        "aresLoad": "Načítať z ARES",
+        "aresFailed": "Firmu sa v ARES nepodarilo nájsť. Vyplň údaje ručne.",
+        "saveFailed": "Uložiť sa nepodarilo. Skús to znova alebo to doplň neskôr.",
+        "nameRequired": "Vyplň meno alebo názov firmy.",
+        "reopen": "Zobraziť sprievodcu prvou faktúrou",
+        "name": "Meno alebo názov firmy",
+        "address": "Ulica a číslo",
+        "city": "Mesto",
+        "zip": "PSČ",
+        "supplier": {
+          "bubble": "Ahoj, ja som Faktík! Začneme tvojimi údajmi. Vyplníš ich len raz a potom sa na faktúry doplnia samy.",
+          "hintAres": "Stačí IČO, zvyšok doplníme z ARES.",
+          "hint": "Objavia sa na každej tvojej faktúre.",
+          "bank": "Číslo účtu",
+          "bankPlaceholder": "napr. SK31 1200 0000 1987 4263 7541"
+        },
+        "client": {
+          "bubble": "Super! Komu budeš fakturovať? Ulož si prvého klienta a nabudúce ho len vyberieš zo zoznamu.",
+          "hint": "Stačí meno alebo názov firmy, zvyšok doplníš kedykoľvek.",
+          "email": "E-mail pre faktúry"
+        },
+        "invoice": {
+          "bubble": "Posledný krok! Tvoje údaje sa na faktúru doplnia samy, klienta vyberieš zo zoznamu.",
+          "hint": "Doplníš položky a cenu, zvyšok je pripravený.",
+          "cta": "Vytvoriť prvú faktúru"
+        },
+        "praise": {
+          "title": "Prvá faktúra je hotová!",
+          "text": "Faktúra {number} pre {client} je uložená. Išlo ti to skvele.",
+          "textShort": "Faktúra {number} je uložená. Išlo ti to skvele.",
+          "stepsDone": "Splnené kroky: 3 z 3",
+          "email": "Poslať klientovi e-mailom",
+          "pdf": "Stiahnuť PDF",
+          "close": "Zavrieť"
+        }
       }
     }
   },

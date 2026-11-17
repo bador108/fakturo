@@ -210,8 +210,8 @@
         "text": "Enregistrez les coordonnées des clients, ajoutez des lignes et téléchargez le PDF. Réutilisez les mêmes informations pour la prochaine mission."
       },
       {
-        "title": "Les paiements se rapprochent tout seuls",
-        "text": "Importez un relevé bancaire et Fakturo détermine quel paiement correspond à quelle facture. Sans pointage manuel."
+        "title": "Payée ? Vous le verrez sur le relevé",
+        "text": "Vous importez un relevé bancaire et Fakturo propose les factures payées. Vous confirmez."
       },
       {
         "title": "Zéro tâche manuelle",
@@ -225,8 +225,15 @@
     "rowSpeedTitle": "De vos coordonnées à la facture terminée",
     "rowSpeedText": "Modèles, saisie automatique des clients et des lignes, taux de TVA de votre pays. Fakturo retient votre façon de travailler et propose ce que vous utilisez vraiment.",
     "rowBankTag": "Banque",
-    "rowBankTitle": "Les paiements se rapprochent automatiquement",
-    "rowBankText": "Importez un relevé bancaire et Fakturo reconnaît quel paiement correspond à quelle facture. Marquez-les comme payées en un clic.",
+    "rowBankTitle": "Qui a payé ? Importez un relevé et vous le verrez.",
+    "rowBankText": "Téléchargez un relevé depuis votre banque en ligne et importez-le dans Fakturo. L’application compare les montants et les devises des paiements avec vos factures et propose celles qui sont payées. Vous les vérifiez et les marquez d’un clic.",
+    "rowBankBadge": "Fonctionne aussi dans la formule gratuite",
+    "rowBankSteps": [
+      "Téléchargez un relevé bancaire (CSV, ABO, GPC ou TXT)",
+      "Importez-le dans les paramètres (Fakturo trouve les correspondances selon le montant et la devise)",
+      "Confirmez les correspondances (les factures ne sont marquées comme payées qu’après votre confirmation)"
+    ],
+    "rowBankNote": "Fakturo ne se connecte pas à votre banque et ne voit pas votre compte. Il n’utilise que le relevé que vous importez vous-même.",
     "rowAutoTag": "Automatisation",
     "rowAutoTitle": "Des factures récurrentes sans effort",
     "rowAutoText": "Un forfait mensuel avec un client ? Définissez un rythme : Fakturo émet et envoie la facture de lui-même.",
@@ -454,7 +461,7 @@
       "pdfEmailQr": "PDF, envoi par e-mail et paiement par QR code",
       "clientLink": "Lien de facture pour votre client",
       "ares": "Recherche d’entreprise dans ARES",
-      "bankMatching": "Rapprochement des paiements depuis les relevés bancaires",
+      "bankMatching": "Rapprochement des paiements à partir d’un relevé bancaire importé",
       "currencies": "Devises étrangères avec taux de change en direct",
       "quotes": "Devis",
       "expenses": "Dépenses et justificatifs",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Payée",
-        "text": "Importez un relevé bancaire et Fakturo rapproche les paiements des factures. La vue d’ensemble se met à jour aussitôt."
+        "text": "Vous importez un relevé bancaire et Fakturo propose des correspondances avec les factures. Après confirmation, le tableau se recalcule."
       }
     ],
     "paperAlt": "Facture 2026/042 pour Studio Pixel SAS créée dans Fakturo, avec un QR code de paiement",
@@ -874,7 +881,7 @@
         "title": "Suivi des paiements",
         "desc": "Sachez ce qui est payé et ce qui reste dû, sans tableur.",
         "items": [
-          "Rapprochement des paiements depuis un relevé bancaire importé (CSV)",
+          "Rapprochement à partir d’un relevé importé (CSV, ABO, GPC ou TXT) selon le montant et la devise, uniquement après votre confirmation. Ce n’est pas une connexion bancaire.",
           "Relances : première, deuxième, troisième. Vous choisissez le ton.",
           "Un tableau de bord clair : payé, en attente, en retard",
           "Un lien vers la facture que votre client peut ouvrir et payer",
@@ -2033,7 +2040,7 @@
     "done": "Terminé",
     "markedPaid": "{count, plural, one {# facture marquée comme payée} other {# factures marquées comme payées}}.",
     "uploadAnother": "Importer un autre relevé",
-    "intro": "Exportez un relevé depuis votre banque en ligne (CSV) et importez-le ici. Fakturo retrouve les paiements de vos factures et les marque comme payées après votre confirmation.",
+    "intro": "Exportez un relevé depuis votre banque en ligne (CSV, ABO, GPC ou TXT) et importez-le ici. Fakturo propose des correspondances selon le montant et la devise et marque les factures comme payées après votre confirmation.",
     "processing": "Traitement du relevé…",
     "drop": "Déposez un relevé ici ou cliquez pour en choisir un",
     "loaded": "<b>{count}</b> transactions chargées",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Relances automatiques",
     "remindersUpsell": "Fakturo envoie une relance à votre client avant et après l’échéance : inclus dans la formule Pro.",
     "matchingTitle": "Rapprochement manuel des paiements",
-    "matchingText": "Importez un relevé bancaire et vos factures sont marquées comme payées automatiquement.",
+    "matchingText": "Importez un relevé bancaire et Fakturo propose les factures qui sont payées.",
     "exportTitle": "Export des données",
     "exportText": "Vos données vous appartiennent. Ouvrez le CSV dans Excel ; téléchargez les PDF depuis chaque facture.",
     "exportInvoices": "Factures (CSV)",

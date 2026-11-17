@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, invio e-mail e pagamento tramite codice QR",
       "clientLink": "Link alla fattura per il tuo cliente",
       "ares": "Ricerca aziende in ARES",
-      "bankMatching": "Abbinamento dei pagamenti dagli estratti conto bancari",
+      "bankMatching": "Abbinamento dei pagamenti da un estratto conto caricato",
       "currencies": "Valute estere con tassi di cambio in tempo reale",
       "quotes": "Preventivi",
       "expenses": "Spese e ricevute",
@@ -340,8 +340,8 @@
         "text": "Salva i dati del cliente, aggiungi le voci e scarica il PDF. Riutilizza gli stessi dati per il prossimo lavoro."
       },
       {
-        "title": "I pagamenti si abbinano automaticamente",
-        "text": "Carica un estratto conto bancario e Fakturo individua automaticamente a quale fattura corrisponde ogni pagamento. Nessun controllo manuale."
+        "title": "Pagata? Lo vedi dall’estratto conto",
+        "text": "Carichi un estratto conto e Fakturo propone quali fatture sono pagate. Lo confermi tu."
       },
       {
         "title": "Niente lavoro superfluo",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "Dai tuoi dati alla fattura completa",
     "rowSpeedText": "Modelli, completamento automatico di clienti e articoli, aliquote IVA del tuo Paese. Fakturo ricorda come lavori e ti propone proprio quello che usi davvero.",
     "rowBankTag": "Banca",
-    "rowBankTitle": "I pagamenti vengono abbinati automaticamente",
-    "rowBankText": "Carica un estratto conto bancario e Fakturo riconosce a quale fattura corrisponde ogni pagamento. Contrassegnali come pagati con un solo clic.",
+    "rowBankTitle": "Chi ha pagato? Carica l’estratto conto e lo vedi.",
+    "rowBankText": "Scarica un estratto conto dal tuo internet banking e caricalo su Fakturo. L’app confronta importi e valute dei pagamenti con le tue fatture e propone quali sono pagate. Le controlli e le contrassegni con un clic.",
+    "rowBankBadge": "Funziona anche nella versione gratuita",
+    "rowBankSteps": [
+      "Scarica un estratto conto bancario (CSV, ABO, GPC o TXT)",
+      "Caricalo in Impostazioni (Fakturo trova le corrispondenze in base a importo e valuta)",
+      "Conferma le corrispondenze (le fatture vengono contrassegnate come pagate solo dopo la tua conferma)"
+    ],
+    "rowBankNote": "Fakturo non si collega alla tua banca e non vede il tuo conto. Lavora solo con l’estratto conto che carichi tu.",
     "rowAutoTag": "Automazione",
     "rowAutoTitle": "Fatture ricorrenti senza alcuno sforzo",
     "rowAutoText": "Hai un contratto mensile con un cliente? Imposta un calendario: Fakturo genera e invia la fattura in modo automatico.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "A pagamento",
-        "text": "Carica un estratto conto bancario e Fakturo abbina i pagamenti alle fatture. La panoramica si aggiorna immediatamente."
+        "text": "Carichi un estratto conto e Fakturo propone le corrispondenze con le fatture. Dopo la conferma, il riepilogo si ricalcola."
       }
     ],
     "paperAlt": "Fattura 2026/042 per Pixel Studio LLC creata su Fakturo, con un codice QR per il pagamento",
@@ -874,7 +881,7 @@
         "title": "Monitoraggio dei pagamenti",
         "desc": "Tieni sotto controllo cosa è stato pagato e cosa è ancora in sospeso — senza bisogno di un foglio di calcolo.",
         "items": [
-          "Abbinamento dei pagamenti dagli estratti conto bancari caricati (CSV)",
+          "Abbinamento da un estratto conto caricato (CSV, ABO, GPC o TXT) in base a importo e valuta, solo dopo la tua conferma. Non è un collegamento alla banca.",
           "Promemoria: primo, secondo, terzo. Sei tu a decidere il tono.",
           "Una dashboard chiara: pagate, in sospeso, scadute",
           "Un link alla fattura che il tuo cliente può aprire e pagare",
@@ -2033,7 +2040,7 @@
     "done": "Fatto",
     "markedPaid": "{count, plural, one {# fattura contrassegnata come pagata.} other {# fatture contrassegnate come pagate.}}",
     "uploadAnother": "Carica un altro estratto conto",
-    "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV) e caricalo qui. Fakturo individua i pagamenti relativi alle tue fatture e li contrassegna come pagati una volta che li confermi.",
+    "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV, ABO, GPC o TXT) e caricalo qui. Fakturo propone corrispondenze in base a importo e valuta e contrassegna le fatture come pagate dopo la tua conferma.",
     "processing": "Elaborazione in corso…",
     "drop": "Inserisci qui un messaggio o clicca per scegliere",
     "loaded": "Transazioni caricate c<b>{count}</b>",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Promemoria automatici",
     "remindersUpsell": "Fakturo invia al tuo cliente un promemoria prima e dopo la data di scadenza — inclusa nel piano Pro.",
     "matchingTitle": "Abbinamento manuale dei pagamenti",
-    "matchingText": "Carica un estratto conto bancario e le tue fatture verranno contrassegnate automaticamente come pagate.",
+    "matchingText": "Carica un estratto conto e Fakturo propone quali fatture sono pagate.",
     "exportTitle": "Esportazione dei dati",
     "exportText": "I tuoi dati sono tuoi. Apri il file CSV in Excel; scarica i PDF di ogni fattura.",
     "exportInvoices": "Fatture (CSV)",

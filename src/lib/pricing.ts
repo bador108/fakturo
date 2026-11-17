@@ -13,7 +13,7 @@ export const FEATURES: { key: string; text: string; free?: string; from: Tier; c
   { key: 'pdfEmailQr', text: 'PDF, odeslání e-mailem a QR platba', from: 'free' },
   { key: 'clientLink', text: 'Odkaz na fakturu pro klienta', from: 'free' },
   { key: 'ares', text: 'Doplnění firmy z ARESu', from: 'free', czOnly: true },
-  { key: 'bankMatching', text: 'Párování plateb z výpisu banky', from: 'free' },
+  { key: 'bankMatching', text: 'Párování plateb z nahraného výpisu banky podle částky a měny, po potvrzení', from: 'free' },
   { key: 'currencies', text: 'EUR a USD s kurzem ČNB', from: 'start' },
   { key: 'quotes', text: 'Cenové nabídky', from: 'start' },
   { key: 'expenses', text: 'Výdaje a účtenky', from: 'start' },

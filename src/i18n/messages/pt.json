@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, envio de e-mails e pagamentos por QR",
       "clientLink": "Link da fatura para o teu cliente",
       "ares": "Pesquisa de empresas no ARES",
-      "bankMatching": "Correspondência de pagamentos a partir de extratos bancários",
+      "bankMatching": "Correspondência de pagamentos a partir de um extrato bancário carregado",
       "currencies": "Moedas estrangeiras com taxas de câmbio em tempo real",
       "quotes": "Orçamentos",
       "expenses": "Despesas e recibos",
@@ -340,8 +340,8 @@
         "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
       },
       {
-        "title": "Os pagamentos combinam-se automaticamente",
-        "text": "Carrega um extrato bancário e o Fakturo identifica qual o pagamento que corresponde a cada fatura. Sem necessidade de verificação manual."
+        "title": "Pago? Vês isso no extrato",
+        "text": "Carregas um extrato bancário e o Fakturo sugere quais as faturas pagas. Tu confirmas."
       },
       {
         "title": "Sem trabalho desnecessário",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "Dos teus dados à fatura concluída",
     "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
     "rowBankTag": "Banco",
-    "rowBankTitle": "Os pagamentos são associados automaticamente",
-    "rowBankText": "Carrega um extrato bancário e o Fakturo identifica qual o pagamento que corresponde a cada fatura. Marca-os como pagos com um único clique.",
+    "rowBankTitle": "Quem pagou? Carrega o extrato e vais ver.",
+    "rowBankText": "Transfere um extrato do teu banco online e carrega-o no Fakturo. A aplicação compara os montantes e as moedas dos pagamentos com as tuas faturas e sugere quais estão pagas. Tu verificas e marcas com um clique.",
+    "rowBankBadge": "Funciona também na versão gratuita",
+    "rowBankSteps": [
+      "Transfere um extrato bancário (CSV, ABO, GPC ou TXT)",
+      "Carrega-o nas Definições (o Fakturo encontra correspondências por montante e moeda)",
+      "Confirma as correspondências (as faturas só são marcadas como pagas depois da tua confirmação)"
+    ],
+    "rowBankNote": "O Fakturo não se liga ao teu banco e não vê a tua conta. Trabalha apenas com o extrato que tu próprio carregas.",
     "rowAutoTag": "Automação",
     "rowAutoTitle": "Faturas recorrentes sem trabalho",
     "rowAutoText": "Tens um contrato mensal com um cliente? Configura um calendário — o Fakturo emite e envia a fatura automaticamente.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Pago",
-        "text": "Carrega um extrato bancário e o Fakturo associa os pagamentos às faturas. A visão geral atualiza-se imediatamente."
+        "text": "Carregas um extrato bancário e o Fakturo sugere correspondências com as faturas. Depois de confirmares, o resumo é recalculado."
       }
     ],
     "paperAlt": "Fatura n.º 2026/042 para a Pixel Studio LLC, criada no Fakturo, com um código QR de pagamento",
@@ -874,7 +881,7 @@
         "title": "Acompanhamento de pagamentos",
         "desc": "Sabe o que já foi pago e o que ainda está por pagar — sem precisares de uma folha de cálculo.",
         "items": [
-          "Correspondência de pagamentos a partir de extratos bancários carregados (CSV)",
+          "Correspondência a partir de um extrato carregado (CSV, ABO, GPC ou TXT) por montante e moeda, só depois da tua confirmação. Não é uma ligação ao banco.",
           "Lembretes — primeiro, segundo, terceiro. És tu que dás o tom.",
           "Um painel de controlo claro — pagas, pendentes, em atraso",
           "Um link para a fatura que o teu cliente pode abrir e pagar",
@@ -2033,7 +2040,7 @@
     "done": "Feito",
     "markedPaid": "{count, plural, one {# fatura marcada como paga.} other {# faturas marcadas como pagas.}}",
     "uploadAnother": "Carregar outro extrato",
-    "intro": "Exporta um extrato da tua conta bancária online (CSV) e carrega-o aqui. O Fakturo identifica os pagamentos relativos às tuas faturas e marca-os como pagos assim que confirmares.",
+    "intro": "Exporta um extrato da tua conta bancária online (CSV, ABO, GPC ou TXT) e carrega-o aqui. O Fakturo sugere correspondências por montante e moeda e marca as faturas como pagas depois da tua confirmação.",
     "processing": "A processar...",
     "drop": "Escreve aqui o que tens a dizer ou clica para escolher",
     "loaded": "Transações carregadas d<b>{count}</b>",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Lembretes automáticos",
     "remindersUpsell": "Fakturo Envia um lembrete ao teu cliente antes e depois da data de vencimento — faz parte do plano Pro.",
     "matchingTitle": "Correspondência manual de pagamentos",
-    "matchingText": "Carrega um extrato bancário e as tuas faturas são marcadas automaticamente como pagas.",
+    "matchingText": "Carrega um extrato bancário e o Fakturo sugere quais as faturas pagas.",
     "exportTitle": "Exportação de dados",
     "exportText": "Os teus dados são teus. Abre o ficheiro CSV no Excel; descarrega os PDFs de cada fatura.",
     "exportInvoices": "Faturas (CSV)",

@@ -19,7 +19,7 @@ export const variabilniSymbol: Post = {
       t: 'ul',
       items: [
         'Ve výpisu z účtu hned vidíš, kterou fakturu klient zaplatil',
-        'Platby se dají párovat s fakturami automaticky',
+        'Na výpisu podle něj poznáš, kterou fakturu klient zaplatil',
         'Klient nemusí do zprávy psát, za co platí',
         'Méně zbytečných [upomínek](/blog/upominka-nezaplacena-faktura) těm, kdo už zaplatili',
       ],
@@ -73,7 +73,7 @@ export const variabilniSymbol: Post = {
     {
       t: 'tip',
       title: 'Variabilní symbol se doplní sám',
-      text: 'Fakturo použije číslo faktury jako variabilní symbol a přidá ho do QR platby, takže ho klient nepřepisuje. Platby z výpisu banky pak s fakturami spáruje samo. [Vyzkoušej to zdarma](/sign-up).',
+      text: 'Fakturo použije číslo faktury jako variabilní symbol a přidá ho do QR platby, takže ho klient nepřepisuje. Platby z nahraného výpisu pak navrhne ke spárování podle částky a měny; úhradu potvrdíš ty. [Vyzkoušej to zdarma](/sign-up).',
     },
   ],
 }

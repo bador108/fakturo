@@ -153,7 +153,7 @@ export const vzorFaktury: Post = {
     {
       t: 'tip',
       title: 'Faktury bez šablon',
-      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a páruje platby. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů.',
+      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne spárování plateb podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů.',
     },
   ],
 }

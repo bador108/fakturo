@@ -123,15 +123,34 @@ function Hero() {
   )
 }
 
-function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title:string; text:string; reverse?:boolean; children:React.ReactNode }) {
+function FeatureRow({ tag, title, text, reverse, extra, children }: { tag:string; title:string; text:string; reverse?:boolean; extra?:React.ReactNode; children:React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: '64px 0', borderBottom: `1px solid ${C.border}` }}>
       <div style={{ order: reverse ? 2 : 1 }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{tag}</div>
         <h3 style={{ ...disp, fontSize: 40, margin: 0, marginBottom: 16, lineHeight: 1.1, letterSpacing: -1.5 }}>{title}</h3>
-        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: 24, maxWidth: 460 }}>{text}</p>
+        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: extra ? 16 : 24, maxWidth: 460 }}>{text}</p>
+        {extra}
       </div>
       <div aria-hidden data-nosnippet="" style={{ order: reverse ? 1 : 2 }}>{children}</div>
+    </div>
+  )
+}
+
+function BankRowExtra() {
+  const t = useTranslations('home')
+  const steps = t.raw('rowBankSteps') as string[]
+  return (
+    <div style={{ maxWidth: 460, marginBottom: 24 }}>
+      <p style={{ display: 'inline-block', margin: '0 0 16px', padding: '4px 10px', borderRadius: 999, background: C.greenSoft, color: C.green, fontSize: 12, fontWeight: 600 }}>{t('rowBankBadge')}</p>
+      <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'grid', gap: 8 }}>
+        {steps.map((step, i) => (
+          <li key={i} style={{ fontSize: 15, lineHeight: 1.55, color: C.muted }}>
+            {i + 1}) {step}
+          </li>
+        ))}
+      </ol>
+      <p style={{ fontSize: 14, lineHeight: 1.55, color: C.muted, margin: 0 }}>{t('rowBankNote')}</p>
     </div>
   )
 }
@@ -254,7 +273,7 @@ function Features() {
         <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
       </div>
       <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><InvoiceMock /></FeatureRow>
-      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')}><BankMock /></FeatureRow>
+      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<BankRowExtra />}><BankMock /></FeatureRow>
       <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
     </section>
   )

@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, email sending and QR payment",
       "clientLink": "Invoice link for your client",
       "ares": "Company lookup in ARES",
-      "bankMatching": "Payment matching from bank statements",
+      "bankMatching": "Payment matching from an uploaded bank statement",
       "currencies": "Foreign currencies with live exchange rates",
       "quotes": "Quotes",
       "expenses": "Expenses and receipts",
@@ -340,8 +340,8 @@
         "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
       },
       {
-        "title": "Payments match themselves",
-        "text": "Upload a bank statement and Fakturo works out which payment belongs to which invoice. No manual checking."
+        "title": "Paid? You will see it from the statement",
+        "text": "Upload a bank statement and Fakturo suggests which invoices are paid. You confirm it."
       },
       {
         "title": "No busywork",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "From your details to a finished invoice",
     "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Payments match automatically",
-    "rowBankText": "Upload a bank statement and Fakturo recognises which payment belongs to which invoice. Mark them paid with a single click.",
+    "rowBankTitle": "Who paid? Upload a statement and you will see.",
+    "rowBankText": "Download a statement from your online banking and upload it to Fakturo. The app compares payment amounts and currencies with your invoices and suggests which ones are paid. You review them and mark them paid with one click.",
+    "rowBankBadge": "Works in the free plan too",
+    "rowBankSteps": [
+      "Download a bank statement (CSV, ABO, GPC or TXT)",
+      "Upload it in Settings (Fakturo finds matches by amount and currency)",
+      "Confirm the matches (invoices are marked paid only after you confirm)"
+    ],
+    "rowBankNote": "Fakturo does not connect to your bank and cannot see your account. It only works with the statement you upload yourself.",
     "rowAutoTag": "Automation",
     "rowAutoTitle": "Recurring invoices without the work",
     "rowAutoText": "A monthly retainer with a client? Set up a schedule — Fakturo issues and sends the invoice by itself.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Paid",
-        "text": "Upload a bank statement and Fakturo matches payments to invoices. The overview updates straight away."
+        "text": "Upload a bank statement and Fakturo suggests matches with your invoices. After you confirm, the overview recalculates."
       }
     ],
     "paperAlt": "Invoice 2026/042 for Pixel Studio LLC created in Fakturo, with a payment QR code",
@@ -874,7 +881,7 @@
         "title": "Payment tracking",
         "desc": "Know what’s paid and what’s outstanding — without a spreadsheet.",
         "items": [
-          "Payment matching from uploaded bank statements (CSV)",
+          "Matching from an uploaded statement (CSV, ABO, GPC or TXT) by amount and currency, only after you confirm. This is not a bank connection.",
           "Reminders — first, second, third. You set the tone.",
           "A clear dashboard — paid, pending, overdue",
           "A link to the invoice your client can open and pay",
@@ -2033,7 +2040,7 @@
     "done": "Done",
     "markedPaid": "{count, plural, one {# invoice marked} other {# invoices marked}} as paid.",
     "uploadAnother": "Upload another statement",
-    "intro": "Export a statement from your online banking (CSV) and upload it here. Fakturo finds the payments for your invoices and marks them as paid once you confirm.",
+    "intro": "Export a statement from your online banking (CSV, ABO, GPC or TXT) and upload it here. Fakturo suggests matches by amount and currency and marks invoices as paid after you confirm.",
     "processing": "Processing statement…",
     "drop": "Drop a statement here or click to choose",
     "loaded": "Loaded <b>{count}</b> transactions",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Automatic reminders",
     "remindersUpsell": "Fakturo sends your client a reminder before and after the due date — part of the Pro plan.",
     "matchingTitle": "Manual payment matching",
-    "matchingText": "Upload a bank statement and your invoices are marked as paid automatically.",
+    "matchingText": "Upload a bank statement and Fakturo suggests which invoices are paid.",
     "exportTitle": "Data export",
     "exportText": "Your data is yours. Open the CSV in Excel; download PDFs from each invoice.",
     "exportInvoices": "Invoices (CSV)",

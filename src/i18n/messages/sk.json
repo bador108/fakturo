@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
       "clientLink": "Odkaz na faktúru pre vášho klienta",
       "ares": "Vyhľadávanie firiem v systéme ARES",
-      "bankMatching": "Porovnávanie platieb z výpisov z bankových účtov",
+      "bankMatching": "Párovanie platieb z nahratého výpisu z banky",
       "currencies": "Cudzie meny s aktuálnymi kurzami",
       "quotes": "Citáty",
       "expenses": "Výdavky a účtenky",
@@ -340,8 +340,8 @@
         "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
       },
       {
-        "title": "Platby sa zosúlaďujú automaticky",
-        "text": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ sama zistí, ktorá platba patrí ku ktorej faktúre. Bez ručnej kontroly."
+        "title": "Zaplatené? Uvidíte to z výpisu",
+        "text": "Nahráte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené. Vy to potvrdíte."
       },
       {
         "title": "Žiadna zbytočná práca",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "Od údajov k hotovej faktúre",
     "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
     "rowBankTag": "Banka",
-    "rowBankTitle": "Platby sa automaticky zosúlaďujú",
-    "rowBankText": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ rozpozná, ktorá platba patrí ku ktorej faktúre. Jedným kliknutím ich označte ako zaplatené.",
+    "rowBankTitle": "Kto zaplatil? Nahrajte výpis a uvidíte.",
+    "rowBankText": "Stiahnite si výpis z internetového bankovníctva a nahrajte ho do Fakturo. Aplikácia porovná sumy a meny platieb s vašimi faktúrami a navrhne, ktoré sú zaplatené. Skontrolujete ich a jedným kliknutím označíte.",
+    "rowBankBadge": "Funguje aj vo verzii zadarmo",
+    "rowBankSteps": [
+      "Stiahnite výpis z banky (CSV, ABO, GPC alebo TXT)",
+      "Nahrajte ho v Nastaveniach (Fakturo nájde zhody podľa sumy a meny)",
+      "Potvrďte zhody (faktúry sa označia ako zaplatené až po vašom potvrdení)"
+    ],
+    "rowBankNote": "Fakturo sa k vašej banke nepripája a nevidí váš účet. Pracuje len s výpisom, ktorý nahrajete sami.",
     "rowAutoTag": "Automatizácia",
     "rowAutoTitle": "Opakované faktúry bez námahy",
     "rowAutoText": "Máte s klientom dohodnutý mesačný paušál? Nastavte si harmonogram – aplikácia „Fakturo“ sama vystaví a odošle faktúru.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Platené",
-        "text": "Nahrajte výpis z bankového účtu a aplikácia Fakturo priradí platby k faktúram. Prehľad sa aktualizuje okamžite."
+        "text": "Nahráte výpis z banky a Fakturo navrhne zhody s faktúrami. Po potvrdení sa prehľad prepočíta."
       }
     ],
     "paperAlt": "Faktúra č. 2026/042 pre spoločnosť Pixel Studio LLC vytvorená v aplikácii „Fakturo“, s QR kódom na platbu",
@@ -874,7 +881,7 @@
         "title": "Sledovanie platieb",
         "desc": "Majte prehľad o tom, čo je zaplatené a čo je ešte nezaplatené – bez tabuľky.",
         "items": [
-          "Porovnávanie platieb na základe nahratých výpisov z bankových účtov (CSV)",
+          "Párovanie z nahratého výpisu (CSV, ABO, GPC alebo TXT) podľa sumy a meny, až po vašom potvrdení. Nejde o napojenie na banku.",
           "Upomienky – prvá, druhá, tretia. Tón určujete vy.",
           "Prehľadný prehľad – zaplatené, čakajúce, po splatnosti",
           "Odkaz na faktúru, ktorú si váš klient môže otvoriť a zaplatiť",
@@ -2033,7 +2040,7 @@
     "done": "Hotovo",
     "markedPaid": "{count, plural, one {# faktúra označená ako zaplatená.} few {# faktúry označené ako zaplatené.} other {# faktúr označených ako zaplatené.}}",
     "uploadAnother": "Nahrať ďalší výpis",
-    "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV) a nahrajte ho sem. Aplikácia Fakturo vyhľadá platby za vaše faktúry a po vašom potvrdení ich označí ako zaplatené.",
+    "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV, ABO, GPC alebo TXT) a nahrajte ho sem. Fakturo navrhne zhody podľa sumy a meny a po vašom potvrdení označí faktúry ako zaplatené.",
     "processing": "Spracovávanie výpisu…",
     "drop": "Napíšte sem svoj komentár alebo kliknite a vyberte si",
     "loaded": "Načítané transakcie z aplikácie<b>{count}</b>",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Automatické upomienky",
     "remindersUpsell": "Fakturo zasiela vašim klientom upomienku pred a po dátume splatnosti — súčasť balíka „Pro“.",
     "matchingTitle": "Ručné priraďovanie platieb",
-    "matchingText": "Nahrajte výpis z bankového účtu a vaše faktúry sa automaticky označia ako zaplatené.",
+    "matchingText": "Nahrajte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené.",
     "exportTitle": "Export údajov",
     "exportText": "Vaše údaje patria vám. Otvorte súbor CSV v programe Excel; stiahnite si PDF súbory z každej faktúry.",
     "exportInvoices": "Faktúry (CSV)",

@@ -295,7 +295,7 @@
       "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
       "clientLink": "Factuurlink voor je klant",
       "ares": "Bedrijf zoeken in ARES",
-      "bankMatching": "Betalingen koppelen aan bankafschriften",
+      "bankMatching": "Betalingen koppelen aan een geüpload bankafschrift",
       "currencies": "Vreemde valuta’s met actuele wisselkoersen",
       "quotes": "Offertes",
       "expenses": "Uitgaven en bonnen",
@@ -340,8 +340,8 @@
         "text": "Sla klantgegevens op, voeg regels toe en download de PDF. Gebruik dezelfde gegevens opnieuw voor je volgende opdracht."
       },
       {
-        "title": "Betalingen worden automatisch gekoppeld",
-        "text": "Upload een bankafschrift en Fakturo bepaalt zelf welke betaling bij welke factuur hoort. Je hoeft het niet handmatig te controleren."
+        "title": "Betaald? Dat zie je op het afschrift",
+        "text": "Je uploadt een bankafschrift en Fakturo stelt voor welke facturen zijn betaald. Jij bevestigt het."
       },
       {
         "title": "Geen onnodig werk",
@@ -355,8 +355,15 @@
     "rowSpeedTitle": "Van je gegevens naar een complete factuur",
     "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Betalingen worden automatisch gekoppeld",
-    "rowBankText": "Upload een bankafschrift en Fakturo herkent welke betaling bij welke factuur hoort. Markeer ze met één klik als betaald.",
+    "rowBankTitle": "Wie heeft betaald? Upload een afschrift en je ziet het.",
+    "rowBankText": "Download een afschrift uit je internetbankieren en upload het naar Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
+    "rowBankBadge": "Werkt ook in de gratis versie",
+    "rowBankSteps": [
+      "Download een bankafschrift (CSV, ABO, GPC of TXT)",
+      "Upload het in Instellingen (Fakturo vindt overeenkomsten op bedrag en valuta)",
+      "Bevestig de overeenkomsten (facturen worden pas als betaald gemarkeerd na jouw bevestiging)"
+    ],
+    "rowBankNote": "Fakturo maakt geen verbinding met je bank en ziet je rekening niet. Het werkt alleen met het afschrift dat je zelf uploadt.",
     "rowAutoTag": "Automatisering",
     "rowAutoTitle": "Terugkerende facturen zonder al dat gedoe",
     "rowAutoText": "Heb je een maandelijkse vaste overeenkomst met een klant? Stel dan een schema in — Fakturo maakt de factuur automatisch aan en verstuurt deze zelf.",
@@ -489,7 +496,7 @@
       },
       {
         "title": "Betaald",
-        "text": "Upload een bankafschrift en Fakturo koppelt de betalingen aan de facturen. Het overzicht wordt meteen bijgewerkt."
+        "text": "Je uploadt een bankafschrift en Fakturo stelt overeenkomsten met facturen voor. Na bevestiging wordt het overzicht herberekend."
       }
     ],
     "paperAlt": "Factuur 2026/042 voor Pixel Studio LLC, gemaakt in Fakturo, met een QR-code voor betaling",
@@ -874,7 +881,7 @@
         "title": "Betalingen bijhouden",
         "desc": "Weet wat er betaald is en wat er nog openstaat — zonder spreadsheet.",
         "items": [
-          "Betalingen koppelen aan geüploade bankafschriften (CSV)",
+          "Koppelen vanaf een geüpload afschrift (CSV, ABO, GPC of TXT) op bedrag en valuta, pas na jouw bevestiging. Dit is geen bankkoppeling.",
           "Herinneringen — eerste, tweede, derde. Jij bepaalt de toon.",
           "Een overzichtelijk dashboard — betaald, in behandeling, achterstallig",
           "Een link naar de factuur die je klant kan openen en betalen",
@@ -2033,7 +2040,7 @@
     "done": "Klaar",
     "markedPaid": "{count, plural, one {# factuur gemarkeerd als betaald.} other {# facturen gemarkeerd als betaald.}}",
     "uploadAnother": "Nog een afschrift uploaden",
-    "intro": "Exporteer een afschrift uit je internetbankieren (CSV) en upload het hier. Fakturo zoekt de betalingen voor je facturen op en markeert ze als betaald zodra je dit bevestigt.",
+    "intro": "Exporteer een afschrift uit je internetbankieren (CSV, ABO, GPC of TXT) en upload het hier. Fakturo stelt overeenkomsten voor op bedrag en valuta en markeert facturen als betaald nadat je dit bevestigt.",
     "processing": "Bezig met verwerken…",
     "drop": "Zet hier een opmerking of klik om te kiezen",
     "loaded": "<b>{count}</b>-transacties geladen",
@@ -2091,7 +2098,7 @@
     "remindersUpsellTitle": "Automatische herinneringen",
     "remindersUpsell": "Fakturo stuurt je klant een herinnering voor en na de vervaldatum — onderdeel van het Pro-abonnement.",
     "matchingTitle": "Handmatig betalingen koppelen",
-    "matchingText": "Upload een bankafschrift en je facturen worden automatisch als betaald gemarkeerd.",
+    "matchingText": "Upload een bankafschrift en Fakturo stelt voor welke facturen zijn betaald.",
     "exportTitle": "Gegevens exporteren",
     "exportText": "Jouw gegevens zijn van jou. Open het CSV-bestand in Excel; download PDF’s van elke factuur.",
     "exportInvoices": "Facturen (CSV)",

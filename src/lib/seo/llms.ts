@@ -29,7 +29,7 @@ export function llmsSummary(): string {
     '- Pro koho: OSVČ, živnostníci, freelanceři a malé firmy v Česku, plátci i neplátci DPH',
     '- Faktury v CZK, EUR a USD (kurz ČNB), sazby DPH 0 %, 12 % a 21 %, reverse charge',
     '- QR platba (formát SPAYD), PDF, odeslání e-mailem a veřejný odkaz na fakturu pro klienta',
-    '- Doplnění odběratele z ARESu podle IČO, párování plateb z výpisu banky',
+    '- Doplnění odběratele z ARESu podle IČO, párování plateb z ručně nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny; faktury se označí až po potvrzení, nejde o napojení na banku',
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
     '- Funguje v prohlížeči na počítači i v mobilu; generátor PDF je dostupný také bez registrace',
     '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',

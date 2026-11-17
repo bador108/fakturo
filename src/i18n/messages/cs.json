@@ -217,8 +217,8 @@
         "text": "Ulož si údaje klientů, přidej položky a stáhni PDF. Při další zakázce nemusíš stejné údaje vyplňovat znovu."
       },
       {
-        "title": "Platby samy",
-        "text": "Nahraješ výpis z banky a Fakturo pozná, která platba patří ke které faktuře. Bez ručního hlídání."
+        "title": "Zaplaceno? Poznáš z výpisu",
+        "text": "Nahraješ výpis z banky a Fakturo navrhne, které faktury jsou zaplacené. Ty to potvrdíš."
       },
       {
         "title": "Bez ruční práce",
@@ -232,8 +232,15 @@
     "rowSpeedTitle": "Od údajů k hotové faktuře",
     "rowSpeedText": "Šablony, doplnění firmy podle IČO a našeptávání klientů i sazeb. Co fakturuješ nejčastěji, máš po ruce jako první.",
     "rowBankTag": "Banka",
-    "rowBankTitle": "Platby se párují automaticky",
-    "rowBankText": "Nahraješ výpis z banky a Fakturo samo pozná, která platba patří ke které faktuře. Jedním kliknutím je pak označíš jako zaplacené.",
+    "rowBankTitle": "Kdo zaplatil? Nahraj výpis a uvidíš.",
+    "rowBankText": "Stáhni si výpis z internetového bankovnictví a nahraj ho do Fakturo. Appka porovná částky a měnu plateb s tvými fakturami a navrhne, které jsou zaplacené. Ty je zkontroluješ a jedním kliknutím označíš.",
+    "rowBankBadge": "Funguje i ve verzi zdarma",
+    "rowBankSteps": [
+      "Stáhni výpis z banky (CSV, ABO, GPC nebo TXT)",
+      "Nahraj ho do Nastavení (Fakturo najde shody podle částky a měny)",
+      "Potvrď shody (faktury se označí jako zaplacené až po tvém potvrzení)"
+    ],
+    "rowBankNote": "Fakturo se k tvé bance nepřipojuje a nevidí tvůj účet. Pracuje jen s výpisem, který sám nahraješ.",
     "rowAutoTag": "Automatizace",
     "rowAutoTitle": "Pravidelné fakturace bez práce",
     "rowAutoText": "Měsíční retainer s klientem? Nastav opakování — Fakturo vystaví a pošle fakturu samo.",
@@ -467,7 +474,7 @@
       "pdfEmailQr": "PDF, odeslání e-mailem a QR platba",
       "clientLink": "Odkaz na fakturu pro klienta",
       "ares": "Doplnění firmy z ARESu",
-      "bankMatching": "Párování plateb z výpisu banky",
+      "bankMatching": "Párování plateb z nahraného výpisu banky",
       "currencies": "EUR a USD s kurzem ČNB",
       "quotes": "Cenové nabídky",
       "expenses": "Výdaje a účtenky",
@@ -502,7 +509,7 @@
       },
       {
         "title": "Zaplaceno",
-        "text": "Nahraješ výpis z banky a Fakturo platby spáruje s fakturami. Přehled se hned přepočítá."
+        "text": "Nahraješ výpis z banky a Fakturo navrhne shody s fakturami. Po potvrzení se přehled přepočítá."
       }
     ],
     "paperAlt": "Faktura 2026/042 pro Studio Pixel s.r.o. vystavená ve Fakturu, s QR platbou",
@@ -886,7 +893,7 @@
         "title": "Sledování plateb",
         "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
         "items": [
-          "Párování plateb z nahraného výpisu banky (CSV i ABO)",
+          "Párování z nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny, až po tvém potvrzení. Nejde o napojení na banku.",
           "Upomínky — první, druhá, třetí. Tón si nastavíš.",
           "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
           "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
@@ -2056,7 +2063,7 @@
     "done": "Hotovo",
     "markedPaid": "Označeno jako zaplacené: {count, plural, one {# faktura} few {# faktury} other {# faktur}}.",
     "uploadAnother": "Nahrát další výpis",
-    "intro": "Vyexportuj výpis z internetového bankovnictví (CSV nebo ABO) a nahraj ho sem. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
+    "intro": "Vyexportuj výpis z internetového bankovnictví (CSV, ABO, GPC nebo TXT) a nahraj ho sem. Fakturo navrhne shody podle částky a měny a po tvém potvrzení označí faktury jako zaplacené.",
     "processing": "Zpracovávám výpis…",
     "drop": "Přetáhni výpis sem nebo klikni a vyber soubor",
     "loaded": "Načteno transakcí: <b>{count}</b>",
@@ -2114,7 +2121,7 @@
     "remindersUpsellTitle": "Automatické upomínky",
     "remindersUpsell": "Fakturo samo pošle klientovi upomínku před i po splatnosti — součást Pro plánu.",
     "matchingTitle": "Párování plateb z výpisu",
-    "matchingText": "Nahraj výpis z banky a faktury se samy označí jako zaplacené.",
+    "matchingText": "Nahraj výpis z banky a Fakturo navrhne, které faktury jsou zaplacené.",
     "exportTitle": "Export dat",
     "exportText": "Tvoje data jsou tvoje. CSV otevřeš v Excelu, faktury v PDF stáhneš u každé faktury zvlášť.",
     "exportInvoices": "Faktury (CSV)",
