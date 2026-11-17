@@ -59,7 +59,7 @@ export const jakVystavitFakturu: Post = {
     },
     {
       t: 'figure',
-      src: '/blog/ui/faktura-online-zdarma-formular.png',
+      src: '/blog/ui/generator-formular.png',
       width: 2880,
       height: 1800,
       alt: 'Ukázka veřejného generátoru faktur ve Fakturu s vyplněnými smyšlenými údaji dodavatele Jany Novákové a tlačítkem Stáhnout PDF',
