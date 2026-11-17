@@ -14,7 +14,7 @@ export const opravnyDoklad: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Vystavenou fakturu nepřepisuješ ani nemažeš. Číselná řada musí navazovat a klient už ji může mít v účetnictví. Chyba, sleva nebo zrušená zakázka se řeší novým dokladem, který na původní fakturu odkazuje.',
+      text: 'Číselná řada musí navazovat a klient už může mít fakturu v účetnictví. Níže je rozdíl mezi dobropisem a opravným daňovým dokladem, co musí opravný doklad obsahovat, do kdy opravu udělat a jak je to se stornem faktury.',
     },
     { t: 'h2', text: 'Dobropis nebo opravný daňový doklad' },
     {

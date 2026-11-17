@@ -17,7 +17,7 @@ export const splatnostFaktury: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Splatnost je den, do kterého má klient fakturu zaplatit. Většinou si ji domluvíte ve smlouvě nebo v objednávce a faktura ji jen zopakuje. Zákon ale říká, co platí, když se nedomluvíte, a hlídá i to, aby si velký odběratel nediktoval splatnost několik měsíců.',
+      text: 'Zákon říká, co platí, když se na splatnosti nedomluvíte, a hlídá i to, aby si velký odběratel nediktoval splatnost několik měsíců. Níže najdeš, jakou splatnost dát na fakturu, jak je to mezi podnikateli a u soukromé osoby, kdy je splatnost delší než 60 dní, kdy je faktura zaplacená včas a jak se počítá úrok z prodlení v roce 2026.',
     },
     { t: 'h2', text: 'Jakou splatnost dát na fakturu' },
     {

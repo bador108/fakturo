@@ -18,7 +18,7 @@ export const jakVystavitFakturu: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/blog/jak-vystavit-fakturu). Jednorázové PDF bez registrace je na stránce [faktura online zdarma](/faktura-online-zdarma); uložené doklady a úhrady najdeš v přehledu [faktur online](/).',
+      text: 'Níže najdeš postup pro OSVČ včetně rozdílů pro plátce DPH: co potřebuješ než začneš, vystavení krok za krokem, příklad pro grafika neplátce DPH, číslování, splatnost, odeslání faktury a její archivaci. Pokud chceš rovnou pracovat s formulářem, otevři si [postup vystavení faktury ve Fakturu](/blog/jak-vystavit-fakturu). Jednorázové PDF bez registrace je na stránce [faktura online zdarma](/faktura-online-zdarma); uložené doklady a úhrady najdeš v přehledu [faktur online](/).',
     },
     { t: 'h2', text: 'Co potřebuješ než začneš' },
     {

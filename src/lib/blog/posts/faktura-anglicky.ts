@@ -14,7 +14,7 @@ export const fakturaAnglicky: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Faktura se anglicky řekne **invoice**. Faktura plátce DPH, tedy daňový doklad, je **tax invoice** nebo **VAT invoice**. Když fakturuješ zahraničnímu klientovi, nejjednodušší je dvojjazyčná faktura, česky a anglicky. Česky kvůli finančnímu úřadu, anglicky kvůli klientovi.',
+      text: 'Níže je slovník údajů na faktuře, druhy dokladů anglicky a vzorové texty na fakturu. Najdeš tu i postup, jak udělat dvojjazyčnou fakturu, česky a anglicky.',
     },
     { t: 'h2', text: 'Slovník údajů na faktuře' },
     {

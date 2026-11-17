@@ -14,7 +14,7 @@ export const danovyDoklad: Post = {
   blocks: [
     {
       t: 'p',
-      text: '**Daňový doklad** je doklad podle zákona o DPH, na jehož základě plátce přizná daň a odběratel si ji může odečíst. Slovo faktura používáme v běžné řeči, daňový doklad je pojem ze zákona. Faktura plátce DPH je daňovým dokladem, faktura neplátce ne.',
+      text: 'Slovo faktura používáme v běžné řeči, daňový doklad je pojem ze zákona. Níže je rozdíl mezi fakturou a daňovým dokladem, kdo ho vystavuje, co musí obsahovat, do kdy ho vystavit, jaké má druhy a jak dlouho ho uchovávat.',
     },
     { t: 'h2', text: 'Faktura nebo daňový doklad' },
     {

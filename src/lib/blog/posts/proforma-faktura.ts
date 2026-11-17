@@ -14,7 +14,7 @@ export const proformaFaktura: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Proforma faktura je **výzva k platbě, která není daňovým dokladem**. Zákon ji nijak nedefinuje, a proto se pod tímhle názvem v praxi skrývají dvě různé věci. V Česku nejčastěji zálohová faktura, v mezinárodním obchodě předběžná faktura pro celníky nebo banku.',
+      text: 'Zákon proformu nijak nedefinuje, a proto se pod tímhle názvem v praxi skrývají dvě různé věci. Článek je rozebírá, porovnává proformu se zálohovou fakturou a nabídkou, říká, co na ni napsat, a popisuje, co následuje po zaplacení.',
     },
     { t: 'h2', text: 'Proforma jako zálohová faktura' },
     {
