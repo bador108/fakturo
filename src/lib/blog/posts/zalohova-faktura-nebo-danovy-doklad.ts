@@ -7,6 +7,8 @@ export const zalohovaFaktura: Post = {
   seoTitle: 'Zálohová faktura: vzor PDF a vystavení zdarma – Fakturo',
   description:
     'Stáhni vzor zálohové faktury v PDF nebo ji vytvoř online zdarma bez registrace. Přehled rozdílu oproti daňovému dokladu a kroků po přijetí zálohy.',
+  answer:
+    'Zálohová faktura je výzva k platbě předem, nikoli daňový doklad, a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Daňovým dokladem je až doklad k přijaté platbě u plátce DPH, nebo konečná faktura. Říká se jí také proforma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
   updated: '2026-11-16',

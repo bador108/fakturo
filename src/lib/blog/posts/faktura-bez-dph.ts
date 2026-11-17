@@ -7,6 +7,8 @@ export const fakturaBezDph: Post = {
   seoTitle: 'Faktura bez DPH: reverse charge, zahraničí, osvobození – Fakturo',
   description:
     'Faktura bez DPH u plátce: přenesená daňová povinnost, zahraničí a osvobozená plnění. Jaký text na doklad patří a na co si dát pozor.',
+  answer:
+    'Plátce DPH může vystavit fakturu bez vyčíslené české daně jen z konkrétního důvodu: přenesená daňová povinnost, místo plnění mimo tuzemsko, nebo plnění osvobozené od daně. Samotný zahraniční zákazník k tomu nestačí. Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit.',
   category: 'DPH',
   published: '2026-10-13',
   updated: '2026-11-16',

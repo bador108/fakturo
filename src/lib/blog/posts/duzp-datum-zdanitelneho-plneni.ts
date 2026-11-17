@@ -6,6 +6,8 @@ export const duzp: Post = {
   seoTitle: 'DUZP: datum uskutečnění zdanitelného plnění a jak ho určit – Fakturo',
   description:
     'Co znamená DUZP na faktuře, čím se liší od data vystavení a splatnosti, jak ho určit u zboží, služeb, záloh a měsíčních paušálů a jestli ho musí uvádět neplátce DPH.',
+  answer:
+    'DUZP je datum uskutečnění zdanitelného plnění, tedy den dodání zboží nebo poskytnutí služby. Podle něj plátce DPH zařadí daň do správného zdaňovacího období. S datem vystavení se nemusí shodovat; plátce musí daňový doklad vystavit do 15 dnů od DUZP nebo od přijetí platby.',
   category: 'DPH',
   published: '2026-10-13',
   related: ['nalezitosti-faktury', 'zalohova-faktura-nebo-danovy-doklad', 'kdy-se-stat-platcem-dph'],

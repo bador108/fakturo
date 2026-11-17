@@ -7,6 +7,8 @@ export const fakturaNeplatceDph: Post = {
   seoTitle: 'Faktura neplátce DPH: vzor PDF a online zdarma – Fakturo',
   description:
     'Faktura neplátce DPH v Česku: vzor PDF, šablona Word a Excel, kontrola údajů a vystavení online zdarma bez registrace.',
+  answer:
+    'Běžná tuzemská faktura českého neplátce DPH neobsahuje vyčíslenou daň. DIČ na ni uvádět nemusí; pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH. Tento postup neplatí pro zahraničí, reverse charge ani osvobozené plnění.',
   category: 'Základy fakturace',
   published: '2026-09-21',
   updated: '2026-11-16',

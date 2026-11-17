@@ -111,6 +111,9 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
         </div>
 
         <PostToc blocks={post.blocks} />
+        {post.answer && (
+          <p style={{ fontSize: 17, lineHeight: 1.75, color: C.fg2, margin: '0 0 20px' }}>{post.answer}</p>
+        )}
         <PostBody blocks={post.blocks} />
         {post.sources && <ArticleSources sources={post.sources} />}
         <AuthorBox />

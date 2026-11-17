@@ -6,6 +6,8 @@ export const danovyDoklad: Post = {
   seoTitle: 'Daňový doklad: co to je, náležitosti, druhy a rozdíl oproti faktuře – Fakturo',
   description:
     'Co je daňový doklad podle zákona o DPH, kdo ho vystavuje, jaké má náležitosti a lhůty a jaké jsou druhy: zjednodušený, souhrnný nebo daňový doklad k přijaté platbě.',
+  answer:
+    'Daňový doklad je doklad podle zákona o DPH, na jehož základě plátce přizná daň a odběratel si ji může odečíst. Faktura plátce DPH je daňovým dokladem, faktura neplátce nikoli. Neplátce daňové doklady nevystavuje.',
   category: 'DPH',
   published: '2026-10-13',
   related: ['nalezitosti-faktury', 'co-je-faktura', 'zalohova-faktura-nebo-danovy-doklad'],

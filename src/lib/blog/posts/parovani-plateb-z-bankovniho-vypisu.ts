@@ -5,6 +5,8 @@ export const parovaniPlateb: Post = {
   title: 'Párování plateb z bankovního výpisu',
   seoTitle: 'Párování plateb z bankovního výpisu krok za krokem | Fakturo',
   description: 'Jak spárovat platby s fakturami z bankovního výpisu. Nahraj CSV, ABO nebo GPC, zkontroluj navržené shody a potvrď úhrady. Bez ručního hledání faktur.',
+  answer:
+    'Párování plateb z bankovního výpisu ukáže, které faktury už klienti zaplatili. Ve Fakturu nahraješ soubor z banky, prohlédneš návrhy a potvrdíš správné shody; přímé připojení k účtu k tomu není potřeba.',
   category: 'Platby a upomínky',
   published: '2026-10-19',
   related: ['qr-platba-na-fakture', 'variabilni-symbol', 'upominka-nezaplacena-faktura'],

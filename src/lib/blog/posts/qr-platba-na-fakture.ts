@@ -6,6 +6,8 @@ export const qrPlatba: Post = {
   seoTitle: 'QR platba na faktuře: jak funguje a jak ji vytvořit zdarma – Fakturo',
   description:
     'Jak funguje QR platba, co v kódu je, proč se vyplatí dát ji na každou fakturu a na co si dát pozor, aby platba dorazila správně.',
+  answer:
+    'QR platba na faktuře obsahuje číslo účtu, částku, měnu, variabilní symbol a případně zprávu pro příjemce. Formát vydala Česká bankovní asociace a umí ho načíst aplikace českých bank, takže klient nic nepřepisuje. Tím se snižuje riziko překlepu v platebních údajích.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
   updated: '2026-11-03',

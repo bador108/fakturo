@@ -6,6 +6,8 @@ export const fakturaVMobilu: Post = {
   seoTitle: 'Faktura z mobilu zdarma: postup a QR platba – Fakturo',
   description:
     'Jak vystavit fakturu v mobilu přímo u klienta: co má umět aplikace na fakturaci, jak ji nainstalovat na Android i iPhone a jak klient zaplatí přes QR kód.',
+  answer:
+    'Fakturu v mobilu vystavíš v aplikaci nebo ve webové aplikaci pro fakturaci. Vybereš klienta, přidáš položky a fakturu pošleš e-mailem, nebo necháš klienta zaplatit přes QR kód. Webovou aplikaci lze nainstalovat na plochu telefonu.',
   category: 'Šablony a nástroje',
   published: '2026-10-13',
   updated: '2026-10-19',

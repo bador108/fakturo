@@ -6,6 +6,8 @@ export const cenovaNabidka: Post = {
   seoTitle: 'Cenová nabídka: vzor ke zkopírování a jak ji napsat – Fakturo',
   description:
     'Co má obsahovat cenová nabídka, jestli je závazná, jak dlouho platí a jak ji nacenit. Vzor nabídky i průvodního e-mailu ke zkopírování.',
+  answer:
+    'Cenová nabídka s jasnou cenou a rozsahem je podle občanského zákoníku návrhem na uzavření smlouvy. Když ji klient v době platnosti přijme, smlouva vznikne a cena tě váže. Pokud má zůstat nezávazná, napiš to do ní výslovně a vždy uveď platnost, obvykle 14 až 30 dní.',
   category: 'Zakázky a klienti',
   published: '2026-10-13',
   related: ['proforma-faktura', 'jak-vystavit-fakturu', 'splatnost-faktury'],

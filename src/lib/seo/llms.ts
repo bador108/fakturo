@@ -106,6 +106,7 @@ export function llmsFull(): string {
     '',
     p.description,
     '',
+    ...(p.answer ? [p.answer, ''] : []),
     ...p.blocks.map(blockToMarkdown).map(absolutize).flatMap(t => [t, '']),
     ...(p.sources?.length ? [
       '### Zdroje a předpisy k tématu',

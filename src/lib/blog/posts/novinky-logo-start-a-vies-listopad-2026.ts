@@ -7,6 +7,8 @@ export const novinkyLogoStartVies: Post = {
   seoTitle: 'Novinky Fakturo: logo od Startu a VIES pro všechny | Fakturo',
   description:
     'Ve Fakturu je logo na faktuře od plánu Start a ověření EU DIČ ve VIES pro všechny tarify včetně Free. Jak to funguje a na co si dát pozor.',
+  answer:
+    'Ve Fakturu je logo na faktuře od plánu Start a ověření EU DIČ odběratele ve VIES pro všechny tarify včetně Free. Logo se nahraje u profilu dodavatele a objeví se na PDF i veřejném odkazu faktury. Ostatní výhody plánu Pro zůstávají beze změny.',
   category: 'Šablony a nástroje',
   published: '2026-11-06',
   noindex: true,

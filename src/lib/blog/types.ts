@@ -39,6 +39,8 @@ export interface Post {
   // Titulek do <title> a výsledků vyhledávání, když má být jiný než nadpis článku
   seoTitle?: string
   description: string
+  // Krátká citovatelná odpověď na otázku z H1, zobrazí se nad první H2. Jen fakta z článku.
+  answer?: string
   category: string
   published: string
   updated?: string

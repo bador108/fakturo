@@ -7,6 +7,8 @@ export const vzorFaktury: Post = {
   seoTitle: 'Vzor faktury 2026 zdarma: PDF, Word a Excel – Fakturo',
   description:
     'Vzory faktur pro plátce i neplátce DPH v PDF, Wordu a Excelu. Zálohová faktura v PDF. Vyber správný soubor, uprav údaje a zkontroluj doklad před odesláním.',
+  answer:
+    'Vzor faktury vybereš podle toho, zda jsi plátce DPH, neplátce, nebo žádáš o zálohu. Soubory ve Wordu a Excelu slouží k úpravě, v PDF je vyplněná ukázka. U zahraničí, reverse charge nebo osvobozeného plnění samotný název staženého souboru nestačí, postup se liší.',
   category: 'Základy fakturace',
   published: '2026-10-12',
   updated: '2026-11-16',

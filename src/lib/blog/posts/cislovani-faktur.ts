@@ -6,6 +6,8 @@ export const cislovaniFaktur: Post = {
   seoTitle: 'Číslování faktur: pravidla, číselná řada a vzory formátů – Fakturo',
   description:
     'Jak číslovat faktury, jaký formát čísla zvolit, jestli smí být v řadě mezera, jak číslovat zálohy a dobropisy a jak to souvisí s variabilním symbolem.',
+  answer:
+    'Daňový doklad musí mít evidenční číslo, které ho jednoznačně identifikuje. Plátce DPH může mít jednu nebo více číselných řad, neplátci formát zákon nepředepisuje, ale číslo musí být jedinečné. Zákon výslovně nepožaduje řadu bez mezer, vystavenou fakturu se ale nemaže a mezera se při kontrole musí vysvětlit.',
   category: 'Základy fakturace',
   published: '2026-10-13',
   related: ['jak-vystavit-fakturu', 'nalezitosti-faktury', 'qr-platba-na-fakture'],

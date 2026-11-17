@@ -6,6 +6,8 @@ export const proformaFaktura: Post = {
   seoTitle: 'Proforma faktura: co to je, vzor a rozdíl oproti zálohové faktuře – Fakturo',
   description:
     'Co je proforma faktura, čím se liší od zálohové faktury a daňového dokladu, jestli se z ní platí DPH a jak ji vystavit online zdarma.',
+  answer:
+    'Proforma faktura je výzva k platbě, která není daňovým dokladem; zákon ji nedefinuje. V Česku se jí nejčastěji myslí zálohová faktura, v mezinárodním obchodě předběžná faktura pro celníky nebo banku. DPH ani příjem z ní nevzniká, to přichází až s přijetím platby nebo s konečnou fakturou.',
   category: 'Základy fakturace',
   published: '2026-10-13',
   related: ['zalohova-faktura-nebo-danovy-doklad', 'cenova-nabidka-vzor', 'vzor-faktury'],

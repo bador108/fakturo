@@ -6,6 +6,8 @@ export const opravnyDoklad: Post = {
   seoTitle: 'Opravný daňový doklad a dobropis: jak opravit nebo stornovat fakturu – Fakturo',
   description:
     'Jak opravit vystavenou fakturu, kdy vystavit dobropis a co musí obsahovat opravný daňový doklad podle zákona o DPH. Včetně storna celé faktury.',
+  answer:
+    'Vystavenou fakturu nepřepisuješ ani nemažeš; chyba, sleva nebo zrušená zakázka se řeší novým dokladem, který na původní fakturu odkazuje. Opravný daňový doklad vystavuje plátce DPH, když se mění základ daně. Dobropis částku snižuje, storno je dobropis na celou částku faktury.',
   category: 'DPH',
   published: '2026-10-12',
   related: ['jak-vystavit-fakturu', 'nalezitosti-faktury', 'zalohova-faktura-nebo-danovy-doklad'],

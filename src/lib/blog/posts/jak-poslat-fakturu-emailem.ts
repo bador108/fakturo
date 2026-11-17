@@ -6,6 +6,8 @@ export const poslatFakturuEmailem: Post = {
   seoTitle: 'Jak poslat fakturu e-mailem: vzor e-mailu a předmětu zprávy – Fakturo',
   description:
     'Jak správně poslat fakturu e-mailem: formát přílohy, předmět zprávy, komu ji adresovat a co napsat do textu. Vzory průvodních e-mailů ke zkopírování česky i anglicky.',
+  answer:
+    'Faktura v PDF poslaná e-mailem je plnohodnotná, pokud s ní odběratel souhlasí, a souhlas může být i tichý. Podpis ani razítko zákon nevyžaduje. Důležité je, aby zpráva dorazila ke správnému člověku a obsahovala srozumitelný předmět i přílohu.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
   related: ['splatnost-faktury', 'upominka-nezaplacena-faktura', 'elektronicka-faktura-isdoc'],

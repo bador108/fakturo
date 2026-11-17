@@ -7,6 +7,8 @@ export const nalezitostiFaktury: Post = {
   seoTitle: 'Náležitosti faktury 2026: co musí obsahovat – Fakturo',
   description:
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
+  answer:
+    'Náležitosti faktury v Česku: faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. Neplátce DPH se u obchodní listiny řídí hlavně § 435 občanského zákoníku (jméno, adresa, IČO a údaj o zápisu). Plátce DPH musí navíc splnit § 29 zákona o DPH (mimo jiné DIČ, základ daně, sazba, výše daně a DUZP); splatnost, účet a variabilní symbol zákon obecně neukládá.',
   category: 'Základy fakturace',
   published: '2026-09-21',
   updated: '2026-11-16',

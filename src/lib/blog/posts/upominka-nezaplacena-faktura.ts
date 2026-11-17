@@ -7,6 +7,8 @@ export const upominkaNezaplacenaFaktura: Post = {
   seoTitle: 'Upomínka nezaplacené faktury: 3 vzory zdarma – Fakturo',
   description:
     'Hledáš vzor upomínky? Zkopíruj první nebo druhou upomínku a podklad předžalobní výzvy. Doplň číslo faktury, částku, splatnost a platební údaje.',
+  answer:
+    'Upomínka má klientovi připomenout číslo dokladu, částku a termín úhrady. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet, zda platba nepřišla pod jiným variabilním symbolem. Článek obsahuje vzory první i druhé upomínky a podklad předžalobní výzvy ke zkopírování.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
   updated: '2026-11-16',

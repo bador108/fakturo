@@ -7,6 +7,8 @@ export const fakturaDoZahranici: Post = {
   seoTitle: 'Faktura do zahraničí: do EU i mimo EU, reverse charge a vzor – Fakturo',
   description:
     'Jak vystavit fakturu do zahraničí jako plátce i neplátce DPH. Faktura do EU s reverse charge, služby mimo EU, ověření DIČ ve VIES a co napsat na fakturu.',
+  answer:
+    'Postup u faktury do zahraničí závisí na tom, zda je odběratel firma nebo soukromá osoba, zda sídlí v EU a zda jde o službu, nebo zboží. U služby podle základního pravidla § 9 odst. 1 zákona o DPH pro podnikatelského příjemce v EU zpravidla neúčtuješ českou DPH a daň odvede zákazník. Neplatí to pro každou službu; nejprve urči druh plnění a ověř DIČ.',
   category: 'DPH',
   published: '2026-10-13',
   updated: '2026-10-22',

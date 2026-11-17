@@ -6,6 +6,8 @@ export const prenesenaDanovaPovinnost: Post = {
   seoTitle: 'Přenesená daňová povinnost (reverse charge): kdy a jak fakturovat – Fakturo',
   description:
     'Co je přenesená daňová povinnost, kdy ji použít u stavebních prací a faktur do EU, co musí být na faktuře a jak daň přizná odběratel. S příkladem.',
+  answer:
+    'Při přenesené daňové povinnosti dodavatel fakturuje bez DPH a daň přizná odběratel, který si ji zároveň může odečíst. Na doklad patří poznámka „daň odvede zákazník“. U stavebních prací v oddílech 41 až 43 CZ-CPA je podmínkou, že odběratel je plátce DPH a práci kupuje pro svou ekonomickou činnost.',
   category: 'DPH',
   published: '2026-10-13',
   related: ['faktura-do-zahranici', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],

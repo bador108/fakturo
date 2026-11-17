@@ -109,7 +109,7 @@ export function lastModified(post: Post): string {
 }
 
 export function wordCount(post: Post): number {
-  return post.blocks
+  const fromBlocks = post.blocks
     .map(b => {
       if (b.t === 'ul' || b.t === 'ol') return b.items.join(' ')
       if (b.t === 'table') return `${b.caption} ${b.headers.join(' ')} ${b.rows.flat().join(' ')}`
@@ -120,6 +120,7 @@ export function wordCount(post: Post): number {
       if (b.t === 'tool') return ''
       return b.text
     })
+  return [post.answer ?? '', ...fromBlocks]
     .map(stripInline)
     .join(' ')
     .split(/\s+/)

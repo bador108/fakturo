@@ -5,6 +5,8 @@ export const poslatFakturuUcetni: Post = {
   title: 'Jak poslat fakturu účetní: Pohoda, ISDOC a UBL',
   seoTitle: 'Jak poslat fakturu účetní — Pohoda, ISDOC a UBL | Fakturo',
   description: 'Pošli účetní PDF, export pro Pohodu, ISDOC nebo UBL. Jak vybrat formát, předat roční přehled a sdílet odkaz jen pro čtení bez posílání hesla.',
+  answer:
+    'Účetní nejprve domluv formát a období. Jedno PDF stačí na kontrolu konkrétního dokladu, pro víc faktur je praktičtější strukturovaný export, například Pohoda XML, ISDOC nebo UBL, nebo odkaz jen pro čtení.',
   category: 'Automatizace',
   published: '2026-10-19',
   related: ['elektronicka-faktura-isdoc', 'nalezitosti-faktury', 'parovani-plateb-z-bankovniho-vypisu'],

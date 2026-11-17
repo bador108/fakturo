@@ -7,6 +7,8 @@ export const kdyStatPlatcemDph: Post = {
   seoTitle: 'Plátce DPH 2026: limity 2 000 000 a 2 536 500 Kč – Fakturo',
   description:
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
+  answer:
+    'Od roku 2025 se obrat pro povinnou registraci k DPH sleduje za kalendářní rok. Když za něj přesáhne 2 000 000 Kč, musíš se stát plátcem DPH. Když v průběhu roku přesáhneš 2 536 500 Kč, stáváš se plátcem hned od následujícího dne.',
   category: 'DPH',
   published: '2026-09-21',
   updated: '2026-11-16',

@@ -7,6 +7,8 @@ export const splatnostFaktury: Post = {
   seoTitle: 'Splatnost faktury: zákonná lhůta 30 dní a úrok z prodlení 2026 – Fakturo',
   description:
     'Jakou splatnost dát na fakturu, jaká je zákonná splatnost mezi firmami, kdy smí být delší než 60 dní a kolik je úrok z prodlení v roce 2026. S příkladem výpočtu.',
+  answer:
+    'Splatnost je den, do kterého má klient fakturu zaplatit, obvykle podle smlouvy nebo objednávky. Mezi podnikateli je zákonná splatnost 30 dní od doručení faktury nebo od dodání, pokud jste si nedomluvili jinou. U soukromé osoby bez sjednané splatnosti můžeš zaplacení chtít hned.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
   updated: '2026-11-16',

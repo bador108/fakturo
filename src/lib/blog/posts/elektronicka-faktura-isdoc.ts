@@ -6,6 +6,8 @@ export const elektronickaFaktura: Post = {
   seoTitle: 'Elektronická faktura a ISDOC: co to je a co se změní do roku 2030 – Fakturo',
   description:
     'Je faktura v PDF elektronická faktura? Co je ISDOC, Peppol a norma EN 16931, kdy e-fakturu vyžaduje stát a co pro OSVČ znamená evropská reforma ViDA od roku 2030.',
+  answer:
+    'Podle zákona o DPH je elektronická faktura doklad vystavený a obdržený elektronicky. PDF poslané e-mailem je platná faktura, pokud s tím odběratel souhlasí, a souhlas může být i tichý. ISDOC je český XML formát strukturované e-faktury, který načte většina českých účetních programů.',
   category: 'Základy fakturace',
   published: '2026-10-13',
   related: ['nalezitosti-faktury', 'faktura-do-zahranici', 'fakturacni-program-pro-osvc'],

@@ -17,6 +17,8 @@ export const fakturacniProgram: Post = {
   seoTitle: 'Fakturační program pro OSVČ 2026: srovnání cen a funkcí – Fakturo',
   description:
     'Srovnání fakturačních programů pro OSVČ podle veřejných ceníků z 16. 11. 2026: limit verze zdarma, cena nejlevnějšího placeného tarifu, ARES, QR, ISDOC, párování plateb a mobil.',
+  answer:
+    'Fakturační program hlídá čísla faktur, DPH, splatnost i platby, což u vzoru ve Wordu nebo Excelu s přibývajícími klienty přidává práci a riziko chyb. Článek srovnává osm českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026. Srovnání vydává Fakturo, provozovatel jedné z porovnávaných služeb; funkce konkurence nebyly testovány v přihlášených účtech.',
   category: 'Šablony a nástroje',
   published: '2026-10-13',
   updated: '2026-11-16',

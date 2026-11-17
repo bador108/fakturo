@@ -7,6 +7,8 @@ export const jakVystavitFakturu: Post = {
   seoTitle: 'Jak vystavit fakturu jako OSVČ: údaje a splatnost | Fakturo',
   description:
     'Co vyplnit na první faktuře, jak ji očíslovat, kdy ji vystavit a jak dlouho ji uchovat. Postup pro OSVČ, plátce i neplátce DPH.',
+  answer:
+    'Na první fakturu si připrav údaje dodavatele a odběratele, popis práce, cenu a bankovní účet. Pak zvol číslo dokladu a datum splatnosti. U plátce a neplátce DPH se liší to, které údaje na dokladu musí být.',
   category: 'Základy fakturace',
   published: '2026-10-12',
   updated: '2026-11-16',

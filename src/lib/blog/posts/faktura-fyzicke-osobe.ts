@@ -6,6 +6,8 @@ export const fakturaFyzickeOsobe: Post = {
   seoTitle: 'Faktura pro fyzickou osobu bez IČO (soukromníka): co na ni napsat – Fakturo',
   description:
     'Jak vystavit fakturu soukromé osobě, která nemá IČO: jaké údaje o odběrateli stačí, jak je to s DPH a splatností, platbou v hotovosti a kdy stačí účtenka.',
+  answer:
+    'Fakturu soukromé osobě bez IČO vystavíš skoro stejně jako firmě. U odběratele stačí jméno, příjmení a adresa, IČO ani DIČ nevyplňuješ. Fyzická osoba podnikatel s IČO je jiný případ: fakturuješ jí jako firmě.',
   category: 'Zakázky a klienti',
   published: '2026-10-13',
   related: ['nalezitosti-faktury', 'splatnost-faktury', 'danovy-doklad'],

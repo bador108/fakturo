@@ -6,6 +6,8 @@ export const variabilniSymbol: Post = {
   seoTitle: 'Variabilní symbol: co to je, kolik má číslic a co napsat na fakturu – Fakturo',
   description:
     'Co je variabilní symbol, kolik může mít číslic, proč se na faktuře obvykle shoduje s číslem faktury a co dělat u platby ze zahraničí. Plus konstantní a specifický symbol.',
+  answer:
+    'Variabilní symbol je číslo o nejvýš 10 číslicích, podle kterého příjemce pozná, za co mu kdo zaplatil. Na faktuře se obvykle shoduje s číslem faktury a smí obsahovat jen číslice, bez mezer a bez nul na začátku. Zahraniční a SEPA platby ho neznají, číslo faktury se píše do zprávy pro příjemce.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
   related: ['cislovani-faktur', 'qr-platba-na-fakture', 'upominka-nezaplacena-faktura'],

@@ -157,3 +157,22 @@ test('The manifest guard does not change unrelated routes or fail outside the Ne
   const response = unbundled.default(new NextRequest('https://fakturo.test/blog/vzor-faktury'), {})
   assert.equal(response.headers.get('x-middleware-rewrite'), 'https://fakturo.test/cs/blog/vzor-faktury')
 })
+
+
+test('Published posts have a 2–3 sentence answer above the first H2; redirected posts do not', () => {
+  const { posts, redirectedPosts } = load('src/lib/blog/index.ts')
+  const sentences = text => text.trim().split(/(?<!\d)(?<!odst)(?<!písm)\.\s+/).filter(Boolean)
+  for (const post of posts) {
+    assert.equal(typeof post.answer, 'string', post.slug)
+    const count = sentences(post.answer).length
+    assert.ok(count >= 2 && count <= 3, `${post.slug} has ${count} sentences`)
+    const firstHeading = post.blocks.find(block => block.t === 'h2')
+    assert.ok(firstHeading, post.slug)
+  }
+  for (const post of redirectedPosts) {
+    assert.equal(post.answer, undefined, post.slug)
+  }
+  const page = fs.readFileSync('src/app/[locale]/(public)/blog/[slug]/page.tsx', 'utf8')
+  assert.match(page, /post\.answer/)
+  assert.match(page, /<PostToc blocks=\{post\.blocks\} \/>[\s\S]*post\.answer[\s\S]*<PostBody blocks=\{post\.blocks\} \/>/)
+})
