@@ -127,15 +127,43 @@ function Hero() {
   )
 }
 
-function FeatureRow({ tag, title, text, reverse, children }: { tag:string; title:string; text:string; reverse?:boolean; children:React.ReactNode }) {
+function FeatureRow({ tag, title, text, reverse, extra, children }: { tag:string; title:string; text:string; reverse?:boolean; extra?:React.ReactNode; children:React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: 'clamp(36px, 6vw, 64px) 0', borderBottom: `1px solid ${C.border}` }}>
       <div className={reverse ? 'md:order-2' : undefined}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{tag}</div>
         <h3 style={displayH3}>{title}</h3>
-        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: 24, maxWidth: 460 }}>{text}</p>
+        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: extra ? 20 : 24, maxWidth: 460 }}>{text}</p>
+        {extra}
       </div>
       <div aria-hidden data-nosnippet="" className={reverse ? 'md:order-1' : undefined}>{children}</div>
+    </div>
+  )
+}
+
+function BankDetails() {
+  const t = useTranslations('home')
+  const steps = t.raw('rowBankSteps') as { title: string; text: string }[]
+  return (
+    <div style={{ maxWidth: 460 }}>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 999, background: C.greenSoft, color: C.green, fontSize: 13, fontWeight: 600 }}>
+        <Check size={14} strokeWidth={2.75} aria-hidden />
+        {t('rowBankBadge')}
+      </div>
+      <ol style={{ listStyle: 'none', padding: 0, margin: '22px 0 0' }}>
+        {steps.map((step, i) => (
+          <li key={step.title} style={{ display: 'flex', gap: 14, marginBottom: 16, alignItems: 'flex-start' }}>
+            <span style={{ width: 28, height: 28, borderRadius: 999, border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: C.fg, flexShrink: 0 }}>{i + 1}</span>
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: C.fg, lineHeight: 1.3 }}>{step.title}</div>
+              <div style={{ fontSize: 13, color: C.muted, marginTop: 2, lineHeight: 1.4 }}>{step.text}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p style={{ borderLeft: `3px solid ${C.greenSoft}`, padding: '4px 0 4px 14px', fontSize: 13, color: C.muted, lineHeight: 1.5, margin: '8px 0 0' }}>
+        {t('rowBankNote')}
+      </p>
     </div>
   )
 }
@@ -170,30 +198,62 @@ function InvoiceMock() {
 
 function BankMock() {
   const t = useTranslations('demo')
+  const tc = useTranslations('common')
+  const locale = useLocale()
   const money = useDemoMoney()
-  const txs = [
-    { from: t('customerName'), amount: 24850, vs: '2026042', match: '2026/042', hl: true },
-    { from: t('payer2'), amount: 18200, vs: '2026041', match: '2026/041', hl: false },
-    { from: t('payer3'), amount: 12000, vs: '2026040', match: '2026/040', hl: false },
-    { from: t('payer4'), amount: -849, vs: '—', match: null, hl: false },
+  const matches = [
+    { name: t('customerName'), number: '2026/042', date: '2026-11-10', amount: 24850 },
+    { name: t('payer2'), number: '2026/040', date: '2026-11-07', amount: 7600 },
   ]
+  const banks = ['Fio banka', 'ČSOB', 'Komerční banka', 'Česká spořitelna', 'Raiffeisenbank', 'Air Bank', 'mBank', 'UniCredit', 'Moneta']
   return (
-    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+    <div style={{ background: C.bg, borderRadius: 16, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
         <span style={{ width: 8, height: 8, borderRadius: 999, background: C.green, display: 'block' }} />
-        <span style={{ fontSize: 12, color: C.muted, fontWeight: 500 }}>{t('bankUploaded')}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: C.fg }}>{t('matchingTitle')}</span>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {txs.map((tx, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderRadius: 10, background: tx.hl ? C.primarySoft : C.bgSoft, border: tx.hl ? `1px solid ${C.primary}33` : `1px solid ${C.border}` }}>
-            <div><div style={{ fontSize: 13, fontWeight: 600 }}>{tx.from}</div><div style={{ fontSize: 11, color: C.muted }}>{t('reference', { ref: tx.vs })}</div></div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: tx.amount > 0 ? C.green : C.fg2 }}>{tx.amount > 0 ? '+' : '−'}{money(Math.abs(tx.amount))}</div>
-              {tx.match ? <div style={{ fontSize: 10, color: C.primary, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}><Check size={11} strokeWidth={2.75} aria-hidden />{t('matched', { number: tx.match })}</div> : <div style={{ fontSize: 10, color: C.muted }}>—</div>}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderRadius: 10, border: `1px dashed ${C.borderStrong}`, marginBottom: 12 }}>
+        <span style={{ fontSize: 13, color: C.muted }}>{t('statementLabel')}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: C.fg, display: 'flex', alignItems: 'center', gap: 4 }}>
+          {t('statementFile')}
+          <Check size={14} strokeWidth={2.75} color={C.green} aria-hidden />
+        </span>
+      </div>
+      {locale === 'cs' && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+          {banks.map(b => (
+            <span key={b} style={{ fontSize: 11, color: C.muted, background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 999, padding: '3px 8px' }}>{b}</span>
+          ))}
+        </div>
+      )}
+      <p style={{ fontSize: 13, color: C.fg2, margin: '0 0 12px' }}>
+        {t('loadedSummary', { transactions: 3, invoices: 2 })}
+      </p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
+        {matches.map(m => (
+          <div key={m.number} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 10, background: C.greenSoft, border: '1px solid #bbf7d0' }}>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>{m.name}</div>
+              <div style={{ fontSize: 11, color: C.muted }}>#{m.number} · {m.date}</div>
+            </div>
+            <div style={{ textAlign: 'right', flexShrink: 0 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: C.green }}>{money(m.amount)}</div>
+              <div style={{ fontSize: 11, color: C.green, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}>
+                <Check size={11} strokeWidth={2.75} aria-hidden />
+                {t('amountMatch')}
+              </div>
             </div>
           </div>
         ))}
       </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: C.primary, color: C.bg, fontSize: 13, fontWeight: 600, padding: '10px 16px', borderRadius: 10 }}>
+          <Check size={14} strokeWidth={2.75} aria-hidden />
+          {t('markPaid', { count: 2 })}
+        </span>
+        <span style={{ fontSize: 13, color: C.muted }}>{tc('cancel')}</span>
+      </div>
+      <p style={{ fontSize: 11, color: C.muted, margin: 0, lineHeight: 1.45 }}>{t('matchingCaption')}</p>
     </div>
   )
 }
@@ -258,7 +318,7 @@ function Features() {
         <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
       </div>
       <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><InvoiceMock /></FeatureRow>
-      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')}><BankMock /></FeatureRow>
+      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<BankDetails />}><BankMock /></FeatureRow>
       <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
     </section>
   )

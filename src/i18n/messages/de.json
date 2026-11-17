@@ -206,8 +206,8 @@
         "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
       },
       {
-        "title": "Zahlungen ordnen sich selbst zu",
-        "text": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Ohne manuelles Abgleichen."
+        "title": "Bezahlt? Siehst du am Kontoauszug",
+        "text": "Lade einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
       },
       {
         "title": "Keine Handarbeit",
@@ -221,8 +221,24 @@
     "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
     "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Zahlungen werden automatisch zugeordnet",
-    "rowBankText": "Lade einen Kontoauszug hoch, und Fakturo erkennt, welche Zahlung zu welcher Rechnung gehört. Mit einem Klick markierst du sie als bezahlt.",
+    "rowBankTitle": "Wer hat bezahlt? Lade einen Kontoauszug hoch und du siehst es.",
+    "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Beträge und Währungen der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
+    "rowBankBadge": "Funktioniert auch in der kostenlosen Version",
+    "rowBankSteps": [
+      {
+        "title": "Kontoauszug von der Bank herunterladen",
+        "text": "CSV, ABO, GPC oder TXT"
+      },
+      {
+        "title": "In den Einstellungen hochladen",
+        "text": "Fakturo findet Treffer nach Betrag und Währung"
+      },
+      {
+        "title": "Treffer bestätigen",
+        "text": "Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert"
+      }
+    ],
+    "rowBankNote": "Fakturo verbindet sich nicht mit deiner Bank und sieht dein Konto nicht. Es arbeitet nur mit dem Auszug, den du selbst hochlädst.",
     "rowAutoTag": "Automatisierung",
     "rowAutoTitle": "Wiederkehrende Rechnungen ohne Aufwand",
     "rowAutoText": "Monatliches Retainer mit einem Kunden? Lege einen Rhythmus fest – Fakturo erstellt und versendet die Rechnung von selbst.",
@@ -294,6 +310,10 @@
       {
         "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
         "a": "Nichts – sie gehören weiterhin dir. Der Export aller Rechnungen als PDF oder CSV ist selbst im kostenlosen Tarif enthalten, deshalb hält dich die App nie als Geisel."
+      },
+      {
+        "q": "Verbindet sich Fakturo mit meiner Bank?",
+        "a": "Nein. Den Kontoauszug lädst du im Online-Banking herunter und lädst ihn hoch. Fakturo vergleicht Beträge und Währungen mit deinen Rechnungen und bietet dir die Treffer zur Bestätigung an."
       }
     ],
     "showcaseKicker": "Die App von innen",
@@ -395,6 +415,13 @@
     "item3": "Kleine Anpassungen",
     "total": "Gesamt",
     "bankUploaded": "Kontoauszug hochgeladen · heute 14:32",
+    "amountMatch": "Betrag stimmt überein",
+    "statementLabel": "Kontoauszug",
+    "statementFile": "kontoauszug-november.csv",
+    "matchingCaption": "Anhand der echten App-Ansicht (Einstellungen → Zahlungsabgleich), fiktive Daten.",
+    "matchingTitle": "Zahlungsabgleich aus dem Kontoauszug",
+    "loadedSummary": "Transaktionen geladen: {transactions} · Treffer für {invoices, plural, one {# Rechnung} other {# Rechnungen}}",
+    "markPaid": "Als bezahlt markieren ({count})",
     "payer2": "Atelier Holub",
     "payer3": "Kaffee & Code",
     "payer4": "Handyrechnung",
@@ -485,7 +512,7 @@
       },
       {
         "title": "Bezahlt",
-        "text": "Lade einen Kontoauszug hoch, und Fakturo ordnet Zahlungen den Rechnungen zu. Die Übersicht aktualisiert sich sofort."
+        "text": "Lade einen Kontoauszug hoch und Fakturo schlägt Übereinstimmungen mit deinen Rechnungen vor. Nach der Bestätigung wird die Übersicht neu berechnet."
       }
     ],
     "paperAlt": "Rechnung 2026/042 für Pixel Studio GmbH, in Fakturo erstellt, mit QR-Code zur Zahlung",
@@ -2087,7 +2114,7 @@
     "remindersUpsellTitle": "Automatische Zahlungserinnerungen",
     "remindersUpsell": "Fakturo sendet deinem Kunden vor und nach dem Fälligkeitsdatum eine Erinnerung – Teil des Pro-Tarifs.",
     "matchingTitle": "Manueller Zahlungsabgleich",
-    "matchingText": "Lade einen Kontoauszug hoch, und deine Rechnungen werden automatisch als bezahlt markiert.",
+    "matchingText": "Lade einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind.",
     "exportTitle": "Datenexport",
     "exportText": "Deine Daten gehören dir. Öffne die CSV in Excel; PDFs lädst du bei jeder Rechnung herunter.",
     "exportInvoices": "Rechnungen (CSV)",
