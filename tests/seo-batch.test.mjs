@@ -192,3 +192,11 @@ test('Generator landing has one H1 and one FAQPage with a single visible FAQ blo
     assert.equal(guide.some(q => questions.includes(q)), false, `${file} guide repeats a landing question`)
   }
 })
+
+test('Legal pages point hreflang x-default at the Czech version like the rest of the site', () => {
+  for (const [dir, route] of [['gdpr', '/gdpr'], ['obchodni-podminky', '/obchodni-podminky']]) {
+    const source = fs.readFileSync(`src/app/[locale]/(public)/${dir}/page.tsx`, 'utf8')
+    assert.match(source, new RegExp(`'x-default': '${route}'`))
+    assert.doesNotMatch(source, /'x-default': '\/en\//)
+  }
+})

@@ -7,7 +7,7 @@ import type { Locale } from '@/lib/countries'
 // Česky závazné znění, ostatní jazyky dostanou anglický překlad (canonical na /en/obchodni-podminky).
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
-  const languages = { cs: '/obchodni-podminky', en: '/en/obchodni-podminky', 'x-default': '/en/obchodni-podminky' }
+  const languages = { cs: '/obchodni-podminky', en: '/en/obchodni-podminky', 'x-default': '/obchodni-podminky' }
   if (locale === 'cs') {
     return {
       alternates: { canonical: '/obchodni-podminky', languages },
