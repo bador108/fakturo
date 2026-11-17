@@ -44,7 +44,7 @@ test('Stored numbers are shown in the page decimal style and survive a round tri
 })
 
 test('Generator item fields use the decimal text field with a visible label', () => {
-  const page = fs.readFileSync('src/app/[locale]/generator/page.tsx', 'utf8')
+  const page = fs.readFileSync('src/components/generator/InvoiceGenerator.tsx', 'utf8')
   assert.equal((page.match(/<DecimalInput /g) ?? []).length, 2)
   assert.doesNotMatch(page, /type="number"/)
   const field = fs.readFileSync('src/components/ui/decimal-input.tsx', 'utf8')

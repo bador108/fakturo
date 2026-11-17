@@ -7,6 +7,8 @@ export const pausalniDan2026: Post = {
   seoTitle: 'Paušální daň 2026: 9 162 Kč, pásma, limity a komu se vyplatí – Fakturo',
   description:
     'Kolik je paušální daň v roce 2026 v prvním, druhém a třetím pásmu, jaké jsou limity příjmů, kdo do paušálního režimu smí, do kdy se přihlásit a kdy se paušál vyplatí.',
+  answer:
+    'Paušální daň spojuje daň z příjmů, sociální a zdravotní pojištění do jedné měsíční platby. V roce 2026 je 9 162 Kč v 1. pásmu, 16 745 Kč ve 2. pásmu a 27 139 Kč ve 3. pásmu. V 1. pásmu se od ledna do června platilo 9 984 Kč, rozdíl je přeplatek.',
   category: 'Daně a odvody',
   published: '2026-10-13',
   updated: '2026-10-22',

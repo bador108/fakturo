@@ -7,16 +7,62 @@ export const nalezitostiFaktury: Post = {
   seoTitle: 'Náležitosti faktury 2026: co musí obsahovat – Fakturo',
   description:
     'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
+  answer:
+    'Náležitosti faktury v Česku: faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. Neplátce DPH se u obchodní listiny řídí hlavně § 435 občanského zákoníku (jméno, adresa, IČO a údaj o zápisu). Plátce DPH musí navíc splnit § 29 zákona o DPH (mimo jiné DIČ, základ daně, sazba, výše daně a DUZP); splatnost, účet a variabilní symbol zákon obecně neukládá.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-10',
-  related: ['faktura-neplatce-dph', 'duzp-datum-zdanitelneho-plneni', 'cislovani-faktur'],
+  updated: '2026-11-16',
+  related: ['faktura-neplatce-dph', 'jak-vystavit-fakturu', 'vzor-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
     {
       t: 'p',
-      text: '[Faktura](/blog/co-je-faktura) je doklad, podle kterého ti klient platí a podle kterého si ty i on vedete účetnictví. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Chyby v daňovém dokladu mohou zkomplikovat prokazování nároku na odpočet DPH.',
+      text: '**Faktura** je doklad, kterým dodavatel vyúčtuje odběrateli dodané zboží nebo službu a vyzve ho k zaplacení. Pro odběratele je to podklad k platbě a do účetnictví. Když fakturu vystaví plátce DPH, je zároveň **daňovým dokladem**, podle kterého si odběratel může odečíst DPH. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Chyby v daňovém dokladu mohou zkomplikovat prokazování nároku na odpočet DPH.',
     },
+    { t: 'h2', text: 'Kdo fakturu vystavuje' },
+    {
+      t: 'p',
+      text: 'Fakturu vystavuje ten, kdo v rámci podnikání prodává zboží nebo služby, nejčastěji OSVČ nebo firma. Fakturovat můžeš jako plátce i neplátce DPH, liší se jen to, co na faktuře musí být. Odběratelem bývá jiný podnikatel, ale fakturu můžeš vystavit i soukromé osobě, viz [faktura pro fyzickou osobu](/blog/faktura-fyzicke-osobe).',
+    },
+    { t: 'h2', text: 'Druhy faktur' },
+    {
+      t: 'ul',
+      items: [
+        '**Běžná faktura** – vystavuje se po dodání. U plátce DPH je to [daňový doklad](/blog/danovy-doklad)',
+        '**Zálohová faktura** neboli [proforma](/blog/proforma-faktura) – výzva k zaplacení předem, daňovým dokladem není',
+        '**Daňový doklad k přijaté platbě** – plátce DPH ho vystaví po přijetí zálohy, viz [zálohová faktura](/blog/zalohova-faktura-nebo-danovy-doklad)',
+        '**Opravný daňový doklad a dobropis** – oprava nebo snížení částky na vystavené faktuře, viz [opravný doklad a dobropis](/blog/opravny-danovy-doklad-dobropis)',
+        '**Zjednodušený daňový doklad** – účtenka do 10 000 Kč včetně DPH bez údajů o odběrateli',
+        '**Faktura bez DPH** – od neplátce, při přenesené daňové povinnosti nebo do zahraničí, viz [faktura bez DPH](/blog/faktura-bez-dph)',
+      ],
+    },
+    { t: 'h2', text: 'Vydaná a přijatá faktura' },
+    {
+      t: 'p',
+      text: '**Vydaná faktura** je ta, kterou vystavíš ty svému klientovi. Je to tvůj příjem. **Přijatá faktura** je ta, kterou dostaneš od dodavatele, třeba za software nebo služby. Je to tvůj výdaj. Obě si eviduješ, OSVČ v daňové evidenci nebo účetnictví a plátce DPH navíc v evidenci pro DPH.',
+    },
+    { t: 'h2', text: 'Faktura nebo účtenka' },
+    {
+      t: 'p',
+      text: 'Účtenku dostaneš v obchodě, když platíš hned na místě. Zákazník na ní obvykle uvedený není. Faktura se vystavuje konkrétnímu odběrateli a většinou se platí až později, převodem do data splatnosti. Firmy proto chtějí fakturu, ze které poznají, komu a za co platí.',
+    },
+    { t: 'h2', text: 'Údaj podle typu dodavatele' },
+
+    {
+      t: 'table',
+      caption: 'Přehled podle § 29 zákona o DPH, § 435 občanského zákoníku a § 11 zákona o účetnictví. Nejde o úplný výčet každé situace.',
+      headers: ['Údaj', 'Plátce DPH (§ 29 ZDPH)', 'Neplátce (§ 435 OZ)', 'Účetní jednotka (§ 11 ZÚ)'],
+      rows: [
+        ['Identifikace dodavatele', 'Jméno nebo firma, adresa, IČO a DIČ', 'Jméno nebo firma, adresa, IČO a údaj o zápisu v rejstříku nebo evidenci', 'Označení účastníků a identifikace, která umožňuje pojednat o účetním případu'],
+        ['Identifikace odběratele', 'Označení a DIČ, pokud mu bylo přiděleno; u zjednodušeného dokladu se rozsah liší', 'Označení odběratele je na obchodní listině praktické a obvyklé; rozsah závisí na druhu dokladu', 'Účastníky účetního případu je potřeba určit tak, aby byl doklad srozumitelný'],
+        ['Číslo dokladu', 'Evidenční číslo daňového dokladu', 'Jedinečné číslo je praktické a obvyklé', 'Označení účetního dokladu'],
+        ['Data', 'Datum vystavení a datum uskutečnění plnění nebo přijetí úplaty, liší-li se', 'Datum vystavení; DUZP zákon o DPH u běžného tuzemského neplátce nevyžaduje', 'Datum vyhotovení a okamžik uskutečnění účetního případu, není-li shodný'],
+        ['Popis plnění a částky', 'Množství, jednotková cena bez DPH, základ, sazba, daň a celková částka', 'Popis plnění a částka k úhradě, bez vyčísleného DPH', 'Popis obsahu účetního případu a jeho peněžní částka'],
+        ['Splatnost, účet, variabilní symbol', 'Pro platbu praktické, obecně to není povinná náležitost daňového dokladu', 'Pro platbu praktické, obecně to není povinná náležitost každé faktury', 'Nejsou samy o sobě náležitostí účetního dokladu'],
+        ['Podpis', 'Zákon o DPH podpis na daňovém dokladu nevyžaduje', 'Obecně se nevyžaduje', 'Podpisový záznam osoby odpovědné za účetní případ a za zaúčtování; nemusí být na zákaznickém PDF'],
+      ],
+    },
+    { t: 'tool', id: 'invoice-checker' },
     { t: 'h2', text: 'Co na fakturu uvést a co vyžaduje zákon' },
     {
       t: 'ul',
@@ -33,7 +79,7 @@ export const nalezitostiFaktury: Post = {
     },
     {
       t: 'p',
-      text: 'Seznam výše je praktický checklist, ne výčet povinných údajů každého dokladu. **Splatnost, bankovní účet a variabilní symbol nejsou obecně povinné zákonné náležitosti faktury.** Pro obchodní listiny podnikatele řeší § 435 občanského zákoníku jeho identifikaci a zápis v rejstříku nebo evidenci. Pokud jde o účetní doklad, použije se i § 11 zákona o účetnictví. Daňový doklad plátce DPH se řídí § 29 zákona o DPH. Vlastní doklad vyplníš v [generátoru faktur zdarma](/generator) nebo podle návodu [jak vystavit fakturu online](/vystavit-fakturu-online); níže je vzor pro neplátce. Přehled vystavených dokladů máš ve [fakturách online](/faktury-online).',
+      text: 'Seznam výše je praktický checklist, ne výčet povinných údajů každého dokladu. **Splatnost, bankovní účet a variabilní symbol nejsou obecně povinné zákonné náležitosti faktury.** Pro obchodní listiny podnikatele řeší § 435 občanského zákoníku jeho identifikaci a zápis v rejstříku nebo evidenci. Pokud jde o účetní doklad, použije se i § 11 zákona o účetnictví. Daňový doklad plátce DPH se řídí § 29 zákona o DPH. Vlastní doklad vyplníš v [generátoru faktur zdarma](/faktura-online-zdarma) nebo podle návodu [jak vystavit fakturu](/blog/jak-vystavit-fakturu); níže je vzor pro neplátce.',
     },
     {
       t: 'figure',
@@ -91,6 +137,11 @@ export const nalezitostiFaktury: Post = {
         'DPH je spočtené z celkové částky místo po jednotlivých sazbách',
       ],
     },
+    { t: 'h2', text: 'Jak dlouho faktury uchovávat' },
+    {
+      t: 'p',
+      text: 'Plátce DPH musí daňové doklady uchovávat 10 let od konce roku, ve kterém se plnění uskutečnilo. Neplátce je potřebuje aspoň po dobu, kdy může finanční úřad doměřit daň z příjmů. Nejjednodušší je uchovávat všechny vydané i přijaté faktury 10 let.',
+    },
     {
       t: 'faq',
       items: [
@@ -104,7 +155,7 @@ export const nalezitostiFaktury: Post = {
     {
       t: 'tip',
       title: 'Ve Fakturu to hlídá formulář',
-      text: 'Údaje firmy načteš podle IČO z registru ARES. DPH se počítá podle sazeb položek. Číslo v generátoru zkontroluj podle své řady; v přihlášeném účtu se přiděluje automaticky. Můžeš to vyzkoušet v [bezplatném generátoru faktur](/generator) bez registrace.',
+      text: 'Údaje firmy načteš podle IČO z registru ARES. DPH se počítá podle sazeb položek. Číslo v generátoru zkontroluj podle své řady; v přihlášeném účtu se přiděluje automaticky. Můžeš to vyzkoušet v [bezplatném generátoru faktur](/faktura-online-zdarma) bez registrace.',
     },
   ],
 }

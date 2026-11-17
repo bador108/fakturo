@@ -6,6 +6,8 @@ export const fakturaVEurech: Post = {
   seoTitle: 'Faktura v eurech: kurz ČNB, DPH v korunách a jak ji vystavit – Fakturo',
   description:
     'Jak vystavit fakturu v EUR nebo USD, jaký kurz ČNB použít, proč musí plátce uvést DPH v korunách a co je kurzový rozdíl. Pro plátce i neplátce DPH.',
+  answer:
+    'Fakturovat v eurech nebo dolarech zákon nezakazuje, měnu si domluvíš s klientem. Neplátce může mít celou fakturu v cizí měně a částky v korunách uvádět nemusí, příjem ale do daňové evidence zapíše v korunách. Plátce musí uvést DPH i v korunách.',
   category: 'DPH',
   published: '2026-10-13',
   related: ['faktura-do-zahranici', 'duzp-datum-zdanitelneho-plneni', 'nalezitosti-faktury'],

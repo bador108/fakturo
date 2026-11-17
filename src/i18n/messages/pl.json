@@ -64,7 +64,10 @@
     "faq": "Często zadawane pytania",
     "dashboard": "Pulpit nawigacyjny",
     "signIn": "Zaloguj się",
-    "signUp": "Zacznij za darmo"
+    "signUp": "Zacznij za darmo",
+    "generator": "Generator faktur",
+    "templates": "Wzory faktur",
+    "guides": "Poradniki"
   },
   "footer": {
     "tagline": "Fakturowanie dla freelancerów i osób prowadzących jednoosobową działalność gospodarczą.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Darmowa faktura online",
     "onlineInvoices": "Faktury online",
     "createInvoice": "Wystaw fakturę online",
-    "guideNoVat": "Faktura bez VAT"
+    "guideNoVat": "Faktura bez VAT",
+    "editorial": "Jak piszemy poradniki"
   },
   "sidebar": {
     "groupMain": "Strona główna",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, wysyłanie e-maili i płatności QR",
       "clientLink": "Link do faktury dla klienta",
       "ares": "Wyszukiwanie firm w systemie ARES",
-      "bankMatching": "Porównywanie płatności na podstawie wyciągów bankowych",
+      "bankMatching": "Porównywanie płatności na podstawie wgranego wyciągu bankowego",
       "currencies": "Waluty zagraniczne z kursami wymiany na żywo",
       "quotes": "Oferty",
       "expenses": "Wydatki i paragony",
@@ -897,7 +901,7 @@
         "title": "Śledzenie płatności",
         "desc": "Wiedz, co zostało opłacone, a co jeszcze jest do zapłaty – bez arkusza kalkulacyjnego.",
         "items": [
-          "Porównywanie płatności na podstawie przesłanych wyciągów bankowych (CSV)",
+          "Porównywanie z wgranego wyciągu (CSV, ABO, GPC lub TXT) według kwoty i waluty, dopiero po Twoim potwierdzeniu. To nie jest połączenie z bankiem.",
           "Przypomnienia – pierwsze, drugie, trzecie. To ty decydujesz o tonie.",
           "Przejrzysty pulpit nawigacyjny — opłacone, oczekujące, zaległe",
           "Link do faktury, którą klient może otworzyć i opłacić",
@@ -2056,7 +2060,7 @@
     "done": "Gotowe",
     "markedPaid": "{count, plural, one {# faktura oznaczona jako opłacona.} few {# faktury oznaczone jako opłacone.} many {# faktur oznaczonych jako opłacone.} other {# faktur oznaczonych jako opłacone.}}",
     "uploadAnother": "Prześlij kolejne zestawienie",
-    "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV) i wrzuć go tutaj. Fakturo wyszuka płatności za twoje faktury i oznaczy je jako opłacone po twoim potwierdzeniu.",
+    "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV, ABO, GPC lub TXT) i wrzuć go tutaj. Fakturo zaproponuje dopasowania według kwoty i waluty i oznaczy faktury jako opłacone po Twoim potwierdzeniu.",
     "processing": "Przetwarzanie oświadczenia…",
     "drop": "Wpisz tutaj swoją wypowiedź lub kliknij, żeby wybrać",
     "loaded": "Wczytano transakcje z <b>{count}</b>",

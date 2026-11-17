@@ -1,4 +1,7 @@
+import fs from 'node:fs'
 import path from 'node:path'
+import vm from 'node:vm'
+import ts from 'typescript'
 import { HTML_LIMITED_BOT_UA_RE } from 'next/dist/shared/lib/router/utils/html-bots.js'
 import { blogRouteSlugs } from './scripts/blog-route-manifest.mjs'
 
@@ -11,6 +14,16 @@ const withNextIntl = config => ({
     return typeof config.webpack === 'function' ? config.webpack(webpackConfig, options) : webpackConfig
   },
 })
+
+
+function configRedirects() {
+  const module = { exports: {} }
+  const source = ts.transpileModule(fs.readFileSync(new URL('./src/lib/seo/consolidations.ts', import.meta.url), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  vm.runInNewContext(source, { module, exports: module.exports })
+  return module.exports.configRedirects()
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -51,17 +64,7 @@ const nextConfig = {
     '/api/desktop/*': ['./desktop/release/**/*', './desktop/node_modules/**/*'],
   },
   async redirects() {
-    const destinations = {
-      'faktura-online': 'faktura-online-zdarma',
-      'online-fakturace': 'faktury-online',
-      'generator-faktur': 'faktura-online-zdarma',
-    }
-
-    return Object.entries(destinations).flatMap(([source, destination]) => [
-      { source: `/${source}`, destination: `/${destination}`, statusCode: 301 },
-      { source: `/cs/${source}`, destination: `/${destination}`, statusCode: 301 },
-      { source: `/:locale(en|de|fr|es|it|pl|nl|pt|sk)/${source}`, destination: `/en/${destination}`, statusCode: 301 },
-    ])
+    return configRedirects()
   },
   async headers() {
     return [

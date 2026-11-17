@@ -64,7 +64,10 @@
     "faq": "Často kladené otázky",
     "dashboard": "Nástenná tabuľa",
     "signIn": "Prihlásiť sa",
-    "signUp": "Začnite zadarmo"
+    "signUp": "Začnite zadarmo",
+    "generator": "Generátor faktúr",
+    "templates": "Vzory faktúr",
+    "guides": "Návody"
   },
   "footer": {
     "tagline": "Fakturácia pre freelancerov a živnostníkov.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Faktúra online zadarmo",
     "onlineInvoices": "Faktúry online",
     "createInvoice": "Vystaviť faktúru online",
-    "guideNoVat": "Faktúra bez DPH"
+    "guideNoVat": "Faktúra bez DPH",
+    "editorial": "Ako píšeme návody"
   },
   "sidebar": {
     "groupMain": "Hlavná stránka",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
       "clientLink": "Odkaz na faktúru pre vášho klienta",
       "ares": "Vyhľadávanie firiem v systéme ARES",
-      "bankMatching": "Porovnávanie platieb z výpisov z bankových účtov",
+      "bankMatching": "Párovanie platieb z nahratého výpisu z banky",
       "currencies": "Cudzie meny s aktuálnymi kurzami",
       "quotes": "Citáty",
       "expenses": "Výdavky a účtenky",
@@ -897,7 +901,7 @@
         "title": "Sledovanie platieb",
         "desc": "Majte prehľad o tom, čo je zaplatené a čo je ešte nezaplatené – bez tabuľky.",
         "items": [
-          "Porovnávanie platieb na základe nahratých výpisov z bankových účtov (CSV)",
+          "Párovanie z nahratého výpisu (CSV, ABO, GPC alebo TXT) podľa sumy a meny, až po vašom potvrdení. Nejde o napojenie na banku.",
           "Upomienky – prvá, druhá, tretia. Tón určujete vy.",
           "Prehľadný prehľad – zaplatené, čakajúce, po splatnosti",
           "Odkaz na faktúru, ktorú si váš klient môže otvoriť a zaplatiť",
@@ -2056,7 +2060,7 @@
     "done": "Hotovo",
     "markedPaid": "{count, plural, one {# faktúra označená ako zaplatená.} few {# faktúry označené ako zaplatené.} other {# faktúr označených ako zaplatené.}}",
     "uploadAnother": "Nahrať ďalší výpis",
-    "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV) a nahrajte ho sem. Aplikácia Fakturo vyhľadá platby za vaše faktúry a po vašom potvrdení ich označí ako zaplatené.",
+    "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV, ABO, GPC alebo TXT) a nahrajte ho sem. Fakturo navrhne zhody podľa sumy a meny a po vašom potvrdení označí faktúry ako zaplatené.",
     "processing": "Spracovávanie výpisu…",
     "drop": "Napíšte sem svoj komentár alebo kliknite a vyberte si",
     "loaded": "Načítané transakcie z aplikácie<b>{count}</b>",

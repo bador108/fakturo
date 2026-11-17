@@ -29,6 +29,9 @@ function load(file, mocks = {}) {
 test('Organization schema uses published operator data and no invented street address', () => {
   const { organizationJsonLd, personJsonLd, OPERATOR_NAME, OPERATOR_ICO } = load('src/lib/seo/product.ts')
   const org = organizationJsonLd()
+  assert.equal(org['@type'], 'Organization')
+  assert.equal(org.name, 'Fakturo')
+  assert.equal(org.url, 'https://fakturo.online')
   assert.equal(org.legalName, OPERATOR_NAME)
   assert.equal(org.identifier.value, OPERATOR_ICO)
   assert.equal(org.founder.name, OPERATOR_NAME)
@@ -47,4 +50,114 @@ test('Breadcrumb homepage item has no trailing slash', () => {
   const data = breadcrumbs([{ name: 'Ceník', path: '/cenik' }])
   assert.equal(data.itemListElement[0].item, 'https://fakturo.online')
   assert.equal(data.itemListElement[1].item, 'https://fakturo.online/cenik')
+})
+
+
+test('llms.txt uses pricing from code, the 17. 11. 2026 date, and no redirected URLs', () => {
+  const { PRICES } = load('src/lib/pricing.ts')
+  const { OPERATOR_NAME, OPERATOR_ICO } = load('src/lib/seo/product.ts')
+  const { PATH_CONSOLIDATIONS } = load('src/lib/seo/consolidations.ts')
+  const source = fs.readFileSync('src/lib/seo/llms.ts', 'utf8')
+  assert.match(source, /Aktualizováno 17\. 11\. 2026/)
+  assert.match(source, /OPERATOR_NAME/)
+  assert.match(source, /OPERATOR_ICO/)
+  assert.match(source, /addedIn/)
+  for (const tier of ['free', 'start', 'pro']) {
+    if (PRICES[tier].monthly === 0) continue
+    assert.match(source, /\$\{p\.monthly\}/)
+  }
+  for (const pathName of Object.keys(PATH_CONSOLIDATIONS)) {
+    assert.doesNotMatch(source, new RegExp(`\\(\\$\\{BASE\\}${pathName.replaceAll('/', '\\/')}\\)`), pathName)
+    assert.doesNotMatch(source, new RegExp(`https://fakturo\.online${pathName.replaceAll('/', '\\/')}`), pathName)
+  }
+  assert.match(source, /Není to fakturo\.cz ani bulharské fakturo\.bg/)
+  assert.ok(OPERATOR_NAME.length > 0)
+  assert.ok(OPERATOR_ICO.length > 0)
+})
+
+
+test('Organization schema on public pages uses the same name and URL', () => {
+  const sources = [
+    'src/lib/seo/product.ts',
+    'src/components/seo/JsonLd.tsx',
+    'src/app/[locale]/page.tsx',
+    'src/app/[locale]/(public)/blog/[slug]/page.tsx',
+    'src/app/[locale]/(public)/cenik/page.tsx',
+    'src/app/[locale]/(public)/funkce/page.tsx',
+    'src/components/seo/ProductLanding.tsx',
+  ]
+  for (const file of sources) {
+    const source = fs.readFileSync(file, 'utf8')
+    if (file.endsWith('product.ts') || source.includes("'Organization'") || source.includes('organizationJsonLd')) {
+      if (source.includes("'Organization'") || source.includes('"Organization"')) {
+        assert.match(source, /organizationJsonLd\(/, `${file} must reuse organizationJsonLd() instead of an ad-hoc Organization`)
+      }
+    }
+  }
+  const blog = fs.readFileSync('src/app/[locale]/(public)/blog/[slug]/page.tsx', 'utf8')
+  assert.match(blog, /publisher: organizationJsonLd\(\)/)
+})
+
+test('SoftwareApplication offers come from PRICES in lib/pricing', () => {
+  const { PRICES } = load('src/lib/pricing.ts')
+  const { planOffers, softwareApplicationJsonLd, SITE_URL, SOFTWARE_ID } = load('src/lib/seo/product.ts')
+  const app = softwareApplicationJsonLd({ locale: 'cs', description: 'x' })
+  assert.equal(app['@type'], 'SoftwareApplication')
+  assert.equal(app.name, 'Fakturo')
+  assert.equal(app['@id'], SOFTWARE_ID)
+  assert.equal(app.url, SITE_URL)
+  const offers = planOffers('cs')
+  assert.equal(offers.length, 3)
+  assert.deepEqual(app.offers, offers)
+  for (const tier of ['free', 'start', 'pro']) {
+    const offer = offers.find(item => item.name === PRICES[tier].name)
+    assert.ok(offer, tier)
+    assert.equal(offer['@type'], 'Offer')
+    assert.equal(offer.price, String(PRICES[tier].monthly))
+    assert.equal(offer.priceCurrency, 'CZK')
+    assert.equal(offer.url, `${SITE_URL}/cenik`)
+  }
+  for (const file of [
+    'src/app/[locale]/page.tsx',
+    'src/app/[locale]/(public)/funkce/page.tsx',
+    'src/app/[locale]/(public)/cenik/page.tsx',
+    'src/components/seo/ProductLanding.tsx',
+  ]) {
+    assert.match(fs.readFileSync(file, 'utf8'), /softwareApplicationJsonLd\(/, file)
+  }
+})
+
+test('FAQPage schema is emitted only next to a visible FAQ on the same page', () => {
+  const root = 'src'
+  const files = []
+  const walk = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const next = path.join(dir, entry.name)
+      if (entry.isDirectory()) walk(next)
+      else if (/\.(tsx|ts)$/.test(entry.name)) files.push(next)
+    }
+  }
+  walk(root)
+  const emitters = files.filter(file => {
+    const source = fs.readFileSync(file, 'utf8')
+    return /@type': 'FAQPage'|faqPage\(/.test(source)
+  })
+  const helper = path.normalize('src/components/seo/JsonLd.tsx')
+  assert.ok(emitters.some(file => path.normalize(file) === helper), 'faqPage helper must exist')
+  const pages = emitters.filter(file => path.normalize(file) !== helper)
+  assert.ok(pages.length >= 5, `expected FAQ pages, got ${pages.join(', ')}`)
+  const visible = source => (
+    /faqPage\(/.test(source) && (
+      /PostBody[\s\S]*faq/.test(source)
+      || /\{FAQ\.map\(/.test(source)
+      || /faqItems[\s\S]*faqPage|faqPage\(faqItems\)/.test(source)
+      || /faq\.length > 0 && <JsonLd data=\{faqPage/.test(source)
+    )
+  ) || (/@type': 'FAQPage'/.test(source) && /function FAQ\(/.test(source) && /<FAQ \/>/.test(source))
+  for (const file of pages) {
+    const source = fs.readFileSync(file, 'utf8')
+    assert.ok(visible(source), `${file} emits FAQPage but does not render a visible FAQ`)
+  }
+  const landing = fs.readFileSync('src/components/seo/ProductLanding.tsx', 'utf8')
+  assert.match(landing, /content\.faq\.length > 0 && <JsonLd data=\{faqPage\(content\.faq\)\}/)
 })

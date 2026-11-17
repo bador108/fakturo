@@ -15,7 +15,7 @@ export function LandingCta({ destination, locale, children, style, className }: 
 }) {
   return (
     <Link
-      href={localizedPath(locale, destination === 'generator' ? '/generator' : '/sign-up')}
+      href={localizedPath(locale, destination === 'generator' ? '/faktura-online-zdarma' : '/sign-up')}
       onClick={() => trackMarketingCta(destination, 'landing', { locale })}
       style={style}
       className={className}

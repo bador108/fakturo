@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Dashboard",
     "signIn": "Anmelden",
-    "signUp": "Kostenlos starten"
+    "signUp": "Kostenlos starten",
+    "generator": "Rechnungsgenerator",
+    "templates": "Rechnungsvorlagen",
+    "guides": "Anleitungen"
   },
   "footer": {
     "tagline": "Rechnungen für Freelancer und Selbstständige.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Kostenlose Online-Rechnung",
     "onlineInvoices": "Online-Rechnungen",
     "createInvoice": "Rechnung online erstellen",
-    "guideNoVat": "Rechnung ohne USt."
+    "guideNoVat": "Rechnung ohne USt.",
+    "editorial": "Wie wir Anleitungen schreiben"
   },
   "sidebar": {
     "groupMain": "Hauptmenü",
@@ -477,7 +481,7 @@
       "pdfEmailQr": "PDF, Versand per E-Mail und QR-Zahlung",
       "clientLink": "Rechnungslink für deinen Kunden",
       "ares": "Firmensuche in ARES",
-      "bankMatching": "Zahlungsabgleich per Kontoauszug",
+      "bankMatching": "Zahlungsabgleich aus einem hochgeladenen Kontoauszug",
       "currencies": "Fremdwährungen mit aktuellen Wechselkursen",
       "quotes": "Angebote",
       "expenses": "Ausgaben und Belege",
@@ -897,7 +901,7 @@
         "title": "Zahlungsverfolgung",
         "desc": "Du weißt, was bezahlt und was offen ist – ohne Tabelle.",
         "items": [
-          "Zahlungsabgleich per hochgeladenem Kontoauszug (CSV)",
+          "Abgleich aus einem hochgeladenen Kontoauszug (CSV, ABO, GPC oder TXT) nach Betrag und Währung, erst nach deiner Bestätigung. Keine Bankanbindung.",
           "Zahlungserinnerungen – erste, zweite, dritte. Den Ton legst du fest.",
           "Ein übersichtliches Dashboard – bezahlt, offen, überfällig",
           "Ein Link zur Rechnung, den dein Kunde öffnen und bezahlen kann",
@@ -2056,7 +2060,7 @@
     "done": "Fertig",
     "markedPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markiert.",
     "uploadAnother": "Weiteren Kontoauszug hochladen",
-    "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV) und lade ihn hier hoch. Fakturo findet die Zahlungen zu deinen Rechnungen und markiert sie nach deiner Bestätigung als bezahlt.",
+    "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV, ABO, GPC oder TXT) und lade ihn hier hoch. Fakturo schlägt Übereinstimmungen nach Betrag und Währung vor und markiert Rechnungen nach deiner Bestätigung als bezahlt.",
     "processing": "Kontoauszug wird verarbeitet…",
     "drop": "Kontoauszug hier ablegen oder zum Auswählen klicken",
     "loaded": "<b>{count}</b> Transaktionen geladen",

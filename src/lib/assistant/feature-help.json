@@ -503,7 +503,7 @@
         "Jak vytvořím fakturu bez účtu?"
       ],
       "answer": "Bez registrace otevři veřejný generátor, vyplň dodavatele, odběratele a položky a stáhni PDF. QR platba vyžaduje vyplněný IBAN. Generátor sám neukládá doklad do účtu ani ho neposílá klientovi; pro uloženou evidenci použij účet.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "en": [
@@ -701,7 +701,7 @@
         "How do I create an invoice without an account?"
       ],
       "answer": "Open the public generator without signing up, enter the supplier, client and items, then download the PDF. A payment QR code requires a completed IBAN. The generator does not save the invoice in an account or email it to your client; use an account for saved records.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "de": [
@@ -899,7 +899,7 @@
         "Wie erstelle ich eine Rechnung ohne Konto?"
       ],
       "answer": "Öffne den öffentlichen Generator ohne Registrierung, trage Aussteller, Kunde und Positionen ein und lade das PDF herunter. Ein Zahlungs-QR-Code benötigt eine ausgefüllte IBAN. Der Generator speichert nichts in deinem Konto und versendet keine E-Mail an den Kunden. Nutze für gespeicherte Belege ein Konto.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "fr": [
@@ -1097,7 +1097,7 @@
         "Comment créer une facture sans compte ?"
       ],
       "answer": "Ouvre le générateur public sans inscription, indique émetteur, client et lignes puis télécharge le PDF. Le QR de paiement nécessite un IBAN renseigné. Le générateur ne sauvegarde pas la facture dans un compte et ne l’envoie pas au client ; utilise un compte pour conserver tes documents.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "es": [
@@ -1295,7 +1295,7 @@
         "¿Cómo creo una factura sin cuenta?"
       ],
       "answer": "Abre el generador público sin registro, introduce emisor, cliente y conceptos y descarga el PDF. El QR de pago necesita un IBAN cumplimentado. El generador no guarda la factura en una cuenta ni la envía al cliente; usa una cuenta para conservar tus documentos.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "it": [
@@ -1493,7 +1493,7 @@
         "Come creo una fattura senza account?"
       ],
       "answer": "Apri il generatore pubblico senza registrarti, inserisci emittente, cliente e voci, poi scarica il PDF. Il QR di pagamento richiede un IBAN compilato. Il generatore non salva la fattura in un account e non la invia al cliente; usa un account per conservare i documenti.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "pl": [
@@ -1691,7 +1691,7 @@
         "Jak utworzyć fakturę bez konta?"
       ],
       "answer": "Otwórz publiczny generator bez rejestracji, wpisz wystawcę, klienta i pozycje, a następnie pobierz PDF. Kod QR płatności wymaga uzupełnionego IBAN. Generator nie zapisuje faktury na koncie ani nie wysyła jej klientowi; do przechowywania dokumentów użyj konta.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "nl": [
@@ -1889,7 +1889,7 @@
         "Hoe maak ik een factuur zonder account?"
       ],
       "answer": "Open de openbare generator zonder registratie, vul afzender, klant en regels in en download de PDF. Een betaal-QR-code vereist een ingevulde IBAN. De generator slaat de factuur niet in een account op en mailt deze niet naar je klant; gebruik een account om documenten te bewaren.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "pt": [
@@ -2087,7 +2087,7 @@
         "Como crio uma fatura sem conta?"
       ],
       "answer": "Abre o gerador público sem registo, preenche emitente, cliente e itens e descarrega o PDF. O QR de pagamento exige um IBAN preenchido. O gerador não guarda a fatura numa conta nem a envia ao cliente; usa uma conta para manter os documentos guardados.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ],
   "sk": [
@@ -2285,7 +2285,7 @@
         "Ako vytvorím faktúru bez účtu?"
       ],
       "answer": "Bez registrácie otvor verejný generátor, vyplň dodávateľa, odberateľa a položky a stiahni PDF. QR platba vyžaduje vyplnený IBAN. Generátor neukladá doklad do účtu ani ho neposiela klientovi; na uloženú evidenciu použi účet.",
-      "route": "/generator"
+      "route": "/faktura-online-zdarma"
     }
   ]
 }

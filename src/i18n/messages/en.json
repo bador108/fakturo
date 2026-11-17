@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Dashboard",
     "signIn": "Sign in",
-    "signUp": "Start free"
+    "signUp": "Start free",
+    "generator": "Invoice generator",
+    "templates": "Invoice templates",
+    "guides": "Guides"
   },
   "footer": {
     "tagline": "Invoicing for freelancers and the self-employed.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Free online invoice",
     "onlineInvoices": "Online invoicing",
     "createInvoice": "How to create an invoice",
-    "guideNoVat": "Invoice without VAT"
+    "guideNoVat": "Invoice without VAT",
+    "editorial": "How we write guides"
   },
   "sidebar": {
     "groupMain": "Main",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, email sending and QR payment",
       "clientLink": "Invoice link for your client",
       "ares": "Company lookup in ARES",
-      "bankMatching": "Payment matching from bank statements",
+      "bankMatching": "Payment matching from an uploaded bank statement",
       "currencies": "Foreign currencies with live exchange rates",
       "quotes": "Quotes",
       "expenses": "Expenses and receipts",
@@ -897,7 +901,7 @@
         "title": "Payment tracking",
         "desc": "Know what’s paid and what’s outstanding — without a spreadsheet.",
         "items": [
-          "Payment matching from uploaded bank statements (CSV)",
+          "Matching from an uploaded statement (CSV, ABO, GPC or TXT) by amount and currency, only after you confirm. This is not a bank connection.",
           "Reminders — first, second, third. You set the tone.",
           "A clear dashboard — paid, pending, overdue",
           "A link to the invoice your client can open and pay",
@@ -2056,7 +2060,7 @@
     "done": "Done",
     "markedPaid": "{count, plural, one {# invoice marked} other {# invoices marked}} as paid.",
     "uploadAnother": "Upload another statement",
-    "intro": "Export a statement from your online banking (CSV) and upload it here. Fakturo finds the payments for your invoices and marks them as paid once you confirm.",
+    "intro": "Export a statement from your online banking (CSV, ABO, GPC or TXT) and upload it here. Fakturo suggests matches by amount and currency and marks invoices as paid after you confirm.",
     "processing": "Processing statement…",
     "drop": "Drop a statement here or click to choose",
     "loaded": "Loaded <b>{count}</b> transactions",

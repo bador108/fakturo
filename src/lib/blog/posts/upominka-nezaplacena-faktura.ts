@@ -7,9 +7,11 @@ export const upominkaNezaplacenaFaktura: Post = {
   seoTitle: 'Upomínka nezaplacené faktury: 3 vzory zdarma – Fakturo',
   description:
     'Hledáš vzor upomínky? Zkopíruj první nebo druhou upomínku a podklad předžalobní výzvy. Doplň číslo faktury, částku, splatnost a platební údaje.',
+  answer:
+    'Upomínka má klientovi připomenout číslo dokladu, částku a termín úhrady. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet, zda platba nepřišla pod jiným variabilním symbolem. Článek obsahuje vzory první i druhé upomínky a podklad předžalobní výzvy ke zkopírování.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-10-19',
+  updated: '2026-11-16',
   related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
@@ -63,6 +65,7 @@ export const upominkaNezaplacenaFaktura: Post = {
       t: 'p',
       text: 'Od prvního dne po splatnosti ti vzniká nárok na úrok z prodlení. Jeho výše je **repo sazba České národní banky platná k prvnímu dni pololetí, ve kterém prodlení začalo, plus osm procentních bodů ročně**. Konkrétní repo sazbu ověř u ČNB pro první den příslušného pololetí. Nepoužívej automaticky aktuální sazbu nebo číslo ze staršího vzoru. Obecný postup popisuje článek [splatnost faktury](/blog/splatnost-faktury). Mezi podnikateli můžeš navíc požadovat paušální náhradu nákladů spojených s vymáháním, nejméně 1 200 Kč za každou pohledávku. Jestli to uplatníš, je na tobě, mnoho lidí to u dobrých klientů nedělá.',
     },
+        { t: 'tool', id: 'late-payment' },
     { t: 'h2', text: 'Když klient dál nereaguje' },
     {
       t: 'ol',
@@ -80,7 +83,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     { t: 'h2', text: 'Jak si upomínky ulehčit' },
     {
       t: 'p',
-      text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/generator). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
+      text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/faktura-online-zdarma). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
     },
     {
       t: 'faq',

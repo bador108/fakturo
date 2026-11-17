@@ -64,7 +64,10 @@
     "faq": "Perguntas frequentes",
     "dashboard": "Painel de controlo",
     "signIn": "Iniciar sessão",
-    "signUp": "Começa de graça"
+    "signUp": "Começa de graça",
+    "generator": "Gerador de faturas",
+    "templates": "Modelos de fatura",
+    "guides": "Guias"
   },
   "footer": {
     "tagline": "Faturação para freelancers e trabalhadores independentes.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Fatura online grátis",
     "onlineInvoices": "Faturas online",
     "createInvoice": "Criar uma fatura online",
-    "guideNoVat": "Fatura sem IVA"
+    "guideNoVat": "Fatura sem IVA",
+    "editorial": "Como escrevemos os guias"
   },
   "sidebar": {
     "groupMain": "Página principal",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, envio de e-mails e pagamentos por QR",
       "clientLink": "Link da fatura para o teu cliente",
       "ares": "Pesquisa de empresas no ARES",
-      "bankMatching": "Correspondência de pagamentos a partir de extratos bancários",
+      "bankMatching": "Correspondência de pagamentos a partir de um extrato bancário carregado",
       "currencies": "Moedas estrangeiras com taxas de câmbio em tempo real",
       "quotes": "Orçamentos",
       "expenses": "Despesas e recibos",
@@ -897,7 +901,7 @@
         "title": "Acompanhamento de pagamentos",
         "desc": "Sabe o que já foi pago e o que ainda está por pagar — sem precisares de uma folha de cálculo.",
         "items": [
-          "Correspondência de pagamentos a partir de extratos bancários carregados (CSV)",
+          "Correspondência a partir de um extrato carregado (CSV, ABO, GPC ou TXT) por montante e moeda, só depois da tua confirmação. Não é uma ligação ao banco.",
           "Lembretes — primeiro, segundo, terceiro. És tu que dás o tom.",
           "Um painel de controlo claro — pagas, pendentes, em atraso",
           "Um link para a fatura que o teu cliente pode abrir e pagar",
@@ -2056,7 +2060,7 @@
     "done": "Feito",
     "markedPaid": "{count, plural, one {# fatura marcada como paga.} other {# faturas marcadas como pagas.}}",
     "uploadAnother": "Carregar outro extrato",
-    "intro": "Exporta um extrato da tua conta bancária online (CSV) e carrega-o aqui. O Fakturo identifica os pagamentos relativos às tuas faturas e marca-os como pagos assim que confirmares.",
+    "intro": "Exporta um extrato da tua conta bancária online (CSV, ABO, GPC ou TXT) e carrega-o aqui. O Fakturo sugere correspondências por montante e moeda e marca as faturas como pagas depois da tua confirmação.",
     "processing": "A processar...",
     "drop": "Escreve aqui o que tens a dizer ou clica para escolher",
     "loaded": "Transações carregadas d<b>{count}</b>",

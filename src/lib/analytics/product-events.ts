@@ -124,7 +124,7 @@ export function analyticsPath(input: string): string | null {
   }
   if (first === 'settings') return `${prefix}/settings${parts[1] === 'ai' ? '/ai' : ''}`
   if (first === 'sign-up' || first === 'sign-in') return `${prefix}/${first}`
-  const staticRoutes: readonly string[] = ['generator', 'dashboard', 'expenses', 'recurring', 'finance', 'import', 'zpravy', 'dane', 'checkout', 'kontakt', 'pravidelne-fakturace', 'obchodni-podminky', 'funkce', 'gdpr', 'cenik', 'o-nas', 'kalkulacka-dph', ...LANDING_SLUGS]
+  const staticRoutes: readonly string[] = ['generator', 'dashboard', 'expenses', 'recurring', 'finance', 'import', 'zpravy', 'dane', 'checkout', 'kontakt', 'pravidelne-fakturace', 'obchodni-podminky', 'funkce', 'gdpr', 'cenik', 'o-nas', 'kalkulacka-dph', 'jak-pisu-navody', ...LANDING_SLUGS]
   return staticRoutes.includes(first) && parts.length === 1 ? `${prefix}/${first}` : `${prefix}/[page]`
 }
 

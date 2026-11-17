@@ -53,10 +53,13 @@ function fixture(inject = true) {
 }
 
 test('Build-time blog identifiers agree with every registered post and its canonical filename', () => {
-  const { posts } = load('src/lib/blog/index.ts')
+  const { posts, redirectedPosts } = load('src/lib/blog/index.ts')
   const published = posts.map(post => post.slug)
+  const retired = redirectedPosts.map(post => post.slug)
   assert.equal(new Set(published).size, published.length)
-  assert.deepEqual([...published].sort(), blogRouteSlugs)
+  // Sloučené články mají soubor kvůli historii, ale web je 301 přesměruje a neuvádí.
+  assert.deepEqual([...published, ...retired].sort(), blogRouteSlugs)
+  for (const slug of retired) assert.ok(!published.includes(slug), slug)
   for (const slug of blogRouteSlugs) {
     const values = Object.values(load(`src/lib/blog/posts/${slug}.ts`))
     const post = values.find(value => value && typeof value === 'object' && 'slug' in value)
@@ -105,7 +108,8 @@ test('Default-locale /cs prefix redirects permanently to the unprefixed URL', ()
 
 test('All published slugs, encoded valid slugs and trailing slashes retain existing locale routing', () => {
   const { default: middleware, calls } = fixture()
-  for (const slug of [...blogRouteSlugs, '%76zor-faktury']) {
+  const redirected = new Set(['faktura-online-zdarma-srovnani-2026', 'faktura-excel-word', 'co-je-faktura'])
+  for (const slug of [...blogRouteSlugs.filter(slug => !redirected.has(slug)), '%76zor-faktury']) {
     for (const suffix of ['', '/']) {
       for (const prefix of ['', '/cs']) {
         const response = middleware(new NextRequest(`https://fakturo.test${prefix}/blog/${slug}${suffix}`), {})
@@ -145,11 +149,30 @@ test('Matcher includes single file-like blog slugs while public downloads and fr
 
 test('The manifest guard does not change unrelated routes or fail outside the Next bundler', () => {
   const { default: middleware } = fixture()
-  for (const pathname of ['/', '/en', '/generator', '/blog', '/blog/vzory/example.pdf', '/cenik']) {
+  for (const pathname of ['/', '/en', '/faktura-online-zdarma', '/blog', '/blog/vzory/example.pdf', '/cenik']) {
     const response = middleware(new NextRequest(`https://fakturo.test${pathname}`), {})
     assert.ok(!response.headers.get('x-middleware-rewrite')?.includes('__missing-blog-post'))
   }
   const unbundled = fixture(false)
   const response = unbundled.default(new NextRequest('https://fakturo.test/blog/vzor-faktury'), {})
   assert.equal(response.headers.get('x-middleware-rewrite'), 'https://fakturo.test/cs/blog/vzor-faktury')
+})
+
+
+test('Published posts have a 2–3 sentence answer above the first H2; redirected posts do not', () => {
+  const { posts, redirectedPosts } = load('src/lib/blog/index.ts')
+  const sentences = text => text.trim().split(/(?<!\d)(?<!odst)(?<!písm)\.\s+/).filter(Boolean)
+  for (const post of posts) {
+    assert.equal(typeof post.answer, 'string', post.slug)
+    const count = sentences(post.answer).length
+    assert.ok(count >= 2 && count <= 3, `${post.slug} has ${count} sentences`)
+    const firstHeading = post.blocks.find(block => block.t === 'h2')
+    assert.ok(firstHeading, post.slug)
+  }
+  for (const post of redirectedPosts) {
+    assert.equal(post.answer, undefined, post.slug)
+  }
+  const page = fs.readFileSync('src/app/[locale]/(public)/blog/[slug]/page.tsx', 'utf8')
+  assert.match(page, /post\.answer/)
+  assert.match(page, /<PostToc blocks=\{post\.blocks\} \/>[\s\S]*post\.answer[\s\S]*<PostBody blocks=\{post\.blocks\} \/>/)
 })

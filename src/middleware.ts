@@ -4,6 +4,7 @@ import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode, isLocale } from '@/lib/countries'
 import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
+import { consolidationDestination } from '@/lib/seo/consolidations'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
 const intl = createIntlMiddleware(routing)
@@ -81,13 +82,23 @@ function localize(req: NextRequest): NextResponse {
   const pageLocale = localeOf(pathname)
   const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
   const barePath = pageLocale ? pathname.slice(pageLocale.length + 1) || '/' : pathname
+  // Preference jazyka čteme před sloučením, ať /faktura-online-zdarma s cookie en skončí jedním skokem na /en/faktura-online-zdarma.
+  const country = req.cookies.get(COUNTRY_COOKIE)?.value
+  const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
+  const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
+  const consolidated = consolidationDestination(pathname, { wantedLocale: wanted, isCrawler: isSeoCrawler })
+  if (consolidated) {
+    const url = req.nextUrl.clone()
+    url.pathname = consolidated
+    return NextResponse.redirect(url, 301)
+  }
   // Čeština je bez prefixu. /cs a /cs/cenik musí jít trvale na / a /cenik, ne dočasně (307).
   if (pageLocale === DEFAULT_LOCALE) {
     const url = req.nextUrl.clone()
     url.pathname = barePath
     return NextResponse.redirect(url, 308)
   }
-  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph'
+  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph' || barePath === '/jak-pisu-navody'
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.
@@ -113,9 +124,6 @@ function localize(req: NextRequest): NextResponse {
   }
   // Explicitně zvolený jazyk má přednost před výchozím jazykem země.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
-  const country = req.cookies.get(COUNTRY_COOKIE)?.value
-  const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
-  const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
   // Bots must see the requested public URL, regardless of visitor preference cookies.
   // People get at most one redirect: only URLs without a locale prefix are prefixed
   // (an already prefixed /en/… must never become /en/en/…). Czech guides and /f/ stay.

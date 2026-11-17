@@ -64,7 +64,10 @@
     "faq": "Veelgestelde vragen",
     "dashboard": "Dashboard",
     "signIn": "Inloggen",
-    "signUp": "Probeer het gratis"
+    "signUp": "Probeer het gratis",
+    "generator": "Factuurgenerator",
+    "templates": "Factuursjablonen",
+    "guides": "Handleidingen"
   },
   "footer": {
     "tagline": "Factureren voor freelancers en zelfstandigen.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Gratis online factuur",
     "onlineInvoices": "Online facturen",
     "createInvoice": "Factuur online maken",
-    "guideNoVat": "Factuur zonder btw"
+    "guideNoVat": "Factuur zonder btw",
+    "editorial": "Hoe we handleidingen schrijven"
   },
   "sidebar": {
     "groupMain": "Hoofdpagina",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
       "clientLink": "Factuurlink voor je klant",
       "ares": "Bedrijf zoeken in ARES",
-      "bankMatching": "Betalingen koppelen aan bankafschriften",
+      "bankMatching": "Betalingen koppelen aan een geüpload bankafschrift",
       "currencies": "Vreemde valuta’s met actuele wisselkoersen",
       "quotes": "Offertes",
       "expenses": "Uitgaven en bonnen",
@@ -897,7 +901,7 @@
         "title": "Betalingen bijhouden",
         "desc": "Weet wat er betaald is en wat er nog openstaat — zonder spreadsheet.",
         "items": [
-          "Betalingen koppelen aan geüploade bankafschriften (CSV)",
+          "Koppelen vanaf een geüpload afschrift (CSV, ABO, GPC of TXT) op bedrag en valuta, pas na jouw bevestiging. Dit is geen bankkoppeling.",
           "Herinneringen — eerste, tweede, derde. Jij bepaalt de toon.",
           "Een overzichtelijk dashboard — betaald, in behandeling, achterstallig",
           "Een link naar de factuur die je klant kan openen en betalen",
@@ -2056,7 +2060,7 @@
     "done": "Klaar",
     "markedPaid": "{count, plural, one {# factuur gemarkeerd als betaald.} other {# facturen gemarkeerd als betaald.}}",
     "uploadAnother": "Nog een afschrift uploaden",
-    "intro": "Exporteer een afschrift uit je internetbankieren (CSV) en upload het hier. Fakturo zoekt de betalingen voor je facturen op en markeert ze als betaald zodra je dit bevestigt.",
+    "intro": "Exporteer een afschrift uit je internetbankieren (CSV, ABO, GPC of TXT) en upload het hier. Fakturo stelt overeenkomsten voor op bedrag en valuta en markeert facturen als betaald nadat je dit bevestigt.",
     "processing": "Bezig met verwerken…",
     "drop": "Zet hier een opmerking of klik om te kiezen",
     "loaded": "<b>{count}</b>-transacties geladen",

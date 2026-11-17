@@ -7,9 +7,11 @@ export const kdyStatPlatcemDph: Post = {
   seoTitle: 'Plátce DPH 2026: limity 2 000 000 a 2 536 500 Kč – Fakturo',
   description:
     'Limit obratu pro povinnou registraci k DPH v roce 2026, do kdy podat přihlášku, od kdy jsi plátcem a co se změní na fakturách. Podle pravidel platných od roku 2025.',
+  answer:
+    'Od roku 2025 se obrat pro povinnou registraci k DPH sleduje za kalendářní rok. Když za něj přesáhne 2 000 000 Kč, musíš se stát plátcem DPH. Když v průběhu roku přesáhneš 2 536 500 Kč, stáváš se plátcem hned od následujícího dne.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-11-10',
+  updated: '2026-11-16',
   related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
   sources: [VAT_REGISTRATION],
   blocks: [
@@ -32,6 +34,7 @@ export const kdyStatPlatcemDph: Post = {
         'Příklad: v září přesáhneš 2 miliony, přihlášku podáš do 10 pracovních dnů a plátcem jsi od 1. ledna. Kdyby obrat do konce roku přesáhl 2 536 500 Kč, stal by ses plátcem hned následující den',
       ],
     },
+    { t: 'tool', id: 'vat-threshold' },
     { t: 'h2', text: 'Dobrovolná registrace' },
     {
       t: 'p',
@@ -69,7 +72,7 @@ export const kdyStatPlatcemDph: Post = {
     {
       t: 'tip',
       title: 'Limit si pohlídáš v přehledu',
-      text: 'Přehled příjmů není automatický výpočet zákonného obratu pro DPH. Zahrnutí konkrétních plnění si ověř s účetní. Pro první doklad použij [generátor faktur](/generator), a když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
+      text: 'Přehled příjmů není automatický výpočet zákonného obratu pro DPH. Zahrnutí konkrétních plnění si ověř s účetní. Pro první doklad použij [generátor faktur](/faktura-online-zdarma), a když už jsi plátce, [Fakturo počítá DPH po sazbách](/funkce) a rozepíše ji na faktuře.',
     },
   ],
 }

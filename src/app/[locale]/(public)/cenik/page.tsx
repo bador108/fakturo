@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
-import { planOffers, SOFTWARE_ID, SITE_URL, ORGANIZATION_ID } from '@/lib/seo/product'
+import { softwareApplicationJsonLd } from '@/lib/seo/product'
 import { PricingSection } from '@/components/PricingSection'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 
@@ -48,10 +48,7 @@ function CenikContent({ locale }: { locale: Locale }) {
   const faqItems = (t.raw('faq') as { q: string; a: string }[]).map(({ q, a }) => [q, a] as [string, string])
   return (
     <div style={{ background: C.bg, color: C.fg }}>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SOFTWARE_ID,
-        name: 'Fakturo', url: `${SITE_URL}${localizedPath(locale, '/')}`, applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web', inLanguage: locale, offers: planOffers(locale), provider: { '@id': ORGANIZATION_ID },
-      }} />
+      <JsonLd data={softwareApplicationJsonLd({ locale })} />
       <JsonLd data={faqPage(faqItems)} />
       <JsonLd data={breadcrumbs([{ name: t('kicker'), path: localizedPath(locale, '/cenik') }])} />
       {/* Hero */}
@@ -73,7 +70,7 @@ function CenikContent({ locale }: { locale: Locale }) {
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
           <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
-            Potřebuješ jen jednu fakturu? <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur zdarma</Link> funguje bez registrace.
+            Potřebuješ jen jednu fakturu? <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur zdarma</Link> funguje bez registrace.
             {' '}Pro pravidelné používání si vyber účet výše. Co umí navíc, najdeš v <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>přehledu funkcí</Link>.
           </p>
         </div>

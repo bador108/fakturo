@@ -6,6 +6,8 @@ export const pravidelnaFakturace: Post = {
   seoTitle: 'Pravidelná fakturace: jak automatizovat opakované faktury – Fakturo',
   description:
     'Kdy se vyplatí opakované faktury, na co si dát pozor a jak nastavit pravidelnou fakturaci krok za krokem, aby se odesílala sama.',
+  answer:
+    'Pravidelná fakturace se hodí, když každý měsíc vystavuješ stejné doklady stejným klientům, aby se odesílaly samy. Nepravidelné doplatky fakturuj zvlášť a nemíchej je do pravidelné šablony.',
   category: 'Automatizace',
   published: '2026-09-21',
   updated: '2026-11-10',

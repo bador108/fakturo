@@ -270,6 +270,7 @@ test('Only the exact GET status endpoint bypasses Clerk; other methods and paths
     '@/i18n/routing': { routing: {} },
     '@/lib/countries': { LOCALES: ['cs', 'en'], DEFAULT_LOCALE: 'cs' },
     '@/lib/seo/landing-routes': { LANDING_LOCALES: ['cs', 'en'], LANDING_SLUGS: [] },
+    '@/lib/seo/consolidations': { consolidationDestination: () => null },
     '@/lib/auth/return-to': { safeAuthReturnTo: () => '/dashboard' },
   })
   const request = (pathname, method = 'GET') => ({ nextUrl: { pathname }, method })

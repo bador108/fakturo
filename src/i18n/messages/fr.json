@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Tableau de bord",
     "signIn": "Se connecter",
-    "signUp": "Commencer gratuitement"
+    "signUp": "Commencer gratuitement",
+    "generator": "Générateur de factures",
+    "templates": "Modèles de factures",
+    "guides": "Guides"
   },
   "footer": {
     "tagline": "La facturation pour indépendants et freelances.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Facture en ligne gratuite",
     "onlineInvoices": "Factures en ligne",
     "createInvoice": "Créer une facture en ligne",
-    "guideNoVat": "Facture sans TVA"
+    "guideNoVat": "Facture sans TVA",
+    "editorial": "Comment nous rédigeons les guides"
   },
   "sidebar": {
     "groupMain": "Principal",
@@ -477,7 +481,7 @@
       "pdfEmailQr": "PDF, envoi par e-mail et paiement par QR code",
       "clientLink": "Lien de facture pour votre client",
       "ares": "Recherche d’entreprise dans ARES",
-      "bankMatching": "Rapprochement des paiements depuis les relevés bancaires",
+      "bankMatching": "Rapprochement des paiements à partir d’un relevé bancaire importé",
       "currencies": "Devises étrangères avec taux de change en direct",
       "quotes": "Devis",
       "expenses": "Dépenses et justificatifs",
@@ -897,7 +901,7 @@
         "title": "Suivi des paiements",
         "desc": "Sachez ce qui est payé et ce qui reste dû, sans tableur.",
         "items": [
-          "Rapprochement des paiements depuis un relevé bancaire importé (CSV)",
+          "Rapprochement à partir d’un relevé importé (CSV, ABO, GPC ou TXT) selon le montant et la devise, uniquement après votre confirmation. Ce n’est pas une connexion bancaire.",
           "Relances : première, deuxième, troisième. Vous choisissez le ton.",
           "Un tableau de bord clair : payé, en attente, en retard",
           "Un lien vers la facture que votre client peut ouvrir et payer",
@@ -2056,7 +2060,7 @@
     "done": "Terminé",
     "markedPaid": "{count, plural, one {# facture marquée comme payée} other {# factures marquées comme payées}}.",
     "uploadAnother": "Importer un autre relevé",
-    "intro": "Exportez un relevé depuis votre banque en ligne (CSV) et importez-le ici. Fakturo retrouve les paiements de vos factures et les marque comme payées après votre confirmation.",
+    "intro": "Exportez un relevé depuis votre banque en ligne (CSV, ABO, GPC ou TXT) et importez-le ici. Fakturo propose des correspondances selon le montant et la devise et marque les factures comme payées après votre confirmation.",
     "processing": "Traitement du relevé…",
     "drop": "Déposez un relevé ici ou cliquez pour en choisir un",
     "loaded": "<b>{count}</b> transactions chargées",

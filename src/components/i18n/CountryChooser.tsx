@@ -27,7 +27,7 @@ const COPY: Record<Locale, { title: string; text: string; country: string; langu
 // Ask only when a visitor starts the public invoice tool. Marketing, account
 // and shared-document pages stay unobstructed; account settings remain separate.
 function skipCountryChooser(path: string): boolean {
-  return path !== '/generator'
+  return path !== '/faktura-online-zdarma'
 }
 
 // Při první faktuře bez uložené země nabídneme zemi a jazyk.

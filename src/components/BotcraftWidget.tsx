@@ -248,8 +248,8 @@ export function BotcraftWidget({ locale = 'cs', inApp = false, page = '' }: Prop
 
   function reviewDraft(draft: InvoiceDraft, inAccount = false, scope?: string) {
     const event = new CustomEvent(DRAFT_EVENT, { detail: { ...draft, assistant_scope: scope }, cancelable: true })
-    // An editable invoice/generator consumes the event only after the user clicks Review.
-    const destination = inAccount ? '/invoices/new' : '/generator'
+    // An editable invoice/faktura-online-zdarma consumes the event only after the user clicks Review.
+    const destination = inAccount ? '/invoices/new' : '/faktura-online-zdarma'
     if (window.location.pathname.endsWith(destination) && !window.dispatchEvent(event)) { close(); return }
     try {
       savePendingDraft(draft, scope)

@@ -6,6 +6,8 @@ export const fakturaAnglicky: Post = {
   seoTitle: 'Faktura anglicky: vzor a překlad pojmů (invoice, VAT, due date) – Fakturo',
   description:
     'Jak se řekne faktura anglicky a jak přeložit údaje na faktuře: dodavatel, odběratel, DUZP, splatnost, DPH. Slovník pojmů a vzorové texty pro zahraniční klienty.',
+  answer:
+    'Faktura se anglicky řekne invoice, faktura plátce DPH je tax invoice nebo VAT invoice. Pro zahraničního klienta je nejjednodušší dvojjazyčná faktura: česky kvůli finančnímu úřadu a anglicky kvůli klientovi.',
   category: 'Zakázky a klienti',
   published: '2026-10-13',
   related: ['faktura-do-zahranici', 'faktura-v-eurech', 'jak-poslat-fakturu-emailem'],

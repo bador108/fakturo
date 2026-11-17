@@ -184,7 +184,7 @@
 
 .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
-/* The first-use country dialog on /generator owns the whole screen: Faktík steps aside
+/* The first-use country dialog on /faktura-online-zdarma owns the whole screen: Faktík steps aside
    until it closes, so the full "Continue" button stays tappable. */
 :global(html[data-country-chooser='open']) .launcher,
 :global(html[data-country-chooser='open']) .panel { display: none; }

@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { ArticleSources } from '@/components/blog/ArticleSources'
+import { AuthorBox } from '@/components/blog/AuthorBox'
 import { PostBody, PostToc } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
 import { posts, getPost, readingMinutes, formatBlogDate, lastModified, wordCount, anchorId } from '@/lib/blog'
-import { OPERATOR_NAME, personJsonLd } from '@/lib/seo/product'
+import { OPERATOR_NAME, organizationJsonLd, personJsonLd } from '@/lib/seo/product'
 
 const BASE = 'https://fakturo.online'
 
@@ -27,6 +28,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     title: post.seoTitle ?? `${post.title} – Fakturo`,
     description: post.description,
     alternates: { canonical: url },
+    ...(post.noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: post.title,
       description: post.description,
@@ -77,7 +79,8 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
     citation: post.sources?.map(source => ({ '@type': 'CreativeWork', name: source.title, url: source.url })),
     mainEntityOfPage: url,
     author: personJsonLd(),
-    publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
+    ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy.name, jobTitle: post.reviewedBy.role, ...(post.reviewedBy.url ? { url: post.reviewedBy.url } : {}) } } : {}),
+    publisher: organizationJsonLd(),
   }
 
   return (
@@ -108,11 +111,15 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
         </div>
 
         <PostToc blocks={post.blocks} />
+        {post.answer && (
+          <p style={{ fontSize: 17, lineHeight: 1.75, color: C.fg2, margin: '0 0 20px' }}>{post.answer}</p>
+        )}
         <PostBody blocks={post.blocks} />
         {post.sources && <ArticleSources sources={post.sources} />}
+        <AuthorBox />
 
-        <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '40px 0 0' }}>
-          Článek je obecný přehled a nenahrazuje daňové ani právní poradenství. Předpisy se mění, ve své konkrétní situaci si informace ověř na webu Finanční správy nebo u účetní či daňového poradce.
+        <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '24px 0 0' }}>
+          Text je obecný přehled, ne daňová ani právní rada. Jak články vznikají a jak je aktualizujeme, popisuje stránka <Link href="/jak-pisu-navody" style={{ color: C.primary }}>Jak píšeme návody</Link>.
         </p>
       </article>
 
@@ -124,7 +131,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
-              href="/generator"
+              href="/faktura-online-zdarma"
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.primary, color: C.bg, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
             >
@@ -139,7 +146,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
             </Link>
           </div>
           <p style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '18px 0 0' }}>
-            Více o možnostech: <Link href="/faktura-online-zdarma" style={{ color: C.primary }}>faktura online zdarma</Link>, <Link href="/vystavit-fakturu-online" style={{ color: C.primary }}>jak vystavit fakturu online</Link> a <Link href="/faktury-online" style={{ color: C.primary }}>faktury online</Link>.
+            Více o možnostech: <Link href="/faktura-online-zdarma" style={{ color: C.primary }}>faktura online zdarma</Link>, <Link href="/blog/jak-vystavit-fakturu" style={{ color: C.primary }}>jak vystavit fakturu online</Link> a <Link href="/" style={{ color: C.primary }}>faktury online</Link>.
           </p>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { posts } from '@/lib/blog'
 import type { Block } from '@/lib/blog/types'
 import { PRICES, addedIn } from '@/lib/pricing'
+import { OPERATOR_ICO, OPERATOR_NAME } from '@/lib/seo/product'
 
 // Volitelný textový export podle komunitního návrhu llmstxt.org; nejde o příslib
 // indexace ani citací v AI vyhledávání.
@@ -22,17 +23,18 @@ export function llmsSummary(): string {
   return [
     '# Fakturo',
     '',
-    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Vystavíš PDF s QR platbou, uložíš klienty a sleduješ úhrady. Rozsah funkcí závisí na plánu; automatické upomínky a pravidelné faktury jsou v Pro.',
+    `> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, živnostníky, freelancery a malé firmy. Provozuje ji ${OPERATOR_NAME} (IČO ${OPERATOR_ICO}). Není to fakturo.cz ani bulharské fakturo.bg. Vystavíš PDF s QR platbou, uložíš klienty a sleduješ úhrady. Párování plateb funguje z ručně nahraného výpisu (CSV, ABO, GPC nebo TXT): navrhne shody podle částky a měny, úhradu potvrdíš ty. Nejde o automatické napojení na banku. Rozsah funkcí závisí na plánu; automatické upomínky a pravidelné faktury jsou v Pro.`,
     '',
     '## Klíčová fakta',
     '',
     '- Pro koho: OSVČ, živnostníci, freelanceři a malé firmy v Česku, plátci i neplátci DPH',
-    '- Faktury v CZK, EUR a USD (kurz ČNB), sazby DPH 0 %, 12 % a 21 %, reverse charge',
+    '- Faktury v CZK ve verzi zdarma; EUR a USD s kurzem ČNB od plánu Start; sazby DPH 0 %, 12 % a 21 %, reverse charge',
     '- QR platba (formát SPAYD), PDF, odeslání e-mailem a veřejný odkaz na fakturu pro klienta',
-    '- Doplnění odběratele z ARESu podle IČO, párování plateb z výpisu banky',
+    '- Doplnění odběratele z ARESu podle IČO, párování plateb z ručně nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny; faktury se označí až po potvrzení, nejde o napojení na banku',
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
     '- Funguje v prohlížeči na počítači i v mobilu; generátor PDF je dostupný také bez registrace',
     '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',
+    '- Aktualizováno 17. 11. 2026',
     '',
     '## Ceník',
     '',
@@ -45,18 +47,17 @@ export function llmsSummary(): string {
     `- [Funkce](${BASE}/funkce): přehled všeho, co Fakturo umí`,
     `- [Ceník](${BASE}/cenik): plány Zdarma, Start a Pro a časté otázky`,
     `- [Pravidelné fakturace](${BASE}/pravidelne-fakturace): opakující se faktury, které se vystaví a odešlou samy`,
-    `- [Generátor faktur zdarma](${BASE}/generator): vytvoření faktury v PDF bez registrace`,
-    `- [Faktura online zdarma](${BASE}/faktura-online-zdarma): možnosti jednorázového PDF a účtu zdarma`,
-    `- [Faktury online](${BASE}/faktury-online): správa klientů, dokladů a úhrad`,
-    `- [Vystavení faktury ve Fakturu](${BASE}/vystavit-fakturu-online): od vyplnění formuláře po stažení PDF`,
-    `- [Srovnání Fakturo, Fakturoidu a iDokladu](${BASE}/blog/faktura-online-zdarma-srovnani-2026): bezplatné tarify, jejich limity a odkazy na oficiální ceníky`,
+    `- [Faktura online zdarma](${BASE}/faktura-online-zdarma): formulář generátoru přímo na stránce, PDF bez registrace a možnosti účtu zdarma`,
+    `- [Srovnání fakturačních programů](${BASE}/blog/fakturacni-program-pro-osvc): bezplatné tarify, ceny a odkazy na oficiální ceníky`,
     `- [Kalkulačka DPH](${BASE}/kalkulacka-dph): výpočet ceny s DPH a bez DPH pro sazby 21 % a 12 %`,
     `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
+    `- [Jak píšeme návody](${BASE}/jak-pisu-navody): zdroje, datum porovnání a aktualizace článků`,
+    `- [O nás](${BASE}/o-nas): provozovatel ${OPERATOR_NAME}, IČO ${OPERATOR_ICO}`,
     `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,
     '',
     '## Jak vystavit fakturu ve Fakturu',
     '',
-    `- [Vystavit a stáhnout PDF](${BASE}/generator): běžná nebo zálohová faktura zdarma bez registrace. Formulář počítá součty položek a umožňuje nastavit režim plátce DPH.`,
+    `- [Vystavit a stáhnout PDF](${BASE}/faktura-online-zdarma): běžná nebo zálohová faktura zdarma bez registrace. Formulář počítá součty položek a umožňuje nastavit režim plátce DPH.`,
     `- [Stáhnout vzor faktury](${BASE}/blog/vzor-faktury): vyplněné ukázky v PDF a upravitelné šablony ve Wordu a Excelu pro plátce a neplátce DPH.`,
     `- [Jak vystavit fakturu jako OSVČ](${BASE}/blog/jak-vystavit-fakturu): potřebné údaje, číslování, splatnost a archivace.`,
     '',
@@ -92,6 +93,7 @@ function blockToMarkdown(b: Block): string {
     case 'figure': return `![${b.alt}](${b.src})${b.pdf ? ` — [vzor v PDF](${b.pdf})` : ''}`
     case 'faq': return b.items.map(i => `**${i.q}** ${i.a}`).join('\n\n')
     case 'downloads': return [`**${b.title}:**`, ...b.items.map(i => `- [${i.label} (${i.format})](${i.href})`)].join('\n')
+    case 'tool': return '_Interaktivní nástroj je v článku na webu._'
   }
 }
 
@@ -107,13 +109,14 @@ export function llmsFull(): string {
     '',
     p.description,
     '',
+    ...(p.answer ? [p.answer, ''] : []),
     ...p.blocks.map(blockToMarkdown).map(absolutize).flatMap(t => [t, '']),
     ...(p.sources?.length ? [
       '### Zdroje a předpisy k tématu',
       '',
       ...p.sources.map(source => `- [${source.title}](${new URL(source.url, BASE).href}): ${source.detail}${source.checked ? ` Porovnáno se zdrojem ${source.checked}.` : ''}`),
       '',
-      'U předpisů vyber znění účinné pro konkrétní plnění. Porovnání se zdroji není odborný daňový ani právní posudek.',
+      'Datum u zdroje je datum porovnání údajů, ne posudek. Podrobnosti: https://fakturo.online/jak-pisu-navody',
       '',
     ] : []),
   ].join('\n'))

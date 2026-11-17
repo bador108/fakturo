@@ -22,7 +22,7 @@ import { Reveal } from '@/components/Reveal'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES } from '@/lib/pricing'
-import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers, organizationJsonLd } from '@/lib/seo/product'
+import { ORGANIZATION_ID, SITE_URL, organizationJsonLd, softwareApplicationJsonLd } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
 import { FK } from '@/lib/design/tokens'
 
@@ -363,7 +363,7 @@ function FAQ() {
       </div>
       {locale === 'cs' && (
         <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
-          Vyzkoušej <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
+          Vyzkoušej <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
           {' '}prohlédni si <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
           {' '}nebo <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
         </p>
@@ -427,7 +427,7 @@ function Comparison() {
         {t('note')}
       </p>
       <div style={{ textAlign: 'center' }}>
-        <Link href="/blog/faktura-online-zdarma-srovnani-2026" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
+        <Link href="/blog/fakturacni-program-pro-osvc" style={{ display: 'inline-block', padding: '13px 22px', borderRadius: 10, color: C.primaryDark, background: C.primarySoft, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}>{t('details')}</Link>
       </div>
     </section>
   )
@@ -521,7 +521,6 @@ function CTA() {
 // Strukturovaná data pro vyhledávače — ceny a funkce z lib/pricing, texty v jazyce stránky.
 function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a: string }[]) {
   const country = localeCountry(locale)
-  const pageUrl = `${SITE_URL}${localizedPath(locale, '/')}`
   return [
     {
       '@context': 'https://schema.org',
@@ -529,24 +528,16 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
     },
     // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Fakturo', alternateName: 'fakturo.online', url: `${SITE_URL}/`, inLanguage: country.formatLocale, publisher: { '@id': ORGANIZATION_ID } },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      '@id': SOFTWARE_ID,
-      name: 'Fakturo',
-      applicationCategory: 'BusinessApplication',
+    softwareApplicationJsonLd({
+      locale,
       applicationSubCategory: t('ldSubCategory'),
       operatingSystem: 'Web browser',
-      url: pageUrl,
       inLanguage: country.formatLocale,
       image: 'https://fakturo.online/opengraph-image.png',
       screenshot: 'https://fakturo.online/screenshots/dashboard.png',
       description: t('ldDescription'),
-      ...(locale === 'cs' && { featureList: FEATURES.map(f => f.free ?? f.text) }),
-      provider: { '@id': ORGANIZATION_ID },
-      // Předplatné se platí v Kč bez ohledu na jazyk stránky.
-      offers: planOffers(locale),
-    },
+      ...(locale === 'cs' ? { featureList: FEATURES.map(f => f.free ?? f.text) } : {}),
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -586,7 +577,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
               <p style={{ fontSize: 17, color: C.muted, margin: '0 0 16px', lineHeight: 1.6, maxWidth: 460 }}>
                 {t('howText')}
               </p>
-              <Link href="/generator" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
+              <Link href="/faktura-online-zdarma" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 16px', borderRadius: 999, background: C.bgSoft, border: `1px solid ${C.border}`, fontSize: 13, fontWeight: 600, color: C.fg2, textDecoration: 'none' }}>
                 {t('heroCta')}
               </Link>
             </div>

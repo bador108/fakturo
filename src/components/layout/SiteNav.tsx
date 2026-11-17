@@ -23,9 +23,12 @@ const C = {
 
 const NAV_LINKS = [
   { id: 'funkce', href: '/funkce', label: 'features' },
-  { id: 'srovnani', href: '/#srovnani', label: 'compare' },
+  { id: 'generator', href: '/faktura-online-zdarma', label: 'generator' },
+  { id: 'templates', href: '/blog/vzor-faktury', label: 'templates', csOnly: true },
+  { id: 'guides', href: '/blog', label: 'guides', csOnly: true },
+  { id: 'srovnani', href: '/#srovnani', label: 'compare', hideOnCompact: true },
   { id: 'cenik', href: '/cenik', label: 'pricing' },
-  { id: 'faq', href: '/#faq', label: 'faq' },
+  { id: 'faq', href: '/#faq', label: 'faq', hideOnCompact: true },
 ] as const
 
 const MD_LABEL_CHARS = 46
@@ -35,7 +38,7 @@ export function SiteNav() {
   const tc = useTranslations('common')
   const locale = useLocale()
   // Srovnání s českými konkurenty je jen v české verzi webu.
-  const links = NAV_LINKS.filter(l => l.id !== 'srovnani' || locale === 'cs')
+  const links = NAV_LINKS.filter(l => (!('csOnly' in l && l.csOnly) || locale === 'cs') && (l.id !== 'srovnani' || locale === 'cs'))
   // Krátké překlady se vejdou do lišty už od md (malé okno na PC), dlouhé (es, pl…) až od lg — pod tím je druhý řádek.
   const fitsMd = [...links.map(l => t(l.label)), t('signIn'), t('signUp')].join('').length <= MD_LABEL_CHARS
   const pathname = usePathname()
@@ -71,7 +74,7 @@ export function SiteNav() {
   const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
   // compact = druhý řádek na mobilu (menší písmo a okraje, ať se čeština vejde na jeden řádek);
   // v liště je písmo menší jen pod lg, aby se odkazy vešly i do malého okna
-  const linkItems = (compact = false) => links.map(l => {
+  const linkItems = (compact = false) => links.filter(l => !(compact && 'hideOnCompact' in l && l.hideOnCompact)).map(l => {
     const isCurrentPage = pathname === l.href
     const isActive = isCurrentPage || (pathname === '/' && active === l.id)
     return (

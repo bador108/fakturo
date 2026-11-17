@@ -6,7 +6,7 @@ import { featureHelpEntries } from './feature-help'
 import type { AssistantLocale, AssistantReply, AssistantMessage } from './types'
 export interface Chunk { title: string; text: string; url: string; question?: string }
 export const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase().replace(new RegExp('[^\\p{L}\\p{N}]+', 'gu'), ' ').trim()
-const routeFor = (namespace: string) => ({ featuresPage:'/funkce',pricingPage:'/cenik',plans:'/cenik',aboutPage:'/o-nas',contactPage:'/kontakt',generator:'/generator',recurringPage:'/pravidelne-fakturace',invoiceForm:'/generator',settings:'/settings',settingsPage:'/settings',bankUpload:'/invoices',importPage:'/import',accountantPage:'/cenik' }[namespace] ?? '/')
+const routeFor = (namespace: string) => ({ featuresPage:'/funkce',pricingPage:'/cenik',plans:'/cenik',aboutPage:'/o-nas',contactPage:'/kontakt',generator:'/faktura-online-zdarma',recurringPage:'/pravidelne-fakturace',invoiceForm:'/faktura-online-zdarma',settings:'/settings',settingsPage:'/settings',bankUpload:'/invoices',importPage:'/import',accountantPage:'/cenik' }[namespace] ?? '/')
 const href = (locale: AssistantLocale, route: string) => `https://fakturo.online${locale === 'cs' ? '' : `/${locale}`}${route === '/' ? '' : route}`
 const cache = new Map<AssistantLocale, Chunk[]>()
 export function knowledgeChunks(locale: AssistantLocale): Chunk[] {
@@ -50,7 +50,7 @@ function productAnswer(question: string, locale: AssistantLocale, messages: Assi
   const reply = (answer: string, actions: AssistantReply['actions']): AssistantReply => ({ answer, source: 'knowledge', citations: actions ?? [], actions })
   const pricingAction = action(copy.pricingLink, '/cenik')
   const signupAction = action(copy.registerLink, '/sign-up')
-  const generatorAction = action(copy.generatorLink, '/generator')
+  const generatorAction = action(copy.generatorLink, '/faktura-online-zdarma')
   if (matches(copy.about)) return reply(copy.aboutAnswer, [generatorAction, action(copy.featuresLink, '/funkce')])
   if (matches(copy.guide) || key === clean(assistantCopy(locale).question)) return reply(copy.guideAnswer, [generatorAction, signupAction])
   if (matches(copy.overview)) {
@@ -90,7 +90,7 @@ export function directKnowledgeAnswer(question: string, locale: AssistantLocale,
   const feature = featureHelpEntries(locale).find(entry => entry.questions.some(alias => normalize(alias) === key))
   if (feature) {
     const link = { title: feature.title, url: href(locale, feature.route) }
-    const actions = feature.id === 'capabilities' ? [link, { title: help[locale].pricingLink, url: href(locale, '/cenik') }, { title: help[locale].generatorLink, url: href(locale, '/generator') }] : [link]
+    const actions = feature.id === 'capabilities' ? [link, { title: help[locale].pricingLink, url: href(locale, '/cenik') }, { title: help[locale].generatorLink, url: href(locale, '/faktura-online-zdarma') }] : [link]
     return { answer: feature.answer, source: 'knowledge', citations: [link], actions }
   }
   const product = productAnswer(question, locale, messages)

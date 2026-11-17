@@ -64,7 +64,10 @@
     "faq": "Domande frequenti",
     "dashboard": "Dashboard",
     "signIn": "Accedi",
-    "signUp": "Inizia gratis"
+    "signUp": "Inizia gratis",
+    "generator": "Generatore di fatture",
+    "templates": "Modelli di fattura",
+    "guides": "Guide"
   },
   "footer": {
     "tagline": "Fatturazione per liberi professionisti e lavoratori autonomi.",
@@ -84,7 +87,8 @@
     "freeInvoice": "Fattura online gratuita",
     "onlineInvoices": "Fatture online",
     "createInvoice": "Creare una fattura online",
-    "guideNoVat": "Fattura senza IVA"
+    "guideNoVat": "Fattura senza IVA",
+    "editorial": "Come scriviamo le guide"
   },
   "sidebar": {
     "groupMain": "Home",
@@ -298,7 +302,7 @@
       "pdfEmailQr": "PDF, invio e-mail e pagamento tramite codice QR",
       "clientLink": "Link alla fattura per il tuo cliente",
       "ares": "Ricerca aziende in ARES",
-      "bankMatching": "Abbinamento dei pagamenti dagli estratti conto bancari",
+      "bankMatching": "Abbinamento dei pagamenti da un estratto conto caricato",
       "currencies": "Valute estere con tassi di cambio in tempo reale",
       "quotes": "Preventivi",
       "expenses": "Spese e ricevute",
@@ -897,7 +901,7 @@
         "title": "Monitoraggio dei pagamenti",
         "desc": "Tieni sotto controllo cosa è stato pagato e cosa è ancora in sospeso — senza bisogno di un foglio di calcolo.",
         "items": [
-          "Abbinamento dei pagamenti dagli estratti conto bancari caricati (CSV)",
+          "Abbinamento da un estratto conto caricato (CSV, ABO, GPC o TXT) in base a importo e valuta, solo dopo la tua conferma. Non è un collegamento alla banca.",
           "Promemoria: primo, secondo, terzo. Sei tu a decidere il tono.",
           "Una dashboard chiara: pagate, in sospeso, scadute",
           "Un link alla fattura che il tuo cliente può aprire e pagare",
@@ -2056,7 +2060,7 @@
     "done": "Fatto",
     "markedPaid": "{count, plural, one {# fattura contrassegnata come pagata.} other {# fatture contrassegnate come pagate.}}",
     "uploadAnother": "Carica un altro estratto conto",
-    "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV) e caricalo qui. Fakturo individua i pagamenti relativi alle tue fatture e li contrassegna come pagati una volta che li confermi.",
+    "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV, ABO, GPC o TXT) e caricalo qui. Fakturo propone corrispondenze in base a importo e valuta e contrassegna le fatture come pagate dopo la tua conferma.",
     "processing": "Elaborazione in corso…",
     "drop": "Inserisci qui un messaggio o clicca per scegliere",
     "loaded": "Transazioni caricate c<b>{count}</b>",

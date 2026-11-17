@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
-import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
+import { softwareApplicationJsonLd } from '@/lib/seo/product'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -76,20 +76,11 @@ function FunkceContent({ locale }: { locale: Locale }) {
   const pagePath = localizedPath(locale, '/funkce')
   return (
     <div style={{ background: C.bg, color: C.fg }}>
-      <JsonLd data={{
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        '@id': SOFTWARE_ID,
-        name: 'Fakturo',
-        url: `${SITE_URL}${pagePath === '/' ? '' : pagePath}`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        inLanguage: locale,
+      <JsonLd data={softwareApplicationJsonLd({
+        locale,
         description: t('metaDescription'),
         featureList,
-        offers: planOffers(locale),
-        provider: { '@id': ORGANIZATION_ID },
-      }} />
+      })} />
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'ItemList',
@@ -127,7 +118,7 @@ function FunkceContent({ locale }: { locale: Locale }) {
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '0 32px 40px' }}>
           <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
-            Chceš si nejdřív vyzkoušet jednu fakturu? <Link href="/generator" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur online zdarma</Link> funguje bez registrace.
+            Chceš si nejdřív vyzkoušet jednu fakturu? <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur online zdarma</Link> funguje bez registrace.
             {' '}Funkce účtu porovnáš v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>ceníku Fakturo</Link>.
           </p>
         </div>

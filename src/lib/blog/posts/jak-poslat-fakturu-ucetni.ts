@@ -5,6 +5,8 @@ export const poslatFakturuUcetni: Post = {
   title: 'Jak poslat fakturu účetní: Pohoda, ISDOC a UBL',
   seoTitle: 'Jak poslat fakturu účetní — Pohoda, ISDOC a UBL | Fakturo',
   description: 'Pošli účetní PDF, export pro Pohodu, ISDOC nebo UBL. Jak vybrat formát, předat roční přehled a sdílet odkaz jen pro čtení bez posílání hesla.',
+  answer:
+    'Účetní nejprve domluv formát a období. Jedno PDF stačí na kontrolu konkrétního dokladu, pro víc faktur je praktičtější strukturovaný export, například Pohoda XML, ISDOC nebo UBL, nebo odkaz jen pro čtení.',
   category: 'Automatizace',
   published: '2026-10-19',
   related: ['elektronicka-faktura-isdoc', 'nalezitosti-faktury', 'parovani-plateb-z-bankovniho-vypisu'],
@@ -20,7 +22,7 @@ export const poslatFakturuUcetni: Post = {
     { t: 'ol', items: ['Domluv se s účetní na formátu a roku, který potřebuje.', 'V přehledu faktur otevři účetní exporty.', 'Vyber rok a formát Pohoda XML, ISDOC nebo UBL.', 'Stáhni soubor a předej ho účetní domluvenou cestou. Před dalším importem ověř, které doklady už má.'] },
     { t: 'h2', text: 'Odkaz pro účetní místo hesla' },
     { t: 'p', text: 'Účetní můžeš zpřístupnit i přehled přes odkaz jen pro čtení. Neposílej jí své přihlašovací heslo. Odkaz předávej jen určené osobě a zruš ho, když už ho nepotřebuje. Účetní exporty i odkaz jsou od plánu Start, podrobnosti najdeš v [ceníku](/cenik).' },
-    { t: 'tip', title: 'Doklady na jednom místě', text: '[Online fakturace](/faktury-online) ti usnadní vystavení i předání dokladů. Projdi si [funkce Fakturo](/funkce) a začni s fakturami zdarma. Exporty pro účetní přidáš v plánu Start.' },
+    { t: 'tip', title: 'Doklady na jednom místě', text: '[Online fakturace](/) ti usnadní vystavení i předání dokladů. Projdi si [funkce Fakturo](/funkce) a začni s fakturami zdarma. Exporty pro účetní přidáš v plánu Start.' },
     { t: 'faq', items: [
       { q: 'Stačí účetní poslat PDF faktury?', a: 'Pro kontrolu jednoho dokladu často ano. Pro hromadné zpracování se domluv na podporovaném strukturovaném formátu.' },
       { q: 'Jaký export zvolit pro Pohodu?', a: 'Pohoda XML. Předem si s účetní potvrď období a postup importu do jejího programu.' },

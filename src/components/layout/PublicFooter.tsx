@@ -16,10 +16,7 @@ const cols = [
     items: [
       { label: 'features', href: '/funkce' },
       { label: 'pricing', href: '/cenik' },
-      { label: 'generator', href: '/generator' },
-      { label: 'freeInvoice', href: '/faktura-online-zdarma' },
-      { label: 'onlineInvoices', href: '/faktury-online' },
-      { label: 'createInvoice', href: '/vystavit-fakturu-online' },
+      { label: 'generator', href: '/faktura-online-zdarma' },
       { label: 'recurring', href: '/pravidelne-fakturace' },
     ],
   },
@@ -28,16 +25,16 @@ const cols = [
     items: [
       { label: 'about', href: '/o-nas' },
       { label: 'blog', href: '/blog' },
+      { label: 'editorial', href: '/jak-pisu-navody' },
       { label: 'contact', href: '/kontakt' },
     ],
   },
   {
     title: 'help',
     items: [
-      { label: 'guideWhat', href: '/blog/co-je-faktura' },
+      { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
       { label: 'guideTemplate', href: '/blog/vzor-faktury' },
       { label: 'guideHowTo', href: '/blog/jak-vystavit-fakturu' },
-      { label: 'guideRequirements', href: '/blog/nalezitosti-faktury' },
       { label: 'guideNoVat', href: '/blog/faktura-bez-dph' },
       { label: 'guideAbroad', href: '/blog/faktura-do-zahranici' },
       { label: 'vatCalculator', href: '/kalkulacka-dph' },
@@ -48,9 +45,9 @@ const cols = [
 ] as const
 
 // Blog, návody a kalkulačka jsou o českých předpisech, v jiných jazycích je nenabízíme.
-const CS_ONLY = ['/blog', '/kalkulacka-dph']
+const CS_ONLY = ['/blog', '/kalkulacka-dph', '/jak-pisu-navody']
 // Vstupní stránky existují jen česky a anglicky.
-const LANDING_ONLY = ['/faktura-online-zdarma', '/faktury-online', '/vystavit-fakturu-online']
+const LANDING_ONLY = ['/faktura-online-zdarma']
 
 export function PublicFooter() {
   const t = useTranslations('footer')

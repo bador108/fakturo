@@ -64,7 +64,10 @@
     "faq": "FAQ",
     "dashboard": "Dashboard",
     "signIn": "Přihlásit se",
-    "signUp": "Začít zdarma"
+    "signUp": "Začít zdarma",
+    "generator": "Generátor faktur",
+    "templates": "Vzory faktur",
+    "guides": "Návody"
   },
   "footer": {
     "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -91,7 +94,8 @@
     "freeInvoice": "Faktura online zdarma",
     "onlineInvoices": "Faktury online",
     "createInvoice": "Vystavit fakturu online",
-    "guideNoVat": "Faktura bez DPH"
+    "guideNoVat": "Faktura bez DPH",
+    "editorial": "Jak píšeme návody"
   },
   "sidebar": {
     "groupMain": "Hlavní",
@@ -490,7 +494,7 @@
       "pdfEmailQr": "PDF, odeslání e-mailem a QR platba",
       "clientLink": "Odkaz na fakturu pro klienta",
       "ares": "Doplnění firmy z ARESu",
-      "bankMatching": "Párování plateb z výpisu banky",
+      "bankMatching": "Párování plateb z nahraného výpisu banky",
       "currencies": "EUR a USD s kurzem ČNB",
       "quotes": "Cenové nabídky",
       "expenses": "Výdaje a účtenky",
@@ -909,7 +913,7 @@
         "title": "Sledování plateb",
         "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
         "items": [
-          "Párování plateb z nahraného výpisu banky (CSV i ABO)",
+          "Párování z nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny, až po tvém potvrzení. Nejde o napojení na banku.",
           "Upomínky — první, druhá, třetí. Tón si nastavíš.",
           "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
           "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
@@ -2079,7 +2083,7 @@
     "done": "Hotovo",
     "markedPaid": "Označeno jako zaplacené: {count, plural, one {# faktura} few {# faktury} other {# faktur}}.",
     "uploadAnother": "Nahrát další výpis",
-    "intro": "Vyexportuj výpis z internetového bankovnictví (CSV nebo ABO) a nahraj ho sem. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
+    "intro": "Vyexportuj výpis z internetového bankovnictví (CSV, ABO, GPC nebo TXT) a nahraj ho sem. Fakturo navrhne shody podle částky a měny a po tvém potvrzení označí faktury jako zaplacené.",
     "processing": "Zpracovávám výpis…",
     "drop": "Přetáhni výpis sem nebo klikni a vyber soubor",
     "loaded": "Načteno transakcí: <b>{count}</b>",

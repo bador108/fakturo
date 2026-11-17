@@ -6,6 +6,8 @@ export const vydajeOsvc: Post = {
   seoTitle: 'Výdaje OSVČ: výdajový paušál, nebo skutečné výdaje a účtenky – Fakturo',
   description:
     'Co jsou daňové výdaje OSVČ, rozdíl mezi skutečnými výdaji a výdajovým paušálem a jak uchovat účtenky, aby ti nevybledl termopapír.',
+  answer:
+    'Výdaje snižují základ daně z příjmů, ale musí se dát doložit. OSVČ může uplatnit skutečné výdaje podle dokladů, nebo výdajový paušál jako procento z příjmů, nejčastěji 80, 60, 40 nebo 30 % podle druhu činnosti. U paušálu účtenky pro daň nepotřebuješ, u skutečných výdajů ano.',
   category: 'Výdaje',
   published: '2026-09-21',
   updated: '2026-10-13',

@@ -78,7 +78,7 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
         </div>
         <VatCalculator />
         <p style={{ ...body, fontSize: 16, margin: '20px 0 0' }}>
-          Máš částku spočítanou? <Link href="/generator" style={link}>Vystav fakturu zdarma v generátoru</Link>. Přidej položky, sazbu a stáhni PDF bez registrace.
+          Máš částku spočítanou? <Link href="/faktura-online-zdarma" style={link}>Vystav fakturu zdarma v generátoru</Link>. Přidej položky, sazbu a stáhni PDF bez registrace.
         </p>
       </section>
 
@@ -166,7 +166,7 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Link
-              href="/generator"
+              href="/faktura-online-zdarma"
               className="transition-transform duration-150 ease-out hover:-translate-y-0.5"
               style={{ background: C.primary, color: '#ffffff', padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none' }}
             >

@@ -53,7 +53,7 @@
       },
       {
         "key": "bankMatching",
-        "text": "Párování plateb z výpisu banky",
+        "text": "Párování plateb z nahraného výpisu banky podle částky a měny, po potvrzení",
         "from": "free"
       },
       {
@@ -175,7 +175,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Přihlásit se",
-        "signUp": "Začít zdarma"
+        "signUp": "Začít zdarma",
+        "generator": "Generátor faktur",
+        "templates": "Vzory faktur",
+        "guides": "Návody"
       },
       "footer": {
         "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -202,7 +205,8 @@
         "freeInvoice": "Faktura online zdarma",
         "onlineInvoices": "Faktury online",
         "createInvoice": "Vystavit fakturu online",
-        "guideNoVat": "Faktura bez DPH"
+        "guideNoVat": "Faktura bez DPH",
+        "editorial": "Jak píšeme návody"
       },
       "sidebar": {
         "groupMain": "Hlavní",
@@ -565,7 +569,7 @@
           "pdfEmailQr": "PDF, odeslání e-mailem a QR platba",
           "clientLink": "Odkaz na fakturu pro klienta",
           "ares": "Doplnění firmy z ARESu",
-          "bankMatching": "Párování plateb z výpisu banky",
+          "bankMatching": "Párování plateb z nahraného výpisu banky",
           "currencies": "EUR a USD s kurzem ČNB",
           "quotes": "Cenové nabídky",
           "expenses": "Výdaje a účtenky",
@@ -711,7 +715,7 @@
             "title": "Sledování plateb",
             "desc": "Víš, co je zaplacené a co čeká — bez Excelu.",
             "items": [
-              "Párování plateb z nahraného výpisu banky (CSV i ABO)",
+              "Párování z nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny, až po tvém potvrzení. Nejde o napojení na banku.",
               "Upomínky — první, druhá, třetí. Tón si nastavíš.",
               "Přehledný dashboard — zaplaceno, čeká, po splatnosti",
               "Odkaz na fakturu, kterou klient otevře a zaplatí přes QR kód",
@@ -1881,7 +1885,7 @@
         "done": "Hotovo",
         "markedPaid": "Označeno jako zaplacené: {count, plural, one {# faktura} few {# faktury} other {# faktur}}.",
         "uploadAnother": "Nahrát další výpis",
-        "intro": "Vyexportuj výpis z internetového bankovnictví (CSV nebo ABO) a nahraj ho sem. Fakturo najde platby k fakturám a po potvrzení je označí jako zaplacené.",
+        "intro": "Vyexportuj výpis z internetového bankovnictví (CSV, ABO, GPC nebo TXT) a nahraj ho sem. Fakturo navrhne shody podle částky a měny a po tvém potvrzení označí faktury jako zaplacené.",
         "processing": "Zpracovávám výpis…",
         "drop": "Přetáhni výpis sem nebo klikni a vyber soubor",
         "loaded": "Načteno transakcí: <b>{count}</b>",
@@ -2302,7 +2306,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Sign in",
-        "signUp": "Start free"
+        "signUp": "Start free",
+        "generator": "Invoice generator",
+        "templates": "Invoice templates",
+        "guides": "Guides"
       },
       "footer": {
         "tagline": "Invoicing for freelancers and the self-employed.",
@@ -2322,7 +2329,8 @@
         "freeInvoice": "Free online invoice",
         "onlineInvoices": "Online invoicing",
         "createInvoice": "How to create an invoice",
-        "guideNoVat": "Invoice without VAT"
+        "guideNoVat": "Invoice without VAT",
+        "editorial": "How we write guides"
       },
       "sidebar": {
         "groupMain": "Main",
@@ -2500,7 +2508,7 @@
           "pdfEmailQr": "PDF, email sending and QR payment",
           "clientLink": "Invoice link for your client",
           "ares": "Company lookup in ARES",
-          "bankMatching": "Payment matching from bank statements",
+          "bankMatching": "Payment matching from an uploaded bank statement",
           "currencies": "Foreign currencies with live exchange rates",
           "quotes": "Quotes",
           "expenses": "Expenses and receipts",
@@ -2826,7 +2834,7 @@
             "title": "Payment tracking",
             "desc": "Know what’s paid and what’s outstanding — without a spreadsheet.",
             "items": [
-              "Payment matching from uploaded bank statements (CSV)",
+              "Matching from an uploaded statement (CSV, ABO, GPC or TXT) by amount and currency, only after you confirm. This is not a bank connection.",
               "Reminders — first, second, third. You set the tone.",
               "A clear dashboard — paid, pending, overdue",
               "A link to the invoice your client can open and pay",
@@ -3985,7 +3993,7 @@
         "done": "Done",
         "markedPaid": "{count, plural, one {# invoice marked} other {# invoices marked}} as paid.",
         "uploadAnother": "Upload another statement",
-        "intro": "Export a statement from your online banking (CSV) and upload it here. Fakturo finds the payments for your invoices and marks them as paid once you confirm.",
+        "intro": "Export a statement from your online banking (CSV, ABO, GPC or TXT) and upload it here. Fakturo suggests matches by amount and currency and marks invoices as paid after you confirm.",
         "processing": "Processing statement…",
         "drop": "Drop a statement here or click to choose",
         "loaded": "Loaded <b>{count}</b> transactions",
@@ -4406,7 +4414,10 @@
         "faq": "FAQ",
         "dashboard": "Dashboard",
         "signIn": "Anmelden",
-        "signUp": "Kostenlos starten"
+        "signUp": "Kostenlos starten",
+        "generator": "Rechnungsgenerator",
+        "templates": "Rechnungsvorlagen",
+        "guides": "Anleitungen"
       },
       "footer": {
         "tagline": "Rechnungen für Freelancer und Selbstständige.",
@@ -4426,7 +4437,8 @@
         "freeInvoice": "Kostenlose Online-Rechnung",
         "onlineInvoices": "Online-Rechnungen",
         "createInvoice": "Rechnung online erstellen",
-        "guideNoVat": "Rechnung ohne USt."
+        "guideNoVat": "Rechnung ohne USt.",
+        "editorial": "Wie wir Anleitungen schreiben"
       },
       "sidebar": {
         "groupMain": "Hauptmenü",
@@ -4783,7 +4795,7 @@
           "pdfEmailQr": "PDF, Versand per E-Mail und QR-Zahlung",
           "clientLink": "Rechnungslink für deinen Kunden",
           "ares": "Firmensuche in ARES",
-          "bankMatching": "Zahlungsabgleich per Kontoauszug",
+          "bankMatching": "Zahlungsabgleich aus einem hochgeladenen Kontoauszug",
           "currencies": "Fremdwährungen mit aktuellen Wechselkursen",
           "quotes": "Angebote",
           "expenses": "Ausgaben und Belege",
@@ -4930,7 +4942,7 @@
             "title": "Zahlungsverfolgung",
             "desc": "Du weißt, was bezahlt und was offen ist – ohne Tabelle.",
             "items": [
-              "Zahlungsabgleich per hochgeladenem Kontoauszug (CSV)",
+              "Abgleich aus einem hochgeladenen Kontoauszug (CSV, ABO, GPC oder TXT) nach Betrag und Währung, erst nach deiner Bestätigung. Keine Bankanbindung.",
               "Zahlungserinnerungen – erste, zweite, dritte. Den Ton legst du fest.",
               "Ein übersichtliches Dashboard – bezahlt, offen, überfällig",
               "Ein Link zur Rechnung, den dein Kunde öffnen und bezahlen kann",
@@ -6089,7 +6101,7 @@
         "done": "Fertig",
         "markedPaid": "{count, plural, one {# Rechnung} other {# Rechnungen}} als bezahlt markiert.",
         "uploadAnother": "Weiteren Kontoauszug hochladen",
-        "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV) und lade ihn hier hoch. Fakturo findet die Zahlungen zu deinen Rechnungen und markiert sie nach deiner Bestätigung als bezahlt.",
+        "intro": "Exportiere einen Kontoauszug aus deinem Online-Banking (CSV, ABO, GPC oder TXT) und lade ihn hier hoch. Fakturo schlägt Übereinstimmungen nach Betrag und Währung vor und markiert Rechnungen nach deiner Bestätigung als bezahlt.",
         "processing": "Kontoauszug wird verarbeitet…",
         "drop": "Kontoauszug hier ablegen oder zum Auswählen klicken",
         "loaded": "<b>{count}</b> Transaktionen geladen",
@@ -6510,7 +6522,10 @@
         "faq": "FAQ",
         "dashboard": "Tableau de bord",
         "signIn": "Se connecter",
-        "signUp": "Commencer gratuitement"
+        "signUp": "Commencer gratuitement",
+        "generator": "Générateur de factures",
+        "templates": "Modèles de factures",
+        "guides": "Guides"
       },
       "footer": {
         "tagline": "La facturation pour indépendants et freelances.",
@@ -6530,7 +6545,8 @@
         "freeInvoice": "Facture en ligne gratuite",
         "onlineInvoices": "Factures en ligne",
         "createInvoice": "Créer une facture en ligne",
-        "guideNoVat": "Facture sans TVA"
+        "guideNoVat": "Facture sans TVA",
+        "editorial": "Comment nous rédigeons les guides"
       },
       "sidebar": {
         "groupMain": "Principal",
@@ -6887,7 +6903,7 @@
           "pdfEmailQr": "PDF, envoi par e-mail et paiement par QR code",
           "clientLink": "Lien de facture pour votre client",
           "ares": "Recherche d’entreprise dans ARES",
-          "bankMatching": "Rapprochement des paiements depuis les relevés bancaires",
+          "bankMatching": "Rapprochement des paiements à partir d’un relevé bancaire importé",
           "currencies": "Devises étrangères avec taux de change en direct",
           "quotes": "Devis",
           "expenses": "Dépenses et justificatifs",
@@ -7034,7 +7050,7 @@
             "title": "Suivi des paiements",
             "desc": "Sachez ce qui est payé et ce qui reste dû, sans tableur.",
             "items": [
-              "Rapprochement des paiements depuis un relevé bancaire importé (CSV)",
+              "Rapprochement à partir d’un relevé importé (CSV, ABO, GPC ou TXT) selon le montant et la devise, uniquement après votre confirmation. Ce n’est pas une connexion bancaire.",
               "Relances : première, deuxième, troisième. Vous choisissez le ton.",
               "Un tableau de bord clair : payé, en attente, en retard",
               "Un lien vers la facture que votre client peut ouvrir et payer",
@@ -8193,7 +8209,7 @@
         "done": "Terminé",
         "markedPaid": "{count, plural, one {# facture marquée comme payée} other {# factures marquées comme payées}}.",
         "uploadAnother": "Importer un autre relevé",
-        "intro": "Exportez un relevé depuis votre banque en ligne (CSV) et importez-le ici. Fakturo retrouve les paiements de vos factures et les marque comme payées après votre confirmation.",
+        "intro": "Exportez un relevé depuis votre banque en ligne (CSV, ABO, GPC ou TXT) et importez-le ici. Fakturo propose des correspondances selon le montant et la devise et marque les factures comme payées après votre confirmation.",
         "processing": "Traitement du relevé…",
         "drop": "Déposez un relevé ici ou cliquez pour en choisir un",
         "loaded": "<b>{count}</b> transactions chargées",
@@ -8614,7 +8630,10 @@
         "faq": "Preguntas frecuentes",
         "dashboard": "Panel de control",
         "signIn": "Iniciar sesión",
-        "signUp": "Empieza gratis"
+        "signUp": "Empieza gratis",
+        "generator": "Generador de facturas",
+        "templates": "Plantillas de facturas",
+        "guides": "Guías"
       },
       "footer": {
         "tagline": "Facturación para autónomos y trabajadores por cuenta propia.",
@@ -8634,7 +8653,8 @@
         "freeInvoice": "Factura online gratis",
         "onlineInvoices": "Facturas online",
         "createInvoice": "Crear una factura online",
-        "guideNoVat": "Factura sin IVA"
+        "guideNoVat": "Factura sin IVA",
+        "editorial": "Cómo escribimos las guías"
       },
       "sidebar": {
         "groupMain": "Principal",
@@ -8812,7 +8832,7 @@
           "pdfEmailQr": "PDF, envío por correo electrónico y pago mediante código QR",
           "clientLink": "Enlace a la factura para tu cliente",
           "ares": "Búsqueda de empresas en ARES",
-          "bankMatching": "Conciliación de pagos a partir de extractos bancarios",
+          "bankMatching": "Conciliación de pagos a partir de un extracto bancario subido",
           "currencies": "Divisas extranjeras con tipos de cambio en tiempo real",
           "quotes": "Presupuestos",
           "expenses": "Gastos y recibos",
@@ -9138,7 +9158,7 @@
             "title": "Seguimiento de pagos",
             "desc": "Entérate de lo que está pagado y lo que queda pendiente, sin necesidad de una hoja de cálculo.",
             "items": [
-              "Conciliación de pagos a partir de extractos bancarios subidos (CSV)",
+              "Conciliación a partir de un extracto subido (CSV, ABO, GPC o TXT) por importe y divisa, solo tras tu confirmación. No es una conexión con el banco.",
               "Recordatorios: primero, segundo, tercero. Tú marcas el tono.",
               "Un panel de control claro: pagadas, pendientes, vencidas",
               "Un enlace a la factura que tu cliente puede abrir y pagar",
@@ -10297,7 +10317,7 @@
         "done": "Hecho",
         "markedPaid": "{count, plural, one {# factura marcada como pagada.} other {# facturas marcadas como pagadas.}}",
         "uploadAnother": "Subir otro extracto",
-        "intro": "Exporta un extracto de tu banca online (CSV) y súbelo aquí. Fakturo busca los pagos correspondientes a tus facturas y los marca como pagados en cuanto lo confirmes.",
+        "intro": "Exporta un extracto de tu banca online (CSV, ABO, GPC o TXT) y súbelo aquí. Fakturo sugiere coincidencias por importe y divisa y marca las facturas como pagadas después de tu confirmación.",
         "processing": "Procesando el mensaje…",
         "drop": "Escribe algo aquí o haz clic para elegir",
         "loaded": "Se han cargado las transacciones de<b>{count}</b>",
@@ -10718,7 +10738,10 @@
         "faq": "Domande frequenti",
         "dashboard": "Dashboard",
         "signIn": "Accedi",
-        "signUp": "Inizia gratis"
+        "signUp": "Inizia gratis",
+        "generator": "Generatore di fatture",
+        "templates": "Modelli di fattura",
+        "guides": "Guide"
       },
       "footer": {
         "tagline": "Fatturazione per liberi professionisti e lavoratori autonomi.",
@@ -10738,7 +10761,8 @@
         "freeInvoice": "Fattura online gratuita",
         "onlineInvoices": "Fatture online",
         "createInvoice": "Creare una fattura online",
-        "guideNoVat": "Fattura senza IVA"
+        "guideNoVat": "Fattura senza IVA",
+        "editorial": "Come scriviamo le guide"
       },
       "sidebar": {
         "groupMain": "Home",
@@ -10916,7 +10940,7 @@
           "pdfEmailQr": "PDF, invio e-mail e pagamento tramite codice QR",
           "clientLink": "Link alla fattura per il tuo cliente",
           "ares": "Ricerca aziende in ARES",
-          "bankMatching": "Abbinamento dei pagamenti dagli estratti conto bancari",
+          "bankMatching": "Abbinamento dei pagamenti da un estratto conto caricato",
           "currencies": "Valute estere con tassi di cambio in tempo reale",
           "quotes": "Preventivi",
           "expenses": "Spese e ricevute",
@@ -11242,7 +11266,7 @@
             "title": "Monitoraggio dei pagamenti",
             "desc": "Tieni sotto controllo cosa è stato pagato e cosa è ancora in sospeso — senza bisogno di un foglio di calcolo.",
             "items": [
-              "Abbinamento dei pagamenti dagli estratti conto bancari caricati (CSV)",
+              "Abbinamento da un estratto conto caricato (CSV, ABO, GPC o TXT) in base a importo e valuta, solo dopo la tua conferma. Non è un collegamento alla banca.",
               "Promemoria: primo, secondo, terzo. Sei tu a decidere il tono.",
               "Una dashboard chiara: pagate, in sospeso, scadute",
               "Un link alla fattura che il tuo cliente può aprire e pagare",
@@ -12401,7 +12425,7 @@
         "done": "Fatto",
         "markedPaid": "{count, plural, one {# fattura contrassegnata come pagata.} other {# fatture contrassegnate come pagate.}}",
         "uploadAnother": "Carica un altro estratto conto",
-        "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV) e caricalo qui. Fakturo individua i pagamenti relativi alle tue fatture e li contrassegna come pagati una volta che li confermi.",
+        "intro": "Esporta un estratto conto dal tuo servizio di online banking (CSV, ABO, GPC o TXT) e caricalo qui. Fakturo propone corrispondenze in base a importo e valuta e contrassegna le fatture come pagate dopo la tua conferma.",
         "processing": "Elaborazione in corso…",
         "drop": "Inserisci qui un messaggio o clicca per scegliere",
         "loaded": "Transazioni caricate c<b>{count}</b>",
@@ -12822,7 +12846,10 @@
         "faq": "Często zadawane pytania",
         "dashboard": "Pulpit nawigacyjny",
         "signIn": "Zaloguj się",
-        "signUp": "Zacznij za darmo"
+        "signUp": "Zacznij za darmo",
+        "generator": "Generator faktur",
+        "templates": "Wzory faktur",
+        "guides": "Poradniki"
       },
       "footer": {
         "tagline": "Fakturowanie dla freelancerów i osób prowadzących jednoosobową działalność gospodarczą.",
@@ -12842,7 +12869,8 @@
         "freeInvoice": "Darmowa faktura online",
         "onlineInvoices": "Faktury online",
         "createInvoice": "Wystaw fakturę online",
-        "guideNoVat": "Faktura bez VAT"
+        "guideNoVat": "Faktura bez VAT",
+        "editorial": "Jak piszemy poradniki"
       },
       "sidebar": {
         "groupMain": "Strona główna",
@@ -13020,7 +13048,7 @@
           "pdfEmailQr": "PDF, wysyłanie e-maili i płatności QR",
           "clientLink": "Link do faktury dla klienta",
           "ares": "Wyszukiwanie firm w systemie ARES",
-          "bankMatching": "Porównywanie płatności na podstawie wyciągów bankowych",
+          "bankMatching": "Porównywanie płatności na podstawie wgranego wyciągu bankowego",
           "currencies": "Waluty zagraniczne z kursami wymiany na żywo",
           "quotes": "Oferty",
           "expenses": "Wydatki i paragony",
@@ -13346,7 +13374,7 @@
             "title": "Śledzenie płatności",
             "desc": "Wiedz, co zostało opłacone, a co jeszcze jest do zapłaty – bez arkusza kalkulacyjnego.",
             "items": [
-              "Porównywanie płatności na podstawie przesłanych wyciągów bankowych (CSV)",
+              "Porównywanie z wgranego wyciągu (CSV, ABO, GPC lub TXT) według kwoty i waluty, dopiero po Twoim potwierdzeniu. To nie jest połączenie z bankiem.",
               "Przypomnienia – pierwsze, drugie, trzecie. To ty decydujesz o tonie.",
               "Przejrzysty pulpit nawigacyjny — opłacone, oczekujące, zaległe",
               "Link do faktury, którą klient może otworzyć i opłacić",
@@ -14505,7 +14533,7 @@
         "done": "Gotowe",
         "markedPaid": "{count, plural, one {# faktura oznaczona jako opłacona.} few {# faktury oznaczone jako opłacone.} many {# faktur oznaczonych jako opłacone.} other {# faktur oznaczonych jako opłacone.}}",
         "uploadAnother": "Prześlij kolejne zestawienie",
-        "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV) i wrzuć go tutaj. Fakturo wyszuka płatności za twoje faktury i oznaczy je jako opłacone po twoim potwierdzeniu.",
+        "intro": "Wyeksportuj wyciąg z bankowości internetowej (CSV, ABO, GPC lub TXT) i wrzuć go tutaj. Fakturo zaproponuje dopasowania według kwoty i waluty i oznaczy faktury jako opłacone po Twoim potwierdzeniu.",
         "processing": "Przetwarzanie oświadczenia…",
         "drop": "Wpisz tutaj swoją wypowiedź lub kliknij, żeby wybrać",
         "loaded": "Wczytano transakcje z <b>{count}</b>",
@@ -14926,7 +14954,10 @@
         "faq": "Veelgestelde vragen",
         "dashboard": "Dashboard",
         "signIn": "Inloggen",
-        "signUp": "Probeer het gratis"
+        "signUp": "Probeer het gratis",
+        "generator": "Factuurgenerator",
+        "templates": "Factuursjablonen",
+        "guides": "Handleidingen"
       },
       "footer": {
         "tagline": "Factureren voor freelancers en zelfstandigen.",
@@ -14946,7 +14977,8 @@
         "freeInvoice": "Gratis online factuur",
         "onlineInvoices": "Online facturen",
         "createInvoice": "Factuur online maken",
-        "guideNoVat": "Factuur zonder btw"
+        "guideNoVat": "Factuur zonder btw",
+        "editorial": "Hoe we handleidingen schrijven"
       },
       "sidebar": {
         "groupMain": "Hoofdpagina",
@@ -15124,7 +15156,7 @@
           "pdfEmailQr": "PDF, e-mail versturen en betalen via QR-code",
           "clientLink": "Factuurlink voor je klant",
           "ares": "Bedrijf zoeken in ARES",
-          "bankMatching": "Betalingen koppelen aan bankafschriften",
+          "bankMatching": "Betalingen koppelen aan een geüpload bankafschrift",
           "currencies": "Vreemde valuta’s met actuele wisselkoersen",
           "quotes": "Offertes",
           "expenses": "Uitgaven en bonnen",
@@ -15450,7 +15482,7 @@
             "title": "Betalingen bijhouden",
             "desc": "Weet wat er betaald is en wat er nog openstaat — zonder spreadsheet.",
             "items": [
-              "Betalingen koppelen aan geüploade bankafschriften (CSV)",
+              "Koppelen vanaf een geüpload afschrift (CSV, ABO, GPC of TXT) op bedrag en valuta, pas na jouw bevestiging. Dit is geen bankkoppeling.",
               "Herinneringen — eerste, tweede, derde. Jij bepaalt de toon.",
               "Een overzichtelijk dashboard — betaald, in behandeling, achterstallig",
               "Een link naar de factuur die je klant kan openen en betalen",
@@ -16609,7 +16641,7 @@
         "done": "Klaar",
         "markedPaid": "{count, plural, one {# factuur gemarkeerd als betaald.} other {# facturen gemarkeerd als betaald.}}",
         "uploadAnother": "Nog een afschrift uploaden",
-        "intro": "Exporteer een afschrift uit je internetbankieren (CSV) en upload het hier. Fakturo zoekt de betalingen voor je facturen op en markeert ze als betaald zodra je dit bevestigt.",
+        "intro": "Exporteer een afschrift uit je internetbankieren (CSV, ABO, GPC of TXT) en upload het hier. Fakturo stelt overeenkomsten voor op bedrag en valuta en markeert facturen als betaald nadat je dit bevestigt.",
         "processing": "Bezig met verwerken…",
         "drop": "Zet hier een opmerking of klik om te kiezen",
         "loaded": "<b>{count}</b>-transacties geladen",
@@ -17030,7 +17062,10 @@
         "faq": "Perguntas frequentes",
         "dashboard": "Painel de controlo",
         "signIn": "Iniciar sessão",
-        "signUp": "Começa de graça"
+        "signUp": "Começa de graça",
+        "generator": "Gerador de faturas",
+        "templates": "Modelos de fatura",
+        "guides": "Guias"
       },
       "footer": {
         "tagline": "Faturação para freelancers e trabalhadores independentes.",
@@ -17050,7 +17085,8 @@
         "freeInvoice": "Fatura online grátis",
         "onlineInvoices": "Faturas online",
         "createInvoice": "Criar uma fatura online",
-        "guideNoVat": "Fatura sem IVA"
+        "guideNoVat": "Fatura sem IVA",
+        "editorial": "Como escrevemos os guias"
       },
       "sidebar": {
         "groupMain": "Página principal",
@@ -17228,7 +17264,7 @@
           "pdfEmailQr": "PDF, envio de e-mails e pagamentos por QR",
           "clientLink": "Link da fatura para o teu cliente",
           "ares": "Pesquisa de empresas no ARES",
-          "bankMatching": "Correspondência de pagamentos a partir de extratos bancários",
+          "bankMatching": "Correspondência de pagamentos a partir de um extrato bancário carregado",
           "currencies": "Moedas estrangeiras com taxas de câmbio em tempo real",
           "quotes": "Orçamentos",
           "expenses": "Despesas e recibos",
@@ -17554,7 +17590,7 @@
             "title": "Acompanhamento de pagamentos",
             "desc": "Sabe o que já foi pago e o que ainda está por pagar — sem precisares de uma folha de cálculo.",
             "items": [
-              "Correspondência de pagamentos a partir de extratos bancários carregados (CSV)",
+              "Correspondência a partir de um extrato carregado (CSV, ABO, GPC ou TXT) por montante e moeda, só depois da tua confirmação. Não é uma ligação ao banco.",
               "Lembretes — primeiro, segundo, terceiro. És tu que dás o tom.",
               "Um painel de controlo claro — pagas, pendentes, em atraso",
               "Um link para a fatura que o teu cliente pode abrir e pagar",
@@ -18713,7 +18749,7 @@
         "done": "Feito",
         "markedPaid": "{count, plural, one {# fatura marcada como paga.} other {# faturas marcadas como pagas.}}",
         "uploadAnother": "Carregar outro extrato",
-        "intro": "Exporta um extrato da tua conta bancária online (CSV) e carrega-o aqui. O Fakturo identifica os pagamentos relativos às tuas faturas e marca-os como pagos assim que confirmares.",
+        "intro": "Exporta um extrato da tua conta bancária online (CSV, ABO, GPC ou TXT) e carrega-o aqui. O Fakturo sugere correspondências por montante e moeda e marca as faturas como pagas depois da tua confirmação.",
         "processing": "A processar...",
         "drop": "Escreve aqui o que tens a dizer ou clica para escolher",
         "loaded": "Transações carregadas d<b>{count}</b>",
@@ -19134,7 +19170,10 @@
         "faq": "Často kladené otázky",
         "dashboard": "Nástenná tabuľa",
         "signIn": "Prihlásiť sa",
-        "signUp": "Začnite zadarmo"
+        "signUp": "Začnite zadarmo",
+        "generator": "Generátor faktúr",
+        "templates": "Vzory faktúr",
+        "guides": "Návody"
       },
       "footer": {
         "tagline": "Fakturácia pre freelancerov a živnostníkov.",
@@ -19154,7 +19193,8 @@
         "freeInvoice": "Faktúra online zadarmo",
         "onlineInvoices": "Faktúry online",
         "createInvoice": "Vystaviť faktúru online",
-        "guideNoVat": "Faktúra bez DPH"
+        "guideNoVat": "Faktúra bez DPH",
+        "editorial": "Ako píšeme návody"
       },
       "sidebar": {
         "groupMain": "Hlavná stránka",
@@ -19332,7 +19372,7 @@
           "pdfEmailQr": "PDF, odosielanie e-mailov a platby prostredníctvom QR kódov",
           "clientLink": "Odkaz na faktúru pre vášho klienta",
           "ares": "Vyhľadávanie firiem v systéme ARES",
-          "bankMatching": "Porovnávanie platieb z výpisov z bankových účtov",
+          "bankMatching": "Párovanie platieb z nahratého výpisu z banky",
           "currencies": "Cudzie meny s aktuálnymi kurzami",
           "quotes": "Citáty",
           "expenses": "Výdavky a účtenky",
@@ -19658,7 +19698,7 @@
             "title": "Sledovanie platieb",
             "desc": "Majte prehľad o tom, čo je zaplatené a čo je ešte nezaplatené – bez tabuľky.",
             "items": [
-              "Porovnávanie platieb na základe nahratých výpisov z bankových účtov (CSV)",
+              "Párovanie z nahratého výpisu (CSV, ABO, GPC alebo TXT) podľa sumy a meny, až po vašom potvrdení. Nejde o napojenie na banku.",
               "Upomienky – prvá, druhá, tretia. Tón určujete vy.",
               "Prehľadný prehľad – zaplatené, čakajúce, po splatnosti",
               "Odkaz na faktúru, ktorú si váš klient môže otvoriť a zaplatiť",
@@ -20817,7 +20857,7 @@
         "done": "Hotovo",
         "markedPaid": "{count, plural, one {# faktúra označená ako zaplatená.} few {# faktúry označené ako zaplatené.} other {# faktúr označených ako zaplatené.}}",
         "uploadAnother": "Nahrať ďalší výpis",
-        "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV) a nahrajte ho sem. Aplikácia Fakturo vyhľadá platby za vaše faktúry a po vašom potvrdení ich označí ako zaplatené.",
+        "intro": "Exportujte výpis z vášho internetového bankovníctva (CSV, ABO, GPC alebo TXT) a nahrajte ho sem. Fakturo navrhne zhody podľa sumy a meny a po vašom potvrdení označí faktúry ako zaplatené.",
         "processing": "Spracovávanie výpisu…",
         "drop": "Napíšte sem svoj komentár alebo kliknite a vyberte si",
         "loaded": "Načítané transakcie z aplikácie<b>{count}</b>",

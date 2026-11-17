@@ -3,6 +3,7 @@ import { fakturaZdarmaSrovnani } from './posts/faktura-online-zdarma-srovnani-20
 import { parovaniPlateb } from './posts/parovani-plateb-z-bankovniho-vypisu'
 import { poslatFakturuUcetni } from './posts/jak-poslat-fakturu-ucetni'
 import type { Post } from './types'
+import { REDIRECTED_BLOG_SLUGS } from '@/lib/seo/consolidations'
 import { nalezitostiFaktury } from './posts/nalezitosti-faktury'
 import { fakturaNeplatceDph } from './posts/faktura-neplatce-dph'
 import { kdyStatPlatcemDph } from './posts/kdy-se-stat-platcem-dph'
@@ -38,10 +39,8 @@ import { fakturaFyzickeOsobe } from './posts/faktura-fyzicke-osobe'
 // Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
   novinkyLogoStartVies,
-  fakturaZdarmaSrovnani,
   parovaniPlateb,
   poslatFakturuUcetni,
-  coJeFaktura,
   vzorFaktury,
   jakVystavitFakturu,
   nalezitostiFaktury,
@@ -50,7 +49,6 @@ export const posts: Post[] = [
   proformaFaktura,
   zalohovaFaktura,
   elektronickaFaktura,
-  fakturaExcelWord,
   fakturaVMobilu,
   fakturacniProgram,
   kdyStatPlatcemDph,
@@ -73,6 +71,9 @@ export const posts: Post[] = [
   pausalniDan2026,
   vydajeOsvc,
 ]
+
+export const redirectedPosts: Post[] = [fakturaZdarmaSrovnani, fakturaExcelWord, coJeFaktura]
+export const redirectedBlogSlugs: readonly string[] = REDIRECTED_BLOG_SLUGS
 
 export function getPost(slug: string): Post | undefined {
   return posts.find(p => p.slug === slug)
@@ -108,7 +109,7 @@ export function lastModified(post: Post): string {
 }
 
 export function wordCount(post: Post): number {
-  return post.blocks
+  const fromBlocks = post.blocks
     .map(b => {
       if (b.t === 'ul' || b.t === 'ol') return b.items.join(' ')
       if (b.t === 'table') return `${b.caption} ${b.headers.join(' ')} ${b.rows.flat().join(' ')}`
@@ -116,8 +117,10 @@ export function wordCount(post: Post): number {
       if (b.t === 'faq') return b.items.map(i => `${i.q} ${i.a}`).join(' ')
       if (b.t === 'figure') return b.caption ?? ''
       if (b.t === 'downloads') return `${b.title} ${b.items.map(i => i.label).join(' ')}`
+      if (b.t === 'tool') return ''
       return b.text
     })
+  return [post.answer ?? '', ...fromBlocks]
     .map(stripInline)
     .join(' ')
     .split(/\s+/)
