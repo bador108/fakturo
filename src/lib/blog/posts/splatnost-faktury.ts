@@ -4,7 +4,7 @@ import { LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, REPO_RATE_HISTORY, LATE_PAYM
 export const splatnostFaktury: Post = {
   slug: 'splatnost-faktury',
   title: 'Splatnost faktury a úrok z prodlení',
-  seoTitle: 'Splatnost faktury: zákonná lhůta 30 dní a úrok z prodlení 2026 – Fakturo',
+  seoTitle: 'Splatnost faktury: lhůta 30 dní a úrok z prodlení – Fakturo',
   description:
     'Jakou splatnost dát na fakturu, jaká je zákonná splatnost mezi firmami, kdy smí být delší než 60 dní a kolik je úrok z prodlení v roce 2026. S příkladem výpočtu.',
   answer:

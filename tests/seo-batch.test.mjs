@@ -226,3 +226,22 @@ test('llms.txt skips noindex articles and /cenik prints the annual prices in sta
   const sitemap = fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8')
   assert.match(sitemap, /\/cenik', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED/)
 })
+
+test('Page titles in search results stay within 60 characters', () => {
+  const lengths = []
+  // Slučované články (301 na jiný) se ve výsledcích nezobrazují, jejich titulek nehraje roli.
+  const retired = ['co-je-faktura.ts', 'faktura-excel-word.ts', 'faktura-online-zdarma-srovnani-2026.ts']
+  for (const file of fs.readdirSync('src/lib/blog/posts').filter(f => !retired.includes(f))) {
+    const match = fs.readFileSync(path.join('src/lib/blog/posts', file), 'utf8').match(/seoTitle: '([^']*)'/)
+    if (match) lengths.push([file, match[1]])
+  }
+  assert.ok(lengths.length >= 30)
+  for (const locale of ['cs', 'en']) {
+    const messages = JSON.parse(fs.readFileSync(`src/i18n/messages/${locale}.json`, 'utf8'))
+    for (const [key, value] of Object.entries(messages)) {
+      if (value && typeof value === 'object' && typeof value.metaTitle === 'string') lengths.push([`${locale}:${key}`, value.metaTitle])
+    }
+  }
+  const tooLong = lengths.filter(([, title]) => title.length > 60).map(([name, title]) => `${name} (${title.length}): ${title}`)
+  assert.deepEqual(tooLong, [])
+})

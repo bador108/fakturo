@@ -4,7 +4,7 @@ import { VAT_ACT, CROSS_BORDER_VAT, IDENTIFIED_PERSON_ADVANCES, VAT_IDENTIFICATI
 export const fakturaDoZahranici: Post = {
   slug: 'faktura-do-zahranici',
   title: 'Faktura do zahraničí v EU i mimo EU',
-  seoTitle: 'Faktura do zahraničí: do EU i mimo EU, reverse charge a vzor – Fakturo',
+  seoTitle: 'Faktura do zahraničí: EU, mimo EU a reverse charge – Fakturo',
   description:
     'Jak vystavit fakturu do zahraničí jako plátce i neplátce DPH. Faktura do EU s reverse charge, služby mimo EU, ověření DIČ ve VIES a co napsat na fakturu.',
   answer:

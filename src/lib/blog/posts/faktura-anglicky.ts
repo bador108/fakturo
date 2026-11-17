@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const fakturaAnglicky: Post = {
   slug: 'faktura-anglicky',
   title: 'Faktura v angličtině se vzorem a slovníkem pojmů',
-  seoTitle: 'Faktura anglicky: vzor a překlad pojmů (invoice, VAT, due date) – Fakturo',
+  seoTitle: 'Faktura anglicky: vzor a překlad pojmů – Fakturo',
   description:
     'Jak se řekne faktura anglicky a jak přeložit údaje na faktuře: dodavatel, odběratel, DUZP, splatnost, DPH. Slovník pojmů a vzorové texty pro zahraniční klienty.',
   answer:

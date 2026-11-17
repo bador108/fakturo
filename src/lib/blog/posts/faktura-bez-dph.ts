@@ -4,7 +4,7 @@ import { VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK } from '../sources'
 export const fakturaBezDph: Post = {
   slug: 'faktura-bez-dph',
   title: 'Faktura bez DPH: reverse charge, zahraničí a osvobození',
-  seoTitle: 'Faktura bez DPH: reverse charge, zahraničí, osvobození – Fakturo',
+  seoTitle: 'Faktura bez DPH: reverse charge a osvobození – Fakturo',
   description:
     'Faktura bez DPH u plátce: přenesená daňová povinnost, zahraničí a osvobozená plnění. Jaký text na doklad patří a na co si dát pozor.',
   answer:

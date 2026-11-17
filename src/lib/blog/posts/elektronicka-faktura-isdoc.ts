@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const elektronickaFaktura: Post = {
   slug: 'elektronicka-faktura-isdoc',
   title: 'Elektronická faktura ISDOC a kdy ji potřebuješ',
-  seoTitle: 'Elektronická faktura a ISDOC: co to je a co se změní do roku 2030 – Fakturo',
+  seoTitle: 'Elektronická faktura a ISDOC: co to je, změny 2030 – Fakturo',
   description:
     'Je faktura v PDF elektronická faktura? Co je ISDOC, Peppol a norma EN 16931, kdy e-fakturu vyžaduje stát a co pro OSVČ znamená evropská reforma ViDA od roku 2030.',
   answer:

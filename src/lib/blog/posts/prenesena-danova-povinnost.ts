@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const prenesenaDanovaPovinnost: Post = {
   slug: 'prenesena-danova-povinnost',
   title: 'Přenesená daňová povinnost a kdy fakturovat bez DPH',
-  seoTitle: 'Přenesená daňová povinnost (reverse charge): kdy a jak fakturovat – Fakturo',
+  seoTitle: 'Přenesená daňová povinnost: kdy a jak fakturovat – Fakturo',
   description:
     'Co je přenesená daňová povinnost, kdy ji použít u stavebních prací a faktur do EU, co musí být na faktuře a jak daň přizná odběratel. S příkladem.',
   answer:

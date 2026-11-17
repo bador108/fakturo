@@ -865,7 +865,7 @@
     "saveFailed": "Couldn’t save."
   },
   "featuresPage": {
-    "metaTitle": "Invoicing software features: QR payments, reminders, exports – Fakturo",
+    "metaTitle": "Invoicing software: QR payments, reminders, export – Fakturo",
     "metaDescription": "Everything you need for professional invoicing. Invoices in 30 seconds, payment matching from bank statements, recurring invoices and exports for your accountant.",
     "kicker": "Features",
     "titleA": "Everything you need to invoice",
@@ -934,7 +934,7 @@
     "ctaText": "Sign up in a minute, with unlimited invoices free."
   },
   "pricingPage": {
-    "metaTitle": "Invoicing software pricing: free plan, Start and Pro – Fakturo",
+    "metaTitle": "Invoicing software pricing: Free, Start and Pro – Fakturo",
     "metaDescription": "Simple pricing with no surprises. Free plan (unlimited invoices for 5 clients), Start for CZK 99 a month, Pro for CZK 249 a month.",
     "kicker": "Pricing",
     "titleA": "Simple pricing",

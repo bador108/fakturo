@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const danovyDoklad: Post = {
   slug: 'danovy-doklad',
   title: 'Daňový doklad a čím se liší od faktury',
-  seoTitle: 'Daňový doklad: co to je, náležitosti, druhy a rozdíl oproti faktuře – Fakturo',
+  seoTitle: 'Daňový doklad: co to je, náležitosti a druhy – Fakturo',
   description:
     'Co je daňový doklad podle zákona o DPH, kdo ho vystavuje, jaké má náležitosti a lhůty a jaké jsou druhy: zjednodušený, souhrnný nebo daňový doklad k přijaté platbě.',
   answer:

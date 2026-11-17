@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const vydajeOsvc: Post = {
   slug: 'vydaje-osvc-a-uctenky',
   title: 'Výdaje OSVČ a jak si pohlídat účtenky',
-  seoTitle: 'Výdaje OSVČ: výdajový paušál, nebo skutečné výdaje a účtenky – Fakturo',
+  seoTitle: 'Výdaje OSVČ: výdajový paušál nebo skutečné výdaje – Fakturo',
   description:
     'Co jsou daňové výdaje OSVČ, rozdíl mezi skutečnými výdaji a výdajovým paušálem a jak uchovat účtenky, aby ti nevybledl termopapír.',
   answer:

@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const poslatFakturuEmailem: Post = {
   slug: 'jak-poslat-fakturu-emailem',
   title: 'Jak poslat fakturu e-mailem se vzorem průvodního textu',
-  seoTitle: 'Jak poslat fakturu e-mailem: vzor e-mailu a předmětu zprávy – Fakturo',
+  seoTitle: 'Jak poslat fakturu e-mailem: vzor e-mailu – Fakturo',
   description:
     'Jak správně poslat fakturu e-mailem: formát přílohy, předmět zprávy, komu ji adresovat a co napsat do textu. Vzory průvodních e-mailů ke zkopírování česky i anglicky.',
   answer:

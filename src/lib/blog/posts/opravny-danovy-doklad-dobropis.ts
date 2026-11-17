@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const opravnyDoklad: Post = {
   slug: 'opravny-danovy-doklad-dobropis',
   title: 'Opravný daňový doklad a dobropis',
-  seoTitle: 'Opravný daňový doklad a dobropis: jak opravit nebo stornovat fakturu – Fakturo',
+  seoTitle: 'Opravný daňový doklad a dobropis: oprava faktury – Fakturo',
   description:
     'Jak opravit vystavenou fakturu, kdy vystavit dobropis a co musí obsahovat opravný daňový doklad podle zákona o DPH. Včetně storna celé faktury.',
   answer:

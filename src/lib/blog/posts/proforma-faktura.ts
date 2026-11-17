@@ -3,7 +3,7 @@ import type { Post } from '../types'
 export const proformaFaktura: Post = {
   slug: 'proforma-faktura',
   title: 'Proforma faktura a kdy ji použít',
-  seoTitle: 'Proforma faktura: co to je, vzor a rozdíl oproti zálohové faktuře – Fakturo',
+  seoTitle: 'Proforma faktura: co to je, vzor a rozdíl – Fakturo',
   description:
     'Co je proforma faktura, čím se liší od zálohové faktury a daňového dokladu, jestli se z ní platí DPH a jak ji vystavit online zdarma.',
   answer:
