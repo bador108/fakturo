@@ -1,6 +1,7 @@
 import { posts } from '@/lib/blog'
 import type { Block } from '@/lib/blog/types'
 import { PRICES, addedIn } from '@/lib/pricing'
+import { OPERATOR_ICO, OPERATOR_NAME } from '@/lib/seo/product'
 
 // Volitelný textový export podle komunitního návrhu llmstxt.org; nejde o příslib
 // indexace ani citací v AI vyhledávání.
@@ -22,17 +23,18 @@ export function llmsSummary(): string {
   return [
     '# Fakturo',
     '',
-    '> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, freelancery a malé firmy. Vystavíš PDF s QR platbou, uložíš klienty a sleduješ úhrady. Rozsah funkcí závisí na plánu; automatické upomínky a pravidelné faktury jsou v Pro.',
+    `> Fakturo (fakturo.online) je česká online fakturace pro OSVČ, živnostníky, freelancery a malé firmy. Provozuje ji ${OPERATOR_NAME} (IČO ${OPERATOR_ICO}). Není to fakturo.cz ani bulharské fakturo.bg. Vystavíš PDF s QR platbou, uložíš klienty a sleduješ úhrady. Párování plateb funguje z ručně nahraného výpisu (CSV, ABO, GPC nebo TXT): navrhne shody podle částky a měny, úhradu potvrdíš ty. Nejde o automatické napojení na banku. Rozsah funkcí závisí na plánu; automatické upomínky a pravidelné faktury jsou v Pro.`,
     '',
     '## Klíčová fakta',
     '',
     '- Pro koho: OSVČ, živnostníci, freelanceři a malé firmy v Česku, plátci i neplátci DPH',
-    '- Faktury v CZK, EUR a USD (kurz ČNB), sazby DPH 0 %, 12 % a 21 %, reverse charge',
+    '- Faktury v CZK ve verzi zdarma; EUR a USD s kurzem ČNB od plánu Start; sazby DPH 0 %, 12 % a 21 %, reverse charge',
     '- QR platba (formát SPAYD), PDF, odeslání e-mailem a veřejný odkaz na fakturu pro klienta',
     '- Doplnění odběratele z ARESu podle IČO, párování plateb z ručně nahraného výpisu (CSV, ABO, GPC nebo TXT) podle částky a měny; faktury se označí až po potvrzení, nejde o napojení na banku',
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
     '- Funguje v prohlížeči na počítači i v mobilu; generátor PDF je dostupný také bez registrace',
     '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',
+    '- Aktualizováno 17. 11. 2026',
     '',
     '## Ceník',
     '',
@@ -50,6 +52,7 @@ export function llmsSummary(): string {
     `- [Kalkulačka DPH](${BASE}/kalkulacka-dph): výpočet ceny s DPH a bez DPH pro sazby 21 % a 12 %`,
     `- [Blog](${BASE}/blog): průvodci fakturací pro OSVČ`,
     `- [Jak píšeme návody](${BASE}/jak-pisu-navody): zdroje, datum porovnání a aktualizace článků`,
+    `- [O nás](${BASE}/o-nas): provozovatel ${OPERATOR_NAME}, IČO ${OPERATOR_ICO}`,
     `- [Kontakt](${BASE}/kontakt): podpora na support@fakturo.online`,
     '',
     '## Jak vystavit fakturu ve Fakturu',

@@ -48,3 +48,26 @@ test('Breadcrumb homepage item has no trailing slash', () => {
   assert.equal(data.itemListElement[0].item, 'https://fakturo.online')
   assert.equal(data.itemListElement[1].item, 'https://fakturo.online/cenik')
 })
+
+
+test('llms.txt uses pricing from code, the 17. 11. 2026 date, and no redirected URLs', () => {
+  const { PRICES } = load('src/lib/pricing.ts')
+  const { OPERATOR_NAME, OPERATOR_ICO } = load('src/lib/seo/product.ts')
+  const { PATH_CONSOLIDATIONS } = load('src/lib/seo/consolidations.ts')
+  const source = fs.readFileSync('src/lib/seo/llms.ts', 'utf8')
+  assert.match(source, /Aktualizováno 17\. 11\. 2026/)
+  assert.match(source, /OPERATOR_NAME/)
+  assert.match(source, /OPERATOR_ICO/)
+  assert.match(source, /addedIn/)
+  for (const tier of ['free', 'start', 'pro']) {
+    if (PRICES[tier].monthly === 0) continue
+    assert.match(source, /\$\{p\.monthly\}/)
+  }
+  for (const pathName of Object.keys(PATH_CONSOLIDATIONS)) {
+    assert.doesNotMatch(source, new RegExp(`\\(\\$\\{BASE\\}${pathName.replaceAll('/', '\\/')}\\)`), pathName)
+    assert.doesNotMatch(source, new RegExp(`https://fakturo\.online${pathName.replaceAll('/', '\\/')}`), pathName)
+  }
+  assert.match(source, /Není to fakturo\.cz ani bulharské fakturo\.bg/)
+  assert.ok(OPERATOR_NAME.length > 0)
+  assert.ok(OPERATOR_ICO.length > 0)
+})
