@@ -61,3 +61,22 @@ test('Author box renders nothing until the profile is filled in', () => {
   assert.equal(isAuthorPublished({ name: '[jméno autora]', bio: '[krátké představení]', photoSrc: '[fotka]' }), false)
   assert.equal(isAuthorPublished({ name: 'Jana Nováková', bio: 'Píše návody o fakturaci.', photoSrc: '/blog/ui/author.jpg' }), true)
 })
+
+// Veřejný text nesmí slibovat obsah, který teprve „doplníme“ (představení autora, fotografie, praxe).
+const PROMISE = /(představení|fotografi[ie]|praxi|životopis)[^.\n]{0,80}doplníme|doplníme,?\s+až\s+(je\s+)?(autor|majitel|provozovatel)/i
+
+test('Public pages do not announce missing author content', () => {
+  const files = PUBLIC_ROOTS.flatMap(root => walk(root))
+  const hits = []
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8')
+    if (PROMISE.test(text)) hits.push(`${file}: ${text.match(PROMISE)[0]}`)
+  }
+  assert.deepEqual(hits, [])
+})
+
+test('Editorial page mentions the author box only once the profile is filled in', () => {
+  const source = fs.readFileSync('src/app/[locale]/(public)/jak-pisu-navody/page.tsx', 'utf8')
+  assert.match(source, /isAuthorPublished\(\) && /)
+  assert.doesNotMatch(source, /rámeček o autorovi nezobrazuje/)
+})
