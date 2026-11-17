@@ -8,7 +8,7 @@ import { ProductLinks } from '@/components/seo/ProductLinks'
 import { GeneratorOnLanding } from '@/components/generator/GeneratorOnLanding'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
-import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers } from '@/lib/seo/product'
+import { ORGANIZATION_ID, SITE_URL, softwareApplicationJsonLd } from '@/lib/seo/product'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
   return LANDING_LOCALES.some(l => l === locale)
@@ -57,20 +57,11 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: content.heading, path: pagePath }], path('/'))} />
-      <JsonLd data={faqPage(content.faq)} />
-      <JsonLd data={{
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        '@id': SOFTWARE_ID,
-        name: 'Fakturo',
-        url: `${SITE_URL}${pagePath}`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-        inLanguage: locale,
+      {content.faq.length > 0 && <JsonLd data={faqPage(content.faq)} />}
+      <JsonLd data={softwareApplicationJsonLd({
+        locale: locale as 'cs' | 'en',
         description: content.description,
-        offers: planOffers(locale as 'cs' | 'en'),
-        provider: { '@id': ORGANIZATION_ID },
-      }} />
+      })} />
       {hasForm && (
         <JsonLd data={{
           '@context': 'https://schema.org',

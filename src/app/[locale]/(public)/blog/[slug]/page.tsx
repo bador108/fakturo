@@ -8,7 +8,7 @@ import { PostBody, PostToc } from '@/components/blog/PostBody'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { OG_IMAGE } from '@/i18n/seo'
 import { posts, getPost, readingMinutes, formatBlogDate, lastModified, wordCount, anchorId } from '@/lib/blog'
-import { OPERATOR_NAME, personJsonLd } from '@/lib/seo/product'
+import { OPERATOR_NAME, organizationJsonLd, personJsonLd } from '@/lib/seo/product'
 
 const BASE = 'https://fakturo.online'
 
@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
     mainEntityOfPage: url,
     author: personJsonLd(),
     ...(post.reviewedBy ? { reviewedBy: { '@type': 'Person', name: post.reviewedBy.name, jobTitle: post.reviewedBy.role, ...(post.reviewedBy.url ? { url: post.reviewedBy.url } : {}) } } : {}),
-    publisher: { '@id': `${BASE}/#organization`, '@type': 'Organization', name: 'Fakturo', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png` } },
+    publisher: organizationJsonLd(),
   }
 
   return (

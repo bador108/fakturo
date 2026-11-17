@@ -22,7 +22,7 @@ import { Reveal } from '@/components/Reveal'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
 import { FEATURES } from '@/lib/pricing'
-import { ORGANIZATION_ID, SITE_URL, SOFTWARE_ID, planOffers, organizationJsonLd } from '@/lib/seo/product'
+import { ORGANIZATION_ID, SITE_URL, organizationJsonLd, softwareApplicationJsonLd } from '@/lib/seo/product'
 import { FAKTUROID_PRICING, IDOKLAD_PRICING } from '@/lib/blog/sources'
 import { FK } from '@/lib/design/tokens'
 
@@ -473,7 +473,6 @@ function CTA() {
 // Strukturovaná data pro vyhledávače — ceny a funkce z lib/pricing, texty v jazyce stránky.
 function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a: string }[]) {
   const country = localeCountry(locale)
-  const pageUrl = `${SITE_URL}${localizedPath(locale, '/')}`
   return [
     {
       '@context': 'https://schema.org',
@@ -481,24 +480,16 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
     },
     // alternateName pomáhá Googlu s názvem webu ve výsledcích (jinak plete „Fakturo“ s podobnými značkami)
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Fakturo', alternateName: 'fakturo.online', url: `${SITE_URL}/`, inLanguage: country.formatLocale, publisher: { '@id': ORGANIZATION_ID } },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      '@id': SOFTWARE_ID,
-      name: 'Fakturo',
-      applicationCategory: 'BusinessApplication',
+    softwareApplicationJsonLd({
+      locale,
       applicationSubCategory: t('ldSubCategory'),
       operatingSystem: 'Web browser',
-      url: pageUrl,
       inLanguage: country.formatLocale,
       image: 'https://fakturo.online/opengraph-image.png',
       screenshot: 'https://fakturo.online/screenshots/dashboard.png',
       description: t('ldDescription'),
-      ...(locale === 'cs' && { featureList: FEATURES.map(f => f.free ?? f.text) }),
-      provider: { '@id': ORGANIZATION_ID },
-      // Předplatné se platí v Kč bez ohledu na jazyk stránky.
-      offers: planOffers(locale),
-    },
+      ...(locale === 'cs' ? { featureList: FEATURES.map(f => f.free ?? f.text) } : {}),
+    }),
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',

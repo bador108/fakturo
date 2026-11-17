@@ -51,3 +51,34 @@ export function planOffers(locale: Locale) {
     url: `${SITE_URL}${localizedPath(locale, '/cenik')}`,
   }))
 }
+
+// Stejná entita SoftwareApplication na homepage, /funkce, /cenik i vstupních stránkách.
+// Ceny vždy z planOffers / PRICES. URL entity je kanonická adresa webu, ne adresa konkrétní stránky.
+export function softwareApplicationJsonLd(opts: {
+  locale: Locale
+  description?: string
+  featureList?: string[]
+  applicationSubCategory?: string
+  inLanguage?: string
+  image?: string
+  screenshot?: string
+  operatingSystem?: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': SOFTWARE_ID,
+    name: 'Fakturo',
+    url: SITE_URL,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: opts.operatingSystem ?? 'Web',
+    inLanguage: opts.inLanguage ?? opts.locale,
+    ...(opts.applicationSubCategory ? { applicationSubCategory: opts.applicationSubCategory } : {}),
+    ...(opts.image ? { image: opts.image } : {}),
+    ...(opts.screenshot ? { screenshot: opts.screenshot } : {}),
+    ...(opts.description ? { description: opts.description } : {}),
+    ...(opts.featureList ? { featureList: opts.featureList } : {}),
+    provider: { '@id': ORGANIZATION_ID },
+    offers: planOffers(opts.locale),
+  }
+}
