@@ -210,8 +210,8 @@
         "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
       },
       {
-        "title": "Bezahlt? Das siehst du am Auszug",
-        "text": "Du lädst einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
+        "title": "Bezahlt? Siehst du am Kontoauszug",
+        "text": "Lade einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
       },
       {
         "title": "Keine Handarbeit",
@@ -225,13 +225,22 @@
     "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
     "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Wer hat bezahlt? Lade den Auszug hoch und du siehst es.",
-    "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Betrag und Währung der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
-    "rowBankBadge": "Funktioniert auch im kostenlosen Tarif",
+    "rowBankTitle": "Wer hat bezahlt? Lade einen Kontoauszug hoch und du siehst es.",
+    "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Beträge und Währungen der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
+    "rowBankBadge": "Funktioniert auch in der kostenlosen Version",
     "rowBankSteps": [
-      "Lade einen Kontoauszug herunter (CSV, ABO, GPC oder TXT)",
-      "Lade ihn in den Einstellungen hoch (Fakturo findet Übereinstimmungen nach Betrag und Währung)",
-      "Bestätige die Übereinstimmungen (Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert)"
+      {
+        "title": "Kontoauszug von der Bank herunterladen",
+        "text": "CSV, ABO, GPC oder TXT"
+      },
+      {
+        "title": "In den Einstellungen hochladen",
+        "text": "Fakturo findet Treffer nach Betrag und Währung"
+      },
+      {
+        "title": "Treffer bestätigen",
+        "text": "Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert"
+      }
     ],
     "rowBankNote": "Fakturo verbindet sich nicht mit deiner Bank und sieht dein Konto nicht. Es arbeitet nur mit dem Auszug, den du selbst hochlädst.",
     "rowAutoTag": "Automatisierung",
@@ -305,6 +314,10 @@
       {
         "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
         "a": "Nichts – sie gehören weiterhin dir. Der Export aller Rechnungen als PDF oder CSV ist selbst im kostenlosen Tarif enthalten, deshalb hält dich die App nie als Geisel."
+      },
+      {
+        "q": "Verbindet sich Fakturo mit meiner Bank?",
+        "a": "Nein. Den Kontoauszug lädst du im Online-Banking herunter und lädst ihn hoch. Fakturo vergleicht Beträge und Währungen mit deinen Rechnungen und bietet dir die Treffer zur Bestätigung an."
       }
     ],
     "showcaseKicker": "Die App von innen",
@@ -406,6 +419,13 @@
     "item3": "Kleine Anpassungen",
     "total": "Gesamt",
     "bankUploaded": "Kontoauszug hochgeladen · heute 14:32",
+    "amountMatch": "Betrag stimmt überein",
+    "statementLabel": "Kontoauszug",
+    "statementFile": "kontoauszug-november.csv",
+    "matchingCaption": "Anhand der echten App-Ansicht (Einstellungen → Zahlungsabgleich), fiktive Daten.",
+    "matchingTitle": "Zahlungsabgleich aus dem Kontoauszug",
+    "loadedSummary": "Transaktionen geladen: {transactions} · Treffer für {invoices, plural, one {# Rechnung} other {# Rechnungen}}",
+    "markPaid": "Als bezahlt markieren ({count})",
     "payer2": "Atelier Holub",
     "payer3": "Kaffee & Code",
     "payer4": "Handyrechnung",
@@ -496,7 +516,7 @@
       },
       {
         "title": "Bezahlt",
-        "text": "Du lädst einen Kontoauszug hoch und Fakturo schlägt Übereinstimmungen mit Rechnungen vor. Nach der Bestätigung wird die Übersicht neu berechnet."
+        "text": "Lade einen Kontoauszug hoch und Fakturo schlägt Übereinstimmungen mit deinen Rechnungen vor. Nach der Bestätigung wird die Übersicht neu berechnet."
       }
     ],
     "paperAlt": "Rechnung 2026/042 für Pixel Studio GmbH, in Fakturo erstellt, mit QR-Code zur Zahlung",

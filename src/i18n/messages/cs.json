@@ -236,9 +236,18 @@
     "rowBankText": "Stáhni si výpis z internetového bankovnictví a nahraj ho do Fakturo. Appka porovná částky a měnu plateb s tvými fakturami a navrhne, které jsou zaplacené. Ty je zkontroluješ a jedním kliknutím označíš.",
     "rowBankBadge": "Funguje i ve verzi zdarma",
     "rowBankSteps": [
-      "Stáhni výpis z banky (CSV, ABO, GPC nebo TXT)",
-      "Nahraj ho do Nastavení (Fakturo najde shody podle částky a měny)",
-      "Potvrď shody (faktury se označí jako zaplacené až po tvém potvrzení)"
+      {
+        "title": "Stáhni výpis z banky",
+        "text": "CSV, ABO, GPC nebo TXT"
+      },
+      {
+        "title": "Nahraj ho do Nastavení",
+        "text": "Fakturo najde shody podle částky a měny"
+      },
+      {
+        "title": "Potvrď shody",
+        "text": "Faktury se označí jako zaplacené až po tvém potvrzení"
+      }
     ],
     "rowBankNote": "Fakturo se k tvé bance nepřipojuje a nevidí tvůj účet. Pracuje jen s výpisem, který sám nahraješ.",
     "rowAutoTag": "Automatizace",
@@ -328,6 +337,10 @@
       {
         "q": "Co se stane s mými daty, když appku přestanu používat?",
         "a": "Nic — jsou pořád tvoje. Export všech faktur do PDF nebo CSV je součástí i plánu zdarma, takže tě appka nikdy nedrží jako rukojmí."
+      },
+      {
+        "q": "Napojí se Fakturo na moji banku?",
+        "a": "Ne. Výpis si stáhneš v internetovém bankovnictví a nahraješ ho. Fakturo porovná částky a měnu s tvými fakturami a shody ti nabídne k potvrzení."
       }
     ],
     "showcaseKicker": "Appka zevnitř",
@@ -419,6 +432,13 @@
     "item3": "Drobné úpravy",
     "total": "Celkem",
     "bankUploaded": "Výpis nahrán · Fio banka · dnes 14:32",
+    "amountMatch": "shoda v částce",
+    "statementLabel": "Výpis z banky",
+    "statementFile": "výpis-listopad.csv",
+    "matchingCaption": "Podle skutečné obrazovky appky (Nastavení → Párování plateb z výpisu), fiktivní data.",
+    "matchingTitle": "Párování plateb z výpisu",
+    "loadedSummary": "Načteno transakcí: {transactions} · nalezena shoda pro {invoices, plural, one {# fakturu} few {# faktury} other {# faktur}}",
+    "markPaid": "Označit jako zaplacené ({count})",
     "payer2": "Atelier Holub",
     "payer3": "Káva & Kód",
     "payer4": "Vodafone CZ",

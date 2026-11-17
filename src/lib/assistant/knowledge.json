@@ -347,9 +347,18 @@
         "rowBankText": "Stáhni si výpis z internetového bankovnictví a nahraj ho do Fakturo. Appka porovná částky a měnu plateb s tvými fakturami a navrhne, které jsou zaplacené. Ty je zkontroluješ a jedním kliknutím označíš.",
         "rowBankBadge": "Funguje i ve verzi zdarma",
         "rowBankSteps": [
-          "Stáhni výpis z banky (CSV, ABO, GPC nebo TXT)",
-          "Nahraj ho do Nastavení (Fakturo najde shody podle částky a měny)",
-          "Potvrď shody (faktury se označí jako zaplacené až po tvém potvrzení)"
+          {
+            "title": "Stáhni výpis z banky",
+            "text": "CSV, ABO, GPC nebo TXT"
+          },
+          {
+            "title": "Nahraj ho do Nastavení",
+            "text": "Fakturo najde shody podle částky a měny"
+          },
+          {
+            "title": "Potvrď shody",
+            "text": "Faktury se označí jako zaplacené až po tvém potvrzení"
+          }
         ],
         "rowBankNote": "Fakturo se k tvé bance nepřipojuje a nevidí tvůj účet. Pracuje jen s výpisem, který sám nahraješ.",
         "rowAutoTag": "Automatizace",
@@ -439,6 +448,10 @@
           {
             "q": "Co se stane s mými daty, když appku přestanu používat?",
             "a": "Nic — jsou pořád tvoje. Export všech faktur do PDF nebo CSV je součástí i plánu zdarma, takže tě appka nikdy nedrží jako rukojmí."
+          },
+          {
+            "q": "Napojí se Fakturo na moji banku?",
+            "a": "Ne. Výpis si stáhneš v internetovém bankovnictví a nahraješ ho. Fakturo porovná částky a měnu s tvými fakturami a shody ti nabídne k potvrzení."
           }
         ],
         "showcaseKicker": "Appka zevnitř",
@@ -2540,8 +2553,8 @@
             "text": "Save client details, add items and download a PDF. Reuse the same details for your next job."
           },
           {
-            "title": "Paid? You will see it from the statement",
-            "text": "Upload a bank statement and Fakturo suggests which invoices are paid. You confirm it."
+            "title": "Paid? You’ll see it from the statement",
+            "text": "Upload a bank statement and Fakturo suggests which invoices are paid. You confirm them."
           },
           {
             "title": "No busywork",
@@ -2555,13 +2568,22 @@
         "rowSpeedTitle": "From your details to a finished invoice",
         "rowSpeedText": "Templates, client and item autocomplete, VAT rates for your country. Fakturo remembers how you work and offers what you actually use.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Who paid? Upload a statement and you will see.",
-        "rowBankText": "Download a statement from your online banking and upload it to Fakturo. The app compares payment amounts and currencies with your invoices and suggests which ones are paid. You review them and mark them paid with one click.",
-        "rowBankBadge": "Works in the free plan too",
+        "rowBankTitle": "Who paid? Upload a statement and you’ll see.",
+        "rowBankText": "Download a statement from your online banking and upload it to Fakturo. The app compares payment amounts and currencies with your invoices and suggests which ones are paid. You review them and mark them paid with a single click.",
+        "rowBankBadge": "Works on the free plan too",
         "rowBankSteps": [
-          "Download a bank statement (CSV, ABO, GPC or TXT)",
-          "Upload it in Settings (Fakturo finds matches by amount and currency)",
-          "Confirm the matches (invoices are marked paid only after you confirm)"
+          {
+            "title": "Download a statement from your bank",
+            "text": "CSV, ABO, GPC or TXT"
+          },
+          {
+            "title": "Upload it in Settings",
+            "text": "Fakturo finds matches by amount and currency"
+          },
+          {
+            "title": "Confirm the matches",
+            "text": "Invoices are marked as paid only after you confirm"
+          }
         ],
         "rowBankNote": "Fakturo does not connect to your bank and cannot see your account. It only works with the statement you upload yourself.",
         "rowAutoTag": "Automation",
@@ -2635,6 +2657,10 @@
           {
             "q": "What happens to my data if I stop using the app?",
             "a": "Nothing — it’s still yours. Exporting every invoice to PDF or CSV is included even in the free plan, so the app never holds you hostage."
+          },
+          {
+            "q": "Does Fakturo connect to my bank?",
+            "a": "No. You download a statement from your online banking and upload it. Fakturo compares amounts and currencies with your invoices and offers the matches for you to confirm."
           }
         ],
         "showcaseKicker": "Inside the app",
@@ -4025,7 +4051,7 @@
         "remindersUpsellTitle": "Automatic reminders",
         "remindersUpsell": "Fakturo sends your client a reminder before and after the due date — part of the Pro plan.",
         "matchingTitle": "Manual payment matching",
-        "matchingText": "Upload a bank statement and Fakturo suggests which invoices are paid.",
+        "matchingText": "Upload a bank statement and Fakturo will suggest which invoices are paid.",
         "exportTitle": "Data export",
         "exportText": "Your data is yours. Open the CSV in Excel; download PDFs from each invoice.",
         "exportInvoices": "Invoices (CSV)",
@@ -4534,8 +4560,8 @@
             "text": "Speichere Kundendaten, ergänze Positionen und lade ein PDF herunter. Beim nächsten Auftrag verwendest du dieselben Angaben erneut."
           },
           {
-            "title": "Bezahlt? Das siehst du am Auszug",
-            "text": "Du lädst einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
+            "title": "Bezahlt? Siehst du am Kontoauszug",
+            "text": "Lade einen Kontoauszug hoch und Fakturo schlägt vor, welche Rechnungen bezahlt sind. Du bestätigst es."
           },
           {
             "title": "Keine Handarbeit",
@@ -4549,13 +4575,22 @@
         "rowSpeedTitle": "Von deinen Angaben zur fertigen Rechnung",
         "rowSpeedText": "Vorlagen, Autovervollständigung für Kunden und Positionen, Umsatzsteuersätze für dein Land. Fakturo merkt sich, wie du arbeitest, und schlägt vor, was du wirklich nutzt.",
         "rowBankTag": "Bank",
-        "rowBankTitle": "Wer hat bezahlt? Lade den Auszug hoch und du siehst es.",
-        "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Betrag und Währung der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
-        "rowBankBadge": "Funktioniert auch im kostenlosen Tarif",
+        "rowBankTitle": "Wer hat bezahlt? Lade einen Kontoauszug hoch und du siehst es.",
+        "rowBankText": "Lade einen Kontoauszug aus deinem Online-Banking herunter und lade ihn in Fakturo hoch. Die App vergleicht Beträge und Währungen der Zahlungen mit deinen Rechnungen und schlägt vor, welche bezahlt sind. Du prüfst sie und markierst sie mit einem Klick.",
+        "rowBankBadge": "Funktioniert auch in der kostenlosen Version",
         "rowBankSteps": [
-          "Lade einen Kontoauszug herunter (CSV, ABO, GPC oder TXT)",
-          "Lade ihn in den Einstellungen hoch (Fakturo findet Übereinstimmungen nach Betrag und Währung)",
-          "Bestätige die Übereinstimmungen (Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert)"
+          {
+            "title": "Kontoauszug von der Bank herunterladen",
+            "text": "CSV, ABO, GPC oder TXT"
+          },
+          {
+            "title": "In den Einstellungen hochladen",
+            "text": "Fakturo findet Treffer nach Betrag und Währung"
+          },
+          {
+            "title": "Treffer bestätigen",
+            "text": "Rechnungen werden erst nach deiner Bestätigung als bezahlt markiert"
+          }
         ],
         "rowBankNote": "Fakturo verbindet sich nicht mit deiner Bank und sieht dein Konto nicht. Es arbeitet nur mit dem Auszug, den du selbst hochlädst.",
         "rowAutoTag": "Automatisierung",
@@ -4629,6 +4664,10 @@
           {
             "q": "Was passiert mit meinen Daten, wenn ich die App nicht mehr nutze?",
             "a": "Nichts – sie gehören weiterhin dir. Der Export aller Rechnungen als PDF oder CSV ist selbst im kostenlosen Tarif enthalten, deshalb hält dich die App nie als Geisel."
+          },
+          {
+            "q": "Verbindet sich Fakturo mit meiner Bank?",
+            "a": "Nein. Den Kontoauszug lädst du im Online-Banking herunter und lädst ihn hoch. Fakturo vergleicht Beträge und Währungen mit deinen Rechnungen und bietet dir die Treffer zur Bestätigung an."
           }
         ],
         "showcaseKicker": "Die App von innen",
@@ -6645,14 +6684,23 @@
         "rowSpeedText": "Modèles, saisie automatique des clients et des lignes, taux de TVA de votre pays. Fakturo retient votre façon de travailler et propose ce que vous utilisez vraiment.",
         "rowBankTag": "Banque",
         "rowBankTitle": "Qui a payé ? Importez un relevé et vous le verrez.",
-        "rowBankText": "Téléchargez un relevé depuis votre banque en ligne et importez-le dans Fakturo. L’application compare les montants et les devises des paiements avec vos factures et propose celles qui sont payées. Vous les vérifiez et les marquez d’un clic.",
-        "rowBankBadge": "Fonctionne aussi dans la formule gratuite",
+        "rowBankText": "Téléchargez un relevé depuis votre banque en ligne et importez-le dans Fakturo. L’application compare les montants et les devises des paiements avec vos factures et propose celles qui sont payées. Vous les vérifiez et les marquez en un clic.",
+        "rowBankBadge": "Fonctionne aussi dans la version gratuite",
         "rowBankSteps": [
-          "Téléchargez un relevé bancaire (CSV, ABO, GPC ou TXT)",
-          "Importez-le dans les paramètres (Fakturo trouve les correspondances selon le montant et la devise)",
-          "Confirmez les correspondances (les factures ne sont marquées comme payées qu’après votre confirmation)"
+          {
+            "title": "Téléchargez un relevé bancaire",
+            "text": "CSV, ABO, GPC ou TXT"
+          },
+          {
+            "title": "Importez-le dans les réglages",
+            "text": "Fakturo trouve les correspondances par montant et devise"
+          },
+          {
+            "title": "Confirmez les correspondances",
+            "text": "Les factures ne sont marquées comme payées qu’après votre confirmation"
+          }
         ],
-        "rowBankNote": "Fakturo ne se connecte pas à votre banque et ne voit pas votre compte. Il n’utilise que le relevé que vous importez vous-même.",
+        "rowBankNote": "Fakturo ne se connecte pas à votre banque et ne voit pas votre compte. Il travaille uniquement avec le relevé que vous importez vous-même.",
         "rowAutoTag": "Automatisation",
         "rowAutoTitle": "Des factures récurrentes sans effort",
         "rowAutoText": "Un forfait mensuel avec un client ? Définissez un rythme : Fakturo émet et envoie la facture de lui-même.",
@@ -6724,6 +6772,10 @@
           {
             "q": "Que deviennent mes données si je n’utilise plus l’application ?",
             "a": "Rien : elles restent à vous. L’export de toutes les factures en PDF ou CSV est inclus même dans la formule gratuite, l’application ne vous prend donc jamais en otage."
+          },
+          {
+            "q": "Fakturo se connecte-t-il à ma banque ?",
+            "a": "Non. Vous téléchargez un relevé depuis votre banque en ligne et vous l’importez. Fakturo compare les montants et les devises avec vos factures, puis vous propose les correspondances à confirmer."
           }
         ],
         "showcaseKicker": "Dans l’application",
@@ -8215,7 +8267,7 @@
         "remindersUpsellTitle": "Relances automatiques",
         "remindersUpsell": "Fakturo envoie une relance à votre client avant et après l’échéance : inclus dans la formule Pro.",
         "matchingTitle": "Rapprochement manuel des paiements",
-        "matchingText": "Importez un relevé bancaire et Fakturo propose les factures qui sont payées.",
+        "matchingText": "Importez un relevé bancaire et Fakturo proposera les factures qui sont payées.",
         "exportTitle": "Export des données",
         "exportText": "Vos données vous appartiennent. Ouvrez le CSV dans Excel ; téléchargez les PDF depuis chaque facture.",
         "exportInvoices": "Factures (CSV)",
@@ -8825,7 +8877,7 @@
             "text": "Guarda los datos del cliente, añade conceptos y descarga el PDF. Reutiliza los mismos datos en tu próximo trabajo."
           },
           {
-            "title": "¿Pagada? Lo verás en el extracto",
+            "title": "¿Pagado? Lo verás en el extracto",
             "text": "Subes un extracto bancario y Fakturo sugiere qué facturas están pagadas. Tú lo confirmas."
           },
           {
@@ -8840,15 +8892,24 @@
         "rowSpeedTitle": "De tus datos a una factura terminada",
         "rowSpeedText": "Plantillas, autocompletado de clientes y artículos, tipos de IVA de tu país. Fakturo recuerda cómo trabajas y te ofrece lo que realmente usas.",
         "rowBankTag": "Banco",
-        "rowBankTitle": "¿Quién ha pagado? Sube el extracto y lo verás.",
-        "rowBankText": "Descarga un extracto de tu banca en línea y súbelo a Fakturo. La aplicación compara los importes y las divisas de los pagos con tus facturas y sugiere cuáles están pagadas. Tú las revisas y las marcas con un clic.",
+        "rowBankTitle": "¿Quién ha pagado? Sube un extracto y lo verás.",
+        "rowBankText": "Descarga un extracto de tu banca en línea y súbelo a Fakturo. La aplicación compara los importes y las divisas de los pagos con tus facturas y sugiere cuáles están pagadas. Tú las revisas y las marcas con un solo clic.",
         "rowBankBadge": "También funciona en la versión gratuita",
         "rowBankSteps": [
-          "Descarga un extracto bancario (CSV, ABO, GPC o TXT)",
-          "Súbelo en Ajustes (Fakturo encuentra coincidencias por importe y divisa)",
-          "Confirma las coincidencias (las facturas se marcan como pagadas solo después de tu confirmación)"
+          {
+            "title": "Descarga un extracto del banco",
+            "text": "CSV, ABO, GPC o TXT"
+          },
+          {
+            "title": "Súbelo en Ajustes",
+            "text": "Fakturo encuentra coincidencias por importe y divisa"
+          },
+          {
+            "title": "Confirma las coincidencias",
+            "text": "Las facturas se marcan como pagadas solo después de tu confirmación"
+          }
         ],
-        "rowBankNote": "Fakturo no se conecta a tu banco ni ve tu cuenta. Solo trabaja con el extracto que subes tú.",
+        "rowBankNote": "Fakturo no se conecta a tu banco ni ve tu cuenta. Solo trabaja con el extracto que tú mismo subes.",
         "rowAutoTag": "Automatización",
         "rowAutoTitle": "Facturas periódicas sin trabajo extra",
         "rowAutoText": "¿Tienes un contrato mensual con un cliente? Configura un calendario: Fakturo se encarga de generar y enviar la factura automáticamente.",
@@ -8920,6 +8981,10 @@
           {
             "q": "¿Qué pasa con mis datos si dejo de usar la app?",
             "a": "Nada: sigue siendo tuyo. La exportación de todas las facturas a PDF o CSV está incluida incluso en el plan gratuito, así que la app nunca te tiene atado."
+          },
+          {
+            "q": "¿Se conecta Fakturo a mi banco?",
+            "a": "No. Descargas el extracto de tu banca en línea y lo subes. Fakturo compara importes y divisas con tus facturas y te ofrece las coincidencias para que las confirmes."
           }
         ],
         "showcaseKicker": "Dentro de la app",
@@ -10310,7 +10375,7 @@
         "remindersUpsellTitle": "Recordatorios automáticos",
         "remindersUpsell": "Fakturo Envía a tu cliente un recordatorio antes y después de la fecha de vencimiento — forma parte del plan Pro.",
         "matchingTitle": "Conciliación manual de pagos",
-        "matchingText": "Sube un extracto bancario y Fakturo sugiere qué facturas están pagadas.",
+        "matchingText": "Sube un extracto bancario y Fakturo sugerirá qué facturas están pagadas.",
         "exportTitle": "Exportación de datos",
         "exportText": "Tus datos son tuyos. Abre el archivo CSV en Excel; descarga los PDF de cada factura.",
         "exportInvoices": "Facturas (CSV)",
@@ -10921,7 +10986,7 @@
           },
           {
             "title": "Pagata? Lo vedi dall’estratto conto",
-            "text": "Carichi un estratto conto e Fakturo propone quali fatture sono pagate. Lo confermi tu."
+            "text": "Carichi un estratto conto e Fakturo suggerisce quali fatture sono pagate. Tu confermi."
           },
           {
             "title": "Niente lavoro superfluo",
@@ -10935,13 +11000,22 @@
         "rowSpeedTitle": "Dai tuoi dati alla fattura completa",
         "rowSpeedText": "Modelli, completamento automatico di clienti e articoli, aliquote IVA del tuo Paese. Fakturo ricorda come lavori e ti propone proprio quello che usi davvero.",
         "rowBankTag": "Banca",
-        "rowBankTitle": "Chi ha pagato? Carica l’estratto conto e lo vedi.",
-        "rowBankText": "Scarica un estratto conto dal tuo internet banking e caricalo su Fakturo. L’app confronta importi e valute dei pagamenti con le tue fatture e propone quali sono pagate. Le controlli e le contrassegni con un clic.",
+        "rowBankTitle": "Chi ha pagato? Carica un estratto conto e lo vedi.",
+        "rowBankText": "Scarica un estratto conto dall’home banking e caricalo in Fakturo. L’app confronta importi e valute dei pagamenti con le tue fatture e suggerisce quali sono pagate. Tu le controlli e le segni con un clic.",
         "rowBankBadge": "Funziona anche nella versione gratuita",
         "rowBankSteps": [
-          "Scarica un estratto conto bancario (CSV, ABO, GPC o TXT)",
-          "Caricalo in Impostazioni (Fakturo trova le corrispondenze in base a importo e valuta)",
-          "Conferma le corrispondenze (le fatture vengono contrassegnate come pagate solo dopo la tua conferma)"
+          {
+            "title": "Scarica un estratto conto dalla banca",
+            "text": "CSV, ABO, GPC o TXT"
+          },
+          {
+            "title": "Caricalo nelle Impostazioni",
+            "text": "Fakturo trova le corrispondenze per importo e valuta"
+          },
+          {
+            "title": "Conferma le corrispondenze",
+            "text": "Le fatture vengono contrassegnate come pagate solo dopo la tua conferma"
+          }
         ],
         "rowBankNote": "Fakturo non si collega alla tua banca e non vede il tuo conto. Lavora solo con l’estratto conto che carichi tu.",
         "rowAutoTag": "Automazione",
@@ -11015,6 +11089,10 @@
           {
             "q": "Cosa succede ai miei dati se smetto di usare l’app?",
             "a": "Niente: è ancora tutta tua. L’esportazione di ogni fattura in formato PDF o CSV è inclusa anche nel piano gratuito, quindi l’app non ti tiene mai in ostaggio."
+          },
+          {
+            "q": "Fakturo si collega alla mia banca?",
+            "a": "No. Scarichi l’estratto conto dall’home banking e lo carichi. Fakturo confronta importi e valute con le tue fatture e ti propone le corrispondenze da confermare."
           }
         ],
         "showcaseKicker": "All’interno dell’app",
@@ -12405,7 +12483,7 @@
         "remindersUpsellTitle": "Promemoria automatici",
         "remindersUpsell": "Fakturo invia al tuo cliente un promemoria prima e dopo la data di scadenza — inclusa nel piano Pro.",
         "matchingTitle": "Abbinamento manuale dei pagamenti",
-        "matchingText": "Carica un estratto conto e Fakturo propone quali fatture sono pagate.",
+        "matchingText": "Carica un estratto conto e Fakturo suggerirà quali fatture sono pagate.",
         "exportTitle": "Esportazione dei dati",
         "exportText": "I tuoi dati sono tuoi. Apri il file CSV in Excel; scarica i PDF di ogni fattura.",
         "exportInvoices": "Fatture (CSV)",
@@ -13015,7 +13093,7 @@
             "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
           },
           {
-            "title": "Opłacone? Zobaczysz to z wyciągu",
+            "title": "Opłacone? Zobaczysz to na wyciągu",
             "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje, które faktury są opłacone. Ty to potwierdzasz."
           },
           {
@@ -13031,12 +13109,21 @@
         "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Kto zapłacił? Wgraj wyciąg i zobaczysz.",
-        "rowBankText": "Pobierz wyciąg z bankowości internetowej i wgraj go do Fakturo. Aplikacja porówna kwoty i waluty płatności z Twoimi fakturami i zaproponuje, które są opłacone. Sprawdzisz je i jednym kliknięciem oznaczysz.",
-        "rowBankBadge": "Działa także w wersji bezpłatnej",
+        "rowBankText": "Pobierz wyciąg z bankowości internetowej i wgraj go do Fakturo. Aplikacja porówna kwoty i waluty płatności z Twoimi fakturami i zaproponuje, które są opłacone. Ty je sprawdzisz i jednym kliknięciem oznaczysz.",
+        "rowBankBadge": "Działa także w wersji darmowej",
         "rowBankSteps": [
-          "Pobierz wyciąg bankowy (CSV, ABO, GPC lub TXT)",
-          "Wgraj go w Ustawieniach (Fakturo znajdzie dopasowania według kwoty i waluty)",
-          "Potwierdź dopasowania (faktury zostaną oznaczone jako opłacone dopiero po Twoim potwierdzeniu)"
+          {
+            "title": "Pobierz wyciąg z banku",
+            "text": "CSV, ABO, GPC lub TXT"
+          },
+          {
+            "title": "Wgraj go w Ustawieniach",
+            "text": "Fakturo znajdzie zgodności według kwoty i waluty"
+          },
+          {
+            "title": "Potwierdź zgodności",
+            "text": "Faktury zostaną oznaczone jako opłacone dopiero po Twoim potwierdzeniu"
+          }
         ],
         "rowBankNote": "Fakturo nie łączy się z Twoim bankiem i nie widzi Twojego konta. Pracuje tylko z wyciągiem, który sam wgrywasz.",
         "rowAutoTag": "Automatyzacja",
@@ -13110,6 +13197,10 @@
           {
             "q": "Co stanie się z moimi danymi, jeśli przestanę korzystać z aplikacji?",
             "a": "Nic – to wciąż twoje. Eksport każdej faktury do formatu PDF lub CSV jest dostępny nawet w darmowym planie, więc aplikacja nigdy cię nie ogranicza."
+          },
+          {
+            "q": "Czy Fakturo łączy się z moim bankiem?",
+            "a": "Nie. Wyciąg pobierasz z bankowości internetowej i wgrywasz go do Fakturo. Aplikacja porówna kwoty i waluty z Twoimi fakturami i zaproponuje zgodności do potwierdzenia."
           }
         ],
         "showcaseKicker": "W aplikacji",
@@ -15126,12 +15217,21 @@
         "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
         "rowBankTag": "Bank",
         "rowBankTitle": "Wie heeft betaald? Upload een afschrift en je ziet het.",
-        "rowBankText": "Download een afschrift uit je internetbankieren en upload het naar Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
+        "rowBankText": "Download een afschrift uit je internetbankieren en upload het in Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
         "rowBankBadge": "Werkt ook in de gratis versie",
         "rowBankSteps": [
-          "Download een bankafschrift (CSV, ABO, GPC of TXT)",
-          "Upload het in Instellingen (Fakturo vindt overeenkomsten op bedrag en valuta)",
-          "Bevestig de overeenkomsten (facturen worden pas als betaald gemarkeerd na jouw bevestiging)"
+          {
+            "title": "Download een afschrift van je bank",
+            "text": "CSV, ABO, GPC of TXT"
+          },
+          {
+            "title": "Upload het in Instellingen",
+            "text": "Fakturo vindt matches op bedrag en valuta"
+          },
+          {
+            "title": "Bevestig de matches",
+            "text": "Facturen worden pas als betaald gemarkeerd nadat jij bevestigt"
+          }
         ],
         "rowBankNote": "Fakturo maakt geen verbinding met je bank en ziet je rekening niet. Het werkt alleen met het afschrift dat je zelf uploadt.",
         "rowAutoTag": "Automatisering",
@@ -15205,6 +15305,10 @@
           {
             "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
             "a": "Niets — het blijft van jou. Het exporteren van elke factuur naar PDF of CSV zit zelfs in het gratis abonnement inbegrepen, dus de app houdt je nooit in zijn greep."
+          },
+          {
+            "q": "Maakt Fakturo verbinding met mijn bank?",
+            "a": "Nee. Je downloadt een afschrift uit je internetbankieren en uploadt het. Fakturo vergelijkt bedragen en valuta’s met je facturen en biedt de matches ter bevestiging aan."
           }
         ],
         "showcaseKicker": "In de app",
@@ -17205,7 +17309,7 @@
             "text": "Guarda os dados do cliente, acrescenta os itens e descarrega o PDF. Reutiliza os mesmos dados no próximo trabalho."
           },
           {
-            "title": "Pago? Vês isso no extrato",
+            "title": "Pago? Vês no extrato",
             "text": "Carregas um extrato bancário e o Fakturo sugere quais as faturas pagas. Tu confirmas."
           },
           {
@@ -17220,13 +17324,22 @@
         "rowSpeedTitle": "Dos teus dados à fatura concluída",
         "rowSpeedText": "Modelos, preenchimento automático de clientes e artigos, taxas de IVA para o teu país. O Fakturo lembra-se de como trabalhas e oferece-te o que realmente usas.",
         "rowBankTag": "Banco",
-        "rowBankTitle": "Quem pagou? Carrega o extrato e vais ver.",
-        "rowBankText": "Transfere um extrato do teu banco online e carrega-o no Fakturo. A aplicação compara os montantes e as moedas dos pagamentos com as tuas faturas e sugere quais estão pagas. Tu verificas e marcas com um clique.",
+        "rowBankTitle": "Quem pagou? Carrega um extrato e vais ver.",
+        "rowBankText": "Descarrega um extrato da tua banca online e carrega-o no Fakturo. A aplicação compara os valores e as moedas dos pagamentos com as tuas faturas e sugere quais estão pagas. Tu verificas e marcas com um clique.",
         "rowBankBadge": "Funciona também na versão gratuita",
         "rowBankSteps": [
-          "Transfere um extrato bancário (CSV, ABO, GPC ou TXT)",
-          "Carrega-o nas Definições (o Fakturo encontra correspondências por montante e moeda)",
-          "Confirma as correspondências (as faturas só são marcadas como pagas depois da tua confirmação)"
+          {
+            "title": "Descarrega um extrato do banco",
+            "text": "CSV, ABO, GPC ou TXT"
+          },
+          {
+            "title": "Carrega-o nas Definições",
+            "text": "O Fakturo encontra correspondências por valor e moeda"
+          },
+          {
+            "title": "Confirma as correspondências",
+            "text": "As faturas só são marcadas como pagas depois da tua confirmação"
+          }
         ],
         "rowBankNote": "O Fakturo não se liga ao teu banco e não vê a tua conta. Trabalha apenas com o extrato que tu próprio carregas.",
         "rowAutoTag": "Automação",
@@ -17300,6 +17413,10 @@
           {
             "q": "O que acontece aos meus dados se eu deixar de usar a aplicação?",
             "a": "Nada — continua a ser teu. A exportação de todas as faturas para PDF ou CSV está incluída até no plano gratuito, por isso a aplicação nunca te mantém refém."
+          },
+          {
+            "q": "O Fakturo liga-se ao meu banco?",
+            "a": "Não. Descarregas o extrato da tua banca online e carregas-o. O Fakturo compara valores e moedas com as tuas faturas e apresenta as correspondências para confirmares."
           }
         ],
         "showcaseKicker": "Dentro da aplicação",
@@ -18690,7 +18807,7 @@
         "remindersUpsellTitle": "Lembretes automáticos",
         "remindersUpsell": "Fakturo Envia um lembrete ao teu cliente antes e depois da data de vencimento — faz parte do plano Pro.",
         "matchingTitle": "Correspondência manual de pagamentos",
-        "matchingText": "Carrega um extrato bancário e o Fakturo sugere quais as faturas pagas.",
+        "matchingText": "Carrega um extrato bancário e o Fakturo sugere quais as faturas que estão pagas.",
         "exportTitle": "Exportação de dados",
         "exportText": "Os teus dados são teus. Abre o ficheiro CSV no Excel; descarrega os PDFs de cada fatura.",
         "exportInvoices": "Faturas (CSV)",
@@ -19300,7 +19417,7 @@
             "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
           },
           {
-            "title": "Zaplatené? Uvidíte to z výpisu",
+            "title": "Zaplatené? Zistíte to z výpisu",
             "text": "Nahráte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené. Vy to potvrdíte."
           },
           {
@@ -19316,14 +19433,23 @@
         "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
         "rowBankTag": "Banka",
         "rowBankTitle": "Kto zaplatil? Nahrajte výpis a uvidíte.",
-        "rowBankText": "Stiahnite si výpis z internetového bankovníctva a nahrajte ho do Fakturo. Aplikácia porovná sumy a meny platieb s vašimi faktúrami a navrhne, ktoré sú zaplatené. Skontrolujete ich a jedným kliknutím označíte.",
-        "rowBankBadge": "Funguje aj vo verzii zadarmo",
+        "rowBankText": "Stiahnite si výpis z internetového bankovníctva a nahrajte ho do Fakturo. Aplikácia porovná sumy a menu platieb s vašimi faktúrami a navrhne, ktoré sú zaplatené. Vy ich skontrolujete a jedným kliknutím označíte.",
+        "rowBankBadge": "Funguje aj v bezplatnej verzii",
         "rowBankSteps": [
-          "Stiahnite výpis z banky (CSV, ABO, GPC alebo TXT)",
-          "Nahrajte ho v Nastaveniach (Fakturo nájde zhody podľa sumy a meny)",
-          "Potvrďte zhody (faktúry sa označia ako zaplatené až po vašom potvrdení)"
+          {
+            "title": "Stiahnite výpis z banky",
+            "text": "CSV, ABO, GPC alebo TXT"
+          },
+          {
+            "title": "Nahrajte ho do Nastavení",
+            "text": "Fakturo nájde zhody podľa sumy a meny"
+          },
+          {
+            "title": "Potvrďte zhody",
+            "text": "Faktúry sa označia ako zaplatené až po vašom potvrdení"
+          }
         ],
-        "rowBankNote": "Fakturo sa k vašej banke nepripája a nevidí váš účet. Pracuje len s výpisom, ktorý nahrajete sami.",
+        "rowBankNote": "Fakturo sa k vašej banke nepripája a nevidí váš účet. Pracuje len s výpisom, ktorý sami nahráte.",
         "rowAutoTag": "Automatizácia",
         "rowAutoTitle": "Opakované faktúry bez námahy",
         "rowAutoText": "Máte s klientom dohodnutý mesačný paušál? Nastavte si harmonogram – aplikácia „Fakturo“ sama vystaví a odošle faktúru.",
@@ -19395,6 +19521,10 @@
           {
             "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
             "a": "Vôbec nič – stále je to vaše. Export každej faktúry do formátu PDF alebo CSV je zahrnutý aj v bezplatnom pláne, takže aplikácia vás nikdy nebude držať ako rukojemníka."
+          },
+          {
+            "q": "Pripojí sa Fakturo na moju banku?",
+            "a": "Nie. Výpis si stiahnete v internetovom bankovníctve a nahráte ho. Fakturo porovná sumy a menu s vašimi faktúrami a zhody vám ponúkne na potvrdenie."
           }
         ],
         "showcaseKicker": "V aplikácii",

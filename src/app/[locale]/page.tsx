@@ -54,8 +54,12 @@ const C = {
   green: '#16a34a', greenSoft: '#dcfce7',
   gold: '#EAB308', goldDark: '#A16207', goldSoft: '#FEF9C3',
 }
-const disp = { letterSpacing: -2, fontWeight: 600 }
-const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
+const disp = { letterSpacing: '-0.04em', fontWeight: 600 }
+const padX = 'clamp(20px, 5vw, 32px)'
+const cont: React.CSSProperties = { maxWidth: 1180, margin: '0 auto', padding: `0 ${padX}` }
+// Plynulá velikost: na mobilu se nadpis vejde s textem sekce, na desktopu zůstane velký.
+const displayH2: React.CSSProperties = { ...disp, fontSize: 'clamp(1.85rem, 4.2vw, 3.25rem)', lineHeight: 1.08, margin: 0 }
+const displayH3: React.CSSProperties = { ...disp, fontSize: 'clamp(1.45rem, 3.2vw, 2.5rem)', lineHeight: 1.12, margin: 0, marginBottom: 16, letterSpacing: '-0.03em' }
 const pageStyle: React.CSSProperties = {
   background: FK.canvas, color: C.fg,
   fontFamily: "var(--font-dm-sans), -apple-system, system-ui, sans-serif",
@@ -97,7 +101,7 @@ const ctaPrimaryStyle: React.CSSProperties = { background: C.bg, color: C.fg, pa
 function Hero() {
   const t = useTranslations('home')
   return (
-    <section style={{ padding: '88px 0 64px', position: 'relative', overflow: 'hidden' }}>
+    <section style={{ padding: 'clamp(48px, 9vw, 88px) 0 clamp(40px, 6vw, 64px)', position: 'relative', overflow: 'hidden' }}>
       <div style={{
         position: 'absolute', top: -180, left: '50%', transform: 'translateX(-50%)',
         width: 900, height: 560, pointerEvents: 'none',
@@ -125,32 +129,41 @@ function Hero() {
 
 function FeatureRow({ tag, title, text, reverse, extra, children }: { tag:string; title:string; text:string; reverse?:boolean; extra?:React.ReactNode; children:React.ReactNode }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: '64px 0', borderBottom: `1px solid ${C.border}` }}>
-      <div style={{ order: reverse ? 2 : 1 }}>
+    <div className="grid grid-cols-1 md:grid-cols-[5fr_6fr] gap-8 md:gap-16" style={{ alignItems: 'center', padding: 'clamp(36px, 6vw, 64px) 0', borderBottom: `1px solid ${C.border}` }}>
+      <div className={reverse ? 'md:order-2' : undefined}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{tag}</div>
-        <h3 style={{ ...disp, fontSize: 40, margin: 0, marginBottom: 16, lineHeight: 1.1, letterSpacing: -1.5 }}>{title}</h3>
-        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: extra ? 16 : 24, maxWidth: 460 }}>{text}</p>
+        <h3 style={displayH3}>{title}</h3>
+        <p style={{ fontSize: 17, lineHeight: 1.55, color: C.muted, margin: 0, marginBottom: extra ? 20 : 24, maxWidth: 460 }}>{text}</p>
         {extra}
       </div>
-      <div aria-hidden data-nosnippet="" style={{ order: reverse ? 1 : 2 }}>{children}</div>
+      <div aria-hidden data-nosnippet="" className={reverse ? 'md:order-1' : undefined}>{children}</div>
     </div>
   )
 }
 
-function BankRowExtra() {
+function BankDetails() {
   const t = useTranslations('home')
-  const steps = t.raw('rowBankSteps') as string[]
+  const steps = t.raw('rowBankSteps') as { title: string; text: string }[]
   return (
-    <div style={{ maxWidth: 460, marginBottom: 24 }}>
-      <p style={{ display: 'inline-block', margin: '0 0 16px', padding: '4px 10px', borderRadius: 999, background: C.greenSoft, color: C.green, fontSize: 12, fontWeight: 600 }}>{t('rowBankBadge')}</p>
-      <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'grid', gap: 8 }}>
+    <div style={{ maxWidth: 460 }}>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 12px', borderRadius: 999, background: C.greenSoft, color: C.green, fontSize: 13, fontWeight: 600 }}>
+        <Check size={14} strokeWidth={2.75} aria-hidden />
+        {t('rowBankBadge')}
+      </div>
+      <ol style={{ listStyle: 'none', padding: 0, margin: '22px 0 0' }}>
         {steps.map((step, i) => (
-          <li key={i} style={{ fontSize: 15, lineHeight: 1.55, color: C.muted }}>
-            {i + 1}) {step}
+          <li key={step.title} style={{ display: 'flex', gap: 14, marginBottom: 16, alignItems: 'flex-start' }}>
+            <span style={{ width: 28, height: 28, borderRadius: 999, border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: C.fg, flexShrink: 0 }}>{i + 1}</span>
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 600, color: C.fg, lineHeight: 1.3 }}>{step.title}</div>
+              <div style={{ fontSize: 13, color: C.muted, marginTop: 2, lineHeight: 1.4 }}>{step.text}</div>
+            </div>
           </li>
         ))}
       </ol>
-      <p style={{ fontSize: 14, lineHeight: 1.55, color: C.muted, margin: 0 }}>{t('rowBankNote')}</p>
+      <p style={{ borderLeft: `3px solid ${C.greenSoft}`, padding: '4px 0 4px 14px', fontSize: 13, color: C.muted, lineHeight: 1.5, margin: '8px 0 0' }}>
+        {t('rowBankNote')}
+      </p>
     </div>
   )
 }
@@ -185,30 +198,62 @@ function InvoiceMock() {
 
 function BankMock() {
   const t = useTranslations('demo')
+  const tc = useTranslations('common')
+  const locale = useLocale()
   const money = useDemoMoney()
-  const txs = [
-    { from: t('customerName'), amount: 24850, vs: '2026042', match: '2026/042', hl: true },
-    { from: t('payer2'), amount: 18200, vs: '2026041', match: '2026/041', hl: false },
-    { from: t('payer3'), amount: 12000, vs: '2026040', match: '2026/040', hl: false },
-    { from: t('payer4'), amount: -849, vs: '—', match: null, hl: false },
+  const matches = [
+    { name: t('customerName'), number: '2026/042', date: '2026-11-10', amount: 24850 },
+    { name: t('payer2'), number: '2026/040', date: '2026-11-07', amount: 7600 },
   ]
+  const banks = ['Fio banka', 'ČSOB', 'Komerční banka', 'Česká spořitelna', 'Raiffeisenbank', 'Air Bank', 'mBank', 'UniCredit', 'Moneta']
   return (
-    <div style={{ background: C.bg, borderRadius: 14, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
+    <div style={{ background: C.bg, borderRadius: 16, border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(15,15,30,0.06)', padding: 24 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
         <span style={{ width: 8, height: 8, borderRadius: 999, background: C.green, display: 'block' }} />
-        <span style={{ fontSize: 12, color: C.muted, fontWeight: 500 }}>{t('bankUploaded')}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: C.fg }}>{t('matchingTitle')}</span>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {txs.map((tx, i) => (
-          <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 14px', borderRadius: 10, background: tx.hl ? C.primarySoft : C.bgSoft, border: tx.hl ? `1px solid ${C.primary}33` : `1px solid ${C.border}` }}>
-            <div><div style={{ fontSize: 13, fontWeight: 600 }}>{tx.from}</div><div style={{ fontSize: 11, color: C.muted }}>{t('reference', { ref: tx.vs })}</div></div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: tx.amount > 0 ? C.green : C.fg2 }}>{tx.amount > 0 ? '+' : '−'}{money(Math.abs(tx.amount))}</div>
-              {tx.match ? <div style={{ fontSize: 10, color: C.primary, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}><Check size={11} strokeWidth={2.75} aria-hidden />{t('matched', { number: tx.match })}</div> : <div style={{ fontSize: 10, color: C.muted }}>—</div>}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', borderRadius: 10, border: `1px dashed ${C.borderStrong}`, marginBottom: 12 }}>
+        <span style={{ fontSize: 13, color: C.muted }}>{t('statementLabel')}</span>
+        <span style={{ fontSize: 13, fontWeight: 600, color: C.fg, display: 'flex', alignItems: 'center', gap: 4 }}>
+          {t('statementFile')}
+          <Check size={14} strokeWidth={2.75} color={C.green} aria-hidden />
+        </span>
+      </div>
+      {locale === 'cs' && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+          {banks.map(b => (
+            <span key={b} style={{ fontSize: 11, color: C.muted, background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 999, padding: '3px 8px' }}>{b}</span>
+          ))}
+        </div>
+      )}
+      <p style={{ fontSize: 13, color: C.fg2, margin: '0 0 12px' }}>
+        {t('loadedSummary', { transactions: 3, invoices: 2 })}
+      </p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
+        {matches.map(m => (
+          <div key={m.number} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 14px', borderRadius: 10, background: C.greenSoft, border: '1px solid #bbf7d0' }}>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 600 }}>{m.name}</div>
+              <div style={{ fontSize: 11, color: C.muted }}>#{m.number} · {m.date}</div>
+            </div>
+            <div style={{ textAlign: 'right', flexShrink: 0 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, color: C.green }}>{money(m.amount)}</div>
+              <div style={{ fontSize: 11, color: C.green, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 3 }}>
+                <Check size={11} strokeWidth={2.75} aria-hidden />
+                {t('amountMatch')}
+              </div>
             </div>
           </div>
         ))}
       </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: C.primary, color: C.bg, fontSize: 13, fontWeight: 600, padding: '10px 16px', borderRadius: 10 }}>
+          <Check size={14} strokeWidth={2.75} aria-hidden />
+          {t('markPaid', { count: 2 })}
+        </span>
+        <span style={{ fontSize: 13, color: C.muted }}>{tc('cancel')}</span>
+      </div>
+      <p style={{ fontSize: 11, color: C.muted, margin: 0, lineHeight: 1.45 }}>{t('matchingCaption')}</p>
     </div>
   )
 }
@@ -249,10 +294,10 @@ function Highlights() {
   const t = useTranslations('home')
   const items = t.raw('highlights') as Item[]
   return (
-    <section style={{ ...cont, padding: '0 32px 64px' }}>
+    <section style={{ ...cont, padding: `0 ${padX} clamp(40px, 6vw, 64px)` }}>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {items.map((it, i) => (
-          <div key={it.title} style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 16, padding: 28 }}>
+          <div key={it.title} className="fk-lift-card" style={{ background: C.bgSoft, border: `1px solid ${C.border}`, borderRadius: 16, padding: 28 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: C.primaryDark, marginBottom: 14, letterSpacing: 1 }}>{String(i + 1).padStart(2, '0')}</div>
             <h3 style={{ fontSize: 18, fontWeight: 700, color: C.fg, margin: '0 0 8px', letterSpacing: -0.3 }}>{it.title}</h3>
             <p style={{ fontSize: 14, color: C.fg2, margin: 0, lineHeight: 1.6 }}>{it.text}</p>
@@ -266,14 +311,14 @@ function Highlights() {
 function Features() {
   const t = useTranslations('home')
   return (
-    <section id="funkce" style={{ ...cont, padding: '32px 32px 64px' }}>
+    <section id="funkce" style={{ ...cont, padding: `clamp(24px, 4vw, 32px) ${padX} clamp(40px, 6vw, 64px)` }}>
       <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto 24px' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('featuresKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 52, margin: 0, lineHeight: 1.05, letterSpacing: -2 }}>{t('featuresTitle')}</h2>
+        <h2 style={displayH2}>{t('featuresTitle')}</h2>
         <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('featuresText')}</p>
       </div>
       <FeatureRow tag={t('rowSpeedTag')} title={t('rowSpeedTitle')} text={t('rowSpeedText')} reverse><InvoiceMock /></FeatureRow>
-      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<BankRowExtra />}><BankMock /></FeatureRow>
+      <FeatureRow tag={t('rowBankTag')} title={t('rowBankTitle')} text={t('rowBankText')} extra={<BankDetails />}><BankMock /></FeatureRow>
       <FeatureRow tag={t('rowAutoTag')} title={t('rowAutoTitle')} text={t('rowAutoText')} reverse><AutoMock /></FeatureRow>
     </section>
   )
@@ -282,10 +327,10 @@ function Features() {
 function FeatureGrid() {
   const t = useTranslations('home')
   return (
-    <section style={{ ...cont, padding: '64px 32px 80px' }}>
+    <section style={{ ...cont, padding: `clamp(40px, 6vw, 64px) ${padX} clamp(48px, 8vw, 80px)` }}>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {(t.raw('grid') as Item[]).map(f => (
-          <div key={f.title} style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
+          <div key={f.title} className="fk-lift-card" style={{ padding: 28, borderRadius: 14, border: `1px solid ${C.border}`, background: C.bg }}>
             <h3 style={{ fontSize: 17, fontWeight: 600, margin: 0, marginBottom: 8, letterSpacing: -0.3 }}>{f.title}</h3>
             <p style={{ fontSize: 14, color: C.muted, margin: 0, lineHeight: 1.55 }}>{f.text}</p>
           </div>
@@ -300,19 +345,22 @@ function FAQ() {
   const locale = useLocale()
   const items = t.raw('faq') as { q: string; a: string }[]
   return (
-    <section id="faq" style={{ ...cont, padding: '32px 32px 80px', maxWidth: 880 }}>
+    <section id="faq" style={{ ...cont, padding: `clamp(24px, 4vw, 32px) ${padX} clamp(48px, 8vw, 80px)`, maxWidth: 880 }}>
       <div style={{ textAlign: 'center', marginBottom: 48 }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('faqKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 44, margin: 0, lineHeight: 1.05, letterSpacing: -1.5 }}>{t('faqTitle')}</h2>
+        <h2 style={displayH2}>{t('faqTitle')}</h2>
       </div>
-      {items.map(({ q, a }, i) => (
-        <details key={i} style={{ borderTop: `1px solid ${C.border}`, borderBottom: i===items.length-1 ? `1px solid ${C.border}` : 'none', padding: '20px 0' }}>
-          <summary style={{ fontSize: 17, fontWeight: 600, listStyle: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            {q}<span style={{ fontSize: 20, color: C.muted, fontWeight: 400 }}>+</span>
+      <div className="fk-faq">
+      {items.map(({ q, a }) => (
+        <details key={q}>
+          <summary>
+            {q}
+            <span className="fk-faq-icon" aria-hidden="true"><i /><i /></span>
           </summary>
-          <div style={{ fontSize: 15, color: C.muted, marginTop: 12, lineHeight: 1.6, maxWidth: 700 }}>{a}</div>
+          <div className="fk-faq-body">{a}</div>
         </details>
       ))}
+      </div>
       {locale === 'cs' && (
         <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '24px 0 0' }}>
           Vyzkoušej <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
@@ -327,12 +375,12 @@ function FAQ() {
 function FeatureShowcaseSection() {
   const t = useTranslations('home')
   return (
-    <section style={{ background: C.bgSoft, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: '88px 0', position: 'relative', overflow: 'hidden' }}>
+    <section style={{ background: C.bgSoft, borderTop: `1px solid ${C.border}`, borderBottom: `1px solid ${C.border}`, padding: 'clamp(56px, 8vw, 88px) 0', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: '5%', left: '50%', transform: 'translateX(-50%)', width: 900, height: 500, background: 'radial-gradient(ellipse, rgba(10,10,10,0.08), transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
       <div style={{ ...cont, position: 'relative' }}>
         <div style={{ textAlign: 'center', maxWidth: 700, margin: '0 auto 56px' }}>
           <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('showcaseKicker')}</div>
-          <h2 style={{ ...disp, fontSize: 44, margin: 0, lineHeight: 1.05, letterSpacing: -1.5 }}>{t('showcaseTitle')}</h2>
+          <h2 style={displayH2}>{t('showcaseTitle')}</h2>
           <p style={{ fontSize: 17, color: C.muted, marginTop: 16, lineHeight: 1.55 }}>{t('showcaseText')}</p>
         </div>
         <AppDemo />
@@ -346,30 +394,30 @@ function Comparison() {
   const t = useTranslations('compare')
   const rows = t.raw('rows') as { label: string; fakturo: string; fakturoid: string; idoklad: string }[]
   return (
-    <section id="srovnani" style={{ ...cont, padding: '88px 32px' }}>
+    <section id="srovnani" style={{ ...cont, padding: `clamp(56px, 8vw, 88px) ${padX}` }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('kicker')}</div>
-        <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('title')}</h2>
+        <h2 style={{ ...displayH2, marginBottom: 16 }}>{t('title')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('text')}</p>
       </div>
-      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-        <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-          <caption id="comparison-caption" className="px-4 py-4 text-left font-semibold">{t('caption')}</caption>
-          <thead className="border-y border-slate-200 bg-slate-50">
+      <div role="region" aria-labelledby="comparison-caption" tabIndex={0} className="fk-compare">
+        <table>
+          <caption id="comparison-caption">{t('caption')}</caption>
+          <thead>
             <tr>
-              <th scope="col" className="px-4 py-3">Parametr</th>
-              <th scope="col" className="px-4 py-3"><Link className="text-emerald-800 underline underline-offset-4" href="/cenik">Fakturo</Link></th>
-              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
-              <th scope="col" className="px-4 py-3"><a className="underline underline-offset-4" href={IDOKLAD_PRICING.url}>iDoklad</a></th>
+              <th scope="col">Parametr</th>
+              <th scope="col" className="fk-compare-own"><Link href="/cenik">Fakturo</Link></th>
+              <th scope="col"><a href={FAKTUROID_PRICING.url}>Fakturoid</a></th>
+              <th scope="col"><a href={IDOKLAD_PRICING.url}>iDoklad</a></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody>
             {rows.map(row => (
               <tr key={row.label}>
-                <th scope="row" className="px-4 py-3 font-medium">{row.label}</th>
-                <td className="px-4 py-3">{row.fakturo}</td>
-                <td className="px-4 py-3">{row.fakturoid}</td>
-                <td className="px-4 py-3">{row.idoklad}</td>
+                <th scope="row">{row.label}</th>
+                <td data-label="Fakturo" className="fk-compare-own">{row.fakturo}</td>
+                <td data-label="Fakturoid">{row.fakturoid}</td>
+                <td data-label="iDoklad">{row.idoklad}</td>
               </tr>
             ))}
           </tbody>
@@ -389,15 +437,15 @@ function UseCases() {
   const t = useTranslations('home')
   const nav = useTranslations('nav')
   return (
-    <section style={{ ...cont, padding: '88px 32px' }}>
+    <section style={{ ...cont, padding: `clamp(56px, 8vw, 88px) ${padX}` }}>
       <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 48px' }}>
         <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('useCasesKicker')}</div>
-        <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', margin: '0 0 16px', letterSpacing: -1.5 }}>{t('useCasesTitle')}</h2>
+        <h2 style={{ ...displayH2, marginBottom: 16 }}>{t('useCasesTitle')}</h2>
         <p style={{ fontSize: 16, color: C.muted, lineHeight: 1.65 }}>{t('useCasesText')}</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" style={{ marginBottom: 20 }}>
         {(t.raw('useCases') as Item[]).map(g => (
-          <div key={g.title} style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
+          <div key={g.title} className="fk-lift-card" style={{ background: C.bg, border: `1px solid ${C.border}`, borderRadius: 18, padding: 30 }}>
             <h3 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 10px', letterSpacing: -0.3 }}>{g.title}</h3>
             <p style={{ fontSize: 14, color: C.muted, lineHeight: 1.65, margin: 0 }}>{g.text}</p>
           </div>
@@ -429,7 +477,7 @@ function TrustBadge({ icon, text }: { icon: React.ReactNode; text: string }) {
 function TrustBlock() {
   const t = useTranslations('home')
   return (
-    <section style={{ ...cont, padding: '0 32px 80px' }}>
+    <section style={{ ...cont, padding: `0 ${padX} clamp(48px, 8vw, 80px)` }}>
       <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
         <p style={{ fontSize: 17, lineHeight: 1.65, color: C.fg2, margin: '0 0 16px' }}>
           {t('trustA')}
@@ -457,11 +505,11 @@ function TrustBlock() {
 function CTA() {
   const t = useTranslations('home')
   return (
-    <section style={{ padding: '0 32px 80px' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', background: C.bgDark, color: C.bg, borderRadius: 24, padding: '72px 48px', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+    <section style={{ padding: `0 ${padX} clamp(48px, 8vw, 80px)` }}>
+      <div style={{ maxWidth: 1180, margin: '0 auto', background: C.bgDark, color: C.bg, borderRadius: 'clamp(16px, 4vw, 24px)', padding: 'clamp(44px, 8vw, 72px) clamp(22px, 5vw, 48px)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: -200, left: '50%', transform: 'translateX(-50%)', width: 800, height: 600, background: `radial-gradient(ellipse, ${C.primary}33, transparent 70%)`, filter: 'blur(40px)' }} />
         <div style={{ position: 'relative' }}>
-          <h2 style={{ ...disp, fontSize: 'clamp(2rem,4.5vw,3.5rem)', margin: 0, marginBottom: 16, lineHeight: 1.05, letterSpacing: -2, color: C.bg }}>{t('ctaTitle')}</h2>
+          <h2 style={{ ...displayH2, marginBottom: 16, color: C.bg }}>{t('ctaTitle')}</h2>
           <p style={{ fontSize: 17, opacity: 0.7, marginBottom: 32, maxWidth: 520, marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.55 }}>{t('ctaText')}</p>
           <AuthLink style={ctaPrimaryStyle} signedOutLabel={t('ctaButton')} signedInLabel={t('toDashboard')} />
         </div>
@@ -517,11 +565,11 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       {locale === 'cs' && <ProMonthOffer />}
       <Reveal><FeatureShowcaseSection /></Reveal>
       <Reveal>
-        <section style={{ ...cont, padding: '80px 32px', overflowX: 'clip' }}>
+        <section style={{ ...cont, padding: `clamp(48px, 8vw, 80px) ${padX}`, overflowX: 'clip' }}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16" style={{ alignItems: 'end', marginBottom: 56 }}>
             <div>
               <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('howKicker')}</div>
-              <h2 style={{ ...disp, fontSize: 'clamp(1.8rem, 4vw, 3.2rem)', margin: 0, maxWidth: 420 }}>
+              <h2 style={{ ...displayH2, maxWidth: 420 }}>
                 {t('howTitle')}
               </h2>
             </div>
@@ -544,10 +592,10 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       {locale === 'cs' && <Reveal><Comparison /></Reveal>}
       <Reveal><TrustBlock /></Reveal>
       <Reveal>
-        <section id="cenik" style={{ ...cont, padding: '80px 32px' }}>
+        <section id="cenik" style={{ ...cont, padding: `clamp(48px, 8vw, 80px) ${padX}` }}>
           <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 56px' }}>
             <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 16 }}>{t('pricingKicker')}</div>
-            <h2 style={{ ...disp, fontSize: 52, margin: 0, lineHeight: 1.05, letterSpacing: -2, marginBottom: 16 }}>{t('pricingTitle')}</h2>
+            <h2 style={{ ...displayH2, marginBottom: 16 }}>{t('pricingTitle')}</h2>
             <p style={{ fontSize: 17, color: C.muted, margin: 0, lineHeight: 1.55 }}>{t('pricingText')}</p>
           </div>
           <PricingSection anchorId={null} />

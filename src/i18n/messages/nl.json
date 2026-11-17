@@ -240,6 +240,13 @@
     "item3": "Kleine aanpassingen",
     "total": "Totaal",
     "bankUploaded": "Afschrift geüpload · vandaag 14:32",
+    "amountMatch": "bedrag komt overeen",
+    "statementLabel": "Bankafschrift",
+    "statementFile": "afschrift-november.csv",
+    "matchingCaption": "Op basis van het echte app-scherm (Instellingen → Betalingen koppelen), fictieve gegevens.",
+    "matchingTitle": "Betalingen koppelen vanuit een afschrift",
+    "loadedSummary": "Transacties geladen: {transactions} · match gevonden voor {invoices, plural, one {# factuur} other {# facturen}}",
+    "markPaid": "Markeren als betaald ({count})",
     "payer2": "Holub Atelier",
     "payer3": "Coffee & Code",
     "payer4": "Telefoonrekening",
@@ -356,12 +363,21 @@
     "rowSpeedText": "Sjablonen, automatisch aanvullen voor klanten en artikelen, btw-tarieven voor jouw land. Fakturo onthoudt hoe jij werkt en biedt je precies wat je daadwerkelijk gebruikt.",
     "rowBankTag": "Bank",
     "rowBankTitle": "Wie heeft betaald? Upload een afschrift en je ziet het.",
-    "rowBankText": "Download een afschrift uit je internetbankieren en upload het naar Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
+    "rowBankText": "Download een afschrift uit je internetbankieren en upload het in Fakturo. De app vergelijkt bedragen en valuta’s van betalingen met je facturen en stelt voor welke zijn betaald. Jij controleert ze en markeert ze met één klik.",
     "rowBankBadge": "Werkt ook in de gratis versie",
     "rowBankSteps": [
-      "Download een bankafschrift (CSV, ABO, GPC of TXT)",
-      "Upload het in Instellingen (Fakturo vindt overeenkomsten op bedrag en valuta)",
-      "Bevestig de overeenkomsten (facturen worden pas als betaald gemarkeerd na jouw bevestiging)"
+      {
+        "title": "Download een afschrift van je bank",
+        "text": "CSV, ABO, GPC of TXT"
+      },
+      {
+        "title": "Upload het in Instellingen",
+        "text": "Fakturo vindt matches op bedrag en valuta"
+      },
+      {
+        "title": "Bevestig de matches",
+        "text": "Facturen worden pas als betaald gemarkeerd nadat jij bevestigt"
+      }
     ],
     "rowBankNote": "Fakturo maakt geen verbinding met je bank en ziet je rekening niet. Het werkt alleen met het afschrift dat je zelf uploadt.",
     "rowAutoTag": "Automatisering",
@@ -435,6 +451,10 @@
       {
         "q": "Wat gebeurt er met mijn gegevens als ik de app niet meer gebruik?",
         "a": "Niets — het blijft van jou. Het exporteren van elke factuur naar PDF of CSV zit zelfs in het gratis abonnement inbegrepen, dus de app houdt je nooit in zijn greep."
+      },
+      {
+        "q": "Maakt Fakturo verbinding met mijn bank?",
+        "a": "Nee. Je downloadt een afschrift uit je internetbankieren en uploadt het. Fakturo vergelijkt bedragen en valuta’s met je facturen en biedt de matches ter bevestiging aan."
       }
     ],
     "showcaseKicker": "In de app",
@@ -496,7 +516,7 @@
       },
       {
         "title": "Betaald",
-        "text": "Je uploadt een bankafschrift en Fakturo stelt overeenkomsten met facturen voor. Na bevestiging wordt het overzicht herberekend."
+        "text": "Je uploadt een bankafschrift en Fakturo stelt matches met je facturen voor. Na bevestiging wordt het overzicht herberekend."
       }
     ],
     "paperAlt": "Factuur 2026/042 voor Pixel Studio LLC, gemaakt in Fakturo, met een QR-code voor betaling",
