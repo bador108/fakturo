@@ -236,6 +236,13 @@
     "item3": "Drobné opravy",
     "total": "Celkom",
     "bankUploaded": "Výpis nahratý · dnes o 14:32",
+    "amountMatch": "zhoda v sume",
+    "statementLabel": "Výpis z banky",
+    "statementFile": "vypis-november.csv",
+    "matchingCaption": "Podľa skutočnej obrazovky apky (Nastavenia → Párovanie platieb z výpisu), fiktívne údaje.",
+    "matchingTitle": "Párovanie platieb z výpisu",
+    "loadedSummary": "Načítaných transakcií: {transactions} · nájdená zhoda pre {invoices, plural, one {# faktúru} few {# faktúry} other {# faktúr}}",
+    "markPaid": "Označiť ako zaplatené ({count})",
     "payer2": "Holub Atelier",
     "payer3": "Coffee & Code",
     "payer4": "Účet za telefón",
@@ -336,8 +343,8 @@
         "text": "Uložte si údaje klientov, pridajte položky a stiahnite PDF. Pri ďalšej zákazke nemusíte rovnaké údaje vyplňovať znova."
       },
       {
-        "title": "Platby sa zosúlaďujú automaticky",
-        "text": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ sama zistí, ktorá platba patrí ku ktorej faktúre. Bez ručnej kontroly."
+        "title": "Zaplatené? Zistíte to z výpisu",
+        "text": "Nahráte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené. Vy to potvrdíte."
       },
       {
         "title": "Žiadna zbytočná práca",
@@ -351,8 +358,24 @@
     "rowSpeedTitle": "Od údajov k hotovej faktúre",
     "rowSpeedText": "Šablóny, automatické dopĺňanie klientov a položiek, sadzby DPH pre vašu krajinu. Aplikácia Fakturo si pamätá, ako pracujete, a ponúka vám to, čo skutočne používate.",
     "rowBankTag": "Banka",
-    "rowBankTitle": "Platby sa automaticky zosúlaďujú",
-    "rowBankText": "Nahrajte výpis z bankového účtu a aplikácia „Fakturo“ rozpozná, ktorá platba patrí ku ktorej faktúre. Jedným kliknutím ich označte ako zaplatené.",
+    "rowBankTitle": "Kto zaplatil? Nahrajte výpis a uvidíte.",
+    "rowBankText": "Stiahnite si výpis z internetového bankovníctva a nahrajte ho do Fakturo. Aplikácia porovná sumy a menu platieb s vašimi faktúrami a navrhne, ktoré sú zaplatené. Vy ich skontrolujete a jedným kliknutím označíte.",
+    "rowBankBadge": "Funguje aj v bezplatnej verzii",
+    "rowBankSteps": [
+      {
+        "title": "Stiahnite výpis z banky",
+        "text": "CSV, ABO, GPC alebo TXT"
+      },
+      {
+        "title": "Nahrajte ho do Nastavení",
+        "text": "Fakturo nájde zhody podľa sumy a meny"
+      },
+      {
+        "title": "Potvrďte zhody",
+        "text": "Faktúry sa označia ako zaplatené až po vašom potvrdení"
+      }
+    ],
+    "rowBankNote": "Fakturo sa k vašej banke nepripája a nevidí váš účet. Pracuje len s výpisom, ktorý sami nahráte.",
     "rowAutoTag": "Automatizácia",
     "rowAutoTitle": "Opakované faktúry bez námahy",
     "rowAutoText": "Máte s klientom dohodnutý mesačný paušál? Nastavte si harmonogram – aplikácia „Fakturo“ sama vystaví a odošle faktúru.",
@@ -424,6 +447,10 @@
       {
         "q": "Čo sa stane s mojimi údajmi, ak prestanem aplikáciu používať?",
         "a": "Vôbec nič – stále je to vaše. Export každej faktúry do formátu PDF alebo CSV je zahrnutý aj v bezplatnom pláne, takže aplikácia vás nikdy nebude držať ako rukojemníka."
+      },
+      {
+        "q": "Pripojí sa Fakturo na moju banku?",
+        "a": "Nie. Výpis si stiahnete v internetovom bankovníctve a nahráte ho. Fakturo porovná sumy a menu s vašimi faktúrami a zhody vám ponúkne na potvrdenie."
       }
     ],
     "showcaseKicker": "V aplikácii",
@@ -485,7 +512,7 @@
       },
       {
         "title": "Platené",
-        "text": "Nahrajte výpis z bankového účtu a aplikácia Fakturo priradí platby k faktúram. Prehľad sa aktualizuje okamžite."
+        "text": "Nahráte výpis z banky a Fakturo navrhne zhody s faktúrami. Po potvrdení sa prehľad prepočíta."
       }
     ],
     "paperAlt": "Faktúra č. 2026/042 pre spoločnosť Pixel Studio LLC vytvorená v aplikácii „Fakturo“, s QR kódom na platbu",
@@ -2087,7 +2114,7 @@
     "remindersUpsellTitle": "Automatické upomienky",
     "remindersUpsell": "Fakturo zasiela vašim klientom upomienku pred a po dátume splatnosti — súčasť balíka „Pro“.",
     "matchingTitle": "Ručné priraďovanie platieb",
-    "matchingText": "Nahrajte výpis z bankového účtu a vaše faktúry sa automaticky označia ako zaplatené.",
+    "matchingText": "Nahrajte výpis z banky a Fakturo navrhne, ktoré faktúry sú zaplatené.",
     "exportTitle": "Export údajov",
     "exportText": "Vaše údaje patria vám. Otvorte súbor CSV v programe Excel; stiahnite si PDF súbory z každej faktúry.",
     "exportInvoices": "Faktúry (CSV)",

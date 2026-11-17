@@ -236,6 +236,13 @@
     "item3": "Drobne poprawki",
     "total": "Razem",
     "bankUploaded": "Wprowadzono wyciąg · dzisiaj o 14:32",
+    "amountMatch": "zgodność kwoty",
+    "statementLabel": "Wyciąg bankowy",
+    "statementFile": "wyciag-listopad.csv",
+    "matchingCaption": "Na podstawie prawdziwego ekranu aplikacji (Ustawienia → Uzgadnianie płatności), dane fikcyjne.",
+    "matchingTitle": "Uzgadnianie płatności z wyciągu",
+    "loadedSummary": "Wczytano transakcji: {transactions} · znaleziono zgodność dla {invoices, plural, one {# faktury} few {# faktur} many {# faktur} other {# faktury}}",
+    "markPaid": "Oznacz jako opłacone ({count})",
     "payer2": "Holub Atelier",
     "payer3": "Coffee & Code",
     "payer4": "Rachunek telefoniczny",
@@ -336,8 +343,8 @@
         "text": "Zapisz dane klienta, dodaj pozycje i pobierz PDF. Wykorzystaj te same dane przy kolejnym zleceniu."
       },
       {
-        "title": "Płatności dopasowują się same",
-        "text": "Wystarczy wrzucić wyciąg bankowy, a „Fakturo” sam ustali, która płatność dotyczy której faktury. Nie musisz niczego sprawdzać ręcznie."
+        "title": "Opłacone? Zobaczysz to na wyciągu",
+        "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje, które faktury są opłacone. Ty to potwierdzasz."
       },
       {
         "title": "Żadnych zbędnych czynności",
@@ -351,8 +358,24 @@
     "rowSpeedTitle": "Od danych do gotowej faktury",
     "rowSpeedText": "Szablony, autouzupełnianie klientów i pozycji, stawki VAT dla twojego kraju. Fakturo zapamiętuje, jak pracujesz, i proponuje to, z czego faktycznie korzystasz.",
     "rowBankTag": "Bank",
-    "rowBankTitle": "Płatności dopasowują się automatycznie",
-    "rowBankText": "Wystarczy załadować wyciąg bankowy, a aplikacjFakturo sama rozpozna, która płatność dotyczy której faktury. Jednym kliknięciem możesz oznaczyć je jako opłacone.",
+    "rowBankTitle": "Kto zapłacił? Wgraj wyciąg i zobaczysz.",
+    "rowBankText": "Pobierz wyciąg z bankowości internetowej i wgraj go do Fakturo. Aplikacja porówna kwoty i waluty płatności z Twoimi fakturami i zaproponuje, które są opłacone. Ty je sprawdzisz i jednym kliknięciem oznaczysz.",
+    "rowBankBadge": "Działa także w wersji darmowej",
+    "rowBankSteps": [
+      {
+        "title": "Pobierz wyciąg z banku",
+        "text": "CSV, ABO, GPC lub TXT"
+      },
+      {
+        "title": "Wgraj go w Ustawieniach",
+        "text": "Fakturo znajdzie zgodności według kwoty i waluty"
+      },
+      {
+        "title": "Potwierdź zgodności",
+        "text": "Faktury zostaną oznaczone jako opłacone dopiero po Twoim potwierdzeniu"
+      }
+    ],
+    "rowBankNote": "Fakturo nie łączy się z Twoim bankiem i nie widzi Twojego konta. Pracuje tylko z wyciągiem, który sam wgrywasz.",
     "rowAutoTag": "Automatyzacja",
     "rowAutoTitle": "Faktury cykliczne bez zbędnej pracy",
     "rowAutoText": "Masz stałą współpracę z klientem? Ustaw harmonogram – aplikacja „Fakturo” sama wystawia i wysyła faktury.",
@@ -424,6 +447,10 @@
       {
         "q": "Co stanie się z moimi danymi, jeśli przestanę korzystać z aplikacji?",
         "a": "Nic – to wciąż twoje. Eksport każdej faktury do formatu PDF lub CSV jest dostępny nawet w darmowym planie, więc aplikacja nigdy cię nie ogranicza."
+      },
+      {
+        "q": "Czy Fakturo łączy się z moim bankiem?",
+        "a": "Nie. Wyciąg pobierasz z bankowości internetowej i wgrywasz go do Fakturo. Aplikacja porówna kwoty i waluty z Twoimi fakturami i zaproponuje zgodności do potwierdzenia."
       }
     ],
     "showcaseKicker": "W aplikacji",
@@ -485,7 +512,7 @@
       },
       {
         "title": "Płatne",
-        "text": "Wystarczy wrzucić wyciąg bankowy, a „Fakturo” sam dopasuje płatności do faktur. Przegląd danych od razu się zaktualizuje."
+        "text": "Wgrywasz wyciąg bankowy, a Fakturo proponuje zgodności z fakturami. Po potwierdzeniu przegląd się przelicza."
       }
     ],
     "paperAlt": "Faktura nr 2026/042 dla Pixel Studio LLC utworzona w aplikacji „Fakturo”, z kodem QR do płatności",
@@ -2087,7 +2114,7 @@
     "remindersUpsellTitle": "Automatyczne przypomnienia",
     "remindersUpsell": "Fakturo wysyła Twojemu klientowi przypomnienie przed i po terminie płatności — to część planu Pro.",
     "matchingTitle": "Ręczne dopasowywanie płatności",
-    "matchingText": "Wystarczy załadować wyciąg bankowy, a Twoje faktury zostaną automatycznie oznaczone jako opłacone.",
+    "matchingText": "Wgraj wyciąg bankowy, a Fakturo zaproponuje, które faktury są opłacone.",
     "exportTitle": "Eksport danych",
     "exportText": "Twoje dane należą do ciebie. Otwórz plik CSV w Excelu; pobierz pliki PDF z każdej faktury.",
     "exportInvoices": "Faktury (CSV)",
