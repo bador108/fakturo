@@ -475,7 +475,20 @@
     "rowAccountantTag": "Účetní",
     "rowAccountantFormats": "Formáty exportu",
     "benefitsKicker": "Další výhody",
-    "benefitsTitle": "Co dalšího Fakturo umí"
+    "benefitsTitle": "Co dalšího Fakturo umí",
+    "shotDashboard": {
+      "title": "Přehled příjmů a výdajů",
+      "text": "Příjmy, výdaje, čistý zisk, DPH k odvodu i to, co čeká na platbu. Hned po přihlášení."
+    },
+    "shotInvoices": {
+      "title": "Všechny faktury na jednom místě",
+      "text": "Filtruj podle stavu, hledej podle klienta a hned vidíš, co je po splatnosti."
+    },
+    "shotClients": {
+      "title": "Klienti po ruce",
+      "text": "Údaje klienta uložíš jednou. U další faktury ho jen vybereš."
+    },
+    "shotNote": "Snímky z aplikace, údaje jsou fiktivní."
   },
   "compare": {
     "kicker": "Srovnání",
