@@ -498,7 +498,20 @@
     "ldDescription": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
     "ldSubCategory": "Facturación",
     "trustDetails": "Operador y datos",
-    "trustContact": "Contacto y soporte"
+    "trustContact": "Contacto y soporte",
+    "shotDashboard": {
+      "title": "Ingresos y gastos de un vistazo",
+      "text": "Ingresos, gastos, beneficio neto, IVA a pagar y lo que está pendiente de cobro. Nada más iniciar sesión."
+    },
+    "shotInvoices": {
+      "title": "Todas las facturas en un solo lugar",
+      "text": "Filtra por estado, busca por cliente y ve al instante qué está vencido."
+    },
+    "shotClients": {
+      "title": "Clientes a mano",
+      "text": "Guardas al cliente una vez. En la siguiente factura solo lo eliges."
+    },
+    "shotNote": "Capturas de la aplicación (interfaz en checo). Todos los datos son ficticios."
   },
   "phoneDemo": {
     "steps": [
@@ -1240,7 +1253,14 @@
     "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
     "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
     "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
-    "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez."
+    "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez.",
+    "pdfOnly": "Sube un archivo PDF",
+    "pdfTooLarge": "El PDF puede pesar 4 MB como máximo",
+    "pdfTooManyRequests": "Demasiadas solicitudes a la vez, inténtalo en un momento",
+    "pdfReadFailed": "No se pudo leer el PDF",
+    "pdfInvalidFields": "Rellena el número de factura, las dos fechas, el cliente, el total y la moneda",
+    "pdfItemDescription": "Factura importada desde PDF",
+    "pdfImportedNoSend": "Fakturo no envía facturas importadas desde un PDF. Envía tú el PDF original."
   },
   "invoiceDoc": {
     "titles": {
@@ -2205,7 +2225,7 @@
     "failed": "No se ha podido completar la importación",
     "readingFiles": "Leyendo archivos…",
     "dropHere": "Suelta aquí tus archivos de exportación",
-    "dropFormats": "ZIP, ISDOC, ISDOCX o CSV: nos encargaremos de descifrar lo que hay dentro",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV o facturas en PDF · hasta 20 PDF a la vez, de 4 MB cada uno",
     "chooseFiles": "Elige archivos",
     "rowsCols": "{rows} filas · {cols} columnas",
     "required": " · obligatorio",
@@ -2248,7 +2268,8 @@
       "idoklad": [
         "Directorio → Contactos → Exportar → CSV. Así se transfieren todos tus clientes.",
         "Exporta tu lista de facturas emitidas a CSV. Se importan con un único elemento de resumen cada una.",
-        "¿Quieres facturas con sus partidas? Si iDoklad te ofrece la descarga de un ISDOC para una factura, súbelo aquí."
+        "¿Quieres facturas con sus partidas? Si iDoklad te ofrece la descarga de un ISDOC para una factura, súbelo aquí.",
+        "¿No tienes exportación? Sube solo los PDF de las facturas que ya tienes. Los datos se rellenan de antemano y los confirmas antes de guardar."
       ],
       "money": [
         "Facturas emitidas → seleccionar facturas → exportación a ISDOC. Obtendrás archivos .isdoc o .isdocx.",
@@ -2284,7 +2305,46 @@
       "variable_symbol": "Referencia de pago",
       "paid": "De pago / estado",
       "description": "Descripción"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# factura en PDF} other {# facturas en PDF}}",
+    "pdfIntro": "Solo hemos leído parte de los datos del PDF. Revísalos y rellena los campos vacíos; solo entonces se guarda la factura con su PDF original.",
+    "pdfReading": "Leyendo PDF… {done} de {total}",
+    "pdfShow": "Ver PDF",
+    "pdfRemove": "No importar",
+    "pdfFromPdf": "del PDF",
+    "pdfFill": "Rellenar",
+    "pdfNoText": "Este PDF no tiene capa de texto (es un escaneo), por eso los campos están vacíos. No sabemos leer texto de imágenes, rellena los datos a mano.",
+    "pdfNumber": "Número de factura",
+    "pdfVs": "Referencia de pago",
+    "pdfIssue": "Fecha de emisión",
+    "pdfDue": "Fecha de vencimiento",
+    "pdfClient": "Cliente",
+    "pdfIco": "N.º de identificación de la empresa",
+    "pdfDic": "N.º de IVA",
+    "pdfTotal": "Total",
+    "pdfCurrency": "Moneda",
+    "pdfSubtotal": "Base imponible (opcional)",
+    "pdfVat": "IVA (opcional)",
+    "pdfIcoCheck": "Este número de identificación no parece correcto, revísalo.",
+    "pdfDupSame": "Ya hay en Fakturo una factura con el mismo número y la misma identificación de empresa. Esta la omitimos.",
+    "pdfDupNumber": "Este número de factura ya existe en Fakturo para otro cliente. Cambia el número o la factura se omitirá.",
+    "pdfClientKnown": "Ya tienes en la libreta de direcciones al cliente con esta identificación ({name}). No se creará uno nuevo.",
+    "pdfClientAdd": "Añadir el cliente a la libreta de direcciones",
+    "pdfSplitNote": "Sin base imponible ni IVA solo se guarda el total, sin desglose de IVA.",
+    "pdfStatusLegend": "Un PDF no dice si las facturas ({count}) están pagadas. Guardarlas como:",
+    "pdfSave": "Guardar {count, plural, one {# factura} other {# facturas}}",
+    "pdfSaving": "Guardando… {done} de {total}",
+    "pdfSavingOne": "Guardando…",
+    "pdfNeedFields": "{count, plural, one {# factura espera} other {# facturas esperan}} datos obligatorios y por ahora no se guardará.",
+    "pdfSaved": "Guardada. El PDF original se puede descargar desde la factura.",
+    "pdfSkippedDup": "Omitida, esta factura ya está en Fakturo.",
+    "pdfRowFailed": "No se pudo guardar, inténtalo de nuevo.",
+    "pdfSkippedFiles": "Omitidos: {files}. Solo aceptamos PDF de hasta 4 MB, 20 como máximo a la vez.",
+    "pdfOriginalTitle": "Importada desde PDF",
+    "pdfOriginalText": "Fakturo no crea un PDF nuevo para esta factura, vale el archivo original.",
+    "pdfDownload": "Descargar el PDF original",
+    "pdfEdit": "Editar",
+    "pdfCollapse": "Contraer"
   },
   "expenses": {
     "confirmRegenerate": "Tu dirección antigua dejará de funcionar. ¿Quieres generar una nueva?",

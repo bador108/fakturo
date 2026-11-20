@@ -136,7 +136,7 @@ export async function PUT(
         .from('invoices')
         .select('invoice_number')
         .eq('user_id', userId)
-        .neq('id', params.id)
+        .neq('id', params.id).is('import_source', null)
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();

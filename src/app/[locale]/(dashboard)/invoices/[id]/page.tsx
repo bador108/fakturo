@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { createServiceClient } from '@/lib/supabase'
 import { InvoiceForm } from '@/components/invoice/InvoiceForm'
 import { ReminderTimeline } from '@/components/invoice/ReminderTimeline'
+import { ImportedPdfNote } from '@/components/invoice/ImportedPdfNote'
 import { InvoiceHistory, type InvoiceEvent } from '@/components/invoice/InvoiceHistory'
 import { getEffectivePlan } from '@/lib/stripe'
 import { isPro } from '@/lib/plan'
@@ -99,7 +100,7 @@ export default async function InvoicePage({ params: paramsPromise }: { params: P
       plan={plan}
       status={invoice.status}
       related={invoice.related_invoice_id && invoice.related_invoice_number ? { id: invoice.related_invoice_id, number: invoice.related_invoice_number } : null}
-      aside={<>{reminders}<InvoiceHistory events={(events ?? []) as InvoiceEvent[]} country={user?.country ?? null} /></>}
+      aside={<>{invoice.import_source === 'pdf' && <ImportedPdfNote invoiceId={invoice.id} fileName={invoice.import_file_name ?? null} />}{reminders}<InvoiceHistory events={(events ?? []) as InvoiceEvent[]} country={user?.country ?? null} /></>}
     />
   )
 }

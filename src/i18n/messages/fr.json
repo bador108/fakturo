@@ -361,7 +361,20 @@
     "ldDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
     "ldSubCategory": "Facturation",
     "trustDetails": "Exploitant et données",
-    "trustContact": "Contact et assistance"
+    "trustContact": "Contact et assistance",
+    "shotDashboard": {
+      "title": "Revenus et dépenses en un coup d’œil",
+      "text": "Revenus, dépenses, bénéfice net, TVA à reverser et ce qui attend un paiement. Dès la connexion."
+    },
+    "shotInvoices": {
+      "title": "Toutes les factures au même endroit",
+      "text": "Filtrez par statut, cherchez par client et voyez tout de suite ce qui est en retard."
+    },
+    "shotClients": {
+      "title": "Vos clients sous la main",
+      "text": "Vous enregistrez un client une seule fois. À la facture suivante, il suffit de le choisir."
+    },
+    "shotNote": "Captures d’écran de l’application (interface tchèque). Toutes les données sont fictives."
   },
   "compare": {
     "kicker": "Comparatif",
@@ -1240,7 +1253,14 @@
     "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
     "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
     "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
-    "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois."
+    "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois.",
+    "pdfOnly": "Veuillez importer un fichier PDF",
+    "pdfTooLarge": "Le PDF peut faire 4 Mo au maximum",
+    "pdfTooManyRequests": "Trop de requêtes à la fois, réessayez dans un instant",
+    "pdfReadFailed": "Impossible de lire le PDF",
+    "pdfInvalidFields": "Renseignez le numéro de facture, les deux dates, le client, le total et la devise",
+    "pdfItemDescription": "Facture importée depuis un PDF",
+    "pdfImportedNoSend": "Fakturo n’envoie pas les factures importées depuis un PDF. Envoyez vous-même le PDF d’origine."
   },
   "invoiceDoc": {
     "titles": {
@@ -2227,7 +2247,7 @@
     "failed": "L’import n’a pas pu être terminé",
     "readingFiles": "Lecture des fichiers…",
     "dropHere": "Déposez ici vos fichiers d’export",
-    "dropFormats": "ZIP, ISDOC, ISDOCX ou CSV · nous déterminons ce qu’ils contiennent",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV ou factures PDF · jusqu’à 20 PDF à la fois, 4 Mo chacun",
     "chooseFiles": "Choisir des fichiers",
     "rowsCols": "{rows} lignes · {cols} colonnes",
     "required": " · obligatoire",
@@ -2270,7 +2290,8 @@
       "idoklad": [
         "Répertoire → Contacts → Export → CSV. Cela reprend tous vos clients.",
         "Exportez votre liste de factures émises en CSV. Elles sont reprises avec une ligne récapitulative chacune.",
-        "Vous voulez les factures avec leurs lignes ? Si iDoklad propose un téléchargement ISDOC pour une facture, importez-le ici."
+        "Vous voulez les factures avec leurs lignes ? Si iDoklad propose un téléchargement ISDOC pour une facture, importez-le ici.",
+        "Pas d’export ? Importez simplement les PDF des factures que vous avez déjà. Les informations sont préremplies et vous les confirmez avant l’enregistrement."
       ],
       "money": [
         "Factures émises → sélectionnez des factures → export ISDOC. Vous obtenez des fichiers .isdoc ou .isdocx.",
@@ -2306,7 +2327,46 @@
       "variable_symbol": "Référence de paiement",
       "paid": "Payée / statut",
       "description": "Description"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# facture PDF} other {# factures PDF}}",
+    "pdfIntro": "Nous ne lisons qu’une partie des informations d’un PDF. Vérifiez-les et remplissez les champs vides ; ce n’est qu’ensuite que la facture est enregistrée avec son PDF d’origine.",
+    "pdfReading": "Lecture des PDF… {done} sur {total}",
+    "pdfShow": "Afficher le PDF",
+    "pdfRemove": "Ne pas importer",
+    "pdfFromPdf": "du PDF",
+    "pdfFill": "À remplir",
+    "pdfNoText": "Ce PDF n’a pas de couche de texte (c’est un scan), les champs sont donc vides. Nous ne savons pas lire le texte d’une image, saisissez les informations à la main.",
+    "pdfNumber": "Numéro de facture",
+    "pdfVs": "Référence de paiement",
+    "pdfIssue": "Date d’émission",
+    "pdfDue": "Date d’échéance",
+    "pdfClient": "Client",
+    "pdfIco": "N° d’entreprise",
+    "pdfDic": "N° de TVA",
+    "pdfTotal": "Total",
+    "pdfCurrency": "Devise",
+    "pdfSubtotal": "Montant HT (facultatif)",
+    "pdfVat": "TVA (facultatif)",
+    "pdfIcoCheck": "Ce numéro d’entreprise semble incorrect, vérifiez-le.",
+    "pdfDupSame": "Une facture avec le même numéro et le même numéro d’entreprise existe déjà dans Fakturo. Nous ignorons celle-ci.",
+    "pdfDupNumber": "Ce numéro de facture existe déjà dans Fakturo pour un autre client. Changez le numéro, sinon la facture sera ignorée.",
+    "pdfClientKnown": "Vous avez déjà le client portant ce numéro d’entreprise dans le carnet d’adresses ({name}). Aucun nouveau client ne sera créé.",
+    "pdfClientAdd": "Ajouter le client au carnet d’adresses",
+    "pdfSplitNote": "Sans montant HT ni TVA, seul le total est enregistré, sans détail de TVA.",
+    "pdfStatusLegend": "Un PDF n’indique pas si les factures ({count}) sont payées. Les enregistrer :",
+    "pdfSave": "Enregistrer {count, plural, one {# facture} other {# factures}}",
+    "pdfSaving": "Enregistrement… {done} sur {total}",
+    "pdfSavingOne": "Enregistrement…",
+    "pdfNeedFields": "{count, plural, one {# facture attend} other {# factures attendent}} des informations obligatoires et ne sera pas enregistrée pour l’instant.",
+    "pdfSaved": "Enregistrée, le PDF d’origine est téléchargeable depuis la facture.",
+    "pdfSkippedDup": "Ignorée, cette facture est déjà dans Fakturo.",
+    "pdfRowFailed": "L’enregistrement a échoué, réessayez.",
+    "pdfSkippedFiles": "Ignorés : {files}. Nous acceptons les PDF jusqu’à 4 Mo, 20 au maximum à la fois.",
+    "pdfOriginalTitle": "Importée depuis un PDF",
+    "pdfOriginalText": "Fakturo ne crée pas de nouveau PDF pour cette facture, c’est le fichier d’origine qui fait foi.",
+    "pdfDownload": "Télécharger le PDF d’origine",
+    "pdfEdit": "Modifier",
+    "pdfCollapse": "Réduire"
   },
   "expenses": {
     "confirmRegenerate": "Votre ancienne adresse cessera de fonctionner. En générer une nouvelle ?",

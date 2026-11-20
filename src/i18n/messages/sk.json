@@ -498,7 +498,20 @@
     "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
     "ldSubCategory": "Fakturácia",
     "trustDetails": "Prevádzkovateľ a údaje",
-    "trustContact": "Kontakt a podpora"
+    "trustContact": "Kontakt a podpora",
+    "shotDashboard": {
+      "title": "Prehľad príjmov a výdavkov",
+      "text": "Príjmy, výdavky, čistý zisk, DPH na odvod aj to, čo čaká na platbu. Hneď po prihlásení."
+    },
+    "shotInvoices": {
+      "title": "Všetky faktúry na jednom mieste",
+      "text": "Filtruj podľa stavu, hľadaj podľa klienta a hneď vidíš, čo je po splatnosti."
+    },
+    "shotClients": {
+      "title": "Klienti poruke",
+      "text": "Údaje klienta uložíš raz. Pri ďalšej faktúre ho len vyberieš."
+    },
+    "shotNote": "Snímky z aplikácie (české rozhranie). Údaje sú fiktívne."
   },
   "phoneDemo": {
     "steps": [
@@ -1240,7 +1253,14 @@
     "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
     "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú.",
     "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
-    "bulkDeleteTooMany": "Naraz možno zmazať najviac {max} dokladov."
+    "bulkDeleteTooMany": "Naraz možno zmazať najviac {max} dokladov.",
+    "pdfOnly": "Nahrajte prosím súbor PDF",
+    "pdfTooLarge": "PDF môže mať max. 4 MB",
+    "pdfTooManyRequests": "Priveľa požiadaviek naraz, skúste to o chvíľu",
+    "pdfReadFailed": "PDF sa nepodarilo prečítať",
+    "pdfInvalidFields": "Doplňte číslo faktúry, oba dátumy, odberateľa, celkovú sumu a menu",
+    "pdfItemDescription": "Faktúra importovaná z PDF",
+    "pdfImportedNoSend": "Faktúru importovanú z PDF Fakturo neodosiela. Pošlite pôvodné PDF sami."
   },
   "invoiceDoc": {
     "titles": {
@@ -2205,7 +2225,7 @@
     "failed": "Import sa nepodarilo dokončiť",
     "readingFiles": "Načítavanie súborov…",
     "dropHere": "Vložte sem svoje exportované súbory",
-    "dropFormats": "ZIP, ISDOC, ISDOCX alebo CSV – zistíme, čo je vo vnútri",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV alebo PDF faktúr · PDF až 20 naraz, každé do 4 MB",
     "chooseFiles": "Vyberte súbory",
     "rowsCols": "{rows} riadky · {cols} stĺpce",
     "required": " · povinné",
@@ -2248,7 +2268,8 @@
       "idoklad": [
         "Adresár → Kontakty → Export → CSV. Týmto sa prenesú všetci vaši klienti.",
         "Exportujte zoznam vystavených faktúr do formátu CSV. Každá faktúra sa exportuje ako jedna súhrnná položka.",
-        "Chcete faktúry s položkami? Ak iDoklad ponúka stiahnutie súboru ISDOC pre faktúru, nahrajte ho sem."
+        "Chcete faktúry s položkami? Ak iDoklad ponúka stiahnutie súboru ISDOC pre faktúru, nahrajte ho sem.",
+        "Nemáte export? Nahrajte len PDF faktúr, ktoré už máte. Údaje z nich sa predvyplnia a pred uložením ich potvrdíte."
       ],
       "money": [
         "Vystavené faktúry → vybrať faktúry → export do formátu ISDOC. Získate súbory s príponou .isdoc alebo .isdocx.",
@@ -2284,7 +2305,46 @@
       "variable_symbol": "Referenčné číslo platby",
       "paid": "Platené / stav",
       "description": "Popis"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# PDF faktúra} few {# PDF faktúry} many {# PDF faktúry} other {# PDF faktúr}}",
+    "pdfIntro": "Údaje sme z PDF prečítali len čiastočne. Skontrolujte ich a doplňte prázdne polia, až potom sa faktúra uloží aj s pôvodným PDF.",
+    "pdfReading": "Čítam PDF… {done} z {total}",
+    "pdfShow": "Zobraziť PDF",
+    "pdfRemove": "Nenahrávať",
+    "pdfFromPdf": "z PDF",
+    "pdfFill": "Doplňte",
+    "pdfNoText": "Toto PDF nemá textovú vrstvu (je to sken), preto sú polia prázdne. Text z obrázkov nevieme čítať, vyplňte údaje ručne.",
+    "pdfNumber": "Číslo faktúry",
+    "pdfVs": "Variabilný symbol",
+    "pdfIssue": "Dátum vystavenia",
+    "pdfDue": "Dátum splatnosti",
+    "pdfClient": "Odberateľ",
+    "pdfIco": "IČO",
+    "pdfDic": "DIČ",
+    "pdfTotal": "Celkom",
+    "pdfCurrency": "Mena",
+    "pdfSubtotal": "Základ dane (nepovinné)",
+    "pdfVat": "DPH (nepovinné)",
+    "pdfIcoCheck": "IČO nevyzerá správne, skontrolujte ho.",
+    "pdfDupSame": "Faktúra s rovnakým číslom a IČO už vo Fakture je. Túto preskočíme.",
+    "pdfDupNumber": "Číslo faktúry už vo Fakture existuje u iného odberateľa. Zmeňte číslo, inak sa faktúra preskočí.",
+    "pdfClientKnown": "Odberateľa s týmto IČO už máte v adresári ({name}). Nový sa nezaloží.",
+    "pdfClientAdd": "Pridať odberateľa do adresára",
+    "pdfSplitNote": "Bez základu a DPH sa uloží len celková suma, bez rozpisu DPH.",
+    "pdfStatusLegend": "PDF nehovorí, či sú faktúry ({count}) zaplatené. Uložiť ich:",
+    "pdfSave": "Uložiť {count, plural, one {# faktúru} few {# faktúry} many {# faktúry} other {# faktúr}}",
+    "pdfSaving": "Ukladám… {done} z {total}",
+    "pdfSavingOne": "Ukladám…",
+    "pdfNeedFields": "{count, plural, one {# faktúra čaká} few {# faktúry čakajú} many {# faktúry čakajú} other {# faktúr čaká}} na povinné údaje a teraz sa neuloží.",
+    "pdfSaved": "Uložené, pôvodné PDF je pri faktúre na stiahnutie.",
+    "pdfSkippedDup": "Preskočené, faktúra už vo Fakture je.",
+    "pdfRowFailed": "Uloženie sa nepodarilo, skúste to znova.",
+    "pdfSkippedFiles": "Preskočili sme: {files}. Berieme len PDF do 4 MB, najviac 20 naraz.",
+    "pdfOriginalTitle": "Importované z PDF",
+    "pdfOriginalText": "Fakturo k tejto faktúre nevytvára nové PDF, platí pôvodný súbor.",
+    "pdfDownload": "Stiahnuť pôvodné PDF",
+    "pdfEdit": "Upraviť",
+    "pdfCollapse": "Zbaliť"
   },
   "expenses": {
     "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",

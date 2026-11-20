@@ -122,7 +122,7 @@ export async function POST(req: Request) {
     const { data: lastInvoice } = await db
       .from('invoices')
       .select('invoice_number')
-      .eq('user_id', userId)
+      .eq('user_id', userId).is('import_source', null)
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle()

@@ -403,3 +403,9 @@
   .fk-more:hover .fk-more-arrow { transform: translateX(4px); }
   .fk-more:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
+
+/* Snímky aplikace na úvodní stránce: jemný zdvih po najetí myší */
+.fk-shot { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fk-shot:hover { transform: translateY(-4px); }
+}

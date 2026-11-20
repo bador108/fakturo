@@ -475,7 +475,20 @@
     "rowAccountantTag": "Účetní",
     "rowAccountantFormats": "Formáty exportu",
     "benefitsKicker": "Další výhody",
-    "benefitsTitle": "Co dalšího Fakturo umí"
+    "benefitsTitle": "Co dalšího Fakturo umí",
+    "shotDashboard": {
+      "title": "Přehled příjmů a výdajů",
+      "text": "Příjmy, výdaje, čistý zisk, DPH k odvodu i to, co čeká na platbu. Hned po přihlášení."
+    },
+    "shotInvoices": {
+      "title": "Všechny faktury na jednom místě",
+      "text": "Filtruj podle stavu, hledej podle klienta a hned vidíš, co je po splatnosti."
+    },
+    "shotClients": {
+      "title": "Klienti po ruce",
+      "text": "Údaje klienta uložíš jednou. U další faktury ho jen vybereš."
+    },
+    "shotNote": "Snímky z aplikace, údaje jsou fiktivní."
   },
   "compare": {
     "kicker": "Srovnání",
@@ -1354,7 +1367,14 @@
     "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
     "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
     "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
-    "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů."
+    "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů.",
+    "pdfOnly": "Nahraj prosím soubor PDF",
+    "pdfTooLarge": "PDF může mít max. 4 MB",
+    "pdfTooManyRequests": "Moc požadavků najednou, zkus to za chvíli",
+    "pdfReadFailed": "PDF se nepodařilo přečíst",
+    "pdfInvalidFields": "Doplň číslo faktury, obě data, odběratele, celkovou částku a měnu",
+    "pdfItemDescription": "Faktura importovaná z PDF",
+    "pdfImportedNoSend": "Fakturu importovanou z PDF Fakturo neodesílá. Pošli původní PDF sám."
   },
   "invoiceDoc": {
     "titles": {
@@ -2341,7 +2361,7 @@
     "failed": "Import se nepodařilo dokončit",
     "readingFiles": "Čtu soubory…",
     "dropHere": "Přetáhni sem soubory z exportu",
-    "dropFormats": "ZIP, ISDOC, ISDOCX nebo CSV · poznáme sami, co v nich je",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV nebo PDF faktur · PDF až 20 najednou, každé do 4 MB",
     "chooseFiles": "Vybrat soubory",
     "rowsCols": "{rows, plural, one {# řádek} few {# řádky} other {# řádků}} · {cols, plural, one {# sloupec} few {# sloupce} other {# sloupců}}",
     "required": " · povinné",
@@ -2384,7 +2404,8 @@
       "idoklad": [
         "Adresář → Kontakty → Export → CSV. Tím převedeš všechny klienty.",
         "Seznam vydaných faktur vyexportuj do CSV. Převedou se s jednou souhrnnou položkou.",
-        "Chceš faktury i s položkami? Pokud iDoklad u faktury nabízí stažení ISDOC, nahraj ho sem."
+        "Chceš faktury i s položkami? Pokud iDoklad u faktury nabízí stažení ISDOC, nahraj ho sem.",
+        "Nemáš export? Nahraj jen PDF faktur, které už máš. Údaje z nich se předvyplní a před uložením je potvrdíš."
       ],
       "money": [
         "Faktury vydané → označ faktury → ISDOC export. Vzniknou soubory .isdoc nebo .isdocx.",
@@ -2420,7 +2441,46 @@
       "variable_symbol": "Variabilní symbol",
       "paid": "Uhrazeno / stav",
       "description": "Popis"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# PDF faktura} few {# PDF faktury} other {# PDF faktur}}",
+    "pdfIntro": "Z PDF jsme údaje přečetli jen částečně. Zkontroluj je a doplň prázdná pole, teprve pak se faktura uloží i s původním PDF.",
+    "pdfReading": "Čtu PDF… {done} z {total}",
+    "pdfShow": "Zobrazit PDF",
+    "pdfRemove": "Nenahrávat",
+    "pdfFromPdf": "z PDF",
+    "pdfFill": "Doplň",
+    "pdfNoText": "Tohle PDF nemá textovou vrstvu (je to sken), proto jsou pole prázdná. Text z obrázků neumíme číst, vyplň údaje ručně.",
+    "pdfNumber": "Číslo faktury",
+    "pdfVs": "Variabilní symbol",
+    "pdfIssue": "Datum vystavení",
+    "pdfDue": "Datum splatnosti",
+    "pdfClient": "Odběratel",
+    "pdfIco": "IČO",
+    "pdfDic": "DIČ",
+    "pdfTotal": "Celkem",
+    "pdfCurrency": "Měna",
+    "pdfSubtotal": "Základ daně (nepovinné)",
+    "pdfVat": "DPH (nepovinné)",
+    "pdfIcoCheck": "IČO nevypadá správně, zkontroluj ho.",
+    "pdfDupSame": "Faktura se stejným číslem a IČO už ve Fakturu je. Tuhle přeskočíme.",
+    "pdfDupNumber": "Číslo faktury už ve Fakturu existuje u jiného odběratele. Změň číslo, jinak se faktura přeskočí.",
+    "pdfClientKnown": "Odběratele s tímto IČO už máš v adresáři ({name}). Nový se nezaloží.",
+    "pdfClientAdd": "Přidat odběratele do adresáře",
+    "pdfSplitNote": "Bez základu a DPH se uloží jen celková částka, bez rozpisu DPH.",
+    "pdfStatusLegend": "PDF neříká, jestli jsou faktury ({count}) zaplacené. Uložit je:",
+    "pdfSave": "Uložit {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
+    "pdfSaving": "Ukládám… {done} z {total}",
+    "pdfSavingOne": "Ukládám…",
+    "pdfNeedFields": "{count, plural, one {# faktura čeká} few {# faktury čekají} other {# faktur čeká}} na povinné údaje a teď se neuloží.",
+    "pdfSaved": "Uloženo, původní PDF je u faktury ke stažení.",
+    "pdfSkippedDup": "Přeskočeno, faktura už ve Fakturu je.",
+    "pdfRowFailed": "Uložení se nepodařilo, zkus to znovu.",
+    "pdfSkippedFiles": "Přeskočili jsme: {files}. Bereme jen PDF do 4 MB, nejvýš 20 najednou.",
+    "pdfOriginalTitle": "Importováno z PDF",
+    "pdfOriginalText": "Fakturo k téhle faktuře nevytváří nové PDF, platí původní soubor.",
+    "pdfDownload": "Stáhnout původní PDF",
+    "pdfEdit": "Upravit",
+    "pdfCollapse": "Sbalit"
   },
   "expenses": {
     "confirmRegenerate": "Stará adresa přestane fungovat. Vygenerovat novou?",

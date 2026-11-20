@@ -236,7 +236,7 @@ test('All confirmed operations dispatch to fixed existing handlers and invoice c
   const modules = {
     '@clerk/nextjs/server': { auth: async () => ({ userId: 'owner' }) },
     '../supabase': { createServiceClient: () => ({ from: table => {
-      const chain = {}; for (const name of ['select','eq','order','limit']) chain[name] = () => chain
+      const chain = {}; for (const name of ['select','eq','is','order','limit']) chain[name] = () => chain
       chain.maybeSingle = async () => ({ data: table === 'sender_profiles' ? profile : { invoice_number: '20260001' }, error: null })
       return chain
     } }) },

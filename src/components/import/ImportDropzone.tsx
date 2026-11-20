@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Upload } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-const ACCEPT = '.zip,.isdoc,.isdocx,.xml,.csv,.txt'
+const ACCEPT = '.zip,.isdoc,.isdocx,.xml,.csv,.txt,.pdf,application/pdf'
 
 export function ImportDropzone({ onFiles, busy }: { onFiles: (files: File[]) => void; busy: boolean }) {
   const t = useTranslations('importPage')

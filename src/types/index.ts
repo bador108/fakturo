@@ -70,6 +70,9 @@ export interface Invoice {
   variable_symbol?: string;
   constant_symbol?: string;
   public_token?: string;
+  // Zdroj importu ('pdf' = faktura s přiloženým původním PDF); jinak chybí
+  import_source?: 'pdf' | null;
+  import_file_name?: string | null;
   status: InvoiceStatus;
   issue_date: string;
   duzp?: string;

@@ -498,7 +498,20 @@
     "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
     "ldSubCategory": "Faturação",
     "trustDetails": "Responsável e dados",
-    "trustContact": "Contacto e apoio"
+    "trustContact": "Contacto e apoio",
+    "shotDashboard": {
+      "title": "Receitas e despesas num relance",
+      "text": "Receitas, despesas, lucro líquido, IVA a pagar e o que aguarda pagamento. Logo após iniciar sessão."
+    },
+    "shotInvoices": {
+      "title": "Todas as faturas num só lugar",
+      "text": "Filtre por estado, pesquise por cliente e veja logo o que está em atraso."
+    },
+    "shotClients": {
+      "title": "Clientes à mão",
+      "text": "Guarda o cliente uma só vez. Na fatura seguinte, basta escolhê-lo."
+    },
+    "shotNote": "Capturas de ecrã da aplicação (interface em checo). Todos os dados são fictícios."
   },
   "phoneDemo": {
     "steps": [
@@ -1240,7 +1253,14 @@
     "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
     "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
     "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
-    "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez."
+    "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez.",
+    "pdfOnly": "Carrega um ficheiro PDF",
+    "pdfTooLarge": "O PDF pode ter no máximo 4 MB",
+    "pdfTooManyRequests": "Demasiados pedidos ao mesmo tempo, tenta daqui a pouco",
+    "pdfReadFailed": "Não foi possível ler o PDF",
+    "pdfInvalidFields": "Preenche o número da fatura, as duas datas, o cliente, o total e a moeda",
+    "pdfItemDescription": "Fatura importada de PDF",
+    "pdfImportedNoSend": "O Fakturo não envia faturas importadas de um PDF. Envia tu o PDF original."
   },
   "invoiceDoc": {
     "titles": {
@@ -2205,7 +2225,7 @@
     "failed": "Não foi possível concluir a importação",
     "readingFiles": "A ler ficheiros…",
     "dropHere": "Coloca aqui os teus ficheiros de exportação",
-    "dropFormats": "ZIP, ISDOC, ISDOCX ou CSV · nós descobrimos o que está lá dentro",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV ou faturas em PDF · até 20 PDF de cada vez, 4 MB cada",
     "chooseFiles": "Escolhe os ficheiros",
     "rowsCols": "{rows} linhas · {cols} colunas",
     "required": " · obrigatório",
@@ -2248,7 +2268,8 @@
       "idoklad": [
         "Diretório → Contactos → Exportar → CSV. Isso transfere todos os teus clientes.",
         "Exporta a tua lista de faturas emitidas para CSV. Cada uma aparece como um único item de resumo.",
-        "Queres faturas com os respetivos itens? Se o iDoklad disponibilizar um ficheiro ISDOC para uma fatura, carrega-o aqui."
+        "Queres faturas com os respetivos itens? Se o iDoklad disponibilizar um ficheiro ISDOC para uma fatura, carrega-o aqui.",
+        "Não tens exportação? Carrega só os PDF das faturas que já tens. Os dados são preenchidos antecipadamente e confirmas antes de guardar."
       ],
       "money": [
         "Faturas emitidas → selecionar faturas → exportação ISDOC. Recebes ficheiros .isdoc ou .isdocx.",
@@ -2284,7 +2305,46 @@
       "variable_symbol": "Referência de pagamento",
       "paid": "Pago / estado",
       "description": "Descrição"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# fatura em PDF} other {# faturas em PDF}}",
+    "pdfIntro": "Só conseguimos ler parte dos dados do PDF. Confirma-os e preenche os campos vazios; só depois a fatura é guardada com o PDF original.",
+    "pdfReading": "A ler PDF… {done} de {total}",
+    "pdfShow": "Ver PDF",
+    "pdfRemove": "Não importar",
+    "pdfFromPdf": "do PDF",
+    "pdfFill": "Preencher",
+    "pdfNoText": "Este PDF não tem camada de texto (é uma digitalização), por isso os campos estão vazios. Não sabemos ler texto de imagens, preenche os dados à mão.",
+    "pdfNumber": "Número da fatura",
+    "pdfVs": "Referência de pagamento",
+    "pdfIssue": "Data de emissão",
+    "pdfDue": "Data de vencimento",
+    "pdfClient": "Cliente",
+    "pdfIco": "Identificação da empresa",
+    "pdfDic": "N.º de identificação fiscal",
+    "pdfTotal": "Total",
+    "pdfCurrency": "Moeda",
+    "pdfSubtotal": "Valor sem IVA (opcional)",
+    "pdfVat": "IVA (opcional)",
+    "pdfIcoCheck": "Esta identificação da empresa não parece correta, confirma-a.",
+    "pdfDupSame": "Já existe no Fakturo uma fatura com o mesmo número e a mesma identificação da empresa. Esta vamos ignorar.",
+    "pdfDupNumber": "Este número de fatura já existe no Fakturo para outro cliente. Altera o número ou a fatura será ignorada.",
+    "pdfClientKnown": "Já tens na agenda o cliente com esta identificação ({name}). Não será criado outro.",
+    "pdfClientAdd": "Adicionar o cliente à agenda",
+    "pdfSplitNote": "Sem valor sem IVA e IVA, só se guarda o total, sem discriminação do IVA.",
+    "pdfStatusLegend": "Um PDF não diz se as faturas ({count}) estão pagas. Guardá-las como:",
+    "pdfSave": "Guardar {count, plural, one {# fatura} other {# faturas}}",
+    "pdfSaving": "A guardar… {done} de {total}",
+    "pdfSavingOne": "A guardar…",
+    "pdfNeedFields": "{count, plural, one {# fatura aguarda} other {# faturas aguardam}} dados obrigatórios e por agora não será guardada.",
+    "pdfSaved": "Guardada. O PDF original pode ser descarregado a partir da fatura.",
+    "pdfSkippedDup": "Ignorada, esta fatura já está no Fakturo.",
+    "pdfRowFailed": "Não foi possível guardar, tenta novamente.",
+    "pdfSkippedFiles": "Ignorados: {files}. Aceitamos só PDF até 4 MB, no máximo 20 de cada vez.",
+    "pdfOriginalTitle": "Importada de PDF",
+    "pdfOriginalText": "O Fakturo não cria um novo PDF para esta fatura, vale o ficheiro original.",
+    "pdfDownload": "Descarregar o PDF original",
+    "pdfEdit": "Editar",
+    "pdfCollapse": "Recolher"
   },
   "expenses": {
     "confirmRegenerate": "O teu endereço antigo vai deixar de funcionar. Queres gerar um novo?",

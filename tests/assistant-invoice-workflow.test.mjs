@@ -41,6 +41,7 @@ function database(rows = {}, { failTable = null } = {}) {
     const query = {
       select(...args) { calls.push([table, 'select', ...args]); return query },
       eq(key, value) { calls.push([table, 'eq', key, value]); filters.push(row => row[key] === value); return query },
+      is(key, value) { calls.push([table, 'is', key, value]); filters.push(row => (row[key] ?? null) === value); return query },
       ilike(key, pattern) { calls.push([table, 'ilike', key, pattern]); filters.push(row => String(row[key]).toLowerCase().includes(pattern.slice(1, -1).toLowerCase())); return query },
       order(key, options = {}) { calls.push([table, 'order', key, options]); orders.push([key, options.ascending !== false]); return query },
       limit(value) { calls.push([table, 'limit', value]); limit = value; return query },
