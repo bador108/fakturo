@@ -498,7 +498,20 @@
     "ldDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
     "ldSubCategory": "Factureren",
     "trustDetails": "Beheerder en gegevens",
-    "trustContact": "Contact en ondersteuning"
+    "trustContact": "Contact en ondersteuning",
+    "shotDashboard": {
+      "title": "Inkomsten en uitgaven in één oogopslag",
+      "text": "Inkomsten, uitgaven, nettowinst, af te dragen btw en wat nog betaald moet worden. Direct na het inloggen."
+    },
+    "shotInvoices": {
+      "title": "Alle facturen op één plek",
+      "text": "Filter op status, zoek op klant en zie meteen wat te laat is."
+    },
+    "shotClients": {
+      "title": "Klanten binnen handbereik",
+      "text": "Je slaat een klant één keer op. Bij de volgende factuur kies je hem gewoon."
+    },
+    "shotNote": "Schermafbeeldingen van de app (Tsjechische interface). Alle gegevens zijn fictief."
   },
   "phoneDemo": {
     "steps": [

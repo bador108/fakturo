@@ -498,7 +498,20 @@
     "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
     "ldSubCategory": "Faturação",
     "trustDetails": "Responsável e dados",
-    "trustContact": "Contacto e apoio"
+    "trustContact": "Contacto e apoio",
+    "shotDashboard": {
+      "title": "Receitas e despesas num relance",
+      "text": "Receitas, despesas, lucro líquido, IVA a pagar e o que aguarda pagamento. Logo após iniciar sessão."
+    },
+    "shotInvoices": {
+      "title": "Todas as faturas num só lugar",
+      "text": "Filtre por estado, pesquise por cliente e veja logo o que está em atraso."
+    },
+    "shotClients": {
+      "title": "Clientes à mão",
+      "text": "Guarda o cliente uma só vez. Na fatura seguinte, basta escolhê-lo."
+    },
+    "shotNote": "Capturas de ecrã da aplicação (interface em checo). Todos os dados são fictícios."
   },
   "phoneDemo": {
     "steps": [

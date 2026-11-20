@@ -498,7 +498,20 @@
     "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
     "ldSubCategory": "Fakturowanie",
     "trustDetails": "Operator i dane",
-    "trustContact": "Kontakt i pomoc"
+    "trustContact": "Kontakt i pomoc",
+    "shotDashboard": {
+      "title": "Przychody i wydatki w skrócie",
+      "text": "Przychody, wydatki, zysk netto, VAT do zapłaty i to, co czeka na płatność. Zaraz po zalogowaniu."
+    },
+    "shotInvoices": {
+      "title": "Wszystkie faktury w jednym miejscu",
+      "text": "Filtruj według statusu, szukaj według klienta i od razu zobacz, co jest po terminie."
+    },
+    "shotClients": {
+      "title": "Klienci pod ręką",
+      "text": "Dane klienta zapisujesz raz. Przy kolejnej fakturze po prostu go wybierasz."
+    },
+    "shotNote": "Zrzuty ekranu z aplikacji (czeski interfejs). Dane są fikcyjne."
   },
   "phoneDemo": {
     "steps": [

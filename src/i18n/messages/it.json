@@ -498,7 +498,20 @@
     "ldDescription": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
     "ldSubCategory": "Fatturazione",
     "trustDetails": "Gestore e dati",
-    "trustContact": "Contatti e assistenza"
+    "trustContact": "Contatti e assistenza",
+    "shotDashboard": {
+      "title": "Entrate e uscite in un colpo d’occhio",
+      "text": "Entrate, uscite, utile netto, IVA da versare e ciò che attende il pagamento. Subito dopo l’accesso."
+    },
+    "shotInvoices": {
+      "title": "Tutte le fatture in un unico posto",
+      "text": "Filtra per stato, cerca per cliente e vedi subito cosa è scaduto."
+    },
+    "shotClients": {
+      "title": "Clienti a portata di mano",
+      "text": "Salvi il cliente una volta sola. Alla fattura successiva basta sceglierlo."
+    },
+    "shotNote": "Schermate dell’app (interfaccia in ceco). Tutti i dati sono fittizi."
   },
   "phoneDemo": {
     "steps": [

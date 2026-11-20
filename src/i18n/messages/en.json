@@ -541,7 +541,20 @@
     "rowAccountantTag": "Accountant",
     "rowAccountantFormats": "Export formats",
     "benefitsKicker": "More benefits",
-    "benefitsTitle": "What else Fakturo does"
+    "benefitsTitle": "What else Fakturo does",
+    "shotDashboard": {
+      "title": "Income and expenses at a glance",
+      "text": "Income, expenses, net profit, VAT due and what is waiting to be paid. Right after you sign in."
+    },
+    "shotInvoices": {
+      "title": "All invoices in one place",
+      "text": "Filter by status, search by client and see at once what is overdue."
+    },
+    "shotClients": {
+      "title": "Clients at hand",
+      "text": "Save a client once. Pick them on your next invoice."
+    },
+    "shotNote": "Screenshots of the app (Czech interface). All data is fictional."
   },
   "phoneDemo": {
     "steps": [
