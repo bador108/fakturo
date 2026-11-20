@@ -361,7 +361,20 @@
     "ldDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
     "ldSubCategory": "Rechnungsstellung",
     "trustDetails": "Betreiber und Daten",
-    "trustContact": "Kontakt und Support"
+    "trustContact": "Kontakt und Support",
+    "shotDashboard": {
+      "title": "Einnahmen und Ausgaben im Überblick",
+      "text": "Einnahmen, Ausgaben, Nettogewinn, abzuführende USt und was auf Zahlung wartet. Gleich nach der Anmeldung."
+    },
+    "shotInvoices": {
+      "title": "Alle Rechnungen an einem Ort",
+      "text": "Nach Status filtern, nach Kunde suchen und sofort sehen, was überfällig ist."
+    },
+    "shotClients": {
+      "title": "Kunden griffbereit",
+      "text": "Kundendaten speicherst du einmal. Bei der nächsten Rechnung wählst du sie nur aus."
+    },
+    "shotNote": "Screenshots der App (tschechische Oberfläche). Alle Daten sind fiktiv."
   },
   "compare": {
     "kicker": "Vergleich",

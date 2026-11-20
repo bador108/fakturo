@@ -498,7 +498,20 @@
     "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
     "ldSubCategory": "Fakturácia",
     "trustDetails": "Prevádzkovateľ a údaje",
-    "trustContact": "Kontakt a podpora"
+    "trustContact": "Kontakt a podpora",
+    "shotDashboard": {
+      "title": "Prehľad príjmov a výdavkov",
+      "text": "Príjmy, výdavky, čistý zisk, DPH na odvod aj to, čo čaká na platbu. Hneď po prihlásení."
+    },
+    "shotInvoices": {
+      "title": "Všetky faktúry na jednom mieste",
+      "text": "Filtruj podľa stavu, hľadaj podľa klienta a hneď vidíš, čo je po splatnosti."
+    },
+    "shotClients": {
+      "title": "Klienti poruke",
+      "text": "Údaje klienta uložíš raz. Pri ďalšej faktúre ho len vyberieš."
+    },
+    "shotNote": "Snímky z aplikácie (české rozhranie). Údaje sú fiktívne."
   },
   "phoneDemo": {
     "steps": [

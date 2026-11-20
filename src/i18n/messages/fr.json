@@ -361,7 +361,20 @@
     "ldDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
     "ldSubCategory": "Facturation",
     "trustDetails": "Exploitant et données",
-    "trustContact": "Contact et assistance"
+    "trustContact": "Contact et assistance",
+    "shotDashboard": {
+      "title": "Revenus et dépenses en un coup d’œil",
+      "text": "Revenus, dépenses, bénéfice net, TVA à reverser et ce qui attend un paiement. Dès la connexion."
+    },
+    "shotInvoices": {
+      "title": "Toutes les factures au même endroit",
+      "text": "Filtrez par statut, cherchez par client et voyez tout de suite ce qui est en retard."
+    },
+    "shotClients": {
+      "title": "Vos clients sous la main",
+      "text": "Vous enregistrez un client une seule fois. À la facture suivante, il suffit de le choisir."
+    },
+    "shotNote": "Captures d’écran de l’application (interface tchèque). Toutes les données sont fictives."
   },
   "compare": {
     "kicker": "Comparatif",
