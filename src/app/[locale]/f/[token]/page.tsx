@@ -58,7 +58,7 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
     .eq('public_token', params.token)
     .single()
 
-  if (!data || data.status === 'draft') notFound()
+  if (!data || data.status === 'draft' || data.import_source) notFound()
 
   const invoice = data as Invoice & { invoice_items: InvoiceItem[] }
   const items = [...(invoice.invoice_items ?? [])].sort((a, b) => a.position - b.position)

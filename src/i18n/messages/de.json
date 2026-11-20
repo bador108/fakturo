@@ -1240,7 +1240,14 @@
     "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
     "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
     "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
-    "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen."
+    "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen.",
+    "pdfOnly": "Bitte lade eine PDF-Datei hoch",
+    "pdfTooLarge": "Das PDF darf höchstens 4 MB groß sein",
+    "pdfTooManyRequests": "Zu viele Anfragen auf einmal, versuche es gleich noch einmal",
+    "pdfReadFailed": "Das PDF konnte nicht gelesen werden",
+    "pdfInvalidFields": "Trage Rechnungsnummer, beide Daten, Kunde, Gesamtbetrag und Währung ein",
+    "pdfItemDescription": "Aus PDF importierte Rechnung",
+    "pdfImportedNoSend": "Aus einem PDF importierte Rechnungen versendet Fakturo nicht. Sende das Original-PDF selbst."
   },
   "invoiceDoc": {
     "titles": {
@@ -2225,7 +2232,7 @@
     "failed": "Der Import konnte nicht abgeschlossen werden",
     "readingFiles": "Dateien werden gelesen…",
     "dropHere": "Exportdateien hier ablegen",
-    "dropFormats": "ZIP, ISDOC, ISDOCX oder CSV · wir finden heraus, was drin ist",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV oder PDF-Rechnungen · bis zu 20 PDFs auf einmal, je 4 MB",
     "chooseFiles": "Dateien auswählen",
     "rowsCols": "{rows} Zeilen · {cols} Spalten",
     "required": " · erforderlich",
@@ -2268,7 +2275,8 @@
       "idoklad": [
         "Verzeichnis → Kontakte → Export → CSV. Damit kommen alle deine Kunden herüber.",
         "Exportiere deine Liste der ausgestellten Rechnungen als CSV. Sie kommen mit je einer Sammelposition herüber.",
-        "Du willst Rechnungen samt Positionen? Wenn iDoklad für eine Rechnung einen ISDOC-Download anbietet, lade ihn hier hoch."
+        "Du willst Rechnungen samt Positionen? Wenn iDoklad für eine Rechnung einen ISDOC-Download anbietet, lade ihn hier hoch.",
+        "Kein Export? Lade einfach die PDFs der Rechnungen hoch, die du schon hast. Die Angaben werden vorausgefüllt und du bestätigst sie vor dem Speichern."
       ],
       "money": [
         "Ausgestellte Rechnungen → Rechnungen auswählen → ISDOC-Export. Du erhältst .isdoc- oder .isdocx-Dateien.",
@@ -2304,7 +2312,44 @@
       "variable_symbol": "Verwendungszweck",
       "paid": "Bezahlt / Status",
       "description": "Beschreibung"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# PDF-Rechnung} other {# PDF-Rechnungen}}",
+    "pdfIntro": "Wir lesen aus einem PDF nur einen Teil der Angaben. Prüfe sie und fülle leere Felder aus; erst dann wird die Rechnung mit dem Original-PDF gespeichert.",
+    "pdfReading": "PDFs werden gelesen… {done} von {total}",
+    "pdfShow": "PDF ansehen",
+    "pdfRemove": "Nicht importieren",
+    "pdfFromPdf": "aus PDF",
+    "pdfFill": "Ausfüllen",
+    "pdfNoText": "Dieses PDF hat keine Textebene (es ist ein Scan), deshalb sind die Felder leer. Text aus Bildern können wir nicht lesen, trage die Angaben von Hand ein.",
+    "pdfNumber": "Rechnungsnummer",
+    "pdfVs": "Verwendungszweck",
+    "pdfIssue": "Ausstellungsdatum",
+    "pdfDue": "Fälligkeitsdatum",
+    "pdfClient": "Kunde",
+    "pdfIco": "Firmen-Nr.",
+    "pdfDic": "USt-IdNr.",
+    "pdfTotal": "Gesamt",
+    "pdfCurrency": "Währung",
+    "pdfSubtotal": "Nettobetrag (optional)",
+    "pdfVat": "USt. (optional)",
+    "pdfIcoCheck": "Diese Firmen-Nr. sieht nicht richtig aus, bitte prüfen.",
+    "pdfDupSame": "Eine Rechnung mit derselben Nummer und Firmen-Nr. ist schon in Fakturo. Diese überspringen wir.",
+    "pdfDupNumber": "Diese Rechnungsnummer gibt es in Fakturo bereits bei einem anderen Kunden. Ändere die Nummer, sonst wird die Rechnung übersprungen.",
+    "pdfClientKnown": "Den Kunden mit dieser Firmen-Nr. hast du schon im Adressbuch ({name}). Es wird kein neuer angelegt.",
+    "pdfClientAdd": "Kunden zum Adressbuch hinzufügen",
+    "pdfSplitNote": "Ohne Nettobetrag und USt. wird nur der Gesamtbetrag gespeichert, ohne USt.-Aufschlüsselung.",
+    "pdfStatusLegend": "Ein PDF sagt nicht, ob die Rechnungen ({count}) bezahlt sind. Speichern als:",
+    "pdfSave": "{count, plural, one {# Rechnung} other {# Rechnungen}} speichern",
+    "pdfSaving": "Speichere… {done} von {total}",
+    "pdfSavingOne": "Speichere…",
+    "pdfNeedFields": "{count, plural, one {# Rechnung wartet} other {# Rechnungen warten}} auf Pflichtangaben und {count, plural, one {wird} other {werden}} noch nicht gespeichert.",
+    "pdfSaved": "Gespeichert. Das Original-PDF kann bei der Rechnung heruntergeladen werden.",
+    "pdfSkippedDup": "Übersprungen, die Rechnung ist schon in Fakturo.",
+    "pdfRowFailed": "Speichern fehlgeschlagen, bitte versuche es erneut.",
+    "pdfSkippedFiles": "Übersprungen: {files}. Wir nehmen nur PDFs bis 4 MB, höchstens 20 auf einmal.",
+    "pdfOriginalTitle": "Aus PDF importiert",
+    "pdfOriginalText": "Fakturo erstellt für diese Rechnung kein neues PDF, es gilt die Originaldatei.",
+    "pdfDownload": "Original-PDF herunterladen"
   },
   "expenses": {
     "confirmRegenerate": "Deine alte Adresse funktioniert dann nicht mehr. Eine neue generieren?",

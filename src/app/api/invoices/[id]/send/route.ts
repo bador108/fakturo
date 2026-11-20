@@ -30,6 +30,8 @@ export async function POST(req: Request, { params: paramsPromise }: { params: Pr
     .single()
 
   if (error || !invoice) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  // Faktura importovaná z PDF je archivní kopie cizího dokladu, odkaz ani nový PDF z ní Fakturo nevytváří
+  if (invoice.import_source === 'pdf') return NextResponse.json({ error: t('pdfImportedNoSend') }, { status: 409 })
 
   try {
     // PDF i e-mail v jazyce dokladu (u faktury → jazyk uživatele)

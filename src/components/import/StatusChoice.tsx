@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 // Stav importovaných faktur, u kterých export neříká, jestli jsou zaplacené. Výchozí „zaplacené“ —
 // jinak by se staré faktury ukázaly po splatnosti a mohly by na ně odejít automatické upomínky.
-export function StatusChoice({ value, onChange, count }: { value: 'paid' | 'sent'; onChange: (v: 'paid' | 'sent') => void; count: number }) {
+export function StatusChoice({ value, onChange, count, legend }: { value: 'paid' | 'sent'; onChange: (v: 'paid' | 'sent') => void; count: number; legend?: string }) {
   // Každá karta má vlastní skupinu přepínačů, jinak by se volby mezi kartami přepínaly navzájem.
   const group = useId()
   const t = useTranslations('importPage')
@@ -16,7 +16,7 @@ export function StatusChoice({ value, onChange, count }: { value: 'paid' | 'sent
   ]
   return (
     <fieldset>
-      <legend className="text-sm text-slate-600">{t('statusLegend', { count })}</legend>
+      <legend className="text-sm text-slate-600">{legend ?? t('statusLegend', { count })}</legend>
       <div className="mt-2 grid gap-2 sm:grid-cols-2">
         {options.map(o => (
           <label

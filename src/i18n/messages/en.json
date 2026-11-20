@@ -1283,7 +1283,14 @@
     "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
     "ddppNeedsPaid": "Mark the advance invoice as paid first.",
     "viesInvalidInput": "Invalid VAT format for VIES.",
-    "bulkDeleteTooMany": "You can delete at most {max} documents at once."
+    "bulkDeleteTooMany": "You can delete at most {max} documents at once.",
+    "pdfOnly": "Please upload a PDF file",
+    "pdfTooLarge": "The PDF can be 4 MB at most",
+    "pdfTooManyRequests": "Too many requests at once, try again in a moment",
+    "pdfReadFailed": "We couldn’t read the PDF",
+    "pdfInvalidFields": "Fill in the invoice number, both dates, the client, the total and the currency",
+    "pdfItemDescription": "Invoice imported from PDF",
+    "pdfImportedNoSend": "Fakturo doesn’t send invoices imported from a PDF. Send the original PDF yourself."
   },
   "invoiceDoc": {
     "titles": {
@@ -2246,7 +2253,7 @@
     "failed": "The import couldn’t be completed",
     "readingFiles": "Reading files…",
     "dropHere": "Drop your export files here",
-    "dropFormats": "ZIP, ISDOC, ISDOCX or CSV · we’ll work out what’s inside",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV or PDF invoices · up to 20 PDFs at once, 4 MB each",
     "chooseFiles": "Choose files",
     "rowsCols": "{rows} rows · {cols} columns",
     "required": " · required",
@@ -2289,7 +2296,8 @@
       "idoklad": [
         "Directory → Contacts → Export → CSV. That moves all your clients.",
         "Export your list of issued invoices to CSV. They come over with one summary item each.",
-        "Want invoices with their items? If iDoklad offers an ISDOC download for an invoice, upload it here."
+        "Want invoices with their items? If iDoklad offers an ISDOC download for an invoice, upload it here.",
+        "No export? Just upload the PDFs of invoices you already have. The details are pre-filled and you confirm them before saving."
       ],
       "money": [
         "Issued invoices → select invoices → ISDOC export. You get .isdoc or .isdocx files.",
@@ -2325,7 +2333,44 @@
       "variable_symbol": "Payment reference",
       "paid": "Paid / status",
       "description": "Description"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# PDF invoice} other {# PDF invoices}}",
+    "pdfIntro": "We only read part of the details from a PDF. Check them and fill in the empty fields; only then is the invoice saved with its original PDF.",
+    "pdfReading": "Reading PDFs… {done} of {total}",
+    "pdfShow": "View PDF",
+    "pdfRemove": "Don’t import",
+    "pdfFromPdf": "from PDF",
+    "pdfFill": "Fill in",
+    "pdfNoText": "This PDF has no text layer (it is a scan), so the fields are empty. We can’t read text from images, so fill in the details by hand.",
+    "pdfNumber": "Invoice number",
+    "pdfVs": "Payment reference",
+    "pdfIssue": "Issue date",
+    "pdfDue": "Due date",
+    "pdfClient": "Client",
+    "pdfIco": "Company ID",
+    "pdfDic": "VAT ID",
+    "pdfTotal": "Total",
+    "pdfCurrency": "Currency",
+    "pdfSubtotal": "Net amount (optional)",
+    "pdfVat": "VAT (optional)",
+    "pdfIcoCheck": "This company ID doesn’t look right, please check it.",
+    "pdfDupSame": "An invoice with the same number and company ID is already in Fakturo. We’ll skip this one.",
+    "pdfDupNumber": "This invoice number already exists in Fakturo for another client. Change the number or the invoice will be skipped.",
+    "pdfClientKnown": "You already have the client with this company ID in your address book ({name}). No new one will be created.",
+    "pdfClientAdd": "Add the client to the address book",
+    "pdfSplitNote": "Without net amount and VAT, only the total is saved, with no VAT breakdown.",
+    "pdfStatusLegend": "A PDF doesn’t say whether the invoices ({count}) are paid. Save them:",
+    "pdfSave": "Save {count, plural, one {# invoice} other {# invoices}}",
+    "pdfSaving": "Saving… {done} of {total}",
+    "pdfSavingOne": "Saving…",
+    "pdfNeedFields": "{count, plural, one {# invoice is} other {# invoices are}} waiting for required details and won’t be saved yet.",
+    "pdfSaved": "Saved. The original PDF can be downloaded from the invoice.",
+    "pdfSkippedDup": "Skipped, this invoice is already in Fakturo.",
+    "pdfRowFailed": "Saving failed, please try again.",
+    "pdfSkippedFiles": "Skipped: {files}. We accept PDFs up to 4 MB, at most 20 at a time.",
+    "pdfOriginalTitle": "Imported from PDF",
+    "pdfOriginalText": "Fakturo doesn’t create a new PDF for this invoice; the original file applies.",
+    "pdfDownload": "Download original PDF"
   },
   "expenses": {
     "confirmRegenerate": "Your old address will stop working. Generate a new one?",

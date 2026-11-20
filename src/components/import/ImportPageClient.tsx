@@ -11,6 +11,7 @@ import { SourceGuide } from './SourceGuide'
 import { ImportDropzone } from './ImportDropzone'
 import { InvoiceImportCard } from './InvoiceImportCard'
 import { CsvImportCard } from './CsvImportCard'
+import { PdfImportCard } from './PdfImportCard'
 import { ManualImportRequest } from './ManualImportRequest'
 
 function Summary({ result, kind }: { result: ImportResult; kind: 'invoices' | 'clients' }) {
@@ -64,7 +65,7 @@ export function ImportPageClient() {
     setResults(prev => ({ ...prev, [key]: { result, kind } }))
   const xlsx = read?.unsupported.filter(n => /\.xlsx?$/i.test(n)) ?? []
   const other = read ? [...read.unsupported.filter(n => !/\.xlsx?$/i.test(n)), ...read.failed] : []
-  const nothing = read && !read.invoices.length && !read.tables.length
+  const nothing = read && !read.invoices.length && !read.tables.length && !read.pdfs.length
 
   return (
     <div className="max-w-page space-y-8">
@@ -82,6 +83,10 @@ export function ImportPageClient() {
           {nothing && <p className="text-sm text-amber-700">{t('nothing')}</p>}
           {xlsx.length > 0 && <p className="text-sm text-amber-700">{t('excel', { files: xlsx.join(', ') })}</p>}
           {other.length > 0 && <p className="text-sm text-slate-500">{t('unread', { files: other.join(', ') })}</p>}
+
+          {read && read.pdfsSkipped.length > 0 && <p className="text-sm text-amber-700">{t('pdfSkippedFiles', { files: read.pdfsSkipped.join(', ') })}</p>}
+
+          {read && read.pdfs.length > 0 && <PdfImportCard key={`pdf-${readId}`} files={read.pdfs} />}
 
           {read && read.invoices.length > 0 && (
             results.isdoc ? <Summary {...results.isdoc} /> : <InvoiceImportCard key={`isdoc-${readId}`} invoices={read.invoices} onImported={done('isdoc')} />
