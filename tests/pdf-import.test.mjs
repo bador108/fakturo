@@ -98,3 +98,22 @@ test('kontrolní součet IČO', () => {
   assert.equal(parser.isValidCzIco('12345678'), false)
   assert.equal(parser.isValidCzIco('1234'), false)
 })
+
+const form = compile('src/lib/import/pdf-form.ts', { './parse-utils': parseUtils })
+const fmt = n => n.toFixed(2).replace('.', ',')
+
+test('formulář: co parser nenašel, je prázdné a povinné; základ a DPH se posílají jen společně', () => {
+  const { form: values, recognized } = form.formFromFields({ invoice_number: 'A-1', total: 1210, currency: 'CZK', client_name: 'Nový s.r.o.' }, fmt)
+  assert.deepEqual([...recognized].sort(), ['client_name', 'currency', 'invoice_number', 'total'])
+  assert.equal(values.total, '1210,00')
+  assert.equal(values.issue_date, '')
+  assert.deepEqual([...form.missingFields(values)].sort(), ['due_date', 'issue_date'])
+  const filled = { ...values, issue_date: '2026-01-05', due_date: '2026-01-19' }
+  assert.deepEqual([...form.missingFields(filled)], [])
+  assert.equal('subtotal' in form.payloadFromForm(filled), false)
+  const split = form.payloadFromForm({ ...filled, subtotal: '1 000,00', vat_amount: '210' })
+  assert.deepEqual([split.subtotal, split.vat_amount, split.total], [1000, 210, 1210])
+  assert.equal('vat_amount' in form.payloadFromForm({ ...filled, vat_amount: '210' }), false)
+  // Nečitelná částka nebo neúplné datum nejdou uložit
+  assert.deepEqual([...form.missingFields({ ...filled, total: 'abc', issue_date: '5. 1.' })].sort(), ['issue_date', 'total'])
+})
