@@ -178,7 +178,86 @@
         "signUp": "Začít zdarma",
         "generator": "Generátor faktur",
         "templates": "Vzory faktur",
-        "guides": "Návody"
+        "guides": "Návody",
+        "menuAudience": "Pro koho",
+        "menuResources": "Zdroje a blog",
+        "openMenu": "Otevřít menu",
+        "closeMenu": "Zavřít menu",
+        "mainLabel": "Hlavní navigace",
+        "items": {
+          "generator": {
+            "title": "Generátor faktur",
+            "desc": "Faktura s QR platbou bez registrace"
+          },
+          "overview": {
+            "title": "Přehled funkcí",
+            "desc": "Co všechno účet umí"
+          },
+          "recurring": {
+            "title": "Pravidelná fakturace",
+            "desc": "Opakované faktury podle plánu"
+          },
+          "matching": {
+            "title": "Párování plateb",
+            "desc": "Nahraj výpis a potvrď shody"
+          },
+          "accountant": {
+            "title": "Spolupráce s účetní",
+            "desc": "Podklady pro Pohodu, ISDOC a UBL"
+          },
+          "pricing": {
+            "title": "Ceník",
+            "desc": "Zdarma, Start a Pro"
+          },
+          "freelancers": {
+            "title": "OSVČ a freelanceři",
+            "desc": "Jak vybrat fakturační program"
+          },
+          "nonVat": {
+            "title": "Neplátci DPH",
+            "desc": "Vzor a vystavení faktury"
+          },
+          "abroad": {
+            "title": "Faktury do zahraničí",
+            "desc": "V EU i mimo EU"
+          },
+          "individuals": {
+            "title": "Fyzické osoby bez IČO",
+            "desc": "Faktura pro soukromého zákazníka"
+          },
+          "blog": {
+            "title": "Blog a návody",
+            "desc": "Průvodci fakturací pro OSVČ"
+          },
+          "template": {
+            "title": "Vzor faktury",
+            "desc": "PDF, Word a Excel ke stažení"
+          },
+          "requirements": {
+            "title": "Náležitosti faktury",
+            "desc": "Co musí faktura obsahovat"
+          },
+          "howTo": {
+            "title": "Jak vystavit fakturu",
+            "desc": "Krok za krokem pro OSVČ"
+          },
+          "vatCalc": {
+            "title": "Kalkulačka DPH",
+            "desc": "Cena s DPH i bez"
+          },
+          "editorial": {
+            "title": "Jak píšeme návody",
+            "desc": "Zdroje a ověřování"
+          },
+          "about": {
+            "title": "O nás",
+            "desc": "Kdo Fakturo provozuje"
+          },
+          "contact": {
+            "title": "Kontakt",
+            "desc": "Podpora a dotazy"
+          }
+        }
       },
       "footer": {
         "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -206,7 +285,14 @@
         "onlineInvoices": "Faktury online",
         "createInvoice": "Vystavit fakturu online",
         "guideNoVat": "Faktura bez DPH",
-        "editorial": "Jak píšeme návody"
+        "editorial": "Jak píšeme návody",
+        "colAudience": "Pro koho",
+        "colResources": "Zdroje",
+        "colCompany": "Fakturo",
+        "ctaTitle": "Vystav první fakturu zdarma",
+        "ctaText": "Generátor funguje bez registrace. Účet je zdarma až pro 5 klientů.",
+        "ctaGenerator": "Otevřít generátor",
+        "ctaSignUp": "Vytvořit účet zdarma"
       },
       "sidebar": {
         "groupMain": "Hlavní",
@@ -495,7 +581,12 @@
         "ldDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
         "ldSubCategory": "Fakturace",
         "trustDetails": "Provozovatel a data",
-        "trustContact": "Kontakt a podpora"
+        "trustContact": "Kontakt a podpora",
+        "rowMore": "Více o funkci",
+        "rowAccountantTag": "Účetní",
+        "rowAccountantFormats": "Formáty exportu",
+        "benefitsKicker": "Další výhody",
+        "benefitsTitle": "Co dalšího Fakturo umí"
       },
       "compare": {
         "kicker": "Srovnání",
@@ -1150,7 +1241,8 @@
         "correctionOf": "K faktuře č. {number}",
         "ddppOf": "K zálohové faktuře č. {number}",
         "correctionReason": "Důvod opravy",
-        "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}"
+        "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}",
+        "czkRecapMissing": "Přepočet DPH na Kč chybí: kurz ČNB pro {currency} ke dni {date} se nepodařilo načíst."
       },
       "invoiceForm": {
         "vat": "DPH",
@@ -1246,6 +1338,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Celkem",
         "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+        "cnbRateMissing": "Kurz ČNB pro {currency} teď není k dispozici. Bez něj faktura neukáže DPH v Kč, kterou český plátce u faktury v cizí měně uvádět musí. Zkus to později.",
         "qr": "QR platba",
         "qrHint": "Naskenuj kód v mobilní bance",
         "sendTitle": "Odeslat fakturu e-mailem",
@@ -1464,7 +1557,7 @@
           "rowTotal": "Celkem za rok",
           "notEligible": "nelze",
           "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Pojistné se počítá z poloviny zisku: sociální 29,2 % (minimum {socialMin} měsíčně), zdravotní 13,5 % (minimum {healthMin} měsíčně).",
+          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
           "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
           "flatOptions": {
             "30": "30 % (příjmy z nájmu)",
@@ -1474,7 +1567,7 @@
           },
           "reasons": {
             "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
-            "band2": "Nad 1 mil. Kč jsou pro paušální režim potřeba příjmy převážně s paušálem 80 nebo 60 %.",
+            "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
             "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
           }
         }
@@ -1551,11 +1644,11 @@
           },
           "stat-profit": {
             "title": "Čistý zisk",
-            "desc": "Příjmy minus výdaje"
+            "desc": "Příjmy bez DPH minus výdaje"
           },
           "stat-vat": {
             "title": "DPH k odvodu",
-            "desc": "DPH ze zaplacených faktur"
+            "desc": "DPH z dokladů s DUZP v tomto měsíci"
           },
           "stat-pending": {
             "title": "Čeká na platbu",
@@ -1571,7 +1664,7 @@
           },
           "stat-margin": {
             "title": "Zisková marže",
-            "desc": "Marže v % z příjmů"
+            "desc": "Zisk v % z příjmů bez DPH"
           },
           "chart-revenue": {
             "title": "Příjmy vs. výdaje",
@@ -2309,7 +2402,38 @@
         "signUp": "Start free",
         "generator": "Invoice generator",
         "templates": "Invoice templates",
-        "guides": "Guides"
+        "guides": "Guides",
+        "menuAudience": "Who it's for",
+        "menuResources": "Resources",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "mainLabel": "Main navigation",
+        "items": {
+          "generator": {
+            "title": "Invoice generator",
+            "desc": "Invoice with QR payment, no sign-up"
+          },
+          "overview": {
+            "title": "Features overview",
+            "desc": "Everything the account can do"
+          },
+          "recurring": {
+            "title": "Recurring invoices",
+            "desc": "Repeat invoices on a schedule"
+          },
+          "pricing": {
+            "title": "Pricing",
+            "desc": "Free, Start and Pro"
+          },
+          "about": {
+            "title": "About us",
+            "desc": "Who runs Fakturo"
+          },
+          "contact": {
+            "title": "Contact",
+            "desc": "Support and questions"
+          }
+        }
       },
       "footer": {
         "tagline": "Invoicing for freelancers and the self-employed.",
@@ -2330,7 +2454,14 @@
         "onlineInvoices": "Online invoicing",
         "createInvoice": "How to create an invoice",
         "guideNoVat": "Invoice without VAT",
-        "editorial": "How we write guides"
+        "editorial": "How we write guides",
+        "colAudience": "Who it's for",
+        "colResources": "Resources",
+        "colCompany": "Fakturo",
+        "ctaTitle": "Issue your first invoice for free",
+        "ctaText": "The generator works without sign-up. The account is free for up to 5 clients.",
+        "ctaGenerator": "Open the generator",
+        "ctaSignUp": "Create a free account"
       },
       "sidebar": {
         "groupMain": "Main",
@@ -2704,7 +2835,12 @@
         "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
         "ldSubCategory": "Invoicing",
         "trustDetails": "Operator and data",
-        "trustContact": "Contact and support"
+        "trustContact": "Contact and support",
+        "rowMore": "More about this",
+        "rowAccountantTag": "Accountant",
+        "rowAccountantFormats": "Export formats",
+        "benefitsKicker": "More benefits",
+        "benefitsTitle": "What else Fakturo does"
       },
       "reminders": {
         "tones": {
@@ -3258,7 +3394,8 @@
         "correctionOf": "For invoice no. {number}",
         "ddppOf": "For advance invoice no. {number}",
         "correctionReason": "Reason for correction",
-        "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}"
+        "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}",
+        "czkRecapMissing": "VAT in CZK is missing: the ČNB rate for {currency} on {date} could not be loaded."
       },
       "invoiceForm": {
         "vat": "VAT",
@@ -3354,6 +3491,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ in {currency} (CNB rate {rate})",
+        "cnbRateMissing": "The ČNB rate for {currency} isn’t available right now. Without it the invoice won’t show VAT in CZK, which a Czech VAT payer must state on a foreign-currency invoice. Try again later.",
         "qr": "QR payment",
         "qrHint": "Scan the code in your banking app",
         "sendTitle": "Send invoice by email",
@@ -3572,7 +3710,7 @@
           "rowTotal": "Total for the year",
           "notEligible": "n/a",
           "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Contributions are calculated from half the profit: social 29.2% (minimum {socialMin} a month), health 13.5% (minimum {healthMin} a month).",
+          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
           "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
           "flatOptions": {
             "30": "30% (rental income)",
@@ -3582,7 +3720,7 @@
           },
           "reasons": {
             "vatPayer": "VAT payers can’t join the flat-tax regime.",
-            "band2": "Above CZK 1 million, the flat-tax regime requires most of your income to fall under the 80% or 60% flat rate.",
+            "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
             "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
           }
         }
@@ -3659,11 +3797,11 @@
           },
           "stat-profit": {
             "title": "Net profit",
-            "desc": "Income minus expenses"
+            "desc": "Income excluding VAT minus expenses"
           },
           "stat-vat": {
             "title": "VAT due",
-            "desc": "VAT from paid invoices"
+            "desc": "VAT on documents with a tax point this month"
           },
           "stat-pending": {
             "title": "Awaiting payment",
@@ -3679,7 +3817,7 @@
           },
           "stat-margin": {
             "title": "Profit margin",
-            "desc": "Margin as % of income"
+            "desc": "Profit as % of income excluding VAT"
           },
           "chart-revenue": {
             "title": "Income vs. expenses",
@@ -5366,7 +5504,8 @@
         "correctionOf": "Zur Rechnung Nr. {number}",
         "ddppOf": "Zur Abschlagsrechnung Nr. {number}",
         "correctionReason": "Grund der Korrektur",
-        "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}"
+        "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}",
+        "czkRecapMissing": "Umrechnung der MwSt. in CZK fehlt: Der ČNB-Kurs für {currency} zum {date} konnte nicht geladen werden."
       },
       "invoiceForm": {
         "vat": "USt.",
@@ -5462,6 +5601,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Gesamt",
         "approxHome": "≈ in {currency} (ČNB-Kurs {rate})",
+        "cnbRateMissing": "Der ČNB-Kurs für {currency} ist gerade nicht verfügbar. Ohne ihn zeigt die Rechnung keine MwSt. in CZK, die ein tschechischer Umsatzsteuerpflichtiger bei Rechnungen in Fremdwährung angeben muss. Versuche es später erneut.",
         "qr": "QR-Zahlung",
         "qrHint": "Scanne den Code in deiner Banking-App",
         "sendTitle": "Rechnung per E-Mail senden",
@@ -5680,7 +5820,7 @@
           "rowTotal": "Gesamt für das Jahr",
           "notEligible": "entfällt",
           "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
-          "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Die Beiträge werden vom halben Gewinn berechnet: Sozialversicherung 29,2 % (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % (mindestens {healthMin} im Monat).",
+          "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % von 50 % des Gewinns (mindestens {healthMin} im Monat).",
           "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
           "flatOptions": {
             "30": "30 % (Mieteinnahmen)",
@@ -5690,7 +5830,7 @@
           },
           "reasons": {
             "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
-            "band2": "Über 1 Mio. CZK verlangt die Pauschalsteuer-Regelung, dass der Großteil deiner Einnahmen unter die Pauschale von 80 % oder 60 % fällt.",
+            "band2": "Die Pauschalsteuer ergibt sich erst in einer höheren Stufe. Bedingungen der tschechischen Finanzverwaltung: Stufe 1 bis 1 Mio. CZK (bis 1,5 Mio. CZK, wenn mindestens 75 % der Einnahmen unter die Pauschale von 80 oder 60 % fallen, bis 2 Mio. CZK bei 80 %), Stufe 2 bis 1,5 Mio. CZK (bis 2 Mio. CZK bei 80 oder 60 %), Stufe 3 bis 2 Mio. CZK für jede Tätigkeit.",
             "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
           }
         }
@@ -5767,11 +5907,11 @@
           },
           "stat-profit": {
             "title": "Reingewinn",
-            "desc": "Einnahmen minus Ausgaben"
+            "desc": "Einnahmen ohne MwSt. minus Ausgaben"
           },
           "stat-vat": {
             "title": "Umsatzsteuer-Zahllast",
-            "desc": "Umsatzsteuer aus bezahlten Rechnungen"
+            "desc": "MwSt. aus Belegen mit Leistungsdatum in diesem Monat"
           },
           "stat-pending": {
             "title": "Wartet auf Zahlung",
@@ -5787,7 +5927,7 @@
           },
           "stat-margin": {
             "title": "Gewinnmarge",
-            "desc": "Marge in % der Einnahmen"
+            "desc": "Gewinn in % der Einnahmen ohne MwSt."
           },
           "chart-revenue": {
             "title": "Einnahmen vs. Ausgaben",
@@ -7474,7 +7614,8 @@
         "correctionOf": "Concernant la facture n° {number}",
         "ddppOf": "Concernant la facture d’acompte n° {number}",
         "correctionReason": "Motif de la correction",
-        "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}"
+        "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}",
+        "czkRecapMissing": "Conversion de la TVA en CZK manquante : le taux ČNB pour {currency} au {date} n’a pas pu être chargé."
       },
       "invoiceForm": {
         "vat": "TVA",
@@ -7570,6 +7711,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Total",
         "approxHome": "≈ en {currency} (taux ČNB {rate})",
+        "cnbRateMissing": "Le taux ČNB pour {currency} n’est pas disponible pour le moment. Sans lui, la facture n’affichera pas la TVA en CZK, obligatoire pour un assujetti tchèque sur une facture en devise. Réessaie plus tard.",
         "qr": "Paiement par QR code",
         "qrHint": "Scannez le code dans votre application bancaire",
         "sendTitle": "Envoyer la facture par e-mail",
@@ -7788,7 +7930,7 @@
           "rowTotal": "Total pour l’année",
           "notEligible": "non applicable",
           "flatTaxNote": "L’impôt forfaitaire remplace l’impôt sur le revenu et les deux assurances par un seul paiement mensuel ({amount}). Vous vous y inscrivez auprès du centre des impôts.",
-          "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Les cotisations sont calculées sur la moitié du bénéfice : sécurité sociale 29,2 % (minimum {socialMin} par mois), assurance maladie 13,5 % (minimum {healthMin} par mois).",
+          "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Sécurité sociale 29,2 % de 55 % du bénéfice (minimum {socialMin} par mois), assurance maladie 13,5 % de 50 % du bénéfice (minimum {healthMin} par mois).",
           "basis": "Les revenus sont comptés selon la date d’émission des factures et leur statut de paiement. Les acomptes d’impôt et de cotisations versés pendant l’année ne sont pas pris en compte ici.",
           "flatOptions": {
             "30": "30 % (revenus locatifs)",
@@ -7798,7 +7940,7 @@
           },
           "reasons": {
             "vatPayer": "Les assujettis à la TVA ne peuvent pas adhérer au régime de l’impôt forfaitaire.",
-            "band2": "Au-delà de 1 million de CZK, le régime de l’impôt forfaitaire exige que l’essentiel de vos revenus relève du forfait de 80 % ou de 60 %.",
+            "band2": "L’impôt forfaitaire ne s’applique que dans une tranche supérieure. Conditions de l’administration fiscale tchèque : tranche I jusqu’à 1 million de CZK (jusqu’à 1,5 million si au moins 75 % des revenus relèvent du forfait de 80 ou 60 %, jusqu’à 2 millions avec le forfait de 80 %), tranche II jusqu’à 1,5 million de CZK (jusqu’à 2 millions avec 80 ou 60 %), tranche III jusqu’à 2 millions de CZK pour toute activité.",
             "over": "Un revenu supérieur à 2 millions de CZK ne rentre pas dans le régime de l’impôt forfaitaire."
           }
         }
@@ -7875,11 +8017,11 @@
           },
           "stat-profit": {
             "title": "Bénéfice net",
-            "desc": "Revenus moins dépenses"
+            "desc": "Revenus hors TVA moins dépenses"
           },
           "stat-vat": {
             "title": "TVA à reverser",
-            "desc": "TVA des factures payées"
+            "desc": "TVA des pièces dont le fait générateur tombe ce mois-ci"
           },
           "stat-pending": {
             "title": "En attente de paiement",
@@ -7895,7 +8037,7 @@
           },
           "stat-margin": {
             "title": "Marge bénéficiaire",
-            "desc": "Marge en % des revenus"
+            "desc": "Bénéfice en % des revenus hors TVA"
           },
           "chart-revenue": {
             "title": "Revenus et dépenses",
@@ -9582,7 +9724,8 @@
         "correctionOf": "Relativa a la factura n.º {number}",
         "ddppOf": "Relativa a la factura de anticipo n.º {number}",
         "correctionReason": "Motivo de la rectificación",
-        "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}"
+        "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}",
+        "czkRecapMissing": "Falta el IVA en CZK: no se pudo cargar el tipo de cambio ČNB para {currency} del {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -9678,6 +9821,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ en {currency} (tipo de cambio del CNB {rate})",
+        "cnbRateMissing": "El tipo de cambio ČNB para {currency} no está disponible ahora. Sin él, la factura no mostrará el IVA en CZK, obligatorio para un sujeto pasivo checo en facturas en divisa. Inténtalo más tarde.",
         "qr": "Pago mediante código QR",
         "qrHint": "Escanea el código en tu app bancaria",
         "sendTitle": "Enviar factura por correo electrónico",
@@ -9896,7 +10040,7 @@
           "rowTotal": "Total del año",
           "notEligible": "n/a",
           "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
-          "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Las cotizaciones se calculan sobre la mitad de los beneficios: cotizaciones sociales del 29,2 % (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % (mínimo {healthMin} al mes).",
+          "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Cotizaciones sociales del 29,2 % sobre el 55 % de los beneficios (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % sobre el 50 % (mínimo {healthMin} al mes).",
           "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
           "flatOptions": {
             "30": "30 % (ingresos por alquiler)",
@@ -9906,7 +10050,7 @@
           },
           "reasons": {
             "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
-            "band2": "A partir de CZK 1 millón, el régimen de impuesto único exige que la mayor parte de tus ingresos se incluya en el tipo único del 80 % o del 60 %.",
+            "band2": "El impuesto único solo encaja en un tramo superior. Condiciones de la Administración Tributaria checa: tramo I hasta CZK 1 millón (hasta CZK 1,5 millones si al menos el 75 % de los ingresos se acoge al tipo único del 80 o 60 %, hasta CZK 2 millones con el 80 %), tramo II hasta CZK 1,5 millones (hasta CZK 2 millones con el 80 o 60 %), tramo III hasta CZK 2 millones para cualquier actividad.",
             "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
           }
         }
@@ -9983,11 +10127,11 @@
           },
           "stat-profit": {
             "title": "Beneficio neto",
-            "desc": "Ingresos menos gastos"
+            "desc": "Ingresos sin IVA menos gastos"
           },
           "stat-vat": {
             "title": "IVA a pagar",
-            "desc": "IVA de las facturas pagadas"
+            "desc": "IVA de los documentos con devengo en este mes"
           },
           "stat-pending": {
             "title": "A la espera de pago",
@@ -10003,7 +10147,7 @@
           },
           "stat-margin": {
             "title": "Margen de beneficio",
-            "desc": "Margen como % de los ingresos"
+            "desc": "Beneficio en % de los ingresos sin IVA"
           },
           "chart-revenue": {
             "title": "Ingresos frente a gastos",
@@ -11690,7 +11834,8 @@
         "correctionOf": "Relativa alla fattura n. {number}",
         "ddppOf": "Relativa alla fattura di acconto n. {number}",
         "correctionReason": "Motivo della correzione",
-        "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}"
+        "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}",
+        "czkRecapMissing": "Manca l’IVA in CZK: non è stato possibile caricare il cambio ČNB per {currency} al {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -11786,6 +11931,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Totale",
         "approxHome": "≈ in {currency} (tasso CNB {rate})",
+        "cnbRateMissing": "Il cambio ČNB per {currency} non è disponibile al momento. Senza di esso la fattura non mostrerà l’IVA in CZK, obbligatoria per un soggetto IVA ceco nelle fatture in valuta estera. Riprova più tardi.",
         "qr": "Pagamento tramite QR code",
         "qrHint": "Scansiona il codice con la tua app bancaria",
         "sendTitle": "Invia fattura via e-mail",
@@ -12004,7 +12150,7 @@
           "rowTotal": "Totale dell’anno",
           "notEligible": "n/a",
           "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-          "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. I contributi si calcolano sulla metà dell’utile: contributi sociali 29,2% (minimo {socialMin} al mese), contributi sanitari 13,5% (minimo {healthMin} al mese).",
+          "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
           "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
           "flatOptions": {
             "30": "30% (reddito da locazione)",
@@ -12014,7 +12160,7 @@
           },
           "reasons": {
             "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
-            "band2": "Se il tuo reddito supera CZK 1 milione, il regime di imposta forfettaria prevede che la maggior parte del tuo reddito rientri nell’aliquota forfettaria dell’80% o del 60%.",
+            "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
             "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
           }
         }
@@ -12091,11 +12237,11 @@
           },
           "stat-profit": {
             "title": "Utile netto",
-            "desc": "Entrate meno spese"
+            "desc": "Entrate al netto dell’IVA meno spese"
           },
           "stat-vat": {
             "title": "IVA dovuta",
-            "desc": "IVA dalle fatture pagate"
+            "desc": "IVA dei documenti con data dell’operazione in questo mese"
           },
           "stat-pending": {
             "title": "In attesa di pagamento",
@@ -12111,7 +12257,7 @@
           },
           "stat-margin": {
             "title": "Margine di profitto",
-            "desc": "Margine in % sul reddito"
+            "desc": "Utile in % delle entrate al netto dell’IVA"
           },
           "chart-revenue": {
             "title": "Entrate vs. uscite",
@@ -13798,7 +13944,8 @@
         "correctionOf": "Do faktury nr {number}",
         "ddppOf": "Do faktury zaliczkowej nr {number}",
         "correctionReason": "Przyczyna korekty",
-        "czkRecap": "VAT w CZK · kurs ČNB {rate} CZK/{currency} z dnia {date}"
+        "czkRecap": "VAT w CZK · kurs ČNB {rate} CZK/{currency} z dnia {date}",
+        "czkRecapMissing": "Brak przeliczenia VAT na CZK: nie udało się pobrać kursu ČNB dla {currency} z dnia {date}."
       },
       "invoiceForm": {
         "vat": "VAT",
@@ -13894,6 +14041,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Razem",
         "approxHome": "≈ w „{currency}” (kurs CNB {rate})",
+        "cnbRateMissing": "Kurs ČNB dla {currency} jest teraz niedostępny. Bez niego faktura nie pokaże VAT w CZK, który czeski podatnik VAT musi podać na fakturze w walucie obcej. Spróbuj później.",
         "qr": "Płatność QR",
         "qrHint": "Zeskanuj kod w swojej aplikacji bankowej",
         "sendTitle": "Wyślij fakturę e-mailem",
@@ -14112,7 +14260,7 @@
           "rowTotal": "Suma za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
-          "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki oblicza się od połowy zysku: składki na ubezpieczenie społeczne 29,2% (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% (minimum {healthMin} miesięcznie).",
+          "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki na ubezpieczenie społeczne 29,2% od 55% zysku (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% od 50% (minimum {healthMin} miesięcznie).",
           "basis": "Przychody są liczone na podstawie daty wystawienia faktury i statusu płatności. Nie uwzględniono tu zaliczek na podatki i ubezpieczenia wpłacanych w ciągu roku.",
           "flatOptions": {
             "30": "30% (dochód z wynajmu)",
@@ -14122,7 +14270,7 @@
           },
           "reasons": {
             "vatPayer": "Podatnicy VAT nie mogą przystąpić do systemu podatku liniowego.",
-            "band2": "Powyżej CZK 1 miliona, system podatku liniowego wymaga, żeby większość twoich dochodów podlegała stawce liniowej 80% lub 60%.",
+            "band2": "Podatek ryczałtowy wychodzi dopiero w wyższym progu. Warunki czeskiej administracji skarbowej: próg I do CZK 1 mln (do CZK 1,5 mln, jeśli co najmniej 75% dochodów podlega stawce ryczałtowej 80 lub 60%, do CZK 2 mln przy 80%), próg II do CZK 1,5 mln (do CZK 2 mln przy 80 lub 60%), próg III do CZK 2 mln przy dowolnej działalności.",
             "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego."
           }
         }
@@ -14199,11 +14347,11 @@
           },
           "stat-profit": {
             "title": "Zysk netto",
-            "desc": "Przychody minus wydatki"
+            "desc": "Przychody bez VAT minus wydatki"
           },
           "stat-vat": {
             "title": "Należny podatek VAT",
-            "desc": "VAT z opłaconych faktur"
+            "desc": "VAT z dokumentów z datą powstania obowiązku w tym miesiącu"
           },
           "stat-pending": {
             "title": "Oczekiwanie na płatność",
@@ -14219,7 +14367,7 @@
           },
           "stat-margin": {
             "title": "Marża zysku",
-            "desc": "Marża jako % dochodu"
+            "desc": "Zysk w % przychodów bez VAT"
           },
           "chart-revenue": {
             "title": "Przychody a wydatki",
@@ -15906,7 +16054,8 @@
         "correctionOf": "Bij factuur nr. {number}",
         "ddppOf": "Bij voorschotfactuur nr. {number}",
         "correctionReason": "Reden van correctie",
-        "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}"
+        "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}",
+        "czkRecapMissing": "Btw in CZK ontbreekt: de ČNB-koers voor {currency} op {date} kon niet worden geladen."
       },
       "invoiceForm": {
         "vat": "BTW",
@@ -16002,6 +16151,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Totaal",
         "approxHome": "≈ in {currency} (CNB-koers {rate})",
+        "cnbRateMissing": "De ČNB-koers voor {currency} is nu niet beschikbaar. Zonder koers toont de factuur geen btw in CZK, die een Tsjechische btw-plichtige op een factuur in vreemde valuta moet vermelden. Probeer het later opnieuw.",
         "qr": "Betalen via QR-code",
         "qrHint": "Scan de code in je bankapp",
         "sendTitle": "Factuur per e-mail versturen",
@@ -16220,7 +16370,7 @@
           "rowTotal": "Totaal voor het jaar",
           "notEligible": "n.v.t.",
           "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
-          "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Premies worden berekend over de helft van de winst: sociale premies 29,2% (minimaal {socialMin} per maand), zorgpremie 13,5% (minimaal {healthMin} per maand).",
+          "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Sociale premies 29,2% over 55% van de winst (minimaal {socialMin} per maand), zorgpremie 13,5% over 50% (minimaal {healthMin} per maand).",
           "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
           "flatOptions": {
             "30": "30% (huurinkomsten)",
@@ -16230,7 +16380,7 @@
           },
           "reasons": {
             "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
-            "band2": "Boven de CZK 1 miljoen geldt dat volgens het forfaitaire belastingstelsel het grootste deel van je inkomen onder het forfaitaire tarief van 80% of 60% moet vallen.",
+            "band2": "De forfaitaire belasting kan alleen in een hogere schijf. Voorwaarden van de Tsjechische belastingdienst: schijf I tot CZK 1 miljoen (tot CZK 1,5 miljoen als minstens 75% van het inkomen onder het forfait van 80 of 60% valt, tot CZK 2 miljoen bij 80%), schijf II tot CZK 1,5 miljoen (tot CZK 2 miljoen bij 80 of 60%), schijf III tot CZK 2 miljoen voor elke activiteit.",
             "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
           }
         }
@@ -16307,11 +16457,11 @@
           },
           "stat-profit": {
             "title": "Nettowinst",
-            "desc": "Inkomsten minus uitgaven"
+            "desc": "Inkomsten exclusief btw minus uitgaven"
           },
           "stat-vat": {
             "title": "Te betalen btw",
-            "desc": "BTW van betaalde facturen"
+            "desc": "Btw op documenten met een belastbaar feit deze maand"
           },
           "stat-pending": {
             "title": "In afwachting van betaling",
@@ -16327,7 +16477,7 @@
           },
           "stat-margin": {
             "title": "Winstmarge",
-            "desc": "Marge als percentage van de inkomsten"
+            "desc": "Winst als % van inkomsten exclusief btw"
           },
           "chart-revenue": {
             "title": "Inkomsten versus uitgaven",
@@ -18014,7 +18164,8 @@
         "correctionOf": "Referente à fatura n.º {number}",
         "ddppOf": "Referente à fatura de adiantamento n.º {number}",
         "correctionReason": "Motivo da correção",
-        "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}"
+        "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}",
+        "czkRecapMissing": "Falta o IVA em CZK: não foi possível carregar a taxa ČNB para {currency} em {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -18110,6 +18261,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ em {currency} (taxa do CNB {rate})",
+        "cnbRateMissing": "A taxa ČNB para {currency} não está disponível agora. Sem ela, a fatura não mostra o IVA em CZK, obrigatório para um sujeito passivo checo numa fatura em moeda estrangeira. Tenta mais tarde.",
         "qr": "Pagamento por QR",
         "qrHint": "Lê o código na tua aplicação bancária",
         "sendTitle": "Enviar fatura por e-mail",
@@ -18328,7 +18480,7 @@
           "rowTotal": "Total do ano",
           "notEligible": "n/a",
           "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-          "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. As contribuições são calculadas com base em metade do lucro: contribuições sociais de 29,2% (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% (mínimo de {healthMin} por mês).",
+          "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
           "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
           "flatOptions": {
             "30": "30% (rendimentos de arrendamento)",
@@ -18338,7 +18490,7 @@
           },
           "reasons": {
             "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
-            "band2": "Acima de CZK 1 milhão, o regime de imposto único exige que a maior parte dos teus rendimentos se enquadre na taxa única de 80% ou 60%.",
+            "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
             "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
           }
         }
@@ -18415,11 +18567,11 @@
           },
           "stat-profit": {
             "title": "Lucro líquido",
-            "desc": "Receitas menos despesas"
+            "desc": "Receitas sem IVA menos despesas"
           },
           "stat-vat": {
             "title": "IVA a pagar",
-            "desc": "IVA das faturas pagas"
+            "desc": "IVA dos documentos com facto gerador neste mês"
           },
           "stat-pending": {
             "title": "A aguardar pagamento",
@@ -18435,7 +18587,7 @@
           },
           "stat-margin": {
             "title": "Margem de lucro",
-            "desc": "Margem em % do rendimento"
+            "desc": "Lucro em % das receitas sem IVA"
           },
           "chart-revenue": {
             "title": "Receitas vs. despesas",
@@ -20122,7 +20274,8 @@
         "correctionOf": "K faktúre č. {number}",
         "ddppOf": "K zálohovej faktúre č. {number}",
         "correctionReason": "Dôvod opravy",
-        "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}"
+        "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}",
+        "czkRecapMissing": "Prepočet DPH na CZK chýba: kurz ČNB pre {currency} ku dňu {date} sa nepodarilo načítať."
       },
       "invoiceForm": {
         "vat": "DPH",
@@ -20218,6 +20371,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Celkom",
         "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+        "cnbRateMissing": "Kurz ČNB pre {currency} teraz nie je k dispozícii. Bez neho faktúra neukáže DPH v CZK, ktorú český platiteľ pri faktúre v cudzej mene uvádzať musí. Skús to neskôr.",
         "qr": "Platba prostredníctvom QR kódu",
         "qrHint": "Naskenujte kód vo vašej bankovej aplikácii",
         "sendTitle": "Odoslať faktúru e-mailom",
@@ -20436,7 +20590,7 @@
           "rowTotal": "Celkom za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Paušálna daň nahrádza daň z príjmu a obe poistné platby jednou mesačnou platbou ({amount}). Zaregistrovať sa na ňu môžete na daňovom úrade.",
-          "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Príspevky sa počítajú z polovice zisku: sociálne 29,2 % (minimálne {socialMin} mesačne), zdravotné 13,5 % (minimálne {healthMin} mesačne).",
+          "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Sociálne poistenie 29,2 % z 55 % zisku (minimálne {socialMin} mesačne), zdravotné 13,5 % z 50 % zisku (minimálne {healthMin} mesačne).",
           "basis": "Príjmy sa počítajú podľa dátumu vystavenia faktúry a stavu zaplatenia. Preddavky na dane a poistenie počas roka sa tu nezohľadňujú.",
           "flatOptions": {
             "30": "30 % (príjmy z prenájmu)",
@@ -20446,7 +20600,7 @@
           },
           "reasons": {
             "vatPayer": "Platcovia DPH sa nemôžu zapojiť do režimu paušálnej dane.",
-            "band2": "Pri príjme nad CZK 1 milión sa v rámci režimu paušálnej dane vyžaduje, aby väčšina vášho príjmu spadala pod 80 % alebo 60 % paušálnu sadzbu.",
+            "band2": "Paušálna daň vychádza až vo vyššom pásme. Podmienky podľa českej Finančnej správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, keď aspoň 75 % príjmov má paušál 80 alebo 60 %, a do 2 mil. Kč pri paušále 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč pri paušále 80 alebo 60 %), III. pásmo do 2 mil. Kč pri akejkoľvek činnosti.",
             "over": "Príjem nad CZK 2 milióny nezodpovedá režimu paušálnej dane."
           }
         }
@@ -20523,11 +20677,11 @@
           },
           "stat-profit": {
             "title": "Čistý zisk",
-            "desc": "Príjmy mínus výdavky"
+            "desc": "Príjmy bez DPH mínus výdavky"
           },
           "stat-vat": {
             "title": "Splatná DPH",
-            "desc": "DPH z uhradených faktúr"
+            "desc": "DPH z dokladov s dátumom dodania v tomto mesiaci"
           },
           "stat-pending": {
             "title": "Čaká sa na platbu",
@@ -20543,7 +20697,7 @@
           },
           "stat-margin": {
             "title": "Zisková marža",
-            "desc": "Marža ako % z príjmu"
+            "desc": "Zisk v % z príjmov bez DPH"
           },
           "chart-revenue": {
             "title": "Príjmy vs. výdavky",
