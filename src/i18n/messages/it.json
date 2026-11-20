@@ -2327,7 +2327,9 @@
     "pdfSkippedFiles": "Saltati: {files}. Accettiamo solo PDF fino a 4 MB, al massimo 20 alla volta.",
     "pdfOriginalTitle": "Importata da PDF",
     "pdfOriginalText": "Fakturo non crea un nuovo PDF per questa fattura, vale il file originale.",
-    "pdfDownload": "Scarica il PDF originale"
+    "pdfDownload": "Scarica il PDF originale",
+    "pdfEdit": "Modifica",
+    "pdfCollapse": "Comprimi"
   },
   "expenses": {
     "confirmRegenerate": "Il tuo vecchio indirizzo smetterà di funzionare. Vuoi generarne uno nuovo?",

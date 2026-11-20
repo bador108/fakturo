@@ -2370,7 +2370,9 @@
     "pdfSkippedFiles": "Skipped: {files}. We accept PDFs up to 4 MB, at most 20 at a time.",
     "pdfOriginalTitle": "Imported from PDF",
     "pdfOriginalText": "Fakturo doesn’t create a new PDF for this invoice; the original file applies.",
-    "pdfDownload": "Download original PDF"
+    "pdfDownload": "Download original PDF",
+    "pdfEdit": "Edit",
+    "pdfCollapse": "Collapse"
   },
   "expenses": {
     "confirmRegenerate": "Your old address will stop working. Generate a new one?",

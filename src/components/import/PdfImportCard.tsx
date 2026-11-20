@@ -53,6 +53,8 @@ export function PdfImportCard({ files }: { files: File[] }) {
     duplicate: null, clientMatch: null, createClient: false, clientCreated: false,
   })))
   const [status, setStatus] = useState<'paid' | 'sent'>('paid')
+  // Řádek, který je v pořádku, je sbalený do jednoho řádku; k otevření stačí „Upravit“. Rozbalené jsou ty, které chtějí pozornost.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   const [saving, setSaving] = useState<{ done: number; total: number } | null>(null)
   const [totals, setTotals] = useState({ invoices: 0, clients: 0, limited: 0 })
   const started = useRef(false)
@@ -99,6 +101,8 @@ export function PdfImportCard({ files }: { files: File[] }) {
 
   function edit(id: string, key: PdfFormKey, value: string) {
     patch(id, r => ({ form: { ...r.form, [key]: value } }))
+    // Řádek, který uživatel upravuje, se nesbalí, ani když se doplněním poslední chybějící hodnoty stane úplným.
+    setExpanded(e => ({ ...e, [id]: true }))
     if (key !== 'invoice_number' && key !== 'client_ico') return
     // Po úpravě čísla nebo IČO se znovu ověří duplicita a shoda s adresářem.
     clearTimeout(checkTimers.current[id])
@@ -118,6 +122,8 @@ export function PdfImportCard({ files }: { files: File[] }) {
     }, 500)
   }
 
+  const needsAttention = (r: Row) => !r.hasText || r.duplicate !== null || r.state === 'failed' || missingFields(r.form).length > 0
+  const isOpen = (r: Row) => expanded[r.id] ?? needsAttention(r)
   const open = rows.filter(r => r.state === 'ready' || r.state === 'failed')
   const savable = open.filter(r => missingFields(r.form).length === 0 && r.duplicate !== 'same')
   const incomplete = open.filter(r => missingFields(r.form).length > 0).length
@@ -221,26 +227,42 @@ export function PdfImportCard({ files }: { files: File[] }) {
             {row.state === 'saving' && <p className="mt-3 text-sm text-slate-500">{t('pdfSavingOne')}</p>}
 
             {(row.state === 'ready' || row.state === 'failed') && (
-              <div className="mt-4 space-y-4">
+              <div className="mt-3 space-y-3">
                 {!row.hasText && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('pdfNoText')}</p>}
                 {row.state === 'failed' && <p className="text-sm text-red-600">{row.message}</p>}
-                <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-                  {field(row, 'invoice_number')}
-                  {field(row, 'variable_symbol', { mode: 'numeric' })}
-                  {field(row, 'issue_date', { type: 'date' })}
-                  {field(row, 'due_date', { type: 'date' })}
-                  {field(row, 'client_name', { span: true })}
-                  {field(row, 'client_ico', { mode: 'numeric' })}
-                  {field(row, 'client_dic')}
-                  {field(row, 'total', { mode: 'decimal' })}
-                  {field(row, 'currency')}
-                  {field(row, 'subtotal', { mode: 'decimal' })}
-                  {field(row, 'vat_amount', { mode: 'decimal' })}
-                </div>
-                {(!row.form.subtotal || !row.form.vat_amount) && <p className="text-xs text-slate-500">{t('pdfSplitNote')}</p>}
-
                 {row.duplicate === 'same' && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('pdfDupSame')}</p>}
                 {row.duplicate === 'number' && <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">{t('pdfDupNumber')}</p>}
+
+                {isOpen(row) ? (
+                  <>
+                    <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+                      {field(row, 'invoice_number')}
+                      {field(row, 'variable_symbol', { mode: 'numeric' })}
+                      {field(row, 'issue_date', { type: 'date' })}
+                      {field(row, 'due_date', { type: 'date' })}
+                      {field(row, 'client_name', { span: true })}
+                      {field(row, 'client_ico', { mode: 'numeric' })}
+                      {field(row, 'client_dic')}
+                      {field(row, 'total', { mode: 'decimal' })}
+                      {field(row, 'currency')}
+                      {field(row, 'subtotal', { mode: 'decimal' })}
+                      {field(row, 'vat_amount', { mode: 'decimal' })}
+                    </div>
+                    {(!row.form.subtotal || !row.form.vat_amount) && <p className="text-xs text-slate-500">{t('pdfSplitNote')}</p>}
+                    {needsAttention(row) === false && !busy && (
+                      <button type="button" onClick={() => setExpanded(e => ({ ...e, [row.id]: false }))} className="text-sm text-slate-500 underline underline-offset-2 hover:text-slate-900">{t('pdfCollapse')}</button>
+                    )}
+                  </>
+                ) : (
+                  <div className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 text-sm">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium tabular-nums text-slate-800">{row.form.invoice_number} · {row.form.client_name}</p>
+                      <p className="mt-0.5 text-slate-500">{row.form.total} {row.form.currency} · {row.form.issue_date}</p>
+                    </div>
+                    {!busy && <button type="button" onClick={() => setExpanded(e => ({ ...e, [row.id]: true }))} className="shrink-0 text-slate-600 underline underline-offset-2 hover:text-slate-900">{t('pdfEdit')}</button>}
+                  </div>
+                )}
+
                 {row.clientMatch
                   ? <p className="text-sm text-slate-600">{t('pdfClientKnown', { name: row.clientMatch.name })}</p>
                   : row.form.client_name.trim() && (

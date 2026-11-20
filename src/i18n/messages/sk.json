@@ -2327,7 +2327,9 @@
     "pdfSkippedFiles": "Preskočili sme: {files}. Berieme len PDF do 4 MB, najviac 20 naraz.",
     "pdfOriginalTitle": "Importované z PDF",
     "pdfOriginalText": "Fakturo k tejto faktúre nevytvára nové PDF, platí pôvodný súbor.",
-    "pdfDownload": "Stiahnuť pôvodné PDF"
+    "pdfDownload": "Stiahnuť pôvodné PDF",
+    "pdfEdit": "Upraviť",
+    "pdfCollapse": "Zbaliť"
   },
   "expenses": {
     "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",

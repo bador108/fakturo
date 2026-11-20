@@ -2349,7 +2349,9 @@
     "pdfSkippedFiles": "Übersprungen: {files}. Wir nehmen nur PDFs bis 4 MB, höchstens 20 auf einmal.",
     "pdfOriginalTitle": "Aus PDF importiert",
     "pdfOriginalText": "Fakturo erstellt für diese Rechnung kein neues PDF, es gilt die Originaldatei.",
-    "pdfDownload": "Original-PDF herunterladen"
+    "pdfDownload": "Original-PDF herunterladen",
+    "pdfEdit": "Bearbeiten",
+    "pdfCollapse": "Einklappen"
   },
   "expenses": {
     "confirmRegenerate": "Deine alte Adresse funktioniert dann nicht mehr. Eine neue generieren?",

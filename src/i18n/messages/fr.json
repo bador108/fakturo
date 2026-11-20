@@ -2349,7 +2349,9 @@
     "pdfSkippedFiles": "Ignorés : {files}. Nous acceptons les PDF jusqu’à 4 Mo, 20 au maximum à la fois.",
     "pdfOriginalTitle": "Importée depuis un PDF",
     "pdfOriginalText": "Fakturo ne crée pas de nouveau PDF pour cette facture, c’est le fichier d’origine qui fait foi.",
-    "pdfDownload": "Télécharger le PDF d’origine"
+    "pdfDownload": "Télécharger le PDF d’origine",
+    "pdfEdit": "Modifier",
+    "pdfCollapse": "Réduire"
   },
   "expenses": {
     "confirmRegenerate": "Votre ancienne adresse cessera de fonctionner. En générer une nouvelle ?",

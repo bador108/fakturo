@@ -2327,7 +2327,9 @@
     "pdfSkippedFiles": "Overgeslagen: {files}. We accepteren alleen pdf’s tot 4 MB, maximaal 20 tegelijk.",
     "pdfOriginalTitle": "Geïmporteerd uit pdf",
     "pdfOriginalText": "Fakturo maakt voor deze factuur geen nieuwe pdf, het originele bestand geldt.",
-    "pdfDownload": "Originele pdf downloaden"
+    "pdfDownload": "Originele pdf downloaden",
+    "pdfEdit": "Bewerken",
+    "pdfCollapse": "Inklappen"
   },
   "expenses": {
     "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",
