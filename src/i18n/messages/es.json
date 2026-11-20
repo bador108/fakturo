@@ -1639,7 +1639,7 @@
       "rowTotal": "Total del año",
       "notEligible": "n/a",
       "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
-      "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Las cotizaciones se calculan sobre la mitad de los beneficios: cotizaciones sociales del 29,2 % (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % (mínimo {healthMin} al mes).",
+      "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Cotizaciones sociales del 29,2 % sobre el 55 % de los beneficios (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % sobre el 50 % (mínimo {healthMin} al mes).",
       "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
       "flatOptions": {
         "30": "30 % (ingresos por alquiler)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
-        "band2": "A partir de CZK 1 millón, el régimen de impuesto único exige que la mayor parte de tus ingresos se incluya en el tipo único del 80 % o del 60 %.",
+        "band2": "El impuesto único solo encaja en un tramo superior. Condiciones de la Administración Tributaria checa: tramo I hasta CZK 1 millón (hasta CZK 1,5 millones si al menos el 75 % de los ingresos se acoge al tipo único del 80 o 60 %, hasta CZK 2 millones con el 80 %), tramo II hasta CZK 1,5 millones (hasta CZK 2 millones con el 80 o 60 %), tramo III hasta CZK 2 millones para cualquier actividad.",
         "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
       }
     }

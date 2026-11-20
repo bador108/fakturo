@@ -1753,7 +1753,7 @@
       "rowTotal": "Celkem za rok",
       "notEligible": "nelze",
       "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Pojistné se počítá z poloviny zisku: sociální 29,2 % (minimum {socialMin} měsíčně), zdravotní 13,5 % (minimum {healthMin} měsíčně).",
+      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
       "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
       "flatOptions": {
         "30": "30 % (příjmy z nájmu)",
@@ -1763,7 +1763,7 @@
       },
       "reasons": {
         "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
-        "band2": "Nad 1 mil. Kč jsou pro paušální režim potřeba příjmy převážně s paušálem 80 nebo 60 %.",
+        "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
         "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
       }
     }

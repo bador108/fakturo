@@ -1682,7 +1682,7 @@
       "rowTotal": "Total for the year",
       "notEligible": "n/a",
       "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Contributions are calculated from half the profit: social 29.2% (minimum {socialMin} a month), health 13.5% (minimum {healthMin} a month).",
+      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
       "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
       "flatOptions": {
         "30": "30% (rental income)",
@@ -1692,7 +1692,7 @@
       },
       "reasons": {
         "vatPayer": "VAT payers can’t join the flat-tax regime.",
-        "band2": "Above CZK 1 million, the flat-tax regime requires most of your income to fall under the 80% or 60% flat rate.",
+        "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
         "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
       }
     }

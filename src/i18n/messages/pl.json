@@ -1639,7 +1639,7 @@
       "rowTotal": "Suma za rok",
       "notEligible": "n/a",
       "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
-      "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki oblicza się od połowy zysku: składki na ubezpieczenie społeczne 29,2% (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% (minimum {healthMin} miesięcznie).",
+      "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki na ubezpieczenie społeczne 29,2% od 55% zysku (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% od 50% (minimum {healthMin} miesięcznie).",
       "basis": "Przychody są liczone na podstawie daty wystawienia faktury i statusu płatności. Nie uwzględniono tu zaliczek na podatki i ubezpieczenia wpłacanych w ciągu roku.",
       "flatOptions": {
         "30": "30% (dochód z wynajmu)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "Podatnicy VAT nie mogą przystąpić do systemu podatku liniowego.",
-        "band2": "Powyżej CZK 1 miliona, system podatku liniowego wymaga, żeby większość twoich dochodów podlegała stawce liniowej 80% lub 60%.",
+        "band2": "Podatek ryczałtowy wychodzi dopiero w wyższym progu. Warunki czeskiej administracji skarbowej: próg I do CZK 1 mln (do CZK 1,5 mln, jeśli co najmniej 75% dochodów podlega stawce ryczałtowej 80 lub 60%, do CZK 2 mln przy 80%), próg II do CZK 1,5 mln (do CZK 2 mln przy 80 lub 60%), próg III do CZK 2 mln przy dowolnej działalności.",
         "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego."
       }
     }

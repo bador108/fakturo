@@ -218,6 +218,7 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
           {result.flatTax.eligible && (
             <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">
               {t('cz.flatTaxNote', { amount: fmt(result.flatTax.yearly / 12) })}
+              {result.flatTax.reason === 'band2' && <> {t('cz.reasons.band2')}</>}
             </p>
           )}
         </div>

@@ -1639,7 +1639,7 @@
       "rowTotal": "Gesamt für das Jahr",
       "notEligible": "entfällt",
       "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
-      "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Die Beiträge werden vom halben Gewinn berechnet: Sozialversicherung 29,2 % (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % (mindestens {healthMin} im Monat).",
+      "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % von 50 % des Gewinns (mindestens {healthMin} im Monat).",
       "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
       "flatOptions": {
         "30": "30 % (Mieteinnahmen)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
-        "band2": "Über 1 Mio. CZK verlangt die Pauschalsteuer-Regelung, dass der Großteil deiner Einnahmen unter die Pauschale von 80 % oder 60 % fällt.",
+        "band2": "Die Pauschalsteuer ergibt sich erst in einer höheren Stufe. Bedingungen der tschechischen Finanzverwaltung: Stufe 1 bis 1 Mio. CZK (bis 1,5 Mio. CZK, wenn mindestens 75 % der Einnahmen unter die Pauschale von 80 oder 60 % fallen, bis 2 Mio. CZK bei 80 %), Stufe 2 bis 1,5 Mio. CZK (bis 2 Mio. CZK bei 80 oder 60 %), Stufe 3 bis 2 Mio. CZK für jede Tätigkeit.",
         "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
       }
     }

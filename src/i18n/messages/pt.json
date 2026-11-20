@@ -1639,7 +1639,7 @@
       "rowTotal": "Total do ano",
       "notEligible": "n/a",
       "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-      "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. As contribuições são calculadas com base em metade do lucro: contribuições sociais de 29,2% (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% (mínimo de {healthMin} por mês).",
+      "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
       "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
       "flatOptions": {
         "30": "30% (rendimentos de arrendamento)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
-        "band2": "Acima de CZK 1 milhão, o regime de imposto único exige que a maior parte dos teus rendimentos se enquadre na taxa única de 80% ou 60%.",
+        "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
         "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
       }
     }

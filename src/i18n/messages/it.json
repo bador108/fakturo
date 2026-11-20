@@ -1639,7 +1639,7 @@
       "rowTotal": "Totale dell’anno",
       "notEligible": "n/a",
       "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-      "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. I contributi si calcolano sulla metà dell’utile: contributi sociali 29,2% (minimo {socialMin} al mese), contributi sanitari 13,5% (minimo {healthMin} al mese).",
+      "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
       "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
       "flatOptions": {
         "30": "30% (reddito da locazione)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
-        "band2": "Se il tuo reddito supera CZK 1 milione, il regime di imposta forfettaria prevede che la maggior parte del tuo reddito rientri nell’aliquota forfettaria dell’80% o del 60%.",
+        "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
         "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
       }
     }

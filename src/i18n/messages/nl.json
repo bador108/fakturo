@@ -1639,7 +1639,7 @@
       "rowTotal": "Totaal voor het jaar",
       "notEligible": "n.v.t.",
       "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
-      "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Premies worden berekend over de helft van de winst: sociale premies 29,2% (minimaal {socialMin} per maand), zorgpremie 13,5% (minimaal {healthMin} per maand).",
+      "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Sociale premies 29,2% over 55% van de winst (minimaal {socialMin} per maand), zorgpremie 13,5% over 50% (minimaal {healthMin} per maand).",
       "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
       "flatOptions": {
         "30": "30% (huurinkomsten)",
@@ -1649,7 +1649,7 @@
       },
       "reasons": {
         "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
-        "band2": "Boven de CZK 1 miljoen geldt dat volgens het forfaitaire belastingstelsel het grootste deel van je inkomen onder het forfaitaire tarief van 80% of 60% moet vallen.",
+        "band2": "De forfaitaire belasting kan alleen in een hogere schijf. Voorwaarden van de Tsjechische belastingdienst: schijf I tot CZK 1 miljoen (tot CZK 1,5 miljoen als minstens 75% van het inkomen onder het forfait van 80 of 60% valt, tot CZK 2 miljoen bij 80%), schijf II tot CZK 1,5 miljoen (tot CZK 2 miljoen bij 80 of 60%), schijf III tot CZK 2 miljoen voor elke activiteit.",
         "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
       }
     }
