@@ -5,7 +5,7 @@ import QRCode from 'qrcode'
 import { FileDown } from 'lucide-react'
 import { createServiceClient } from '@/lib/supabase'
 import { buildQrPayload, PUBLIC_TOKEN_RE } from '@/lib/invoiceQr'
-import { calcTotals, formatCurrency, formatDate } from '@/lib/utils'
+import { calcTotals, formatCurrency, formatDate, lineAmount } from '@/lib/utils'
 import { getInvoiceDocContext } from '@/lib/invoiceDoc'
 import { isLocale } from '@/lib/countries'
 import { Link } from '@/i18n/navigation'
@@ -63,6 +63,8 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
   const invoice = data as Invoice & { invoice_items: InvoiceItem[] }
   const items = [...(invoice.invoice_items ?? [])].sort((a, b) => a.position - b.position)
   const { vatBreakdown } = calcTotals(items, invoice.vat_payer, invoice.reverse_charge)
+  // U přenesené daňové povinnosti se sazba neuvádí, místo ní sdělení „daň odvede zákazník“ (jako v PDF)
+  const showRates = invoice.vat_payer && !invoice.reverse_charge
 
   // Jazyk dokladu (u faktury), jinak jazyk odkazu — klient vidí totéž co v PDF
   const ctx = await getInvoiceDocContext(invoice, isLocale(params.locale) ? params.locale : 'cs')
@@ -169,7 +171,7 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
                   <th className="pb-2 font-medium">{t('colItem')}</th>
                   <th className="pb-2 font-medium text-right whitespace-nowrap">{t('colQtyFull')}</th>
                   <th className="pb-2 font-medium text-right whitespace-nowrap pl-4">{t('colAmount')}</th>
-                  {invoice.vat_payer && <th className="pb-2 font-medium text-right pl-4">{t('vat')}</th>}
+                  {showRates && <th className="pb-2 font-medium text-right pl-4">{t('vat')}</th>}
                 </tr>
               </thead>
               <tbody>
@@ -178,9 +180,9 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
                     <td className="py-3 text-slate-900">{item.description}</td>
                     <td className="py-3 text-right text-slate-600 whitespace-nowrap">{item.quantity} {item.unit}</td>
                     <td className="py-3 text-right text-slate-900 whitespace-nowrap pl-4">
-                      {money(Number(item.quantity) * Number(item.unit_price))}
+                      {money(lineAmount(item))}
                     </td>
-                    {invoice.vat_payer && <td className="py-3 text-right text-slate-500 pl-4">{item.vat_rate} %</td>}
+                    {showRates && <td className="py-3 text-right text-slate-500 pl-4">{item.vat_rate} %</td>}
                   </tr>
                 ))}
               </tbody>
@@ -188,7 +190,7 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
           </div>
 
           <div className="ml-auto w-full sm:w-72 space-y-1.5 text-sm">
-            {invoice.vat_payer &&
+            {showRates &&
               vatBreakdown.map(b => (
                 <div key={b.rate} className="flex justify-between text-slate-500">
                   <span>{t('baseRow', { rate: b.rate })}</span>
@@ -205,6 +207,9 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
               <span>{t('recapTotal')}</span>
               <span>{money(Number(invoice.total))}</span>
             </div>
+            {invoice.vat_payer && invoice.reverse_charge && (
+              <p className="pt-2 text-xs text-amber-700">{ctx.reverseChargeNote}</p>
+            )}
           </div>
 
           {invoice.notes && <p className="text-sm text-slate-500 whitespace-pre-line border-t border-slate-100 pt-4">{invoice.notes}</p>}

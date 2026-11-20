@@ -1325,7 +1325,8 @@
     "correctionOf": "Relativa alla fattura n. {number}",
     "ddppOf": "Relativa alla fattura di acconto n. {number}",
     "correctionReason": "Motivo della correzione",
-    "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}"
+    "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}",
+    "czkRecapMissing": "Manca l’IVA in CZK: non è stato possibile caricare il cambio ČNB per {currency} al {date}."
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Totale",
     "approxHome": "≈ in {currency} (tasso CNB {rate})",
+    "cnbRateMissing": "Il cambio ČNB per {currency} non è disponibile al momento. Senza di esso la fattura non mostrerà l’IVA in CZK, obbligatoria per un soggetto IVA ceco nelle fatture in valuta estera. Riprova più tardi.",
     "qr": "Pagamento tramite QR code",
     "qrHint": "Scansiona il codice con la tua app bancaria",
     "sendTitle": "Invia fattura via e-mail",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Utile netto",
-        "desc": "Entrate meno spese"
+        "desc": "Entrate al netto dell’IVA meno spese"
       },
       "stat-vat": {
         "title": "IVA dovuta",
-        "desc": "IVA dalle fatture pagate"
+        "desc": "IVA dei documenti con data dell’operazione in questo mese"
       },
       "stat-pending": {
         "title": "In attesa di pagamento",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Margine di profitto",
-        "desc": "Margine in % sul reddito"
+        "desc": "Utile in % delle entrate al netto dell’IVA"
       },
       "chart-revenue": {
         "title": "Entrate vs. uscite",

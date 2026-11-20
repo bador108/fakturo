@@ -102,6 +102,8 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const viesRequestId = useRef(0)
   const [senderProfiles, setSenderProfiles] = useState<SenderProfile[]>([])
   const [cnbRates, setCnbRates] = useState<Record<string, number>>({})
+  // Dokud se kurzy načítají, varování o chybějícím kurzu ČNB neukazujeme
+  const [cnbLoaded, setCnbLoaded] = useState(false)
   const [vatHint, setVatHint] = useState<Record<number, string>>({})
   // Chybějící údaje se ukazují u polí až po pokusu o vystavení, pak se přepočítávají při psaní
   const [showIssues, setShowIssues] = useState(false)
@@ -316,6 +318,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       .then(r => r.json())
       .then(d => { if (active && d && typeof d === 'object') setCnbRates(d) })
       .catch(() => {})
+      .finally(() => { if (active) setCnbLoaded(true) })
     return () => { active = false }
   }, [session])
 
@@ -638,7 +641,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   }
 
   const summary = (
-    <InvoiceSummary form={form} subtotal={subtotal} total={total} vatBreakdown={vatBreakdown} vatName={vatName} cnbRates={cnbRates} />
+    <InvoiceSummary form={form} subtotal={subtotal} total={total} vatBreakdown={vatBreakdown} vatName={vatName} cnbRates={cnbRates} cnbLoaded={cnbLoaded} />
   )
   const ratesFor = (rate: number) => (vatRates.includes(rate) ? vatRates : [...vatRates, rate].sort((a, b) => b - a))
   const paidLabel = (label: string, allowed: boolean) => (allowed ? label : t('paidSuffix', { label }))

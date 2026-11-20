@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { Invoice, InvoiceItemDraft, VatRate } from '@/types';
+import { fromCents, toCents, vatCentsFromBase } from '@/lib/moneyRound';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -121,54 +122,52 @@ export interface VatBreakdownItem {
 }
 
 /**
- * Spočítá součty a rozpad DPH per-položka (každá položka může mít jinou sazbu).
+ * Spočítá součty a rozpad DPH podle sazeb.
+ * Každý řádek (množství × cena) se zaokrouhlí na haléře, základy se sečtou po sazbách a DPH se
+ * spočítá jednou za každou sazbu ze součtu základů a zaokrouhlí na haléře (§ 37 písm. a) ZDPH).
+ * Celková DPH je součet DPH za sazby, celkem = základ + DPH, takže rekapitulace na faktuře vždy
+ * sedí s uloženými součty. Všechno se počítá v celých haléřích, bez chyb plovoucí čárky.
  * Když uživatel není plátce DPH nebo je uplatněn reverse charge, DPH se nepočítá
  * (sazba se pro účely součtu bere jako 0), ale rozpad se pořád vrací dle skutečných sazeb položek.
  */
+export function lineAmount(item: Pick<InvoiceItemDraft, 'quantity' | 'unit_price'>): number {
+  return fromCents(toCents((Number(item.quantity) || 0) * (Number(item.unit_price) || 0)));
+}
+
 export function calcTotals(
   items: InvoiceItemDraft[],
   vatPayer: boolean,
   reverseCharge: boolean
 ) {
-  let subtotal = 0;
-  let totalVat = 0;
+  const chargeVat = vatPayer && !reverseCharge;
   // Sazby podle země dodavatele (21/12/0 v Česku, 23/13,5/9/0 v Irsku…) — mapa se plní podle položek
-  const breakdownMap: Record<number, { base: number; vat: number; total: number }> = {};
+  const baseCents = new Map<number, number>();
 
   items.forEach((item) => {
-    const itemSubtotal = (Number(item.quantity) || 0) * (Number(item.unit_price) || 0);
-    subtotal += itemSubtotal;
-
-    const rateForBreakdown = item.vat_rate ?? 21;
-    const itemVatRate = vatPayer && !reverseCharge ? rateForBreakdown : 0;
-    const itemVat = (itemSubtotal * itemVatRate) / 100;
-    const itemTotal = itemSubtotal + itemVat;
-
-    totalVat += itemVat;
-
-    if (!breakdownMap[rateForBreakdown]) {
-      breakdownMap[rateForBreakdown] = { base: 0, vat: 0, total: 0 };
-    }
-    breakdownMap[rateForBreakdown].base += itemSubtotal;
-    breakdownMap[rateForBreakdown].vat += itemVat;
-    breakdownMap[rateForBreakdown].total += itemTotal;
+    const cents = toCents((Number(item.quantity) || 0) * (Number(item.unit_price) || 0));
+    const rate = Number(item.vat_rate ?? 21);
+    baseCents.set(rate, (baseCents.get(rate) ?? 0) + cents);
   });
 
-  const vatBreakdown: VatBreakdownItem[] = Object.entries(breakdownMap)
-    // nenulový základ — opravný doklad (storno) má základy záporné a rozpis DPH potřebuje taky
-    .filter((entry) => entry[1].base !== 0)
-    .map(([rate, data]) => ({
-      rate: Number(rate) as VatRate,
-      base: data.base,
-      vat: data.vat,
-      total: data.total,
-    }))
-    .sort((a, b) => a.rate - b.rate);
+  let subtotalCents = 0;
+  let vatCents = 0;
+  const vatBreakdown: VatBreakdownItem[] = [];
+  Array.from(baseCents.entries())
+    .sort((a, b) => a[0] - b[0])
+    .forEach(([rate, base]) => {
+      const vat = chargeVat ? vatCentsFromBase(base, rate) : 0;
+      subtotalCents += base;
+      vatCents += vat;
+      // nenulový základ — opravný doklad (storno) má základy záporné a rozpis DPH potřebuje taky
+      if (base !== 0) {
+        vatBreakdown.push({ rate: rate as VatRate, base: fromCents(base), vat: fromCents(vat), total: fromCents(base + vat) });
+      }
+    });
 
   return {
-    subtotal,
-    vat_amount: totalVat,
-    total: subtotal + totalVat,
+    subtotal: fromCents(subtotalCents),
+    vat_amount: fromCents(vatCents),
+    total: fromCents(subtotalCents + vatCents),
     vatBreakdown,
   };
 }

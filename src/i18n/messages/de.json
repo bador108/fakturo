@@ -1325,7 +1325,8 @@
     "correctionOf": "Zur Rechnung Nr. {number}",
     "ddppOf": "Zur Abschlagsrechnung Nr. {number}",
     "correctionReason": "Grund der Korrektur",
-    "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}"
+    "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}",
+    "czkRecapMissing": "Umrechnung der MwSt. in CZK fehlt: Der ČNB-Kurs für {currency} zum {date} konnte nicht geladen werden."
   },
   "invoiceForm": {
     "vat": "USt.",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate} %)",
     "total": "Gesamt",
     "approxHome": "≈ in {currency} (ČNB-Kurs {rate})",
+    "cnbRateMissing": "Der ČNB-Kurs für {currency} ist gerade nicht verfügbar. Ohne ihn zeigt die Rechnung keine MwSt. in CZK, die ein tschechischer Umsatzsteuerpflichtiger bei Rechnungen in Fremdwährung angeben muss. Versuche es später erneut.",
     "qr": "QR-Zahlung",
     "qrHint": "Scanne den Code in deiner Banking-App",
     "sendTitle": "Rechnung per E-Mail senden",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Reingewinn",
-        "desc": "Einnahmen minus Ausgaben"
+        "desc": "Einnahmen ohne MwSt. minus Ausgaben"
       },
       "stat-vat": {
         "title": "Umsatzsteuer-Zahllast",
-        "desc": "Umsatzsteuer aus bezahlten Rechnungen"
+        "desc": "MwSt. aus Belegen mit Leistungsdatum in diesem Monat"
       },
       "stat-pending": {
         "title": "Wartet auf Zahlung",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Gewinnmarge",
-        "desc": "Marge in % der Einnahmen"
+        "desc": "Gewinn in % der Einnahmen ohne MwSt."
       },
       "chart-revenue": {
         "title": "Einnahmen vs. Ausgaben",

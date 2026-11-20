@@ -1325,7 +1325,8 @@
     "correctionOf": "Referente à fatura n.º {number}",
     "ddppOf": "Referente à fatura de adiantamento n.º {number}",
     "correctionReason": "Motivo da correção",
-    "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}"
+    "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}",
+    "czkRecapMissing": "Falta o IVA em CZK: não foi possível carregar a taxa ČNB para {currency} em {date}."
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Total",
     "approxHome": "≈ em {currency} (taxa do CNB {rate})",
+    "cnbRateMissing": "A taxa ČNB para {currency} não está disponível agora. Sem ela, a fatura não mostra o IVA em CZK, obrigatório para um sujeito passivo checo numa fatura em moeda estrangeira. Tenta mais tarde.",
     "qr": "Pagamento por QR",
     "qrHint": "Lê o código na tua aplicação bancária",
     "sendTitle": "Enviar fatura por e-mail",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Lucro líquido",
-        "desc": "Receitas menos despesas"
+        "desc": "Receitas sem IVA menos despesas"
       },
       "stat-vat": {
         "title": "IVA a pagar",
-        "desc": "IVA das faturas pagas"
+        "desc": "IVA dos documentos com facto gerador neste mês"
       },
       "stat-pending": {
         "title": "A aguardar pagamento",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Margem de lucro",
-        "desc": "Margem em % do rendimento"
+        "desc": "Lucro em % das receitas sem IVA"
       },
       "chart-revenue": {
         "title": "Receitas vs. despesas",

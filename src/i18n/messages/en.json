@@ -1368,7 +1368,8 @@
     "correctionOf": "For invoice no. {number}",
     "ddppOf": "For advance invoice no. {number}",
     "correctionReason": "Reason for correction",
-    "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}"
+    "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}",
+    "czkRecapMissing": "VAT in CZK is missing: the ČNB rate for {currency} on {date} could not be loaded."
   },
   "invoiceForm": {
     "vat": "VAT",
@@ -1464,6 +1465,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Total",
     "approxHome": "≈ in {currency} (CNB rate {rate})",
+    "cnbRateMissing": "The ČNB rate for {currency} isn’t available right now. Without it the invoice won’t show VAT in CZK, which a Czech VAT payer must state on a foreign-currency invoice. Try again later.",
     "qr": "QR payment",
     "qrHint": "Scan the code in your banking app",
     "sendTitle": "Send invoice by email",
@@ -1769,11 +1771,11 @@
       },
       "stat-profit": {
         "title": "Net profit",
-        "desc": "Income minus expenses"
+        "desc": "Income excluding VAT minus expenses"
       },
       "stat-vat": {
         "title": "VAT due",
-        "desc": "VAT from paid invoices"
+        "desc": "VAT on documents with a tax point this month"
       },
       "stat-pending": {
         "title": "Awaiting payment",
@@ -1789,7 +1791,7 @@
       },
       "stat-margin": {
         "title": "Profit margin",
-        "desc": "Margin as % of income"
+        "desc": "Profit as % of income excluding VAT"
       },
       "chart-revenue": {
         "title": "Income vs. expenses",

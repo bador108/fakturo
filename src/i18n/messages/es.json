@@ -1325,7 +1325,8 @@
     "correctionOf": "Relativa a la factura n.º {number}",
     "ddppOf": "Relativa a la factura de anticipo n.º {number}",
     "correctionReason": "Motivo de la rectificación",
-    "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}"
+    "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}",
+    "czkRecapMissing": "Falta el IVA en CZK: no se pudo cargar el tipo de cambio ČNB para {currency} del {date}."
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Total",
     "approxHome": "≈ en {currency} (tipo de cambio del CNB {rate})",
+    "cnbRateMissing": "El tipo de cambio ČNB para {currency} no está disponible ahora. Sin él, la factura no mostrará el IVA en CZK, obligatorio para un sujeto pasivo checo en facturas en divisa. Inténtalo más tarde.",
     "qr": "Pago mediante código QR",
     "qrHint": "Escanea el código en tu app bancaria",
     "sendTitle": "Enviar factura por correo electrónico",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Beneficio neto",
-        "desc": "Ingresos menos gastos"
+        "desc": "Ingresos sin IVA menos gastos"
       },
       "stat-vat": {
         "title": "IVA a pagar",
-        "desc": "IVA de las facturas pagadas"
+        "desc": "IVA de los documentos con devengo en este mes"
       },
       "stat-pending": {
         "title": "A la espera de pago",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Margen de beneficio",
-        "desc": "Margen como % de los ingresos"
+        "desc": "Beneficio en % de los ingresos sin IVA"
       },
       "chart-revenue": {
         "title": "Ingresos frente a gastos",

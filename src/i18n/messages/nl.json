@@ -1325,7 +1325,8 @@
     "correctionOf": "Bij factuur nr. {number}",
     "ddppOf": "Bij voorschotfactuur nr. {number}",
     "correctionReason": "Reden van correctie",
-    "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}"
+    "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}",
+    "czkRecapMissing": "Btw in CZK ontbreekt: de ČNB-koers voor {currency} op {date} kon niet worden geladen."
   },
   "invoiceForm": {
     "vat": "BTW",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Totaal",
     "approxHome": "≈ in {currency} (CNB-koers {rate})",
+    "cnbRateMissing": "De ČNB-koers voor {currency} is nu niet beschikbaar. Zonder koers toont de factuur geen btw in CZK, die een Tsjechische btw-plichtige op een factuur in vreemde valuta moet vermelden. Probeer het later opnieuw.",
     "qr": "Betalen via QR-code",
     "qrHint": "Scan de code in je bankapp",
     "sendTitle": "Factuur per e-mail versturen",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Nettowinst",
-        "desc": "Inkomsten minus uitgaven"
+        "desc": "Inkomsten exclusief btw minus uitgaven"
       },
       "stat-vat": {
         "title": "Te betalen btw",
-        "desc": "BTW van betaalde facturen"
+        "desc": "Btw op documenten met een belastbaar feit deze maand"
       },
       "stat-pending": {
         "title": "In afwachting van betaling",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Winstmarge",
-        "desc": "Marge als percentage van de inkomsten"
+        "desc": "Winst als % van inkomsten exclusief btw"
       },
       "chart-revenue": {
         "title": "Inkomsten versus uitgaven",

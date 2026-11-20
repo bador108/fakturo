@@ -1325,7 +1325,8 @@
     "correctionOf": "K faktúre č. {number}",
     "ddppOf": "K zálohovej faktúre č. {number}",
     "correctionReason": "Dôvod opravy",
-    "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}"
+    "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}",
+    "czkRecapMissing": "Prepočet DPH na CZK chýba: kurz ČNB pre {currency} ku dňu {date} sa nepodarilo načítať."
   },
   "invoiceForm": {
     "vat": "DPH",
@@ -1421,6 +1422,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Celkom",
     "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+    "cnbRateMissing": "Kurz ČNB pre {currency} teraz nie je k dispozícii. Bez neho faktúra neukáže DPH v CZK, ktorú český platiteľ pri faktúre v cudzej mene uvádzať musí. Skús to neskôr.",
     "qr": "Platba prostredníctvom QR kódu",
     "qrHint": "Naskenujte kód vo vašej bankovej aplikácii",
     "sendTitle": "Odoslať faktúru e-mailom",
@@ -1726,11 +1728,11 @@
       },
       "stat-profit": {
         "title": "Čistý zisk",
-        "desc": "Príjmy mínus výdavky"
+        "desc": "Príjmy bez DPH mínus výdavky"
       },
       "stat-vat": {
         "title": "Splatná DPH",
-        "desc": "DPH z uhradených faktúr"
+        "desc": "DPH z dokladov s dátumom dodania v tomto mesiaci"
       },
       "stat-pending": {
         "title": "Čaká sa na platbu",
@@ -1746,7 +1748,7 @@
       },
       "stat-margin": {
         "title": "Zisková marža",
-        "desc": "Marža ako % z príjmu"
+        "desc": "Zisk v % z príjmov bez DPH"
       },
       "chart-revenue": {
         "title": "Príjmy vs. výdavky",

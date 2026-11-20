@@ -16,6 +16,7 @@ import { StatusBadge } from '@/components/ui/badge'
 import { FirstInvoiceGuide } from '@/components/onboarding/FirstInvoiceGuide'
 import { supplierOnboardingProgress } from '@/lib/onboarding'
 import { OverdueAlert } from '@/components/dashboard/OverdueAlert'
+import { netProfitExVat, paidRevenueExVat, vatDueForMonth } from '@/lib/dashboardFinance'
 
 interface MonthRow {
   month: string
@@ -207,11 +208,14 @@ export default async function DashboardPage() {
 
 
   const totalRevenue = invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.total), i.currency), 0)
-  const totalVat = invoices.filter(i => i.status === 'paid').reduce((s, i) => s + toHome(Number(i.vat_amount), i.currency), 0)
+  // DPH k odvodu za aktuální měsíc podle DUZP (vč. DDPP, bez zálohových faktur), ne podle zaplacení
+  const totalVat = vatDueForMonth(allInvoices, today.slice(0, 7), toHome)
   const totalPending = invoices.filter(i => i.status === 'sent' && i.due_date >= today).reduce((s, i) => s + toHome(Number(i.total), i.currency), 0)
   const totalOverdue = invoices.filter(i => i.status === 'sent' && i.due_date < today).reduce((s, i) => s + toHome(Number(i.total), i.currency), 0)
   const totalExpenses = expenses.reduce((s, e) => s + toHome(Number(e.amount), e.currency), 0)
-  const netProfit = totalRevenue - totalExpenses
+  // Zisk bez DPH: DPH z faktur patří státu, takže se počítá ze základu zaplacených faktur
+  const revenueExVat = paidRevenueExVat(invoices, toHome)
+  const netProfit = netProfitExVat(invoices, expenses, toHome)
 
   const monthRows = buildMonthRows(invoices, locale, toHome)
 
@@ -247,7 +251,7 @@ export default async function DashboardPage() {
 
   // Extra agregace pro rozšířený katalog widgetů
   const avgInvoiceValue = invoices.length ? invoices.reduce((s, i) => s + toHome(Number(i.total), i.currency), 0) / invoices.length : 0
-  const marginPct = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0
+  const marginPct = revenueExVat > 0 ? (netProfit / revenueExVat) * 100 : 0
 
   const STATUS_COLORS: Record<string, string> = { draft: '#94a3b8', sent: '#3b82f6', paid: '#10b981', cancelled: '#ef4444' }
   const statusCounts = invoices.reduce((acc, i) => { acc[i.status] = (acc[i.status] ?? 0) + 1; return acc }, {} as Record<string, number>)

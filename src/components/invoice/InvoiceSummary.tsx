@@ -15,10 +15,12 @@ interface InvoiceSummaryProps {
   vatName: string
   // Kurzy ČNB (Kč za 1 jednotku měny) — přepočet do domácí měny uživatele
   cnbRates: Record<string, number>
+  // Kurzy ČNB už doběhly (i neúspěšně) — teprve pak má smysl hlásit chybějící kurz
+  cnbLoaded?: boolean
 }
 
 // Součty, přepočet do domácí měny a QR platba podle země dodavatele.
-export function InvoiceSummary({ form, subtotal, total, vatBreakdown, vatName, cnbRates }: InvoiceSummaryProps) {
+export function InvoiceSummary({ form, subtotal, total, vatBreakdown, vatName, cnbRates, cnbLoaded = false }: InvoiceSummaryProps) {
   const t = useTranslations('invoiceForm')
   const { money, country } = useFormat()
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
@@ -40,6 +42,10 @@ export function InvoiceSummary({ form, subtotal, total, vatBreakdown, vatName, c
     ? rateOf(form.currency) / rateOf(home)
     : null
   const payable = form.vat_payer && !form.reverse_charge ? total : subtotal
+  // Český plátce DPH s fakturou v cizí měně musí uvést DPH i v Kč kurzem ČNB (§ 4 odst. 5 ZDPH).
+  // Když kurz chybí, faktura by přepočet tiše vynechala — proto varování.
+  const cnbRateMissing = cnbLoaded && form.currency !== 'CZK' && form.vat_payer && !form.reverse_charge
+    && form.sender_country === 'CZ' && !(cnbRates[form.currency] > 0)
 
   return (
     <>
@@ -68,6 +74,9 @@ export function InvoiceSummary({ form, subtotal, total, vatBreakdown, vatName, c
           <span>{t('total')}</span>
           <span className="min-w-[7rem] text-right font-mono">{money(payable, form.currency)}</span>
         </div>
+        {cnbRateMissing && (
+          <p role="status" className="mt-1 max-w-sm text-right text-xs text-amber-700">{t('cnbRateMissing', { currency: form.currency })}</p>
+        )}
         {crossRate && (
           <div className="flex gap-4 text-xs text-slate-400 mt-1">
             <span>{t('approxHome', { currency: home, rate: crossRate.toFixed(3) })}</span>

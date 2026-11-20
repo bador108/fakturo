@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import type { Invoice, InvoiceItem } from '@/types'
 import { formatDate, formatCurrency, calcTotals } from '@/lib/utils'
+import { fromCents, toCents, vatCentsFromBase } from '@/lib/moneyRound'
 import type { InvoiceDocContext } from '@/lib/invoiceDoc'
 import { isInvoiceLogoUrl } from '@/lib/logoSources'
 
@@ -66,6 +67,9 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
   // Zálohová faktura a nabídka nejsou daňové doklady — žádné zdanitelné plnění, takže ani DUZP
   const showSupplyDate = (invoice.vat_payer || ctx.sender.code === 'CZ') && invoice.invoice_type !== 'zalohova' && invoice.invoice_type !== 'nabidka'
   const accent = sanitizeColor(invoice.accent_color)
+  // Přenesená daňová povinnost: dodavatel daň nevyčísluje, takže ani sazbu u položek neuvádí —
+  // místo ní je na dokladu povinné sdělení „daň odvede zákazník“ (§ 29 odst. 2 ZDPH, legalNotice níže).
+  const showRateColumn = invoice.vat_payer && !invoice.reverse_charge
   const { vatBreakdown } = calcTotals(
     items.map(i => ({ description: i.description, quantity: i.quantity, unit: i.unit, unit_price: i.unit_price, vat_rate: i.vat_rate })),
     invoice.vat_payer,
@@ -84,7 +88,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
       <td class="col-qty">${esc(item.quantity)}</td>
       <td class="col-unit">${esc(item.unit)}</td>
       <td class="col-price">${esc(money(item.unit_price))}</td>
-      ${invoice.vat_payer ? `<td class="col-vat">${esc(item.vat_rate)} %</td>` : ''}
+      ${showRateColumn ? `<td class="col-vat">${esc(item.vat_rate)} %</td>` : ''}
     </tr>
   `).join('')
 
@@ -115,25 +119,47 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
     </tbody>
   </table>` : ''
 
-  // Faktura v cizí měně s českou DPH: daň se uvádí i v Kč (§ 37 ZDPH) kurzem ČNB k DUZP
+  // Faktura v cizí měně s českou DPH: základ a daň se uvádí i v Kč (§ 29 odst. 1 písm. i), § 4 odst. 5 ZDPH)
+  // kurzem ČNB k DUZP. Základ se přepočte a zaokrouhlí na haléře, daň se spočítá z korunového základu
+  // (§ 37 písm. a)) a celkem = základ + daň, takže každý řádek i součet v Kč sedí.
   const rate = Number(invoice.exchange_rate)
-  const czk = (n: number) => formatCurrency(n * rate, 'CZK', formatLocale)
-  const czkRecap = (currency !== 'CZK' && invoice.vat_payer && !invoice.reverse_charge && rate > 0) ? `
+  const czkMoney = (n: number) => formatCurrency(n, 'CZK', formatLocale)
+  const needsCzkRecap = currency !== 'CZK' && invoice.vat_payer && !invoice.reverse_charge
+  const czkRows = needsCzkRecap && rate > 0
+    ? vatBreakdown.map(b => {
+      const base = toCents(b.base * rate)
+      const vatCzk = vatCentsFromBase(base, b.rate)
+      return { rate: b.rate, base, vat: vatCzk, total: base + vatCzk }
+    })
+    : []
+  const czkSum = czkRows.reduce((acc, r) => ({ base: acc.base + r.base, vat: acc.vat + r.vat, total: acc.total + r.total }), { base: 0, vat: 0, total: 0 })
+  const czkRecap = czkRows.length ? `
   <table class="recap-table">
     <thead>
       <tr><th colspan="4">${esc(t('czkRecap', { rate: new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 3 }).format(rate), currency, date: date(invoice.duzp || invoice.issue_date) }))}</th></tr>
       <tr><th>${esc(t('recapRate', { vat }))}</th><th>${esc(t('recapBase'))}</th><th>${esc(t('recapVat', { vat }))}</th><th>${esc(t('recapTotal'))}</th></tr>
     </thead>
     <tbody>
-      ${vatBreakdown.map(b => `
+      ${czkRows.map(r => `
       <tr>
-        <td>${b.rate} %</td>
-        <td>${esc(czk(b.base))}</td>
-        <td>${esc(czk(b.vat))}</td>
-        <td>${esc(czk(b.total))}</td>
+        <td>${r.rate} %</td>
+        <td>${esc(czkMoney(fromCents(r.base)))}</td>
+        <td>${esc(czkMoney(fromCents(r.vat)))}</td>
+        <td>${esc(czkMoney(fromCents(r.total)))}</td>
       </tr>`).join('')}
+      ${czkRows.length > 1 ? `
+      <tr class="recap-sum">
+        <td>${esc(t('recapTotal'))}</td>
+        <td>${esc(czkMoney(fromCents(czkSum.base)))}</td>
+        <td>${esc(czkMoney(fromCents(czkSum.vat)))}</td>
+        <td>${esc(czkMoney(fromCents(czkSum.total)))}</td>
+      </tr>` : ''}
     </tbody>
-  </table>` : ''
+  </table>`
+    // Vystavený daňový doklad českého plátce bez kurzu by neměl DPH v Kč — radši to napíšeme, než to tiše vynechat.
+    : (needsCzkRecap && ctx.sender.code === 'CZ' && invoice.status !== 'draft' && invoice.invoice_type !== 'nabidka' && invoice.invoice_type !== 'zalohova')
+      ? `<p class="legal-notice czk-missing">${esc(t('czkRecapMissing', { currency, date: date(invoice.duzp || invoice.issue_date) }))}</p>`
+      : ''
 
   // Opravný doklad uvádí původní fakturu a důvod opravy (§ 45 ZDPH), DDPP svou zálohovou fakturu
   const relatedLine = invoice.related_invoice_number && (type === 'opravny' || type === 'ddpp')
@@ -239,6 +265,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
   .recap-table th:first-child { text-align: left; }
   .recap-table td { font-size: 9pt; padding: 5px 0; text-align: right; border-bottom: 1px solid #F4F4F5; }
   .recap-table td:first-child { text-align: left; font-weight: 600; }
+  .recap-table tr.recap-sum td { font-weight: 600; border-bottom: none; border-top: 1px solid #E4E4E7; }
 
   table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
   thead tr { background: ${accent}; }
@@ -301,7 +328,7 @@ export function renderInvoiceHtml({ invoice, items, qrCode, ctx }: RenderOptions
         <th class="col-qty">${esc(t('colQty'))}</th>
         <th class="col-unit">${esc(t('colUnit'))}</th>
         <th class="col-price">${esc(t('colPrice'))}</th>
-        ${invoice.vat_payer ? `<th class="col-vat">${esc(vat)}</th>` : ''}
+        ${showRateColumn ? `<th class="col-vat">${esc(vat)}</th>` : ''}
       </tr>
     </thead>
     <tbody>
