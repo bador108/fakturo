@@ -2,7 +2,7 @@
 // Z ceny s DPH se daň počítá podle § 37 písm. b) ZDPH: cena − cena / (1 + sazba), tj. cena × sazba / (100 + sazba).
 // Zaokrouhlený koeficient 0,1736 se od dubna 2019 nepoužívá.
 
-import { fromCents, toCents, vatCentsFromBase, vatCentsFromGross } from '@/lib/moneyRound'
+import { fromCents, toCents, vatCentsFromBase, vatCentsFromGross } from '@/lib/utils'
 
 // Počítá se v celých haléřích (lib/money), aby 21,50 Kč × 21 % dalo 4,52 Kč a ne 4,51 Kč kvůli plovoucí čárce.
 export type VatResult = { net: number; vat: number; gross: number }

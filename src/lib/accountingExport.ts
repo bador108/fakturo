@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { zipSync, strToU8 } from 'fflate'
-import { calcTotals, lineAmount } from '@/lib/utils'
-import { roundMoney } from '@/lib/moneyRound'
+import { calcTotals, lineAmount, roundMoney } from '@/lib/utils'
 import type { Invoice, InvoiceItem } from '@/types'
 
 // Exporty vystavených faktur do účetních programů mimo Pohodu:
