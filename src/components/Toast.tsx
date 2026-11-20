@@ -16,6 +16,11 @@ interface ToastItem { id: number; kind: ToastKind; message: string; detail?: str
 interface ToastContextValue {
   showError: (message: string, options?: ToastOptions) => void
   showSuccess: (message: string, options?: ToastOptions) => void
+  clearKind: (kind: ToastKind) => void
+}
+
+export function withoutKind(toasts: ToastItem[], kind: ToastKind) {
+  return toasts.filter(t => t.kind !== kind)
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null)
@@ -37,6 +42,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const showError = useCallback((message: string, options?: ToastOptions) => push('error', message, options), [push])
   const showSuccess = useCallback((message: string, options?: ToastOptions) => push('success', message, options), [push])
+  const clearKind = useCallback((kind: ToastKind) => {
+    setToasts(prev => withoutKind(prev, kind))
+  }, [])
 
   const renderToast = (t: ToastItem) => (
     <div
@@ -65,7 +73,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const bottom = toasts.filter(t => t.placement === 'bottom')
 
   return (
-    <ToastContext.Provider value={{ showError, showSuccess }}>
+    <ToastContext.Provider value={{ showError, showSuccess, clearKind }}>
       {children}
       <div className="fixed top-4 right-4 z-[100] flex flex-col gap-2 w-[calc(100vw-2rem)] max-w-sm">
         {top.map(renderToast)}

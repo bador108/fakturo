@@ -280,3 +280,11 @@ test('Only the exact GET status endpoint bypasses Clerk; other methods and paths
   for (const pathname of ['/api/promotions/pro-month/private', '/api/promotions/other', '/api/invoices']) assert.throws(() => middleware(request(pathname), {}), /Clerk boundary/)
   assert.equal(clerkCalls, 8)
 })
+
+test('the campaign card stays in the page under the hero and is not a fixed overlay', () => {
+  const css = fs.readFileSync('src/components/home/ProMonthOffer.module.css', 'utf8')
+  const tsx = fs.readFileSync('src/components/home/ProMonthOffer.tsx', 'utf8')
+  assert.match(tsx, /const inline = true/)
+  assert.doesNotMatch(tsx, /useMediaQuery/)
+  assert.match(css, /\.notification\.inline\s*\{[^}]*position:\s*relative/)
+})

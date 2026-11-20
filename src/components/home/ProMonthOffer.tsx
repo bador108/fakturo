@@ -7,7 +7,6 @@ import { ArrowRight, Check, Copy, Gift, RefreshCw, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { authReturnHref } from '@/lib/auth/return-to'
 import { useSignedIn } from '@/lib/useSignedIn'
-import { useMediaQuery } from '@/lib/useMediaQuery'
 import { PRO_MONTH_CHECKOUT, type ProMonthOffer as Offer } from '@/lib/promotions/pro-month'
 import styles from './ProMonthOffer.module.css'
 
@@ -49,8 +48,8 @@ export function ProMonthOffer() {
   const copyFields = useRef(new Map<string, HTMLInputElement>())
   const mounted = useRef(true)
   const latestOffer = useRef<Offer | null>(null)
-  // Phones show the offer as a card in the page under the hero, never as an overlay.
-  const inline = useMediaQuery('(max-width: 540px)') === true
+  // The card always sits in the page under the hero, so it never covers screenshots or the CTA.
+  const inline = true
   const available = offer?.status === 'available'
   const exhausted = offer?.status === 'exhausted'
   const checkout = signedIn ? PRO_MONTH_CHECKOUT : authReturnHref('/sign-up', PRO_MONTH_CHECKOUT)

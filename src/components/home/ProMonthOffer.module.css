@@ -545,17 +545,17 @@
   .notificationDescription { font-size: 11px; }
 }
 
-/* Phones: the offer is a normal card in the page flow under the hero CTA. */
+/* In the page under the hero, on every screen size, so it never covers the screenshots. */
 .notification.inline {
   position: relative;
   bottom: auto;
   left: auto;
   z-index: auto;
   width: auto;
-  max-width: none;
+  max-width: 640px;
   max-height: none;
   overflow: visible;
-  margin: 0 16px 40px;
+  margin: 8px auto 48px;
   animation: none;
 }
 
