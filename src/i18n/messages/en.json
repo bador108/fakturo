@@ -1388,7 +1388,8 @@
     "correctionOf": "For invoice no. {number}",
     "ddppOf": "For advance invoice no. {number}",
     "correctionReason": "Reason for correction",
-    "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}"
+    "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}",
+    "czkRecapMissing": "VAT in CZK is missing: the ČNB rate for {currency} on {date} could not be loaded."
   },
   "invoiceForm": {
     "vat": "VAT",
@@ -1484,6 +1485,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Total",
     "approxHome": "≈ in {currency} (CNB rate {rate})",
+    "cnbRateMissing": "The ČNB rate for {currency} isn’t available right now. Without it the invoice won’t show VAT in CZK, which a Czech VAT payer must state on a foreign-currency invoice. Try again later.",
     "qr": "QR payment",
     "qrHint": "Scan the code in your banking app",
     "sendTitle": "Send invoice by email",
@@ -1702,7 +1704,7 @@
       "rowTotal": "Total for the year",
       "notEligible": "n/a",
       "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Contributions are calculated from half the profit: social 29.2% (minimum {socialMin} a month), health 13.5% (minimum {healthMin} a month).",
+      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
       "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
       "flatOptions": {
         "30": "30% (rental income)",
@@ -1712,7 +1714,7 @@
       },
       "reasons": {
         "vatPayer": "VAT payers can’t join the flat-tax regime.",
-        "band2": "Above CZK 1 million, the flat-tax regime requires most of your income to fall under the 80% or 60% flat rate.",
+        "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
         "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
       }
     }
@@ -1789,11 +1791,11 @@
       },
       "stat-profit": {
         "title": "Net profit",
-        "desc": "Income minus expenses"
+        "desc": "Income excluding VAT minus expenses"
       },
       "stat-vat": {
         "title": "VAT due",
-        "desc": "VAT from paid invoices"
+        "desc": "VAT on documents with a tax point this month"
       },
       "stat-pending": {
         "title": "Awaiting payment",
@@ -1809,7 +1811,7 @@
       },
       "stat-margin": {
         "title": "Profit margin",
-        "desc": "Margin as % of income"
+        "desc": "Profit as % of income excluding VAT"
       },
       "chart-revenue": {
         "title": "Income vs. expenses",

@@ -1345,7 +1345,8 @@
     "correctionOf": "Referente à fatura n.º {number}",
     "ddppOf": "Referente à fatura de adiantamento n.º {number}",
     "correctionReason": "Motivo da correção",
-    "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}"
+    "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}",
+    "czkRecapMissing": "Falta o IVA em CZK: não foi possível carregar a taxa ČNB para {currency} em {date}."
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1441,6 +1442,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Total",
     "approxHome": "≈ em {currency} (taxa do CNB {rate})",
+    "cnbRateMissing": "A taxa ČNB para {currency} não está disponível agora. Sem ela, a fatura não mostra o IVA em CZK, obrigatório para um sujeito passivo checo numa fatura em moeda estrangeira. Tenta mais tarde.",
     "qr": "Pagamento por QR",
     "qrHint": "Lê o código na tua aplicação bancária",
     "sendTitle": "Enviar fatura por e-mail",
@@ -1659,7 +1661,7 @@
       "rowTotal": "Total do ano",
       "notEligible": "n/a",
       "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-      "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. As contribuições são calculadas com base em metade do lucro: contribuições sociais de 29,2% (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% (mínimo de {healthMin} por mês).",
+      "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
       "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
       "flatOptions": {
         "30": "30% (rendimentos de arrendamento)",
@@ -1669,7 +1671,7 @@
       },
       "reasons": {
         "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
-        "band2": "Acima de CZK 1 milhão, o regime de imposto único exige que a maior parte dos teus rendimentos se enquadre na taxa única de 80% ou 60%.",
+        "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
         "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
       }
     }
@@ -1746,11 +1748,11 @@
       },
       "stat-profit": {
         "title": "Lucro líquido",
-        "desc": "Receitas menos despesas"
+        "desc": "Receitas sem IVA menos despesas"
       },
       "stat-vat": {
         "title": "IVA a pagar",
-        "desc": "IVA das faturas pagas"
+        "desc": "IVA dos documentos com facto gerador neste mês"
       },
       "stat-pending": {
         "title": "A aguardar pagamento",
@@ -1766,7 +1768,7 @@
       },
       "stat-margin": {
         "title": "Margem de lucro",
-        "desc": "Margem em % do rendimento"
+        "desc": "Lucro em % das receitas sem IVA"
       },
       "chart-revenue": {
         "title": "Receitas vs. despesas",

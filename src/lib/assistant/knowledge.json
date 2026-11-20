@@ -178,7 +178,86 @@
         "signUp": "Začít zdarma",
         "generator": "Generátor faktur",
         "templates": "Vzory faktur",
-        "guides": "Návody"
+        "guides": "Návody",
+        "menuAudience": "Pro koho",
+        "menuResources": "Zdroje a blog",
+        "openMenu": "Otevřít menu",
+        "closeMenu": "Zavřít menu",
+        "mainLabel": "Hlavní navigace",
+        "items": {
+          "generator": {
+            "title": "Generátor faktur",
+            "desc": "Faktura s QR platbou bez registrace"
+          },
+          "overview": {
+            "title": "Přehled funkcí",
+            "desc": "Co všechno účet umí"
+          },
+          "recurring": {
+            "title": "Pravidelná fakturace",
+            "desc": "Opakované faktury podle plánu"
+          },
+          "matching": {
+            "title": "Párování plateb",
+            "desc": "Nahraj výpis a potvrď shody"
+          },
+          "accountant": {
+            "title": "Spolupráce s účetní",
+            "desc": "Podklady pro Pohodu, ISDOC a UBL"
+          },
+          "pricing": {
+            "title": "Ceník",
+            "desc": "Zdarma, Start a Pro"
+          },
+          "freelancers": {
+            "title": "OSVČ a freelanceři",
+            "desc": "Jak vybrat fakturační program"
+          },
+          "nonVat": {
+            "title": "Neplátci DPH",
+            "desc": "Vzor a vystavení faktury"
+          },
+          "abroad": {
+            "title": "Faktury do zahraničí",
+            "desc": "V EU i mimo EU"
+          },
+          "individuals": {
+            "title": "Fyzické osoby bez IČO",
+            "desc": "Faktura pro soukromého zákazníka"
+          },
+          "blog": {
+            "title": "Blog a návody",
+            "desc": "Průvodci fakturací pro OSVČ"
+          },
+          "template": {
+            "title": "Vzor faktury",
+            "desc": "PDF, Word a Excel ke stažení"
+          },
+          "requirements": {
+            "title": "Náležitosti faktury",
+            "desc": "Co musí faktura obsahovat"
+          },
+          "howTo": {
+            "title": "Jak vystavit fakturu",
+            "desc": "Krok za krokem pro OSVČ"
+          },
+          "vatCalc": {
+            "title": "Kalkulačka DPH",
+            "desc": "Cena s DPH i bez"
+          },
+          "editorial": {
+            "title": "Jak píšeme návody",
+            "desc": "Zdroje a ověřování"
+          },
+          "about": {
+            "title": "O nás",
+            "desc": "Kdo Fakturo provozuje"
+          },
+          "contact": {
+            "title": "Kontakt",
+            "desc": "Podpora a dotazy"
+          }
+        }
       },
       "footer": {
         "tagline": "Fakturace pro OSVČ a freelancery.",
@@ -206,7 +285,14 @@
         "onlineInvoices": "Faktury online",
         "createInvoice": "Vystavit fakturu online",
         "guideNoVat": "Faktura bez DPH",
-        "editorial": "Jak píšeme návody"
+        "editorial": "Jak píšeme návody",
+        "colAudience": "Pro koho",
+        "colResources": "Zdroje",
+        "colCompany": "Fakturo",
+        "ctaTitle": "Vystav první fakturu zdarma",
+        "ctaText": "Generátor funguje bez registrace. Účet je zdarma až pro 5 klientů.",
+        "ctaGenerator": "Otevřít generátor",
+        "ctaSignUp": "Vytvořit účet zdarma"
       },
       "sidebar": {
         "groupMain": "Hlavní",
@@ -495,7 +581,25 @@
         "ldDescription": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
         "ldSubCategory": "Fakturace",
         "trustDetails": "Provozovatel a data",
-        "trustContact": "Kontakt a podpora"
+        "trustContact": "Kontakt a podpora",
+        "rowMore": "Více o funkci",
+        "rowAccountantTag": "Účetní",
+        "rowAccountantFormats": "Formáty exportu",
+        "benefitsKicker": "Další výhody",
+        "benefitsTitle": "Co dalšího Fakturo umí",
+        "shotDashboard": {
+          "title": "Přehled příjmů a výdajů",
+          "text": "Příjmy, výdaje, čistý zisk, DPH k odvodu i to, co čeká na platbu. Hned po přihlášení."
+        },
+        "shotInvoices": {
+          "title": "Všechny faktury na jednom místě",
+          "text": "Filtruj podle stavu, hledej podle klienta a hned vidíš, co je po splatnosti."
+        },
+        "shotClients": {
+          "title": "Klienti po ruce",
+          "text": "Údaje klienta uložíš jednou. U další faktury ho jen vybereš."
+        },
+        "shotNote": "Snímky z aplikace, údaje jsou fiktivní."
       },
       "compare": {
         "kicker": "Srovnání",
@@ -1065,7 +1169,14 @@
         "ddppNotAllowed": "Doklad k přijaté platbě se vystavuje jen k zálohové faktuře plátce DPH.",
         "ddppNeedsPaid": "Nejdřív označ zálohovou fakturu jako zaplacenou.",
         "viesInvalidInput": "Neplatný formát DIČ pro VIES.",
-        "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů."
+        "bulkDeleteTooMany": "Najednou jde smazat nejvýš {max} dokladů.",
+        "pdfOnly": "Nahraj prosím soubor PDF",
+        "pdfTooLarge": "PDF může mít max. 4 MB",
+        "pdfTooManyRequests": "Moc požadavků najednou, zkus to za chvíli",
+        "pdfReadFailed": "PDF se nepodařilo přečíst",
+        "pdfInvalidFields": "Doplň číslo faktury, obě data, odběratele, celkovou částku a měnu",
+        "pdfItemDescription": "Faktura importovaná z PDF",
+        "pdfImportedNoSend": "Fakturu importovanou z PDF Fakturo neodesílá. Pošli původní PDF sám."
       },
       "invoiceDoc": {
         "titles": {
@@ -1150,7 +1261,8 @@
         "correctionOf": "K faktuře č. {number}",
         "ddppOf": "K zálohové faktuře č. {number}",
         "correctionReason": "Důvod opravy",
-        "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}"
+        "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}",
+        "czkRecapMissing": "Přepočet DPH na Kč chybí: kurz ČNB pro {currency} ke dni {date} se nepodařilo načíst."
       },
       "invoiceForm": {
         "vat": "DPH",
@@ -1246,6 +1358,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Celkem",
         "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+        "cnbRateMissing": "Kurz ČNB pro {currency} teď není k dispozici. Bez něj faktura neukáže DPH v Kč, kterou český plátce u faktury v cizí měně uvádět musí. Zkus to později.",
         "qr": "QR platba",
         "qrHint": "Naskenuj kód v mobilní bance",
         "sendTitle": "Odeslat fakturu e-mailem",
@@ -1464,7 +1577,7 @@
           "rowTotal": "Celkem za rok",
           "notEligible": "nelze",
           "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Pojistné se počítá z poloviny zisku: sociální 29,2 % (minimum {socialMin} měsíčně), zdravotní 13,5 % (minimum {healthMin} měsíčně).",
+          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
           "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
           "flatOptions": {
             "30": "30 % (příjmy z nájmu)",
@@ -1474,7 +1587,7 @@
           },
           "reasons": {
             "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
-            "band2": "Nad 1 mil. Kč jsou pro paušální režim potřeba příjmy převážně s paušálem 80 nebo 60 %.",
+            "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
             "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
           }
         }
@@ -1551,11 +1664,11 @@
           },
           "stat-profit": {
             "title": "Čistý zisk",
-            "desc": "Příjmy minus výdaje"
+            "desc": "Příjmy bez DPH minus výdaje"
           },
           "stat-vat": {
             "title": "DPH k odvodu",
-            "desc": "DPH ze zaplacených faktur"
+            "desc": "DPH z dokladů s DUZP v tomto měsíci"
           },
           "stat-pending": {
             "title": "Čeká na platbu",
@@ -1571,7 +1684,7 @@
           },
           "stat-margin": {
             "title": "Zisková marže",
-            "desc": "Marže v % z příjmů"
+            "desc": "Zisk v % z příjmů bez DPH"
           },
           "chart-revenue": {
             "title": "Příjmy vs. výdaje",
@@ -2050,7 +2163,7 @@
         "failed": "Import se nepodařilo dokončit",
         "readingFiles": "Čtu soubory…",
         "dropHere": "Přetáhni sem soubory z exportu",
-        "dropFormats": "ZIP, ISDOC, ISDOCX nebo CSV · poznáme sami, co v nich je",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV nebo PDF faktur · PDF až 20 najednou, každé do 4 MB",
         "chooseFiles": "Vybrat soubory",
         "rowsCols": "{rows, plural, one {# řádek} few {# řádky} other {# řádků}} · {cols, plural, one {# sloupec} few {# sloupce} other {# sloupců}}",
         "required": " · povinné",
@@ -2093,7 +2206,8 @@
           "idoklad": [
             "Adresář → Kontakty → Export → CSV. Tím převedeš všechny klienty.",
             "Seznam vydaných faktur vyexportuj do CSV. Převedou se s jednou souhrnnou položkou.",
-            "Chceš faktury i s položkami? Pokud iDoklad u faktury nabízí stažení ISDOC, nahraj ho sem."
+            "Chceš faktury i s položkami? Pokud iDoklad u faktury nabízí stažení ISDOC, nahraj ho sem.",
+            "Nemáš export? Nahraj jen PDF faktur, které už máš. Údaje z nich se předvyplní a před uložením je potvrdíš."
           ],
           "money": [
             "Faktury vydané → označ faktury → ISDOC export. Vzniknou soubory .isdoc nebo .isdocx.",
@@ -2129,7 +2243,46 @@
           "variable_symbol": "Variabilní symbol",
           "paid": "Uhrazeno / stav",
           "description": "Popis"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# PDF faktura} few {# PDF faktury} other {# PDF faktur}}",
+        "pdfIntro": "Z PDF jsme údaje přečetli jen částečně. Zkontroluj je a doplň prázdná pole, teprve pak se faktura uloží i s původním PDF.",
+        "pdfReading": "Čtu PDF… {done} z {total}",
+        "pdfShow": "Zobrazit PDF",
+        "pdfRemove": "Nenahrávat",
+        "pdfFromPdf": "z PDF",
+        "pdfFill": "Doplň",
+        "pdfNoText": "Tohle PDF nemá textovou vrstvu (je to sken), proto jsou pole prázdná. Text z obrázků neumíme číst, vyplň údaje ručně.",
+        "pdfNumber": "Číslo faktury",
+        "pdfVs": "Variabilní symbol",
+        "pdfIssue": "Datum vystavení",
+        "pdfDue": "Datum splatnosti",
+        "pdfClient": "Odběratel",
+        "pdfIco": "IČO",
+        "pdfDic": "DIČ",
+        "pdfTotal": "Celkem",
+        "pdfCurrency": "Měna",
+        "pdfSubtotal": "Základ daně (nepovinné)",
+        "pdfVat": "DPH (nepovinné)",
+        "pdfIcoCheck": "IČO nevypadá správně, zkontroluj ho.",
+        "pdfDupSame": "Faktura se stejným číslem a IČO už ve Fakturu je. Tuhle přeskočíme.",
+        "pdfDupNumber": "Číslo faktury už ve Fakturu existuje u jiného odběratele. Změň číslo, jinak se faktura přeskočí.",
+        "pdfClientKnown": "Odběratele s tímto IČO už máš v adresáři ({name}). Nový se nezaloží.",
+        "pdfClientAdd": "Přidat odběratele do adresáře",
+        "pdfSplitNote": "Bez základu a DPH se uloží jen celková částka, bez rozpisu DPH.",
+        "pdfStatusLegend": "PDF neříká, jestli jsou faktury ({count}) zaplacené. Uložit je:",
+        "pdfSave": "Uložit {count, plural, one {# fakturu} few {# faktury} other {# faktur}}",
+        "pdfSaving": "Ukládám… {done} z {total}",
+        "pdfSavingOne": "Ukládám…",
+        "pdfNeedFields": "{count, plural, one {# faktura čeká} few {# faktury čekají} other {# faktur čeká}} na povinné údaje a teď se neuloží.",
+        "pdfSaved": "Uloženo, původní PDF je u faktury ke stažení.",
+        "pdfSkippedDup": "Přeskočeno, faktura už ve Fakturu je.",
+        "pdfRowFailed": "Uložení se nepodařilo, zkus to znovu.",
+        "pdfSkippedFiles": "Přeskočili jsme: {files}. Bereme jen PDF do 4 MB, nejvýš 20 najednou.",
+        "pdfOriginalTitle": "Importováno z PDF",
+        "pdfOriginalText": "Fakturo k téhle faktuře nevytváří nové PDF, platí původní soubor.",
+        "pdfDownload": "Stáhnout původní PDF",
+        "pdfEdit": "Upravit",
+        "pdfCollapse": "Sbalit"
       },
       "expenses": {
         "confirmRegenerate": "Stará adresa přestane fungovat. Vygenerovat novou?",
@@ -2309,7 +2462,38 @@
         "signUp": "Start free",
         "generator": "Invoice generator",
         "templates": "Invoice templates",
-        "guides": "Guides"
+        "guides": "Guides",
+        "menuAudience": "Who it's for",
+        "menuResources": "Resources",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "mainLabel": "Main navigation",
+        "items": {
+          "generator": {
+            "title": "Invoice generator",
+            "desc": "Invoice with QR payment, no sign-up"
+          },
+          "overview": {
+            "title": "Features overview",
+            "desc": "Everything the account can do"
+          },
+          "recurring": {
+            "title": "Recurring invoices",
+            "desc": "Repeat invoices on a schedule"
+          },
+          "pricing": {
+            "title": "Pricing",
+            "desc": "Free, Start and Pro"
+          },
+          "about": {
+            "title": "About us",
+            "desc": "Who runs Fakturo"
+          },
+          "contact": {
+            "title": "Contact",
+            "desc": "Support and questions"
+          }
+        }
       },
       "footer": {
         "tagline": "Invoicing for freelancers and the self-employed.",
@@ -2330,7 +2514,14 @@
         "onlineInvoices": "Online invoicing",
         "createInvoice": "How to create an invoice",
         "guideNoVat": "Invoice without VAT",
-        "editorial": "How we write guides"
+        "editorial": "How we write guides",
+        "colAudience": "Who it's for",
+        "colResources": "Resources",
+        "colCompany": "Fakturo",
+        "ctaTitle": "Issue your first invoice for free",
+        "ctaText": "The generator works without sign-up. The account is free for up to 5 clients.",
+        "ctaGenerator": "Open the generator",
+        "ctaSignUp": "Create a free account"
       },
       "sidebar": {
         "groupMain": "Main",
@@ -2704,7 +2895,25 @@
         "ldDescription": "Create a PDF invoice without signing up. For repeat work, save clients and track payments in a free account for up to 5 clients.",
         "ldSubCategory": "Invoicing",
         "trustDetails": "Operator and data",
-        "trustContact": "Contact and support"
+        "trustContact": "Contact and support",
+        "rowMore": "More about this",
+        "rowAccountantTag": "Accountant",
+        "rowAccountantFormats": "Export formats",
+        "benefitsKicker": "More benefits",
+        "benefitsTitle": "What else Fakturo does",
+        "shotDashboard": {
+          "title": "Income and expenses at a glance",
+          "text": "Income, expenses, net profit, VAT due and what is waiting to be paid. Right after you sign in."
+        },
+        "shotInvoices": {
+          "title": "All invoices in one place",
+          "text": "Filter by status, search by client and see at once what is overdue."
+        },
+        "shotClients": {
+          "title": "Clients at hand",
+          "text": "Save a client once. Pick them on your next invoice."
+        },
+        "shotNote": "Screenshots of the app (Czech interface). All data is fictional."
       },
       "reminders": {
         "tones": {
@@ -3173,7 +3382,14 @@
         "ddppNotAllowed": "A payment receipt can only be issued for an advance invoice of a VAT payer.",
         "ddppNeedsPaid": "Mark the advance invoice as paid first.",
         "viesInvalidInput": "Invalid VAT format for VIES.",
-        "bulkDeleteTooMany": "You can delete at most {max} documents at once."
+        "bulkDeleteTooMany": "You can delete at most {max} documents at once.",
+        "pdfOnly": "Please upload a PDF file",
+        "pdfTooLarge": "The PDF can be 4 MB at most",
+        "pdfTooManyRequests": "Too many requests at once, try again in a moment",
+        "pdfReadFailed": "We couldn’t read the PDF",
+        "pdfInvalidFields": "Fill in the invoice number, both dates, the client, the total and the currency",
+        "pdfItemDescription": "Invoice imported from PDF",
+        "pdfImportedNoSend": "Fakturo doesn’t send invoices imported from a PDF. Send the original PDF yourself."
       },
       "invoiceDoc": {
         "titles": {
@@ -3258,7 +3474,8 @@
         "correctionOf": "For invoice no. {number}",
         "ddppOf": "For advance invoice no. {number}",
         "correctionReason": "Reason for correction",
-        "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}"
+        "czkRecap": "VAT in CZK · ČNB rate {rate} CZK/{currency} on {date}",
+        "czkRecapMissing": "VAT in CZK is missing: the ČNB rate for {currency} on {date} could not be loaded."
       },
       "invoiceForm": {
         "vat": "VAT",
@@ -3354,6 +3571,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ in {currency} (CNB rate {rate})",
+        "cnbRateMissing": "The ČNB rate for {currency} isn’t available right now. Without it the invoice won’t show VAT in CZK, which a Czech VAT payer must state on a foreign-currency invoice. Try again later.",
         "qr": "QR payment",
         "qrHint": "Scan the code in your banking app",
         "sendTitle": "Send invoice by email",
@@ -3572,7 +3790,7 @@
           "rowTotal": "Total for the year",
           "notEligible": "n/a",
           "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Contributions are calculated from half the profit: social 29.2% (minimum {socialMin} a month), health 13.5% (minimum {healthMin} a month).",
+          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
           "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
           "flatOptions": {
             "30": "30% (rental income)",
@@ -3582,7 +3800,7 @@
           },
           "reasons": {
             "vatPayer": "VAT payers can’t join the flat-tax regime.",
-            "band2": "Above CZK 1 million, the flat-tax regime requires most of your income to fall under the 80% or 60% flat rate.",
+            "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
             "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
           }
         }
@@ -3659,11 +3877,11 @@
           },
           "stat-profit": {
             "title": "Net profit",
-            "desc": "Income minus expenses"
+            "desc": "Income excluding VAT minus expenses"
           },
           "stat-vat": {
             "title": "VAT due",
-            "desc": "VAT from paid invoices"
+            "desc": "VAT on documents with a tax point this month"
           },
           "stat-pending": {
             "title": "Awaiting payment",
@@ -3679,7 +3897,7 @@
           },
           "stat-margin": {
             "title": "Profit margin",
-            "desc": "Margin as % of income"
+            "desc": "Profit as % of income excluding VAT"
           },
           "chart-revenue": {
             "title": "Income vs. expenses",
@@ -4136,7 +4354,7 @@
         "failed": "The import couldn’t be completed",
         "readingFiles": "Reading files…",
         "dropHere": "Drop your export files here",
-        "dropFormats": "ZIP, ISDOC, ISDOCX or CSV · we’ll work out what’s inside",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV or PDF invoices · up to 20 PDFs at once, 4 MB each",
         "chooseFiles": "Choose files",
         "rowsCols": "{rows} rows · {cols} columns",
         "required": " · required",
@@ -4179,7 +4397,8 @@
           "idoklad": [
             "Directory → Contacts → Export → CSV. That moves all your clients.",
             "Export your list of issued invoices to CSV. They come over with one summary item each.",
-            "Want invoices with their items? If iDoklad offers an ISDOC download for an invoice, upload it here."
+            "Want invoices with their items? If iDoklad offers an ISDOC download for an invoice, upload it here.",
+            "No export? Just upload the PDFs of invoices you already have. The details are pre-filled and you confirm them before saving."
           ],
           "money": [
             "Issued invoices → select invoices → ISDOC export. You get .isdoc or .isdocx files.",
@@ -4215,7 +4434,46 @@
           "variable_symbol": "Payment reference",
           "paid": "Paid / status",
           "description": "Description"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# PDF invoice} other {# PDF invoices}}",
+        "pdfIntro": "We only read part of the details from a PDF. Check them and fill in the empty fields; only then is the invoice saved with its original PDF.",
+        "pdfReading": "Reading PDFs… {done} of {total}",
+        "pdfShow": "View PDF",
+        "pdfRemove": "Don’t import",
+        "pdfFromPdf": "from PDF",
+        "pdfFill": "Fill in",
+        "pdfNoText": "This PDF has no text layer (it is a scan), so the fields are empty. We can’t read text from images, so fill in the details by hand.",
+        "pdfNumber": "Invoice number",
+        "pdfVs": "Payment reference",
+        "pdfIssue": "Issue date",
+        "pdfDue": "Due date",
+        "pdfClient": "Client",
+        "pdfIco": "Company ID",
+        "pdfDic": "VAT ID",
+        "pdfTotal": "Total",
+        "pdfCurrency": "Currency",
+        "pdfSubtotal": "Net amount (optional)",
+        "pdfVat": "VAT (optional)",
+        "pdfIcoCheck": "This company ID doesn’t look right, please check it.",
+        "pdfDupSame": "An invoice with the same number and company ID is already in Fakturo. We’ll skip this one.",
+        "pdfDupNumber": "This invoice number already exists in Fakturo for another client. Change the number or the invoice will be skipped.",
+        "pdfClientKnown": "You already have the client with this company ID in your address book ({name}). No new one will be created.",
+        "pdfClientAdd": "Add the client to the address book",
+        "pdfSplitNote": "Without net amount and VAT, only the total is saved, with no VAT breakdown.",
+        "pdfStatusLegend": "A PDF doesn’t say whether the invoices ({count}) are paid. Save them:",
+        "pdfSave": "Save {count, plural, one {# invoice} other {# invoices}}",
+        "pdfSaving": "Saving… {done} of {total}",
+        "pdfSavingOne": "Saving…",
+        "pdfNeedFields": "{count, plural, one {# invoice is} other {# invoices are}} waiting for required details and won’t be saved yet.",
+        "pdfSaved": "Saved. The original PDF can be downloaded from the invoice.",
+        "pdfSkippedDup": "Skipped, this invoice is already in Fakturo.",
+        "pdfRowFailed": "Saving failed, please try again.",
+        "pdfSkippedFiles": "Skipped: {files}. We accept PDFs up to 4 MB, at most 20 at a time.",
+        "pdfOriginalTitle": "Imported from PDF",
+        "pdfOriginalText": "Fakturo doesn’t create a new PDF for this invoice; the original file applies.",
+        "pdfDownload": "Download original PDF",
+        "pdfEdit": "Edit",
+        "pdfCollapse": "Collapse"
       },
       "expenses": {
         "confirmRegenerate": "Your old address will stop working. Generate a new one?",
@@ -4711,7 +4969,20 @@
         "ldDescription": "Erstelle ohne Registrierung eine PDF-Rechnung mit Zahlungs-QR-Code. Speichere für weitere Aufträge Kunden und verfolge Zahlungen im kostenlosen Konto für bis zu 5 Kunden.",
         "ldSubCategory": "Rechnungsstellung",
         "trustDetails": "Betreiber und Daten",
-        "trustContact": "Kontakt und Support"
+        "trustContact": "Kontakt und Support",
+        "shotDashboard": {
+          "title": "Einnahmen und Ausgaben im Überblick",
+          "text": "Einnahmen, Ausgaben, Nettogewinn, abzuführende USt und was auf Zahlung wartet. Gleich nach der Anmeldung."
+        },
+        "shotInvoices": {
+          "title": "Alle Rechnungen an einem Ort",
+          "text": "Nach Status filtern, nach Kunde suchen und sofort sehen, was überfällig ist."
+        },
+        "shotClients": {
+          "title": "Kunden griffbereit",
+          "text": "Kundendaten speicherst du einmal. Bei der nächsten Rechnung wählst du sie nur aus."
+        },
+        "shotNote": "Screenshots der App (tschechische Oberfläche). Alle Daten sind fiktiv."
       },
       "compare": {
         "kicker": "Vergleich",
@@ -5281,7 +5552,14 @@
         "ddppNotAllowed": "Ein Zahlungsbeleg wird nur zu einer Abschlagsrechnung eines umsatzsteuerpflichtigen Unternehmens ausgestellt.",
         "ddppNeedsPaid": "Markiere die Abschlagsrechnung zuerst als bezahlt.",
         "viesInvalidInput": "Ungültiges Format der USt-IdNr. für VIES.",
-        "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen."
+        "bulkDeleteTooMany": "Du kannst höchstens {max} Belege auf einmal löschen.",
+        "pdfOnly": "Bitte lade eine PDF-Datei hoch",
+        "pdfTooLarge": "Das PDF darf höchstens 4 MB groß sein",
+        "pdfTooManyRequests": "Zu viele Anfragen auf einmal, versuche es gleich noch einmal",
+        "pdfReadFailed": "Das PDF konnte nicht gelesen werden",
+        "pdfInvalidFields": "Trage Rechnungsnummer, beide Daten, Kunde, Gesamtbetrag und Währung ein",
+        "pdfItemDescription": "Aus PDF importierte Rechnung",
+        "pdfImportedNoSend": "Aus einem PDF importierte Rechnungen versendet Fakturo nicht. Sende das Original-PDF selbst."
       },
       "invoiceDoc": {
         "titles": {
@@ -5366,7 +5644,8 @@
         "correctionOf": "Zur Rechnung Nr. {number}",
         "ddppOf": "Zur Abschlagsrechnung Nr. {number}",
         "correctionReason": "Grund der Korrektur",
-        "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}"
+        "czkRecap": "MwSt. in CZK · Kurs der ČNB {rate} CZK/{currency} am {date}",
+        "czkRecapMissing": "Umrechnung der MwSt. in CZK fehlt: Der ČNB-Kurs für {currency} zum {date} konnte nicht geladen werden."
       },
       "invoiceForm": {
         "vat": "USt.",
@@ -5462,6 +5741,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Gesamt",
         "approxHome": "≈ in {currency} (ČNB-Kurs {rate})",
+        "cnbRateMissing": "Der ČNB-Kurs für {currency} ist gerade nicht verfügbar. Ohne ihn zeigt die Rechnung keine MwSt. in CZK, die ein tschechischer Umsatzsteuerpflichtiger bei Rechnungen in Fremdwährung angeben muss. Versuche es später erneut.",
         "qr": "QR-Zahlung",
         "qrHint": "Scanne den Code in deiner Banking-App",
         "sendTitle": "Rechnung per E-Mail senden",
@@ -5680,7 +5960,7 @@
           "rowTotal": "Gesamt für das Jahr",
           "notEligible": "entfällt",
           "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
-          "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Die Beiträge werden vom halben Gewinn berechnet: Sozialversicherung 29,2 % (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % (mindestens {healthMin} im Monat).",
+          "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % von 50 % des Gewinns (mindestens {healthMin} im Monat).",
           "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
           "flatOptions": {
             "30": "30 % (Mieteinnahmen)",
@@ -5690,7 +5970,7 @@
           },
           "reasons": {
             "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
-            "band2": "Über 1 Mio. CZK verlangt die Pauschalsteuer-Regelung, dass der Großteil deiner Einnahmen unter die Pauschale von 80 % oder 60 % fällt.",
+            "band2": "Die Pauschalsteuer ergibt sich erst in einer höheren Stufe. Bedingungen der tschechischen Finanzverwaltung: Stufe 1 bis 1 Mio. CZK (bis 1,5 Mio. CZK, wenn mindestens 75 % der Einnahmen unter die Pauschale von 80 oder 60 % fallen, bis 2 Mio. CZK bei 80 %), Stufe 2 bis 1,5 Mio. CZK (bis 2 Mio. CZK bei 80 oder 60 %), Stufe 3 bis 2 Mio. CZK für jede Tätigkeit.",
             "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
           }
         }
@@ -5767,11 +6047,11 @@
           },
           "stat-profit": {
             "title": "Reingewinn",
-            "desc": "Einnahmen minus Ausgaben"
+            "desc": "Einnahmen ohne MwSt. minus Ausgaben"
           },
           "stat-vat": {
             "title": "Umsatzsteuer-Zahllast",
-            "desc": "Umsatzsteuer aus bezahlten Rechnungen"
+            "desc": "MwSt. aus Belegen mit Leistungsdatum in diesem Monat"
           },
           "stat-pending": {
             "title": "Wartet auf Zahlung",
@@ -5787,7 +6067,7 @@
           },
           "stat-margin": {
             "title": "Gewinnmarge",
-            "desc": "Marge in % der Einnahmen"
+            "desc": "Gewinn in % der Einnahmen ohne MwSt."
           },
           "chart-revenue": {
             "title": "Einnahmen vs. Ausgaben",
@@ -6266,7 +6546,7 @@
         "failed": "Der Import konnte nicht abgeschlossen werden",
         "readingFiles": "Dateien werden gelesen…",
         "dropHere": "Exportdateien hier ablegen",
-        "dropFormats": "ZIP, ISDOC, ISDOCX oder CSV · wir finden heraus, was drin ist",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV oder PDF-Rechnungen · bis zu 20 PDFs auf einmal, je 4 MB",
         "chooseFiles": "Dateien auswählen",
         "rowsCols": "{rows} Zeilen · {cols} Spalten",
         "required": " · erforderlich",
@@ -6309,7 +6589,8 @@
           "idoklad": [
             "Verzeichnis → Kontakte → Export → CSV. Damit kommen alle deine Kunden herüber.",
             "Exportiere deine Liste der ausgestellten Rechnungen als CSV. Sie kommen mit je einer Sammelposition herüber.",
-            "Du willst Rechnungen samt Positionen? Wenn iDoklad für eine Rechnung einen ISDOC-Download anbietet, lade ihn hier hoch."
+            "Du willst Rechnungen samt Positionen? Wenn iDoklad für eine Rechnung einen ISDOC-Download anbietet, lade ihn hier hoch.",
+            "Kein Export? Lade einfach die PDFs der Rechnungen hoch, die du schon hast. Die Angaben werden vorausgefüllt und du bestätigst sie vor dem Speichern."
           ],
           "money": [
             "Ausgestellte Rechnungen → Rechnungen auswählen → ISDOC-Export. Du erhältst .isdoc- oder .isdocx-Dateien.",
@@ -6345,7 +6626,46 @@
           "variable_symbol": "Verwendungszweck",
           "paid": "Bezahlt / Status",
           "description": "Beschreibung"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# PDF-Rechnung} other {# PDF-Rechnungen}}",
+        "pdfIntro": "Wir lesen aus einem PDF nur einen Teil der Angaben. Prüfe sie und fülle leere Felder aus; erst dann wird die Rechnung mit dem Original-PDF gespeichert.",
+        "pdfReading": "PDFs werden gelesen… {done} von {total}",
+        "pdfShow": "PDF ansehen",
+        "pdfRemove": "Nicht importieren",
+        "pdfFromPdf": "aus PDF",
+        "pdfFill": "Ausfüllen",
+        "pdfNoText": "Dieses PDF hat keine Textebene (es ist ein Scan), deshalb sind die Felder leer. Text aus Bildern können wir nicht lesen, trage die Angaben von Hand ein.",
+        "pdfNumber": "Rechnungsnummer",
+        "pdfVs": "Verwendungszweck",
+        "pdfIssue": "Ausstellungsdatum",
+        "pdfDue": "Fälligkeitsdatum",
+        "pdfClient": "Kunde",
+        "pdfIco": "Firmen-Nr.",
+        "pdfDic": "USt-IdNr.",
+        "pdfTotal": "Gesamt",
+        "pdfCurrency": "Währung",
+        "pdfSubtotal": "Nettobetrag (optional)",
+        "pdfVat": "USt. (optional)",
+        "pdfIcoCheck": "Diese Firmen-Nr. sieht nicht richtig aus, bitte prüfen.",
+        "pdfDupSame": "Eine Rechnung mit derselben Nummer und Firmen-Nr. ist schon in Fakturo. Diese überspringen wir.",
+        "pdfDupNumber": "Diese Rechnungsnummer gibt es in Fakturo bereits bei einem anderen Kunden. Ändere die Nummer, sonst wird die Rechnung übersprungen.",
+        "pdfClientKnown": "Den Kunden mit dieser Firmen-Nr. hast du schon im Adressbuch ({name}). Es wird kein neuer angelegt.",
+        "pdfClientAdd": "Kunden zum Adressbuch hinzufügen",
+        "pdfSplitNote": "Ohne Nettobetrag und USt. wird nur der Gesamtbetrag gespeichert, ohne USt.-Aufschlüsselung.",
+        "pdfStatusLegend": "Ein PDF sagt nicht, ob die Rechnungen ({count}) bezahlt sind. Speichern als:",
+        "pdfSave": "{count, plural, one {# Rechnung} other {# Rechnungen}} speichern",
+        "pdfSaving": "Speichere… {done} von {total}",
+        "pdfSavingOne": "Speichere…",
+        "pdfNeedFields": "{count, plural, one {# Rechnung wartet} other {# Rechnungen warten}} auf Pflichtangaben und {count, plural, one {wird} other {werden}} noch nicht gespeichert.",
+        "pdfSaved": "Gespeichert. Das Original-PDF kann bei der Rechnung heruntergeladen werden.",
+        "pdfSkippedDup": "Übersprungen, die Rechnung ist schon in Fakturo.",
+        "pdfRowFailed": "Speichern fehlgeschlagen, bitte versuche es erneut.",
+        "pdfSkippedFiles": "Übersprungen: {files}. Wir nehmen nur PDFs bis 4 MB, höchstens 20 auf einmal.",
+        "pdfOriginalTitle": "Aus PDF importiert",
+        "pdfOriginalText": "Fakturo erstellt für diese Rechnung kein neues PDF, es gilt die Originaldatei.",
+        "pdfDownload": "Original-PDF herunterladen",
+        "pdfEdit": "Bearbeiten",
+        "pdfCollapse": "Einklappen"
       },
       "expenses": {
         "confirmRegenerate": "Deine alte Adresse funktioniert dann nicht mehr. Eine neue generieren?",
@@ -6819,7 +7139,20 @@
         "ldDescription": "Créez une facture PDF avec un QR code de paiement sans inscription. Pour vos prochaines missions, enregistrez vos clients et suivez les paiements dans un compte gratuit pour 5 clients maximum.",
         "ldSubCategory": "Facturation",
         "trustDetails": "Exploitant et données",
-        "trustContact": "Contact et assistance"
+        "trustContact": "Contact et assistance",
+        "shotDashboard": {
+          "title": "Revenus et dépenses en un coup d’œil",
+          "text": "Revenus, dépenses, bénéfice net, TVA à reverser et ce qui attend un paiement. Dès la connexion."
+        },
+        "shotInvoices": {
+          "title": "Toutes les factures au même endroit",
+          "text": "Filtrez par statut, cherchez par client et voyez tout de suite ce qui est en retard."
+        },
+        "shotClients": {
+          "title": "Vos clients sous la main",
+          "text": "Vous enregistrez un client une seule fois. À la facture suivante, il suffit de le choisir."
+        },
+        "shotNote": "Captures d’écran de l’application (interface tchèque). Toutes les données sont fictives."
       },
       "compare": {
         "kicker": "Comparatif",
@@ -7389,7 +7722,14 @@
         "ddppNotAllowed": "Un reçu de paiement ne s’émet que pour une facture d’acompte d’un assujetti à la TVA.",
         "ddppNeedsPaid": "Marquez d’abord la facture d’acompte comme payée.",
         "viesInvalidInput": "Format de n° de TVA invalide pour VIES.",
-        "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois."
+        "bulkDeleteTooMany": "Vous pouvez supprimer au plus {max} documents à la fois.",
+        "pdfOnly": "Veuillez importer un fichier PDF",
+        "pdfTooLarge": "Le PDF peut faire 4 Mo au maximum",
+        "pdfTooManyRequests": "Trop de requêtes à la fois, réessayez dans un instant",
+        "pdfReadFailed": "Impossible de lire le PDF",
+        "pdfInvalidFields": "Renseignez le numéro de facture, les deux dates, le client, le total et la devise",
+        "pdfItemDescription": "Facture importée depuis un PDF",
+        "pdfImportedNoSend": "Fakturo n’envoie pas les factures importées depuis un PDF. Envoyez vous-même le PDF d’origine."
       },
       "invoiceDoc": {
         "titles": {
@@ -7474,7 +7814,8 @@
         "correctionOf": "Concernant la facture n° {number}",
         "ddppOf": "Concernant la facture d’acompte n° {number}",
         "correctionReason": "Motif de la correction",
-        "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}"
+        "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}",
+        "czkRecapMissing": "Conversion de la TVA en CZK manquante : le taux ČNB pour {currency} au {date} n’a pas pu être chargé."
       },
       "invoiceForm": {
         "vat": "TVA",
@@ -7570,6 +7911,7 @@
         "vatRow": "{vat} ({rate} %)",
         "total": "Total",
         "approxHome": "≈ en {currency} (taux ČNB {rate})",
+        "cnbRateMissing": "Le taux ČNB pour {currency} n’est pas disponible pour le moment. Sans lui, la facture n’affichera pas la TVA en CZK, obligatoire pour un assujetti tchèque sur une facture en devise. Réessaie plus tard.",
         "qr": "Paiement par QR code",
         "qrHint": "Scannez le code dans votre application bancaire",
         "sendTitle": "Envoyer la facture par e-mail",
@@ -7788,7 +8130,7 @@
           "rowTotal": "Total pour l’année",
           "notEligible": "non applicable",
           "flatTaxNote": "L’impôt forfaitaire remplace l’impôt sur le revenu et les deux assurances par un seul paiement mensuel ({amount}). Vous vous y inscrivez auprès du centre des impôts.",
-          "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Les cotisations sont calculées sur la moitié du bénéfice : sécurité sociale 29,2 % (minimum {socialMin} par mois), assurance maladie 13,5 % (minimum {healthMin} par mois).",
+          "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Sécurité sociale 29,2 % de 55 % du bénéfice (minimum {socialMin} par mois), assurance maladie 13,5 % de 50 % du bénéfice (minimum {healthMin} par mois).",
           "basis": "Les revenus sont comptés selon la date d’émission des factures et leur statut de paiement. Les acomptes d’impôt et de cotisations versés pendant l’année ne sont pas pris en compte ici.",
           "flatOptions": {
             "30": "30 % (revenus locatifs)",
@@ -7798,7 +8140,7 @@
           },
           "reasons": {
             "vatPayer": "Les assujettis à la TVA ne peuvent pas adhérer au régime de l’impôt forfaitaire.",
-            "band2": "Au-delà de 1 million de CZK, le régime de l’impôt forfaitaire exige que l’essentiel de vos revenus relève du forfait de 80 % ou de 60 %.",
+            "band2": "L’impôt forfaitaire ne s’applique que dans une tranche supérieure. Conditions de l’administration fiscale tchèque : tranche I jusqu’à 1 million de CZK (jusqu’à 1,5 million si au moins 75 % des revenus relèvent du forfait de 80 ou 60 %, jusqu’à 2 millions avec le forfait de 80 %), tranche II jusqu’à 1,5 million de CZK (jusqu’à 2 millions avec 80 ou 60 %), tranche III jusqu’à 2 millions de CZK pour toute activité.",
             "over": "Un revenu supérieur à 2 millions de CZK ne rentre pas dans le régime de l’impôt forfaitaire."
           }
         }
@@ -7875,11 +8217,11 @@
           },
           "stat-profit": {
             "title": "Bénéfice net",
-            "desc": "Revenus moins dépenses"
+            "desc": "Revenus hors TVA moins dépenses"
           },
           "stat-vat": {
             "title": "TVA à reverser",
-            "desc": "TVA des factures payées"
+            "desc": "TVA des pièces dont le fait générateur tombe ce mois-ci"
           },
           "stat-pending": {
             "title": "En attente de paiement",
@@ -7895,7 +8237,7 @@
           },
           "stat-margin": {
             "title": "Marge bénéficiaire",
-            "desc": "Marge en % des revenus"
+            "desc": "Bénéfice en % des revenus hors TVA"
           },
           "chart-revenue": {
             "title": "Revenus et dépenses",
@@ -8374,7 +8716,7 @@
         "failed": "L’import n’a pas pu être terminé",
         "readingFiles": "Lecture des fichiers…",
         "dropHere": "Déposez ici vos fichiers d’export",
-        "dropFormats": "ZIP, ISDOC, ISDOCX ou CSV · nous déterminons ce qu’ils contiennent",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV ou factures PDF · jusqu’à 20 PDF à la fois, 4 Mo chacun",
         "chooseFiles": "Choisir des fichiers",
         "rowsCols": "{rows} lignes · {cols} colonnes",
         "required": " · obligatoire",
@@ -8417,7 +8759,8 @@
           "idoklad": [
             "Répertoire → Contacts → Export → CSV. Cela reprend tous vos clients.",
             "Exportez votre liste de factures émises en CSV. Elles sont reprises avec une ligne récapitulative chacune.",
-            "Vous voulez les factures avec leurs lignes ? Si iDoklad propose un téléchargement ISDOC pour une facture, importez-le ici."
+            "Vous voulez les factures avec leurs lignes ? Si iDoklad propose un téléchargement ISDOC pour une facture, importez-le ici.",
+            "Pas d’export ? Importez simplement les PDF des factures que vous avez déjà. Les informations sont préremplies et vous les confirmez avant l’enregistrement."
           ],
           "money": [
             "Factures émises → sélectionnez des factures → export ISDOC. Vous obtenez des fichiers .isdoc ou .isdocx.",
@@ -8453,7 +8796,46 @@
           "variable_symbol": "Référence de paiement",
           "paid": "Payée / statut",
           "description": "Description"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# facture PDF} other {# factures PDF}}",
+        "pdfIntro": "Nous ne lisons qu’une partie des informations d’un PDF. Vérifiez-les et remplissez les champs vides ; ce n’est qu’ensuite que la facture est enregistrée avec son PDF d’origine.",
+        "pdfReading": "Lecture des PDF… {done} sur {total}",
+        "pdfShow": "Afficher le PDF",
+        "pdfRemove": "Ne pas importer",
+        "pdfFromPdf": "du PDF",
+        "pdfFill": "À remplir",
+        "pdfNoText": "Ce PDF n’a pas de couche de texte (c’est un scan), les champs sont donc vides. Nous ne savons pas lire le texte d’une image, saisissez les informations à la main.",
+        "pdfNumber": "Numéro de facture",
+        "pdfVs": "Référence de paiement",
+        "pdfIssue": "Date d’émission",
+        "pdfDue": "Date d’échéance",
+        "pdfClient": "Client",
+        "pdfIco": "N° d’entreprise",
+        "pdfDic": "N° de TVA",
+        "pdfTotal": "Total",
+        "pdfCurrency": "Devise",
+        "pdfSubtotal": "Montant HT (facultatif)",
+        "pdfVat": "TVA (facultatif)",
+        "pdfIcoCheck": "Ce numéro d’entreprise semble incorrect, vérifiez-le.",
+        "pdfDupSame": "Une facture avec le même numéro et le même numéro d’entreprise existe déjà dans Fakturo. Nous ignorons celle-ci.",
+        "pdfDupNumber": "Ce numéro de facture existe déjà dans Fakturo pour un autre client. Changez le numéro, sinon la facture sera ignorée.",
+        "pdfClientKnown": "Vous avez déjà le client portant ce numéro d’entreprise dans le carnet d’adresses ({name}). Aucun nouveau client ne sera créé.",
+        "pdfClientAdd": "Ajouter le client au carnet d’adresses",
+        "pdfSplitNote": "Sans montant HT ni TVA, seul le total est enregistré, sans détail de TVA.",
+        "pdfStatusLegend": "Un PDF n’indique pas si les factures ({count}) sont payées. Les enregistrer :",
+        "pdfSave": "Enregistrer {count, plural, one {# facture} other {# factures}}",
+        "pdfSaving": "Enregistrement… {done} sur {total}",
+        "pdfSavingOne": "Enregistrement…",
+        "pdfNeedFields": "{count, plural, one {# facture attend} other {# factures attendent}} des informations obligatoires et ne sera pas enregistrée pour l’instant.",
+        "pdfSaved": "Enregistrée, le PDF d’origine est téléchargeable depuis la facture.",
+        "pdfSkippedDup": "Ignorée, cette facture est déjà dans Fakturo.",
+        "pdfRowFailed": "L’enregistrement a échoué, réessayez.",
+        "pdfSkippedFiles": "Ignorés : {files}. Nous acceptons les PDF jusqu’à 4 Mo, 20 au maximum à la fois.",
+        "pdfOriginalTitle": "Importée depuis un PDF",
+        "pdfOriginalText": "Fakturo ne crée pas de nouveau PDF pour cette facture, c’est le fichier d’origine qui fait foi.",
+        "pdfDownload": "Télécharger le PDF d’origine",
+        "pdfEdit": "Modifier",
+        "pdfCollapse": "Réduire"
       },
       "expenses": {
         "confirmRegenerate": "Votre ancienne adresse cessera de fonctionner. En générer une nouvelle ?",
@@ -9028,7 +9410,20 @@
         "ldDescription": "Crea una factura PDF con un código QR de pago sin registrarte. Para próximos trabajos, guarda clientes y controla los pagos con una cuenta gratuita para hasta 5 clientes.",
         "ldSubCategory": "Facturación",
         "trustDetails": "Operador y datos",
-        "trustContact": "Contacto y soporte"
+        "trustContact": "Contacto y soporte",
+        "shotDashboard": {
+          "title": "Ingresos y gastos de un vistazo",
+          "text": "Ingresos, gastos, beneficio neto, IVA a pagar y lo que está pendiente de cobro. Nada más iniciar sesión."
+        },
+        "shotInvoices": {
+          "title": "Todas las facturas en un solo lugar",
+          "text": "Filtra por estado, busca por cliente y ve al instante qué está vencido."
+        },
+        "shotClients": {
+          "title": "Clientes a mano",
+          "text": "Guardas al cliente una vez. En la siguiente factura solo lo eliges."
+        },
+        "shotNote": "Capturas de la aplicación (interfaz en checo). Todos los datos son ficticios."
       },
       "reminders": {
         "tones": {
@@ -9497,7 +9892,14 @@
         "ddppNotAllowed": "El recibo de pago solo se emite para una factura de anticipo de un sujeto pasivo de IVA.",
         "ddppNeedsPaid": "Primero marca la factura de anticipo como pagada.",
         "viesInvalidInput": "Formato de NIF-IVA no válido para VIES.",
-        "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez."
+        "bulkDeleteTooMany": "Puedes eliminar como máximo {max} documentos a la vez.",
+        "pdfOnly": "Sube un archivo PDF",
+        "pdfTooLarge": "El PDF puede pesar 4 MB como máximo",
+        "pdfTooManyRequests": "Demasiadas solicitudes a la vez, inténtalo en un momento",
+        "pdfReadFailed": "No se pudo leer el PDF",
+        "pdfInvalidFields": "Rellena el número de factura, las dos fechas, el cliente, el total y la moneda",
+        "pdfItemDescription": "Factura importada desde PDF",
+        "pdfImportedNoSend": "Fakturo no envía facturas importadas desde un PDF. Envía tú el PDF original."
       },
       "invoiceDoc": {
         "titles": {
@@ -9582,7 +9984,8 @@
         "correctionOf": "Relativa a la factura n.º {number}",
         "ddppOf": "Relativa a la factura de anticipo n.º {number}",
         "correctionReason": "Motivo de la rectificación",
-        "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}"
+        "czkRecap": "IVA en CZK · tipo de la ČNB {rate} CZK/{currency} a {date}",
+        "czkRecapMissing": "Falta el IVA en CZK: no se pudo cargar el tipo de cambio ČNB para {currency} del {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -9678,6 +10081,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ en {currency} (tipo de cambio del CNB {rate})",
+        "cnbRateMissing": "El tipo de cambio ČNB para {currency} no está disponible ahora. Sin él, la factura no mostrará el IVA en CZK, obligatorio para un sujeto pasivo checo en facturas en divisa. Inténtalo más tarde.",
         "qr": "Pago mediante código QR",
         "qrHint": "Escanea el código en tu app bancaria",
         "sendTitle": "Enviar factura por correo electrónico",
@@ -9896,7 +10300,7 @@
           "rowTotal": "Total del año",
           "notEligible": "n/a",
           "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
-          "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Las cotizaciones se calculan sobre la mitad de los beneficios: cotizaciones sociales del 29,2 % (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % (mínimo {healthMin} al mes).",
+          "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Cotizaciones sociales del 29,2 % sobre el 55 % de los beneficios (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % sobre el 50 % (mínimo {healthMin} al mes).",
           "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
           "flatOptions": {
             "30": "30 % (ingresos por alquiler)",
@@ -9906,7 +10310,7 @@
           },
           "reasons": {
             "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
-            "band2": "A partir de CZK 1 millón, el régimen de impuesto único exige que la mayor parte de tus ingresos se incluya en el tipo único del 80 % o del 60 %.",
+            "band2": "El impuesto único solo encaja en un tramo superior. Condiciones de la Administración Tributaria checa: tramo I hasta CZK 1 millón (hasta CZK 1,5 millones si al menos el 75 % de los ingresos se acoge al tipo único del 80 o 60 %, hasta CZK 2 millones con el 80 %), tramo II hasta CZK 1,5 millones (hasta CZK 2 millones con el 80 o 60 %), tramo III hasta CZK 2 millones para cualquier actividad.",
             "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
           }
         }
@@ -9983,11 +10387,11 @@
           },
           "stat-profit": {
             "title": "Beneficio neto",
-            "desc": "Ingresos menos gastos"
+            "desc": "Ingresos sin IVA menos gastos"
           },
           "stat-vat": {
             "title": "IVA a pagar",
-            "desc": "IVA de las facturas pagadas"
+            "desc": "IVA de los documentos con devengo en este mes"
           },
           "stat-pending": {
             "title": "A la espera de pago",
@@ -10003,7 +10407,7 @@
           },
           "stat-margin": {
             "title": "Margen de beneficio",
-            "desc": "Margen como % de los ingresos"
+            "desc": "Beneficio en % de los ingresos sin IVA"
           },
           "chart-revenue": {
             "title": "Ingresos frente a gastos",
@@ -10460,7 +10864,7 @@
         "failed": "No se ha podido completar la importación",
         "readingFiles": "Leyendo archivos…",
         "dropHere": "Suelta aquí tus archivos de exportación",
-        "dropFormats": "ZIP, ISDOC, ISDOCX o CSV: nos encargaremos de descifrar lo que hay dentro",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV o facturas en PDF · hasta 20 PDF a la vez, de 4 MB cada uno",
         "chooseFiles": "Elige archivos",
         "rowsCols": "{rows} filas · {cols} columnas",
         "required": " · obligatorio",
@@ -10503,7 +10907,8 @@
           "idoklad": [
             "Directorio → Contactos → Exportar → CSV. Así se transfieren todos tus clientes.",
             "Exporta tu lista de facturas emitidas a CSV. Se importan con un único elemento de resumen cada una.",
-            "¿Quieres facturas con sus partidas? Si iDoklad te ofrece la descarga de un ISDOC para una factura, súbelo aquí."
+            "¿Quieres facturas con sus partidas? Si iDoklad te ofrece la descarga de un ISDOC para una factura, súbelo aquí.",
+            "¿No tienes exportación? Sube solo los PDF de las facturas que ya tienes. Los datos se rellenan de antemano y los confirmas antes de guardar."
           ],
           "money": [
             "Facturas emitidas → seleccionar facturas → exportación a ISDOC. Obtendrás archivos .isdoc o .isdocx.",
@@ -10539,7 +10944,46 @@
           "variable_symbol": "Referencia de pago",
           "paid": "De pago / estado",
           "description": "Descripción"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# factura en PDF} other {# facturas en PDF}}",
+        "pdfIntro": "Solo hemos leído parte de los datos del PDF. Revísalos y rellena los campos vacíos; solo entonces se guarda la factura con su PDF original.",
+        "pdfReading": "Leyendo PDF… {done} de {total}",
+        "pdfShow": "Ver PDF",
+        "pdfRemove": "No importar",
+        "pdfFromPdf": "del PDF",
+        "pdfFill": "Rellenar",
+        "pdfNoText": "Este PDF no tiene capa de texto (es un escaneo), por eso los campos están vacíos. No sabemos leer texto de imágenes, rellena los datos a mano.",
+        "pdfNumber": "Número de factura",
+        "pdfVs": "Referencia de pago",
+        "pdfIssue": "Fecha de emisión",
+        "pdfDue": "Fecha de vencimiento",
+        "pdfClient": "Cliente",
+        "pdfIco": "N.º de identificación de la empresa",
+        "pdfDic": "N.º de IVA",
+        "pdfTotal": "Total",
+        "pdfCurrency": "Moneda",
+        "pdfSubtotal": "Base imponible (opcional)",
+        "pdfVat": "IVA (opcional)",
+        "pdfIcoCheck": "Este número de identificación no parece correcto, revísalo.",
+        "pdfDupSame": "Ya hay en Fakturo una factura con el mismo número y la misma identificación de empresa. Esta la omitimos.",
+        "pdfDupNumber": "Este número de factura ya existe en Fakturo para otro cliente. Cambia el número o la factura se omitirá.",
+        "pdfClientKnown": "Ya tienes en la libreta de direcciones al cliente con esta identificación ({name}). No se creará uno nuevo.",
+        "pdfClientAdd": "Añadir el cliente a la libreta de direcciones",
+        "pdfSplitNote": "Sin base imponible ni IVA solo se guarda el total, sin desglose de IVA.",
+        "pdfStatusLegend": "Un PDF no dice si las facturas ({count}) están pagadas. Guardarlas como:",
+        "pdfSave": "Guardar {count, plural, one {# factura} other {# facturas}}",
+        "pdfSaving": "Guardando… {done} de {total}",
+        "pdfSavingOne": "Guardando…",
+        "pdfNeedFields": "{count, plural, one {# factura espera} other {# facturas esperan}} datos obligatorios y por ahora no se guardará.",
+        "pdfSaved": "Guardada. El PDF original se puede descargar desde la factura.",
+        "pdfSkippedDup": "Omitida, esta factura ya está en Fakturo.",
+        "pdfRowFailed": "No se pudo guardar, inténtalo de nuevo.",
+        "pdfSkippedFiles": "Omitidos: {files}. Solo aceptamos PDF de hasta 4 MB, 20 como máximo a la vez.",
+        "pdfOriginalTitle": "Importada desde PDF",
+        "pdfOriginalText": "Fakturo no crea un PDF nuevo para esta factura, vale el archivo original.",
+        "pdfDownload": "Descargar el PDF original",
+        "pdfEdit": "Editar",
+        "pdfCollapse": "Contraer"
       },
       "expenses": {
         "confirmRegenerate": "Tu dirección antigua dejará de funcionar. ¿Quieres generar una nueva?",
@@ -11136,7 +11580,20 @@
         "ldDescription": "Crea una fattura PDF con codice QR di pagamento senza registrazione. Per i prossimi lavori, salva i clienti e controlla i pagamenti in un account gratuito fino a 5 clienti.",
         "ldSubCategory": "Fatturazione",
         "trustDetails": "Gestore e dati",
-        "trustContact": "Contatti e assistenza"
+        "trustContact": "Contatti e assistenza",
+        "shotDashboard": {
+          "title": "Entrate e uscite in un colpo d’occhio",
+          "text": "Entrate, uscite, utile netto, IVA da versare e ciò che attende il pagamento. Subito dopo l’accesso."
+        },
+        "shotInvoices": {
+          "title": "Tutte le fatture in un unico posto",
+          "text": "Filtra per stato, cerca per cliente e vedi subito cosa è scaduto."
+        },
+        "shotClients": {
+          "title": "Clienti a portata di mano",
+          "text": "Salvi il cliente una volta sola. Alla fattura successiva basta sceglierlo."
+        },
+        "shotNote": "Schermate dell’app (interfaccia in ceco). Tutti i dati sono fittizi."
       },
       "reminders": {
         "tones": {
@@ -11605,7 +12062,14 @@
         "ddppNotAllowed": "La ricevuta di pagamento si emette solo per una fattura di acconto di un soggetto IVA.",
         "ddppNeedsPaid": "Prima segna la fattura di acconto come pagata.",
         "viesInvalidInput": "Formato partita IVA non valido per VIES.",
-        "bulkDeleteTooMany": "Puoi eliminare al massimo {max} documenti alla volta."
+        "bulkDeleteTooMany": "Puoi eliminare al massimo {max} documenti alla volta.",
+        "pdfOnly": "Carica un file PDF",
+        "pdfTooLarge": "Il PDF può pesare al massimo 4 MB",
+        "pdfTooManyRequests": "Troppe richieste insieme, riprova tra poco",
+        "pdfReadFailed": "Non siamo riusciti a leggere il PDF",
+        "pdfInvalidFields": "Compila numero fattura, entrambe le date, cliente, totale e valuta",
+        "pdfItemDescription": "Fattura importata da PDF",
+        "pdfImportedNoSend": "Fakturo non invia le fatture importate da un PDF. Invia tu il PDF originale."
       },
       "invoiceDoc": {
         "titles": {
@@ -11690,7 +12154,8 @@
         "correctionOf": "Relativa alla fattura n. {number}",
         "ddppOf": "Relativa alla fattura di acconto n. {number}",
         "correctionReason": "Motivo della correzione",
-        "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}"
+        "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}",
+        "czkRecapMissing": "Manca l’IVA in CZK: non è stato possibile caricare il cambio ČNB per {currency} al {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -11786,6 +12251,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Totale",
         "approxHome": "≈ in {currency} (tasso CNB {rate})",
+        "cnbRateMissing": "Il cambio ČNB per {currency} non è disponibile al momento. Senza di esso la fattura non mostrerà l’IVA in CZK, obbligatoria per un soggetto IVA ceco nelle fatture in valuta estera. Riprova più tardi.",
         "qr": "Pagamento tramite QR code",
         "qrHint": "Scansiona il codice con la tua app bancaria",
         "sendTitle": "Invia fattura via e-mail",
@@ -12004,7 +12470,7 @@
           "rowTotal": "Totale dell’anno",
           "notEligible": "n/a",
           "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-          "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. I contributi si calcolano sulla metà dell’utile: contributi sociali 29,2% (minimo {socialMin} al mese), contributi sanitari 13,5% (minimo {healthMin} al mese).",
+          "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
           "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
           "flatOptions": {
             "30": "30% (reddito da locazione)",
@@ -12014,7 +12480,7 @@
           },
           "reasons": {
             "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
-            "band2": "Se il tuo reddito supera CZK 1 milione, il regime di imposta forfettaria prevede che la maggior parte del tuo reddito rientri nell’aliquota forfettaria dell’80% o del 60%.",
+            "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
             "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
           }
         }
@@ -12091,11 +12557,11 @@
           },
           "stat-profit": {
             "title": "Utile netto",
-            "desc": "Entrate meno spese"
+            "desc": "Entrate al netto dell’IVA meno spese"
           },
           "stat-vat": {
             "title": "IVA dovuta",
-            "desc": "IVA dalle fatture pagate"
+            "desc": "IVA dei documenti con data dell’operazione in questo mese"
           },
           "stat-pending": {
             "title": "In attesa di pagamento",
@@ -12111,7 +12577,7 @@
           },
           "stat-margin": {
             "title": "Margine di profitto",
-            "desc": "Margine in % sul reddito"
+            "desc": "Utile in % delle entrate al netto dell’IVA"
           },
           "chart-revenue": {
             "title": "Entrate vs. uscite",
@@ -12568,7 +13034,7 @@
         "failed": "L’importazione non è stata completata",
         "readingFiles": "Lettura dei file…",
         "dropHere": "Trascina qui i tuoi file di esportazione",
-        "dropFormats": "ZIP, ISDOC, ISDOCX o CSV · capiremo cosa c’è dentro",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV o fatture in PDF · fino a 20 PDF alla volta, 4 MB ciascuno",
         "chooseFiles": "Scegli i file",
         "rowsCols": "{rows} righe · {cols} colonne",
         "required": " · obbligatorio",
@@ -12611,7 +13077,8 @@
           "idoklad": [
             "Elenco → Contatti → Esporta → CSV. In questo modo trasferisci tutti i tuoi clienti.",
             "Esporta l’elenco delle fatture emesse in formato CSV. Ogni fattura viene riportata come una singola voce riepilogativa.",
-            "Vuoi le fatture con i relativi dettagli? Se iDoklad offre il download dell’ISDOC per una fattura, caricalo qui."
+            "Vuoi le fatture con i relativi dettagli? Se iDoklad offre il download dell’ISDOC per una fattura, caricalo qui.",
+            "Niente esportazione? Carica solo i PDF delle fatture che hai già. I dati vengono precompilati e li confermi prima di salvare."
           ],
           "money": [
             "Fatture emesse → seleziona fatture → esportazione ISDOC. Otterrai file .isdoc o .isdocx.",
@@ -12647,7 +13114,46 @@
           "variable_symbol": "Riferimento di pagamento",
           "paid": "A pagamento / stato",
           "description": "Descrizione"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# fattura in PDF} other {# fatture in PDF}}",
+        "pdfIntro": "Dal PDF abbiamo letto i dati solo in parte. Controllali e compila i campi vuoti: solo allora la fattura viene salvata con il PDF originale.",
+        "pdfReading": "Lettura dei PDF… {done} di {total}",
+        "pdfShow": "Mostra PDF",
+        "pdfRemove": "Non importare",
+        "pdfFromPdf": "dal PDF",
+        "pdfFill": "Compila",
+        "pdfNoText": "Questo PDF non ha un livello di testo (è una scansione), quindi i campi sono vuoti. Non sappiamo leggere il testo dalle immagini: inserisci i dati a mano.",
+        "pdfNumber": "Numero della fattura",
+        "pdfVs": "Riferimento di pagamento",
+        "pdfIssue": "Data di emissione",
+        "pdfDue": "Data di scadenza",
+        "pdfClient": "Cliente",
+        "pdfIco": "ID azienda",
+        "pdfDic": "Partita IVA",
+        "pdfTotal": "Totale",
+        "pdfCurrency": "Valuta",
+        "pdfSubtotal": "Imponibile (facoltativo)",
+        "pdfVat": "IVA (facoltativo)",
+        "pdfIcoCheck": "Questo ID azienda non sembra corretto, controllalo.",
+        "pdfDupSame": "Una fattura con lo stesso numero e lo stesso ID azienda è già in Fakturo. Questa la saltiamo.",
+        "pdfDupNumber": "Questo numero di fattura esiste già in Fakturo per un altro cliente. Cambia il numero, altrimenti la fattura verrà saltata.",
+        "pdfClientKnown": "Hai già in rubrica il cliente con questo ID azienda ({name}). Non ne verrà creato uno nuovo.",
+        "pdfClientAdd": "Aggiungi il cliente alla rubrica",
+        "pdfSplitNote": "Senza imponibile e IVA viene salvato solo il totale, senza dettaglio dell’IVA.",
+        "pdfStatusLegend": "Un PDF non dice se le fatture ({count}) sono pagate. Salvale come:",
+        "pdfSave": "Salva {count, plural, one {# fattura} other {# fatture}}",
+        "pdfSaving": "Salvataggio… {done} di {total}",
+        "pdfSavingOne": "Salvataggio…",
+        "pdfNeedFields": "{count, plural, one {# fattura attende} other {# fatture attendono}} i dati obbligatori e per ora non verrà salvata.",
+        "pdfSaved": "Salvata. Il PDF originale si può scaricare dalla fattura.",
+        "pdfSkippedDup": "Saltata, questa fattura è già in Fakturo.",
+        "pdfRowFailed": "Salvataggio non riuscito, riprova.",
+        "pdfSkippedFiles": "Saltati: {files}. Accettiamo solo PDF fino a 4 MB, al massimo 20 alla volta.",
+        "pdfOriginalTitle": "Importata da PDF",
+        "pdfOriginalText": "Fakturo non crea un nuovo PDF per questa fattura, vale il file originale.",
+        "pdfDownload": "Scarica il PDF originale",
+        "pdfEdit": "Modifica",
+        "pdfCollapse": "Comprimi"
       },
       "expenses": {
         "confirmRegenerate": "Il tuo vecchio indirizzo smetterà di funzionare. Vuoi generarne uno nuovo?",
@@ -13244,7 +13750,20 @@
         "ldDescription": "Wystaw fakturę PDF bez rejestracji. Przy kolejnych zleceniach zapisuj klientów i śledź płatności na bezpłatnym koncie dla maksymalnie 5 klientów.",
         "ldSubCategory": "Fakturowanie",
         "trustDetails": "Operator i dane",
-        "trustContact": "Kontakt i pomoc"
+        "trustContact": "Kontakt i pomoc",
+        "shotDashboard": {
+          "title": "Przychody i wydatki w skrócie",
+          "text": "Przychody, wydatki, zysk netto, VAT do zapłaty i to, co czeka na płatność. Zaraz po zalogowaniu."
+        },
+        "shotInvoices": {
+          "title": "Wszystkie faktury w jednym miejscu",
+          "text": "Filtruj według statusu, szukaj według klienta i od razu zobacz, co jest po terminie."
+        },
+        "shotClients": {
+          "title": "Klienci pod ręką",
+          "text": "Dane klienta zapisujesz raz. Przy kolejnej fakturze po prostu go wybierasz."
+        },
+        "shotNote": "Zrzuty ekranu z aplikacji (czeski interfejs). Dane są fikcyjne."
       },
       "reminders": {
         "tones": {
@@ -13713,7 +14232,14 @@
         "ddppNotAllowed": "Dokument wpłaty wystawia się tylko do faktury zaliczkowej podatnika VAT.",
         "ddppNeedsPaid": "Najpierw oznacz fakturę zaliczkową jako opłaconą.",
         "viesInvalidInput": "Nieprawidłowy format NIP UE dla VIES.",
-        "bulkDeleteTooMany": "Jednorazowo można usunąć najwyżej {max} dokumentów."
+        "bulkDeleteTooMany": "Jednorazowo można usunąć najwyżej {max} dokumentów.",
+        "pdfOnly": "Wgraj plik PDF",
+        "pdfTooLarge": "PDF może mieć maksymalnie 4 MB",
+        "pdfTooManyRequests": "Za dużo żądań naraz, spróbuj za chwilę",
+        "pdfReadFailed": "Nie udało się odczytać PDF",
+        "pdfInvalidFields": "Uzupełnij numer faktury, obie daty, klienta, kwotę łączną i walutę",
+        "pdfItemDescription": "Faktura zaimportowana z PDF",
+        "pdfImportedNoSend": "Fakturo nie wysyła faktur zaimportowanych z PDF. Oryginalny PDF wyślij sam."
       },
       "invoiceDoc": {
         "titles": {
@@ -13798,7 +14324,8 @@
         "correctionOf": "Do faktury nr {number}",
         "ddppOf": "Do faktury zaliczkowej nr {number}",
         "correctionReason": "Przyczyna korekty",
-        "czkRecap": "VAT w CZK · kurs ČNB {rate} CZK/{currency} z dnia {date}"
+        "czkRecap": "VAT w CZK · kurs ČNB {rate} CZK/{currency} z dnia {date}",
+        "czkRecapMissing": "Brak przeliczenia VAT na CZK: nie udało się pobrać kursu ČNB dla {currency} z dnia {date}."
       },
       "invoiceForm": {
         "vat": "VAT",
@@ -13894,6 +14421,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Razem",
         "approxHome": "≈ w „{currency}” (kurs CNB {rate})",
+        "cnbRateMissing": "Kurs ČNB dla {currency} jest teraz niedostępny. Bez niego faktura nie pokaże VAT w CZK, który czeski podatnik VAT musi podać na fakturze w walucie obcej. Spróbuj później.",
         "qr": "Płatność QR",
         "qrHint": "Zeskanuj kod w swojej aplikacji bankowej",
         "sendTitle": "Wyślij fakturę e-mailem",
@@ -14112,7 +14640,7 @@
           "rowTotal": "Suma za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
-          "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki oblicza się od połowy zysku: składki na ubezpieczenie społeczne 29,2% (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% (minimum {healthMin} miesięcznie).",
+          "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki na ubezpieczenie społeczne 29,2% od 55% zysku (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% od 50% (minimum {healthMin} miesięcznie).",
           "basis": "Przychody są liczone na podstawie daty wystawienia faktury i statusu płatności. Nie uwzględniono tu zaliczek na podatki i ubezpieczenia wpłacanych w ciągu roku.",
           "flatOptions": {
             "30": "30% (dochód z wynajmu)",
@@ -14122,7 +14650,7 @@
           },
           "reasons": {
             "vatPayer": "Podatnicy VAT nie mogą przystąpić do systemu podatku liniowego.",
-            "band2": "Powyżej CZK 1 miliona, system podatku liniowego wymaga, żeby większość twoich dochodów podlegała stawce liniowej 80% lub 60%.",
+            "band2": "Podatek ryczałtowy wychodzi dopiero w wyższym progu. Warunki czeskiej administracji skarbowej: próg I do CZK 1 mln (do CZK 1,5 mln, jeśli co najmniej 75% dochodów podlega stawce ryczałtowej 80 lub 60%, do CZK 2 mln przy 80%), próg II do CZK 1,5 mln (do CZK 2 mln przy 80 lub 60%), próg III do CZK 2 mln przy dowolnej działalności.",
             "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego."
           }
         }
@@ -14199,11 +14727,11 @@
           },
           "stat-profit": {
             "title": "Zysk netto",
-            "desc": "Przychody minus wydatki"
+            "desc": "Przychody bez VAT minus wydatki"
           },
           "stat-vat": {
             "title": "Należny podatek VAT",
-            "desc": "VAT z opłaconych faktur"
+            "desc": "VAT z dokumentów z datą powstania obowiązku w tym miesiącu"
           },
           "stat-pending": {
             "title": "Oczekiwanie na płatność",
@@ -14219,7 +14747,7 @@
           },
           "stat-margin": {
             "title": "Marża zysku",
-            "desc": "Marża jako % dochodu"
+            "desc": "Zysk w % przychodów bez VAT"
           },
           "chart-revenue": {
             "title": "Przychody a wydatki",
@@ -14676,7 +15204,7 @@
         "failed": "Nie udało się zakończyć importu",
         "readingFiles": "Odczytuję pliki…",
         "dropHere": "Wrzuć tutaj swoje pliki eksportowe",
-        "dropFormats": "ZIP, ISDOC, ISDOCX czy CSV – sprawdzimy, co tam jest",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV lub faktury w PDF · do 20 plików PDF naraz, każdy do 4 MB",
         "chooseFiles": "Wybierz pliki",
         "rowsCols": "{rows} wiersze · {cols} kolumny",
         "required": " · wymagane",
@@ -14719,7 +15247,8 @@
           "idoklad": [
             "Katalog → Kontakty → Eksportuj → CSV. To przeniesie wszystkich twoich klientów.",
             "Wyeksportuj listę wystawionych faktur do pliku CSV. Każda z nich zostanie zapisana jako jedna pozycja podsumowująca.",
-            "Chcesz faktury z pozycjami? Jeśli iDoklad udostępnia plik ISDOC do pobrania dla danej faktury, wrzuć go tutaj."
+            "Chcesz faktury z pozycjami? Jeśli iDoklad udostępnia plik ISDOC do pobrania dla danej faktury, wrzuć go tutaj.",
+            "Nie masz eksportu? Wgraj same pliki PDF faktur, które już masz. Dane zostaną wstępnie uzupełnione, a przed zapisem je potwierdzisz."
           ],
           "money": [
             "Wystawione faktury → wybierz faktury → eksport do formatu ISDOC. Otrzymasz pliki .isdoc lub .isdocx.",
@@ -14755,7 +15284,46 @@
           "variable_symbol": "Numer referencyjny płatności",
           "paid": "Płatna / status",
           "description": "Opis"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# faktura PDF} few {# faktury PDF} many {# faktur PDF} other {# faktury PDF}}",
+        "pdfIntro": "Z pliku PDF odczytaliśmy dane tylko częściowo. Sprawdź je i uzupełnij puste pola, dopiero wtedy faktura zapisze się razem z oryginalnym PDF.",
+        "pdfReading": "Czytam pliki PDF… {done} z {total}",
+        "pdfShow": "Pokaż PDF",
+        "pdfRemove": "Nie importuj",
+        "pdfFromPdf": "z PDF",
+        "pdfFill": "Uzupełnij",
+        "pdfNoText": "Ten PDF nie ma warstwy tekstowej (to skan), dlatego pola są puste. Nie umiemy czytać tekstu z obrazów, wpisz dane ręcznie.",
+        "pdfNumber": "Numer faktury",
+        "pdfVs": "Numer referencyjny płatności",
+        "pdfIssue": "Data wystawienia",
+        "pdfDue": "Termin płatności",
+        "pdfClient": "Klient",
+        "pdfIco": "Numer identyfikacyjny firmy",
+        "pdfDic": "Numer VAT",
+        "pdfTotal": "Razem",
+        "pdfCurrency": "Waluta",
+        "pdfSubtotal": "Kwota netto (opcjonalnie)",
+        "pdfVat": "VAT (opcjonalnie)",
+        "pdfIcoCheck": "Ten numer identyfikacyjny wygląda niepoprawnie, sprawdź go.",
+        "pdfDupSame": "Faktura z tym samym numerem i numerem identyfikacyjnym firmy jest już w Fakturo. Tę pominiemy.",
+        "pdfDupNumber": "Ten numer faktury już istnieje w Fakturo u innego klienta. Zmień numer, inaczej faktura zostanie pominięta.",
+        "pdfClientKnown": "Klienta z tym numerem identyfikacyjnym masz już w książce adresowej ({name}). Nowy nie zostanie utworzony.",
+        "pdfClientAdd": "Dodaj klienta do książki adresowej",
+        "pdfSplitNote": "Bez kwoty netto i VAT zapisze się tylko kwota łączna, bez rozbicia VAT.",
+        "pdfStatusLegend": "PDF nie mówi, czy faktury ({count}) są opłacone. Zapisz je jako:",
+        "pdfSave": "Zapisz {count, plural, one {# fakturę} few {# faktury} many {# faktur} other {# faktury}}",
+        "pdfSaving": "Zapisuję… {done} z {total}",
+        "pdfSavingOne": "Zapisuję…",
+        "pdfNeedFields": "{count, plural, one {# faktura czeka} few {# faktury czekają} many {# faktur czeka} other {# faktury czeka}} na wymagane dane i na razie nie zostanie zapisana.",
+        "pdfSaved": "Zapisano, oryginalny PDF można pobrać przy fakturze.",
+        "pdfSkippedDup": "Pominięto, ta faktura jest już w Fakturo.",
+        "pdfRowFailed": "Nie udało się zapisać, spróbuj ponownie.",
+        "pdfSkippedFiles": "Pominęliśmy: {files}. Przyjmujemy tylko PDF do 4 MB, najwyżej 20 naraz.",
+        "pdfOriginalTitle": "Zaimportowano z PDF",
+        "pdfOriginalText": "Fakturo nie tworzy nowego PDF dla tej faktury, obowiązuje oryginalny plik.",
+        "pdfDownload": "Pobierz oryginalny PDF",
+        "pdfEdit": "Edytuj",
+        "pdfCollapse": "Zwiń"
       },
       "expenses": {
         "confirmRegenerate": "Twój stary adres przestanie działać. Chcesz wygenerować nowy?",
@@ -15352,7 +15920,20 @@
         "ldDescription": "Maak een PDF-factuur met een betaal-QR-code zonder registratie. Sla voor volgende opdrachten klanten op en volg betalingen in een gratis account voor maximaal 5 klanten.",
         "ldSubCategory": "Factureren",
         "trustDetails": "Beheerder en gegevens",
-        "trustContact": "Contact en ondersteuning"
+        "trustContact": "Contact en ondersteuning",
+        "shotDashboard": {
+          "title": "Inkomsten en uitgaven in één oogopslag",
+          "text": "Inkomsten, uitgaven, nettowinst, af te dragen btw en wat nog betaald moet worden. Direct na het inloggen."
+        },
+        "shotInvoices": {
+          "title": "Alle facturen op één plek",
+          "text": "Filter op status, zoek op klant en zie meteen wat te laat is."
+        },
+        "shotClients": {
+          "title": "Klanten binnen handbereik",
+          "text": "Je slaat een klant één keer op. Bij de volgende factuur kies je hem gewoon."
+        },
+        "shotNote": "Schermafbeeldingen van de app (Tsjechische interface). Alle gegevens zijn fictief."
       },
       "reminders": {
         "tones": {
@@ -15821,7 +16402,14 @@
         "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
         "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
         "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
-        "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen."
+        "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen.",
+        "pdfOnly": "Upload een pdf-bestand",
+        "pdfTooLarge": "De pdf mag maximaal 4 MB zijn",
+        "pdfTooManyRequests": "Te veel verzoeken tegelijk, probeer het zo opnieuw",
+        "pdfReadFailed": "De pdf kon niet worden gelezen",
+        "pdfInvalidFields": "Vul factuurnummer, beide datums, opdrachtgever, totaal en valuta in",
+        "pdfItemDescription": "Factuur geïmporteerd uit pdf",
+        "pdfImportedNoSend": "Fakturo verstuurt geen facturen die uit een pdf zijn geïmporteerd. Stuur de originele pdf zelf."
       },
       "invoiceDoc": {
         "titles": {
@@ -15906,7 +16494,8 @@
         "correctionOf": "Bij factuur nr. {number}",
         "ddppOf": "Bij voorschotfactuur nr. {number}",
         "correctionReason": "Reden van correctie",
-        "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}"
+        "czkRecap": "Btw in CZK · ČNB-koers {rate} CZK/{currency} op {date}",
+        "czkRecapMissing": "Btw in CZK ontbreekt: de ČNB-koers voor {currency} op {date} kon niet worden geladen."
       },
       "invoiceForm": {
         "vat": "BTW",
@@ -16002,6 +16591,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Totaal",
         "approxHome": "≈ in {currency} (CNB-koers {rate})",
+        "cnbRateMissing": "De ČNB-koers voor {currency} is nu niet beschikbaar. Zonder koers toont de factuur geen btw in CZK, die een Tsjechische btw-plichtige op een factuur in vreemde valuta moet vermelden. Probeer het later opnieuw.",
         "qr": "Betalen via QR-code",
         "qrHint": "Scan de code in je bankapp",
         "sendTitle": "Factuur per e-mail versturen",
@@ -16220,7 +16810,7 @@
           "rowTotal": "Totaal voor het jaar",
           "notEligible": "n.v.t.",
           "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
-          "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Premies worden berekend over de helft van de winst: sociale premies 29,2% (minimaal {socialMin} per maand), zorgpremie 13,5% (minimaal {healthMin} per maand).",
+          "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Sociale premies 29,2% over 55% van de winst (minimaal {socialMin} per maand), zorgpremie 13,5% over 50% (minimaal {healthMin} per maand).",
           "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
           "flatOptions": {
             "30": "30% (huurinkomsten)",
@@ -16230,7 +16820,7 @@
           },
           "reasons": {
             "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
-            "band2": "Boven de CZK 1 miljoen geldt dat volgens het forfaitaire belastingstelsel het grootste deel van je inkomen onder het forfaitaire tarief van 80% of 60% moet vallen.",
+            "band2": "De forfaitaire belasting kan alleen in een hogere schijf. Voorwaarden van de Tsjechische belastingdienst: schijf I tot CZK 1 miljoen (tot CZK 1,5 miljoen als minstens 75% van het inkomen onder het forfait van 80 of 60% valt, tot CZK 2 miljoen bij 80%), schijf II tot CZK 1,5 miljoen (tot CZK 2 miljoen bij 80 of 60%), schijf III tot CZK 2 miljoen voor elke activiteit.",
             "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
           }
         }
@@ -16307,11 +16897,11 @@
           },
           "stat-profit": {
             "title": "Nettowinst",
-            "desc": "Inkomsten minus uitgaven"
+            "desc": "Inkomsten exclusief btw minus uitgaven"
           },
           "stat-vat": {
             "title": "Te betalen btw",
-            "desc": "BTW van betaalde facturen"
+            "desc": "Btw op documenten met een belastbaar feit deze maand"
           },
           "stat-pending": {
             "title": "In afwachting van betaling",
@@ -16327,7 +16917,7 @@
           },
           "stat-margin": {
             "title": "Winstmarge",
-            "desc": "Marge als percentage van de inkomsten"
+            "desc": "Winst als % van inkomsten exclusief btw"
           },
           "chart-revenue": {
             "title": "Inkomsten versus uitgaven",
@@ -16784,7 +17374,7 @@
         "failed": "Het importeren kon niet worden voltooid",
         "readingFiles": "Bestanden lezen…",
         "dropHere": "Zet je exportbestanden hier neer",
-        "dropFormats": "ZIP, ISDOC, ISDOCX of CSV · we zoeken wel uit wat erin zit",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV of pdf-facturen · tot 20 pdf’s tegelijk, elk max. 4 MB",
         "chooseFiles": "Bestanden kiezen",
         "rowsCols": "{rows} rijen · {cols} kolommen",
         "required": " · verplicht",
@@ -16827,7 +17417,8 @@
           "idoklad": [
             "Menu → Contacten → Exporteren → CSV. Daarmee zet je al je klanten over.",
             "Exporteer je lijst met verzonden facturen naar CSV. Ze worden elk als één overzichtspost weergegeven.",
-            "Wil je facturen met de afzonderlijke posten? Als iDoklad een ISDOC-download voor een factuur aanbiedt, upload die dan hier."
+            "Wil je facturen met de afzonderlijke posten? Als iDoklad een ISDOC-download voor een factuur aanbiedt, upload die dan hier.",
+            "Geen export? Upload dan gewoon de pdf’s van facturen die je al hebt. De gegevens worden vooraf ingevuld en jij bevestigt ze voor het opslaan."
           ],
           "money": [
             "Uitgezonden facturen → facturen selecteren → ISDOC-export. Je krijgt dan .isdoc- of .isdocx-bestanden.",
@@ -16863,7 +17454,46 @@
           "variable_symbol": "Betalingsreferentie",
           "paid": "Betaald / status",
           "description": "Beschrijving"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# pdf-factuur} other {# pdf-facturen}}",
+        "pdfIntro": "We hebben maar een deel van de gegevens uit de pdf kunnen lezen. Controleer ze en vul lege velden in; pas daarna wordt de factuur met de originele pdf opgeslagen.",
+        "pdfReading": "Pdf’s lezen… {done} van {total}",
+        "pdfShow": "Pdf bekijken",
+        "pdfRemove": "Niet importeren",
+        "pdfFromPdf": "uit pdf",
+        "pdfFill": "Invullen",
+        "pdfNoText": "Deze pdf heeft geen tekstlaag (het is een scan), dus de velden zijn leeg. Tekst uit afbeeldingen kunnen we niet lezen, vul de gegevens zelf in.",
+        "pdfNumber": "Factuurnummer",
+        "pdfVs": "Betalingsreferentie",
+        "pdfIssue": "Factuurdatum",
+        "pdfDue": "Vervaldatum",
+        "pdfClient": "Opdrachtgever",
+        "pdfIco": "Bedrijfs-ID",
+        "pdfDic": "BTW-nummer",
+        "pdfTotal": "Totaal",
+        "pdfCurrency": "Valuta",
+        "pdfSubtotal": "Bedrag excl. btw (optioneel)",
+        "pdfVat": "Btw (optioneel)",
+        "pdfIcoCheck": "Dit bedrijfs-ID lijkt niet te kloppen, controleer het.",
+        "pdfDupSame": "Een factuur met hetzelfde nummer en bedrijfs-ID staat al in Fakturo. Deze slaan we over.",
+        "pdfDupNumber": "Dit factuurnummer bestaat al in Fakturo bij een andere opdrachtgever. Wijzig het nummer, anders wordt de factuur overgeslagen.",
+        "pdfClientKnown": "De opdrachtgever met dit bedrijfs-ID staat al in je adresboek ({name}). Er wordt geen nieuwe aangemaakt.",
+        "pdfClientAdd": "Opdrachtgever aan adresboek toevoegen",
+        "pdfSplitNote": "Zonder bedrag excl. btw en btw wordt alleen het totaal opgeslagen, zonder btw-specificatie.",
+        "pdfStatusLegend": "Een pdf zegt niet of de facturen ({count}) betaald zijn. Opslaan als:",
+        "pdfSave": "{count, plural, one {# factuur} other {# facturen}} opslaan",
+        "pdfSaving": "Opslaan… {done} van {total}",
+        "pdfSavingOne": "Opslaan…",
+        "pdfNeedFields": "{count, plural, one {# factuur wacht} other {# facturen wachten}} op verplichte gegevens en {count, plural, one {wordt} other {worden}} nog niet opgeslagen.",
+        "pdfSaved": "Opgeslagen. De originele pdf kun je bij de factuur downloaden.",
+        "pdfSkippedDup": "Overgeslagen, deze factuur staat al in Fakturo.",
+        "pdfRowFailed": "Opslaan is mislukt, probeer het opnieuw.",
+        "pdfSkippedFiles": "Overgeslagen: {files}. We accepteren alleen pdf’s tot 4 MB, maximaal 20 tegelijk.",
+        "pdfOriginalTitle": "Geïmporteerd uit pdf",
+        "pdfOriginalText": "Fakturo maakt voor deze factuur geen nieuwe pdf, het originele bestand geldt.",
+        "pdfDownload": "Originele pdf downloaden",
+        "pdfEdit": "Bewerken",
+        "pdfCollapse": "Inklappen"
       },
       "expenses": {
         "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",
@@ -17460,7 +18090,20 @@
         "ldDescription": "Cria uma fatura PDF com código QR de pagamento sem registo. Para os próximos trabalhos, guarda clientes e acompanha os pagamentos numa conta gratuita para até 5 clientes.",
         "ldSubCategory": "Faturação",
         "trustDetails": "Responsável e dados",
-        "trustContact": "Contacto e apoio"
+        "trustContact": "Contacto e apoio",
+        "shotDashboard": {
+          "title": "Receitas e despesas num relance",
+          "text": "Receitas, despesas, lucro líquido, IVA a pagar e o que aguarda pagamento. Logo após iniciar sessão."
+        },
+        "shotInvoices": {
+          "title": "Todas as faturas num só lugar",
+          "text": "Filtre por estado, pesquise por cliente e veja logo o que está em atraso."
+        },
+        "shotClients": {
+          "title": "Clientes à mão",
+          "text": "Guarda o cliente uma só vez. Na fatura seguinte, basta escolhê-lo."
+        },
+        "shotNote": "Capturas de ecrã da aplicação (interface em checo). Todos os dados são fictícios."
       },
       "reminders": {
         "tones": {
@@ -17929,7 +18572,14 @@
         "ddppNotAllowed": "O recibo de pagamento só é emitido para uma fatura de adiantamento de um sujeito passivo de IVA.",
         "ddppNeedsPaid": "Marca primeiro a fatura de adiantamento como paga.",
         "viesInvalidInput": "Formato de NIF IVA inválido para o VIES.",
-        "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez."
+        "bulkDeleteTooMany": "Podes apagar no máximo {max} documentos de uma vez.",
+        "pdfOnly": "Carrega um ficheiro PDF",
+        "pdfTooLarge": "O PDF pode ter no máximo 4 MB",
+        "pdfTooManyRequests": "Demasiados pedidos ao mesmo tempo, tenta daqui a pouco",
+        "pdfReadFailed": "Não foi possível ler o PDF",
+        "pdfInvalidFields": "Preenche o número da fatura, as duas datas, o cliente, o total e a moeda",
+        "pdfItemDescription": "Fatura importada de PDF",
+        "pdfImportedNoSend": "O Fakturo não envia faturas importadas de um PDF. Envia tu o PDF original."
       },
       "invoiceDoc": {
         "titles": {
@@ -18014,7 +18664,8 @@
         "correctionOf": "Referente à fatura n.º {number}",
         "ddppOf": "Referente à fatura de adiantamento n.º {number}",
         "correctionReason": "Motivo da correção",
-        "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}"
+        "czkRecap": "IVA em CZK · câmbio ČNB {rate} CZK/{currency} em {date}",
+        "czkRecapMissing": "Falta o IVA em CZK: não foi possível carregar a taxa ČNB para {currency} em {date}."
       },
       "invoiceForm": {
         "vat": "IVA",
@@ -18110,6 +18761,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Total",
         "approxHome": "≈ em {currency} (taxa do CNB {rate})",
+        "cnbRateMissing": "A taxa ČNB para {currency} não está disponível agora. Sem ela, a fatura não mostra o IVA em CZK, obrigatório para um sujeito passivo checo numa fatura em moeda estrangeira. Tenta mais tarde.",
         "qr": "Pagamento por QR",
         "qrHint": "Lê o código na tua aplicação bancária",
         "sendTitle": "Enviar fatura por e-mail",
@@ -18328,7 +18980,7 @@
           "rowTotal": "Total do ano",
           "notEligible": "n/a",
           "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-          "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. As contribuições são calculadas com base em metade do lucro: contribuições sociais de 29,2% (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% (mínimo de {healthMin} por mês).",
+          "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
           "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
           "flatOptions": {
             "30": "30% (rendimentos de arrendamento)",
@@ -18338,7 +18990,7 @@
           },
           "reasons": {
             "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
-            "band2": "Acima de CZK 1 milhão, o regime de imposto único exige que a maior parte dos teus rendimentos se enquadre na taxa única de 80% ou 60%.",
+            "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
             "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
           }
         }
@@ -18415,11 +19067,11 @@
           },
           "stat-profit": {
             "title": "Lucro líquido",
-            "desc": "Receitas menos despesas"
+            "desc": "Receitas sem IVA menos despesas"
           },
           "stat-vat": {
             "title": "IVA a pagar",
-            "desc": "IVA das faturas pagas"
+            "desc": "IVA dos documentos com facto gerador neste mês"
           },
           "stat-pending": {
             "title": "A aguardar pagamento",
@@ -18435,7 +19087,7 @@
           },
           "stat-margin": {
             "title": "Margem de lucro",
-            "desc": "Margem em % do rendimento"
+            "desc": "Lucro em % das receitas sem IVA"
           },
           "chart-revenue": {
             "title": "Receitas vs. despesas",
@@ -18892,7 +19544,7 @@
         "failed": "Não foi possível concluir a importação",
         "readingFiles": "A ler ficheiros…",
         "dropHere": "Coloca aqui os teus ficheiros de exportação",
-        "dropFormats": "ZIP, ISDOC, ISDOCX ou CSV · nós descobrimos o que está lá dentro",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV ou faturas em PDF · até 20 PDF de cada vez, 4 MB cada",
         "chooseFiles": "Escolhe os ficheiros",
         "rowsCols": "{rows} linhas · {cols} colunas",
         "required": " · obrigatório",
@@ -18935,7 +19587,8 @@
           "idoklad": [
             "Diretório → Contactos → Exportar → CSV. Isso transfere todos os teus clientes.",
             "Exporta a tua lista de faturas emitidas para CSV. Cada uma aparece como um único item de resumo.",
-            "Queres faturas com os respetivos itens? Se o iDoklad disponibilizar um ficheiro ISDOC para uma fatura, carrega-o aqui."
+            "Queres faturas com os respetivos itens? Se o iDoklad disponibilizar um ficheiro ISDOC para uma fatura, carrega-o aqui.",
+            "Não tens exportação? Carrega só os PDF das faturas que já tens. Os dados são preenchidos antecipadamente e confirmas antes de guardar."
           ],
           "money": [
             "Faturas emitidas → selecionar faturas → exportação ISDOC. Recebes ficheiros .isdoc ou .isdocx.",
@@ -18971,7 +19624,46 @@
           "variable_symbol": "Referência de pagamento",
           "paid": "Pago / estado",
           "description": "Descrição"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# fatura em PDF} other {# faturas em PDF}}",
+        "pdfIntro": "Só conseguimos ler parte dos dados do PDF. Confirma-os e preenche os campos vazios; só depois a fatura é guardada com o PDF original.",
+        "pdfReading": "A ler PDF… {done} de {total}",
+        "pdfShow": "Ver PDF",
+        "pdfRemove": "Não importar",
+        "pdfFromPdf": "do PDF",
+        "pdfFill": "Preencher",
+        "pdfNoText": "Este PDF não tem camada de texto (é uma digitalização), por isso os campos estão vazios. Não sabemos ler texto de imagens, preenche os dados à mão.",
+        "pdfNumber": "Número da fatura",
+        "pdfVs": "Referência de pagamento",
+        "pdfIssue": "Data de emissão",
+        "pdfDue": "Data de vencimento",
+        "pdfClient": "Cliente",
+        "pdfIco": "Identificação da empresa",
+        "pdfDic": "N.º de identificação fiscal",
+        "pdfTotal": "Total",
+        "pdfCurrency": "Moeda",
+        "pdfSubtotal": "Valor sem IVA (opcional)",
+        "pdfVat": "IVA (opcional)",
+        "pdfIcoCheck": "Esta identificação da empresa não parece correta, confirma-a.",
+        "pdfDupSame": "Já existe no Fakturo uma fatura com o mesmo número e a mesma identificação da empresa. Esta vamos ignorar.",
+        "pdfDupNumber": "Este número de fatura já existe no Fakturo para outro cliente. Altera o número ou a fatura será ignorada.",
+        "pdfClientKnown": "Já tens na agenda o cliente com esta identificação ({name}). Não será criado outro.",
+        "pdfClientAdd": "Adicionar o cliente à agenda",
+        "pdfSplitNote": "Sem valor sem IVA e IVA, só se guarda o total, sem discriminação do IVA.",
+        "pdfStatusLegend": "Um PDF não diz se as faturas ({count}) estão pagas. Guardá-las como:",
+        "pdfSave": "Guardar {count, plural, one {# fatura} other {# faturas}}",
+        "pdfSaving": "A guardar… {done} de {total}",
+        "pdfSavingOne": "A guardar…",
+        "pdfNeedFields": "{count, plural, one {# fatura aguarda} other {# faturas aguardam}} dados obrigatórios e por agora não será guardada.",
+        "pdfSaved": "Guardada. O PDF original pode ser descarregado a partir da fatura.",
+        "pdfSkippedDup": "Ignorada, esta fatura já está no Fakturo.",
+        "pdfRowFailed": "Não foi possível guardar, tenta novamente.",
+        "pdfSkippedFiles": "Ignorados: {files}. Aceitamos só PDF até 4 MB, no máximo 20 de cada vez.",
+        "pdfOriginalTitle": "Importada de PDF",
+        "pdfOriginalText": "O Fakturo não cria um novo PDF para esta fatura, vale o ficheiro original.",
+        "pdfDownload": "Descarregar o PDF original",
+        "pdfEdit": "Editar",
+        "pdfCollapse": "Recolher"
       },
       "expenses": {
         "confirmRegenerate": "O teu endereço antigo vai deixar de funcionar. Queres gerar um novo?",
@@ -19568,7 +20260,20 @@
         "ldDescription": "Vystavte faktúru v PDF bez registrácie. Pri ďalších zákazkách si uložte klientov a sledujte úhrady v bezplatnom účte až pre 5 klientov.",
         "ldSubCategory": "Fakturácia",
         "trustDetails": "Prevádzkovateľ a údaje",
-        "trustContact": "Kontakt a podpora"
+        "trustContact": "Kontakt a podpora",
+        "shotDashboard": {
+          "title": "Prehľad príjmov a výdavkov",
+          "text": "Príjmy, výdavky, čistý zisk, DPH na odvod aj to, čo čaká na platbu. Hneď po prihlásení."
+        },
+        "shotInvoices": {
+          "title": "Všetky faktúry na jednom mieste",
+          "text": "Filtruj podľa stavu, hľadaj podľa klienta a hneď vidíš, čo je po splatnosti."
+        },
+        "shotClients": {
+          "title": "Klienti poruke",
+          "text": "Údaje klienta uložíš raz. Pri ďalšej faktúre ho len vyberieš."
+        },
+        "shotNote": "Snímky z aplikácie (české rozhranie). Údaje sú fiktívne."
       },
       "reminders": {
         "tones": {
@@ -20037,7 +20742,14 @@
         "ddppNotAllowed": "Doklad k prijatej platbe sa vystavuje len k zálohovej faktúre platiteľa DPH.",
         "ddppNeedsPaid": "Najprv označte zálohovú faktúru ako zaplatenú.",
         "viesInvalidInput": "Neplatný formát IČ DPH pre VIES.",
-        "bulkDeleteTooMany": "Naraz možno zmazať najviac {max} dokladov."
+        "bulkDeleteTooMany": "Naraz možno zmazať najviac {max} dokladov.",
+        "pdfOnly": "Nahrajte prosím súbor PDF",
+        "pdfTooLarge": "PDF môže mať max. 4 MB",
+        "pdfTooManyRequests": "Priveľa požiadaviek naraz, skúste to o chvíľu",
+        "pdfReadFailed": "PDF sa nepodarilo prečítať",
+        "pdfInvalidFields": "Doplňte číslo faktúry, oba dátumy, odberateľa, celkovú sumu a menu",
+        "pdfItemDescription": "Faktúra importovaná z PDF",
+        "pdfImportedNoSend": "Faktúru importovanú z PDF Fakturo neodosiela. Pošlite pôvodné PDF sami."
       },
       "invoiceDoc": {
         "titles": {
@@ -20122,7 +20834,8 @@
         "correctionOf": "K faktúre č. {number}",
         "ddppOf": "K zálohovej faktúre č. {number}",
         "correctionReason": "Dôvod opravy",
-        "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}"
+        "czkRecap": "Prepočet DPH na CZK · kurz ČNB {rate} CZK/{currency} ku dňu {date}",
+        "czkRecapMissing": "Prepočet DPH na CZK chýba: kurz ČNB pre {currency} ku dňu {date} sa nepodarilo načítať."
       },
       "invoiceForm": {
         "vat": "DPH",
@@ -20218,6 +20931,7 @@
         "vatRow": "{vat} ({rate}%)",
         "total": "Celkom",
         "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+        "cnbRateMissing": "Kurz ČNB pre {currency} teraz nie je k dispozícii. Bez neho faktúra neukáže DPH v CZK, ktorú český platiteľ pri faktúre v cudzej mene uvádzať musí. Skús to neskôr.",
         "qr": "Platba prostredníctvom QR kódu",
         "qrHint": "Naskenujte kód vo vašej bankovej aplikácii",
         "sendTitle": "Odoslať faktúru e-mailom",
@@ -20436,7 +21150,7 @@
           "rowTotal": "Celkom za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Paušálna daň nahrádza daň z príjmu a obe poistné platby jednou mesačnou platbou ({amount}). Zaregistrovať sa na ňu môžete na daňovom úrade.",
-          "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Príspevky sa počítajú z polovice zisku: sociálne 29,2 % (minimálne {socialMin} mesačne), zdravotné 13,5 % (minimálne {healthMin} mesačne).",
+          "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Sociálne poistenie 29,2 % z 55 % zisku (minimálne {socialMin} mesačne), zdravotné 13,5 % z 50 % zisku (minimálne {healthMin} mesačne).",
           "basis": "Príjmy sa počítajú podľa dátumu vystavenia faktúry a stavu zaplatenia. Preddavky na dane a poistenie počas roka sa tu nezohľadňujú.",
           "flatOptions": {
             "30": "30 % (príjmy z prenájmu)",
@@ -20446,7 +21160,7 @@
           },
           "reasons": {
             "vatPayer": "Platcovia DPH sa nemôžu zapojiť do režimu paušálnej dane.",
-            "band2": "Pri príjme nad CZK 1 milión sa v rámci režimu paušálnej dane vyžaduje, aby väčšina vášho príjmu spadala pod 80 % alebo 60 % paušálnu sadzbu.",
+            "band2": "Paušálna daň vychádza až vo vyššom pásme. Podmienky podľa českej Finančnej správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, keď aspoň 75 % príjmov má paušál 80 alebo 60 %, a do 2 mil. Kč pri paušále 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč pri paušále 80 alebo 60 %), III. pásmo do 2 mil. Kč pri akejkoľvek činnosti.",
             "over": "Príjem nad CZK 2 milióny nezodpovedá režimu paušálnej dane."
           }
         }
@@ -20523,11 +21237,11 @@
           },
           "stat-profit": {
             "title": "Čistý zisk",
-            "desc": "Príjmy mínus výdavky"
+            "desc": "Príjmy bez DPH mínus výdavky"
           },
           "stat-vat": {
             "title": "Splatná DPH",
-            "desc": "DPH z uhradených faktúr"
+            "desc": "DPH z dokladov s dátumom dodania v tomto mesiaci"
           },
           "stat-pending": {
             "title": "Čaká sa na platbu",
@@ -20543,7 +21257,7 @@
           },
           "stat-margin": {
             "title": "Zisková marža",
-            "desc": "Marža ako % z príjmu"
+            "desc": "Zisk v % z príjmov bez DPH"
           },
           "chart-revenue": {
             "title": "Príjmy vs. výdavky",
@@ -21000,7 +21714,7 @@
         "failed": "Import sa nepodarilo dokončiť",
         "readingFiles": "Načítavanie súborov…",
         "dropHere": "Vložte sem svoje exportované súbory",
-        "dropFormats": "ZIP, ISDOC, ISDOCX alebo CSV – zistíme, čo je vo vnútri",
+        "dropFormats": "ZIP, ISDOC, ISDOCX, CSV alebo PDF faktúr · PDF až 20 naraz, každé do 4 MB",
         "chooseFiles": "Vyberte súbory",
         "rowsCols": "{rows} riadky · {cols} stĺpce",
         "required": " · povinné",
@@ -21043,7 +21757,8 @@
           "idoklad": [
             "Adresár → Kontakty → Export → CSV. Týmto sa prenesú všetci vaši klienti.",
             "Exportujte zoznam vystavených faktúr do formátu CSV. Každá faktúra sa exportuje ako jedna súhrnná položka.",
-            "Chcete faktúry s položkami? Ak iDoklad ponúka stiahnutie súboru ISDOC pre faktúru, nahrajte ho sem."
+            "Chcete faktúry s položkami? Ak iDoklad ponúka stiahnutie súboru ISDOC pre faktúru, nahrajte ho sem.",
+            "Nemáte export? Nahrajte len PDF faktúr, ktoré už máte. Údaje z nich sa predvyplnia a pred uložením ich potvrdíte."
           ],
           "money": [
             "Vystavené faktúry → vybrať faktúry → export do formátu ISDOC. Získate súbory s príponou .isdoc alebo .isdocx.",
@@ -21079,7 +21794,46 @@
           "variable_symbol": "Referenčné číslo platby",
           "paid": "Platené / stav",
           "description": "Popis"
-        }
+        },
+        "pdfTitle": "{count, plural, one {# PDF faktúra} few {# PDF faktúry} many {# PDF faktúry} other {# PDF faktúr}}",
+        "pdfIntro": "Údaje sme z PDF prečítali len čiastočne. Skontrolujte ich a doplňte prázdne polia, až potom sa faktúra uloží aj s pôvodným PDF.",
+        "pdfReading": "Čítam PDF… {done} z {total}",
+        "pdfShow": "Zobraziť PDF",
+        "pdfRemove": "Nenahrávať",
+        "pdfFromPdf": "z PDF",
+        "pdfFill": "Doplňte",
+        "pdfNoText": "Toto PDF nemá textovú vrstvu (je to sken), preto sú polia prázdne. Text z obrázkov nevieme čítať, vyplňte údaje ručne.",
+        "pdfNumber": "Číslo faktúry",
+        "pdfVs": "Variabilný symbol",
+        "pdfIssue": "Dátum vystavenia",
+        "pdfDue": "Dátum splatnosti",
+        "pdfClient": "Odberateľ",
+        "pdfIco": "IČO",
+        "pdfDic": "DIČ",
+        "pdfTotal": "Celkom",
+        "pdfCurrency": "Mena",
+        "pdfSubtotal": "Základ dane (nepovinné)",
+        "pdfVat": "DPH (nepovinné)",
+        "pdfIcoCheck": "IČO nevyzerá správne, skontrolujte ho.",
+        "pdfDupSame": "Faktúra s rovnakým číslom a IČO už vo Fakture je. Túto preskočíme.",
+        "pdfDupNumber": "Číslo faktúry už vo Fakture existuje u iného odberateľa. Zmeňte číslo, inak sa faktúra preskočí.",
+        "pdfClientKnown": "Odberateľa s týmto IČO už máte v adresári ({name}). Nový sa nezaloží.",
+        "pdfClientAdd": "Pridať odberateľa do adresára",
+        "pdfSplitNote": "Bez základu a DPH sa uloží len celková suma, bez rozpisu DPH.",
+        "pdfStatusLegend": "PDF nehovorí, či sú faktúry ({count}) zaplatené. Uložiť ich:",
+        "pdfSave": "Uložiť {count, plural, one {# faktúru} few {# faktúry} many {# faktúry} other {# faktúr}}",
+        "pdfSaving": "Ukladám… {done} z {total}",
+        "pdfSavingOne": "Ukladám…",
+        "pdfNeedFields": "{count, plural, one {# faktúra čaká} few {# faktúry čakajú} many {# faktúry čakajú} other {# faktúr čaká}} na povinné údaje a teraz sa neuloží.",
+        "pdfSaved": "Uložené, pôvodné PDF je pri faktúre na stiahnutie.",
+        "pdfSkippedDup": "Preskočené, faktúra už vo Fakture je.",
+        "pdfRowFailed": "Uloženie sa nepodarilo, skúste to znova.",
+        "pdfSkippedFiles": "Preskočili sme: {files}. Berieme len PDF do 4 MB, najviac 20 naraz.",
+        "pdfOriginalTitle": "Importované z PDF",
+        "pdfOriginalText": "Fakturo k tejto faktúre nevytvára nové PDF, platí pôvodný súbor.",
+        "pdfDownload": "Stiahnuť pôvodné PDF",
+        "pdfEdit": "Upraviť",
+        "pdfCollapse": "Zbaliť"
       },
       "expenses": {
         "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",

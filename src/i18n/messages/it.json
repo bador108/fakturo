@@ -1345,7 +1345,8 @@
     "correctionOf": "Relativa alla fattura n. {number}",
     "ddppOf": "Relativa alla fattura di acconto n. {number}",
     "correctionReason": "Motivo della correzione",
-    "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}"
+    "czkRecap": "IVA in CZK · cambio ČNB {rate} CZK/{currency} al {date}",
+    "czkRecapMissing": "Manca l’IVA in CZK: non è stato possibile caricare il cambio ČNB per {currency} al {date}."
   },
   "invoiceForm": {
     "vat": "IVA",
@@ -1441,6 +1442,7 @@
     "vatRow": "{vat} ({rate}%)",
     "total": "Totale",
     "approxHome": "≈ in {currency} (tasso CNB {rate})",
+    "cnbRateMissing": "Il cambio ČNB per {currency} non è disponibile al momento. Senza di esso la fattura non mostrerà l’IVA in CZK, obbligatoria per un soggetto IVA ceco nelle fatture in valuta estera. Riprova più tardi.",
     "qr": "Pagamento tramite QR code",
     "qrHint": "Scansiona il codice con la tua app bancaria",
     "sendTitle": "Invia fattura via e-mail",
@@ -1659,7 +1661,7 @@
       "rowTotal": "Totale dell’anno",
       "notEligible": "n/a",
       "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-      "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. I contributi si calcolano sulla metà dell’utile: contributi sociali 29,2% (minimo {socialMin} al mese), contributi sanitari 13,5% (minimo {healthMin} al mese).",
+      "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
       "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
       "flatOptions": {
         "30": "30% (reddito da locazione)",
@@ -1669,7 +1671,7 @@
       },
       "reasons": {
         "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
-        "band2": "Se il tuo reddito supera CZK 1 milione, il regime di imposta forfettaria prevede che la maggior parte del tuo reddito rientri nell’aliquota forfettaria dell’80% o del 60%.",
+        "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
         "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
       }
     }
@@ -1746,11 +1748,11 @@
       },
       "stat-profit": {
         "title": "Utile netto",
-        "desc": "Entrate meno spese"
+        "desc": "Entrate al netto dell’IVA meno spese"
       },
       "stat-vat": {
         "title": "IVA dovuta",
-        "desc": "IVA dalle fatture pagate"
+        "desc": "IVA dei documenti con data dell’operazione in questo mese"
       },
       "stat-pending": {
         "title": "In attesa di pagamento",
@@ -1766,7 +1768,7 @@
       },
       "stat-margin": {
         "title": "Margine di profitto",
-        "desc": "Margine in % sul reddito"
+        "desc": "Utile in % delle entrate al netto dell’IVA"
       },
       "chart-revenue": {
         "title": "Entrate vs. uscite",

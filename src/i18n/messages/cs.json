@@ -1459,7 +1459,8 @@
     "correctionOf": "K faktuře č. {number}",
     "ddppOf": "K zálohové faktuře č. {number}",
     "correctionReason": "Důvod opravy",
-    "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}"
+    "czkRecap": "Přepočet DPH na Kč · kurz ČNB {rate} Kč/{currency} ke dni {date}",
+    "czkRecapMissing": "Přepočet DPH na Kč chybí: kurz ČNB pro {currency} ke dni {date} se nepodařilo načíst."
   },
   "invoiceForm": {
     "vat": "DPH",
@@ -1555,6 +1556,7 @@
     "vatRow": "{vat} ({rate} %)",
     "total": "Celkem",
     "approxHome": "≈ v {currency} (kurz ČNB {rate})",
+    "cnbRateMissing": "Kurz ČNB pro {currency} teď není k dispozici. Bez něj faktura neukáže DPH v Kč, kterou český plátce u faktury v cizí měně uvádět musí. Zkus to později.",
     "qr": "QR platba",
     "qrHint": "Naskenuj kód v mobilní bance",
     "sendTitle": "Odeslat fakturu e-mailem",
@@ -1773,7 +1775,7 @@
       "rowTotal": "Celkem za rok",
       "notEligible": "nelze",
       "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Pojistné se počítá z poloviny zisku: sociální 29,2 % (minimum {socialMin} měsíčně), zdravotní 13,5 % (minimum {healthMin} měsíčně).",
+      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
       "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
       "flatOptions": {
         "30": "30 % (příjmy z nájmu)",
@@ -1783,7 +1785,7 @@
       },
       "reasons": {
         "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
-        "band2": "Nad 1 mil. Kč jsou pro paušální režim potřeba příjmy převážně s paušálem 80 nebo 60 %.",
+        "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
         "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
       }
     }
@@ -1860,11 +1862,11 @@
       },
       "stat-profit": {
         "title": "Čistý zisk",
-        "desc": "Příjmy minus výdaje"
+        "desc": "Příjmy bez DPH minus výdaje"
       },
       "stat-vat": {
         "title": "DPH k odvodu",
-        "desc": "DPH ze zaplacených faktur"
+        "desc": "DPH z dokladů s DUZP v tomto měsíci"
       },
       "stat-pending": {
         "title": "Čeká na platbu",
@@ -1880,7 +1882,7 @@
       },
       "stat-margin": {
         "title": "Zisková marže",
-        "desc": "Marže v % z příjmů"
+        "desc": "Zisk v % z příjmů bez DPH"
       },
       "chart-revenue": {
         "title": "Příjmy vs. výdaje",

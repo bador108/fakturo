@@ -1345,7 +1345,8 @@
     "correctionOf": "Concernant la facture n° {number}",
     "ddppOf": "Concernant la facture d’acompte n° {number}",
     "correctionReason": "Motif de la correction",
-    "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}"
+    "czkRecap": "TVA en CZK · taux de la ČNB {rate} CZK/{currency} au {date}",
+    "czkRecapMissing": "Conversion de la TVA en CZK manquante : le taux ČNB pour {currency} au {date} n’a pas pu être chargé."
   },
   "invoiceForm": {
     "vat": "TVA",
@@ -1441,6 +1442,7 @@
     "vatRow": "{vat} ({rate} %)",
     "total": "Total",
     "approxHome": "≈ en {currency} (taux ČNB {rate})",
+    "cnbRateMissing": "Le taux ČNB pour {currency} n’est pas disponible pour le moment. Sans lui, la facture n’affichera pas la TVA en CZK, obligatoire pour un assujetti tchèque sur une facture en devise. Réessaie plus tard.",
     "qr": "Paiement par QR code",
     "qrHint": "Scannez le code dans votre application bancaire",
     "sendTitle": "Envoyer la facture par e-mail",
@@ -1659,7 +1661,7 @@
       "rowTotal": "Total pour l’année",
       "notEligible": "non applicable",
       "flatTaxNote": "L’impôt forfaitaire remplace l’impôt sur le revenu et les deux assurances par un seul paiement mensuel ({amount}). Vous vous y inscrivez auprès du centre des impôts.",
-      "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Les cotisations sont calculées sur la moitié du bénéfice : sécurité sociale 29,2 % (minimum {socialMin} par mois), assurance maladie 13,5 % (minimum {healthMin} par mois).",
+      "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Sécurité sociale 29,2 % de 55 % du bénéfice (minimum {socialMin} par mois), assurance maladie 13,5 % de 50 % du bénéfice (minimum {healthMin} par mois).",
       "basis": "Les revenus sont comptés selon la date d’émission des factures et leur statut de paiement. Les acomptes d’impôt et de cotisations versés pendant l’année ne sont pas pris en compte ici.",
       "flatOptions": {
         "30": "30 % (revenus locatifs)",
@@ -1669,7 +1671,7 @@
       },
       "reasons": {
         "vatPayer": "Les assujettis à la TVA ne peuvent pas adhérer au régime de l’impôt forfaitaire.",
-        "band2": "Au-delà de 1 million de CZK, le régime de l’impôt forfaitaire exige que l’essentiel de vos revenus relève du forfait de 80 % ou de 60 %.",
+        "band2": "L’impôt forfaitaire ne s’applique que dans une tranche supérieure. Conditions de l’administration fiscale tchèque : tranche I jusqu’à 1 million de CZK (jusqu’à 1,5 million si au moins 75 % des revenus relèvent du forfait de 80 ou 60 %, jusqu’à 2 millions avec le forfait de 80 %), tranche II jusqu’à 1,5 million de CZK (jusqu’à 2 millions avec 80 ou 60 %), tranche III jusqu’à 2 millions de CZK pour toute activité.",
         "over": "Un revenu supérieur à 2 millions de CZK ne rentre pas dans le régime de l’impôt forfaitaire."
       }
     }
@@ -1746,11 +1748,11 @@
       },
       "stat-profit": {
         "title": "Bénéfice net",
-        "desc": "Revenus moins dépenses"
+        "desc": "Revenus hors TVA moins dépenses"
       },
       "stat-vat": {
         "title": "TVA à reverser",
-        "desc": "TVA des factures payées"
+        "desc": "TVA des pièces dont le fait générateur tombe ce mois-ci"
       },
       "stat-pending": {
         "title": "En attente de paiement",
@@ -1766,7 +1768,7 @@
       },
       "stat-margin": {
         "title": "Marge bénéficiaire",
-        "desc": "Marge en % des revenus"
+        "desc": "Bénéfice en % des revenus hors TVA"
       },
       "chart-revenue": {
         "title": "Revenus et dépenses",
