@@ -164,3 +164,22 @@ test('dashboard: VAT due by DUZP month, profit without VAT', () => {
   const paid = [inv({ status: 'paid' }), inv({ status: 'paid', currency: 'EUR', subtotal: 100, total: 121 }), inv({ status: 'sent' })]
   assert.equal(netProfitExVat(paid, [{ amount: 300, currency: 'CZK' }], toHome), 1000 + 2500 - 300)
 })
+
+test('accounting export: lines add up to the document base, money rounds half up without float error', () => {
+  const { isdocXml } = load('src/lib/accountingExport.ts')
+  const items = [it(1.333, 99.99, 21), it(1, 1.005, 21), it(2, 0.1, 21)]
+  const t = calcTotals(items, true, false)
+  const xml = isdocXml({ ...baseInvoice, ...t, invoice_items: items })
+  const lines = [...xml.matchAll(/<LineExtensionAmount>([-\d.]+)<\/LineExtensionAmount>/g)].map(m => cents(Number(m[1])))
+  assert.deepEqual(lines, [13329, 101, 20])
+  const exclusive = Number(xml.match(/<TaxExclusiveAmount>([-\d.]+)</)[1])
+  assert.equal(lines.reduce((a, b) => a + b, 0), cents(exclusive))
+  assert.match(xml, /<UnitPrice>1\.01<\/UnitPrice>/)
+})
+
+test('public invoice page shows negative (storno) VAT and hides rates under reverse charge', () => {
+  const src = fs.readFileSync('src/app/[locale]/f/[token]/page.tsx', 'utf8')
+  assert.match(src, /Number\(invoice\.vat_amount\) !== 0/)
+  assert.match(src, /const showRates = invoice\.vat_payer && !invoice\.reverse_charge/)
+  assert.match(src, /ctx\.reverseChargeNote/)
+})

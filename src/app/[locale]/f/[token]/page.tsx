@@ -197,7 +197,8 @@ export default async function PublicInvoicePage({ params: paramsPromise }: { par
                   <span>{money(b.base)}</span>
                 </div>
               ))}
-            {invoice.vat_payer && Number(invoice.vat_amount) > 0 && (
+            {/* storno má DPH zápornou, i tu je potřeba ukázat */}
+            {invoice.vat_payer && Number(invoice.vat_amount) !== 0 && (
               <div className="flex justify-between text-slate-500">
                 <span>{t('vat')}</span>
                 <span>{money(Number(invoice.vat_amount))}</span>

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { zipSync, strToU8 } from 'fflate'
-import { calcTotals } from '@/lib/utils'
+import { calcTotals, lineAmount } from '@/lib/utils'
+import { roundMoney } from '@/lib/moneyRound'
 import type { Invoice, InvoiceItem } from '@/types'
 
 // Exporty vystavených faktur do účetních programů mimo Pohodu:
@@ -11,12 +12,14 @@ export const ACCOUNTING_FORMATS = ['isdoc', 'ubl', 'xero', 'quickbooks'] as cons
 export type AccountingFormat = (typeof ACCOUNTING_FORMATS)[number]
 
 const xml = (s: unknown) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const money = (n: number) => (Math.round(n * 100) / 100).toFixed(2)
+// Zaokrouhlení na haléře bez chyby plovoucí čárky (1,005 → 1,01, ne 1,00)
+const money = (n: number) => roundMoney(n).toFixed(2)
 const day = (d?: string | null) => (d ?? '').slice(0, 10)
 const countryName = (code: string) => {
   try { return new Intl.DisplayNames(['cs'], { type: 'region' }).of(code) ?? code } catch { return code }
 }
-const lineBase = (i: InvoiceItem) => (Number(i.quantity) || 0) * (Number(i.unit_price) || 0)
+// Řádek zaokrouhlený na haléře stejně jako v calcTotals — součet řádků pak sedí se základem dokladu
+const lineBase = (i: InvoiceItem) => lineAmount(i)
 const lineRate = (inv: Invoice, i: InvoiceItem) => (inv.vat_payer && !inv.reverse_charge ? i.vat_rate ?? 21 : 0)
 const fileName = (inv: Invoice) => inv.invoice_number.replace(/[^\w.-]+/g, '_')
 
