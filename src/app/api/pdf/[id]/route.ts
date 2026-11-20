@@ -6,6 +6,7 @@ import { renderPdfFromHtml } from '@/lib/pdfBrowser'
 import { prepareInvoiceDocument } from '@/lib/invoiceRender'
 import { getUserRegion } from '@/lib/userCountry'
 import { apiT } from '@/lib/apiLocale'
+import { originalPdfResponse } from '@/lib/import/pdf-server'
 
 // Puppeteer/Chromium potřebuje víc času než výchozích 10s, hlavně na cold startu
 export const maxDuration = 30
@@ -24,6 +25,9 @@ export async function GET(req: Request, { params: paramsPromise }: { params: Pro
     .single()
 
   if (error || !invoice) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+
+  // Faktura importovaná z PDF: stahuje se původní soubor, nový PDF se negeneruje
+  if (invoice.import_source === 'pdf') return originalPdfResponse(db, userId, invoice)
 
   try {
     const { locale } = await getUserRegion(userId)

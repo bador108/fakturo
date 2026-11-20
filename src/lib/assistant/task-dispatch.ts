@@ -43,7 +43,7 @@ export async function dispatchTask(task: AppTask, original: Request): Promise<Re
       const db = createServiceClient()
       const [profile, last] = await Promise.all([
         invoiceSender(userId),
-        db.from('invoices').select('invoice_number').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+        db.from('invoices').select('invoice_number').eq('user_id', userId).is('import_source', null).order('created_at', { ascending: false }).limit(1).maybeSingle(),
       ])
       if (last.error || !profile.name) return Response.json({ code: 'INVALID' }, { status: 409 })
       const p = profile

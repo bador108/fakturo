@@ -20,7 +20,7 @@ export async function logInvoiceEvent(db: Db, invoiceId: string, userId: string,
 }
 
 async function nextInvoiceNumber(db: Db, userId: string): Promise<string> {
-  const { data } = await db.from('invoices').select('invoice_number').eq('user_id', userId)
+  const { data } = await db.from('invoices').select('invoice_number').eq('user_id', userId).is('import_source', null)
     .order('created_at', { ascending: false }).limit(1).maybeSingle()
   return generateInvoiceNumber(data?.invoice_number)
 }

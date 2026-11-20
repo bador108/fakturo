@@ -15,7 +15,7 @@ export default async function NewInvoicePage({ searchParams: searchParamsPromise
 
   // Get last invoice number to determine the next one
   const [{ data: lastInvoice }, { data: profile }, { data: user }] = await Promise.all([
-    db.from('invoices').select('invoice_number').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
+    db.from('invoices').select('invoice_number').eq('user_id', userId).is('import_source', null).order('created_at', { ascending: false }).limit(1).maybeSingle(),
     db.from('sender_profiles').select('*').eq('user_id', userId).eq('is_default', true).single(),
     db.from('users').select('plan, email').eq('id', userId).single(),
   ])

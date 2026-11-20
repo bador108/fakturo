@@ -30,7 +30,7 @@ export async function GET(req: Request, { params: paramsPromise }: { params: Pro
     .eq('public_token', params.token)
     .single()
 
-  if (!invoice || invoice.status === 'draft') return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  if (!invoice || invoice.status === 'draft' || invoice.import_source) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
   try {
     // Jazyk dokladu je uložený u faktury; bez něj podle stránky, ze které klient PDF stahuje.

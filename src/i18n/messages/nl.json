@@ -1253,7 +1253,14 @@
     "ddppNotAllowed": "Een betalingsbewijs wordt alleen uitgereikt bij een voorschotfactuur van een btw-plichtige.",
     "ddppNeedsPaid": "Markeer de voorschotfactuur eerst als betaald.",
     "viesInvalidInput": "Ongeldig btw-nummerformaat voor VIES.",
-    "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen."
+    "bulkDeleteTooMany": "Je kunt maximaal {max} documenten tegelijk verwijderen.",
+    "pdfOnly": "Upload een pdf-bestand",
+    "pdfTooLarge": "De pdf mag maximaal 4 MB zijn",
+    "pdfTooManyRequests": "Te veel verzoeken tegelijk, probeer het zo opnieuw",
+    "pdfReadFailed": "De pdf kon niet worden gelezen",
+    "pdfInvalidFields": "Vul factuurnummer, beide datums, opdrachtgever, totaal en valuta in",
+    "pdfItemDescription": "Factuur geïmporteerd uit pdf",
+    "pdfImportedNoSend": "Fakturo verstuurt geen facturen die uit een pdf zijn geïmporteerd. Stuur de originele pdf zelf."
   },
   "invoiceDoc": {
     "titles": {
@@ -2216,7 +2223,7 @@
     "failed": "Het importeren kon niet worden voltooid",
     "readingFiles": "Bestanden lezen…",
     "dropHere": "Zet je exportbestanden hier neer",
-    "dropFormats": "ZIP, ISDOC, ISDOCX of CSV · we zoeken wel uit wat erin zit",
+    "dropFormats": "ZIP, ISDOC, ISDOCX, CSV of pdf-facturen · tot 20 pdf’s tegelijk, elk max. 4 MB",
     "chooseFiles": "Bestanden kiezen",
     "rowsCols": "{rows} rijen · {cols} kolommen",
     "required": " · verplicht",
@@ -2259,7 +2266,8 @@
       "idoklad": [
         "Menu → Contacten → Exporteren → CSV. Daarmee zet je al je klanten over.",
         "Exporteer je lijst met verzonden facturen naar CSV. Ze worden elk als één overzichtspost weergegeven.",
-        "Wil je facturen met de afzonderlijke posten? Als iDoklad een ISDOC-download voor een factuur aanbiedt, upload die dan hier."
+        "Wil je facturen met de afzonderlijke posten? Als iDoklad een ISDOC-download voor een factuur aanbiedt, upload die dan hier.",
+        "Geen export? Upload dan gewoon de pdf’s van facturen die je al hebt. De gegevens worden vooraf ingevuld en jij bevestigt ze voor het opslaan."
       ],
       "money": [
         "Uitgezonden facturen → facturen selecteren → ISDOC-export. Je krijgt dan .isdoc- of .isdocx-bestanden.",
@@ -2295,7 +2303,46 @@
       "variable_symbol": "Betalingsreferentie",
       "paid": "Betaald / status",
       "description": "Beschrijving"
-    }
+    },
+    "pdfTitle": "{count, plural, one {# pdf-factuur} other {# pdf-facturen}}",
+    "pdfIntro": "We hebben maar een deel van de gegevens uit de pdf kunnen lezen. Controleer ze en vul lege velden in; pas daarna wordt de factuur met de originele pdf opgeslagen.",
+    "pdfReading": "Pdf’s lezen… {done} van {total}",
+    "pdfShow": "Pdf bekijken",
+    "pdfRemove": "Niet importeren",
+    "pdfFromPdf": "uit pdf",
+    "pdfFill": "Invullen",
+    "pdfNoText": "Deze pdf heeft geen tekstlaag (het is een scan), dus de velden zijn leeg. Tekst uit afbeeldingen kunnen we niet lezen, vul de gegevens zelf in.",
+    "pdfNumber": "Factuurnummer",
+    "pdfVs": "Betalingsreferentie",
+    "pdfIssue": "Factuurdatum",
+    "pdfDue": "Vervaldatum",
+    "pdfClient": "Opdrachtgever",
+    "pdfIco": "Bedrijfs-ID",
+    "pdfDic": "BTW-nummer",
+    "pdfTotal": "Totaal",
+    "pdfCurrency": "Valuta",
+    "pdfSubtotal": "Bedrag excl. btw (optioneel)",
+    "pdfVat": "Btw (optioneel)",
+    "pdfIcoCheck": "Dit bedrijfs-ID lijkt niet te kloppen, controleer het.",
+    "pdfDupSame": "Een factuur met hetzelfde nummer en bedrijfs-ID staat al in Fakturo. Deze slaan we over.",
+    "pdfDupNumber": "Dit factuurnummer bestaat al in Fakturo bij een andere opdrachtgever. Wijzig het nummer, anders wordt de factuur overgeslagen.",
+    "pdfClientKnown": "De opdrachtgever met dit bedrijfs-ID staat al in je adresboek ({name}). Er wordt geen nieuwe aangemaakt.",
+    "pdfClientAdd": "Opdrachtgever aan adresboek toevoegen",
+    "pdfSplitNote": "Zonder bedrag excl. btw en btw wordt alleen het totaal opgeslagen, zonder btw-specificatie.",
+    "pdfStatusLegend": "Een pdf zegt niet of de facturen ({count}) betaald zijn. Opslaan als:",
+    "pdfSave": "{count, plural, one {# factuur} other {# facturen}} opslaan",
+    "pdfSaving": "Opslaan… {done} van {total}",
+    "pdfSavingOne": "Opslaan…",
+    "pdfNeedFields": "{count, plural, one {# factuur wacht} other {# facturen wachten}} op verplichte gegevens en {count, plural, one {wordt} other {worden}} nog niet opgeslagen.",
+    "pdfSaved": "Opgeslagen. De originele pdf kun je bij de factuur downloaden.",
+    "pdfSkippedDup": "Overgeslagen, deze factuur staat al in Fakturo.",
+    "pdfRowFailed": "Opslaan is mislukt, probeer het opnieuw.",
+    "pdfSkippedFiles": "Overgeslagen: {files}. We accepteren alleen pdf’s tot 4 MB, maximaal 20 tegelijk.",
+    "pdfOriginalTitle": "Geïmporteerd uit pdf",
+    "pdfOriginalText": "Fakturo maakt voor deze factuur geen nieuwe pdf, het originele bestand geldt.",
+    "pdfDownload": "Originele pdf downloaden",
+    "pdfEdit": "Bewerken",
+    "pdfCollapse": "Inklappen"
   },
   "expenses": {
     "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",

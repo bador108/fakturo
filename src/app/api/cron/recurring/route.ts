@@ -55,7 +55,7 @@ export async function GET(req: Request) {
       const { data: lastInvoice } = await db
         .from('invoices')
         .select('invoice_number')
-        .eq('user_id', template.user_id)
+        .eq('user_id', template.user_id).is('import_source', null)
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle()
@@ -127,7 +127,7 @@ export async function GET(req: Request) {
         if (!result.error) { invoice = result.data; break }
         if (result.error.code !== '23505' || attempt === 2) throw result.error
         const { data: latest, error } = await db.from('invoices').select('invoice_number')
-          .eq('user_id', template.user_id).order('created_at', { ascending: false }).limit(1).maybeSingle()
+          .eq('user_id', template.user_id).is('import_source', null).order('created_at', { ascending: false }).limit(1).maybeSingle()
         if (error) throw error
         invoiceNumber = generateInvoiceNumber(latest?.invoice_number)
       }
