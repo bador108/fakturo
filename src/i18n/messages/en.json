@@ -456,7 +456,7 @@
       },
       {
         "q": "Fakturo is new — why should I trust it?",
-        "a": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic. Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore. support@fakturo.online"
+        "a": "Fakturo is operated by Jiří Zahrádka from the Czech Republic. Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore. support@fakturo.online"
       },
       {
         "q": "Does it follow my country’s tax rules?",
@@ -521,7 +521,7 @@
     ],
     "accountantTitle": "Have an accountant?",
     "accountantText": "Send your accountant a link and they download everything themselves — UBL, Xero and QuickBooks files, CSV and PDF. No retyping.",
-    "trustA": "Fakturo is operated by Jiří Zahrádka, company ID 29695759, Czech Republic.",
+    "trustA": "Fakturo is operated by Jiří Zahrádka, Czech Republic.",
     "trustB": "Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore.",
     "trustEu": "Database in London (UK)",
     "trustEncrypted": "Encrypted in transit and at rest",
@@ -1132,7 +1132,7 @@
     "trustItems": [
       {
         "title": "Operator",
-        "text": "Fakturo is run by Jiří Zahrádka, company ID 29695759, Czech Republic. One developer builds the app, so the person who answers your message is the person who builds it."
+        "text": "Fakturo is run by Jiří Zahrádka from the Czech Republic. One developer builds the app, so the person who answers your message is the person who builds it."
       },
       {
         "title": "Where your data lives",

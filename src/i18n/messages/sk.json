@@ -418,7 +418,7 @@
       },
       {
         "q": "Fakturo je novinka – prečo by som jej mal dôverovať?",
-        "a": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu. support@fakturo.online"
+        "a": "Fakturo prevádzkuje Jiří Zahrádka z Českej republiky. Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu. support@fakturo.online"
       },
       {
         "q": "Je to v súlade s daňovými predpismi mojej krajiny?",
@@ -483,7 +483,7 @@
     ],
     "accountantTitle": "Máte účtovníka?",
     "accountantText": "Pošlite účtovníkovi odkaz a podklady si stiahne sám — UBL, Xero, QuickBooks, CSV aj PDF. Bez prepisovania.",
-    "trustA": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+    "trustA": "Fakturo prevádzkuje Jiří Zahrádka, Česká republika.",
     "trustB": "Faktúry aj klientov stiahnete v CSV, každú faktúru v PDF. Používame šifrované denné zálohy a overili sme ich obnovu.",
     "trustEu": "Databáza v Londýne (UK)",
     "trustEncrypted": "Šifrované počas prenosu aj v úložisku",
@@ -1089,7 +1089,7 @@
     "trustItems": [
       {
         "title": "Prevádzkovateľ",
-        "text": "Fakturo prevádzkuje Jiří Zahrádka, IČO 29695759, Česká republika. Aplikáciu vyvíja jeden vývojár, takže na správy odpovedá priamo ten, kto ju stavia."
+        "text": "Fakturo prevádzkuje Jiří Zahrádka z Českej republiky. Aplikáciu vyvíja jeden vývojár, takže na správy odpovedá priamo ten, kto ju stavia."
       },
       {
         "title": "Kde sú údaje",

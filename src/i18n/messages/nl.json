@@ -418,7 +418,7 @@
       },
       {
         "q": "Fakturo Het is nieuw — waarom zou ik het vertrouwen?",
-        "a": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië. Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd. support@fakturo.online"
+        "a": "Fakturo wordt beheerd door Jiří Zahrádka uit Tsjechië. Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd. support@fakturo.online"
       },
       {
         "q": "Voldoet het aan de belastingregels van mijn land?",
@@ -483,7 +483,7 @@
     ],
     "accountantTitle": "Heb je een boekhouder?",
     "accountantText": "Stuur je boekhouder een link en die downloadt alles zelf: UBL, Xero, QuickBooks, CSV en PDF. Zonder overtypen.",
-    "trustA": "Fakturo wordt beheerd door Jiří Zahrádka, bedrijfsnummer 29695759, Tsjechië.",
+    "trustA": "Fakturo wordt beheerd door Jiří Zahrádka, Tsjechië.",
     "trustB": "Download facturen en klanten als CSV, en elke factuur als PDF. We gebruiken versleutelde dagelijkse back-ups en hebben herstel gecontroleerd.",
     "trustEu": "Database in Londen (UK)",
     "trustEncrypted": "Versleuteld tijdens verzending en opslag",
@@ -1089,7 +1089,7 @@
     "trustItems": [
       {
         "title": "Exploitant",
-        "text": "Fakturo wordt geëxploiteerd door Jiří Zahrádka, IČO 29695759, Tsjechië. Eén ontwikkelaar bouwt de app, dus op je bericht antwoordt degene die hem bouwt."
+        "text": "Fakturo wordt geëxploiteerd door Jiří Zahrádka uit Tsjechië. Eén ontwikkelaar bouwt de app, dus op je bericht antwoordt degene die hem bouwt."
       },
       {
         "title": "Waar je gegevens staan",
