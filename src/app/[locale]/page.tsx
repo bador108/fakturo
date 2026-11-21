@@ -69,16 +69,6 @@ const meshBg: React.CSSProperties = {
   ].join(', '),
 }
 
-
-function CheckIcon({ small }: { small?: boolean }) {
-  const s = small ? 14 : 16
-  return (
-    <svg width={s} height={s} viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
-      <circle cx="8" cy="8" r="8" fill={C.greenSoft} />
-      <path d="M5 8L7 10L11 6" stroke={C.green} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
 const heroPrimaryStyle: React.CSSProperties = { background: C.primary, color: C.bg, padding: '14px 24px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', boxShadow: `inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 20px ${C.primary}40` }
 const ctaPrimaryStyle: React.CSSProperties = { background: C.bg, color: C.fg, padding: '14px 26px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-block' }
 
@@ -98,13 +88,8 @@ function Hero() {
         <p style={{ fontSize: 19, lineHeight: 1.55, color: C.muted, margin: '0 auto 36px', maxWidth: 580 }}>
           {t('heroText')}
         </p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
           <HeroAuthLinks primaryStyle={heroPrimaryStyle} secondaryStyle={{ background: C.bg, color: C.fg, border: `1.5px solid ${C.borderStrong}`, padding: '13px 22px', borderRadius: 10, fontSize: 15, fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }} generatorLabel={t('heroCta')} accountLabel={t('heroSecondary')} dashboardLabel={t('toDashboard')} />
-        </div>
-        <div style={{ display: 'inline-flex', gap: 24, fontSize: 13, color: C.muted, fontWeight: 500, flexWrap: 'wrap', justifyContent: 'center' }}>
-          {(t.raw('heroBadges') as string[]).map(b => (
-            <span key={b} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><CheckIcon small /> {b}</span>
-          ))}
         </div>
       </div>
     </section>

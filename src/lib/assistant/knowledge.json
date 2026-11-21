@@ -399,11 +399,6 @@
         "heroCta": "Vystavit fakturu bez registrace",
         "toDashboard": "Přejít do dashboardu",
         "heroSecondary": "Vytvořit účet zdarma",
-        "heroBadges": [
-          "Neomezeně faktur zdarma",
-          "Data si kdykoli stáhneš",
-          "Zruš kdykoliv"
-        ],
         "howKicker": "Jak to funguje",
         "howTitle": "Od vystavení faktury k úhradě",
         "howText": "Od vystavení po zaplacení. Podívej se, jak fakturace online ve Fakturu funguje.",
@@ -2729,11 +2724,6 @@
         "heroCta": "Create an invoice without signing up",
         "toDashboard": "Go to dashboard",
         "heroSecondary": "Create a free account",
-        "heroBadges": [
-          "Unlimited invoices free",
-          "Cancel anytime",
-          "Export your data anytime"
-        ],
         "howKicker": "How it works",
         "howTitle": "How to create an invoice online",
         "howText": "From dashboard to payment. See how the whole thing works.",
@@ -4803,11 +4793,6 @@
         "heroCta": "Rechnung ohne Registrierung erstellen",
         "toDashboard": "Zum Dashboard",
         "heroSecondary": "Kostenloses Konto erstellen",
-        "heroBadges": [
-          "Unbegrenzt Rechnungen kostenlos",
-          "Jederzeit kündbar",
-          "Daten jederzeit exportieren"
-        ],
         "howKicker": "So funktioniert es",
         "howTitle": "So erstellst du eine Online-Rechnung",
         "howText": "Vom Dashboard bis zur Zahlung. Sieh dir an, wie alles zusammenspielt.",
@@ -6973,11 +6958,6 @@
         "heroCta": "Créer une facture sans inscription",
         "toDashboard": "Aller au tableau de bord",
         "heroSecondary": "Créer un compte gratuit",
-        "heroBadges": [
-          "Factures illimitées gratuites",
-          "Résiliable à tout moment",
-          "Vos données exportables à tout moment"
-        ],
         "howKicker": "Comment ça marche",
         "howTitle": "Comment créer une facture en ligne",
         "howText": "Du tableau de bord au paiement. Découvrez comment tout fonctionne.",
@@ -9244,11 +9224,6 @@
         "heroCta": "Crear factura sin registrarse",
         "toDashboard": "Ir al panel de control",
         "heroSecondary": "Crear cuenta gratis",
-        "heroBadges": [
-          "Facturas ilimitadas gratis",
-          "Cancela cuando quieras",
-          "Exporta tus datos cuando quieras"
-        ],
         "howKicker": "Cómo funciona",
         "howTitle": "Cómo crear una factura online",
         "howText": "Desde el panel de control hasta el pago. Echa un vistazo a cómo funciona todo.",
@@ -11414,11 +11389,6 @@
         "heroCta": "Crea fattura senza registrazione",
         "toDashboard": "Vai alla dashboard",
         "heroSecondary": "Crea un account gratuito",
-        "heroBadges": [
-          "Fatture illimitate gratis",
-          "Annulla in qualsiasi momento",
-          "Esporta i tuoi dati quando vuoi"
-        ],
         "howKicker": "Come funziona",
         "howTitle": "Come creare una fattura online",
         "howText": "Dalla dashboard al pagamento. Scopri come funziona il tutto.",
@@ -13584,11 +13554,6 @@
         "heroCta": "Wystaw fakturę bez rejestracji",
         "toDashboard": "Przejdź do pulpitu nawigacyjnego",
         "heroSecondary": "Utwórz bezpłatne konto",
-        "heroBadges": [
-          "Nielimitowane faktury za darmo",
-          "Możesz zrezygnować w dowolnym momencie",
-          "Eksport danych w każdej chwili"
-        ],
         "howKicker": "Jak to działa",
         "howTitle": "Jak wystawić fakturę online",
         "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
@@ -15754,11 +15719,6 @@
         "heroCta": "Factuur maken zonder registratie",
         "toDashboard": "Ga naar het dashboard",
         "heroSecondary": "Gratis account aanmaken",
-        "heroBadges": [
-          "Onbeperkt facturen gratis",
-          "Op elk moment annuleren",
-          "Je gegevens altijd exporteren"
-        ],
         "howKicker": "Hoe het werkt",
         "howTitle": "Zo maak je een online factuur",
         "howText": "Van het dashboard tot de betaling. Bekijk hoe het allemaal werkt.",
@@ -17924,11 +17884,6 @@
         "heroCta": "Criar fatura sem registo",
         "toDashboard": "Ir para o painel",
         "heroSecondary": "Criar conta gratuita",
-        "heroBadges": [
-          "Faturas ilimitadas grátis",
-          "Podes cancelar a qualquer momento",
-          "Exporta os teus dados quando quiseres"
-        ],
         "howKicker": "Como funciona",
         "howTitle": "Como criar uma fatura online",
         "howText": "Do painel de controlo ao pagamento. Vê como tudo funciona.",
@@ -20094,11 +20049,6 @@
         "heroCta": "Vystaviť faktúru bez registrácie",
         "toDashboard": "Prejsť na hlavnú obrazovku",
         "heroSecondary": "Vytvoriť účet zadarmo",
-        "heroBadges": [
-          "Neobmedzený počet faktúr zadarmo",
-          "Zrušiť kedykoľvek",
-          "Údaje si kedykoľvek stiahnete"
-        ],
         "howKicker": "Ako to funguje",
         "howTitle": "Ako vystaviť faktúru online",
         "howText": "Od hlavnej obrazovky až po platbu. Pozrite sa, ako to celé funguje.",
