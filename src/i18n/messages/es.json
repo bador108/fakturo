@@ -2470,5 +2470,38 @@
       "pdf": "Descargar PDF",
       "close": "Cerrar"
     }
+  },
+  "proMonthOffer": {
+    "title": "El primer mes corre de nuestra cuenta",
+    "text": "Prueba Fakturo Pro un mes gratis. Después son {price} al mes y puedes cancelar cuando quieras.",
+    "cta": "Quiero un mes gratis",
+    "dismiss": "Cerrar el aviso",
+    "announcement": "Hay una oferta del primer mes de Fakturo Pro gratis.",
+    "dialogKicker": "Un mes por nuestra cuenta",
+    "dialogTitle": "Tu primer mes con Fakturo Pro",
+    "dialogAvailable": "Elige uno de los códigos disponibles. Cópialo e introdúcelo en el pago al activar Pro mensual.",
+    "dialogExhausted": "Los cinco códigos de un solo uso ya se han utilizado.",
+    "dialogUnavailable": "No se ha podido comprobar si quedan códigos. Inténtalo de nuevo.",
+    "priceFirst": "primer mes",
+    "priceThen": "luego {price} / mes",
+    "closeDialog": "Cerrar la oferta",
+    "codesLabel": "Códigos promocionales disponibles",
+    "copyCode": "Copiar el código {code}",
+    "codeLabel": "Código promocional {code}",
+    "copied": "Copiado",
+    "copying": "Copiando",
+    "copy": "Copiar",
+    "noticeDefault": "Cada código se puede usar una vez. Copiarlo no lo reserva.",
+    "noticeGone": "Este código ya no está disponible. Elige otro.",
+    "noticeChanged": "La disponibilidad ha cambiado. Elige un código de la lista actual.",
+    "noticeCopied": "El código está copiado. Pégalo en el campo de código promocional al pagar.",
+    "noticeManual": "Hemos seleccionado el código. Cópialo tú y pégalo al pagar.",
+    "checkout": "Seguir a Pro mensual",
+    "terms": "La oferta vale para activar una suscripción Pro mensual nueva. Tras el primer mes se renueva por {price} al mes hasta que la canceles. Puedes desactivarla cuando quieras en Ajustes. El proveedor de pago comprueba si el código sigue siendo válido.",
+    "exhaustedBody": "Puedes seguir usando Fakturo gratis o elegir un plan que te encaje.",
+    "unavailableBody": "No te hemos reservado ningún código. Cuando podamos comprobar la disponibilidad, verás aquí la oferta actual.",
+    "browsePlans": "Ver tarifas",
+    "retry": "Comprobar de nuevo la disponibilidad",
+    "retrying": "Comprobando la disponibilidad"
   }
 }

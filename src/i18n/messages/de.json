@@ -2470,5 +2470,38 @@
       "pdf": "PDF herunterladen",
       "close": "Schließen"
     }
+  },
+  "proMonthOffer": {
+    "title": "Der erste Monat geht auf uns",
+    "text": "Probier Fakturo Pro einen Monat kostenlos. Danach sind es {price} im Monat, und du kannst jederzeit kündigen.",
+    "cta": "Ich möchte den Gratis Monat",
+    "dismiss": "Hinweis schließen",
+    "announcement": "Es gibt ein Angebot für den ersten Monat Fakturo Pro kostenlos.",
+    "dialogKicker": "Ein Monat auf uns",
+    "dialogTitle": "Dein erster Monat mit Fakturo Pro",
+    "dialogAvailable": "Wähl einen der verfügbaren Codes. Kopier ihn und gib ihn an der Kasse ein, wenn du das monatliche Pro startest.",
+    "dialogExhausted": "Alle fünf einmaligen Codes wurden bereits verwendet.",
+    "dialogUnavailable": "Die Verfügbarkeit der Codes ließ sich gerade nicht prüfen. Versuch es bitte noch einmal.",
+    "priceFirst": "erster Monat",
+    "priceThen": "danach {price} / Monat",
+    "closeDialog": "Angebot schließen",
+    "codesLabel": "Verfügbare Aktionscodes",
+    "copyCode": "Code {code} kopieren",
+    "codeLabel": "Aktionscode {code}",
+    "copied": "Kopiert",
+    "copying": "Wird kopiert",
+    "copy": "Kopieren",
+    "noticeDefault": "Jeder Code kann einmal verwendet werden. Das Kopieren reserviert ihn nicht.",
+    "noticeGone": "Dieser Code ist nicht mehr verfügbar. Wähl einen anderen.",
+    "noticeChanged": "Die Verfügbarkeit hat sich geändert. Wähl einen Code aus der aktuellen Liste.",
+    "noticeCopied": "Der Code ist kopiert. Füg ihn im Aktionscode-Feld an der Kasse ein.",
+    "noticeManual": "Wir haben den Code markiert. Kopier ihn selbst und füg ihn an der Kasse ein.",
+    "checkout": "Weiter zum monatlichen Pro",
+    "terms": "Das Angebot gilt für die Aktivierung eines neuen monatlichen Pro-Abos. Nach dem ersten Monat verlängert es sich für {price} im Monat, bis du es kündigst. Ausschalten kannst du es jederzeit in den Einstellungen. Die Gültigkeit des Codes prüft der Zahlungsanbieter.",
+    "exhaustedBody": "Du kannst Fakturo weiter kostenlos nutzen oder einen Tarif wählen, der zu dir passt.",
+    "unavailableBody": "Wir haben keinen Code für dich reserviert. Sobald die Verfügbarkeit geprüft ist, siehst du hier das aktuelle Angebot.",
+    "browsePlans": "Tarife ansehen",
+    "retry": "Verfügbarkeit erneut prüfen",
+    "retrying": "Verfügbarkeit wird geprüft"
   }
 }

@@ -2470,5 +2470,38 @@
       "pdf": "Pobierz PDF",
       "close": "Zamknij"
     }
+  },
+  "proMonthOffer": {
+    "title": "Pierwszy miesiąc bierzemy na siebie",
+    "text": "Wypróbuj Fakturo Pro przez miesiąc za darmo. Potem to {price} miesięcznie i możesz zrezygnować w każdej chwili.",
+    "cta": "Chcę darmowy miesiąc",
+    "dismiss": "Zamknij ogłoszenie",
+    "announcement": "Mamy ofertę pierwszego miesiąca Fakturo Pro za darmo.",
+    "dialogKicker": "Miesiąc na nasz koszt",
+    "dialogTitle": "Twój pierwszy miesiąc z Fakturo Pro",
+    "dialogAvailable": "Wybierz jeden z dostępnych kodów. Skopiuj go i wpisz przy płatności, gdy włączasz miesięczne Pro.",
+    "dialogExhausted": "Wszystkie pięć kodów jednorazowych zostało już wykorzystanych.",
+    "dialogUnavailable": "Nie udało się teraz sprawdzić dostępności kodów. Spróbuj ponownie.",
+    "priceFirst": "pierwszy miesiąc",
+    "priceThen": "potem {price} / miesiąc",
+    "closeDialog": "Zamknij ofertę",
+    "codesLabel": "Dostępne kody promocyjne",
+    "copyCode": "Kopiuj kod {code}",
+    "codeLabel": "Kod promocyjny {code}",
+    "copied": "Skopiowano",
+    "copying": "Kopiowanie",
+    "copy": "Kopiuj",
+    "noticeDefault": "Każdy kod można użyć raz. Skopiowanie go nie rezerwuje go.",
+    "noticeGone": "Ten kod nie jest już dostępny. Wybierz inny.",
+    "noticeChanged": "Dostępność się zmieniła. Wybierz kod z aktualnej listy.",
+    "noticeCopied": "Kod jest skopiowany. Wklej go w pole kodu promocyjnego przy płatności.",
+    "noticeManual": "Zaznaczyliśmy kod. Skopiuj go samodzielnie i wklej przy płatności.",
+    "checkout": "Przejdź do miesięcznego Pro",
+    "terms": "Oferta dotyczy aktywacji nowej miesięcznej subskrypcji Pro. Po pierwszym miesiącu odnawia się za {price} miesięcznie, dopóki jej nie anulujesz. Możesz ją wyłączyć w każdej chwili w Ustawieniach. Ważność kodu sprawdza bramka płatności.",
+    "exhaustedBody": "Możesz dalej korzystać z Fakturo za darmo albo wybrać plan, który Ci pasuje.",
+    "unavailableBody": "Nie zarezerwowaliśmy Ci kodu. Gdy uda się sprawdzić dostępność, zobaczysz tu aktualną ofertę.",
+    "browsePlans": "Zobacz plany",
+    "retry": "Sprawdź dostępność ponownie",
+    "retrying": "Sprawdzamy dostępność"
   }
 }

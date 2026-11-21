@@ -2470,5 +2470,38 @@
       "pdf": "PDF downloaden",
       "close": "Sluiten"
     }
+  },
+  "proMonthOffer": {
+    "title": "De eerste maand is voor onze rekening",
+    "text": "Probeer Fakturo Pro een maand gratis. Daarna is het {price} per maand en je kunt op elk moment opzeggen.",
+    "cta": "Ik wil een gratis maand",
+    "dismiss": "Melding sluiten",
+    "announcement": "Er is een aanbieding voor de eerste maand Fakturo Pro gratis.",
+    "dialogKicker": "Een maand van ons",
+    "dialogTitle": "Je eerste maand met Fakturo Pro",
+    "dialogAvailable": "Kies een van de beschikbare codes. Kopieer hem en vul hem in bij het afrekenen als je maandelijkse Pro start.",
+    "dialogExhausted": "Alle vijf eenmalige codes zijn al gebruikt.",
+    "dialogUnavailable": "We konden nu niet controleren of er nog codes beschikbaar zijn. Probeer het opnieuw.",
+    "priceFirst": "eerste maand",
+    "priceThen": "daarna {price} / maand",
+    "closeDialog": "Aanbieding sluiten",
+    "codesLabel": "Beschikbare kortingscodes",
+    "copyCode": "Code {code} kopiëren",
+    "codeLabel": "Kortingscode {code}",
+    "copied": "Gekopieerd",
+    "copying": "Bezig met kopiëren",
+    "copy": "Kopiëren",
+    "noticeDefault": "Elke code kan één keer worden gebruikt. Kopiëren reserveert hem niet.",
+    "noticeGone": "Deze code is niet meer beschikbaar. Kies een andere.",
+    "noticeChanged": "De beschikbaarheid is gewijzigd. Kies een code uit de huidige lijst.",
+    "noticeCopied": "De code is gekopieerd. Plak hem in het veld voor de kortingscode bij het afrekenen.",
+    "noticeManual": "We hebben de code geselecteerd. Kopieer hem zelf en plak hem bij het afrekenen.",
+    "checkout": "Door naar maandelijkse Pro",
+    "terms": "De aanbieding geldt voor het starten van een nieuw maandelijks Pro-abonnement. Na de eerste maand wordt het verlengd voor {price} per maand tot je het opzegt. Je kunt het altijd uitzetten in Instellingen. De betaaldienst controleert of de code nog geldig is.",
+    "exhaustedBody": "Je kunt Fakturo blijven gebruiken zonder te betalen, of een plan kiezen dat bij je past.",
+    "unavailableBody": "We hebben geen code voor je gereserveerd. Zodra we de beschikbaarheid kunnen controleren, zie je hier de huidige aanbieding.",
+    "browsePlans": "Bekijk de tarieven",
+    "retry": "Beschikbaarheid opnieuw controleren",
+    "retrying": "Beschikbaarheid controleren"
   }
 }
