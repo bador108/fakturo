@@ -332,11 +332,6 @@
     "heroCta": "Criar fatura sem registo",
     "toDashboard": "Ir para o painel",
     "heroSecondary": "Criar conta gratuita",
-    "heroBadges": [
-      "Faturas ilimitadas grátis",
-      "Podes cancelar a qualquer momento",
-      "Exporta os teus dados quando quiseres"
-    ],
     "howKicker": "Como funciona",
     "howTitle": "Como criar uma fatura online",
     "howText": "Do painel de controlo ao pagamento. Vê como tudo funciona.",
@@ -418,7 +413,7 @@
       },
       {
         "q": "O Fakturo é novo — por que é que devia confiar nele?",
-        "a": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa. Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração. support@fakturo.online"
+        "a": "O Fakturo é gerido por Jiří Zahrádka, da República Checa. Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração. support@fakturo.online"
       },
       {
         "q": "Segue as regras fiscais do meu país?",
@@ -483,7 +478,7 @@
     ],
     "accountantTitle": "Tens um contabilista?",
     "accountantText": "Envia um link ao teu contabilista e ele descarrega tudo sozinho — UBL, Xero, QuickBooks, CSV e PDF. Sem voltar a digitar nada.",
-    "trustA": "O Fakturo é gerido por Jiří Zahrádka, número de empresa 29695759, República Checa.",
+    "trustA": "O Fakturo é gerido por Jiří Zahrádka, República Checa.",
     "trustB": "Descarrega faturas e clientes em CSV e cada fatura em PDF. Usamos cópias de segurança diárias encriptadas e verificámos a sua restauração.",
     "trustEu": "Base de dados em Londres (UK)",
     "trustEncrypted": "Encriptado em trânsito e em repouso",
@@ -1089,7 +1084,7 @@
     "trustItems": [
       {
         "title": "Responsável",
-        "text": "O Fakturo é gerido por Jiří Zahrádka, IČO 29695759, República Checa. A aplicação é feita por um único programador, por isso quem te responde é quem a constrói."
+        "text": "O Fakturo é gerido por Jiří Zahrádka, da República Checa. A aplicação é feita por um único programador, por isso quem te responde é quem a constrói."
       },
       {
         "title": "Onde estão os dados",

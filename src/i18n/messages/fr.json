@@ -195,11 +195,6 @@
     "heroCta": "Créer une facture sans inscription",
     "toDashboard": "Aller au tableau de bord",
     "heroSecondary": "Créer un compte gratuit",
-    "heroBadges": [
-      "Factures illimitées gratuites",
-      "Résiliable à tout moment",
-      "Vos données exportables à tout moment"
-    ],
     "howKicker": "Comment ça marche",
     "howTitle": "Comment créer une facture en ligne",
     "howText": "Du tableau de bord au paiement. Découvrez comment tout fonctionne.",
@@ -281,7 +276,7 @@
       },
       {
         "q": "Fakturo est récent : pourquoi lui faire confiance ?",
-        "a": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque. Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration. support@fakturo.online"
+        "a": "Fakturo est exploité par Jiří Zahrádka, en République tchèque. Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration. support@fakturo.online"
       },
       {
         "q": "Respecte-t-il les règles fiscales de mon pays ?",
@@ -346,7 +341,7 @@
     ],
     "accountantTitle": "Vous avez un comptable ?",
     "accountantText": "Envoyez un lien à votre comptable : il télécharge tout lui-même — UBL, Xero, QuickBooks, CSV et PDF. Sans rien ressaisir.",
-    "trustA": "Fakturo est exploité par Jiří Zahrádka, numéro d’entreprise 29695759, République tchèque.",
+    "trustA": "Fakturo est exploité par Jiří Zahrádka, République tchèque.",
     "trustB": "Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration.",
     "trustEu": "Base de données à Londres (UK)",
     "trustEncrypted": "Chiffrées en transit et au repos",
@@ -1089,7 +1084,7 @@
     "trustItems": [
       {
         "title": "Éditeur",
-        "text": "Fakturo est exploité par Jiří Zahrádka, IČO 29695759, République tchèque. Un seul développeur construit l’application : c’est donc lui qui répond à vos messages."
+        "text": "Fakturo est exploité par Jiří Zahrádka, en République tchèque. Un seul développeur construit l’application : c’est donc lui qui répond à vos messages."
       },
       {
         "title": "Où sont les données",

@@ -288,11 +288,6 @@
     "heroCta": "Vystavit fakturu bez registrace",
     "toDashboard": "Přejít do dashboardu",
     "heroSecondary": "Vytvořit účet zdarma",
-    "heroBadges": [
-      "Neomezeně faktur zdarma",
-      "Data si kdykoli stáhneš",
-      "Zruš kdykoliv"
-    ],
     "howKicker": "Jak to funguje",
     "howTitle": "Od vystavení faktury k úhradě",
     "howText": "Od vystavení po zaplacení. Podívej se, jak fakturace online ve Fakturu funguje.",
@@ -390,7 +385,7 @@
       },
       {
         "q": "Fakturo je nové — proč bych mu měl věřit?",
-        "a": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika. Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu. support@fakturo.online"
+        "a": "Fakturo provozuje Jiří Zahrádka z České republiky. Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu. support@fakturo.online"
       },
       {
         "q": "Funguje to s českou legislativou?",
@@ -455,7 +450,7 @@
     ],
     "accountantTitle": "Máš účetní?",
     "accountantText": "Pošli účetní odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA nebo Helios, UBL, CSV i PDF. Bez ručního přepisování.",
-    "trustA": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika.",
+    "trustA": "Fakturo provozuje Jiří Zahrádka, Česká republika.",
     "trustB": "Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu.",
     "trustEu": "Databáze v Londýně (UK)",
     "trustEncrypted": "Šifrovaný přenos i uložení",
@@ -1203,7 +1198,7 @@
     "trustItems": [
       {
         "title": "Provozovatel",
-        "text": "Fakturo provozuje Jiří Zahrádka, IČO 29695759, Česká republika. Aplikaci vyvíjí jeden vývojář, takže na zprávy odpovídá přímo ten, kdo ji staví."
+        "text": "Fakturo provozuje Jiří Zahrádka z České republiky. Aplikaci vyvíjí jeden vývojář, takže na zprávy odpovídá přímo ten, kdo ji staví."
       },
       {
         "title": "Kde jsou data",

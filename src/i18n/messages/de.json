@@ -195,11 +195,6 @@
     "heroCta": "Rechnung ohne Registrierung erstellen",
     "toDashboard": "Zum Dashboard",
     "heroSecondary": "Kostenloses Konto erstellen",
-    "heroBadges": [
-      "Unbegrenzt Rechnungen kostenlos",
-      "Jederzeit kündbar",
-      "Daten jederzeit exportieren"
-    ],
     "howKicker": "So funktioniert es",
     "howTitle": "So erstellst du eine Online-Rechnung",
     "howText": "Vom Dashboard bis zur Zahlung. Sieh dir an, wie alles zusammenspielt.",
@@ -281,7 +276,7 @@
       },
       {
         "q": "Fakturo ist neu – warum sollte ich ihm vertrauen?",
-        "a": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben. Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft. support@fakturo.online"
+        "a": "Fakturo wird von Jiří Zahrádka aus Tschechien betrieben. Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft. support@fakturo.online"
       },
       {
         "q": "Hält sich Fakturo an die Steuerregeln meines Landes?",
@@ -346,7 +341,7 @@
     ],
     "accountantTitle": "Hast du eine Steuerberatung?",
     "accountantText": "Schick deiner Buchhaltung einen Link, und sie lädt alles selbst herunter – UBL, Xero, QuickBooks, CSV und PDF. Ohne Abtippen.",
-    "trustA": "Fakturo wird von Jiří Zahrádka, Unternehmens-ID 29695759, Tschechien, betrieben.",
+    "trustA": "Fakturo wird von Jiří Zahrádka, Tschechien, betrieben.",
     "trustB": "Lade Rechnungen und Kunden als CSV sowie jede Rechnung als PDF herunter. Wir nutzen verschlüsselte tägliche Backups und haben die Wiederherstellung geprüft.",
     "trustEu": "Datenbank in London (UK)",
     "trustEncrypted": "Verschlüsselt bei Übertragung und Speicherung",
@@ -1089,7 +1084,7 @@
     "trustItems": [
       {
         "title": "Betreiber",
-        "text": "Fakturo wird von Jiří Zahrádka betrieben, IČO 29695759, Tschechien. Ein einzelner Entwickler baut die App – auf Nachrichten antwortet also direkt der, der sie entwickelt."
+        "text": "Fakturo wird von Jiří Zahrádka aus Tschechien betrieben. Ein einzelner Entwickler baut die App – auf Nachrichten antwortet also direkt der, der sie entwickelt."
       },
       {
         "title": "Wo die Daten liegen",

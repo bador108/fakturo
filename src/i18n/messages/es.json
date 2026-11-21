@@ -332,11 +332,6 @@
     "heroCta": "Crear factura sin registrarse",
     "toDashboard": "Ir al panel de control",
     "heroSecondary": "Crear cuenta gratis",
-    "heroBadges": [
-      "Facturas ilimitadas gratis",
-      "Cancela cuando quieras",
-      "Exporta tus datos cuando quieras"
-    ],
     "howKicker": "Cómo funciona",
     "howTitle": "Cómo crear una factura online",
     "howText": "Desde el panel de control hasta el pago. Echa un vistazo a cómo funciona todo.",
@@ -418,7 +413,7 @@
       },
       {
         "q": "Fakturo Es nueva... ¿por qué debería confiar en ella?",
-        "a": "Fakturo está operado por Jiří Zahrádka, número de empresa 29695759, República Checa. Descarga facturas y clientes en CSV, y cada factura en PDF. Usamos copias de seguridad diarias cifradas y hemos verificado su restauración. support@fakturo.online"
+        "a": "Fakturo está operado por Jiří Zahrádka, de la República Checa. Descarga facturas y clientes en CSV, y cada factura en PDF. Usamos copias de seguridad diarias cifradas y hemos verificado su restauración. support@fakturo.online"
       },
       {
         "q": "¿Cumple con la normativa fiscal de mi país?",
@@ -483,7 +478,7 @@
     ],
     "accountantTitle": "¿Tienes un contable?",
     "accountantText": "Envía un enlace a tu gestor y lo descarga todo por su cuenta: UBL, Xero, QuickBooks, CSV y PDF. Sin volver a teclear nada.",
-    "trustA": "Fakturo está operado por Jiří Zahrádka, número de empresa 29695759, República Checa.",
+    "trustA": "Fakturo está operado por Jiří Zahrádka, República Checa.",
     "trustB": "Descarga facturas y clientes en CSV, y cada factura en PDF. Usamos copias de seguridad diarias cifradas y hemos verificado su restauración.",
     "trustEu": "Base de datos en Londres (UK)",
     "trustEncrypted": "Cifrado tanto en tránsito como en reposo",
@@ -1089,7 +1084,7 @@
     "trustItems": [
       {
         "title": "Responsable",
-        "text": "Fakturo lo gestiona Jiří Zahrádka, IČO 29695759, República Checa. La app la desarrolla una sola persona, así que te responde directamente quien la construye."
+        "text": "Fakturo lo gestiona Jiří Zahrádka, de la República Checa. La app la desarrolla una sola persona, así que te responde directamente quien la construye."
       },
       {
         "title": "Dónde están los datos",

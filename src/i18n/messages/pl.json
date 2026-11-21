@@ -332,11 +332,6 @@
     "heroCta": "Wystaw fakturę bez rejestracji",
     "toDashboard": "Przejdź do pulpitu nawigacyjnego",
     "heroSecondary": "Utwórz bezpłatne konto",
-    "heroBadges": [
-      "Nielimitowane faktury za darmo",
-      "Możesz zrezygnować w dowolnym momencie",
-      "Eksport danych w każdej chwili"
-    ],
     "howKicker": "Jak to działa",
     "howTitle": "Jak wystawić fakturę online",
     "howText": "Od pulpitu nawigacyjnego po płatności. Zobacz, jak to wszystko działa.",
@@ -418,7 +413,7 @@
       },
       {
         "q": "Fakturo To nowość – dlaczego miałbym jej zaufać?",
-        "a": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy. Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie. support@fakturo.online"
+        "a": "Operatorem Fakturo jest Jiří Zahrádka z Czech. Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie. support@fakturo.online"
       },
       {
         "q": "Czy aplikacja jest zgodna z przepisami podatkowymi w moim kraju?",
@@ -483,7 +478,7 @@
     ],
     "accountantTitle": "Masz księgowego?",
     "accountantText": "Wyślij księgowej link, a sama pobierze wszystko — UBL, Xero, QuickBooks, CSV i PDF. Bez przepisywania.",
-    "trustA": "Operatorem Fakturo jest Jiří Zahrádka, numer firmy 29695759, Czechy.",
+    "trustA": "Operatorem Fakturo jest Jiří Zahrádka, Czechy.",
     "trustB": "Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie.",
     "trustEu": "Baza danych w Londynie (UK)",
     "trustEncrypted": "Dane są szyfrowane zarówno podczas przesyłania, jak i przechowywania",
@@ -1089,7 +1084,7 @@
     "trustItems": [
       {
         "title": "Operator",
-        "text": "Fakturo prowadzi Jiří Zahrádka, IČO 29695759, Czechy. Aplikację rozwija jeden programista, więc na wiadomości odpowiada bezpośrednio ten, kto ją tworzy."
+        "text": "Fakturo prowadzi Jiří Zahrádka z Czech. Aplikację rozwija jeden programista, więc na wiadomości odpowiada bezpośrednio ten, kto ją tworzy."
       },
       {
         "title": "Gdzie są dane",
