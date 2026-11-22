@@ -6,7 +6,8 @@ import { Calculator, Info } from 'lucide-react'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { ProUpsell } from '@/components/ProUpsell'
 import {
-  FLAT_EXPENSE_OPTIONS, calcBreakdown, calcFlatTax, flatExpenses, rulesFor, type Breakdown,
+  FLAT_EXPENSE_OPTIONS, SITUATIONS, clampMonths, decisiveAmount, estimate, minimumAdvances, rulesFor,
+  type Breakdown, type Situation,
 } from '@/lib/taxEstimate'
 
 interface TaxData {
@@ -62,20 +63,19 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
   const [expenses, setExpenses] = useState(String(data ? scale(data.expenses) : 0))
   const [flatPct, setFlatPct] = useState(60)
   const [vatPayer, setVatPayer] = useState(data?.vatPayer ?? false)
+  const [situation, setSituation] = useState<Situation>('main')
+  const [months, setMonths] = useState('12')
+  // Odkud jsou čísla ve vstupech: dosavadní stav (jen část roku), odhad na celý rok, nebo ruční zadání.
+  const [mode, setMode] = useState<'actual' | 'projection' | 'custom'>(initialProjected ? 'projection' : 'actual')
 
+  const monthCount = clampMonths(parseAmount(months) || 12)
   const result = useMemo(() => {
     const inc = parseAmount(income)
-    const actual = calcBreakdown(inc, parseAmount(expenses), rules)
-    const flatExp = calcBreakdown(inc, flatExpenses(inc, flatPct), rules)
-    const flatTax = calcFlatTax(inc, vatPayer, flatPct, rules)
-    const options: { key: string; label: string; total: number }[] = [
-      { key: 'actual', label: t('cz.actualLabel'), total: actual.total },
-      { key: 'flatExp', label: t('cz.flatExpLabel', { pct: flatPct }), total: flatExp.total },
-    ]
-    if (flatTax.eligible) options.push({ key: 'flatTax', label: t('cz.flatTaxLabel', { band: flatTax.band ?? 1 }), total: flatTax.yearly })
-    const best = options.reduce((a, b) => (b.total < a.total ? b : a))
-    return { inc, actual, flatExp, flatTax, options, best }
-  }, [income, expenses, flatPct, vatPayer, rules, t])
+    return { inc, ...estimate(inc, parseAmount(expenses), flatPct, vatPayer, rules, { situation, months: monthCount }) }
+  }, [income, expenses, flatPct, vatPayer, rules, situation, monthCount])
+
+  const labelFor = (key: string) =>
+    key === 'actual' ? t('cz.actualLabel') : key === 'flatExp' ? t('cz.flatExpLabel', { pct: flatPct }) : t('cz.flatTaxLabel', { band: result.flatTax.band ?? 1 })
 
   if (!isPaidPlan || !data) {
     return (
@@ -93,10 +93,21 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
     )
   }
 
-  const setActual = () => { setIncome(String(data.incomePaid)); setExpenses(String(data.expenses)) }
-  const setProjection = () => { setIncome(String(Math.round(data.incomePaid / yearFraction))); setExpenses(String(Math.round(data.expenses / yearFraction))) }
-  const monthly = Math.round(result.best.total / 12)
+  const setActual = () => { setIncome(String(data.incomePaid)); setExpenses(String(data.expenses)); setMode('actual') }
+  const setProjection = () => { setIncome(String(Math.round(data.incomePaid / yearFraction))); setExpenses(String(Math.round(data.expenses / yearFraction))); setMode('projection') }
+  const monthly = Math.round(result.best.total / monthCount)
   const share = result.inc > 0 ? Math.round((result.best.total / result.inc) * 100) : 0
+  // Poměr k příjmům dává smysl jen u příjmů za celý rok; dosavadní stav je jen část roku, pojistné ale roční.
+  const lowestKeys = result.options.filter(o => o.total === result.best.total).map(o => o.key)
+  const bestLabel = lowestKeys.length === 2 && lowestKeys.includes('actual') && lowestKeys.includes('flatExp') ? t('cz.tieLabel') : labelFor(result.best.key)
+  const bestBreakdown = result.best.key === 'flatExp' ? result.flatExp : result.actual
+  const minimumDriven = result.best.key === 'flatTax' || bestBreakdown.socialAtMin || bestBreakdown.healthAtMin
+  const partialYear = mode === 'actual' && yearFraction < 1 && minimumDriven
+  const advances = minimumAdvances(rules)
+  const showAdvances = situation === 'main' && monthCount === 12 && result.best.key !== 'flatTax' && bestBreakdown.socialAtMin && bestBreakdown.healthAtMin
+  const finalMinimum = bestBreakdown.social + bestBreakdown.health
+  const modeButton = (active: boolean) =>
+    `rounded-md border px-2.5 py-1 transition ${active ? 'border-slate-800 bg-slate-900 text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`
 
   const rows: { label: string; pick: (b: Breakdown) => number; total?: boolean }[] = [
     { label: t('cz.rowExpenses'), pick: b => b.expenses },
@@ -135,18 +146,42 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
           </div>
           <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">{fmt(result.best.total)}</p>
           <p className="mt-1 text-sm text-slate-500">
-            {result.best.label}
-            {result.inc > 0 && <> · {t('cz.share', { share })} · {t.rich('cz.setAside', { amount: fmt(monthly), b: chunks => <strong className="text-slate-800">{chunks}</strong> })}</>}
+            {bestLabel}
+            {result.inc > 0 && !partialYear && <> · {t('cz.share', { share })}</>}
+            {result.inc > 0 && <> · {t.rich('cz.setAside', { amount: fmt(monthly), b: chunks => <strong className="text-slate-800">{chunks}</strong> })}</>}
           </p>
+          {result.tie && result.tieAtMinimum && (
+            <p className="mt-3 text-xs text-slate-500 leading-relaxed">{t('cz.tieMinimum')}</p>
+          )}
+          {partialYear && result.inc > 0 && (
+            <p className="mt-3 text-xs text-slate-500 leading-relaxed">{t('cz.partialYearNote')}</p>
+          )}
+          {data.incomePending > 0 && (
+            <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500 leading-relaxed">
+              {t.rich('cz.pendingNote', { amount: fmt(data.incomePending), b: chunks => <strong className="text-slate-700">{chunks}</strong> })}
+            </p>
+          )}
         </div>
+        {showAdvances && (
+          <div className="mt-4 rounded-2xl border border-slate-100 bg-white p-5 text-xs text-slate-500 leading-relaxed shadow-sm">
+            <p className="font-medium text-slate-700">{t('cz.advancesTitle')}</p>
+            <p className="mt-1">
+              {t('cz.advancesNote', {
+                social: fmt(advances.social), health: fmt(advances.health), total: fmt(advances.total),
+                final: fmt(finalMinimum), diff: fmt(advances.total - finalMinimum), refund: fmt(advances.socialRefundH1),
+                h1: fmt(rules.social.minAdvances[0].amount), h2: fmt(rules.social.minMonthly), healthMonthly: fmt(rules.health.minMonthly), year,
+              })}
+            </p>
+          </div>
+        )}
         </div>
         <div className="min-w-0 space-y-6 xl:order-1">
         <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-slate-800">{t('inputs')}</h2>
             <div className="flex gap-2 text-xs">
-              <button onClick={setActual} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">{t('actual')}</button>
-              <button onClick={setProjection} className="rounded-md border border-slate-200 px-2.5 py-1 text-slate-600 hover:bg-slate-50 transition">{t('projection')}</button>
+              <button type="button" onClick={setActual} aria-pressed={mode === 'actual'} className={modeButton(mode === 'actual')}>{t('actual')}</button>
+              <button type="button" onClick={setProjection} aria-pressed={mode === 'projection'} className={modeButton(mode === 'projection')}>{t('projection')}</button>
             </div>
           </div>
 
@@ -154,15 +189,48 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
             <NumberField
               label={t('cz.income')}
               value={income}
-              onChange={setIncome}
+              onChange={v => { setIncome(v); setMode('custom') }}
               hint={t('cz.incomeHint', { year, count: data.paidCount, paid: fmt(data.incomePaid), pending: fmt(data.incomePending) })}
             />
             <NumberField
               label={t('cz.expenses')}
               value={expenses}
-              onChange={setExpenses}
+              onChange={v => { setExpenses(v); setMode('custom') }}
               hint={t('cz.expensesHint', { year, count: data.expenseCount, amount: fmt(data.expenses) })}
             />
+            <div>
+              <label htmlFor="tax-situation" className="block text-xs font-medium text-slate-600 mb-1">{t('cz.situation')}</label>
+              <select
+                id="tax-situation"
+                value={situation}
+                onChange={e => setSituation(e.target.value as Situation)}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
+              >
+                {SITUATIONS.map(s => <option key={s} value={s}>{t(`cz.situations.${s}`)}</option>)}
+              </select>
+              <p className="text-xs text-slate-400 mt-1">
+                {t(`cz.situationHints.${situation}`, {
+                  startingMin: fmt(rules.social.startingMinMonthly),
+                  decisive: fmt(decisiveAmount(rules, monthCount)),
+                  secondaryMin: fmt(rules.social.secondaryMinMonthly),
+                })}
+              </p>
+            </div>
+            <div>
+              <label htmlFor="tax-months" className="block text-xs font-medium text-slate-600 mb-1">{t('cz.months', { year })}</label>
+              <input
+                id="tax-months"
+                type="number"
+                min={1}
+                max={12}
+                inputMode="numeric"
+                value={months}
+                onChange={e => setMonths(e.target.value)}
+                onBlur={() => setMonths(String(monthCount))}
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-brand"
+              />
+              <p className="text-xs text-slate-400 mt-1">{t('cz.monthsHint')}</p>
+            </div>
             <div>
               <label className="block text-xs font-medium text-slate-600 mb-1">{t('cz.flatExpenses')}</label>
               <select
@@ -212,6 +280,9 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
               })}
             </tbody>
           </table>
+          {(result.actual.socialExempt || result.flatExp.socialExempt) && (
+            <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">{t('cz.socialExempt', { amount: fmt(decisiveAmount(rules, monthCount)) })}</p>
+          )}
           {!result.flatTax.eligible && result.flatTax.reason && (
             <p className="px-5 py-3 text-xs text-slate-400 border-t border-slate-100">{t(`cz.reasons.${result.flatTax.reason}`)}</p>
           )}
@@ -224,8 +295,8 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
         </div>
 
         <div className="text-xs text-slate-400 leading-relaxed space-y-1 pb-6">
-          <p>{t('cz.rates', { year: rules.year, threshold: fmt(rules.higherTaxThreshold), credit: fmt(rules.taxpayerCredit), socialMin: fmt(rules.social.minMonthly), healthMin: fmt(rules.health.minMonthly) })}</p>
-          <p>{t('cz.basis')}</p>
+          <p>{t('cz.rates', { year: rules.year, threshold: fmt(rules.higherTaxThreshold), credit: fmt(rules.taxpayerCredit), socialMinH1: fmt(rules.social.minAdvances[0].amount), socialMin: fmt(rules.social.minMonthly), healthMin: fmt(rules.health.minMonthly) })}</p>
+          <p>{t('cz.basis', { year })}</p>
         </div>
         </div>
       </div>

@@ -1549,7 +1549,7 @@
           "actualLabel": "Skutečné výdaje",
           "flatExpLabel": "Výdajový paušál {pct} %",
           "flatTaxLabel": "Paušální daň ({band}. pásmo)",
-          "disclaimer": "Je to odhad, ne daňové přiznání. Předpokládá hlavní činnost a zahrnuje základní slevu na poplatníka, ale žádné další slevy ani odpočty. Ve své konkrétní situaci se poraď s daňovým poradcem.",
+          "disclaimer": "Je to odhad, ne daňové přiznání. Počítá se základní slevou na poplatníka, ale bez dalších slev a odpočtů. Svou situaci (hlavní, začínající nebo vedlejší činnost, student) vyber níže. Ve své konkrétní situaci se poraď s daňovým poradcem.",
           "lowest": "Nejnižší odhad odvodů",
           "share": "zhruba {share} % příjmů",
           "setAside": "odkládej asi <b>{amount}</b> měsíčně",
@@ -1571,8 +1571,8 @@
           "rowTotal": "Celkem za rok",
           "notEligible": "nelze",
           "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
-          "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
+          "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku, minimální záloha při hlavní činnosti {socialMinH1} do června a {socialMin} od července; roční minimum se počítá z nižší částky za celý rok. Zdravotní 13,5 % z 50 % zisku, minimální záloha {healthMin} měsíčně.",
+          "basis": "Příjmy jsou zaplacené faktury s datem vystavení v roce {year}. Pro daň i pojistné ale rozhoduje den, kdy platba přišla, a datum zaplacení zatím neukládáme. Faktura vystavená v prosinci a zaplacená v lednu se proto může započítat do jiného roku. Nezaplacené faktury se nepočítají.",
           "flatOptions": {
             "30": "30 % (příjmy z nájmu)",
             "40": "40 % (svobodná povolání, autorské honoráře)",
@@ -1582,8 +1582,31 @@
           "reasons": {
             "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
             "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
-            "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
-          }
+            "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou.",
+            "employed": "Kdo k 1. lednu pracuje jako zaměstnanec, do paušálního režimu vstoupit nemůže (výjimkou jsou jen příjmy zdaněné srážkovou daní)."
+          },
+          "situation": "Tvoje situace",
+          "situations": {
+            "main": "Hlavní činnost",
+            "starting": "Začínající OSVČ (hlavní činnost)",
+            "secondary": "Vedlejší činnost při zaměstnání",
+            "stateInsured": "Student, důchodce, rodič s dítětem do 4 let"
+          },
+          "situationHints": {
+            "main": "Minimální pojistné se platí, i když je zisk nízký.",
+            "starting": "Platí v roce zahájení a ve dvou dalších letech, pokud jsi předchozích 20 let nepodnikal(a). Minimální záloha na sociální je {startingMin} měsíčně, zdravotní minimum se nesnižuje.",
+            "secondary": "Zaměstnání s pojištěním aspoň z minimální mzdy. Sociální se platí, až když zisk dosáhne rozhodné částky {decisive}, zdravotní nemá minimum. Slevu na poplatníka bereme jako uplatněnou u zaměstnavatele.",
+            "stateInsured": "Zdravotní za tebe platí stát, takže nemá minimum. Sociální bereme jako vedlejší činnost (student do 26 let, důchodce, péče o dítě do 4 let): platí se až od zisku {decisive}. Pokud tvůj důvod vedlejší činnost nezakládá, vyber hlavní činnost."
+          },
+          "months": "Měsíců podnikání v roce {year}",
+          "monthsHint": "Minima i rozhodná částka se krátí za každý celý měsíc bez činnosti.",
+          "tieLabel": "Skutečné výdaje i paušál vycházejí stejně",
+          "tieMinimum": "Pojistné je na minimu a daň po slevě na poplatníka vychází nulová, takže výše výdajů na výsledku nic nemění.",
+          "partialYearNote": "Příjmy jsou zatím jen za část roku, ale pojistné je roční minimum, proto poměr k příjmům neukazujeme. Pro poměr přepni na Odhad na celý rok.",
+          "pendingNote": "Na zaplacení čeká <b>{amount}</b>. Do příjmů se nepočítá, dokud peníze nepřijdou. Rozhoduje den přijetí platby, takže co přijde až v příštím roce, patří do příštího roku.",
+          "advancesTitle": "Zálohy během roku a konečné pojistné",
+          "advancesNote": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (do června {h1}, od července {h2} měsíčně) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože nižší sociální minimum se v přehledu počítá za celý rok a zdravotní se zaokrouhluje jen jednou za rok. Rozdíl {diff} je přeplatek, který se po podání přehledů vrací na žádost nebo započte na další zálohy. O vrácení {refund} za leden až červen můžeš ČSSZ požádat už do 31. 12. {year}.",
+          "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí."
         }
       },
       "dashboard": {
@@ -2385,6 +2408,39 @@
           "pdf": "Stáhnout PDF",
           "close": "Zavřít"
         }
+      },
+      "proMonthOffer": {
+        "title": "První měsíc na nás",
+        "text": "Vyzkoušej Fakturo Pro celý měsíc zdarma. Potom {price} měsíčně, zrušíš kdykoli.",
+        "cta": "Chci měsíc zdarma",
+        "dismiss": "Zavřít oznámení",
+        "announcement": "Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.",
+        "dialogKicker": "Měsíc na nás",
+        "dialogTitle": "Tvůj první měsíc s Fakturo Pro",
+        "dialogAvailable": "Vyber si jeden z dostupných kódů. Zkopíruj ho a zadej v platební bráně při aktivaci měsíčního Pro.",
+        "dialogExhausted": "Všech pět jednorázových kódů už bylo uplatněných.",
+        "dialogUnavailable": "Dostupnost kódů se nyní nepodařilo ověřit. Zkus to prosím znovu.",
+        "priceFirst": "první měsíc",
+        "priceThen": "poté {price} / měsíc",
+        "closeDialog": "Zavřít nabídku",
+        "codesLabel": "Dostupné promo kódy",
+        "copyCode": "Zkopírovat kód {code}",
+        "codeLabel": "Promo kód {code}",
+        "copied": "Zkopírováno",
+        "copying": "Kopírujeme",
+        "copy": "Zkopírovat",
+        "noticeDefault": "Každý kód lze uplatnit jednou. Zkopírování kód nerezervuje.",
+        "noticeGone": "Tento kód už není dostupný. Vyber si jiný.",
+        "noticeChanged": "Dostupnost se mezitím změnila. Vyber si kód z aktuálního seznamu.",
+        "noticeCopied": "Kód je zkopírovaný. Vlož ho do pole pro promo kód v platební bráně.",
+        "noticeManual": "Kód jsme označili. Zkopíruj ho ručně a vlož ho v platební bráně.",
+        "checkout": "Pokračovat k měsíčnímu Pro",
+        "terms": "Nabídka platí pro aktivaci nového měsíčního předplatného Pro. Po prvním měsíci se předplatné obnoví za {price} měsíčně, dokud ho nezrušíš. Vypnout ho můžeš kdykoliv v Nastavení. Platnost kódu ověří platební brána.",
+        "exhaustedBody": "Fakturo můžeš dál používat zdarma nebo si vybrat plán, který ti sedne.",
+        "unavailableBody": "Žádný kód jsme ti nezarezervovali. Po ověření tady uvidíš aktuální nabídku.",
+        "browsePlans": "Prohlédnout tarify",
+        "retry": "Ověřit dostupnost znovu",
+        "retrying": "Ověřujeme dostupnost"
       }
     },
     "en": {
@@ -3756,7 +3812,7 @@
           "actualLabel": "Actual expenses",
           "flatExpLabel": "Flat-rate expenses {pct}%",
           "flatTaxLabel": "Flat tax (band {band})",
-          "disclaimer": "This is an estimate, not a tax return. It assumes this is your main activity and includes the basic taxpayer credit, with no other credits or deductions. For your specific situation, talk to an accountant.",
+          "disclaimer": "This is an estimate, not a tax return. It includes the basic taxpayer credit but no other credits or deductions. Pick your situation below (main, starting or secondary activity, student). For your specific situation, talk to an accountant.",
           "lowest": "Lowest estimated tax and contributions",
           "share": "about {share}% of income",
           "setAside": "set aside about <b>{amount}</b> a month",
@@ -3778,8 +3834,8 @@
           "rowTotal": "Total for the year",
           "notEligible": "n/a",
           "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
-          "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
+          "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit; the minimum advance for a main activity is {socialMinH1} until June and {socialMin} from July, and the yearly minimum uses the lower amount for the whole year. Health insurance is 13.5% of 50% of profit, minimum advance {healthMin} a month.",
+          "basis": "Income means paid invoices issued in {year}. For tax and insurance, though, what counts is the day the payment arrived, and we don’t store the payment date yet. An invoice issued in December and paid in January can therefore land in the wrong year. Unpaid invoices aren’t counted.",
           "flatOptions": {
             "30": "30% (rental income)",
             "40": "40% (liberal professions, author royalties)",
@@ -3789,8 +3845,31 @@
           "reasons": {
             "vatPayer": "VAT payers can’t join the flat-tax regime.",
             "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
-            "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
-          }
+            "over": "Income above CZK 2 million doesn’t fit the flat-tax regime.",
+            "employed": "Anyone employed on 1 January can’t join the flat-tax regime (only income taxed by withholding is an exception)."
+          },
+          "situation": "Your situation",
+          "situations": {
+            "main": "Main activity",
+            "starting": "Newly self-employed (main activity)",
+            "secondary": "Side activity next to a job",
+            "stateInsured": "Student, pensioner, parent of a child under 4"
+          },
+          "situationHints": {
+            "main": "The minimum contributions apply even when profit is low.",
+            "starting": "Applies in the year you start and the two years after, if you weren’t self-employed in the previous 20 years. The minimum social advance is {startingMin} a month; the health minimum stays the same.",
+            "secondary": "A job with contributions from at least the minimum wage. Social insurance only applies once profit reaches the threshold of {decisive}; health insurance has no minimum. We assume your employer already applies the taxpayer credit.",
+            "stateInsured": "The state pays your health insurance, so there’s no minimum. Social insurance follows the side-activity rules (student under 26, pensioner, caring for a child under 4): it only applies from a profit of {decisive}. If your reason doesn’t make it a side activity, pick main activity."
+          },
+          "months": "Months self-employed in {year}",
+          "monthsHint": "Minimums and the threshold drop for every full month without activity.",
+          "tieLabel": "Actual and flat-rate expenses come out the same",
+          "tieMinimum": "Insurance is at the minimum and income tax is zero after the taxpayer credit, so your expenses don’t change the result.",
+          "partialYearNote": "Income only covers part of the year so far, while insurance is a yearly minimum, so we don’t show the share of income. Switch to Full-year estimate to see it.",
+          "pendingNote": "<b>{amount}</b> is awaiting payment. It isn’t counted as income until the money arrives. What counts is the day the payment comes in, so anything paid next year belongs to next year.",
+          "advancesTitle": "Advances during the year vs. final insurance",
+          "advancesNote": "On minimum advances you pay {total} a year: social {social} ({h1} a month until June, {h2} from July) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because the lower social minimum is applied to the whole year in the annual statement and health insurance is rounded only once a year. The difference of {diff} is an overpayment that is refunded on request or credited to future advances after you file the statements. You can already ask ČSSZ to refund the {refund} for January to June, by 31 Dec {year}.",
+          "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year."
         }
       },
       "dashboard": {
@@ -4592,6 +4671,39 @@
           "pdf": "Download PDF",
           "close": "Close"
         }
+      },
+      "proMonthOffer": {
+        "title": "Your first month is on us",
+        "text": "Try Fakturo Pro free for a month. After that it's {price} a month, and you can cancel anytime.",
+        "cta": "I want a free month",
+        "dismiss": "Dismiss announcement",
+        "announcement": "There's an offer for a free first month of Fakturo Pro.",
+        "dialogKicker": "First month on us",
+        "dialogTitle": "Your first month with Fakturo Pro",
+        "dialogAvailable": "Choose one of the available codes. Copy it and enter it at checkout when you start monthly Pro.",
+        "dialogExhausted": "All five one-time codes have already been used.",
+        "dialogUnavailable": "We couldn't check whether codes are still available. Please try again.",
+        "priceFirst": "first month",
+        "priceThen": "then {price} / month",
+        "closeDialog": "Close offer",
+        "codesLabel": "Available promo codes",
+        "copyCode": "Copy code {code}",
+        "codeLabel": "Promo code {code}",
+        "copied": "Copied",
+        "copying": "Copying",
+        "copy": "Copy",
+        "noticeDefault": "Each code can be used once. Copying it does not reserve it.",
+        "noticeGone": "This code is no longer available. Choose another one.",
+        "noticeChanged": "Availability has changed. Choose a code from the current list.",
+        "noticeCopied": "The code is copied. Paste it into the promo code field at checkout.",
+        "noticeManual": "We've highlighted the code. Copy it yourself and paste it at checkout.",
+        "checkout": "Continue to monthly Pro",
+        "terms": "This offer applies when you start a new monthly Pro subscription. After the first month it renews at {price} a month until you cancel. You can turn it off anytime in Settings. The payment provider checks whether the code is still valid.",
+        "exhaustedBody": "You can keep using Fakturo for free, or pick a plan that suits you.",
+        "unavailableBody": "We haven't reserved a code for you. Once we can check availability, the current offer will appear here.",
+        "browsePlans": "See plans",
+        "retry": "Check availability again",
+        "retrying": "Checking availability"
       }
     },
     "de": {
@@ -5920,7 +6032,7 @@
           "actualLabel": "Tatsächliche Ausgaben",
           "flatExpLabel": "Ausgabenpauschale {pct} %",
           "flatTaxLabel": "Pauschalsteuer (Stufe {band})",
-          "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie geht davon aus, dass dies deine Haupttätigkeit ist, und berücksichtigt den Grundfreibetrag (Steuerermäßigung für Steuerpflichtige), ohne weitere Ermäßigungen oder Abzüge. Für deine konkrete Situation sprich mit deiner Steuerberatung.",
+          "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie berücksichtigt den Grundfreibetrag (Steuerermäßigung für Steuerpflichtige), aber keine weiteren Ermäßigungen oder Abzüge. Wähle unten deine Situation (Haupt-, Neu- oder Nebentätigkeit, Studium). Für deine konkrete Situation sprich mit deiner Steuerberatung.",
           "lowest": "Niedrigste geschätzte Steuern und Beiträge",
           "share": "etwa {share} % der Einnahmen",
           "setAside": "lege etwa <b>{amount}</b> pro Monat zurück",
@@ -5942,8 +6054,8 @@
           "rowTotal": "Gesamt für das Jahr",
           "notEligible": "entfällt",
           "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
-          "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % von 50 % des Gewinns (mindestens {healthMin} im Monat).",
-          "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
+          "rates": "Sätze {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns, Mindestvorauszahlung bei Haupttätigkeit {socialMinH1} bis Juni und {socialMin} ab Juli; das Jahresminimum wird für das ganze Jahr aus dem niedrigeren Betrag berechnet. Krankenversicherung 13,5 % von 50 % des Gewinns, Mindestvorauszahlung {healthMin} im Monat.",
+          "basis": "Einnahmen sind bezahlte Rechnungen mit Rechnungsdatum im Jahr {year}. Für Steuer und Versicherung zählt aber der Tag des Zahlungseingangs, und das Zahlungsdatum speichern wir noch nicht. Eine im Dezember ausgestellte und im Januar bezahlte Rechnung kann deshalb im falschen Jahr landen. Unbezahlte Rechnungen zählen nicht.",
           "flatOptions": {
             "30": "30 % (Mieteinnahmen)",
             "40": "40 % (freie Berufe, Urheberhonorare)",
@@ -5953,8 +6065,31 @@
           "reasons": {
             "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
             "band2": "Die Pauschalsteuer ergibt sich erst in einer höheren Stufe. Bedingungen der tschechischen Finanzverwaltung: Stufe 1 bis 1 Mio. CZK (bis 1,5 Mio. CZK, wenn mindestens 75 % der Einnahmen unter die Pauschale von 80 oder 60 % fallen, bis 2 Mio. CZK bei 80 %), Stufe 2 bis 1,5 Mio. CZK (bis 2 Mio. CZK bei 80 oder 60 %), Stufe 3 bis 2 Mio. CZK für jede Tätigkeit.",
-            "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
-          }
+            "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung.",
+            "employed": "Wer am 1. Januar angestellt ist, kann nicht in die Pauschalsteuer wechseln (Ausnahme sind nur Einkünfte mit Quellensteuer)."
+          },
+          "situation": "Deine Situation",
+          "situations": {
+            "main": "Haupttätigkeit",
+            "starting": "Neu selbstständig (Haupttätigkeit)",
+            "secondary": "Nebentätigkeit neben einer Anstellung",
+            "stateInsured": "Studium, Rente, Elternteil mit Kind unter 4"
+          },
+          "situationHints": {
+            "main": "Die Mindestbeiträge gelten auch bei niedrigem Gewinn.",
+            "starting": "Gilt im Gründungsjahr und in den zwei Folgejahren, wenn du in den 20 Jahren davor nicht selbstständig warst. Die Mindestvorauszahlung zur Sozialversicherung beträgt {startingMin} im Monat, das Minimum der Krankenversicherung bleibt gleich.",
+            "secondary": "Eine Anstellung mit Beiträgen mindestens aus dem Mindestlohn. Sozialversicherung fällt erst ab einem Gewinn in Höhe der Schwelle von {decisive} an, die Krankenversicherung hat kein Minimum. Wir gehen davon aus, dass der Arbeitgeber den Grundfreibetrag schon berücksichtigt.",
+            "stateInsured": "Die Krankenversicherung zahlt der Staat, daher gibt es kein Minimum. Die Sozialversicherung folgt den Regeln der Nebentätigkeit (Studium bis 26, Rente, Betreuung eines Kindes unter 4): Sie fällt erst ab einem Gewinn von {decisive} an. Wenn dein Grund keine Nebentätigkeit begründet, wähle Haupttätigkeit."
+          },
+          "months": "Monate selbstständig im Jahr {year}",
+          "monthsHint": "Mindestbeträge und Schwelle sinken für jeden vollen Monat ohne Tätigkeit.",
+          "tieLabel": "Tatsächliche Ausgaben und Pauschale ergeben dasselbe",
+          "tieMinimum": "Die Versicherung liegt beim Minimum und die Einkommensteuer ist nach der Ermäßigung null, deshalb ändern die Ausgaben am Ergebnis nichts.",
+          "partialYearNote": "Die Einnahmen decken bisher nur einen Teil des Jahres ab, die Versicherung ist aber ein Jahresminimum. Deshalb zeigen wir keinen Anteil an den Einnahmen. Wechsle dafür zur Hochrechnung fürs ganze Jahr.",
+          "pendingNote": "<b>{amount}</b> warten noch auf Zahlung. Sie zählen erst als Einnahme, wenn das Geld eingeht. Entscheidend ist der Tag des Zahlungseingangs, was erst nächstes Jahr kommt, gehört ins nächste Jahr.",
+          "advancesTitle": "Vorauszahlungen im Jahr und endgültige Beiträge",
+          "advancesNote": "Mit den Mindestvorauszahlungen zahlst du im Jahr {total}: Sozialversicherung {social} (bis Juni {h1}, ab Juli {h2} im Monat) und Krankenversicherung {health} (12 × {healthMonthly}). Die endgültigen Beiträge für das Jahr betragen {final}, weil das niedrigere Sozialminimum in der Jahresübersicht für das ganze Jahr gilt und die Krankenversicherung nur einmal im Jahr gerundet wird. Die Differenz von {diff} ist eine Überzahlung, die nach Abgabe der Übersichten auf Antrag erstattet oder mit künftigen Vorauszahlungen verrechnet wird. Die {refund} für Januar bis Juni kannst du bei der ČSSZ schon bis zum 31. 12. {year} zurückfordern.",
+          "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an."
         }
       },
       "dashboard": {
@@ -6756,6 +6891,39 @@
           "pdf": "PDF herunterladen",
           "close": "Schließen"
         }
+      },
+      "proMonthOffer": {
+        "title": "Der erste Monat geht auf uns",
+        "text": "Probier Fakturo Pro einen Monat kostenlos. Danach sind es {price} im Monat, und du kannst jederzeit kündigen.",
+        "cta": "Ich möchte den Gratis Monat",
+        "dismiss": "Hinweis schließen",
+        "announcement": "Es gibt ein Angebot für den ersten Monat Fakturo Pro kostenlos.",
+        "dialogKicker": "Ein Monat auf uns",
+        "dialogTitle": "Dein erster Monat mit Fakturo Pro",
+        "dialogAvailable": "Wähl einen der verfügbaren Codes. Kopier ihn und gib ihn an der Kasse ein, wenn du das monatliche Pro startest.",
+        "dialogExhausted": "Alle fünf einmaligen Codes wurden bereits verwendet.",
+        "dialogUnavailable": "Die Verfügbarkeit der Codes ließ sich gerade nicht prüfen. Versuch es bitte noch einmal.",
+        "priceFirst": "erster Monat",
+        "priceThen": "danach {price} / Monat",
+        "closeDialog": "Angebot schließen",
+        "codesLabel": "Verfügbare Aktionscodes",
+        "copyCode": "Code {code} kopieren",
+        "codeLabel": "Aktionscode {code}",
+        "copied": "Kopiert",
+        "copying": "Wird kopiert",
+        "copy": "Kopieren",
+        "noticeDefault": "Jeder Code kann einmal verwendet werden. Das Kopieren reserviert ihn nicht.",
+        "noticeGone": "Dieser Code ist nicht mehr verfügbar. Wähl einen anderen.",
+        "noticeChanged": "Die Verfügbarkeit hat sich geändert. Wähl einen Code aus der aktuellen Liste.",
+        "noticeCopied": "Der Code ist kopiert. Füg ihn im Aktionscode-Feld an der Kasse ein.",
+        "noticeManual": "Wir haben den Code markiert. Kopier ihn selbst und füg ihn an der Kasse ein.",
+        "checkout": "Weiter zum monatlichen Pro",
+        "terms": "Das Angebot gilt für die Aktivierung eines neuen monatlichen Pro-Abos. Nach dem ersten Monat verlängert es sich für {price} im Monat, bis du es kündigst. Ausschalten kannst du es jederzeit in den Einstellungen. Die Gültigkeit des Codes prüft der Zahlungsanbieter.",
+        "exhaustedBody": "Du kannst Fakturo weiter kostenlos nutzen oder einen Tarif wählen, der zu dir passt.",
+        "unavailableBody": "Wir haben keinen Code für dich reserviert. Sobald die Verfügbarkeit geprüft ist, siehst du hier das aktuelle Angebot.",
+        "browsePlans": "Tarife ansehen",
+        "retry": "Verfügbarkeit erneut prüfen",
+        "retrying": "Verfügbarkeit wird geprüft"
       }
     },
     "fr": {
@@ -8084,7 +8252,7 @@
           "actualLabel": "Dépenses réelles",
           "flatExpLabel": "Frais forfaitaires de {pct} %",
           "flatTaxLabel": "Impôt forfaitaire (tranche {band})",
-          "disclaimer": "Il s’agit d’une estimation, pas d’une déclaration d’impôts. Elle suppose qu’il s’agit de votre activité principale et inclut le crédit d’impôt de base du contribuable, sans autres crédits ni déductions. Pour votre situation précise, parlez-en à un comptable.",
+          "disclaimer": "Il s’agit d’une estimation, pas d’une déclaration d’impôts. Elle inclut le crédit d’impôt de base du contribuable, sans autres crédits ni déductions. Choisissez votre situation ci-dessous (activité principale, débutante ou secondaire, étudiant). Pour votre situation précise, parlez-en à un comptable.",
           "lowest": "Impôts et cotisations estimés les plus bas",
           "share": "environ {share} % des revenus",
           "setAside": "mettez environ <b>{amount}</b> de côté chaque mois",
@@ -8106,8 +8274,8 @@
           "rowTotal": "Total pour l’année",
           "notEligible": "non applicable",
           "flatTaxNote": "L’impôt forfaitaire remplace l’impôt sur le revenu et les deux assurances par un seul paiement mensuel ({amount}). Vous vous y inscrivez auprès du centre des impôts.",
-          "rates": "Taux pour {year} : impôt sur le revenu de 15 % jusqu’à une base de {threshold} et de 23 % au-delà, crédit d’impôt du contribuable de {credit}. Sécurité sociale 29,2 % de 55 % du bénéfice (minimum {socialMin} par mois), assurance maladie 13,5 % de 50 % du bénéfice (minimum {healthMin} par mois).",
-          "basis": "Les revenus sont comptés selon la date d’émission des factures et leur statut de paiement. Les acomptes d’impôt et de cotisations versés pendant l’année ne sont pas pris en compte ici.",
+          "rates": "Taux {year} : impôt sur le revenu 15 % jusqu’à une base de {threshold} et 23 % au-delà, crédit du contribuable {credit}. Cotisations sociales 29,2 % de 55 % du bénéfice ; acompte minimal pour une activité principale {socialMinH1} jusqu’en juin et {socialMin} à partir de juillet, le minimum annuel étant calculé sur le montant le plus bas pour toute l’année. Assurance santé 13,5 % de 50 % du bénéfice, acompte minimal {healthMin} par mois.",
+          "basis": "Les revenus sont les factures payées émises en {year}. Pour l’impôt et les cotisations, c’est pourtant le jour de réception du paiement qui compte, et nous n’enregistrons pas encore la date de paiement. Une facture émise en décembre et payée en janvier peut donc être comptée dans la mauvaise année. Les factures impayées ne sont pas comptées.",
           "flatOptions": {
             "30": "30 % (revenus locatifs)",
             "40": "40 % (professions libérales, droits d’auteur)",
@@ -8117,8 +8285,31 @@
           "reasons": {
             "vatPayer": "Les assujettis à la TVA ne peuvent pas adhérer au régime de l’impôt forfaitaire.",
             "band2": "L’impôt forfaitaire ne s’applique que dans une tranche supérieure. Conditions de l’administration fiscale tchèque : tranche I jusqu’à 1 million de CZK (jusqu’à 1,5 million si au moins 75 % des revenus relèvent du forfait de 80 ou 60 %, jusqu’à 2 millions avec le forfait de 80 %), tranche II jusqu’à 1,5 million de CZK (jusqu’à 2 millions avec 80 ou 60 %), tranche III jusqu’à 2 millions de CZK pour toute activité.",
-            "over": "Un revenu supérieur à 2 millions de CZK ne rentre pas dans le régime de l’impôt forfaitaire."
-          }
+            "over": "Un revenu supérieur à 2 millions de CZK ne rentre pas dans le régime de l’impôt forfaitaire.",
+            "employed": "Une personne salariée au 1er janvier ne peut pas entrer dans le régime forfaitaire (seuls les revenus soumis à la retenue à la source font exception)."
+          },
+          "situation": "Votre situation",
+          "situations": {
+            "main": "Activité principale",
+            "starting": "Nouvel indépendant (activité principale)",
+            "secondary": "Activité secondaire à côté d’un emploi",
+            "stateInsured": "Étudiant, retraité, parent d’un enfant de moins de 4 ans"
+          },
+          "situationHints": {
+            "main": "Les cotisations minimales s’appliquent même si le bénéfice est faible.",
+            "starting": "S’applique l’année du démarrage et les deux années suivantes, si vous n’avez pas été indépendant au cours des 20 années précédentes. L’acompte social minimal est de {startingMin} par mois ; le minimum santé reste le même.",
+            "secondary": "Un emploi avec des cotisations au moins sur le salaire minimum. Les cotisations sociales ne sont dues qu’à partir d’un bénéfice atteignant le seuil de {decisive} ; l’assurance santé n’a pas de minimum. Nous supposons que votre employeur applique déjà le crédit du contribuable.",
+            "stateInsured": "L’État paie votre assurance santé, il n’y a donc pas de minimum. Les cotisations sociales suivent les règles de l’activité secondaire (étudiant de moins de 26 ans, retraité, garde d’un enfant de moins de 4 ans) : elles ne sont dues qu’à partir d’un bénéfice de {decisive}. Si votre motif n’en fait pas une activité secondaire, choisissez activité principale."
+          },
+          "months": "Mois d’activité en {year}",
+          "monthsHint": "Les minimums et le seuil baissent pour chaque mois entier sans activité.",
+          "tieLabel": "Frais réels et forfait donnent le même résultat",
+          "tieMinimum": "Les cotisations sont au minimum et l’impôt est nul après le crédit du contribuable, donc vos frais ne changent pas le résultat.",
+          "partialYearNote": "Les revenus ne couvrent pour l’instant qu’une partie de l’année, alors que les cotisations sont un minimum annuel ; nous n’affichons donc pas la part des revenus. Passez à Projection sur l’année entière pour la voir.",
+          "pendingNote": "<b>{amount}</b> sont en attente de paiement. Ils ne comptent comme revenu qu’à l’encaissement. C’est le jour du paiement qui compte : ce qui arrive l’an prochain appartient à l’an prochain.",
+          "advancesTitle": "Acomptes pendant l’année et cotisations définitives",
+          "advancesNote": "Avec les acomptes minimaux, vous payez {total} par an : social {social} ({h1} par mois jusqu’en juin, {h2} à partir de juillet) et santé {health} (12 × {healthMonthly}). Les cotisations définitives de l’année s’élèvent à {final}, car le minimum social réduit s’applique à toute l’année dans la déclaration annuelle et l’assurance santé n’est arrondie qu’une fois par an. La différence de {diff} est un trop-perçu, remboursé sur demande ou imputé sur les acomptes suivants après le dépôt des déclarations. Vous pouvez déjà demander à la ČSSZ le remboursement des {refund} de janvier à juin, jusqu’au 31/12/{year}.",
+          "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année."
         }
       },
       "dashboard": {
@@ -8920,6 +9111,39 @@
           "pdf": "Télécharger le PDF",
           "close": "Fermer"
         }
+      },
+      "proMonthOffer": {
+        "title": "Le premier mois est offert",
+        "text": "Essaie Fakturo Pro pendant un mois gratuitement. Ensuite, c’est {price} par mois, et tu peux résilier à tout moment.",
+        "cta": "Je veux un mois offert",
+        "dismiss": "Fermer l’annonce",
+        "announcement": "Il y a une offre pour le premier mois de Fakturo Pro offert.",
+        "dialogKicker": "Un mois offert",
+        "dialogTitle": "Ton premier mois avec Fakturo Pro",
+        "dialogAvailable": "Choisis l’un des codes disponibles. Copie-le et saisis-le lors du paiement pour activer Pro au mois.",
+        "dialogExhausted": "Les cinq codes à usage unique ont déjà été utilisés.",
+        "dialogUnavailable": "Nous n’avons pas pu vérifier la disponibilité des codes. Réessaie s’il te plaît.",
+        "priceFirst": "premier mois",
+        "priceThen": "puis {price} / mois",
+        "closeDialog": "Fermer l’offre",
+        "codesLabel": "Codes promo disponibles",
+        "copyCode": "Copier le code {code}",
+        "codeLabel": "Code promo {code}",
+        "copied": "Copié",
+        "copying": "Copie en cours",
+        "copy": "Copier",
+        "noticeDefault": "Chaque code ne peut être utilisé qu’une fois. Le copier ne le réserve pas.",
+        "noticeGone": "Ce code n’est plus disponible. Choisis-en un autre.",
+        "noticeChanged": "La disponibilité a changé. Choisis un code dans la liste actuelle.",
+        "noticeCopied": "Le code est copié. Colle-le dans le champ code promo lors du paiement.",
+        "noticeManual": "Nous avons sélectionné le code. Copie-le toi-même et colle-le lors du paiement.",
+        "checkout": "Continuer vers Pro mensuel",
+        "terms": "L’offre s’applique à l’activation d’un nouvel abonnement Pro mensuel. Après le premier mois, il se renouvelle à {price} par mois jusqu’à résiliation. Tu peux l’arrêter à tout moment dans les Paramètres. La validité du code est vérifiée par le prestataire de paiement.",
+        "exhaustedBody": "Tu peux continuer à utiliser Fakturo gratuitement ou choisir une formule qui te convient.",
+        "unavailableBody": "Aucun code n’a été réservé pour toi. Une fois la disponibilité vérifiée, l’offre actuelle s’affichera ici.",
+        "browsePlans": "Voir les formules",
+        "retry": "Vérifier à nouveau la disponibilité",
+        "retrying": "Vérification de la disponibilité"
       }
     },
     "es": {
@@ -10248,7 +10472,7 @@
           "actualLabel": "Gastos reales",
           "flatExpLabel": "Gastos a tanto alzado {pct}%",
           "flatTaxLabel": "Impuesto fijo ({band} por tramos)",
-          "disclaimer": "Esto es un presupuesto, no una declaración de la renta. Se parte de la base de que esta es tu actividad principal e incluye la deducción básica por contribuyente, sin otras deducciones ni desgravaciones. Para tu situación concreta, habla con un contable.",
+          "disclaimer": "Esto es una estimación, no una declaración de la renta. Incluye la deducción básica por contribuyente, sin otras deducciones ni desgravaciones. Elige abajo tu situación (actividad principal, inicial o secundaria, estudiante). Para tu situación concreta, habla con un contable.",
           "lowest": "Importe estimado más bajo de impuestos y cotizaciones",
           "share": "sobre {share}% de los ingresos",
           "setAside": "Reserva unos <b>{amount}</b> al mes",
@@ -10270,8 +10494,8 @@
           "rowTotal": "Total del año",
           "notEligible": "n/a",
           "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
-          "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Cotizaciones sociales del 29,2 % sobre el 55 % de los beneficios (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % sobre el 50 % (mínimo {healthMin} al mes).",
-          "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
+          "rates": "Tipos {year}: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima, deducción por contribuyente {credit}. Seguridad social 29,2 % del 55 % del beneficio; anticipo mínimo en actividad principal {socialMinH1} hasta junio y {socialMin} desde julio, y el mínimo anual se calcula con el importe más bajo para todo el año. Seguro médico 13,5 % del 50 % del beneficio, anticipo mínimo {healthMin} al mes.",
+          "basis": "Los ingresos son facturas cobradas con fecha de emisión en {year}. Para el impuesto y las cotizaciones, sin embargo, cuenta el día en que llegó el pago, y todavía no guardamos la fecha de cobro. Una factura emitida en diciembre y cobrada en enero puede acabar en el año equivocado. Las facturas sin cobrar no se cuentan.",
           "flatOptions": {
             "30": "30 % (ingresos por alquiler)",
             "40": "40 % (profesiones liberales, derechos de autor)",
@@ -10281,8 +10505,31 @@
           "reasons": {
             "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
             "band2": "El impuesto único solo encaja en un tramo superior. Condiciones de la Administración Tributaria checa: tramo I hasta CZK 1 millón (hasta CZK 1,5 millones si al menos el 75 % de los ingresos se acoge al tipo único del 80 o 60 %, hasta CZK 2 millones con el 80 %), tramo II hasta CZK 1,5 millones (hasta CZK 2 millones con el 80 o 60 %), tramo III hasta CZK 2 millones para cualquier actividad.",
-            "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
-          }
+            "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único.",
+            "employed": "Quien trabaja por cuenta ajena el 1 de enero no puede entrar en el régimen de tarifa plana (solo se exceptúan los ingresos con retención definitiva)."
+          },
+          "situation": "Tu situación",
+          "situations": {
+            "main": "Actividad principal",
+            "starting": "Autónomo nuevo (actividad principal)",
+            "secondary": "Actividad secundaria junto a un empleo",
+            "stateInsured": "Estudiante, jubilado, padre o madre con hijo menor de 4 años"
+          },
+          "situationHints": {
+            "main": "Las cotizaciones mínimas se pagan aunque el beneficio sea bajo.",
+            "starting": "Se aplica el año de inicio y los dos siguientes si no fuiste autónomo en los 20 años anteriores. El anticipo social mínimo es de {startingMin} al mes; el mínimo sanitario no cambia.",
+            "secondary": "Un empleo con cotizaciones al menos sobre el salario mínimo. La seguridad social solo se paga cuando el beneficio alcanza el umbral de {decisive}; el seguro médico no tiene mínimo. Suponemos que tu empleador ya aplica la deducción por contribuyente.",
+            "stateInsured": "El Estado paga tu seguro médico, así que no hay mínimo. La seguridad social sigue las reglas de la actividad secundaria (estudiante menor de 26, jubilado, cuidado de un hijo menor de 4 años): solo se paga a partir de un beneficio de {decisive}. Si tu motivo no la convierte en actividad secundaria, elige actividad principal."
+          },
+          "months": "Meses de actividad en {year}",
+          "monthsHint": "Los mínimos y el umbral bajan por cada mes completo sin actividad.",
+          "tieLabel": "Gastos reales y gastos a tanto alzado salen igual",
+          "tieMinimum": "Las cotizaciones están en el mínimo y el impuesto es cero tras la deducción, así que tus gastos no cambian el resultado.",
+          "partialYearNote": "Los ingresos solo cubren parte del año, pero las cotizaciones son un mínimo anual, así que no mostramos el porcentaje sobre los ingresos. Cambia a Previsión para todo el año para verlo.",
+          "pendingNote": "Hay <b>{amount}</b> pendientes de cobro. No cuentan como ingreso hasta que llegue el dinero. Cuenta el día del cobro: lo que llegue el año que viene pertenece al año que viene.",
+          "advancesTitle": "Anticipos durante el año y cotización final",
+          "advancesNote": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} ({h1} al mes hasta junio, {h2} desde julio) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque el mínimo social más bajo se aplica a todo el año en la declaración anual y el seguro médico se redondea solo una vez al año. La diferencia de {diff} es un pago en exceso que se devuelve a petición o se descuenta de los siguientes anticipos tras presentar las declaraciones. Puedes pedir ya a la ČSSZ la devolución de los {refund} de enero a junio, hasta el 31/12/{year}.",
+          "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social."
         }
       },
       "dashboard": {
@@ -11084,6 +11331,39 @@
           "pdf": "Descargar PDF",
           "close": "Cerrar"
         }
+      },
+      "proMonthOffer": {
+        "title": "El primer mes corre de nuestra cuenta",
+        "text": "Prueba Fakturo Pro un mes gratis. Después son {price} al mes y puedes cancelar cuando quieras.",
+        "cta": "Quiero un mes gratis",
+        "dismiss": "Cerrar el aviso",
+        "announcement": "Hay una oferta del primer mes de Fakturo Pro gratis.",
+        "dialogKicker": "Un mes por nuestra cuenta",
+        "dialogTitle": "Tu primer mes con Fakturo Pro",
+        "dialogAvailable": "Elige uno de los códigos disponibles. Cópialo e introdúcelo en el pago al activar Pro mensual.",
+        "dialogExhausted": "Los cinco códigos de un solo uso ya se han utilizado.",
+        "dialogUnavailable": "No se ha podido comprobar si quedan códigos. Inténtalo de nuevo.",
+        "priceFirst": "primer mes",
+        "priceThen": "luego {price} / mes",
+        "closeDialog": "Cerrar la oferta",
+        "codesLabel": "Códigos promocionales disponibles",
+        "copyCode": "Copiar el código {code}",
+        "codeLabel": "Código promocional {code}",
+        "copied": "Copiado",
+        "copying": "Copiando",
+        "copy": "Copiar",
+        "noticeDefault": "Cada código se puede usar una vez. Copiarlo no lo reserva.",
+        "noticeGone": "Este código ya no está disponible. Elige otro.",
+        "noticeChanged": "La disponibilidad ha cambiado. Elige un código de la lista actual.",
+        "noticeCopied": "El código está copiado. Pégalo en el campo de código promocional al pagar.",
+        "noticeManual": "Hemos seleccionado el código. Cópialo tú y pégalo al pagar.",
+        "checkout": "Seguir a Pro mensual",
+        "terms": "La oferta vale para activar una suscripción Pro mensual nueva. Tras el primer mes se renueva por {price} al mes hasta que la canceles. Puedes desactivarla cuando quieras en Ajustes. El proveedor de pago comprueba si el código sigue siendo válido.",
+        "exhaustedBody": "Puedes seguir usando Fakturo gratis o elegir un plan que te encaje.",
+        "unavailableBody": "No te hemos reservado ningún código. Cuando podamos comprobar la disponibilidad, verás aquí la oferta actual.",
+        "browsePlans": "Ver tarifas",
+        "retry": "Comprobar de nuevo la disponibilidad",
+        "retrying": "Comprobando la disponibilidad"
       }
     },
     "it": {
@@ -12412,7 +12692,7 @@
           "actualLabel": "Spese effettive",
           "flatExpLabel": "Spese forfettarie{pct}%",
           "flatTaxLabel": "Imposta fissa (fascia {band})",
-          "disclaimer": "Questo è un preventivo, non una dichiarazione dei redditi. Si parte dal presupposto che questa sia la tua attività principale e include il credito d’imposta di base, senza altri crediti o detrazioni. Per la tua situazione specifica, rivolgiti a un commercialista.",
+          "disclaimer": "Questa è una stima, non una dichiarazione dei redditi. Include il credito d’imposta di base, senza altri crediti o detrazioni. Scegli qui sotto la tua situazione (attività principale, iniziale o secondaria, studente). Per la tua situazione specifica, rivolgiti a un commercialista.",
           "lowest": "Stima minima di imposte e contributi",
           "share": "Informazioni su {share}% del reddito",
           "setAside": "metti da parte circa <b>{amount}</b> al mese",
@@ -12434,8 +12714,8 @@
           "rowTotal": "Totale dell’anno",
           "notEligible": "n/a",
           "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-          "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
-          "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
+          "rates": "Aliquote {year}: imposta sul reddito 15 % fino a una base di {threshold} e 23 % oltre, credito d’imposta {credit}. Contributi sociali 29,2 % del 55 % dell’utile; acconto minimo per l’attività principale {socialMinH1} fino a giugno e {socialMin} da luglio, e il minimo annuale si calcola sull’importo più basso per tutto l’anno. Contributi sanitari 13,5 % del 50 % dell’utile, acconto minimo {healthMin} al mese.",
+          "basis": "Il reddito sono le fatture pagate con data di emissione nel {year}. Per imposte e contributi, però, conta il giorno in cui è arrivato il pagamento, e la data di pagamento non la salviamo ancora. Una fattura emessa a dicembre e pagata a gennaio può quindi finire nell’anno sbagliato. Le fatture non pagate non vengono conteggiate.",
           "flatOptions": {
             "30": "30% (reddito da locazione)",
             "40": "40% (libere professioni, diritti d’autore)",
@@ -12445,8 +12725,31 @@
           "reasons": {
             "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
             "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
-            "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
-          }
+            "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa.",
+            "employed": "Chi è lavoratore dipendente al 1° gennaio non può entrare nel regime forfettario (fanno eccezione solo i redditi tassati con ritenuta alla fonte)."
+          },
+          "situation": "La tua situazione",
+          "situations": {
+            "main": "Attività principale",
+            "starting": "Nuovo lavoratore autonomo (attività principale)",
+            "secondary": "Attività secondaria accanto a un impiego",
+            "stateInsured": "Studente, pensionato, genitore con figlio sotto i 4 anni"
+          },
+          "situationHints": {
+            "main": "I contributi minimi si pagano anche con un utile basso.",
+            "starting": "Vale nell’anno di avvio e nei due anni successivi, se non sei stato autonomo nei 20 anni precedenti. L’acconto sociale minimo è di {startingMin} al mese; il minimo sanitario resta invariato.",
+            "secondary": "Un impiego con contributi almeno sul salario minimo. I contributi sociali si pagano solo quando l’utile raggiunge la soglia di {decisive}; l’assicurazione sanitaria non ha minimo. Supponiamo che il datore di lavoro applichi già il credito d’imposta.",
+            "stateInsured": "L’assicurazione sanitaria la paga lo Stato, quindi non c’è minimo. I contributi sociali seguono le regole dell’attività secondaria (studente sotto i 26 anni, pensionato, cura di un figlio sotto i 4 anni): si pagano solo da un utile di {decisive}. Se il tuo motivo non la rende un’attività secondaria, scegli attività principale."
+          },
+          "months": "Mesi di attività nel {year}",
+          "monthsHint": "I minimi e la soglia si riducono per ogni mese intero senza attività.",
+          "tieLabel": "Spese effettive e forfettarie danno lo stesso risultato",
+          "tieMinimum": "I contributi sono al minimo e l’imposta è zero dopo il credito d’imposta, quindi le spese non cambiano il risultato.",
+          "partialYearNote": "Il reddito copre finora solo una parte dell’anno, mentre i contributi sono un minimo annuale, quindi non mostriamo la quota sul reddito. Passa a Previsioni per l’intero anno per vederla.",
+          "pendingNote": "<b>{amount}</b> sono in attesa di pagamento. Non contano come reddito finché il denaro non arriva. Conta il giorno dell’incasso: ciò che arriva l’anno prossimo appartiene all’anno prossimo.",
+          "advancesTitle": "Acconti durante l’anno e contributi definitivi",
+          "advancesNote": "Con gli acconti minimi paghi {total} all’anno: sociali {social} ({h1} al mese fino a giugno, {h2} da luglio) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché il minimo sociale più basso si applica a tutto l’anno nel riepilogo annuale e i contributi sanitari si arrotondano una sola volta l’anno. La differenza di {diff} è un’eccedenza, rimborsata su richiesta o compensata con gli acconti successivi dopo la presentazione dei riepiloghi. Puoi già chiedere alla ČSSZ il rimborso dei {refund} da gennaio a giugno, entro il 31/12/{year}.",
+          "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali."
         }
       },
       "dashboard": {
@@ -13248,6 +13551,39 @@
           "pdf": "Scarica PDF",
           "close": "Chiudi"
         }
+      },
+      "proMonthOffer": {
+        "title": "Il primo mese è offerto da noi",
+        "text": "Prova Fakturo Pro un mese gratis. Poi sono {price} al mese e puoi disdire quando vuoi.",
+        "cta": "Voglio un mese gratis",
+        "dismiss": "Chiudi l’avviso",
+        "announcement": "C’è un’offerta per il primo mese di Fakturo Pro incluso.",
+        "dialogKicker": "Un mese offerto",
+        "dialogTitle": "Il tuo primo mese con Fakturo Pro",
+        "dialogAvailable": "Scegli uno dei codici disponibili. Copialo e inseriscilo al pagamento quando attivi il Pro mensile.",
+        "dialogExhausted": "I cinque codici monouso sono già stati utilizzati.",
+        "dialogUnavailable": "Non è stato possibile verificare la disponibilità dei codici. Riprova.",
+        "priceFirst": "primo mese",
+        "priceThen": "poi {price} / mese",
+        "closeDialog": "Chiudi l’offerta",
+        "codesLabel": "Codici promozionali disponibili",
+        "copyCode": "Copia il codice {code}",
+        "codeLabel": "Codice promozionale {code}",
+        "copied": "Copiato",
+        "copying": "Copia in corso",
+        "copy": "Copia",
+        "noticeDefault": "Ogni codice si può usare una sola volta. Copiarlo non lo prenota.",
+        "noticeGone": "Questo codice non è più disponibile. Scegline un altro.",
+        "noticeChanged": "La disponibilità è cambiata. Scegli un codice dall’elenco attuale.",
+        "noticeCopied": "Il codice è stato copiato. Incollalo nel campo del codice promozionale al pagamento.",
+        "noticeManual": "Abbiamo selezionato il codice. Copialo tu e incollalo al pagamento.",
+        "checkout": "Continua verso il Pro mensile",
+        "terms": "L’offerta vale per l’attivazione di un nuovo abbonamento Pro mensile. Dopo il primo mese si rinnova a {price} al mese finché non lo disdici. Puoi disattivarlo quando vuoi in Impostazioni. La validità del codice è verificata dal gestore dei pagamenti.",
+        "exhaustedBody": "Puoi continuare a usare Fakturo gratis o scegliere un piano che fa per te.",
+        "unavailableBody": "Non ti abbiamo riservato nessun codice. Quando potremo verificare la disponibilità, vedrai qui l’offerta attuale.",
+        "browsePlans": "Vedi i piani",
+        "retry": "Verifica di nuovo la disponibilità",
+        "retrying": "Verifica della disponibilità"
       }
     },
     "pl": {
@@ -14576,7 +14912,7 @@
           "actualLabel": "Rzeczywiste wydatki",
           "flatExpLabel": "Wydatki ryczałtowe{pct}%",
           "flatTaxLabel": "Podatek liniowy (przedział {band})",
-          "disclaimer": "To tylko szacunkowa kwota, a nie zeznanie podatkowe. Zakłada się, że jest to twoja główna działalność i uwzględnia podstawową ulgę podatkową, bez żadnych innych ulg ani odliczeń. Jeśli chcesz poznać swoją konkretną sytuację, skonsultuj się z księgowym.",
+          "disclaimer": "To szacunek, a nie zeznanie podatkowe. Uwzględnia podstawową ulgę dla podatnika, bez innych ulg i odliczeń. Swoją sytuację (działalność główna, początkowa lub dodatkowa, student) wybierz poniżej. W swojej konkretnej sytuacji skonsultuj się z księgowym.",
           "lowest": "Najniższe szacunkowe podatki i składki",
           "share": "o {share}% dochodu",
           "setAside": "odłóż sobie około <b>{amount}</b> miesięcznie",
@@ -14598,8 +14934,8 @@
           "rowTotal": "Suma za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
-          "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki na ubezpieczenie społeczne 29,2% od 55% zysku (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% od 50% (minimum {healthMin} miesięcznie).",
-          "basis": "Przychody są liczone na podstawie daty wystawienia faktury i statusu płatności. Nie uwzględniono tu zaliczek na podatki i ubezpieczenia wpłacanych w ciągu roku.",
+          "rates": "Stawki {year}: podatek dochodowy 15 % do podstawy {threshold} i 23 % powyżej, ulga dla podatnika {credit}. Ubezpieczenie społeczne 29,2 % z 55 % zysku; minimalna zaliczka przy działalności głównej {socialMinH1} do czerwca i {socialMin} od lipca, a minimum roczne liczy się z niższej kwoty za cały rok. Zdrowotne 13,5 % z 50 % zysku, minimalna zaliczka {healthMin} miesięcznie.",
+          "basis": "Przychody to opłacone faktury z datą wystawienia w {year}. Dla podatku i składek liczy się jednak dzień wpływu płatności, a daty zapłaty jeszcze nie zapisujemy. Faktura wystawiona w grudniu i opłacona w styczniu może więc trafić do niewłaściwego roku. Nieopłacone faktury nie są liczone.",
           "flatOptions": {
             "30": "30% (dochód z wynajmu)",
             "40": "40% (wolne zawody, tantiemy autorskie)",
@@ -14609,8 +14945,31 @@
           "reasons": {
             "vatPayer": "Podatnicy VAT nie mogą przystąpić do systemu podatku liniowego.",
             "band2": "Podatek ryczałtowy wychodzi dopiero w wyższym progu. Warunki czeskiej administracji skarbowej: próg I do CZK 1 mln (do CZK 1,5 mln, jeśli co najmniej 75% dochodów podlega stawce ryczałtowej 80 lub 60%, do CZK 2 mln przy 80%), próg II do CZK 1,5 mln (do CZK 2 mln przy 80 lub 60%), próg III do CZK 2 mln przy dowolnej działalności.",
-            "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego."
-          }
+            "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego.",
+            "employed": "Kto 1 stycznia pracuje na etacie, nie może wejść w system podatku ryczałtowego (wyjątkiem są tylko dochody opodatkowane podatkiem u źródła)."
+          },
+          "situation": "Twoja sytuacja",
+          "situations": {
+            "main": "Działalność główna",
+            "starting": "Nowy przedsiębiorca (działalność główna)",
+            "secondary": "Działalność dodatkowa obok etatu",
+            "stateInsured": "Student, emeryt, rodzic dziecka do 4 lat"
+          },
+          "situationHints": {
+            "main": "Minimalne składki płaci się nawet przy niskim zysku.",
+            "starting": "Dotyczy roku rozpoczęcia i dwóch kolejnych lat, jeśli przez poprzednie 20 lat nie prowadziłeś działalności. Minimalna zaliczka na ubezpieczenie społeczne wynosi {startingMin} miesięcznie, minimum zdrowotne się nie zmienia.",
+            "secondary": "Etat ze składkami co najmniej od płacy minimalnej. Ubezpieczenie społeczne płaci się dopiero, gdy zysk osiągnie próg {decisive}; zdrowotne nie ma minimum. Zakładamy, że ulgę dla podatnika uwzględnia już pracodawca.",
+            "stateInsured": "Ubezpieczenie zdrowotne płaci za ciebie państwo, więc nie ma minimum. Ubezpieczenie społeczne liczymy jak dla działalności dodatkowej (student do 26 lat, emeryt, opieka nad dzieckiem do 4 lat): płaci się je dopiero od zysku {decisive}. Jeśli twój powód nie czyni działalności dodatkową, wybierz działalność główną."
+          },
+          "months": "Miesiące działalności w {year}",
+          "monthsHint": "Minima i próg zmniejszają się za każdy pełny miesiąc bez działalności.",
+          "tieLabel": "Rzeczywiste koszty i ryczałt wychodzą tak samo",
+          "tieMinimum": "Składki są na minimum, a podatek po uldze wynosi zero, więc koszty nie zmieniają wyniku.",
+          "partialYearNote": "Przychody obejmują na razie tylko część roku, a składki są minimum rocznym, dlatego nie pokazujemy udziału w przychodach. Aby go zobaczyć, przełącz na Prognoza na cały rok.",
+          "pendingNote": "Na zapłatę czeka <b>{amount}</b>. Nie liczy się do przychodów, dopóki pieniądze nie wpłyną. Liczy się dzień wpływu płatności, więc to, co wpłynie w przyszłym roku, należy do przyszłego roku.",
+          "advancesTitle": "Zaliczki w ciągu roku a składki ostateczne",
+          "advancesNote": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (do czerwca {h1}, od lipca {h2} miesięcznie) i zdrowotne {health} (12 × {healthMonthly}). Ostateczne składki za rok wynoszą {final}, bo niższe minimum społeczne liczy się w rocznym zestawieniu za cały rok, a zdrowotne zaokrągla się tylko raz w roku. Różnica {diff} to nadpłata, która po złożeniu zestawień jest zwracana na wniosek lub zaliczana na kolejne zaliczki. O zwrot {refund} za styczeń–czerwiec możesz poprosić ČSSZ już do 31.12.{year}.",
+          "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego."
         }
       },
       "dashboard": {
@@ -15412,6 +15771,39 @@
           "pdf": "Pobierz PDF",
           "close": "Zamknij"
         }
+      },
+      "proMonthOffer": {
+        "title": "Pierwszy miesiąc bierzemy na siebie",
+        "text": "Wypróbuj Fakturo Pro przez miesiąc za darmo. Potem to {price} miesięcznie i możesz zrezygnować w każdej chwili.",
+        "cta": "Chcę darmowy miesiąc",
+        "dismiss": "Zamknij ogłoszenie",
+        "announcement": "Mamy ofertę pierwszego miesiąca Fakturo Pro za darmo.",
+        "dialogKicker": "Miesiąc na nasz koszt",
+        "dialogTitle": "Twój pierwszy miesiąc z Fakturo Pro",
+        "dialogAvailable": "Wybierz jeden z dostępnych kodów. Skopiuj go i wpisz przy płatności, gdy włączasz miesięczne Pro.",
+        "dialogExhausted": "Wszystkie pięć kodów jednorazowych zostało już wykorzystanych.",
+        "dialogUnavailable": "Nie udało się teraz sprawdzić dostępności kodów. Spróbuj ponownie.",
+        "priceFirst": "pierwszy miesiąc",
+        "priceThen": "potem {price} / miesiąc",
+        "closeDialog": "Zamknij ofertę",
+        "codesLabel": "Dostępne kody promocyjne",
+        "copyCode": "Kopiuj kod {code}",
+        "codeLabel": "Kod promocyjny {code}",
+        "copied": "Skopiowano",
+        "copying": "Kopiowanie",
+        "copy": "Kopiuj",
+        "noticeDefault": "Każdy kod można użyć raz. Skopiowanie go nie rezerwuje go.",
+        "noticeGone": "Ten kod nie jest już dostępny. Wybierz inny.",
+        "noticeChanged": "Dostępność się zmieniła. Wybierz kod z aktualnej listy.",
+        "noticeCopied": "Kod jest skopiowany. Wklej go w pole kodu promocyjnego przy płatności.",
+        "noticeManual": "Zaznaczyliśmy kod. Skopiuj go samodzielnie i wklej przy płatności.",
+        "checkout": "Przejdź do miesięcznego Pro",
+        "terms": "Oferta dotyczy aktywacji nowej miesięcznej subskrypcji Pro. Po pierwszym miesiącu odnawia się za {price} miesięcznie, dopóki jej nie anulujesz. Możesz ją wyłączyć w każdej chwili w Ustawieniach. Ważność kodu sprawdza bramka płatności.",
+        "exhaustedBody": "Możesz dalej korzystać z Fakturo za darmo albo wybrać plan, który Ci pasuje.",
+        "unavailableBody": "Nie zarezerwowaliśmy Ci kodu. Gdy uda się sprawdzić dostępność, zobaczysz tu aktualną ofertę.",
+        "browsePlans": "Zobacz plany",
+        "retry": "Sprawdź dostępność ponownie",
+        "retrying": "Sprawdzamy dostępność"
       }
     },
     "nl": {
@@ -16740,7 +17132,7 @@
           "actualLabel": "Werkelijke uitgaven",
           "flatExpLabel": "{pct}% voor forfaitaire onkosten",
           "flatTaxLabel": "Vlakke belasting ({band} per schijf)",
-          "disclaimer": "Dit is een schatting, geen belastingaangifte. Er wordt vanuit gegaan dat dit je hoofdactiviteit is en het omvat de basiskorting voor belastingplichtigen, zonder andere kortingen of aftrekposten. Neem voor je specifieke situatie contact op met een accountant.",
+          "disclaimer": "Dit is een schatting, geen belastingaangifte. De basiskorting voor belastingplichtigen is meegenomen, andere kortingen of aftrekposten niet. Kies hieronder je situatie (hoofd-, start- of nevenactiviteit, student). Neem voor je specifieke situatie contact op met een accountant.",
           "lowest": "Laagste geschatte belasting en premies",
           "share": "over {share}% van het inkomen",
           "setAside": "Reken op zo’n <b>{amount}</b> per maand",
@@ -16762,8 +17154,8 @@
           "rowTotal": "Totaal voor het jaar",
           "notEligible": "n.v.t.",
           "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
-          "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Sociale premies 29,2% over 55% van de winst (minimaal {socialMin} per maand), zorgpremie 13,5% over 50% (minimaal {healthMin} per maand).",
-          "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
+          "rates": "Tarieven {year}: inkomstenbelasting 15 % tot een grondslag van {threshold} en 23 % daarboven, korting voor belastingplichtigen {credit}. Sociale verzekering 29,2 % van 55 % van de winst; minimaal voorschot bij een hoofdactiviteit {socialMinH1} tot juni en {socialMin} vanaf juli, en het jaarminimum wordt voor het hele jaar met het lagere bedrag berekend. Zorgverzekering 13,5 % van 50 % van de winst, minimaal voorschot {healthMin} per maand.",
+          "basis": "Inkomsten zijn betaalde facturen met factuurdatum in {year}. Voor belasting en premies telt echter de dag waarop de betaling binnenkwam, en de betaaldatum slaan we nog niet op. Een factuur uit december die in januari is betaald, kan daardoor in het verkeerde jaar terechtkomen. Onbetaalde facturen tellen niet mee.",
           "flatOptions": {
             "30": "30% (huurinkomsten)",
             "40": "40% (vrije beroepen, auteursrechten)",
@@ -16773,8 +17165,31 @@
           "reasons": {
             "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
             "band2": "De forfaitaire belasting kan alleen in een hogere schijf. Voorwaarden van de Tsjechische belastingdienst: schijf I tot CZK 1 miljoen (tot CZK 1,5 miljoen als minstens 75% van het inkomen onder het forfait van 80 of 60% valt, tot CZK 2 miljoen bij 80%), schijf II tot CZK 1,5 miljoen (tot CZK 2 miljoen bij 80 of 60%), schijf III tot CZK 2 miljoen voor elke activiteit.",
-            "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
-          }
+            "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel.",
+            "employed": "Wie op 1 januari in loondienst werkt, kan niet in het forfaitaire stelsel (alleen inkomsten met bronheffing zijn een uitzondering)."
+          },
+          "situation": "Jouw situatie",
+          "situations": {
+            "main": "Hoofdactiviteit",
+            "starting": "Startende zelfstandige (hoofdactiviteit)",
+            "secondary": "Nevenactiviteit naast een baan",
+            "stateInsured": "Student, gepensioneerde, ouder met kind onder 4"
+          },
+          "situationHints": {
+            "main": "De minimumpremies gelden ook bij een lage winst.",
+            "starting": "Geldt in het startjaar en de twee jaren daarna, als je de 20 jaar ervoor niet zelfstandig was. Het minimale sociale voorschot is {startingMin} per maand; het zorgminimum blijft gelijk.",
+            "secondary": "Een baan met premies over minstens het minimumloon. Sociale verzekering betaal je pas als de winst de drempel van {decisive} haalt; de zorgverzekering heeft geen minimum. We gaan ervan uit dat je werkgever de korting voor belastingplichtigen al toepast.",
+            "stateInsured": "De staat betaalt je zorgverzekering, dus er is geen minimum. De sociale verzekering volgt de regels voor een nevenactiviteit (student tot 26, gepensioneerde, zorg voor een kind onder 4): je betaalt pas vanaf een winst van {decisive}. Maakt jouw reden er geen nevenactiviteit van, kies dan hoofdactiviteit."
+          },
+          "months": "Maanden zelfstandig in {year}",
+          "monthsHint": "Minimums en drempel dalen voor elke volle maand zonder activiteit.",
+          "tieLabel": "Werkelijke kosten en forfait komen op hetzelfde uit",
+          "tieMinimum": "De premies staan op het minimum en de belasting is na de korting nul, dus je kosten veranderen niets aan de uitkomst.",
+          "partialYearNote": "De inkomsten gaan tot nu toe maar over een deel van het jaar, terwijl de premies een jaarminimum zijn. Daarom tonen we geen aandeel van de inkomsten. Schakel naar Prognose voor het hele jaar om het te zien.",
+          "pendingNote": "<b>{amount}</b> wacht nog op betaling. Dat telt pas als inkomsten als het geld binnen is. De dag van ontvangst telt, dus wat pas volgend jaar binnenkomt, hoort bij volgend jaar.",
+          "advancesTitle": "Voorschotten tijdens het jaar en definitieve premies",
+          "advancesNote": "Met de minimale voorschotten betaal je per jaar {total}: sociaal {social} ({h1} per maand tot juni, {h2} vanaf juli) en zorg {health} (12 × {healthMonthly}). De definitieve premies voor het jaar zijn {final}, omdat het lagere sociale minimum in het jaaroverzicht voor het hele jaar geldt en de zorgpremie maar één keer per jaar wordt afgerond. Het verschil van {diff} is een teveel betaald bedrag dat na indiening van de overzichten op verzoek wordt terugbetaald of verrekend met volgende voorschotten. De {refund} over januari tot juni kun je bij de ČSSZ al terugvragen, uiterlijk op 31-12-{year}.",
+          "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd."
         }
       },
       "dashboard": {
@@ -17576,6 +17991,39 @@
           "pdf": "PDF downloaden",
           "close": "Sluiten"
         }
+      },
+      "proMonthOffer": {
+        "title": "De eerste maand is voor onze rekening",
+        "text": "Probeer Fakturo Pro een maand gratis. Daarna is het {price} per maand en je kunt op elk moment opzeggen.",
+        "cta": "Ik wil een gratis maand",
+        "dismiss": "Melding sluiten",
+        "announcement": "Er is een aanbieding voor de eerste maand Fakturo Pro gratis.",
+        "dialogKicker": "Een maand van ons",
+        "dialogTitle": "Je eerste maand met Fakturo Pro",
+        "dialogAvailable": "Kies een van de beschikbare codes. Kopieer hem en vul hem in bij het afrekenen als je maandelijkse Pro start.",
+        "dialogExhausted": "Alle vijf eenmalige codes zijn al gebruikt.",
+        "dialogUnavailable": "We konden nu niet controleren of er nog codes beschikbaar zijn. Probeer het opnieuw.",
+        "priceFirst": "eerste maand",
+        "priceThen": "daarna {price} / maand",
+        "closeDialog": "Aanbieding sluiten",
+        "codesLabel": "Beschikbare kortingscodes",
+        "copyCode": "Code {code} kopiëren",
+        "codeLabel": "Kortingscode {code}",
+        "copied": "Gekopieerd",
+        "copying": "Bezig met kopiëren",
+        "copy": "Kopiëren",
+        "noticeDefault": "Elke code kan één keer worden gebruikt. Kopiëren reserveert hem niet.",
+        "noticeGone": "Deze code is niet meer beschikbaar. Kies een andere.",
+        "noticeChanged": "De beschikbaarheid is gewijzigd. Kies een code uit de huidige lijst.",
+        "noticeCopied": "De code is gekopieerd. Plak hem in het veld voor de kortingscode bij het afrekenen.",
+        "noticeManual": "We hebben de code geselecteerd. Kopieer hem zelf en plak hem bij het afrekenen.",
+        "checkout": "Door naar maandelijkse Pro",
+        "terms": "De aanbieding geldt voor het starten van een nieuw maandelijks Pro-abonnement. Na de eerste maand wordt het verlengd voor {price} per maand tot je het opzegt. Je kunt het altijd uitzetten in Instellingen. De betaaldienst controleert of de code nog geldig is.",
+        "exhaustedBody": "Je kunt Fakturo blijven gebruiken zonder te betalen, of een plan kiezen dat bij je past.",
+        "unavailableBody": "We hebben geen code voor je gereserveerd. Zodra we de beschikbaarheid kunnen controleren, zie je hier de huidige aanbieding.",
+        "browsePlans": "Bekijk de tarieven",
+        "retry": "Beschikbaarheid opnieuw controleren",
+        "retrying": "Beschikbaarheid controleren"
       }
     },
     "pt": {
@@ -18904,7 +19352,7 @@
           "actualLabel": "Despesas reais",
           "flatExpLabel": "Despesas com taxa fixa {pct}%",
           "flatTaxLabel": "Imposto fixo (faixa {band})",
-          "disclaimer": "Isto é uma estimativa, não uma declaração de impostos. Parte do princípio de que esta é a tua atividade principal e inclui o crédito básico do contribuinte, sem outros créditos ou deduções. Para a tua situação específica, fala com um contabilista.",
+          "disclaimer": "Isto é uma estimativa, não uma declaração de impostos. Inclui o crédito básico do contribuinte, sem outros créditos ou deduções. Escolhe abaixo a tua situação (atividade principal, inicial ou secundária, estudante). Para a tua situação específica, fala com um contabilista.",
           "lowest": "Estimativa do valor mais baixo de impostos e contribuições",
           "share": "sobre {share}% do rendimento",
           "setAside": "reserva cerca de <b>{amount}</b> por mês",
@@ -18926,8 +19374,8 @@
           "rowTotal": "Total do ano",
           "notEligible": "n/a",
           "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-          "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
-          "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
+          "rates": "Taxas {year}: imposto sobre o rendimento de 15 % até uma base de {threshold} e 23 % acima, crédito do contribuinte {credit}. Segurança social 29,2 % de 55 % do lucro; adiantamento mínimo na atividade principal {socialMinH1} até junho e {socialMin} desde julho, e o mínimo anual é calculado com o valor mais baixo para todo o ano. Saúde 13,5 % de 50 % do lucro, adiantamento mínimo {healthMin} por mês.",
+          "basis": "Os rendimentos são faturas pagas com data de emissão em {year}. Para o imposto e as contribuições, porém, conta o dia em que o pagamento chegou, e ainda não guardamos a data de pagamento. Uma fatura emitida em dezembro e paga em janeiro pode por isso cair no ano errado. Faturas por pagar não são contadas.",
           "flatOptions": {
             "30": "30% (rendimentos de arrendamento)",
             "40": "40% (profissões liberais, direitos de autor)",
@@ -18937,8 +19385,31 @@
           "reasons": {
             "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
             "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
-            "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
-          }
+            "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único.",
+            "employed": "Quem trabalha por conta de outrem a 1 de janeiro não pode entrar no regime de imposto fixo (só os rendimentos com retenção liberatória são exceção)."
+          },
+          "situation": "A tua situação",
+          "situations": {
+            "main": "Atividade principal",
+            "starting": "Novo trabalhador independente (atividade principal)",
+            "secondary": "Atividade secundária a par de um emprego",
+            "stateInsured": "Estudante, reformado, pai ou mãe de criança até 4 anos"
+          },
+          "situationHints": {
+            "main": "As contribuições mínimas pagam-se mesmo com lucro baixo.",
+            "starting": "Aplica-se no ano de início e nos dois anos seguintes, se não foste independente nos 20 anos anteriores. O adiantamento social mínimo é de {startingMin} por mês; o mínimo de saúde mantém-se.",
+            "secondary": "Um emprego com contribuições pelo menos sobre o salário mínimo. A segurança social só se paga quando o lucro atinge o limiar de {decisive}; o seguro de saúde não tem mínimo. Assumimos que o teu empregador já aplica o crédito do contribuinte.",
+            "stateInsured": "O Estado paga o teu seguro de saúde, por isso não há mínimo. A segurança social segue as regras da atividade secundária (estudante até 26 anos, reformado, cuidado de uma criança até 4 anos): só se paga a partir de um lucro de {decisive}. Se o teu motivo não a torna atividade secundária, escolhe atividade principal."
+          },
+          "months": "Meses de atividade em {year}",
+          "monthsHint": "Os mínimos e o limiar descem por cada mês completo sem atividade.",
+          "tieLabel": "Despesas reais e forfetárias dão o mesmo resultado",
+          "tieMinimum": "As contribuições estão no mínimo e o imposto é zero após o crédito, por isso as despesas não mudam o resultado.",
+          "partialYearNote": "Os rendimentos cobrem até agora só parte do ano, mas as contribuições são um mínimo anual, por isso não mostramos a percentagem dos rendimentos. Muda para Projeção para o ano inteiro para a ver.",
+          "pendingNote": "Há <b>{amount}</b> à espera de pagamento. Só contam como rendimento quando o dinheiro chegar. Conta o dia do recebimento: o que chegar no próximo ano pertence ao próximo ano.",
+          "advancesTitle": "Adiantamentos durante o ano e contribuições finais",
+          "advancesNote": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} ({h1} por mês até junho, {h2} desde julho) e saúde {health} (12 × {healthMonthly}). As contribuições finais do ano são {final}, porque o mínimo social mais baixo se aplica a todo o ano na declaração anual e a saúde só é arredondada uma vez por ano. A diferença de {diff} é um pagamento em excesso, reembolsado a pedido ou abatido nos adiantamentos seguintes depois de entregares as declarações. Já podes pedir à ČSSZ o reembolso dos {refund} de janeiro a junho, até 31/12/{year}.",
+          "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar."
         }
       },
       "dashboard": {
@@ -19740,6 +20211,39 @@
           "pdf": "Descarregar PDF",
           "close": "Fechar"
         }
+      },
+      "proMonthOffer": {
+        "title": "O primeiro mês fica por nossa conta",
+        "text": "Experimenta o Fakturo Pro um mês grátis. Depois são {price} por mês e podes cancelar quando quiseres.",
+        "cta": "Quero um mês grátis",
+        "dismiss": "Fechar o aviso",
+        "announcement": "Há uma oferta do primeiro mês de Fakturo Pro grátis.",
+        "dialogKicker": "Um mês por nossa conta",
+        "dialogTitle": "O teu primeiro mês com o Fakturo Pro",
+        "dialogAvailable": "Escolhe um dos códigos disponíveis. Copia-o e introduz-o no pagamento ao ativares o Pro mensal.",
+        "dialogExhausted": "Os cinco códigos de utilização única já foram usados.",
+        "dialogUnavailable": "Não foi possível verificar se ainda há códigos disponíveis. Tenta novamente.",
+        "priceFirst": "primeiro mês",
+        "priceThen": "depois {price} / mês",
+        "closeDialog": "Fechar a oferta",
+        "codesLabel": "Códigos promocionais disponíveis",
+        "copyCode": "Copiar o código {code}",
+        "codeLabel": "Código promocional {code}",
+        "copied": "Copiado",
+        "copying": "A copiar",
+        "copy": "Copiar",
+        "noticeDefault": "Cada código só pode ser usado uma vez. Copiá-lo não o reserva.",
+        "noticeGone": "Este código já não está disponível. Escolhe outro.",
+        "noticeChanged": "A disponibilidade mudou. Escolhe um código da lista atual.",
+        "noticeCopied": "O código está copiado. Cola-o no campo de código promocional no pagamento.",
+        "noticeManual": "Selecionámos o código. Copia-o tu e cola-o no pagamento.",
+        "checkout": "Continuar para o Pro mensal",
+        "terms": "A oferta aplica-se à ativação de uma nova subscrição Pro mensal. Após o primeiro mês, renova-se por {price} por mês até a cancelares. Podes desativá-la quando quiseres nas Definições. A validade do código é verificada pelo prestador de pagamentos.",
+        "exhaustedBody": "Podes continuar a usar o Fakturo grátis ou escolher um plano que te sirva.",
+        "unavailableBody": "Não reservámos nenhum código para ti. Quando for possível verificar a disponibilidade, verás aqui a oferta atual.",
+        "browsePlans": "Ver os planos",
+        "retry": "Verificar novamente a disponibilidade",
+        "retrying": "A verificar a disponibilidade"
       }
     },
     "sk": {
@@ -21068,7 +21572,7 @@
           "actualLabel": "Skutočné výdavky",
           "flatExpLabel": "Paušálne výdavky {pct}%",
           "flatTaxLabel": "Paušálna daň ({band} podľa daňových pásiem)",
-          "disclaimer": "Toto je odhad, nie daňové priznanie. Predpokladá sa, že ide o vašu hlavnú činnosť, a zahŕňa základný daňový odpočet bez ďalších odpočtov alebo zrážok. Ohľadom vašej konkrétnej situácie sa poraďte s účtovníkom.",
+          "disclaimer": "Toto je odhad, nie daňové priznanie. Zahŕňa základnú zľavu na poplatníka, ale žiadne ďalšie zľavy ani odpočty. Svoju situáciu (hlavná, začínajúca alebo vedľajšia činnosť, študent) vyberte nižšie. Ohľadom vašej konkrétnej situácie sa poraďte s účtovníkom.",
           "lowest": "Najnižšia odhadovaná daň a odvody",
           "share": "o {share}% z príjmu",
           "setAside": "vyčleňte si približne <b>{amount}</b> mesačne",
@@ -21090,8 +21594,8 @@
           "rowTotal": "Celkom za rok",
           "notEligible": "n/a",
           "flatTaxNote": "Paušálna daň nahrádza daň z príjmu a obe poistné platby jednou mesačnou platbou ({amount}). Zaregistrovať sa na ňu môžete na daňovom úrade.",
-          "rates": "Sadzby pre „{year}“: daň z príjmu 15 % do základu {threshold} a 23 % nad týmto základom, daňový bonus {credit}. Sociálne poistenie 29,2 % z 55 % zisku (minimálne {socialMin} mesačne), zdravotné 13,5 % z 50 % zisku (minimálne {healthMin} mesačne).",
-          "basis": "Príjmy sa počítajú podľa dátumu vystavenia faktúry a stavu zaplatenia. Preddavky na dane a poistenie počas roka sa tu nezohľadňujú.",
+          "rates": "Sadzby {year}: daň z príjmov 15 % do {threshold} základu a 23 % nad ním, zľava na poplatníka {credit}. Sociálne poistenie 29,2 % z 55 % zisku, minimálny preddavok pri hlavnej činnosti {socialMinH1} do júna a {socialMin} od júla; ročné minimum sa počíta z nižšej sumy za celý rok. Zdravotné 13,5 % z 50 % zisku, minimálny preddavok {healthMin} mesačne.",
+          "basis": "Príjmy sú zaplatené faktúry s dátumom vystavenia v roku {year}. Pre daň aj poistné však rozhoduje deň, keď platba prišla, a dátum zaplatenia zatiaľ neukladáme. Faktúra vystavená v decembri a zaplatená v januári sa preto môže započítať do iného roka. Nezaplatené faktúry sa nepočítajú.",
           "flatOptions": {
             "30": "30 % (príjmy z prenájmu)",
             "40": "40 % (slobodné povolania, autorské honoráre)",
@@ -21101,8 +21605,31 @@
           "reasons": {
             "vatPayer": "Platcovia DPH sa nemôžu zapojiť do režimu paušálnej dane.",
             "band2": "Paušálna daň vychádza až vo vyššom pásme. Podmienky podľa českej Finančnej správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, keď aspoň 75 % príjmov má paušál 80 alebo 60 %, a do 2 mil. Kč pri paušále 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč pri paušále 80 alebo 60 %), III. pásmo do 2 mil. Kč pri akejkoľvek činnosti.",
-            "over": "Príjem nad CZK 2 milióny nezodpovedá režimu paušálnej dane."
-          }
+            "over": "Príjem nad CZK 2 milióny nezodpovedá režimu paušálnej dane.",
+            "employed": "Kto je k 1. januáru zamestnaný, nemôže vstúpiť do paušálneho režimu (výnimkou sú len príjmy zdanené zrážkovou daňou)."
+          },
+          "situation": "Vaša situácia",
+          "situations": {
+            "main": "Hlavná činnosť",
+            "starting": "Začínajúca SZČO (hlavná činnosť)",
+            "secondary": "Vedľajšia činnosť popri zamestnaní",
+            "stateInsured": "Študent, dôchodca, rodič s dieťaťom do 4 rokov"
+          },
+          "situationHints": {
+            "main": "Minimálne poistné sa platí, aj keď je zisk nízky.",
+            "starting": "Platí v roku začatia a v dvoch ďalších rokoch, ak ste predchádzajúcich 20 rokov nepodnikali. Minimálny preddavok na sociálne poistenie je {startingMin} mesačne, minimum zdravotného sa neznižuje.",
+            "secondary": "Zamestnanie s poistením aspoň z minimálnej mzdy. Sociálne poistenie sa platí až od zisku vo výške rozhodnej sumy {decisive}, zdravotné nemá minimum. Zľavu na poplatníka berieme ako uplatnenú u zamestnávateľa.",
+            "stateInsured": "Zdravotné poistenie za vás platí štát, takže nemá minimum. Sociálne poistenie počítame ako vedľajšiu činnosť (študent do 26 rokov, dôchodca, starostlivosť o dieťa do 4 rokov): platí sa až od zisku {decisive}. Ak váš dôvod vedľajšiu činnosť nezakladá, vyberte hlavnú činnosť."
+          },
+          "months": "Mesiace podnikania v roku {year}",
+          "monthsHint": "Minimá aj rozhodná suma sa krátia za každý celý mesiac bez činnosti.",
+          "tieLabel": "Skutočné výdavky aj paušál vychádzajú rovnako",
+          "tieMinimum": "Poistné je na minime a daň po zľave na poplatníka vychádza nulová, takže výška výdavkov na výsledku nič nemení.",
+          "partialYearNote": "Príjmy sú zatiaľ len za časť roka, ale poistné je ročné minimum, preto pomer k príjmom neukazujeme. Pre pomer prepnite na Celoročná prognóza.",
+          "pendingNote": "Na zaplatenie čaká <b>{amount}</b>. Do príjmov sa nepočíta, kým peniaze neprídu. Rozhoduje deň prijatia platby, takže čo príde až budúci rok, patrí do budúceho roka.",
+          "advancesTitle": "Preddavky počas roka a konečné poistné",
+          "advancesNote": "Na minimálnych preddavkoch zaplatíte za rok {total}: sociálne {social} (do júna {h1}, od júla {h2} mesačne) a zdravotné {health} (12 × {healthMonthly}). Konečné poistné za rok je {final}, pretože nižšie sociálne minimum sa v prehľade počíta za celý rok a zdravotné sa zaokrúhľuje len raz za rok. Rozdiel {diff} je preplatok, ktorý sa po podaní prehľadov vracia na žiadosť alebo započíta na ďalšie preddavky. O vrátenie {refund} za január až jún môžete ČSSZ požiadať už do 31. 12. {year}.",
+          "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí."
         }
       },
       "dashboard": {
@@ -21904,6 +22431,39 @@
           "pdf": "Stiahnuť PDF",
           "close": "Zavrieť"
         }
+      },
+      "proMonthOffer": {
+        "title": "Prvý mesiac je na nás",
+        "text": "Vyskúšaj Fakturo Pro celý mesiac zadarmo. Potom {price} mesačne, zrušíš kedykoľvek.",
+        "cta": "Chcem mesiac zadarmo",
+        "dismiss": "Zavrieť oznámenie",
+        "announcement": "Máme pre teba ponuku prvého mesiaca Fakturo Pro zadarmo.",
+        "dialogKicker": "Mesiac na nás",
+        "dialogTitle": "Tvoj prvý mesiac s Fakturo Pro",
+        "dialogAvailable": "Vyber si jeden z dostupných kódov. Skopíruj ho a zadaj v platobnej bráne pri aktivácii mesačného Pro.",
+        "dialogExhausted": "Všetkých päť jednorazových kódov už bolo uplatnených.",
+        "dialogUnavailable": "Dostupnosť kódov sa teraz nepodarilo overiť. Skús to prosím znova.",
+        "priceFirst": "prvý mesiac",
+        "priceThen": "potom {price} / mesiac",
+        "closeDialog": "Zavrieť ponuku",
+        "codesLabel": "Dostupné promo kódy",
+        "copyCode": "Skopírovať kód {code}",
+        "codeLabel": "Promo kód {code}",
+        "copied": "Skopírované",
+        "copying": "Kopírujeme",
+        "copy": "Skopírovať",
+        "noticeDefault": "Každý kód možno uplatniť raz. Skopírovanie kód nerezervuje.",
+        "noticeGone": "Tento kód už nie je dostupný. Vyber si iný.",
+        "noticeChanged": "Dostupnosť sa medzitým zmenila. Vyber si kód z aktuálneho zoznamu.",
+        "noticeCopied": "Kód je skopírovaný. Vlož ho do poľa pre promo kód v platobnej bráne.",
+        "noticeManual": "Kód sme označili. Skopíruj ho ručne a vlož ho v platobnej bráne.",
+        "checkout": "Pokračovať k mesačnému Pro",
+        "terms": "Ponuka platí pre aktiváciu nového mesačného predplatného Pro. Po prvom mesiaci sa predplatné obnoví za {price} mesačne, kým ho nezrušíš. Vypnúť ho môžeš kedykoľvek v Nastaveniach. Platnosť kódu overí platobná brána.",
+        "exhaustedBody": "Fakturo môžeš ďalej používať zadarmo alebo si vybrať plán, ktorý ti vyhovuje.",
+        "unavailableBody": "Žiadny kód sme ti nezarezervovali. Po overení tu uvidíš aktuálnu ponuku.",
+        "browsePlans": "Prezrieť tarify",
+        "retry": "Overiť dostupnosť znova",
+        "retrying": "Overujeme dostupnosť"
       }
     }
   },

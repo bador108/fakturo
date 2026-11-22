@@ -1633,7 +1633,7 @@
       "actualLabel": "Rzeczywiste wydatki",
       "flatExpLabel": "Wydatki ryczałtowe{pct}%",
       "flatTaxLabel": "Podatek liniowy (przedział {band})",
-      "disclaimer": "To tylko szacunkowa kwota, a nie zeznanie podatkowe. Zakłada się, że jest to twoja główna działalność i uwzględnia podstawową ulgę podatkową, bez żadnych innych ulg ani odliczeń. Jeśli chcesz poznać swoją konkretną sytuację, skonsultuj się z księgowym.",
+      "disclaimer": "To szacunek, a nie zeznanie podatkowe. Uwzględnia podstawową ulgę dla podatnika, bez innych ulg i odliczeń. Swoją sytuację (działalność główna, początkowa lub dodatkowa, student) wybierz poniżej. W swojej konkretnej sytuacji skonsultuj się z księgowym.",
       "lowest": "Najniższe szacunkowe podatki i składki",
       "share": "o {share}% dochodu",
       "setAside": "odłóż sobie około <b>{amount}</b> miesięcznie",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Suma za rok",
       "notEligible": "n/a",
       "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
-      "rates": "Stawki dla „{year}”: podatek dochodowy 15% do kwoty {threshold}, a powyżej tej kwoty 23%; ulga podatkowa {credit}. Składki na ubezpieczenie społeczne 29,2% od 55% zysku (minimum {socialMin} miesięcznie), składki na ubezpieczenie zdrowotne 13,5% od 50% (minimum {healthMin} miesięcznie).",
-      "basis": "Przychody są liczone na podstawie daty wystawienia faktury i statusu płatności. Nie uwzględniono tu zaliczek na podatki i ubezpieczenia wpłacanych w ciągu roku.",
+      "rates": "Stawki {year}: podatek dochodowy 15 % do podstawy {threshold} i 23 % powyżej, ulga dla podatnika {credit}. Ubezpieczenie społeczne 29,2 % z 55 % zysku; minimalna zaliczka przy działalności głównej {socialMinH1} do czerwca i {socialMin} od lipca, a minimum roczne liczy się z niższej kwoty za cały rok. Zdrowotne 13,5 % z 50 % zysku, minimalna zaliczka {healthMin} miesięcznie.",
+      "basis": "Przychody to opłacone faktury z datą wystawienia w {year}. Dla podatku i składek liczy się jednak dzień wpływu płatności, a daty zapłaty jeszcze nie zapisujemy. Faktura wystawiona w grudniu i opłacona w styczniu może więc trafić do niewłaściwego roku. Nieopłacone faktury nie są liczone.",
       "flatOptions": {
         "30": "30% (dochód z wynajmu)",
         "40": "40% (wolne zawody, tantiemy autorskie)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "Podatnicy VAT nie mogą przystąpić do systemu podatku liniowego.",
         "band2": "Podatek ryczałtowy wychodzi dopiero w wyższym progu. Warunki czeskiej administracji skarbowej: próg I do CZK 1 mln (do CZK 1,5 mln, jeśli co najmniej 75% dochodów podlega stawce ryczałtowej 80 lub 60%, do CZK 2 mln przy 80%), próg II do CZK 1,5 mln (do CZK 2 mln przy 80 lub 60%), próg III do CZK 2 mln przy dowolnej działalności.",
-        "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego."
-      }
+        "over": "Dochód powyżej CZK 2 milionów nie mieści się w systemie podatku liniowego.",
+        "employed": "Kto 1 stycznia pracuje na etacie, nie może wejść w system podatku ryczałtowego (wyjątkiem są tylko dochody opodatkowane podatkiem u źródła)."
+      },
+      "situation": "Twoja sytuacja",
+      "situations": {
+        "main": "Działalność główna",
+        "starting": "Nowy przedsiębiorca (działalność główna)",
+        "secondary": "Działalność dodatkowa obok etatu",
+        "stateInsured": "Student, emeryt, rodzic dziecka do 4 lat"
+      },
+      "situationHints": {
+        "main": "Minimalne składki płaci się nawet przy niskim zysku.",
+        "starting": "Dotyczy roku rozpoczęcia i dwóch kolejnych lat, jeśli przez poprzednie 20 lat nie prowadziłeś działalności. Minimalna zaliczka na ubezpieczenie społeczne wynosi {startingMin} miesięcznie, minimum zdrowotne się nie zmienia.",
+        "secondary": "Etat ze składkami co najmniej od płacy minimalnej. Ubezpieczenie społeczne płaci się dopiero, gdy zysk osiągnie próg {decisive}; zdrowotne nie ma minimum. Zakładamy, że ulgę dla podatnika uwzględnia już pracodawca.",
+        "stateInsured": "Ubezpieczenie zdrowotne płaci za ciebie państwo, więc nie ma minimum. Ubezpieczenie społeczne liczymy jak dla działalności dodatkowej (student do 26 lat, emeryt, opieka nad dzieckiem do 4 lat): płaci się je dopiero od zysku {decisive}. Jeśli twój powód nie czyni działalności dodatkową, wybierz działalność główną."
+      },
+      "months": "Miesiące działalności w {year}",
+      "monthsHint": "Minima i próg zmniejszają się za każdy pełny miesiąc bez działalności.",
+      "tieLabel": "Rzeczywiste koszty i ryczałt wychodzą tak samo",
+      "tieMinimum": "Składki są na minimum, a podatek po uldze wynosi zero, więc koszty nie zmieniają wyniku.",
+      "partialYearNote": "Przychody obejmują na razie tylko część roku, a składki są minimum rocznym, dlatego nie pokazujemy udziału w przychodach. Aby go zobaczyć, przełącz na Prognoza na cały rok.",
+      "pendingNote": "Na zapłatę czeka <b>{amount}</b>. Nie liczy się do przychodów, dopóki pieniądze nie wpłyną. Liczy się dzień wpływu płatności, więc to, co wpłynie w przyszłym roku, należy do przyszłego roku.",
+      "advancesTitle": "Zaliczki w ciągu roku a składki ostateczne",
+      "advancesNote": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (do czerwca {h1}, od lipca {h2} miesięcznie) i zdrowotne {health} (12 × {healthMonthly}). Ostateczne składki za rok wynoszą {final}, bo niższe minimum społeczne liczy się w rocznym zestawieniu za cały rok, a zdrowotne zaokrągla się tylko raz w roku. Różnica {diff} to nadpłata, która po złożeniu zestawień jest zwracana na wniosek lub zaliczana na kolejne zaliczki. O zwrot {refund} za styczeń–czerwiec możesz poprosić ČSSZ już do 31.12.{year}.",
+      "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego."
     }
   },
   "dashboard": {

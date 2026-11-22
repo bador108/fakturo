@@ -1633,7 +1633,7 @@
       "actualLabel": "Werkelijke uitgaven",
       "flatExpLabel": "{pct}% voor forfaitaire onkosten",
       "flatTaxLabel": "Vlakke belasting ({band} per schijf)",
-      "disclaimer": "Dit is een schatting, geen belastingaangifte. Er wordt vanuit gegaan dat dit je hoofdactiviteit is en het omvat de basiskorting voor belastingplichtigen, zonder andere kortingen of aftrekposten. Neem voor je specifieke situatie contact op met een accountant.",
+      "disclaimer": "Dit is een schatting, geen belastingaangifte. De basiskorting voor belastingplichtigen is meegenomen, andere kortingen of aftrekposten niet. Kies hieronder je situatie (hoofd-, start- of nevenactiviteit, student). Neem voor je specifieke situatie contact op met een accountant.",
       "lowest": "Laagste geschatte belasting en premies",
       "share": "over {share}% van het inkomen",
       "setAside": "Reken op zo’n <b>{amount}</b> per maand",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Totaal voor het jaar",
       "notEligible": "n.v.t.",
       "flatTaxNote": "De forfaitaire belasting vervangt de inkomstenbelasting en beide verzekeringen door één maandelijkse betaling ({amount}). Je meldt je hiervoor aan bij de belastingdienst.",
-      "rates": "Tarieven voor {year}: inkomstenbelasting 15% tot een basisbedrag van {threshold} en 23% daarboven, belastingvermindering {credit}. Sociale premies 29,2% over 55% van de winst (minimaal {socialMin} per maand), zorgpremie 13,5% over 50% (minimaal {healthMin} per maand).",
-      "basis": "Inkomsten worden geteld op basis van de factuurdatum en de betalingsstatus. Vooruitbetalingen van belasting en verzekeringen gedurende het jaar worden hier niet meegerekend.",
+      "rates": "Tarieven {year}: inkomstenbelasting 15 % tot een grondslag van {threshold} en 23 % daarboven, korting voor belastingplichtigen {credit}. Sociale verzekering 29,2 % van 55 % van de winst; minimaal voorschot bij een hoofdactiviteit {socialMinH1} tot juni en {socialMin} vanaf juli, en het jaarminimum wordt voor het hele jaar met het lagere bedrag berekend. Zorgverzekering 13,5 % van 50 % van de winst, minimaal voorschot {healthMin} per maand.",
+      "basis": "Inkomsten zijn betaalde facturen met factuurdatum in {year}. Voor belasting en premies telt echter de dag waarop de betaling binnenkwam, en de betaaldatum slaan we nog niet op. Een factuur uit december die in januari is betaald, kan daardoor in het verkeerde jaar terechtkomen. Onbetaalde facturen tellen niet mee.",
       "flatOptions": {
         "30": "30% (huurinkomsten)",
         "40": "40% (vrije beroepen, auteursrechten)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "BTW-plichtigen kunnen niet meedoen aan het forfaitaire belastingstelsel.",
         "band2": "De forfaitaire belasting kan alleen in een hogere schijf. Voorwaarden van de Tsjechische belastingdienst: schijf I tot CZK 1 miljoen (tot CZK 1,5 miljoen als minstens 75% van het inkomen onder het forfait van 80 of 60% valt, tot CZK 2 miljoen bij 80%), schijf II tot CZK 1,5 miljoen (tot CZK 2 miljoen bij 80 of 60%), schijf III tot CZK 2 miljoen voor elke activiteit.",
-        "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel."
-      }
+        "over": "Inkomsten boven de 2 miljoen CZK vallen niet onder het forfaitaire belastingstelsel.",
+        "employed": "Wie op 1 januari in loondienst werkt, kan niet in het forfaitaire stelsel (alleen inkomsten met bronheffing zijn een uitzondering)."
+      },
+      "situation": "Jouw situatie",
+      "situations": {
+        "main": "Hoofdactiviteit",
+        "starting": "Startende zelfstandige (hoofdactiviteit)",
+        "secondary": "Nevenactiviteit naast een baan",
+        "stateInsured": "Student, gepensioneerde, ouder met kind onder 4"
+      },
+      "situationHints": {
+        "main": "De minimumpremies gelden ook bij een lage winst.",
+        "starting": "Geldt in het startjaar en de twee jaren daarna, als je de 20 jaar ervoor niet zelfstandig was. Het minimale sociale voorschot is {startingMin} per maand; het zorgminimum blijft gelijk.",
+        "secondary": "Een baan met premies over minstens het minimumloon. Sociale verzekering betaal je pas als de winst de drempel van {decisive} haalt; de zorgverzekering heeft geen minimum. We gaan ervan uit dat je werkgever de korting voor belastingplichtigen al toepast.",
+        "stateInsured": "De staat betaalt je zorgverzekering, dus er is geen minimum. De sociale verzekering volgt de regels voor een nevenactiviteit (student tot 26, gepensioneerde, zorg voor een kind onder 4): je betaalt pas vanaf een winst van {decisive}. Maakt jouw reden er geen nevenactiviteit van, kies dan hoofdactiviteit."
+      },
+      "months": "Maanden zelfstandig in {year}",
+      "monthsHint": "Minimums en drempel dalen voor elke volle maand zonder activiteit.",
+      "tieLabel": "Werkelijke kosten en forfait komen op hetzelfde uit",
+      "tieMinimum": "De premies staan op het minimum en de belasting is na de korting nul, dus je kosten veranderen niets aan de uitkomst.",
+      "partialYearNote": "De inkomsten gaan tot nu toe maar over een deel van het jaar, terwijl de premies een jaarminimum zijn. Daarom tonen we geen aandeel van de inkomsten. Schakel naar Prognose voor het hele jaar om het te zien.",
+      "pendingNote": "<b>{amount}</b> wacht nog op betaling. Dat telt pas als inkomsten als het geld binnen is. De dag van ontvangst telt, dus wat pas volgend jaar binnenkomt, hoort bij volgend jaar.",
+      "advancesTitle": "Voorschotten tijdens het jaar en definitieve premies",
+      "advancesNote": "Met de minimale voorschotten betaal je per jaar {total}: sociaal {social} ({h1} per maand tot juni, {h2} vanaf juli) en zorg {health} (12 × {healthMonthly}). De definitieve premies voor het jaar zijn {final}, omdat het lagere sociale minimum in het jaaroverzicht voor het hele jaar geldt en de zorgpremie maar één keer per jaar wordt afgerond. Het verschil van {diff} is een teveel betaald bedrag dat na indiening van de overzichten op verzoek wordt terugbetaald of verrekend met volgende voorschotten. De {refund} over januari tot juni kun je bij de ČSSZ al terugvragen, uiterlijk op 31-12-{year}.",
+      "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd."
     }
   },
   "dashboard": {
