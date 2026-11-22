@@ -2470,5 +2470,38 @@
       "pdf": "Scarica PDF",
       "close": "Chiudi"
     }
+  },
+  "proMonthOffer": {
+    "title": "Il primo mese è offerto da noi",
+    "text": "Prova Fakturo Pro un mese gratis. Poi sono {price} al mese e puoi disdire quando vuoi.",
+    "cta": "Voglio un mese gratis",
+    "dismiss": "Chiudi l’avviso",
+    "announcement": "C’è un’offerta per il primo mese di Fakturo Pro incluso.",
+    "dialogKicker": "Un mese offerto",
+    "dialogTitle": "Il tuo primo mese con Fakturo Pro",
+    "dialogAvailable": "Scegli uno dei codici disponibili. Copialo e inseriscilo al pagamento quando attivi il Pro mensile.",
+    "dialogExhausted": "I cinque codici monouso sono già stati utilizzati.",
+    "dialogUnavailable": "Non è stato possibile verificare la disponibilità dei codici. Riprova.",
+    "priceFirst": "primo mese",
+    "priceThen": "poi {price} / mese",
+    "closeDialog": "Chiudi l’offerta",
+    "codesLabel": "Codici promozionali disponibili",
+    "copyCode": "Copia il codice {code}",
+    "codeLabel": "Codice promozionale {code}",
+    "copied": "Copiato",
+    "copying": "Copia in corso",
+    "copy": "Copia",
+    "noticeDefault": "Ogni codice si può usare una sola volta. Copiarlo non lo prenota.",
+    "noticeGone": "Questo codice non è più disponibile. Scegline un altro.",
+    "noticeChanged": "La disponibilità è cambiata. Scegli un codice dall’elenco attuale.",
+    "noticeCopied": "Il codice è stato copiato. Incollalo nel campo del codice promozionale al pagamento.",
+    "noticeManual": "Abbiamo selezionato il codice. Copialo tu e incollalo al pagamento.",
+    "checkout": "Continua verso il Pro mensile",
+    "terms": "L’offerta vale per l’attivazione di un nuovo abbonamento Pro mensile. Dopo il primo mese si rinnova a {price} al mese finché non lo disdici. Puoi disattivarlo quando vuoi in Impostazioni. La validità del codice è verificata dal gestore dei pagamenti.",
+    "exhaustedBody": "Puoi continuare a usare Fakturo gratis o scegliere un piano che fa per te.",
+    "unavailableBody": "Non ti abbiamo riservato nessun codice. Quando potremo verificare la disponibilità, vedrai qui l’offerta attuale.",
+    "browsePlans": "Vedi i piani",
+    "retry": "Verifica di nuovo la disponibilità",
+    "retrying": "Verifica della disponibilità"
   }
 }

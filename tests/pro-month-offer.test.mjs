@@ -280,3 +280,42 @@ test('Only the exact GET status endpoint bypasses Clerk; other methods and paths
   for (const pathname of ['/api/promotions/pro-month/private', '/api/promotions/other', '/api/invoices']) assert.throws(() => middleware(request(pathname), {}), /Clerk boundary/)
   assert.equal(clerkCalls, 8)
 })
+
+test('the campaign card stays in the page under the hero and is not a fixed overlay', () => {
+  const css = fs.readFileSync('src/components/home/ProMonthOffer.module.css', 'utf8')
+  const tsx = fs.readFileSync('src/components/home/ProMonthOffer.tsx', 'utf8')
+  const page = fs.readFileSync('src/app/[locale]/page.tsx', 'utf8')
+  assert.match(tsx, /const inline = true/)
+  assert.doesNotMatch(tsx, /useMediaQuery/)
+  assert.match(css, /\.notification\.inline\s*\{[^}]*position:\s*relative/)
+  assert.match(css, /prefers-reduced-motion:\s*reduce/)
+  assert.match(page, /<ProMonthOffer \/>/)
+  assert.doesNotMatch(page, /locale === 'cs' && <ProMonthOffer/)
+  assert.match(tsx, /useTranslations\('proMonthOffer'\)/)
+  const notification = tsx.slice(tsx.indexOf('const notification'), tsx.indexOf('return <>'))
+  assert.match(notification, /t\('title'\)/)
+  assert.match(notification, /t\('text'/)
+  assert.match(notification, /t\('cta'\)/)
+  assert.match(notification, /aria-label=\{t\('dismiss'\)\}/)
+  assert.doesNotMatch(notification, /voucherArt|offerEyebrow|availabilityTrack|<Gift/)
+})
+
+test('the homepage offer is translated in every locale and keeps codes off the public card', () => {
+  const locales = ['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk']
+  const required = ['title', 'text', 'cta', 'dismiss', 'announcement']
+  const keys = Object.keys(JSON.parse(fs.readFileSync('src/i18n/messages/cs.json', 'utf8')).proMonthOffer)
+  for (const key of required) assert.ok(keys.includes(key), key)
+  for (const locale of locales) {
+    const offer = JSON.parse(fs.readFileSync(`src/i18n/messages/${locale}.json`, 'utf8')).proMonthOffer
+    assert.deepEqual(Object.keys(offer), keys, locale)
+    for (const key of keys) {
+      assert.equal(typeof offer[key], 'string')
+      assert.ok(offer[key].trim(), `${locale}.${key}`)
+    }
+    assert.match(offer.text, /\{price\}/)
+    assert.doesNotMatch(JSON.stringify(offer), /FAKTURO-[A-Z0-9]{6}/)
+  }
+  assert.match(JSON.parse(fs.readFileSync('src/i18n/messages/cs.json', 'utf8')).proMonthOffer.title, /První měsíc na nás/)
+  const scopes = fs.readFileSync('src/i18n/scopes.ts', 'utf8')
+  assert.match(scopes, /'proMonthOffer'/)
+})

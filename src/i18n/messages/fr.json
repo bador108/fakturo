@@ -2470,5 +2470,38 @@
       "pdf": "Télécharger le PDF",
       "close": "Fermer"
     }
+  },
+  "proMonthOffer": {
+    "title": "Le premier mois est offert",
+    "text": "Essaie Fakturo Pro pendant un mois gratuitement. Ensuite, c’est {price} par mois, et tu peux résilier à tout moment.",
+    "cta": "Je veux un mois offert",
+    "dismiss": "Fermer l’annonce",
+    "announcement": "Il y a une offre pour le premier mois de Fakturo Pro offert.",
+    "dialogKicker": "Un mois offert",
+    "dialogTitle": "Ton premier mois avec Fakturo Pro",
+    "dialogAvailable": "Choisis l’un des codes disponibles. Copie-le et saisis-le lors du paiement pour activer Pro au mois.",
+    "dialogExhausted": "Les cinq codes à usage unique ont déjà été utilisés.",
+    "dialogUnavailable": "Nous n’avons pas pu vérifier la disponibilité des codes. Réessaie s’il te plaît.",
+    "priceFirst": "premier mois",
+    "priceThen": "puis {price} / mois",
+    "closeDialog": "Fermer l’offre",
+    "codesLabel": "Codes promo disponibles",
+    "copyCode": "Copier le code {code}",
+    "codeLabel": "Code promo {code}",
+    "copied": "Copié",
+    "copying": "Copie en cours",
+    "copy": "Copier",
+    "noticeDefault": "Chaque code ne peut être utilisé qu’une fois. Le copier ne le réserve pas.",
+    "noticeGone": "Ce code n’est plus disponible. Choisis-en un autre.",
+    "noticeChanged": "La disponibilité a changé. Choisis un code dans la liste actuelle.",
+    "noticeCopied": "Le code est copié. Colle-le dans le champ code promo lors du paiement.",
+    "noticeManual": "Nous avons sélectionné le code. Copie-le toi-même et colle-le lors du paiement.",
+    "checkout": "Continuer vers Pro mensuel",
+    "terms": "L’offre s’applique à l’activation d’un nouvel abonnement Pro mensuel. Après le premier mois, il se renouvelle à {price} par mois jusqu’à résiliation. Tu peux l’arrêter à tout moment dans les Paramètres. La validité du code est vérifiée par le prestataire de paiement.",
+    "exhaustedBody": "Tu peux continuer à utiliser Fakturo gratuitement ou choisir une formule qui te convient.",
+    "unavailableBody": "Aucun code n’a été réservé pour toi. Une fois la disponibilité vérifiée, l’offre actuelle s’affichera ici.",
+    "browsePlans": "Voir les formules",
+    "retry": "Vérifier à nouveau la disponibilité",
+    "retrying": "Vérification de la disponibilité"
   }
 }

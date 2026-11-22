@@ -2513,5 +2513,38 @@
       "pdf": "Download PDF",
       "close": "Close"
     }
+  },
+  "proMonthOffer": {
+    "title": "Your first month is on us",
+    "text": "Try Fakturo Pro free for a month. After that it's {price} a month, and you can cancel anytime.",
+    "cta": "I want a free month",
+    "dismiss": "Dismiss announcement",
+    "announcement": "There's an offer for a free first month of Fakturo Pro.",
+    "dialogKicker": "First month on us",
+    "dialogTitle": "Your first month with Fakturo Pro",
+    "dialogAvailable": "Choose one of the available codes. Copy it and enter it at checkout when you start monthly Pro.",
+    "dialogExhausted": "All five one-time codes have already been used.",
+    "dialogUnavailable": "We couldn't check whether codes are still available. Please try again.",
+    "priceFirst": "first month",
+    "priceThen": "then {price} / month",
+    "closeDialog": "Close offer",
+    "codesLabel": "Available promo codes",
+    "copyCode": "Copy code {code}",
+    "codeLabel": "Promo code {code}",
+    "copied": "Copied",
+    "copying": "Copying",
+    "copy": "Copy",
+    "noticeDefault": "Each code can be used once. Copying it does not reserve it.",
+    "noticeGone": "This code is no longer available. Choose another one.",
+    "noticeChanged": "Availability has changed. Choose a code from the current list.",
+    "noticeCopied": "The code is copied. Paste it into the promo code field at checkout.",
+    "noticeManual": "We've highlighted the code. Copy it yourself and paste it at checkout.",
+    "checkout": "Continue to monthly Pro",
+    "terms": "This offer applies when you start a new monthly Pro subscription. After the first month it renews at {price} a month until you cancel. You can turn it off anytime in Settings. The payment provider checks whether the code is still valid.",
+    "exhaustedBody": "You can keep using Fakturo for free, or pick a plan that suits you.",
+    "unavailableBody": "We haven't reserved a code for you. Once we can check availability, the current offer will appear here.",
+    "browsePlans": "See plans",
+    "retry": "Check availability again",
+    "retrying": "Checking availability"
   }
 }

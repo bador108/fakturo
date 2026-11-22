@@ -1,162 +1,91 @@
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 .notification {
-  --offer-ink: #172c23;
-  --offer-muted: #647168;
-  position: fixed;
-  bottom: max(28px, env(safe-area-inset-bottom));
-  left: 28px;
-  z-index: 45;
-  width: 412px;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 40px);
-  overflow-y: auto;
-  padding: 25px;
-  border: 1px solid #ffffff;
-  border-radius: 24px;
-  background: radial-gradient(ellipse at 100% 0%, #dce9d7 0%, transparent 63%), #fafbf7;
-  color: var(--offer-ink);
-  box-shadow: 0 2px 4px #18302408, 0 16px 48px -12px #18302438, 0 0 0 1px #1830240d;
-  isolation: isolate;
-  animation: arrive .45s cubic-bezier(.16, 1, .3, 1) both;
+  font-family: var(--font-dm-sans), -apple-system, system-ui, sans-serif;
+  color: rgb(var(--fk-ink));
 }
 
 .notification[hidden] { display: none; }
 
-.offerEyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 28px 21px 0;
-  color: #52694f;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: .02em;
-}
-
-.offerHero {
+/* In the page under the hero, on every screen size, so it never covers the screenshots. */
+.notification.inline {
   position: relative;
+  bottom: auto;
+  left: auto;
+  z-index: auto;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 142px;
-  margin-bottom: 26px;
+  gap: 16px 28px;
+  width: calc(100% - 2 * clamp(20px, 5vw, 32px));
+  max-width: calc(1180px - 2 * clamp(20px, 5vw, 32px));
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto clamp(28px, 5vw, 48px);
+  padding: 18px 56px 18px 22px;
+  border: 1px solid rgb(var(--fk-line));
+  border-left: 3px solid rgb(var(--fk-accent));
+  border-radius: var(--fk-radius-card);
+  background:
+    linear-gradient(90deg, rgb(var(--fk-accent-tint)) 0%, rgb(var(--fk-surface)) 46%),
+    rgb(var(--fk-surface));
+  box-shadow: var(--fk-shadow-card);
+  animation: arrive .5s cubic-bezier(.16, 1, .3, 1) both;
 }
 
-.offerCopy { position: relative; z-index: 1; min-width: 0; }
+.offerCopy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
 .notification h2 {
-  margin: 0 0 13px;
-  font-size: 36px;
-  font-weight: 540;
-  letter-spacing: -1.6px;
-  line-height: 1.08;
+  margin: 0 0 4px;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: rgb(var(--fk-ink));
 }
-
-.notification h2 span { color: #52764c; }
 
 .notificationDescription {
   margin: 0;
-  color: var(--offer-muted);
-  font-size: 13px;
-  line-height: 1.6;
-  letter-spacing: -.1px;
+  max-width: 42rem;
+  color: rgb(var(--fk-body));
+  font-size: 15px;
+  line-height: 1.5;
 }
-
-.voucherArt {
-  position: relative;
-  width: 139px;
-  height: 151px;
-  flex-shrink: 0;
-  margin-right: 7px;
-  perspective: 700px;
-}
-
-.voucherBack,
-.voucher {
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-}
-
-.voucherBack {
-  inset: 4px 0 -4px;
-  transform: rotate(-13deg);
-  background: linear-gradient(130deg, #42664a, #193d2c);
-  border: 1px solid #193d2c;
-  box-shadow: 0 10px 16px -10px #1e3c3199;
-}
-
-.voucherBack::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 1px solid #f2f8ea33;
-  border-radius: 5px;
-}
-
-.voucher {
-  display: flex;
-  flex-direction: column;
-  padding: 13px 14px 0;
-  transform: rotate(9deg);
-  border: 1px solid #fff;
-  background: linear-gradient(140deg, #ffffff, #f7f8ee 65%, #e8eddd);
-  color: #24402d;
-  box-shadow: 0 3px 5px #203a2414, 0 16px 25px -14px #1e3c3166;
-}
-
-.voucherBrand { font-size: 12px; font-weight: 650; letter-spacing: -.5px; }
-.voucherValue { margin-top: 9px; font-size: 49px; font-weight: 450; line-height: 1.05; letter-spacing: -3px; }
-.voucherValue span { margin-left: 5px; font-size: 20px; letter-spacing: -1px; }
-.voucherCaption { margin-top: 2px; font-size: 9px; color: #67735f; }
-.voucherStub {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: auto -14px 0;
-  padding: 10px 14px;
-  border-top: 1px dashed #bfcbb4;
-  font-size: 9px;
-  font-weight: 500;
-}
-
-.availability { margin-bottom: 17px; }
-.availability p { display: flex; justify-content: space-between; margin: 0 0 9px; color: var(--offer-muted); font-size: 11px; line-height: 1.5; }
-.availability strong { color: var(--offer-ink); font-weight: 550; font-variant-numeric: tabular-nums; }
-.availabilityTrack { display: flex; gap: 5px; }
-.availabilityTrack span { height: 3px; flex: 1; border-radius: 2px; background: #dce3d7; }
-.availabilityTrack span[data-available='true'] { background: #7b9970; }
 
 .offerAction {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 49px;
-  padding: 8px 10px 8px 18px;
-  border: 1px solid #203c2d;
-  border-radius: 12px;
-  background-color: #203c2d;
-  background-image: linear-gradient(#ffffff0b, #ffffff00);
-  box-shadow: inset 0 1px 0 #ffffff1a, 0 2px 3px #203c2d14;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: var(--fk-radius-control);
+  background: rgb(var(--fk-accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 20px rgb(var(--fk-accent) / 0.25);
   color: #fff;
   font: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color .15s ease;
+  transition: background-color .15s ease, transform .15s ease;
 }
-.offerAction > span { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid #ffffff24; border-radius: 7px; background: #ffffff08; }
+
 .offerAction svg { transition: transform .2s ease; }
-.offerAction:hover { background-color: #183523; }
+.offerAction:hover { background: rgb(var(--fk-accent-strong)); }
 .offerAction:hover svg { transform: translateX(2px); }
-.renewalTerms { margin: 11px 0 0; color: var(--offer-muted); font-size: 11px; line-height: 1.6; text-align: center; }
 
 .dismissButton {
   position: absolute;
-  top: 8px;
+  top: 50%;
   right: 8px;
   z-index: 2;
   width: 44px;
@@ -167,12 +96,62 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
+  transform: translateY(-50%);
   background: transparent;
-  color: #64785e;
+  color: rgb(var(--fk-muted));
   cursor: pointer;
 }
-.dismissButton:hover { color: #203c2d; background: #203c2d0a; }
-.notification button:focus-visible { outline: 3px solid #52764c; outline-offset: 3px; }
+
+.dismissButton:hover {
+  color: rgb(var(--fk-ink));
+  background: rgb(var(--fk-sunken));
+}
+
+.notification button:focus-visible {
+  outline: 3px solid rgb(var(--fk-accent));
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .notification.inline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 16px 16px;
+  }
+
+  .offerCopy {
+    flex: none;
+    padding-right: 36px;
+  }
+
+  .dismissButton {
+    top: 8px;
+    right: 6px;
+    transform: none;
+  }
+
+  .offerAction {
+    width: 100%;
+  }
+
+  .notificationDescription {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification,
+  .notification.inline {
+    animation: none;
+  }
+
+  .offerAction,
+  .offerAction svg,
+  .checkoutButton {
+    transition: none;
+  }
+}
 
 .dialogKicker {
   display: flex;
@@ -228,11 +207,6 @@
 .dialog button:disabled {
   opacity: .6;
   cursor: wait;
-}
-
-@keyframes arrive {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .dialog {
@@ -444,23 +418,6 @@
 }
 
 @media (max-width: 540px) {
-  .notification {
-    bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px));
-    left: 12px;
-    width: calc(100vw - 24px);
-    max-width: none;
-    max-height: calc(100dvh - 100px);
-    padding: 21px;
-    border-radius: 22px;
-  }
-  .offerEyebrow { margin-bottom: 18px; }
-  .offerHero { min-height: 132px; margin-bottom: 22px; }
-  .notification h2 { font-size: 32px; letter-spacing: -1.4px; }
-  .voucherArt { width: 118px; height: 139px; margin-right: 4px; }
-  .voucherValue { font-size: 44px; }
-  .notificationDescription { font-size: 12px; }
-  .renewalTerms { font-size: 11px; }
-
   .dialog {
     width: calc(100% - 24px);
     max-height: calc(100dvh - 24px);
@@ -530,43 +487,5 @@
 
   .notice {
     min-height: 59px;
-  }
-}
-
-@media (max-width: 359px) {
-  .notification { padding: 19px; }
-  .notification h2 { font-size: 29px; }
-  .voucherArt { width: 94px; height: 124px; margin-right: 0; }
-  .voucher { padding: 10px 10px 0; }
-  .voucherValue { font-size: 38px; }
-  .voucherValue span { font-size: 16px; }
-  .voucherCaption { font-size: 8px; }
-  .voucherStub { margin-right: -10px; margin-left: -10px; padding: 8px 10px; font-size: 8px; }
-  .notificationDescription { font-size: 11px; }
-}
-
-/* Phones: the offer is a normal card in the page flow under the hero CTA. */
-.notification.inline {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  z-index: auto;
-  width: auto;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  margin: 0 16px 40px;
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notification {
-    animation: none;
-  }
-
-  .offerAction,
-  .offerAction svg,
-  .checkoutButton {
-    transition: none;
   }
 }

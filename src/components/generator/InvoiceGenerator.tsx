@@ -98,7 +98,7 @@ export default function GeneratorPage() {
   resetSavePrompt.current = savePrompt.reset
   const [aresLoading, setAresLoading] = useState<'sender' | 'client' | null>(null)
   const [aresError, setAresError] = useState<'sender' | 'client' | null>(null)
-  const { showError } = useToast()
+  const { showError, clearKind } = useToast()
   const { sender, hasVat, vatName, vatRates, senderIds, clientIds } = useInvoiceCountry(form.sender_country, form.client_country)
   const money = (n: number) => formatCurrency(n, form.currency, sender.formatLocale)
 
@@ -245,6 +245,7 @@ export default function GeneratorPage() {
   async function downloadPdf(anchor: SavePromptAnchor) {
     const requestScope = initializedScope.current
     setLoading(true)
+    clearKind('error')
     try {
       // Jazyk PDF = jazyk stránky
       const res = await fetch('/api/pdf/generate', {

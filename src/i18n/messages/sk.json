@@ -2470,5 +2470,38 @@
       "pdf": "Stiahnuť PDF",
       "close": "Zavrieť"
     }
+  },
+  "proMonthOffer": {
+    "title": "Prvý mesiac je na nás",
+    "text": "Vyskúšaj Fakturo Pro celý mesiac zadarmo. Potom {price} mesačne, zrušíš kedykoľvek.",
+    "cta": "Chcem mesiac zadarmo",
+    "dismiss": "Zavrieť oznámenie",
+    "announcement": "Máme pre teba ponuku prvého mesiaca Fakturo Pro zadarmo.",
+    "dialogKicker": "Mesiac na nás",
+    "dialogTitle": "Tvoj prvý mesiac s Fakturo Pro",
+    "dialogAvailable": "Vyber si jeden z dostupných kódov. Skopíruj ho a zadaj v platobnej bráne pri aktivácii mesačného Pro.",
+    "dialogExhausted": "Všetkých päť jednorazových kódov už bolo uplatnených.",
+    "dialogUnavailable": "Dostupnosť kódov sa teraz nepodarilo overiť. Skús to prosím znova.",
+    "priceFirst": "prvý mesiac",
+    "priceThen": "potom {price} / mesiac",
+    "closeDialog": "Zavrieť ponuku",
+    "codesLabel": "Dostupné promo kódy",
+    "copyCode": "Skopírovať kód {code}",
+    "codeLabel": "Promo kód {code}",
+    "copied": "Skopírované",
+    "copying": "Kopírujeme",
+    "copy": "Skopírovať",
+    "noticeDefault": "Každý kód možno uplatniť raz. Skopírovanie kód nerezervuje.",
+    "noticeGone": "Tento kód už nie je dostupný. Vyber si iný.",
+    "noticeChanged": "Dostupnosť sa medzitým zmenila. Vyber si kód z aktuálneho zoznamu.",
+    "noticeCopied": "Kód je skopírovaný. Vlož ho do poľa pre promo kód v platobnej bráne.",
+    "noticeManual": "Kód sme označili. Skopíruj ho ručne a vlož ho v platobnej bráne.",
+    "checkout": "Pokračovať k mesačnému Pro",
+    "terms": "Ponuka platí pre aktiváciu nového mesačného predplatného Pro. Po prvom mesiaci sa predplatné obnoví za {price} mesačne, kým ho nezrušíš. Vypnúť ho môžeš kedykoľvek v Nastaveniach. Platnosť kódu overí platobná brána.",
+    "exhaustedBody": "Fakturo môžeš ďalej používať zadarmo alebo si vybrať plán, ktorý ti vyhovuje.",
+    "unavailableBody": "Žiadny kód sme ti nezarezervovali. Po overení tu uvidíš aktuálnu ponuku.",
+    "browsePlans": "Prezrieť tarify",
+    "retry": "Overiť dostupnosť znova",
+    "retrying": "Overujeme dostupnosť"
   }
 }

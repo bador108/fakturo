@@ -232,7 +232,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       <SiteNav />
       <main>
       <Hero />
-      {locale === 'cs' && <ProMonthOffer />}
+      <ProMonthOffer />
       <section style={{ ...cont, padding: `0 ${padX} clamp(16px, 3vw, 24px)` }}>
         <Reveal><Shot name="dashboard" alt={t('shotDashboard.title')} priority /></Reveal>
         <div style={{ textAlign: 'center', maxWidth: 560, margin: '28px auto 0' }}>

@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import localFont from 'next/font/local'
-import { ArrowRight, Check, Copy, Gift, RefreshCw, X } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { ArrowRight, Check, Copy, RefreshCw, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { authReturnHref } from '@/lib/auth/return-to'
 import { useSignedIn } from '@/lib/useSignedIn'
-import { useMediaQuery } from '@/lib/useMediaQuery'
 import { PRO_MONTH_CHECKOUT, type ProMonthOffer as Offer } from '@/lib/promotions/pro-month'
 import styles from './ProMonthOffer.module.css'
 
@@ -30,7 +30,18 @@ function readOffer(value: unknown): Offer {
   return offer as Offer
 }
 
+function formatMoney(locale: string, amount: number, currency: string) {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(amount)
+}
+
 export function ProMonthOffer() {
+  const t = useTranslations('proMonthOffer')
+  const locale = useLocale()
   const signedIn = useSignedIn()
   const [offer, setOffer] = useState<Offer | null>(null)
   const [refreshing, setRefreshing] = useState(false)
@@ -49,14 +60,15 @@ export function ProMonthOffer() {
   const copyFields = useRef(new Map<string, HTMLInputElement>())
   const mounted = useRef(true)
   const latestOffer = useRef<Offer | null>(null)
-  // Phones show the offer as a card in the page under the hero, never as an overlay.
-  const inline = useMediaQuery('(max-width: 540px)') === true
+  // The card always sits in the page under the hero, so it never covers screenshots or the CTA.
+  const inline = true
   const available = offer?.status === 'available'
   const exhausted = offer?.status === 'exhausted'
   const checkout = signedIn ? PRO_MONTH_CHECKOUT : authReturnHref('/sign-up', PRO_MONTH_CHECKOUT)
   const monthlyPrice = offer?.monthlyAmount
-    ? new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: offer.currency, minimumFractionDigits: Number.isInteger(offer.monthlyAmount) ? 0 : 2, maximumFractionDigits: 2 }).format(offer.monthlyAmount)
+    ? formatMoney(locale, offer.monthlyAmount, offer.currency)
     : ''
+  const zeroPrice = offer ? formatMoney(locale, 0, offer.currency) : ''
 
   const refresh = useCallback(async () => {
     request.current?.abort()
@@ -155,9 +167,9 @@ export function ProMonthOffer() {
     latestOffer.current = offer
     if (copied && offer && !offer.codes.includes(copied)) {
       setCopied(null)
-      setNotice(offer.status === 'available' ? 'Tento kód už není dostupný. Vyber si jiný.' : '')
+      setNotice(offer.status === 'available' ? t('noticeGone') : '')
     }
-  }, [offer, copied])
+  }, [offer, copied, t])
 
   function showOffer() {
     if (!dialog.current || dialog.current.open) return
@@ -197,17 +209,17 @@ export function ProMonthOffer() {
       if (!mounted.current) return
       if (!latestOffer.current?.codes.includes(code)) {
         setCopied(null)
-        setNotice('Dostupnost se mezitím změnila. Vyber si kód z aktuálního seznamu.')
+        setNotice(t('noticeChanged'))
         return
       }
       setCopied(code)
-      setNotice('Kód je zkopírovaný. Vlož ho do pole pro promo kód v platební bráně.')
+      setNotice(t('noticeCopied'))
     } catch {
       if (!mounted.current) return
       const field = copyFields.current.get(code)
       field?.focus()
       field?.select()
-      setNotice(field ? 'Kód jsme označili. Zkopíruj ho ručně a vlož ho v platební bráně.' : 'Dostupnost se mezitím změnila. Vyber si kód z aktuálního seznamu.')
+      setNotice(field ? t('noticeManual') : t('noticeChanged'))
     } finally {
       if (mounted.current) setCopying(null)
     }
@@ -216,43 +228,29 @@ export function ProMonthOffer() {
   if (!portalHost) return null
 
   const notification = available && notificationReady && !dismissed ? <section
-      className={`${styles.notification} ${inline ? styles.inline : ''} ${offerFont.className}`}
+      className={`${styles.notification} ${inline ? styles.inline : ''}`}
       aria-labelledby="pro-month-offer-title"
       data-pro-month-notification
       hidden={blockedByDialog}
     >
-      <button type="button" className={styles.dismissButton} aria-label="Zavřít oznámení" onClick={dismissNotification}><X size={17} aria-hidden="true" /></button>
-      <div className={styles.offerEyebrow}><Gift size={14} aria-hidden="true" /> Malý dárek na velký start</div>
-      <div className={styles.offerHero}>
-        <div className={styles.offerCopy}>
-          <h2 id="pro-month-offer-title">První měsíc<br /><span>na nás.</span></h2>
-          <p className={styles.notificationDescription}>Vyzkoušej Fakturo Pro.<br />Na celý měsíc zdarma.</p>
-        </div>
-        <div className={styles.voucherArt} aria-hidden="true">
-          <div className={styles.voucherBack} />
-          <div className={styles.voucher}>
-            <span className={styles.voucherBrand}>fakturo</span>
-            <span className={styles.voucherValue}>0<span>Kč</span></span>
-            <span className={styles.voucherCaption}>Tvůj první měsíc</span>
-            <span className={styles.voucherStub}>Fakturo Pro <ArrowRight size={12} /></span>
-          </div>
-        </div>
+      <div className={styles.offerCopy}>
+        <h2 id="pro-month-offer-title">{t('title')}</h2>
+        <p className={styles.notificationDescription}>{t('text', { price: monthlyPrice })}</p>
       </div>
-      <div className={styles.availability}>
-        <p><span>Dostupné kupony</span><strong>{offer.codes.length} z {offer.total}</strong></p>
-        <div className={styles.availabilityTrack} aria-hidden="true">
-          {Array.from({ length: offer.total }, (_, index) => <span key={index} data-available={index < offer.codes.length} />)}
-        </div>
-      </div>
-      <button ref={trigger} type="button" className={styles.offerAction} onClick={showOffer}>Vybrat kupon zdarma <span><ArrowRight size={17} aria-hidden="true" /></span></button>
-      <p className={styles.renewalTerms}>Poté {monthlyPrice} / měsíc. Zrušení kdykoliv.</p>
+      <button ref={trigger} type="button" className={styles.offerAction} onClick={showOffer}>
+        {t('cta')}
+        <ArrowRight size={16} aria-hidden="true" />
+      </button>
+      <button type="button" className={styles.dismissButton} aria-label={t('dismiss')} onClick={dismissNotification}>
+        <X size={18} aria-hidden="true" />
+      </button>
     </section> : null
 
   return <>
     {inline && notification}
     {createPortal(
     <>
-      <div role="status" aria-live="polite" aria-atomic="true" className={styles.announcement}>{available && notificationReady && !dismissed ? 'Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.' : ''}</div>
+      <div role="status" aria-live="polite" aria-atomic="true" className={styles.announcement}>{available && notificationReady && !dismissed ? t('announcement') : ''}</div>
       {!inline && notification}
       <dialog
         ref={dialog}
@@ -268,18 +266,18 @@ export function ProMonthOffer() {
       >
         <div className={styles.dialogBody}>
           <div className={styles.dialogTop}>
-            <span className={styles.dialogKicker}><Gift size={16} aria-hidden="true" /> MĚSÍC NA NÁS</span>
-            <button type="button" className={styles.closeButton} aria-label="Zavřít nabídku" onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button>
+            <span className={styles.dialogKicker}>{t('dialogKicker')}</span>
+            <button type="button" className={styles.closeButton} aria-label={t('closeDialog')} onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button>
           </div>
-          <h2 id="pro-month-dialog-title">Tvůj první měsíc<br />s Fakturo <span>Pro.</span></h2>
+          <h2 id="pro-month-dialog-title">{t('dialogTitle')}</h2>
           <p id="pro-month-dialog-description" className={styles.description}>{available
-            ? 'Vyber si jeden z dostupných kódů. Zkopíruj ho a zadej v platební bráně při aktivaci měsíčního Pro.'
-            : exhausted ? 'Všech pět jednorázových kódů už bylo uplatněných.'
-              : 'Dostupnost kódů se nyní nepodařilo ověřit. Zkus to prosím znovu.'}</p>
+            ? t('dialogAvailable')
+            : exhausted ? t('dialogExhausted')
+              : t('dialogUnavailable')}</p>
 
           {available ? <>
-            <div className={styles.priceLine}><strong>0 Kč</strong><span>první měsíc</span><span className={styles.priceDivider} aria-hidden="true" /><span>poté {monthlyPrice} / měsíc</span></div>
-            <div className={styles.codeList} aria-label="Dostupné promo kódy">
+            <div className={styles.priceLine}><strong>{zeroPrice}</strong><span>{t('priceFirst')}</span><span className={styles.priceDivider} aria-hidden="true" /><span>{t('priceThen', { price: monthlyPrice })}</span></div>
+            <div className={styles.codeList} aria-label={t('codesLabel')}>
               {offer.codes.map((code, index) => <div key={code} className={`${styles.codeRow} ${copied === code ? styles.codeCopied : ''}`}>
                 <span className={styles.codeIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <input
@@ -287,22 +285,22 @@ export function ProMonthOffer() {
                   className={styles.codeInput}
                   value={code}
                   readOnly
-                  aria-label={`Promo kód ${code}`}
+                  aria-label={t('codeLabel', { code })}
                   onFocus={event => event.currentTarget.select()}
                   spellCheck={false}
                 />
-                <button type="button" className={styles.copyButton} disabled={Boolean(copying)} onClick={() => { void copyCode(code) }} aria-label={`Zkopírovat kód ${code}`}>
-                  {copied === code ? <Check size={16} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}<span>{copied === code ? 'Zkopírováno' : copying === code ? 'Kopírujeme' : 'Zkopírovat'}</span>
+                <button type="button" className={styles.copyButton} disabled={Boolean(copying)} onClick={() => { void copyCode(code) }} aria-label={t('copyCode', { code })}>
+                  {copied === code ? <Check size={16} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}<span>{copied === code ? t('copied') : copying === code ? t('copying') : t('copy')}</span>
                 </button>
               </div>)}
             </div>
-            <div className={styles.notice} role="status" aria-live="polite">{notice || 'Každý kód lze uplatnit jednou. Zkopírování kód nerezervuje.'}</div>
-            <Link href={checkout} prefetch={false} className={styles.checkoutButton}>Pokračovat k měsíčnímu Pro <ArrowRight size={17} aria-hidden="true" /></Link>
-            <p className={styles.terms}>Nabídka platí pro aktivaci nového měsíčního předplatného Pro. Po prvním měsíci se předplatné obnoví za {monthlyPrice} měsíčně, dokud ho nezrušíš. Vypnout ho můžeš kdykoliv v Nastavení. Platnost kódu ověří platební brána.</p>
+            <div className={styles.notice} role="status" aria-live="polite">{notice || t('noticeDefault')}</div>
+            <Link href={checkout} prefetch={false} className={styles.checkoutButton}>{t('checkout')} <ArrowRight size={17} aria-hidden="true" /></Link>
+            <p className={styles.terms}>{t('terms', { price: monthlyPrice })}</p>
           </> : <div className={styles.unavailableState}>
-            <p>{exhausted ? 'Fakturo můžeš dál používat zdarma nebo si vybrat plán, který ti sedne.' : 'Žádný kód jsme ti nezarezervovali. Po ověření tady uvidíš aktuální nabídku.'}</p>
-            {exhausted ? <Link href="/cenik" className={styles.checkoutButton}>Prohlédnout tarify <ArrowRight size={17} aria-hidden="true" /></Link>
-              : <button type="button" disabled={refreshing} className={styles.checkoutButton} onClick={() => { void refresh() }}><RefreshCw size={16} aria-hidden="true" />{refreshing ? 'Ověřujeme dostupnost' : 'Ověřit dostupnost znovu'}</button>}
+            <p>{exhausted ? t('exhaustedBody') : t('unavailableBody')}</p>
+            {exhausted ? <Link href="/cenik" className={styles.checkoutButton}>{t('browsePlans')} <ArrowRight size={17} aria-hidden="true" /></Link>
+              : <button type="button" disabled={refreshing} className={styles.checkoutButton} onClick={() => { void refresh() }}><RefreshCw size={16} aria-hidden="true" />{refreshing ? t('retrying') : t('retry')}</button>}
           </div>}
         </div>
       </dialog>

@@ -2584,5 +2584,38 @@
       "pdf": "Stáhnout PDF",
       "close": "Zavřít"
     }
+  },
+  "proMonthOffer": {
+    "title": "První měsíc na nás",
+    "text": "Vyzkoušej Fakturo Pro celý měsíc zdarma. Potom {price} měsíčně, zrušíš kdykoli.",
+    "cta": "Chci měsíc zdarma",
+    "dismiss": "Zavřít oznámení",
+    "announcement": "Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.",
+    "dialogKicker": "Měsíc na nás",
+    "dialogTitle": "Tvůj první měsíc s Fakturo Pro",
+    "dialogAvailable": "Vyber si jeden z dostupných kódů. Zkopíruj ho a zadej v platební bráně při aktivaci měsíčního Pro.",
+    "dialogExhausted": "Všech pět jednorázových kódů už bylo uplatněných.",
+    "dialogUnavailable": "Dostupnost kódů se nyní nepodařilo ověřit. Zkus to prosím znovu.",
+    "priceFirst": "první měsíc",
+    "priceThen": "poté {price} / měsíc",
+    "closeDialog": "Zavřít nabídku",
+    "codesLabel": "Dostupné promo kódy",
+    "copyCode": "Zkopírovat kód {code}",
+    "codeLabel": "Promo kód {code}",
+    "copied": "Zkopírováno",
+    "copying": "Kopírujeme",
+    "copy": "Zkopírovat",
+    "noticeDefault": "Každý kód lze uplatnit jednou. Zkopírování kód nerezervuje.",
+    "noticeGone": "Tento kód už není dostupný. Vyber si jiný.",
+    "noticeChanged": "Dostupnost se mezitím změnila. Vyber si kód z aktuálního seznamu.",
+    "noticeCopied": "Kód je zkopírovaný. Vlož ho do pole pro promo kód v platební bráně.",
+    "noticeManual": "Kód jsme označili. Zkopíruj ho ručně a vlož ho v platební bráně.",
+    "checkout": "Pokračovat k měsíčnímu Pro",
+    "terms": "Nabídka platí pro aktivaci nového měsíčního předplatného Pro. Po prvním měsíci se předplatné obnoví za {price} měsíčně, dokud ho nezrušíš. Vypnout ho můžeš kdykoliv v Nastavení. Platnost kódu ověří platební brána.",
+    "exhaustedBody": "Fakturo můžeš dál používat zdarma nebo si vybrat plán, který ti sedne.",
+    "unavailableBody": "Žádný kód jsme ti nezarezervovali. Po ověření tady uvidíš aktuální nabídku.",
+    "browsePlans": "Prohlédnout tarify",
+    "retry": "Ověřit dostupnost znovu",
+    "retrying": "Ověřujeme dostupnost"
   }
 }
