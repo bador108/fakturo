@@ -46,6 +46,10 @@ test('IČO provozovatele není vidět na úvodu ani na stránce O nás v žádn�
       ...messages.aboutPage.trustItems.map(item => item.text),
     ]
     assert.equal(messages.home.trustA, undefined, `${locale} still has home.trustA`)
+    for (const item of messages.home.faq) {
+      assert.doesNotMatch(item.a, /Jiří Zahrádka/, `${locale} FAQ still names the operator: ${item.a}`)
+    }
+    assert.match(messages.aboutPage.trustItems[0].text, /Jiří Zahrádka/, `${locale} O nás lost the operator name`)
     for (const text of visible) {
       assert.doesNotMatch(text, new RegExp(ICO), `${locale}: ${text}`)
     }
