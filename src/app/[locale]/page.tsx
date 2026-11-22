@@ -252,7 +252,6 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
       </Reveal>
       <Reveal><FAQ /></Reveal>
       <Reveal><CTA /></Reveal>
-      <p style={{ ...cont, fontSize: 13, color: C.muted, textAlign: 'center', margin: '0 auto', paddingBottom: 32 }}>{t('trustA')}</p>
       </main>
       <PublicFooter cta={false} />
       </div>

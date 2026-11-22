@@ -516,7 +516,6 @@
     ],
     "accountantTitle": "Have an accountant?",
     "accountantText": "Send your accountant a link and they download everything themselves — UBL, Xero and QuickBooks files, CSV and PDF. No retyping.",
-    "trustA": "Fakturo is operated by Jiří Zahrádka, Czech Republic.",
     "trustB": "Download invoices and clients as CSV, and each invoice as PDF. We use encrypted daily backups and have verified a restore.",
     "trustEu": "Database in London (UK)",
     "trustEncrypted": "Encrypted in transit and at rest",

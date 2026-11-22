@@ -42,10 +42,10 @@ test('IČO provozovatele není vidět na úvodu ani na stránce O nás v žádn�
   for (const locale of LOCALES) {
     const messages = loadMessages(locale)
     const visible = [
-      messages.home.trustA,
       ...messages.home.faq.map(item => item.a),
       ...messages.aboutPage.trustItems.map(item => item.text),
     ]
+    assert.equal(messages.home.trustA, undefined, `${locale} still has home.trustA`)
     for (const text of visible) {
       assert.doesNotMatch(text, new RegExp(ICO), `${locale}: ${text}`)
     }
@@ -73,6 +73,7 @@ test('Strukturovaná data Organization dál uvádějí IČO, úvodní stránka h
   assert.equal(organizationJsonLd().identifier.value, ICO)
 
   const home = fs.readFileSync('src/app/[locale]/page.tsx', 'utf8')
-  assert.match(home, /t\('trustA'\)/)
+  assert.doesNotMatch(home, /t\('trustA'\)/)
+  assert.doesNotMatch(home, /Jiří Zahrádka, Česká republika/)
   assert.doesNotMatch(home, new RegExp(ICO))
 })
