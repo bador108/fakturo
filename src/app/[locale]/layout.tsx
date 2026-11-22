@@ -8,6 +8,7 @@ import { isIndexableLocale } from '@/lib/seo/indexable-locales'
 import { pick } from '@/i18n/messages'
 import { LOCALE_DEFAULT_COUNTRY, COUNTRIES } from '@/lib/countries'
 import { ToastProvider } from '@/components/Toast'
+import { ConfirmDialogProvider } from '@/components/ui/confirm-dialog'
 import { CursorPreferenceLoader } from '@/components/CursorPreferenceLoader'
 import { SiteAnalytics } from '@/components/consent/SiteAnalytics'
 import { ServiceWorkerRegister } from '@/components/pwa/ServiceWorkerRegister'
@@ -74,7 +75,7 @@ export default async function LocaleLayout({ children, params: paramsPromise }: 
         <NextIntlClientProvider messages={pick(messages, ['common', 'country', 'consent', 'support'])}>
           <PwaLaunchScreen />
           <CursorPreferenceLoader />
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider><ConfirmDialogProvider>{children}</ConfirmDialogProvider></ToastProvider>
           <CountryChooser />
           <SiteAnalytics />
           <ServiceWorkerRegister />

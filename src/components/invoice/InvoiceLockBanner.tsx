@@ -6,6 +6,7 @@ import { Lock, CheckCircle2, RotateCcw, FilePen, Ban, Receipt } from 'lucide-rea
 import { useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/components/Toast'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 import type { InvoiceStatus, InvoiceType } from '@/types'
 
 interface Props {
@@ -22,13 +23,20 @@ export function InvoiceLockBanner({ invoiceId, status, invoiceType, vatPayer }: 
   const t = useTranslations('invoiceForm')
   const router = useRouter()
   const { showError } = useToast()
+  const { confirmAction } = useConfirmDialog()
   const [busy, setBusy] = useState<Action | null>(null)
   const cancelled = status === 'cancelled'
   const correctable = !cancelled && (invoiceType === 'faktura' || invoiceType === 'ddpp')
   const canDdpp = invoiceType === 'zalohova' && vatPayer && status === 'paid'
 
   async function run(action: Action) {
-    if (action === 'storno' && !window.confirm(t('lock.stornoConfirm'))) return
+    if (action === 'storno' && !await confirmAction({
+      title: t('lock.stornoTitle'),
+      description: t('lock.stornoText'),
+      confirmLabel: t('lock.stornoAction'),
+      cancelLabel: t('lock.stornoDismiss'),
+      tone: 'danger',
+    })) return
     setBusy(action)
     try {
       const res = action === 'paid' || action === 'unpaid'

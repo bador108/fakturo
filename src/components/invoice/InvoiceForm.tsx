@@ -12,6 +12,7 @@ import { addDays, todayIso } from '@/components/ui/calendar-utils'
 import { ItemTemplatesPicker } from '@/components/ItemTemplatesPicker'
 import { ClientPicker } from '@/components/ClientPicker'
 import { useToast } from '@/components/Toast'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 import { useFormat } from '@/components/i18n/AppCountry'
 import { calcTotals } from '@/lib/utils'
 import { invoiceIssues } from '@/lib/invoiceValidation'
@@ -74,6 +75,7 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
   const { country: home, date } = useFormat()
   const router = useRouter()
   const { showError, showSuccess } = useToast()
+  const { askText } = useConfirmDialog()
 
   const isProPlan = plan === 'pro'
   const isPaidPlan = plan === 'start' || plan === 'pro'
@@ -422,7 +424,10 @@ export function InvoiceForm({ defaultValues, invoiceId, publicToken, nextInvoice
       setLinkCopied(true)
       setTimeout(() => setLinkCopied(false), 2000)
     } catch {
-      window.prompt(t('copyLinkPrompt'), url)
+      if (await askText({ title: t('copyLinkTitle'), defaultValue: url, copy: true }) !== null) {
+        setLinkCopied(true)
+        setTimeout(() => setLinkCopied(false), 2000)
+      }
     }
   }
 

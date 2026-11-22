@@ -8,6 +8,7 @@ import { RecurringInvoiceForm } from '@/components/RecurringInvoiceForm'
 import { ProUpsell } from '@/components/ProUpsell'
 import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import { useToast } from '@/components/Toast'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 import type { RecurringInvoice } from '@/types'
 
 interface Props {
@@ -19,6 +20,7 @@ export function RecurringPageClient({ isProPlan }: Props) {
   const tr = useTranslations('recurringForm')
   const tc = useTranslations('common')
   const { showError } = useToast()
+  const { confirmAction } = useConfirmDialog()
   const { date } = useFormat()
   const [items, setItems] = useState<RecurringInvoice[]>([])
   const [loading, setLoading] = useState(true)
@@ -56,7 +58,8 @@ export function RecurringPageClient({ isProPlan }: Props) {
   }
 
   async function deleteRecurring(id: string) {
-    if (pendingId || !confirm(t('confirmDelete'))) return
+    if (pendingId) return
+    if (!await confirmAction({ title: t('deleteTitle'), description: t('deleteText'), confirmLabel: tc('delete'), tone: 'danger' })) return
     setPendingId(id)
     try {
       const res = await fetch(`/api/recurring/${id}`, { method: 'DELETE' })

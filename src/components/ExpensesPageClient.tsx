@@ -12,6 +12,7 @@ import { formDraftCopy } from '@/lib/forms/form-copy'
 import { LocalDraftNotice, type LocalDraftNoticeState } from '@/components/forms/LocalDraftNotice'
 import type { AssistantLocale } from '@/lib/assistant/types'
 import { CopyButton } from '@/components/CopyButton'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 import { ProUpsell } from '@/components/ProUpsell'
 import { ErrorState, ListSkeleton } from '@/components/ui/states'
 import type { Expense, ExpenseCategory, Currency } from '@/types'
@@ -53,6 +54,7 @@ export function ExpensesPageClient({ isPaidPlan, accountScope }: { isPaidPlan: b
   const visionCopy = receiptVisionCopy(locale)
   const tCat = useTranslations('expenseCategories')
   const tc = useTranslations('common')
+  const { confirmAction } = useConfirmDialog()
   const { money, date, country } = useFormat()
   const categories = CATEGORY_KEYS.map(key => ({ key: key as ExpenseCategory, label: tCat(key) }))
   // Nový výdaj v domácí měně uživatele
@@ -260,7 +262,7 @@ export function ExpensesPageClient({ isPaidPlan, accountScope }: { isPaidPlan: b
   async function regenerateInbox() {
     if (!await session.verify()) return
     const generation = session.generation.current
-    if (!window.confirm(t('confirmRegenerate'))) return
+    if (!await confirmAction({ title: t('regenerateTitle'), description: t('regenerateText'), confirmLabel: t('regenerate'), tone: 'danger' })) return
     const res = await fetch('/api/expenses/inbox', { method: 'POST' })
     const d = await res.json().catch(() => null)
     if (session.ready() && generation === session.generation.current && res.ok && d?.address) setInboxAddress(d.address)

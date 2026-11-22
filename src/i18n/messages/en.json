@@ -41,7 +41,12 @@
     "nextYear": "Next year",
     "account": "Account",
     "preparingPayment": "Preparing your payment…",
-    "redirectingStripe": "You’ll be redirected to Stripe in a moment"
+    "redirectingStripe": "You’ll be redirected to Stripe in a moment",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Copy",
+      "copyManually": "Automatic copying doesn’t work here. The link is selected, copy it manually (Ctrl+C or long-press)."
+    }
   },
   "country": {
     "switcherLabel": "Country and language",
@@ -1395,7 +1400,6 @@
     "json": "JSON",
     "clientLink": "Client link",
     "linkCopied": "Link copied",
-    "copyLinkPrompt": "Copy the invoice link:",
     "email": "Email",
     "convert": "Convert to invoice",
     "saveDraft": "Save draft",
@@ -1502,8 +1506,11 @@
       "markUnpaid": "Mark as unpaid",
       "correction": "Credit note",
       "storno": "Cancel document",
-      "stornoConfirm": "Cancel this document? A credit note for the full amount is issued and both documents stay on record. This can’t be undone.",
-      "ddpp": "Payment receipt"
+      "ddpp": "Payment receipt",
+      "stornoTitle": "Cancel this document?",
+      "stornoText": "A credit note for the full amount is issued and both documents stay on record. This can’t be undone.",
+      "stornoAction": "Cancel document",
+      "stornoDismiss": "Go back"
     },
     "related": {
       "correctionOf": "Credit note for invoice {number}.",
@@ -1521,7 +1528,8 @@
     "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice.",
     "savedButton": "Saved",
     "savedDraft": "Draft saved",
-    "savedIssued": "Invoice saved"
+    "savedIssued": "Invoice saved",
+    "copyLinkTitle": "Copy the invoice link"
   },
   "recurringForm": {
     "title": "New recurring invoice",
@@ -2019,7 +2027,6 @@
     "subtitle": "Invoices generated automatically on schedule",
     "upsellText": "Set up a template once and Fakturo issues and sends it to your client on schedule — part of the Pro plan.",
     "newTemplate": "New template",
-    "confirmDelete": "Really delete this recurring template?",
     "loadFailed": "Templates couldn’t be loaded",
     "empty": "No recurring invoices",
     "emptyText": "Create a template — Fakturo will issue and send the invoice from it automatically.",
@@ -2028,11 +2035,12 @@
     "paused": "Paused",
     "pause": "Pause",
     "activate": "Activate",
-    "delete": "Delete"
+    "delete": "Delete",
+    "deleteTitle": "Delete this recurring template?",
+    "deleteText": "No new invoices will be created from this template. This can’t be undone."
   },
   "senderProfiles": {
     "uploadFailed": "Upload failed.",
-    "confirmDelete": "Really delete this profile?",
     "newProfile": "New profile",
     "default": "Default",
     "logo": "Logo",
@@ -2048,7 +2056,9 @@
     "saved": "Saved",
     "delete": "Delete",
     "add": "Add sender profile",
-    "morePro": "Multiple sender profiles are part of the Pro plan."
+    "morePro": "Multiple sender profiles are part of the Pro plan.",
+    "deleteTitle": "Delete this profile?",
+    "deleteText": "This can’t be undone."
   },
   "itemTemplates": {
     "empty": "No templates. Save your favourite items to fill in invoices faster.",
@@ -2222,7 +2232,13 @@
     "accountantLinkRenew": "Create a new one",
     "accountantLinkRevoke": "Revoke link",
     "accountantLinkCopy": "Copy",
-    "accountantLinkCopied": "Copied"
+    "accountantLinkCopied": "Copied",
+    "accountantLinkCopyTitle": "Copy the accountant link",
+    "accountantLinkRevokeTitle": "Revoke the accountant link?",
+    "accountantLinkRevokeText": "Your accountant will no longer be able to open your documents with the current link. This can’t be undone, but you can create a new link at any time.",
+    "accountantLinkKeep": "Keep link",
+    "accountantLinkRenewTitle": "Create a new accountant link?",
+    "accountantLinkRenewText": "The current link will stop working and your accountant will need the new one. This can’t be undone."
   },
   "support": {
     "types": {
@@ -2407,7 +2423,6 @@
     "pdfCollapse": "Collapse"
   },
   "expenses": {
-    "confirmRegenerate": "Your old address will stop working. Generate a new one?",
     "saveFailed": "The expense couldn’t be saved.",
     "uploadFailed": "The receipt couldn’t be uploaded.",
     "parseFailed": "We couldn’t recognise it — please fill it in manually.",
@@ -2452,7 +2467,9 @@
     "fromEmailTitle": "From email — check the details and confirm",
     "fromEmail": "From email · confirm",
     "showReceipt": "View receipt",
-    "delete": "Delete expense"
+    "delete": "Delete expense",
+    "regenerateTitle": "Generate a new address?",
+    "regenerateText": "Your old address will stop working and receipts sent to it won’t arrive. This can’t be undone."
   },
   "generator": {
     "metaTitle": "Free invoice generator, no sign-up – Fakturo",

@@ -41,7 +41,12 @@
     "nextYear": "No próximo ano",
     "account": "Conta",
     "preparingPayment": "A preparar o teu pagamento…",
-    "redirectingStripe": "Vais ser redirecionado para o Stripe daqui a pouco"
+    "redirectingStripe": "Vais ser redirecionado para o Stripe daqui a pouco",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Copiar",
+      "copyManually": "A cópia automática não funciona aqui. O link está selecionado, copia-o manualmente (Ctrl+C ou toque longo)."
+    }
   },
   "country": {
     "switcherLabel": "País e idioma",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Link do cliente",
     "linkCopied": "Link copiado",
-    "copyLinkPrompt": "Copia o link da fatura:",
     "email": "E-mail",
     "convert": "Converter em fatura",
     "saveDraft": "Guardar rascunho",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Marcar como não paga",
       "correction": "Nota de crédito",
       "storno": "Anular",
-      "stornoConfirm": "Anular o documento? É emitida uma nota de crédito pelo valor total e ambos os documentos ficam registados. Esta ação não pode ser revertida.",
-      "ddpp": "Recibo de pagamento"
+      "ddpp": "Recibo de pagamento",
+      "stornoTitle": "Anular o documento?",
+      "stornoText": "É emitida uma nota de crédito pelo valor total e ambos os documentos ficam registados. Esta ação não pode ser revertida.",
+      "stornoAction": "Anular documento",
+      "stornoDismiss": "Voltar"
     },
     "related": {
       "correctionOf": "Nota de crédito da fatura {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma.",
     "savedButton": "Guardado",
     "savedDraft": "Rascunho guardado",
-    "savedIssued": "Fatura guardada"
+    "savedIssued": "Fatura guardada",
+    "copyLinkTitle": "Copia o link da fatura"
   },
   "recurringForm": {
     "title": "Nova fatura recorrente",
@@ -1976,7 +1984,6 @@
     "subtitle": "Faturas geradas automaticamente na data prevista",
     "upsellText": "Configure um modelo uma vez e o «Fakturo» emite-o e envia-o ao teu cliente na data marcada — faz parte do plano Pro.",
     "newTemplate": "Novo modelo",
-    "confirmDelete": "Queres mesmo eliminar este modelo recorrente?",
     "loadFailed": "Não foi possível carregar os modelos",
     "empty": "Sem faturas recorrentes",
     "emptyText": "Cria um modelo — o Fakturo vai emitir e enviar a fatura a partir dele automaticamente.",
@@ -1985,11 +1992,12 @@
     "paused": "Em pausa",
     "pause": "Pausa",
     "activate": "Ativar",
-    "delete": "Apagar"
+    "delete": "Apagar",
+    "deleteTitle": "Eliminar este modelo recorrente?",
+    "deleteText": "Deixam de ser criadas faturas novas a partir deste modelo. Esta ação não pode ser revertida."
   },
   "senderProfiles": {
     "uploadFailed": "Falha no upload.",
-    "confirmDelete": "Queres mesmo apagar este perfil?",
     "newProfile": "Novo perfil",
     "default": "Padrão",
     "logo": "Logótipo",
@@ -2005,7 +2013,9 @@
     "saved": "Guardado",
     "delete": "Apagar",
     "add": "Adicionar perfil do remetente",
-    "morePro": "Os perfis de remetente múltiplos fazem parte do plano Pro."
+    "morePro": "Os perfis de remetente múltiplos fazem parte do plano Pro.",
+    "deleteTitle": "Apagar este perfil?",
+    "deleteText": "Esta ação não pode ser revertida."
   },
   "itemTemplates": {
     "empty": "Sem modelos. Guarda os teus itens favoritos para preencheres as faturas mais depressa.",
@@ -2179,7 +2189,13 @@
     "accountantLinkRenew": "Criar um novo",
     "accountantLinkRevoke": "Revogar link",
     "accountantLinkCopy": "Copiar",
-    "accountantLinkCopied": "Copiado"
+    "accountantLinkCopied": "Copiado",
+    "accountantLinkCopyTitle": "Copia o link para o contabilista",
+    "accountantLinkRevokeTitle": "Revogar o link para o contabilista?",
+    "accountantLinkRevokeText": "O contabilista deixa de conseguir abrir os documentos com o link atual. Esta ação não pode ser revertida, mas podes criar um link novo a qualquer momento.",
+    "accountantLinkKeep": "Manter link",
+    "accountantLinkRenewTitle": "Criar um link novo para o contabilista?",
+    "accountantLinkRenewText": "O link atual deixa de funcionar e o contabilista vai precisar do novo. Esta ação não pode ser revertida."
   },
   "support": {
     "types": {
@@ -2364,7 +2380,6 @@
     "pdfCollapse": "Recolher"
   },
   "expenses": {
-    "confirmRegenerate": "O teu endereço antigo vai deixar de funcionar. Queres gerar um novo?",
     "saveFailed": "Não foi possível guardar a despesa.",
     "uploadFailed": "Não foi possível carregar o recibo.",
     "parseFailed": "Não conseguimos reconhecer isto — por favor, preenche manualmente.",
@@ -2409,7 +2424,9 @@
     "fromEmailTitle": "Por e-mail — verifica os detalhes e confirma",
     "fromEmail": "Por e-mail · confirmar",
     "showReceipt": "Ver recibo",
-    "delete": "Apagar despesa"
+    "delete": "Apagar despesa",
+    "regenerateTitle": "Gerar um endereço novo?",
+    "regenerateText": "O teu endereço antigo deixa de funcionar e os recibos enviados para ele não chegam. Esta ação não pode ser revertida."
   },
   "generator": {
     "metaTitle": "Gerador de faturas gratuito, sem necessidade de registo – Fakturo",

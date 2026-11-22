@@ -41,7 +41,12 @@
     "nextYear": "L’anno prossimo",
     "account": "Account",
     "preparingPayment": "Stiamo elaborando il tuo pagamento…",
-    "redirectingStripe": "Tra un attimo verrai reindirizzato a Stripe"
+    "redirectingStripe": "Tra un attimo verrai reindirizzato a Stripe",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Copia",
+      "copyManually": "La copia automatica qui non funziona. Il link è selezionato, copialo a mano (Ctrl+C o tieni premuto)."
+    }
   },
   "country": {
     "switcherLabel": "Paese e lingua",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Link del cliente",
     "linkCopied": "Link copiato",
-    "copyLinkPrompt": "Copia il link della fattura:",
     "email": "E-mail",
     "convert": "Converti in fattura",
     "saveDraft": "Salva bozza",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Segna come non pagata",
       "correction": "Nota di credito",
       "storno": "Annulla",
-      "stornoConfirm": "Annullare il documento? Viene emessa una nota di credito per l’intero importo e entrambi i documenti restano registrati. L’azione non è reversibile.",
-      "ddpp": "Ricevuta di pagamento"
+      "ddpp": "Ricevuta di pagamento",
+      "stornoTitle": "Annullare il documento?",
+      "stornoText": "Viene emessa una nota di credito per l’intero importo e entrambi i documenti restano registrati. L’azione non è reversibile.",
+      "stornoAction": "Annulla documento",
+      "stornoDismiss": "Indietro"
     },
     "related": {
       "correctionOf": "Nota di credito relativa alla fattura {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura.",
     "savedButton": "Salvato",
     "savedDraft": "Bozza salvata",
-    "savedIssued": "Fattura salvata"
+    "savedIssued": "Fattura salvata",
+    "copyLinkTitle": "Copia il link della fattura"
   },
   "recurringForm": {
     "title": "Nuova fattura ricorrente",
@@ -1976,7 +1984,6 @@
     "subtitle": "Fatture generate automaticamente secondo la pianificazione",
     "upsellText": "Imposta un modello una volta sola e Fakturo lo genera e lo invia al tuo cliente secondo la pianificazione — tutto questo fa parte del piano Pro.",
     "newTemplate": "Nuovo modello",
-    "confirmDelete": "Vuoi davvero eliminare questo modello ricorrente?",
     "loadFailed": "Impossibile caricare i modelli",
     "empty": "Nessuna fattura ricorrente",
     "emptyText": "Crea un modello: Fakturo emetterà e invierà automaticamente la fattura basandosi su di esso.",
@@ -1985,11 +1992,12 @@
     "paused": "In pausa",
     "pause": "Pausa",
     "activate": "Attiva",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare questo modello ricorrente?",
+    "deleteText": "Da questo modello non verranno più create nuove fatture. L’azione non è reversibile."
   },
   "senderProfiles": {
     "uploadFailed": "Caricamento non riuscito.",
-    "confirmDelete": "Vuoi davvero eliminare questo profilo?",
     "newProfile": "Nuovo profilo",
     "default": "Predefinito",
     "logo": "Logo",
@@ -2005,7 +2013,9 @@
     "saved": "Salvato",
     "delete": "Elimina",
     "add": "Aggiungi profilo mittente",
-    "morePro": "I profili mittente multipli fanno parte del piano Pro."
+    "morePro": "I profili mittente multipli fanno parte del piano Pro.",
+    "deleteTitle": "Eliminare questo profilo?",
+    "deleteText": "L’azione non è reversibile."
   },
   "itemTemplates": {
     "empty": "Nessun modello predefinito. Salva i tuoi dati preferiti per compilare le fatture più velocemente.",
@@ -2179,7 +2189,13 @@
     "accountantLinkRenew": "Creane uno nuovo",
     "accountantLinkRevoke": "Revoca link",
     "accountantLinkCopy": "Copia",
-    "accountantLinkCopied": "Copiato"
+    "accountantLinkCopied": "Copiato",
+    "accountantLinkCopyTitle": "Copia il link per il commercialista",
+    "accountantLinkRevokeTitle": "Revocare il link per il commercialista?",
+    "accountantLinkRevokeText": "Il commercialista non potrà più aprire i documenti con il link attuale. L’azione non è reversibile, ma puoi creare un nuovo link in qualsiasi momento.",
+    "accountantLinkKeep": "Mantieni link",
+    "accountantLinkRenewTitle": "Creare un nuovo link per il commercialista?",
+    "accountantLinkRenewText": "Il link attuale smetterà di funzionare e il commercialista avrà bisogno di quello nuovo. L’azione non è reversibile."
   },
   "support": {
     "types": {
@@ -2364,7 +2380,6 @@
     "pdfCollapse": "Comprimi"
   },
   "expenses": {
-    "confirmRegenerate": "Il tuo vecchio indirizzo smetterà di funzionare. Vuoi generarne uno nuovo?",
     "saveFailed": "Non è stato possibile salvare la spesa.",
     "uploadFailed": "Non è stato possibile caricare la ricevuta.",
     "parseFailed": "Non siamo riusciti a riconoscerlo: inseriscilo manualmente, per favore.",
@@ -2409,7 +2424,9 @@
     "fromEmailTitle": "Dall’e-mail: controlla i dettagli e conferma",
     "fromEmail": "Dall’e-mail · conferma",
     "showReceipt": "Visualizza la ricevuta",
-    "delete": "Elimina spesa"
+    "delete": "Elimina spesa",
+    "regenerateTitle": "Generare un nuovo indirizzo?",
+    "regenerateText": "Il tuo vecchio indirizzo smetterà di funzionare e le ricevute inviate lì non arriveranno. L’azione non è reversibile."
   },
   "generator": {
     "metaTitle": "Generatore di fatture gratuito, senza registrazione – Fakturo",

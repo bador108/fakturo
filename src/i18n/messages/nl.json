@@ -41,7 +41,12 @@
     "nextYear": "Volgend jaar",
     "account": "Account",
     "preparingPayment": "Je betaling wordt verwerkt…",
-    "redirectingStripe": "Je wordt zo meteen doorgestuurd naar Stripe"
+    "redirectingStripe": "Je wordt zo meteen doorgestuurd naar Stripe",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Kopiëren",
+      "copyManually": "Automatisch kopiëren werkt hier niet. De link is geselecteerd, kopieer hem handmatig (Ctrl+C of lang indrukken)."
+    }
   },
   "country": {
     "switcherLabel": "Land en taal",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Link naar de klant",
     "linkCopied": "Link gekopieerd",
-    "copyLinkPrompt": "Kopieer de factuurlink:",
     "email": "E-mail",
     "convert": "Omzetten naar factuur",
     "saveDraft": "Concept opslaan",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Markeren als onbetaald",
       "correction": "Creditnota",
       "storno": "Annuleren",
-      "stornoConfirm": "Document annuleren? Er wordt een creditnota voor het volledige bedrag uitgereikt en beide documenten blijven geregistreerd. Dit kan niet ongedaan worden.",
-      "ddpp": "Betalingsbewijs"
+      "ddpp": "Betalingsbewijs",
+      "stornoTitle": "Document annuleren?",
+      "stornoText": "Er wordt een creditnota voor het volledige bedrag uitgereikt en beide documenten blijven geregistreerd. Dit kan niet ongedaan worden.",
+      "stornoAction": "Document annuleren",
+      "stornoDismiss": "Terug"
     },
     "related": {
       "correctionOf": "Creditnota bij factuur {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen.",
     "savedButton": "Opgeslagen",
     "savedDraft": "Concept opgeslagen",
-    "savedIssued": "Factuur opgeslagen"
+    "savedIssued": "Factuur opgeslagen",
+    "copyLinkTitle": "Kopieer de factuurlink"
   },
   "recurringForm": {
     "title": "Nieuwe terugkerende factuur",
@@ -1976,7 +1984,6 @@
     "subtitle": "Facturen worden automatisch volgens schema gegenereerd",
     "upsellText": "Stel één keer een sjabloon in en Fakturo maakt de factuur aan en stuurt deze volgens schema naar je klant — onderdeel van het Pro-abonnement.",
     "newTemplate": "Nieuw sjabloon",
-    "confirmDelete": "Wil je dit terugkerende sjabloon echt verwijderen?",
     "loadFailed": "De sjablonen konden niet worden geladen",
     "empty": "Geen terugkerende facturen",
     "emptyText": "Maak een sjabloon aan — Fakturo maakt en verstuurt de factuur dan automatisch op basis daarvan.",
@@ -1985,11 +1992,12 @@
     "paused": "Gepauzeerd",
     "pause": "Pauze",
     "activate": "Activeren",
-    "delete": "Verwijderen"
+    "delete": "Verwijderen",
+    "deleteTitle": "Dit terugkerende sjabloon verwijderen?",
+    "deleteText": "Er worden geen nieuwe facturen meer van dit sjabloon gemaakt. Dit kan niet ongedaan worden."
   },
   "senderProfiles": {
     "uploadFailed": "Uploaden is mislukt.",
-    "confirmDelete": "Wil je dit profiel echt verwijderen?",
     "newProfile": "Nieuw profiel",
     "default": "Standaard",
     "logo": "Logo",
@@ -2005,7 +2013,9 @@
     "saved": "Opgeslagen",
     "delete": "Verwijderen",
     "add": "Afzenderprofiel toevoegen",
-    "morePro": "Meerdere afzenderprofielen zitten in het Pro-abonnement."
+    "morePro": "Meerdere afzenderprofielen zitten in het Pro-abonnement.",
+    "deleteTitle": "Dit profiel verwijderen?",
+    "deleteText": "Dit kan niet ongedaan worden."
   },
   "itemTemplates": {
     "empty": "Geen sjablonen. Sla je favoriete items op om facturen sneller in te vullen.",
@@ -2179,7 +2189,13 @@
     "accountantLinkRenew": "Nieuwe maken",
     "accountantLinkRevoke": "Link intrekken",
     "accountantLinkCopy": "Kopiëren",
-    "accountantLinkCopied": "Gekopieerd"
+    "accountantLinkCopied": "Gekopieerd",
+    "accountantLinkCopyTitle": "Kopieer de link voor je boekhouder",
+    "accountantLinkRevokeTitle": "Link voor je boekhouder intrekken?",
+    "accountantLinkRevokeText": "Je boekhouder kan de documenten niet meer openen via de huidige link. Dit kan niet ongedaan worden, maar je kunt altijd een nieuwe link maken.",
+    "accountantLinkKeep": "Link behouden",
+    "accountantLinkRenewTitle": "Nieuwe link voor je boekhouder maken?",
+    "accountantLinkRenewText": "De huidige link werkt dan niet meer en je boekhouder heeft de nieuwe nodig. Dit kan niet ongedaan worden."
   },
   "support": {
     "types": {
@@ -2364,7 +2380,6 @@
     "pdfCollapse": "Inklappen"
   },
   "expenses": {
-    "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",
     "saveFailed": "De uitgave kon niet worden opgeslagen.",
     "uploadFailed": "Het bonnetje kon niet worden geüpload.",
     "parseFailed": "We konden het niet herkennen — vul het alsjeblieft handmatig in.",
@@ -2409,7 +2424,9 @@
     "fromEmailTitle": "Uit e-mail — bekijk de details en bevestig",
     "fromEmail": "Uit e-mail · bevestigen",
     "showReceipt": "Bekijk het ontvangstbewijs",
-    "delete": "Uitgave verwijderen"
+    "delete": "Uitgave verwijderen",
+    "regenerateTitle": "Een nieuw adres aanmaken?",
+    "regenerateText": "Je oude adres werkt dan niet meer en bonnen die ernaar worden gestuurd komen niet aan. Dit kan niet ongedaan worden."
   },
   "generator": {
     "metaTitle": "Gratis factuurgenerator, geen aanmelding nodig – Fakturo",

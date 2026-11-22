@@ -67,7 +67,7 @@ const FIX = {
   // Appka
   'dashboard.emptyText': 'Vytvoř svou první fakturu',
   'invoiceForm.subtitle': 'Vyplň údaje níže',
-  'invoiceForm.copyLinkPrompt': 'Zkopíruj odkaz na fakturu:',
+  'invoiceForm.copyLinkTitle': 'Zkopíruj odkaz na fakturu',
   'invoiceForm.qrHint': 'Naskenuj kód v mobilní bance',
   'invoiceForm.sendFailed': 'Nepodařilo se odeslat. Zkus to znovu.',
   'invoiceForm.duplicateNumber': 'Tohle číslo faktury už používáš. Zkus to prosím znovu.',
