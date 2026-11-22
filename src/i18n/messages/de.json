@@ -1633,7 +1633,7 @@
       "actualLabel": "Tatsächliche Ausgaben",
       "flatExpLabel": "Ausgabenpauschale {pct} %",
       "flatTaxLabel": "Pauschalsteuer (Stufe {band})",
-      "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie geht davon aus, dass dies deine Haupttätigkeit ist, und berücksichtigt den Grundfreibetrag (Steuerermäßigung für Steuerpflichtige), ohne weitere Ermäßigungen oder Abzüge. Für deine konkrete Situation sprich mit deiner Steuerberatung.",
+      "disclaimer": "Das ist eine Schätzung, keine Steuererklärung. Sie berücksichtigt den Grundfreibetrag (Steuerermäßigung für Steuerpflichtige), aber keine weiteren Ermäßigungen oder Abzüge. Wähle unten deine Situation (Haupt-, Neu- oder Nebentätigkeit, Studium). Für deine konkrete Situation sprich mit deiner Steuerberatung.",
       "lowest": "Niedrigste geschätzte Steuern und Beiträge",
       "share": "etwa {share} % der Einnahmen",
       "setAside": "lege etwa <b>{amount}</b> pro Monat zurück",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Gesamt für das Jahr",
       "notEligible": "entfällt",
       "flatTaxNote": "Die Pauschalsteuer ersetzt Einkommensteuer und beide Versicherungen durch eine monatliche Zahlung ({amount}). Du meldest dich dafür beim Finanzamt an.",
-      "rates": "Sätze für {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung für Steuerpflichtige {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns (mindestens {socialMin} im Monat), Krankenversicherung 13,5 % von 50 % des Gewinns (mindestens {healthMin} im Monat).",
-      "basis": "Einnahmen werden nach Rechnungsdatum und Zahlungsstatus gezählt. Vorauszahlungen auf Steuer und Versicherung während des Jahres sind hier nicht erfasst.",
+      "rates": "Sätze {year}: Einkommensteuer 15 % bis zu einer Bemessungsgrundlage von {threshold} und 23 % darüber, Steuerermäßigung {credit}. Sozialversicherung 29,2 % von 55 % des Gewinns, Mindestvorauszahlung bei Haupttätigkeit {socialMinH1} bis Juni und {socialMin} ab Juli; das Jahresminimum wird für das ganze Jahr aus dem niedrigeren Betrag berechnet. Krankenversicherung 13,5 % von 50 % des Gewinns, Mindestvorauszahlung {healthMin} im Monat.",
+      "basis": "Einnahmen sind bezahlte Rechnungen mit Rechnungsdatum im Jahr {year}. Für Steuer und Versicherung zählt aber der Tag des Zahlungseingangs, und das Zahlungsdatum speichern wir noch nicht. Eine im Dezember ausgestellte und im Januar bezahlte Rechnung kann deshalb im falschen Jahr landen. Unbezahlte Rechnungen zählen nicht.",
       "flatOptions": {
         "30": "30 % (Mieteinnahmen)",
         "40": "40 % (freie Berufe, Urheberhonorare)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "Umsatzsteuerpflichtige können nicht in die Pauschalsteuer-Regelung wechseln.",
         "band2": "Die Pauschalsteuer ergibt sich erst in einer höheren Stufe. Bedingungen der tschechischen Finanzverwaltung: Stufe 1 bis 1 Mio. CZK (bis 1,5 Mio. CZK, wenn mindestens 75 % der Einnahmen unter die Pauschale von 80 oder 60 % fallen, bis 2 Mio. CZK bei 80 %), Stufe 2 bis 1,5 Mio. CZK (bis 2 Mio. CZK bei 80 oder 60 %), Stufe 3 bis 2 Mio. CZK für jede Tätigkeit.",
-        "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung."
-      }
+        "over": "Einnahmen über 2 Mio. CZK passen nicht in die Pauschalsteuer-Regelung.",
+        "employed": "Wer am 1. Januar angestellt ist, kann nicht in die Pauschalsteuer wechseln (Ausnahme sind nur Einkünfte mit Quellensteuer)."
+      },
+      "situation": "Deine Situation",
+      "situations": {
+        "main": "Haupttätigkeit",
+        "starting": "Neu selbstständig (Haupttätigkeit)",
+        "secondary": "Nebentätigkeit neben einer Anstellung",
+        "stateInsured": "Studium, Rente, Elternteil mit Kind unter 4"
+      },
+      "situationHints": {
+        "main": "Die Mindestbeiträge gelten auch bei niedrigem Gewinn.",
+        "starting": "Gilt im Gründungsjahr und in den zwei Folgejahren, wenn du in den 20 Jahren davor nicht selbstständig warst. Die Mindestvorauszahlung zur Sozialversicherung beträgt {startingMin} im Monat, das Minimum der Krankenversicherung bleibt gleich.",
+        "secondary": "Eine Anstellung mit Beiträgen mindestens aus dem Mindestlohn. Sozialversicherung fällt erst ab einem Gewinn in Höhe der Schwelle von {decisive} an, die Krankenversicherung hat kein Minimum. Wir gehen davon aus, dass der Arbeitgeber den Grundfreibetrag schon berücksichtigt.",
+        "stateInsured": "Die Krankenversicherung zahlt der Staat, daher gibt es kein Minimum. Die Sozialversicherung folgt den Regeln der Nebentätigkeit (Studium bis 26, Rente, Betreuung eines Kindes unter 4): Sie fällt erst ab einem Gewinn von {decisive} an. Wenn dein Grund keine Nebentätigkeit begründet, wähle Haupttätigkeit."
+      },
+      "months": "Monate selbstständig im Jahr {year}",
+      "monthsHint": "Mindestbeträge und Schwelle sinken für jeden vollen Monat ohne Tätigkeit.",
+      "tieLabel": "Tatsächliche Ausgaben und Pauschale ergeben dasselbe",
+      "tieMinimum": "Die Versicherung liegt beim Minimum und die Einkommensteuer ist nach der Ermäßigung null, deshalb ändern die Ausgaben am Ergebnis nichts.",
+      "partialYearNote": "Die Einnahmen decken bisher nur einen Teil des Jahres ab, die Versicherung ist aber ein Jahresminimum. Deshalb zeigen wir keinen Anteil an den Einnahmen. Wechsle dafür zur Hochrechnung fürs ganze Jahr.",
+      "pendingNote": "<b>{amount}</b> warten noch auf Zahlung. Sie zählen erst als Einnahme, wenn das Geld eingeht. Entscheidend ist der Tag des Zahlungseingangs, was erst nächstes Jahr kommt, gehört ins nächste Jahr.",
+      "advancesTitle": "Vorauszahlungen im Jahr und endgültige Beiträge",
+      "advancesNote": "Mit den Mindestvorauszahlungen zahlst du im Jahr {total}: Sozialversicherung {social} (bis Juni {h1}, ab Juli {h2} im Monat) und Krankenversicherung {health} (12 × {healthMonthly}). Die endgültigen Beiträge für das Jahr betragen {final}, weil das niedrigere Sozialminimum in der Jahresübersicht für das ganze Jahr gilt und die Krankenversicherung nur einmal im Jahr gerundet wird. Die Differenz von {diff} ist eine Überzahlung, die nach Abgabe der Übersichten auf Antrag erstattet oder mit künftigen Vorauszahlungen verrechnet wird. Die {refund} für Januar bis Juni kannst du bei der ČSSZ schon bis zum 31. 12. {year} zurückfordern.",
+      "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an."
     }
   },
   "dashboard": {

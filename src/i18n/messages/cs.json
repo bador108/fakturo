@@ -1747,7 +1747,7 @@
       "actualLabel": "Skutečné výdaje",
       "flatExpLabel": "Výdajový paušál {pct} %",
       "flatTaxLabel": "Paušální daň ({band}. pásmo)",
-      "disclaimer": "Je to odhad, ne daňové přiznání. Předpokládá hlavní činnost a zahrnuje základní slevu na poplatníka, ale žádné další slevy ani odpočty. Ve své konkrétní situaci se poraď s daňovým poradcem.",
+      "disclaimer": "Je to odhad, ne daňové přiznání. Počítá se základní slevou na poplatníka, ale bez dalších slev a odpočtů. Svou situaci (hlavní, začínající nebo vedlejší činnost, student) vyber níže. Ve své konkrétní situaci se poraď s daňovým poradcem.",
       "lowest": "Nejnižší odhad odvodů",
       "share": "zhruba {share} % příjmů",
       "setAside": "odkládej asi <b>{amount}</b> měsíčně",
@@ -1769,8 +1769,8 @@
       "rowTotal": "Celkem za rok",
       "notEligible": "nelze",
       "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
-      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku (minimum {socialMin} měsíčně), zdravotní 13,5 % z 50 % zisku (minimum {healthMin} měsíčně).",
-      "basis": "Příjmy se berou podle data vystavení faktury a stavu zaplaceno. Zálohy na pojištění a daň v průběhu roku tady neřešíme.",
+      "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku, minimální záloha při hlavní činnosti {socialMinH1} do června a {socialMin} od července; roční minimum se počítá z nižší částky za celý rok. Zdravotní 13,5 % z 50 % zisku, minimální záloha {healthMin} měsíčně.",
+      "basis": "Příjmy jsou zaplacené faktury s datem vystavení v roce {year}. Pro daň i pojistné ale rozhoduje den, kdy platba přišla, a datum zaplacení zatím neukládáme. Faktura vystavená v prosinci a zaplacená v lednu se proto může započítat do jiného roku. Nezaplacené faktury se nepočítají.",
       "flatOptions": {
         "30": "30 % (příjmy z nájmu)",
         "40": "40 % (svobodná povolání, autorské honoráře)",
@@ -1780,8 +1780,31 @@
       "reasons": {
         "vatPayer": "Plátce DPH nemůže do paušálního režimu.",
         "band2": "Paušální daň vychází až ve vyšším pásmu. Podmínky podle Finanční správy: I. pásmo do 1 mil. Kč (do 1,5 mil. Kč, když aspoň 75 % příjmů má paušál 80 nebo 60 %, a do 2 mil. Kč při paušálu 80 %), II. pásmo do 1,5 mil. Kč (do 2 mil. Kč při paušálu 80 nebo 60 %), III. pásmo do 2 mil. Kč u jakékoli činnosti.",
-        "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou."
-      }
+        "over": "Příjmy nad 2 mil. Kč se do paušálního režimu nevejdou.",
+        "employed": "Kdo k 1. lednu pracuje jako zaměstnanec, do paušálního režimu vstoupit nemůže (výjimkou jsou jen příjmy zdaněné srážkovou daní)."
+      },
+      "situation": "Tvoje situace",
+      "situations": {
+        "main": "Hlavní činnost",
+        "starting": "Začínající OSVČ (hlavní činnost)",
+        "secondary": "Vedlejší činnost při zaměstnání",
+        "stateInsured": "Student, důchodce, rodič s dítětem do 4 let"
+      },
+      "situationHints": {
+        "main": "Minimální pojistné se platí, i když je zisk nízký.",
+        "starting": "Platí v roce zahájení a ve dvou dalších letech, pokud jsi předchozích 20 let nepodnikal(a). Minimální záloha na sociální je {startingMin} měsíčně, zdravotní minimum se nesnižuje.",
+        "secondary": "Zaměstnání s pojištěním aspoň z minimální mzdy. Sociální se platí, až když zisk dosáhne rozhodné částky {decisive}, zdravotní nemá minimum. Slevu na poplatníka bereme jako uplatněnou u zaměstnavatele.",
+        "stateInsured": "Zdravotní za tebe platí stát, takže nemá minimum. Sociální bereme jako vedlejší činnost (student do 26 let, důchodce, péče o dítě do 4 let): platí se až od zisku {decisive}. Pokud tvůj důvod vedlejší činnost nezakládá, vyber hlavní činnost."
+      },
+      "months": "Měsíců podnikání v roce {year}",
+      "monthsHint": "Minima i rozhodná částka se krátí za každý celý měsíc bez činnosti.",
+      "tieLabel": "Skutečné výdaje i paušál vycházejí stejně",
+      "tieMinimum": "Pojistné je na minimu a daň po slevě na poplatníka vychází nulová, takže výše výdajů na výsledku nic nemění.",
+      "partialYearNote": "Příjmy jsou zatím jen za část roku, ale pojistné je roční minimum, proto poměr k příjmům neukazujeme. Pro poměr přepni na Odhad na celý rok.",
+      "pendingNote": "Na zaplacení čeká <b>{amount}</b>. Do příjmů se nepočítá, dokud peníze nepřijdou. Rozhoduje den přijetí platby, takže co přijde až v příštím roce, patří do příštího roku.",
+      "advancesTitle": "Zálohy během roku a konečné pojistné",
+      "advancesNote": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (do června {h1}, od července {h2} měsíčně) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože nižší sociální minimum se v přehledu počítá za celý rok a zdravotní se zaokrouhluje jen jednou za rok. Rozdíl {diff} je přeplatek, který se po podání přehledů vrací na žádost nebo započte na další zálohy. O vrácení {refund} za leden až červen můžeš ČSSZ požádat už do 31. 12. {year}.",
+      "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí."
     }
   },
   "dashboard": {

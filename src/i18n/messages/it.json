@@ -1633,7 +1633,7 @@
       "actualLabel": "Spese effettive",
       "flatExpLabel": "Spese forfettarie{pct}%",
       "flatTaxLabel": "Imposta fissa (fascia {band})",
-      "disclaimer": "Questo è un preventivo, non una dichiarazione dei redditi. Si parte dal presupposto che questa sia la tua attività principale e include il credito d’imposta di base, senza altri crediti o detrazioni. Per la tua situazione specifica, rivolgiti a un commercialista.",
+      "disclaimer": "Questa è una stima, non una dichiarazione dei redditi. Include il credito d’imposta di base, senza altri crediti o detrazioni. Scegli qui sotto la tua situazione (attività principale, iniziale o secondaria, studente). Per la tua situazione specifica, rivolgiti a un commercialista.",
       "lowest": "Stima minima di imposte e contributi",
       "share": "Informazioni su {share}% del reddito",
       "setAside": "metti da parte circa <b>{amount}</b> al mese",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Totale dell’anno",
       "notEligible": "n/a",
       "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
-      "rates": "Tariffe per l’{year}: imposta sul reddito del 15% fino a una base di {threshold} e del 23% oltre tale soglia, credito d’imposta {credit}. Contributi sociali 29,2% sul 55% dell’utile (minimo {socialMin} al mese), contributi sanitari 13,5% sul 50% (minimo {healthMin} al mese).",
-      "basis": "Il reddito viene calcolato in base alla data di emissione della fattura e allo stato di pagamento. I pagamenti anticipati di tasse e assicurazioni effettuati durante l’anno non sono inclusi in questo calcolo.",
+      "rates": "Aliquote {year}: imposta sul reddito 15 % fino a una base di {threshold} e 23 % oltre, credito d’imposta {credit}. Contributi sociali 29,2 % del 55 % dell’utile; acconto minimo per l’attività principale {socialMinH1} fino a giugno e {socialMin} da luglio, e il minimo annuale si calcola sull’importo più basso per tutto l’anno. Contributi sanitari 13,5 % del 50 % dell’utile, acconto minimo {healthMin} al mese.",
+      "basis": "Il reddito sono le fatture pagate con data di emissione nel {year}. Per imposte e contributi, però, conta il giorno in cui è arrivato il pagamento, e la data di pagamento non la salviamo ancora. Una fattura emessa a dicembre e pagata a gennaio può quindi finire nell’anno sbagliato. Le fatture non pagate non vengono conteggiate.",
       "flatOptions": {
         "30": "30% (reddito da locazione)",
         "40": "40% (libere professioni, diritti d’autore)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "Chi è soggetto all’IVA non può aderire al regime di imposta forfettaria.",
         "band2": "L’imposta forfettaria è possibile solo in una fascia superiore. Condizioni dell’Amministrazione finanziaria ceca: fascia I fino a CZK 1 milione (fino a CZK 1,5 milioni se almeno il 75% del reddito rientra nell’aliquota forfettaria dell’80 o 60%, fino a CZK 2 milioni con l’80%), fascia II fino a CZK 1,5 milioni (fino a CZK 2 milioni con l’80 o 60%), fascia III fino a CZK 2 milioni per qualsiasi attività.",
-        "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa."
-      }
+        "over": "Un reddito superiore a 2 milioni d’CZKi non rientra nel regime di imposta fissa.",
+        "employed": "Chi è lavoratore dipendente al 1° gennaio non può entrare nel regime forfettario (fanno eccezione solo i redditi tassati con ritenuta alla fonte)."
+      },
+      "situation": "La tua situazione",
+      "situations": {
+        "main": "Attività principale",
+        "starting": "Nuovo lavoratore autonomo (attività principale)",
+        "secondary": "Attività secondaria accanto a un impiego",
+        "stateInsured": "Studente, pensionato, genitore con figlio sotto i 4 anni"
+      },
+      "situationHints": {
+        "main": "I contributi minimi si pagano anche con un utile basso.",
+        "starting": "Vale nell’anno di avvio e nei due anni successivi, se non sei stato autonomo nei 20 anni precedenti. L’acconto sociale minimo è di {startingMin} al mese; il minimo sanitario resta invariato.",
+        "secondary": "Un impiego con contributi almeno sul salario minimo. I contributi sociali si pagano solo quando l’utile raggiunge la soglia di {decisive}; l’assicurazione sanitaria non ha minimo. Supponiamo che il datore di lavoro applichi già il credito d’imposta.",
+        "stateInsured": "L’assicurazione sanitaria la paga lo Stato, quindi non c’è minimo. I contributi sociali seguono le regole dell’attività secondaria (studente sotto i 26 anni, pensionato, cura di un figlio sotto i 4 anni): si pagano solo da un utile di {decisive}. Se il tuo motivo non la rende un’attività secondaria, scegli attività principale."
+      },
+      "months": "Mesi di attività nel {year}",
+      "monthsHint": "I minimi e la soglia si riducono per ogni mese intero senza attività.",
+      "tieLabel": "Spese effettive e forfettarie danno lo stesso risultato",
+      "tieMinimum": "I contributi sono al minimo e l’imposta è zero dopo il credito d’imposta, quindi le spese non cambiano il risultato.",
+      "partialYearNote": "Il reddito copre finora solo una parte dell’anno, mentre i contributi sono un minimo annuale, quindi non mostriamo la quota sul reddito. Passa a Previsioni per l’intero anno per vederla.",
+      "pendingNote": "<b>{amount}</b> sono in attesa di pagamento. Non contano come reddito finché il denaro non arriva. Conta il giorno dell’incasso: ciò che arriva l’anno prossimo appartiene all’anno prossimo.",
+      "advancesTitle": "Acconti durante l’anno e contributi definitivi",
+      "advancesNote": "Con gli acconti minimi paghi {total} all’anno: sociali {social} ({h1} al mese fino a giugno, {h2} da luglio) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché il minimo sociale più basso si applica a tutto l’anno nel riepilogo annuale e i contributi sanitari si arrotondano una sola volta l’anno. La differenza di {diff} è un’eccedenza, rimborsata su richiesta o compensata con gli acconti successivi dopo la presentazione dei riepiloghi. Puoi già chiedere alla ČSSZ il rimborso dei {refund} da gennaio a giugno, entro il 31/12/{year}.",
+      "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali."
     }
   },
   "dashboard": {

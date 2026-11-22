@@ -1633,7 +1633,7 @@
       "actualLabel": "Despesas reais",
       "flatExpLabel": "Despesas com taxa fixa {pct}%",
       "flatTaxLabel": "Imposto fixo (faixa {band})",
-      "disclaimer": "Isto é uma estimativa, não uma declaração de impostos. Parte do princípio de que esta é a tua atividade principal e inclui o crédito básico do contribuinte, sem outros créditos ou deduções. Para a tua situação específica, fala com um contabilista.",
+      "disclaimer": "Isto é uma estimativa, não uma declaração de impostos. Inclui o crédito básico do contribuinte, sem outros créditos ou deduções. Escolhe abaixo a tua situação (atividade principal, inicial ou secundária, estudante). Para a tua situação específica, fala com um contabilista.",
       "lowest": "Estimativa do valor mais baixo de impostos e contribuições",
       "share": "sobre {share}% do rendimento",
       "setAside": "reserva cerca de <b>{amount}</b> por mês",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Total do ano",
       "notEligible": "n/a",
       "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
-      "rates": "Taxas para {year}: imposto sobre o rendimento de 15% até um valor base de {threshold} e de 23% acima desse valor, crédito fiscal {credit}. Contribuições sociais de 29,2% sobre 55% do lucro (mínimo de {socialMin} por mês), contribuições de saúde de 13,5% sobre 50% (mínimo de {healthMin} por mês).",
-      "basis": "Os rendimentos são contabilizados com base na data de emissão da fatura e no estado de pagamento. Os pagamentos antecipados de impostos e seguros ao longo do ano não estão incluídos aqui.",
+      "rates": "Taxas {year}: imposto sobre o rendimento de 15 % até uma base de {threshold} e 23 % acima, crédito do contribuinte {credit}. Segurança social 29,2 % de 55 % do lucro; adiantamento mínimo na atividade principal {socialMinH1} até junho e {socialMin} desde julho, e o mínimo anual é calculado com o valor mais baixo para todo o ano. Saúde 13,5 % de 50 % do lucro, adiantamento mínimo {healthMin} por mês.",
+      "basis": "Os rendimentos são faturas pagas com data de emissão em {year}. Para o imposto e as contribuições, porém, conta o dia em que o pagamento chegou, e ainda não guardamos a data de pagamento. Uma fatura emitida em dezembro e paga em janeiro pode por isso cair no ano errado. Faturas por pagar não são contadas.",
       "flatOptions": {
         "30": "30% (rendimentos de arrendamento)",
         "40": "40% (profissões liberais, direitos de autor)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "Quem paga IVA não pode aderir ao regime de imposto único.",
         "band2": "O imposto único só se aplica num escalão superior. Condições da Administração Fiscal checa: escalão I até CZK 1 milhão (até CZK 1,5 milhões se pelo menos 75% dos rendimentos se enquadrarem na taxa única de 80 ou 60%, até CZK 2 milhões com 80%), escalão II até CZK 1,5 milhões (até CZK 2 milhões com 80 ou 60%), escalão III até CZK 2 milhões para qualquer atividade.",
-        "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único."
-      }
+        "over": "Rendimentos superiores a 2 milhões deCZKs não se enquadram no regime de imposto único.",
+        "employed": "Quem trabalha por conta de outrem a 1 de janeiro não pode entrar no regime de imposto fixo (só os rendimentos com retenção liberatória são exceção)."
+      },
+      "situation": "A tua situação",
+      "situations": {
+        "main": "Atividade principal",
+        "starting": "Novo trabalhador independente (atividade principal)",
+        "secondary": "Atividade secundária a par de um emprego",
+        "stateInsured": "Estudante, reformado, pai ou mãe de criança até 4 anos"
+      },
+      "situationHints": {
+        "main": "As contribuições mínimas pagam-se mesmo com lucro baixo.",
+        "starting": "Aplica-se no ano de início e nos dois anos seguintes, se não foste independente nos 20 anos anteriores. O adiantamento social mínimo é de {startingMin} por mês; o mínimo de saúde mantém-se.",
+        "secondary": "Um emprego com contribuições pelo menos sobre o salário mínimo. A segurança social só se paga quando o lucro atinge o limiar de {decisive}; o seguro de saúde não tem mínimo. Assumimos que o teu empregador já aplica o crédito do contribuinte.",
+        "stateInsured": "O Estado paga o teu seguro de saúde, por isso não há mínimo. A segurança social segue as regras da atividade secundária (estudante até 26 anos, reformado, cuidado de uma criança até 4 anos): só se paga a partir de um lucro de {decisive}. Se o teu motivo não a torna atividade secundária, escolhe atividade principal."
+      },
+      "months": "Meses de atividade em {year}",
+      "monthsHint": "Os mínimos e o limiar descem por cada mês completo sem atividade.",
+      "tieLabel": "Despesas reais e forfetárias dão o mesmo resultado",
+      "tieMinimum": "As contribuições estão no mínimo e o imposto é zero após o crédito, por isso as despesas não mudam o resultado.",
+      "partialYearNote": "Os rendimentos cobrem até agora só parte do ano, mas as contribuições são um mínimo anual, por isso não mostramos a percentagem dos rendimentos. Muda para Projeção para o ano inteiro para a ver.",
+      "pendingNote": "Há <b>{amount}</b> à espera de pagamento. Só contam como rendimento quando o dinheiro chegar. Conta o dia do recebimento: o que chegar no próximo ano pertence ao próximo ano.",
+      "advancesTitle": "Adiantamentos durante o ano e contribuições finais",
+      "advancesNote": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} ({h1} por mês até junho, {h2} desde julho) e saúde {health} (12 × {healthMonthly}). As contribuições finais do ano são {final}, porque o mínimo social mais baixo se aplica a todo o ano na declaração anual e a saúde só é arredondada uma vez por ano. A diferença de {diff} é um pagamento em excesso, reembolsado a pedido ou abatido nos adiantamentos seguintes depois de entregares as declarações. Já podes pedir à ČSSZ o reembolso dos {refund} de janeiro a junho, até 31/12/{year}.",
+      "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar."
     }
   },
   "dashboard": {

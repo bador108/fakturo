@@ -1676,7 +1676,7 @@
       "actualLabel": "Actual expenses",
       "flatExpLabel": "Flat-rate expenses {pct}%",
       "flatTaxLabel": "Flat tax (band {band})",
-      "disclaimer": "This is an estimate, not a tax return. It assumes this is your main activity and includes the basic taxpayer credit, with no other credits or deductions. For your specific situation, talk to an accountant.",
+      "disclaimer": "This is an estimate, not a tax return. It includes the basic taxpayer credit but no other credits or deductions. Pick your situation below (main, starting or secondary activity, student). For your specific situation, talk to an accountant.",
       "lowest": "Lowest estimated tax and contributions",
       "share": "about {share}% of income",
       "setAside": "set aside about <b>{amount}</b> a month",
@@ -1698,8 +1698,8 @@
       "rowTotal": "Total for the year",
       "notEligible": "n/a",
       "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
-      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit (minimum {socialMin} a month), health 13.5% of 50% of profit (minimum {healthMin} a month).",
-      "basis": "Income is counted by invoice issue date and paid status. Advance payments of tax and insurance during the year aren’t covered here.",
+      "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit; the minimum advance for a main activity is {socialMinH1} until June and {socialMin} from July, and the yearly minimum uses the lower amount for the whole year. Health insurance is 13.5% of 50% of profit, minimum advance {healthMin} a month.",
+      "basis": "Income means paid invoices issued in {year}. For tax and insurance, though, what counts is the day the payment arrived, and we don’t store the payment date yet. An invoice issued in December and paid in January can therefore land in the wrong year. Unpaid invoices aren’t counted.",
       "flatOptions": {
         "30": "30% (rental income)",
         "40": "40% (liberal professions, author royalties)",
@@ -1709,8 +1709,31 @@
       "reasons": {
         "vatPayer": "VAT payers can’t join the flat-tax regime.",
         "band2": "The flat tax only works out in a higher band. Conditions set by the Czech Financial Administration: band 1 up to CZK 1 million (up to CZK 1.5 million if at least 75% of income falls under the 80% or 60% flat rate, up to CZK 2 million with the 80% rate), band 2 up to CZK 1.5 million (up to CZK 2 million with the 80% or 60% rate), band 3 up to CZK 2 million for any activity.",
-        "over": "Income above CZK 2 million doesn’t fit the flat-tax regime."
-      }
+        "over": "Income above CZK 2 million doesn’t fit the flat-tax regime.",
+        "employed": "Anyone employed on 1 January can’t join the flat-tax regime (only income taxed by withholding is an exception)."
+      },
+      "situation": "Your situation",
+      "situations": {
+        "main": "Main activity",
+        "starting": "Newly self-employed (main activity)",
+        "secondary": "Side activity next to a job",
+        "stateInsured": "Student, pensioner, parent of a child under 4"
+      },
+      "situationHints": {
+        "main": "The minimum contributions apply even when profit is low.",
+        "starting": "Applies in the year you start and the two years after, if you weren’t self-employed in the previous 20 years. The minimum social advance is {startingMin} a month; the health minimum stays the same.",
+        "secondary": "A job with contributions from at least the minimum wage. Social insurance only applies once profit reaches the threshold of {decisive}; health insurance has no minimum. We assume your employer already applies the taxpayer credit.",
+        "stateInsured": "The state pays your health insurance, so there’s no minimum. Social insurance follows the side-activity rules (student under 26, pensioner, caring for a child under 4): it only applies from a profit of {decisive}. If your reason doesn’t make it a side activity, pick main activity."
+      },
+      "months": "Months self-employed in {year}",
+      "monthsHint": "Minimums and the threshold drop for every full month without activity.",
+      "tieLabel": "Actual and flat-rate expenses come out the same",
+      "tieMinimum": "Insurance is at the minimum and income tax is zero after the taxpayer credit, so your expenses don’t change the result.",
+      "partialYearNote": "Income only covers part of the year so far, while insurance is a yearly minimum, so we don’t show the share of income. Switch to Full-year estimate to see it.",
+      "pendingNote": "<b>{amount}</b> is awaiting payment. It isn’t counted as income until the money arrives. What counts is the day the payment comes in, so anything paid next year belongs to next year.",
+      "advancesTitle": "Advances during the year vs. final insurance",
+      "advancesNote": "On minimum advances you pay {total} a year: social {social} ({h1} a month until June, {h2} from July) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because the lower social minimum is applied to the whole year in the annual statement and health insurance is rounded only once a year. The difference of {diff} is an overpayment that is refunded on request or credited to future advances after you file the statements. You can already ask ČSSZ to refund the {refund} for January to June, by 31 Dec {year}.",
+      "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year."
     }
   },
   "dashboard": {

@@ -1633,7 +1633,7 @@
       "actualLabel": "Gastos reales",
       "flatExpLabel": "Gastos a tanto alzado {pct}%",
       "flatTaxLabel": "Impuesto fijo ({band} por tramos)",
-      "disclaimer": "Esto es un presupuesto, no una declaración de la renta. Se parte de la base de que esta es tu actividad principal e incluye la deducción básica por contribuyente, sin otras deducciones ni desgravaciones. Para tu situación concreta, habla con un contable.",
+      "disclaimer": "Esto es una estimación, no una declaración de la renta. Incluye la deducción básica por contribuyente, sin otras deducciones ni desgravaciones. Elige abajo tu situación (actividad principal, inicial o secundaria, estudiante). Para tu situación concreta, habla con un contable.",
       "lowest": "Importe estimado más bajo de impuestos y cotizaciones",
       "share": "sobre {share}% de los ingresos",
       "setAside": "Reserva unos <b>{amount}</b> al mes",
@@ -1655,8 +1655,8 @@
       "rowTotal": "Total del año",
       "notEligible": "n/a",
       "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
-      "rates": "Tarifas para «{year}»: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima de esa base; crédito fiscal {credit}. Cotizaciones sociales del 29,2 % sobre el 55 % de los beneficios (mínimo {socialMin} al mes) y cotizaciones sanitarias del 13,5 % sobre el 50 % (mínimo {healthMin} al mes).",
-      "basis": "Los ingresos se contabilizan según la fecha de emisión de la factura y su estado de pago. Los pagos anticipados de impuestos y seguros a lo largo del año no se incluyen aquí.",
+      "rates": "Tipos {year}: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima, deducción por contribuyente {credit}. Seguridad social 29,2 % del 55 % del beneficio; anticipo mínimo en actividad principal {socialMinH1} hasta junio y {socialMin} desde julio, y el mínimo anual se calcula con el importe más bajo para todo el año. Seguro médico 13,5 % del 50 % del beneficio, anticipo mínimo {healthMin} al mes.",
+      "basis": "Los ingresos son facturas cobradas con fecha de emisión en {year}. Para el impuesto y las cotizaciones, sin embargo, cuenta el día en que llegó el pago, y todavía no guardamos la fecha de cobro. Una factura emitida en diciembre y cobrada en enero puede acabar en el año equivocado. Las facturas sin cobrar no se cuentan.",
       "flatOptions": {
         "30": "30 % (ingresos por alquiler)",
         "40": "40 % (profesiones liberales, derechos de autor)",
@@ -1666,8 +1666,31 @@
       "reasons": {
         "vatPayer": "Los sujetos pasivos del IVA no pueden acogerse al régimen de impuesto único.",
         "band2": "El impuesto único solo encaja en un tramo superior. Condiciones de la Administración Tributaria checa: tramo I hasta CZK 1 millón (hasta CZK 1,5 millones si al menos el 75 % de los ingresos se acoge al tipo único del 80 o 60 %, hasta CZK 2 millones con el 80 %), tramo II hasta CZK 1,5 millones (hasta CZK 2 millones con el 80 o 60 %), tramo III hasta CZK 2 millones para cualquier actividad.",
-        "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único."
-      }
+        "over": "Los ingresos superiores a 2 millCZKes no entran en el régimen de impuesto único.",
+        "employed": "Quien trabaja por cuenta ajena el 1 de enero no puede entrar en el régimen de tarifa plana (solo se exceptúan los ingresos con retención definitiva)."
+      },
+      "situation": "Tu situación",
+      "situations": {
+        "main": "Actividad principal",
+        "starting": "Autónomo nuevo (actividad principal)",
+        "secondary": "Actividad secundaria junto a un empleo",
+        "stateInsured": "Estudiante, jubilado, padre o madre con hijo menor de 4 años"
+      },
+      "situationHints": {
+        "main": "Las cotizaciones mínimas se pagan aunque el beneficio sea bajo.",
+        "starting": "Se aplica el año de inicio y los dos siguientes si no fuiste autónomo en los 20 años anteriores. El anticipo social mínimo es de {startingMin} al mes; el mínimo sanitario no cambia.",
+        "secondary": "Un empleo con cotizaciones al menos sobre el salario mínimo. La seguridad social solo se paga cuando el beneficio alcanza el umbral de {decisive}; el seguro médico no tiene mínimo. Suponemos que tu empleador ya aplica la deducción por contribuyente.",
+        "stateInsured": "El Estado paga tu seguro médico, así que no hay mínimo. La seguridad social sigue las reglas de la actividad secundaria (estudiante menor de 26, jubilado, cuidado de un hijo menor de 4 años): solo se paga a partir de un beneficio de {decisive}. Si tu motivo no la convierte en actividad secundaria, elige actividad principal."
+      },
+      "months": "Meses de actividad en {year}",
+      "monthsHint": "Los mínimos y el umbral bajan por cada mes completo sin actividad.",
+      "tieLabel": "Gastos reales y gastos a tanto alzado salen igual",
+      "tieMinimum": "Las cotizaciones están en el mínimo y el impuesto es cero tras la deducción, así que tus gastos no cambian el resultado.",
+      "partialYearNote": "Los ingresos solo cubren parte del año, pero las cotizaciones son un mínimo anual, así que no mostramos el porcentaje sobre los ingresos. Cambia a Previsión para todo el año para verlo.",
+      "pendingNote": "Hay <b>{amount}</b> pendientes de cobro. No cuentan como ingreso hasta que llegue el dinero. Cuenta el día del cobro: lo que llegue el año que viene pertenece al año que viene.",
+      "advancesTitle": "Anticipos durante el año y cotización final",
+      "advancesNote": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} ({h1} al mes hasta junio, {h2} desde julio) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque el mínimo social más bajo se aplica a todo el año en la declaración anual y el seguro médico se redondea solo una vez al año. La diferencia de {diff} es un pago en exceso que se devuelve a petición o se descuenta de los siguientes anticipos tras presentar las declaraciones. Puedes pedir ya a la ČSSZ la devolución de los {refund} de enero a junio, hasta el 31/12/{year}.",
+      "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social."
     }
   },
   "dashboard": {
