@@ -41,7 +41,12 @@
     "nextYear": "Budúci rok",
     "account": "Účet",
     "preparingPayment": "Pripravujeme vašu platbu…",
-    "redirectingStripe": "O chvíľu budete presmerovaní na Stripe"
+    "redirectingStripe": "O chvíľu budete presmerovaní na Stripe",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Kopírovať",
+      "copyManually": "Automatické kopírovanie tu nefunguje. Odkaz je označený, skopírujte ho ručne (Ctrl+C alebo podržaním prsta)."
+    }
   },
   "country": {
     "switcherLabel": "Krajina a jazyk",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Odkaz na klienta",
     "linkCopied": "Odkaz skopírovaný",
-    "copyLinkPrompt": "Skopírujte odkaz na faktúru:",
     "email": "E-mail",
     "convert": "Previesť na faktúru",
     "saveDraft": "Uložiť koncept",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Vrátiť na nezaplatenú",
       "correction": "Opravný doklad",
       "storno": "Stornovať",
-      "stornoConfirm": "Stornovať doklad? Vznikne stornovací doklad na celú sumu a oba doklady zostanú v evidencii. Akciu nejde vrátiť.",
-      "ddpp": "Doklad k prijatej platbe"
+      "ddpp": "Doklad k prijatej platbe",
+      "stornoTitle": "Stornovať doklad?",
+      "stornoText": "Vznikne stornovací doklad na celú sumu a oba doklady zostanú v evidencii. Akciu nejde vrátiť.",
+      "stornoAction": "Stornovať doklad",
+      "stornoDismiss": "Zrušiť"
     },
     "related": {
       "correctionOf": "Opravný doklad k faktúre č. {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak.",
     "savedButton": "Uložené",
     "savedDraft": "Koncept uložený",
-    "savedIssued": "Faktúra uložená"
+    "savedIssued": "Faktúra uložená",
+    "copyLinkTitle": "Skopírujte odkaz na faktúru"
   },
   "recurringForm": {
     "title": "Nová opakovaná faktúra",
@@ -1953,7 +1961,6 @@
     "subtitle": "Faktúry generované automaticky podľa harmonogramu",
     "upsellText": "Stačí raz nastaviť šablónu a aplikácia „Fakturo“ ju podľa plánu vystaví a odošle vášmu klientovi – súčasť balíka „Pro“.",
     "newTemplate": "Nová šablóna",
-    "confirmDelete": "Naozaj chcete túto opakovanú šablónu odstrániť?",
     "loadFailed": "Šablóny sa nepodarilo načítať",
     "empty": "Žiadne opakované faktúry",
     "emptyText": "Vytvorte šablónu — aplikácia „Fakturo“ na jej základe automaticky vystaví a odošle faktúru.",
@@ -1962,11 +1969,12 @@
     "paused": "Pozastavené",
     "pause": "Pozastaviť",
     "activate": "Aktivovať",
-    "delete": "Odstrániť"
+    "delete": "Odstrániť",
+    "deleteTitle": "Odstrániť túto opakovanú šablónu?",
+    "deleteText": "Podľa šablóny už nebudú vznikať nové faktúry. Odstránenie nejde vrátiť."
   },
   "senderProfiles": {
     "uploadFailed": "Nahratie sa nepodarilo.",
-    "confirmDelete": "Naozaj chcete tento profil odstrániť?",
     "newProfile": "Nový profil",
     "default": "Predvolené",
     "logo": "Logo",
@@ -1982,7 +1990,9 @@
     "saved": "Uložené",
     "delete": "Odstrániť",
     "add": "Pridať profil odosielateľa",
-    "morePro": "Súčasťou plánu „Pro“ je možnosť vytvoriť viacero profilov odosielateľov."
+    "morePro": "Súčasťou plánu „Pro“ je možnosť vytvoriť viacero profilov odosielateľov.",
+    "deleteTitle": "Odstrániť tento profil?",
+    "deleteText": "Odstránenie nejde vrátiť."
   },
   "itemTemplates": {
     "empty": "Žiadne šablóny. Uložte si obľúbené položky, aby ste faktúry vyplňovali rýchlejšie.",
@@ -2156,7 +2166,8 @@
     "accountantLinkRenew": "Vytvoriť nový",
     "accountantLinkRevoke": "Zrušiť odkaz",
     "accountantLinkCopy": "Kopírovať",
-    "accountantLinkCopied": "Skopírované"
+    "accountantLinkCopied": "Skopírované",
+    "accountantLinkCopyTitle": "Skopírujte odkaz pre účtovníka"
   },
   "support": {
     "types": {
@@ -2341,7 +2352,6 @@
     "pdfCollapse": "Zbaliť"
   },
   "expenses": {
-    "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",
     "saveFailed": "Výdavok sa nepodarilo uložiť.",
     "uploadFailed": "Účtenku sa nepodarilo nahrať.",
     "parseFailed": "Toto sme nedokázali rozpoznať – prosím, vyplňte to ručne.",
@@ -2386,7 +2396,9 @@
     "fromEmailTitle": "Z e-mailu — skontrolujte podrobnosti a potvrďte",
     "fromEmail": "Z e-mailu · potvrdiť",
     "showReceipt": "Zobraziť potvrdenie",
-    "delete": "Odstrániť výdavok"
+    "delete": "Odstrániť výdavok",
+    "regenerateTitle": "Vygenerovať novú adresu?",
+    "regenerateText": "Stará adresa prestane fungovať a bločky poslané na ňu už neprídu. Akciu nejde vrátiť."
   },
   "generator": {
     "metaTitle": "Bezplatný generátor faktúr, bez registrácie – Fakturo",

@@ -41,7 +41,12 @@
     "nextYear": "W przyszłym roku",
     "account": "Konto",
     "preparingPayment": "Przygotowujemy Twoją płatność…",
-    "redirectingStripe": "Za chwilę zostaniesz przekierowany do serwisu Stripe"
+    "redirectingStripe": "Za chwilę zostaniesz przekierowany do serwisu Stripe",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Kopiuj",
+      "copyManually": "Automatyczne kopiowanie tu nie działa. Link jest zaznaczony, skopiuj go ręcznie (Ctrl+C lub przytrzymaj palcem)."
+    }
   },
   "country": {
     "switcherLabel": "Kraj i język",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Link do klienta",
     "linkCopied": "Link skopiowany",
-    "copyLinkPrompt": "Skopiuj link do faktury:",
     "email": "E-mail",
     "convert": "Przekształć w fakturę",
     "saveDraft": "Zapisz wersję roboczą",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Oznacz jako nieopłaconą",
       "correction": "Faktura korygująca",
       "storno": "Stornuj",
-      "stornoConfirm": "Stornować dokument? Powstanie faktura korygująca na całą kwotę, a oba dokumenty zostaną w ewidencji. Tej operacji nie można cofnąć.",
-      "ddpp": "Dokument wpłaty"
+      "ddpp": "Dokument wpłaty",
+      "stornoTitle": "Stornować dokument?",
+      "stornoText": "Powstanie faktura korygująca na całą kwotę, a oba dokumenty zostaną w ewidencji. Tej operacji nie można cofnąć.",
+      "stornoAction": "Stornuj dokument",
+      "stornoDismiss": "Anuluj"
     },
     "related": {
       "correctionOf": "Faktura korygująca do faktury nr {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to.",
     "savedButton": "Zapisano",
     "savedDraft": "Szkic zapisany",
-    "savedIssued": "Faktura zapisana"
+    "savedIssued": "Faktura zapisana",
+    "copyLinkTitle": "Skopiuj link do faktury"
   },
   "recurringForm": {
     "title": "Nowa faktura cykliczna",
@@ -1953,7 +1961,6 @@
     "subtitle": "Faktury generowane automatycznie zgodnie z harmonogramem",
     "upsellText": "Wystarczy raz skonfigurować szablon, a aplikacja „Fakturo” sama wygeneruje i wyśle fakturę do klienta zgodnie z harmonogramem – to część planu Pro.",
     "newTemplate": "Nowy szablon",
-    "confirmDelete": "Naprawdę chcesz usunąć ten szablon cykliczny?",
     "loadFailed": "Nie udało się załadować szablonów",
     "empty": "Brak faktur cyklicznych",
     "emptyText": "Utwórz szablon — Fakturo automatycznie wygeneruje i wyśle fakturę na jego podstawie.",
@@ -1962,11 +1969,12 @@
     "paused": "Wstrzymane",
     "pause": "Pauza",
     "activate": "Aktywuj",
-    "delete": "Usuń"
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć ten szablon cykliczny?",
+    "deleteText": "Z tego szablonu nie będą już powstawać nowe faktury. Tej operacji nie można cofnąć."
   },
   "senderProfiles": {
     "uploadFailed": "Przesyłanie nie powiodło się.",
-    "confirmDelete": "Naprawdę chcesz usunąć ten profil?",
     "newProfile": "Nowy profil",
     "default": "Domyślne",
     "logo": "Logo",
@@ -1982,7 +1990,9 @@
     "saved": "Zapisano",
     "delete": "Usuń",
     "add": "Dodaj profil nadawcy",
-    "morePro": "W planie Pro dostępne są różne profile nadawców."
+    "morePro": "W planie Pro dostępne są różne profile nadawców.",
+    "deleteTitle": "Usunąć ten profil?",
+    "deleteText": "Tej operacji nie można cofnąć."
   },
   "itemTemplates": {
     "empty": "Bez szablonów. Zapisz swoje ulubione pozycje, żeby szybciej wypełniać faktury.",
@@ -2156,7 +2166,8 @@
     "accountantLinkRenew": "Utwórz nowy",
     "accountantLinkRevoke": "Unieważnij link",
     "accountantLinkCopy": "Kopiuj",
-    "accountantLinkCopied": "Skopiowano"
+    "accountantLinkCopied": "Skopiowano",
+    "accountantLinkCopyTitle": "Skopiuj link dla księgowej"
   },
   "support": {
     "types": {
@@ -2341,7 +2352,6 @@
     "pdfCollapse": "Zwiń"
   },
   "expenses": {
-    "confirmRegenerate": "Twój stary adres przestanie działać. Chcesz wygenerować nowy?",
     "saveFailed": "Nie udało się zapisać wydatku.",
     "uploadFailed": "Nie udało się załadować paragonu.",
     "parseFailed": "Nie udało nam się tego rozpoznać – proszę wpisać to ręcznie.",
@@ -2386,7 +2396,9 @@
     "fromEmailTitle": "Z e-maila — sprawdź szczegóły i potwierdź",
     "fromEmail": "Z e-maila · potwierdź",
     "showReceipt": "Zobacz potwierdzenie",
-    "delete": "Usuń wydatek"
+    "delete": "Usuń wydatek",
+    "regenerateTitle": "Wygenerować nowy adres?",
+    "regenerateText": "Twój stary adres przestanie działać, a wysłane na niego paragony nie dotrą. Tej operacji nie można cofnąć."
   },
   "generator": {
     "metaTitle": "Darmowy generator faktur, bez rejestracji – Fakturo",

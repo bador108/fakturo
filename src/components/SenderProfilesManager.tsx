@@ -12,6 +12,7 @@ import { COUNTRY_CODES } from '@/lib/countries'
 import { Button } from '@/components/ui/button'
 import type { SenderProfile } from '@/types'
 import { useToast } from '@/components/Toast'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 
 interface Props {
   userId: string
@@ -42,6 +43,7 @@ function ProfileForm({
   const t = useTranslations('senderProfiles')
   const tc = useTranslations('common')
   const { showError } = useToast()
+  const { confirmAction } = useConfirmDialog()
   const tf = useTranslations('invoiceForm')
   const locale = useLocale()
   const home = useAppCountry()
@@ -126,7 +128,7 @@ function ProfileForm({
 
   async function remove() {
     if (!profile || !onDelete || deleting) return
-    if (!confirm(t('confirmDelete'))) return
+    if (!await confirmAction({ title: t('deleteTitle'), description: t('deleteText'), confirmLabel: tc('delete'), tone: 'danger' })) return
     setDeleting(true)
     try {
       const res = await fetch(`/api/sender-profiles/${profile.id}`, { method: 'DELETE' })

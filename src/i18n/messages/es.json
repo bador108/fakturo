@@ -41,7 +41,12 @@
     "nextYear": "El año que viene",
     "account": "Cuenta",
     "preparingPayment": "Preparando tu pago…",
-    "redirectingStripe": "En un momento te redirigiremos a Stripe"
+    "redirectingStripe": "En un momento te redirigiremos a Stripe",
+    "dialog": {
+      "ok": "Aceptar",
+      "copy": "Copiar",
+      "copyManually": "La copia automática no funciona aquí. El enlace está seleccionado, cópialo a mano (Ctrl+C o mantén pulsado)."
+    }
   },
   "country": {
     "switcherLabel": "País e idioma",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Enlace del cliente",
     "linkCopied": "Enlace copiado",
-    "copyLinkPrompt": "Copia el enlace de la factura:",
     "email": "Correo electrónico",
     "convert": "Convertir en factura",
     "saveDraft": "Guardar borrador",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Marcar como no pagada",
       "correction": "Factura rectificativa",
       "storno": "Anular",
-      "stornoConfirm": "¿Anular el documento? Se emite una factura rectificativa por el importe total y ambos documentos quedan registrados. No se puede deshacer.",
-      "ddpp": "Recibo de pago"
+      "ddpp": "Recibo de pago",
+      "stornoTitle": "¿Anular el documento?",
+      "stornoText": "Se emite una factura rectificativa por el importe total y ambos documentos quedan registrados. No se puede deshacer.",
+      "stornoAction": "Anular documento",
+      "stornoDismiss": "Volver"
     },
     "related": {
       "correctionOf": "Factura rectificativa de la factura {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente.",
     "savedButton": "Guardado",
     "savedDraft": "Borrador guardado",
-    "savedIssued": "Factura guardada"
+    "savedIssued": "Factura guardada",
+    "copyLinkTitle": "Copia el enlace de la factura"
   },
   "recurringForm": {
     "title": "Nueva factura periódica",
@@ -1953,7 +1961,6 @@
     "subtitle": "Facturas generadas automáticamente según lo programado",
     "upsellText": "Configura una plantilla una vez y Fakturo se encarga de generarla y enviársela a tu cliente según lo previsto — forma parte del plan Pro.",
     "newTemplate": "Nueva plantilla",
-    "confirmDelete": "¿De verdad quieres borrar esta plantilla recurrente?",
     "loadFailed": "No se han podido cargar las plantillas",
     "empty": "No hay facturas recurrentes",
     "emptyText": "Crea una plantilla: Fakturo generará y enviará la factura automáticamente a partir de ella.",
@@ -1962,11 +1969,12 @@
     "paused": "En pausa",
     "pause": "Pausa",
     "activate": "Activar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "deleteTitle": "¿Borrar esta plantilla recurrente?",
+    "deleteText": "Ya no se crearán facturas nuevas con esta plantilla. No se puede deshacer."
   },
   "senderProfiles": {
     "uploadFailed": "Error al subir el archivo.",
-    "confirmDelete": "¿De verdad quieres borrar este perfil?",
     "newProfile": "Nuevo perfil",
     "default": "Por defecto",
     "logo": "Logotipo",
@@ -1982,7 +1990,9 @@
     "saved": "Guardado",
     "delete": "Eliminar",
     "add": "Añadir perfil de remitente",
-    "morePro": "Los perfiles de remitente múltiples forman parte del plan Pro."
+    "morePro": "Los perfiles de remitente múltiples forman parte del plan Pro.",
+    "deleteTitle": "¿Borrar este perfil?",
+    "deleteText": "No se puede deshacer."
   },
   "itemTemplates": {
     "empty": "Sin plantillas. Guarda tus datos favoritos para rellenar las facturas más rápido.",
@@ -2156,7 +2166,8 @@
     "accountantLinkRenew": "Crear uno nuevo",
     "accountantLinkRevoke": "Revocar enlace",
     "accountantLinkCopy": "Copiar",
-    "accountantLinkCopied": "Copiado"
+    "accountantLinkCopied": "Copiado",
+    "accountantLinkCopyTitle": "Copia el enlace para tu gestor"
   },
   "support": {
     "types": {
@@ -2341,7 +2352,6 @@
     "pdfCollapse": "Contraer"
   },
   "expenses": {
-    "confirmRegenerate": "Tu dirección antigua dejará de funcionar. ¿Quieres generar una nueva?",
     "saveFailed": "No se ha podido guardar el gasto.",
     "uploadFailed": "No se ha podido subir el recibo.",
     "parseFailed": "No lo hemos podido reconocer; por favor, rellénalo a mano.",
@@ -2386,7 +2396,9 @@
     "fromEmailTitle": "Desde el correo electrónico: revisa los detalles y confirma",
     "fromEmail": "Desde el correo electrónico · confirmar",
     "showReceipt": "Ver recibo",
-    "delete": "Eliminar gasto"
+    "delete": "Eliminar gasto",
+    "regenerateTitle": "¿Generar una dirección nueva?",
+    "regenerateText": "Tu dirección antigua dejará de funcionar y los recibos enviados a ella no llegarán. No se puede deshacer."
   },
   "generator": {
     "metaTitle": "Generador de facturas gratis sin registro – Fakturo",

@@ -147,7 +147,7 @@ for (const [file, name, setter] of deletes) {
     for (const outcome of ['server-error', 'offline', 'success']) {
       let items = [{ id: 'one' }], error = '', busy = null
       const run = handler(file, name, {
-        deleting: false, pendingId: null, deletingId: null, confirm: () => true, tc: key => key, t: key => key,
+        deleting: false, pendingId: null, deletingId: null, confirm: () => true, confirmAction: async () => true, tc: key => key, t: key => key,
         fetch: async () => { if (outcome === 'offline') throw new Error('Offline'); return { ok: outcome === 'success' } },
         [setter]: update => { items = update(items) }, setDeleteId: () => {},
         setDeleting: value => { busy = value }, setPendingId: value => { busy = value }, setDeletingId: value => { busy = value },
@@ -165,7 +165,7 @@ test('Supplier profile deletion reports failures without removing the profile', 
   for (const ok of [false, true]) {
     let deleted = false, busy = true, error = ''
     const run = handler('src/components/SenderProfilesManager.tsx', 'remove', {
-      profile: { id: 'one' }, deleting: false, confirm: () => true, t: key => key, tc: key => key,
+      profile: { id: 'one' }, deleting: false, confirm: () => true, confirmAction: async () => true, t: key => key, tc: key => key,
       fetch: async () => ({ ok }), onDelete: () => { deleted = true }, setDeleting: value => { busy = value }, showError: value => { error = value },
     })
     await run()

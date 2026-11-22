@@ -41,7 +41,12 @@
     "nextYear": "Année suivante",
     "account": "Compte",
     "preparingPayment": "Préparation de votre paiement…",
-    "redirectingStripe": "Redirection vers Stripe dans un instant"
+    "redirectingStripe": "Redirection vers Stripe dans un instant",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Copier",
+      "copyManually": "La copie automatique ne fonctionne pas ici. Le lien est sélectionné, copiez-le manuellement (Ctrl+C ou appui long)."
+    }
   },
   "country": {
     "switcherLabel": "Pays et langue",
@@ -1352,7 +1357,6 @@
     "json": "JSON",
     "clientLink": "Lien client",
     "linkCopied": "Lien copié",
-    "copyLinkPrompt": "Copiez le lien de la facture :",
     "email": "E-mail",
     "convert": "Convertir en facture",
     "saveDraft": "Enregistrer le brouillon",
@@ -1459,8 +1463,11 @@
       "markUnpaid": "Marquer comme impayée",
       "correction": "Avoir",
       "storno": "Annuler",
-      "stornoConfirm": "Annuler ce document ? Un avoir du montant total est émis et les deux documents restent enregistrés. Action irréversible.",
-      "ddpp": "Reçu de paiement"
+      "ddpp": "Reçu de paiement",
+      "stornoTitle": "Annuler ce document ?",
+      "stornoText": "Un avoir du montant total est émis et les deux documents restent enregistrés. Action irréversible.",
+      "stornoAction": "Annuler le document",
+      "stornoDismiss": "Retour"
     },
     "related": {
       "correctionOf": "Avoir sur la facture {number}.",
@@ -1478,7 +1485,8 @@
     "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture.",
     "savedButton": "Enregistré",
     "savedDraft": "Brouillon enregistré",
-    "savedIssued": "Facture enregistrée"
+    "savedIssued": "Facture enregistrée",
+    "copyLinkTitle": "Copiez le lien de la facture"
   },
   "recurringForm": {
     "title": "Nouvelle facture récurrente",
@@ -1953,7 +1961,6 @@
     "subtitle": "Factures générées automatiquement selon un calendrier",
     "upsellText": "Configurez un modèle une fois et Fakturo l’émet et l’envoie à votre client selon le calendrier : inclus dans la formule Pro.",
     "newTemplate": "Nouveau modèle",
-    "confirmDelete": "Supprimer vraiment ce modèle récurrent ?",
     "loadFailed": "Les modèles n’ont pas pu être chargés",
     "empty": "Aucune facture récurrente",
     "emptyText": "Créez un modèle : Fakturo émettra et enverra la facture automatiquement.",
@@ -1962,11 +1969,12 @@
     "paused": "En pause",
     "pause": "Mettre en pause",
     "activate": "Activer",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer ce modèle récurrent ?",
+    "deleteText": "Plus aucune facture ne sera créée à partir de ce modèle. Action irréversible."
   },
   "senderProfiles": {
     "uploadFailed": "Échec de l’import.",
-    "confirmDelete": "Supprimer vraiment ce profil ?",
     "newProfile": "Nouveau profil",
     "default": "Par défaut",
     "logo": "Logo",
@@ -1982,7 +1990,9 @@
     "saved": "Enregistré",
     "delete": "Supprimer",
     "add": "Ajouter un profil d’émetteur",
-    "morePro": "Plusieurs profils d’émetteur font partie de la formule Pro."
+    "morePro": "Plusieurs profils d’émetteur font partie de la formule Pro.",
+    "deleteTitle": "Supprimer ce profil ?",
+    "deleteText": "Action irréversible."
   },
   "itemTemplates": {
     "empty": "Aucun modèle. Enregistrez vos lignes favorites pour remplir vos factures plus vite.",
@@ -2156,7 +2166,8 @@
     "accountantLinkRenew": "En créer un nouveau",
     "accountantLinkRevoke": "Révoquer le lien",
     "accountantLinkCopy": "Copier",
-    "accountantLinkCopied": "Copié"
+    "accountantLinkCopied": "Copié",
+    "accountantLinkCopyTitle": "Copiez le lien pour le comptable"
   },
   "support": {
     "types": {
@@ -2363,7 +2374,6 @@
     "pdfCollapse": "Réduire"
   },
   "expenses": {
-    "confirmRegenerate": "Votre ancienne adresse cessera de fonctionner. En générer une nouvelle ?",
     "saveFailed": "La dépense n’a pas pu être enregistrée.",
     "uploadFailed": "Le justificatif n’a pas pu être importé.",
     "parseFailed": "Nous n’avons pas pu la reconnaître : veuillez la renseigner manuellement.",
@@ -2408,7 +2418,9 @@
     "fromEmailTitle": "Depuis un e-mail : vérifiez les informations et confirmez",
     "fromEmail": "Depuis un e-mail · à confirmer",
     "showReceipt": "Voir le justificatif",
-    "delete": "Supprimer la dépense"
+    "delete": "Supprimer la dépense",
+    "regenerateTitle": "Générer une nouvelle adresse ?",
+    "regenerateText": "Votre ancienne adresse cessera de fonctionner et les reçus envoyés dessus n’arriveront plus. Action irréversible."
   },
   "accountantPage": {
     "metaTitle": "Documents pour le comptable – Fakturo",

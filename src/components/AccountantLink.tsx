@@ -2,14 +2,16 @@
 
 import { useState } from 'react'
 import { Link2 } from 'lucide-react'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 
-type Labels = { title: string; text: string; create: string; renew: string; revoke: string; copy: string; copied: string }
+type Labels = { title: string; text: string; create: string; renew: string; revoke: string; copy: string; copied: string; copyTitle: string }
 
 /** Sdílený odkaz pro účetní: vytvořit, zkopírovat, vyměnit za nový nebo zrušit. */
 export function AccountantLink({ initialToken, baseUrl, labels }: { initialToken: string | null; baseUrl: string; labels: Labels }) {
   const [token, setToken] = useState(initialToken)
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
+  const { askText } = useConfirmDialog()
   const url = token ? `${baseUrl}/ucetni/${token}` : ''
 
   async function call(method: 'POST' | 'DELETE') {
@@ -29,7 +31,7 @@ export function AccountantLink({ initialToken, baseUrl, labels }: { initialToken
       await navigator.clipboard.writeText(url)
       setCopied(true)
     } catch {
-      window.prompt(labels.copy, url)
+      if (await askText({ title: labels.copyTitle, defaultValue: url, copy: true }) !== null) setCopied(true)
     }
   }
 

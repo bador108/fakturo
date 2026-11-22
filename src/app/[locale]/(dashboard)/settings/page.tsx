@@ -162,7 +162,7 @@ export default async function SettingsPage() {
                     baseUrl={`${process.env.NEXT_PUBLIC_APP_URL ?? 'https://fakturo.online'}${locale === 'cs' ? '' : `/${locale}`}`}
                     labels={{
                       title: t('accountantLinkTitle'), text: t('accountantLinkText'), create: t('accountantLinkCreate'),
-                      renew: t('accountantLinkRenew'), revoke: t('accountantLinkRevoke'), copy: t('accountantLinkCopy'), copied: t('accountantLinkCopied'),
+                      renew: t('accountantLinkRenew'), revoke: t('accountantLinkRevoke'), copy: t('accountantLinkCopy'), copied: t('accountantLinkCopied'), copyTitle: t('accountantLinkCopyTitle'),
                     }}
                   />
                 </div>

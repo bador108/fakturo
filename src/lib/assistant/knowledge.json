@@ -152,7 +152,12 @@
         "nextYear": "Další rok",
         "account": "Účet",
         "preparingPayment": "Připravujeme platbu…",
-        "redirectingStripe": "Za chvíli tě přesměrujeme do Stripe"
+        "redirectingStripe": "Za chvíli tě přesměrujeme do Stripe",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Kopírovat",
+          "copyManually": "Automatické kopírování tady nefunguje. Odkaz je označený, zkopíruj ho ručně (Ctrl+C nebo podržením prstu)."
+        }
       },
       "country": {
         "switcherLabel": "Země a jazyk",
@@ -1268,7 +1273,6 @@
         "json": "JSON",
         "clientLink": "Odkaz pro klienta",
         "linkCopied": "Odkaz zkopírován",
-        "copyLinkPrompt": "Zkopíruj odkaz na fakturu:",
         "email": "E-mail",
         "convert": "Převést na fakturu",
         "saveDraft": "Uložit koncept",
@@ -1375,8 +1379,11 @@
           "markUnpaid": "Vrátit na nezaplacenou",
           "correction": "Opravný doklad",
           "storno": "Stornovat",
-          "stornoConfirm": "Stornovat doklad? Vznikne stornovací doklad na celou částku a oba doklady zůstanou v evidenci. Akci nejde vrátit.",
-          "ddpp": "Doklad k přijaté platbě"
+          "ddpp": "Doklad k přijaté platbě",
+          "stornoTitle": "Stornovat doklad?",
+          "stornoText": "Vznikne stornovací doklad na celou částku a oba doklady zůstanou v evidenci. Akci nejde vrátit.",
+          "stornoAction": "Stornovat doklad",
+          "stornoDismiss": "Zrušit"
         },
         "related": {
           "correctionOf": "Opravný doklad k faktuře č. {number}.",
@@ -1394,7 +1401,8 @@
         "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak.",
         "savedButton": "Uloženo",
         "savedDraft": "Koncept uložen",
-        "savedIssued": "Faktura uložena"
+        "savedIssued": "Faktura uložena",
+        "copyLinkTitle": "Zkopíruj odkaz na fakturu"
       },
       "recurringForm": {
         "title": "Nová opakující se faktura",
@@ -1869,7 +1877,6 @@
         "subtitle": "Automaticky generované faktury podle plánu",
         "upsellText": "Nastav šablonu jednou a Fakturo ji samo podle plánu vystaví a odešle klientovi — součást Pro plánu.",
         "newTemplate": "Nová šablona",
-        "confirmDelete": "Opravdu smazat tuhle šablonu opakované faktury?",
         "loadFailed": "Šablony se nepodařilo načíst",
         "empty": "Žádné opakující se faktury",
         "emptyText": "Vytvoř šablonu a Fakturo podle ní samo vystaví a odešle fakturu.",
@@ -1878,11 +1885,12 @@
         "paused": "Pozastaveno",
         "pause": "Pozastavit",
         "activate": "Aktivovat",
-        "delete": "Smazat"
+        "delete": "Smazat",
+        "deleteTitle": "Smazat šablonu opakované faktury?",
+        "deleteText": "Podle šablony už nebudou vznikat nové faktury. Smazání nejde vrátit."
       },
       "senderProfiles": {
         "uploadFailed": "Nahrání se nezdařilo.",
-        "confirmDelete": "Opravdu smazat tento profil?",
         "newProfile": "Nový profil",
         "default": "Výchozí",
         "logo": "Logo",
@@ -1898,7 +1906,9 @@
         "saved": "Uloženo",
         "delete": "Smazat",
         "add": "Přidat profil dodavatele",
-        "morePro": "Víc profilů dodavatele je součástí Pro plánu."
+        "morePro": "Víc profilů dodavatele je součástí Pro plánu.",
+        "deleteTitle": "Smazat tento profil?",
+        "deleteText": "Smazání nejde vrátit."
       },
       "itemTemplates": {
         "empty": "Žádné šablony. Přidej si oblíbené položky, ať fakturu vyplníš rychleji.",
@@ -2072,7 +2082,8 @@
         "accountantLinkRenew": "Vytvořit nový",
         "accountantLinkRevoke": "Zrušit odkaz",
         "accountantLinkCopy": "Kopírovat",
-        "accountantLinkCopied": "Zkopírováno"
+        "accountantLinkCopied": "Zkopírováno",
+        "accountantLinkCopyTitle": "Zkopíruj odkaz pro účetní"
       },
       "support": {
         "types": {
@@ -2279,7 +2290,6 @@
         "pdfCollapse": "Sbalit"
       },
       "expenses": {
-        "confirmRegenerate": "Stará adresa přestane fungovat. Vygenerovat novou?",
         "saveFailed": "Výdaj se nepodařilo uložit.",
         "uploadFailed": "Nahrání účtenky se nezdařilo.",
         "parseFailed": "Text se nepodařilo rozpoznat, doplň údaje ručně.",
@@ -2324,7 +2334,9 @@
         "fromEmailTitle": "Z e-mailu — zkontroluj údaje a potvrď",
         "fromEmail": "Z e-mailu · potvrdit",
         "showReceipt": "Zobrazit účtenku",
-        "delete": "Smazat výdaj"
+        "delete": "Smazat výdaj",
+        "regenerateTitle": "Vygenerovat novou adresu?",
+        "regenerateText": "Stará adresa přestane fungovat a účtenky poslané na ni už nedorazí. Akci nejde vrátit."
       },
       "accountantPage": {
         "metaTitle": "Podklady pro účetní – Fakturo",
@@ -2385,6 +2397,39 @@
           "pdf": "Stáhnout PDF",
           "close": "Zavřít"
         }
+      },
+      "proMonthOffer": {
+        "title": "První měsíc na nás",
+        "text": "Vyzkoušej Fakturo Pro celý měsíc zdarma. Potom {price} měsíčně, zrušíš kdykoli.",
+        "cta": "Chci měsíc zdarma",
+        "dismiss": "Zavřít oznámení",
+        "announcement": "Máme pro tebe nabídku prvního měsíce Fakturo Pro zdarma.",
+        "dialogKicker": "Měsíc na nás",
+        "dialogTitle": "Tvůj první měsíc s Fakturo Pro",
+        "dialogAvailable": "Vyber si jeden z dostupných kódů. Zkopíruj ho a zadej v platební bráně při aktivaci měsíčního Pro.",
+        "dialogExhausted": "Všech pět jednorázových kódů už bylo uplatněných.",
+        "dialogUnavailable": "Dostupnost kódů se nyní nepodařilo ověřit. Zkus to prosím znovu.",
+        "priceFirst": "první měsíc",
+        "priceThen": "poté {price} / měsíc",
+        "closeDialog": "Zavřít nabídku",
+        "codesLabel": "Dostupné promo kódy",
+        "copyCode": "Zkopírovat kód {code}",
+        "codeLabel": "Promo kód {code}",
+        "copied": "Zkopírováno",
+        "copying": "Kopírujeme",
+        "copy": "Zkopírovat",
+        "noticeDefault": "Každý kód lze uplatnit jednou. Zkopírování kód nerezervuje.",
+        "noticeGone": "Tento kód už není dostupný. Vyber si jiný.",
+        "noticeChanged": "Dostupnost se mezitím změnila. Vyber si kód z aktuálního seznamu.",
+        "noticeCopied": "Kód je zkopírovaný. Vlož ho do pole pro promo kód v platební bráně.",
+        "noticeManual": "Kód jsme označili. Zkopíruj ho ručně a vlož ho v platební bráně.",
+        "checkout": "Pokračovat k měsíčnímu Pro",
+        "terms": "Nabídka platí pro aktivaci nového měsíčního předplatného Pro. Po prvním měsíci se předplatné obnoví za {price} měsíčně, dokud ho nezrušíš. Vypnout ho můžeš kdykoliv v Nastavení. Platnost kódu ověří platební brána.",
+        "exhaustedBody": "Fakturo můžeš dál používat zdarma nebo si vybrat plán, který ti sedne.",
+        "unavailableBody": "Žádný kód jsme ti nezarezervovali. Po ověření tady uvidíš aktuální nabídku.",
+        "browsePlans": "Prohlédnout tarify",
+        "retry": "Ověřit dostupnost znovu",
+        "retrying": "Ověřujeme dostupnost"
       }
     },
     "en": {
@@ -2430,7 +2475,12 @@
         "nextYear": "Next year",
         "account": "Account",
         "preparingPayment": "Preparing your payment…",
-        "redirectingStripe": "You’ll be redirected to Stripe in a moment"
+        "redirectingStripe": "You’ll be redirected to Stripe in a moment",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Copy",
+          "copyManually": "Automatic copying doesn’t work here. The link is selected, copy it manually (Ctrl+C or long-press)."
+        }
       },
       "country": {
         "switcherLabel": "Country and language",
@@ -3475,7 +3525,6 @@
         "json": "JSON",
         "clientLink": "Client link",
         "linkCopied": "Link copied",
-        "copyLinkPrompt": "Copy the invoice link:",
         "email": "Email",
         "convert": "Convert to invoice",
         "saveDraft": "Save draft",
@@ -3582,8 +3631,11 @@
           "markUnpaid": "Mark as unpaid",
           "correction": "Credit note",
           "storno": "Cancel document",
-          "stornoConfirm": "Cancel this document? A credit note for the full amount is issued and both documents stay on record. This can’t be undone.",
-          "ddpp": "Payment receipt"
+          "ddpp": "Payment receipt",
+          "stornoTitle": "Cancel this document?",
+          "stornoText": "A credit note for the full amount is issued and both documents stay on record. This can’t be undone.",
+          "stornoAction": "Cancel document",
+          "stornoDismiss": "Go back"
         },
         "related": {
           "correctionOf": "Credit note for invoice {number}.",
@@ -3601,7 +3653,8 @@
         "viesUnavailable": "VIES is unavailable right now — you can still issue the invoice.",
         "savedButton": "Saved",
         "savedDraft": "Draft saved",
-        "savedIssued": "Invoice saved"
+        "savedIssued": "Invoice saved",
+        "copyLinkTitle": "Copy the invoice link"
       },
       "recurringForm": {
         "title": "New recurring invoice",
@@ -4076,7 +4129,6 @@
         "subtitle": "Invoices generated automatically on schedule",
         "upsellText": "Set up a template once and Fakturo issues and sends it to your client on schedule — part of the Pro plan.",
         "newTemplate": "New template",
-        "confirmDelete": "Really delete this recurring template?",
         "loadFailed": "Templates couldn’t be loaded",
         "empty": "No recurring invoices",
         "emptyText": "Create a template — Fakturo will issue and send the invoice from it automatically.",
@@ -4085,11 +4137,12 @@
         "paused": "Paused",
         "pause": "Pause",
         "activate": "Activate",
-        "delete": "Delete"
+        "delete": "Delete",
+        "deleteTitle": "Delete this recurring template?",
+        "deleteText": "No new invoices will be created from this template. This can’t be undone."
       },
       "senderProfiles": {
         "uploadFailed": "Upload failed.",
-        "confirmDelete": "Really delete this profile?",
         "newProfile": "New profile",
         "default": "Default",
         "logo": "Logo",
@@ -4105,7 +4158,9 @@
         "saved": "Saved",
         "delete": "Delete",
         "add": "Add sender profile",
-        "morePro": "Multiple sender profiles are part of the Pro plan."
+        "morePro": "Multiple sender profiles are part of the Pro plan.",
+        "deleteTitle": "Delete this profile?",
+        "deleteText": "This can’t be undone."
       },
       "itemTemplates": {
         "empty": "No templates. Save your favourite items to fill in invoices faster.",
@@ -4279,7 +4334,8 @@
         "accountantLinkRenew": "Create a new one",
         "accountantLinkRevoke": "Revoke link",
         "accountantLinkCopy": "Copy",
-        "accountantLinkCopied": "Copied"
+        "accountantLinkCopied": "Copied",
+        "accountantLinkCopyTitle": "Copy the accountant link"
       },
       "support": {
         "types": {
@@ -4464,7 +4520,6 @@
         "pdfCollapse": "Collapse"
       },
       "expenses": {
-        "confirmRegenerate": "Your old address will stop working. Generate a new one?",
         "saveFailed": "The expense couldn’t be saved.",
         "uploadFailed": "The receipt couldn’t be uploaded.",
         "parseFailed": "We couldn’t recognise it — please fill it in manually.",
@@ -4509,7 +4564,9 @@
         "fromEmailTitle": "From email — check the details and confirm",
         "fromEmail": "From email · confirm",
         "showReceipt": "View receipt",
-        "delete": "Delete expense"
+        "delete": "Delete expense",
+        "regenerateTitle": "Generate a new address?",
+        "regenerateText": "Your old address will stop working and receipts sent to it won’t arrive. This can’t be undone."
       },
       "generator": {
         "metaTitle": "Free invoice generator, no sign-up – Fakturo",
@@ -4592,6 +4649,39 @@
           "pdf": "Download PDF",
           "close": "Close"
         }
+      },
+      "proMonthOffer": {
+        "title": "Your first month is on us",
+        "text": "Try Fakturo Pro free for a month. After that it's {price} a month, and you can cancel anytime.",
+        "cta": "I want a free month",
+        "dismiss": "Dismiss announcement",
+        "announcement": "There's an offer for a free first month of Fakturo Pro.",
+        "dialogKicker": "First month on us",
+        "dialogTitle": "Your first month with Fakturo Pro",
+        "dialogAvailable": "Choose one of the available codes. Copy it and enter it at checkout when you start monthly Pro.",
+        "dialogExhausted": "All five one-time codes have already been used.",
+        "dialogUnavailable": "We couldn't check whether codes are still available. Please try again.",
+        "priceFirst": "first month",
+        "priceThen": "then {price} / month",
+        "closeDialog": "Close offer",
+        "codesLabel": "Available promo codes",
+        "copyCode": "Copy code {code}",
+        "codeLabel": "Promo code {code}",
+        "copied": "Copied",
+        "copying": "Copying",
+        "copy": "Copy",
+        "noticeDefault": "Each code can be used once. Copying it does not reserve it.",
+        "noticeGone": "This code is no longer available. Choose another one.",
+        "noticeChanged": "Availability has changed. Choose a code from the current list.",
+        "noticeCopied": "The code is copied. Paste it into the promo code field at checkout.",
+        "noticeManual": "We've highlighted the code. Copy it yourself and paste it at checkout.",
+        "checkout": "Continue to monthly Pro",
+        "terms": "This offer applies when you start a new monthly Pro subscription. After the first month it renews at {price} a month until you cancel. You can turn it off anytime in Settings. The payment provider checks whether the code is still valid.",
+        "exhaustedBody": "You can keep using Fakturo for free, or pick a plan that suits you.",
+        "unavailableBody": "We haven't reserved a code for you. Once we can check availability, the current offer will appear here.",
+        "browsePlans": "See plans",
+        "retry": "Check availability again",
+        "retrying": "Checking availability"
       }
     },
     "de": {
@@ -4637,7 +4727,12 @@
         "nextYear": "Nächstes Jahr",
         "account": "Konto",
         "preparingPayment": "Zahlung wird vorbereitet…",
-        "redirectingStripe": "Du wirst gleich zu Stripe weitergeleitet"
+        "redirectingStripe": "Du wirst gleich zu Stripe weitergeleitet",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Kopieren",
+          "copyManually": "Automatisches Kopieren funktioniert hier nicht. Der Link ist markiert, kopiere ihn manuell (Strg+C oder lange drücken)."
+        }
       },
       "country": {
         "switcherLabel": "Land und Sprache",
@@ -5639,7 +5734,6 @@
         "json": "JSON",
         "clientLink": "Kundenlink",
         "linkCopied": "Link kopiert",
-        "copyLinkPrompt": "Kopiere den Rechnungslink:",
         "email": "E-Mail",
         "convert": "In Rechnung umwandeln",
         "saveDraft": "Entwurf speichern",
@@ -5746,8 +5840,11 @@
           "markUnpaid": "Als unbezahlt markieren",
           "correction": "Rechnungskorrektur",
           "storno": "Stornieren",
-          "stornoConfirm": "Beleg stornieren? Es entsteht eine Stornorechnung über den vollen Betrag, beide Belege bleiben erfasst. Das lässt sich nicht rückgängig machen.",
-          "ddpp": "Zahlungsbeleg"
+          "ddpp": "Zahlungsbeleg",
+          "stornoTitle": "Beleg stornieren?",
+          "stornoText": "Es entsteht eine Stornorechnung über den vollen Betrag, beide Belege bleiben erfasst. Das lässt sich nicht rückgängig machen.",
+          "stornoAction": "Beleg stornieren",
+          "stornoDismiss": "Abbrechen"
         },
         "related": {
           "correctionOf": "Rechnungskorrektur zur Rechnung {number}.",
@@ -5765,7 +5862,8 @@
         "viesUnavailable": "VIES antwortet gerade nicht — die Rechnung kannst du trotzdem ausstellen.",
         "savedButton": "Gespeichert",
         "savedDraft": "Entwurf gespeichert",
-        "savedIssued": "Rechnung gespeichert"
+        "savedIssued": "Rechnung gespeichert",
+        "copyLinkTitle": "Rechnungslink kopieren"
       },
       "recurringForm": {
         "title": "Neue wiederkehrende Rechnung",
@@ -6240,7 +6338,6 @@
         "subtitle": "Rechnungen, die automatisch nach Zeitplan erstellt werden",
         "upsellText": "Richte eine Vorlage einmal ein, und Fakturo erstellt und versendet sie planmäßig an deinen Kunden – Teil des Pro-Tarifs.",
         "newTemplate": "Neue Vorlage",
-        "confirmDelete": "Diese wiederkehrende Vorlage wirklich löschen?",
         "loadFailed": "Die Vorlagen konnten nicht geladen werden",
         "empty": "Keine wiederkehrenden Rechnungen",
         "emptyText": "Lege eine Vorlage an – Fakturo erstellt und versendet daraus die Rechnung automatisch.",
@@ -6249,11 +6346,12 @@
         "paused": "Pausiert",
         "pause": "Pausieren",
         "activate": "Aktivieren",
-        "delete": "Löschen"
+        "delete": "Löschen",
+        "deleteTitle": "Wiederkehrende Vorlage löschen?",
+        "deleteText": "Aus dieser Vorlage entstehen keine neuen Rechnungen mehr. Das lässt sich nicht rückgängig machen."
       },
       "senderProfiles": {
         "uploadFailed": "Hochladen fehlgeschlagen.",
-        "confirmDelete": "Dieses Profil wirklich löschen?",
         "newProfile": "Neues Profil",
         "default": "Standard",
         "logo": "Logo",
@@ -6269,7 +6367,9 @@
         "saved": "Gespeichert",
         "delete": "Löschen",
         "add": "Absenderprofil hinzufügen",
-        "morePro": "Mehrere Absenderprofile gehören zum Pro-Tarif."
+        "morePro": "Mehrere Absenderprofile gehören zum Pro-Tarif.",
+        "deleteTitle": "Dieses Profil löschen?",
+        "deleteText": "Das lässt sich nicht rückgängig machen."
       },
       "itemTemplates": {
         "empty": "Keine Vorlagen. Speichere deine häufigsten Positionen, um Rechnungen schneller auszufüllen.",
@@ -6443,7 +6543,8 @@
         "accountantLinkRenew": "Neuen erstellen",
         "accountantLinkRevoke": "Link widerrufen",
         "accountantLinkCopy": "Kopieren",
-        "accountantLinkCopied": "Kopiert"
+        "accountantLinkCopied": "Kopiert",
+        "accountantLinkCopyTitle": "Link für die Buchhaltung kopieren"
       },
       "support": {
         "types": {
@@ -6650,7 +6751,6 @@
         "pdfCollapse": "Einklappen"
       },
       "expenses": {
-        "confirmRegenerate": "Deine alte Adresse funktioniert dann nicht mehr. Eine neue generieren?",
         "saveFailed": "Die Ausgabe konnte nicht gespeichert werden.",
         "uploadFailed": "Der Beleg konnte nicht hochgeladen werden.",
         "parseFailed": "Wir konnten es nicht erkennen – bitte fülle es manuell aus.",
@@ -6695,7 +6795,9 @@
         "fromEmailTitle": "Aus einer E-Mail – prüfe die Angaben und bestätige",
         "fromEmail": "Aus E-Mail · bestätigen",
         "showReceipt": "Beleg ansehen",
-        "delete": "Ausgabe löschen"
+        "delete": "Ausgabe löschen",
+        "regenerateTitle": "Neue Adresse generieren?",
+        "regenerateText": "Deine alte Adresse funktioniert dann nicht mehr, dorthin gesendete Belege kommen nicht an. Das lässt sich nicht rückgängig machen."
       },
       "accountantPage": {
         "metaTitle": "Unterlagen für die Buchhaltung – Fakturo",
@@ -6756,6 +6858,39 @@
           "pdf": "PDF herunterladen",
           "close": "Schließen"
         }
+      },
+      "proMonthOffer": {
+        "title": "Der erste Monat geht auf uns",
+        "text": "Probier Fakturo Pro einen Monat kostenlos. Danach sind es {price} im Monat, und du kannst jederzeit kündigen.",
+        "cta": "Ich möchte den Gratis Monat",
+        "dismiss": "Hinweis schließen",
+        "announcement": "Es gibt ein Angebot für den ersten Monat Fakturo Pro kostenlos.",
+        "dialogKicker": "Ein Monat auf uns",
+        "dialogTitle": "Dein erster Monat mit Fakturo Pro",
+        "dialogAvailable": "Wähl einen der verfügbaren Codes. Kopier ihn und gib ihn an der Kasse ein, wenn du das monatliche Pro startest.",
+        "dialogExhausted": "Alle fünf einmaligen Codes wurden bereits verwendet.",
+        "dialogUnavailable": "Die Verfügbarkeit der Codes ließ sich gerade nicht prüfen. Versuch es bitte noch einmal.",
+        "priceFirst": "erster Monat",
+        "priceThen": "danach {price} / Monat",
+        "closeDialog": "Angebot schließen",
+        "codesLabel": "Verfügbare Aktionscodes",
+        "copyCode": "Code {code} kopieren",
+        "codeLabel": "Aktionscode {code}",
+        "copied": "Kopiert",
+        "copying": "Wird kopiert",
+        "copy": "Kopieren",
+        "noticeDefault": "Jeder Code kann einmal verwendet werden. Das Kopieren reserviert ihn nicht.",
+        "noticeGone": "Dieser Code ist nicht mehr verfügbar. Wähl einen anderen.",
+        "noticeChanged": "Die Verfügbarkeit hat sich geändert. Wähl einen Code aus der aktuellen Liste.",
+        "noticeCopied": "Der Code ist kopiert. Füg ihn im Aktionscode-Feld an der Kasse ein.",
+        "noticeManual": "Wir haben den Code markiert. Kopier ihn selbst und füg ihn an der Kasse ein.",
+        "checkout": "Weiter zum monatlichen Pro",
+        "terms": "Das Angebot gilt für die Aktivierung eines neuen monatlichen Pro-Abos. Nach dem ersten Monat verlängert es sich für {price} im Monat, bis du es kündigst. Ausschalten kannst du es jederzeit in den Einstellungen. Die Gültigkeit des Codes prüft der Zahlungsanbieter.",
+        "exhaustedBody": "Du kannst Fakturo weiter kostenlos nutzen oder einen Tarif wählen, der zu dir passt.",
+        "unavailableBody": "Wir haben keinen Code für dich reserviert. Sobald die Verfügbarkeit geprüft ist, siehst du hier das aktuelle Angebot.",
+        "browsePlans": "Tarife ansehen",
+        "retry": "Verfügbarkeit erneut prüfen",
+        "retrying": "Verfügbarkeit wird geprüft"
       }
     },
     "fr": {
@@ -6801,7 +6936,12 @@
         "nextYear": "Année suivante",
         "account": "Compte",
         "preparingPayment": "Préparation de votre paiement…",
-        "redirectingStripe": "Redirection vers Stripe dans un instant"
+        "redirectingStripe": "Redirection vers Stripe dans un instant",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Copier",
+          "copyManually": "La copie automatique ne fonctionne pas ici. Le lien est sélectionné, copiez-le manuellement (Ctrl+C ou appui long)."
+        }
       },
       "country": {
         "switcherLabel": "Pays et langue",
@@ -7803,7 +7943,6 @@
         "json": "JSON",
         "clientLink": "Lien client",
         "linkCopied": "Lien copié",
-        "copyLinkPrompt": "Copiez le lien de la facture :",
         "email": "E-mail",
         "convert": "Convertir en facture",
         "saveDraft": "Enregistrer le brouillon",
@@ -7910,8 +8049,11 @@
           "markUnpaid": "Marquer comme impayée",
           "correction": "Avoir",
           "storno": "Annuler",
-          "stornoConfirm": "Annuler ce document ? Un avoir du montant total est émis et les deux documents restent enregistrés. Action irréversible.",
-          "ddpp": "Reçu de paiement"
+          "ddpp": "Reçu de paiement",
+          "stornoTitle": "Annuler ce document ?",
+          "stornoText": "Un avoir du montant total est émis et les deux documents restent enregistrés. Action irréversible.",
+          "stornoAction": "Annuler le document",
+          "stornoDismiss": "Retour"
         },
         "related": {
           "correctionOf": "Avoir sur la facture {number}.",
@@ -7929,7 +8071,8 @@
         "viesUnavailable": "VIES est indisponible pour le moment — tu peux quand même émettre la facture.",
         "savedButton": "Enregistré",
         "savedDraft": "Brouillon enregistré",
-        "savedIssued": "Facture enregistrée"
+        "savedIssued": "Facture enregistrée",
+        "copyLinkTitle": "Copiez le lien de la facture"
       },
       "recurringForm": {
         "title": "Nouvelle facture récurrente",
@@ -8404,7 +8547,6 @@
         "subtitle": "Factures générées automatiquement selon un calendrier",
         "upsellText": "Configurez un modèle une fois et Fakturo l’émet et l’envoie à votre client selon le calendrier : inclus dans la formule Pro.",
         "newTemplate": "Nouveau modèle",
-        "confirmDelete": "Supprimer vraiment ce modèle récurrent ?",
         "loadFailed": "Les modèles n’ont pas pu être chargés",
         "empty": "Aucune facture récurrente",
         "emptyText": "Créez un modèle : Fakturo émettra et enverra la facture automatiquement.",
@@ -8413,11 +8555,12 @@
         "paused": "En pause",
         "pause": "Mettre en pause",
         "activate": "Activer",
-        "delete": "Supprimer"
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer ce modèle récurrent ?",
+        "deleteText": "Plus aucune facture ne sera créée à partir de ce modèle. Action irréversible."
       },
       "senderProfiles": {
         "uploadFailed": "Échec de l’import.",
-        "confirmDelete": "Supprimer vraiment ce profil ?",
         "newProfile": "Nouveau profil",
         "default": "Par défaut",
         "logo": "Logo",
@@ -8433,7 +8576,9 @@
         "saved": "Enregistré",
         "delete": "Supprimer",
         "add": "Ajouter un profil d’émetteur",
-        "morePro": "Plusieurs profils d’émetteur font partie de la formule Pro."
+        "morePro": "Plusieurs profils d’émetteur font partie de la formule Pro.",
+        "deleteTitle": "Supprimer ce profil ?",
+        "deleteText": "Action irréversible."
       },
       "itemTemplates": {
         "empty": "Aucun modèle. Enregistrez vos lignes favorites pour remplir vos factures plus vite.",
@@ -8607,7 +8752,8 @@
         "accountantLinkRenew": "En créer un nouveau",
         "accountantLinkRevoke": "Révoquer le lien",
         "accountantLinkCopy": "Copier",
-        "accountantLinkCopied": "Copié"
+        "accountantLinkCopied": "Copié",
+        "accountantLinkCopyTitle": "Copiez le lien pour le comptable"
       },
       "support": {
         "types": {
@@ -8814,7 +8960,6 @@
         "pdfCollapse": "Réduire"
       },
       "expenses": {
-        "confirmRegenerate": "Votre ancienne adresse cessera de fonctionner. En générer une nouvelle ?",
         "saveFailed": "La dépense n’a pas pu être enregistrée.",
         "uploadFailed": "Le justificatif n’a pas pu être importé.",
         "parseFailed": "Nous n’avons pas pu la reconnaître : veuillez la renseigner manuellement.",
@@ -8859,7 +9004,9 @@
         "fromEmailTitle": "Depuis un e-mail : vérifiez les informations et confirmez",
         "fromEmail": "Depuis un e-mail · à confirmer",
         "showReceipt": "Voir le justificatif",
-        "delete": "Supprimer la dépense"
+        "delete": "Supprimer la dépense",
+        "regenerateTitle": "Générer une nouvelle adresse ?",
+        "regenerateText": "Votre ancienne adresse cessera de fonctionner et les reçus envoyés dessus n’arriveront plus. Action irréversible."
       },
       "accountantPage": {
         "metaTitle": "Documents pour le comptable – Fakturo",
@@ -8920,6 +9067,39 @@
           "pdf": "Télécharger le PDF",
           "close": "Fermer"
         }
+      },
+      "proMonthOffer": {
+        "title": "Le premier mois est offert",
+        "text": "Essaie Fakturo Pro pendant un mois gratuitement. Ensuite, c’est {price} par mois, et tu peux résilier à tout moment.",
+        "cta": "Je veux un mois offert",
+        "dismiss": "Fermer l’annonce",
+        "announcement": "Il y a une offre pour le premier mois de Fakturo Pro offert.",
+        "dialogKicker": "Un mois offert",
+        "dialogTitle": "Ton premier mois avec Fakturo Pro",
+        "dialogAvailable": "Choisis l’un des codes disponibles. Copie-le et saisis-le lors du paiement pour activer Pro au mois.",
+        "dialogExhausted": "Les cinq codes à usage unique ont déjà été utilisés.",
+        "dialogUnavailable": "Nous n’avons pas pu vérifier la disponibilité des codes. Réessaie s’il te plaît.",
+        "priceFirst": "premier mois",
+        "priceThen": "puis {price} / mois",
+        "closeDialog": "Fermer l’offre",
+        "codesLabel": "Codes promo disponibles",
+        "copyCode": "Copier le code {code}",
+        "codeLabel": "Code promo {code}",
+        "copied": "Copié",
+        "copying": "Copie en cours",
+        "copy": "Copier",
+        "noticeDefault": "Chaque code ne peut être utilisé qu’une fois. Le copier ne le réserve pas.",
+        "noticeGone": "Ce code n’est plus disponible. Choisis-en un autre.",
+        "noticeChanged": "La disponibilité a changé. Choisis un code dans la liste actuelle.",
+        "noticeCopied": "Le code est copié. Colle-le dans le champ code promo lors du paiement.",
+        "noticeManual": "Nous avons sélectionné le code. Copie-le toi-même et colle-le lors du paiement.",
+        "checkout": "Continuer vers Pro mensuel",
+        "terms": "L’offre s’applique à l’activation d’un nouvel abonnement Pro mensuel. Après le premier mois, il se renouvelle à {price} par mois jusqu’à résiliation. Tu peux l’arrêter à tout moment dans les Paramètres. La validité du code est vérifiée par le prestataire de paiement.",
+        "exhaustedBody": "Tu peux continuer à utiliser Fakturo gratuitement ou choisir une formule qui te convient.",
+        "unavailableBody": "Aucun code n’a été réservé pour toi. Une fois la disponibilité vérifiée, l’offre actuelle s’affichera ici.",
+        "browsePlans": "Voir les formules",
+        "retry": "Vérifier à nouveau la disponibilité",
+        "retrying": "Vérification de la disponibilité"
       }
     },
     "es": {
@@ -8965,7 +9145,12 @@
         "nextYear": "El año que viene",
         "account": "Cuenta",
         "preparingPayment": "Preparando tu pago…",
-        "redirectingStripe": "En un momento te redirigiremos a Stripe"
+        "redirectingStripe": "En un momento te redirigiremos a Stripe",
+        "dialog": {
+          "ok": "Aceptar",
+          "copy": "Copiar",
+          "copyManually": "La copia automática no funciona aquí. El enlace está seleccionado, cópialo a mano (Ctrl+C o mantén pulsado)."
+        }
       },
       "country": {
         "switcherLabel": "País e idioma",
@@ -9967,7 +10152,6 @@
         "json": "JSON",
         "clientLink": "Enlace del cliente",
         "linkCopied": "Enlace copiado",
-        "copyLinkPrompt": "Copia el enlace de la factura:",
         "email": "Correo electrónico",
         "convert": "Convertir en factura",
         "saveDraft": "Guardar borrador",
@@ -10074,8 +10258,11 @@
           "markUnpaid": "Marcar como no pagada",
           "correction": "Factura rectificativa",
           "storno": "Anular",
-          "stornoConfirm": "¿Anular el documento? Se emite una factura rectificativa por el importe total y ambos documentos quedan registrados. No se puede deshacer.",
-          "ddpp": "Recibo de pago"
+          "ddpp": "Recibo de pago",
+          "stornoTitle": "¿Anular el documento?",
+          "stornoText": "Se emite una factura rectificativa por el importe total y ambos documentos quedan registrados. No se puede deshacer.",
+          "stornoAction": "Anular documento",
+          "stornoDismiss": "Volver"
         },
         "related": {
           "correctionOf": "Factura rectificativa de la factura {number}.",
@@ -10093,7 +10280,8 @@
         "viesUnavailable": "VIES no está disponible ahora — puedes emitir la factura igualmente.",
         "savedButton": "Guardado",
         "savedDraft": "Borrador guardado",
-        "savedIssued": "Factura guardada"
+        "savedIssued": "Factura guardada",
+        "copyLinkTitle": "Copia el enlace de la factura"
       },
       "recurringForm": {
         "title": "Nueva factura periódica",
@@ -10568,7 +10756,6 @@
         "subtitle": "Facturas generadas automáticamente según lo programado",
         "upsellText": "Configura una plantilla una vez y Fakturo se encarga de generarla y enviársela a tu cliente según lo previsto — forma parte del plan Pro.",
         "newTemplate": "Nueva plantilla",
-        "confirmDelete": "¿De verdad quieres borrar esta plantilla recurrente?",
         "loadFailed": "No se han podido cargar las plantillas",
         "empty": "No hay facturas recurrentes",
         "emptyText": "Crea una plantilla: Fakturo generará y enviará la factura automáticamente a partir de ella.",
@@ -10577,11 +10764,12 @@
         "paused": "En pausa",
         "pause": "Pausa",
         "activate": "Activar",
-        "delete": "Eliminar"
+        "delete": "Eliminar",
+        "deleteTitle": "¿Borrar esta plantilla recurrente?",
+        "deleteText": "Ya no se crearán facturas nuevas con esta plantilla. No se puede deshacer."
       },
       "senderProfiles": {
         "uploadFailed": "Error al subir el archivo.",
-        "confirmDelete": "¿De verdad quieres borrar este perfil?",
         "newProfile": "Nuevo perfil",
         "default": "Por defecto",
         "logo": "Logotipo",
@@ -10597,7 +10785,9 @@
         "saved": "Guardado",
         "delete": "Eliminar",
         "add": "Añadir perfil de remitente",
-        "morePro": "Los perfiles de remitente múltiples forman parte del plan Pro."
+        "morePro": "Los perfiles de remitente múltiples forman parte del plan Pro.",
+        "deleteTitle": "¿Borrar este perfil?",
+        "deleteText": "No se puede deshacer."
       },
       "itemTemplates": {
         "empty": "Sin plantillas. Guarda tus datos favoritos para rellenar las facturas más rápido.",
@@ -10771,7 +10961,8 @@
         "accountantLinkRenew": "Crear uno nuevo",
         "accountantLinkRevoke": "Revocar enlace",
         "accountantLinkCopy": "Copiar",
-        "accountantLinkCopied": "Copiado"
+        "accountantLinkCopied": "Copiado",
+        "accountantLinkCopyTitle": "Copia el enlace para tu gestor"
       },
       "support": {
         "types": {
@@ -10956,7 +11147,6 @@
         "pdfCollapse": "Contraer"
       },
       "expenses": {
-        "confirmRegenerate": "Tu dirección antigua dejará de funcionar. ¿Quieres generar una nueva?",
         "saveFailed": "No se ha podido guardar el gasto.",
         "uploadFailed": "No se ha podido subir el recibo.",
         "parseFailed": "No lo hemos podido reconocer; por favor, rellénalo a mano.",
@@ -11001,7 +11191,9 @@
         "fromEmailTitle": "Desde el correo electrónico: revisa los detalles y confirma",
         "fromEmail": "Desde el correo electrónico · confirmar",
         "showReceipt": "Ver recibo",
-        "delete": "Eliminar gasto"
+        "delete": "Eliminar gasto",
+        "regenerateTitle": "¿Generar una dirección nueva?",
+        "regenerateText": "Tu dirección antigua dejará de funcionar y los recibos enviados a ella no llegarán. No se puede deshacer."
       },
       "generator": {
         "metaTitle": "Generador de facturas gratis sin registro – Fakturo",
@@ -11084,6 +11276,39 @@
           "pdf": "Descargar PDF",
           "close": "Cerrar"
         }
+      },
+      "proMonthOffer": {
+        "title": "El primer mes corre de nuestra cuenta",
+        "text": "Prueba Fakturo Pro un mes gratis. Después son {price} al mes y puedes cancelar cuando quieras.",
+        "cta": "Quiero un mes gratis",
+        "dismiss": "Cerrar el aviso",
+        "announcement": "Hay una oferta del primer mes de Fakturo Pro gratis.",
+        "dialogKicker": "Un mes por nuestra cuenta",
+        "dialogTitle": "Tu primer mes con Fakturo Pro",
+        "dialogAvailable": "Elige uno de los códigos disponibles. Cópialo e introdúcelo en el pago al activar Pro mensual.",
+        "dialogExhausted": "Los cinco códigos de un solo uso ya se han utilizado.",
+        "dialogUnavailable": "No se ha podido comprobar si quedan códigos. Inténtalo de nuevo.",
+        "priceFirst": "primer mes",
+        "priceThen": "luego {price} / mes",
+        "closeDialog": "Cerrar la oferta",
+        "codesLabel": "Códigos promocionales disponibles",
+        "copyCode": "Copiar el código {code}",
+        "codeLabel": "Código promocional {code}",
+        "copied": "Copiado",
+        "copying": "Copiando",
+        "copy": "Copiar",
+        "noticeDefault": "Cada código se puede usar una vez. Copiarlo no lo reserva.",
+        "noticeGone": "Este código ya no está disponible. Elige otro.",
+        "noticeChanged": "La disponibilidad ha cambiado. Elige un código de la lista actual.",
+        "noticeCopied": "El código está copiado. Pégalo en el campo de código promocional al pagar.",
+        "noticeManual": "Hemos seleccionado el código. Cópialo tú y pégalo al pagar.",
+        "checkout": "Seguir a Pro mensual",
+        "terms": "La oferta vale para activar una suscripción Pro mensual nueva. Tras el primer mes se renueva por {price} al mes hasta que la canceles. Puedes desactivarla cuando quieras en Ajustes. El proveedor de pago comprueba si el código sigue siendo válido.",
+        "exhaustedBody": "Puedes seguir usando Fakturo gratis o elegir un plan que te encaje.",
+        "unavailableBody": "No te hemos reservado ningún código. Cuando podamos comprobar la disponibilidad, verás aquí la oferta actual.",
+        "browsePlans": "Ver tarifas",
+        "retry": "Comprobar de nuevo la disponibilidad",
+        "retrying": "Comprobando la disponibilidad"
       }
     },
     "it": {
@@ -11129,7 +11354,12 @@
         "nextYear": "L’anno prossimo",
         "account": "Account",
         "preparingPayment": "Stiamo elaborando il tuo pagamento…",
-        "redirectingStripe": "Tra un attimo verrai reindirizzato a Stripe"
+        "redirectingStripe": "Tra un attimo verrai reindirizzato a Stripe",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Copia",
+          "copyManually": "La copia automatica qui non funziona. Il link è selezionato, copialo a mano (Ctrl+C o tieni premuto)."
+        }
       },
       "country": {
         "switcherLabel": "Paese e lingua",
@@ -12131,7 +12361,6 @@
         "json": "JSON",
         "clientLink": "Link del cliente",
         "linkCopied": "Link copiato",
-        "copyLinkPrompt": "Copia il link della fattura:",
         "email": "E-mail",
         "convert": "Converti in fattura",
         "saveDraft": "Salva bozza",
@@ -12238,8 +12467,11 @@
           "markUnpaid": "Segna come non pagata",
           "correction": "Nota di credito",
           "storno": "Annulla",
-          "stornoConfirm": "Annullare il documento? Viene emessa una nota di credito per l’intero importo e entrambi i documenti restano registrati. L’azione non è reversibile.",
-          "ddpp": "Ricevuta di pagamento"
+          "ddpp": "Ricevuta di pagamento",
+          "stornoTitle": "Annullare il documento?",
+          "stornoText": "Viene emessa una nota di credito per l’intero importo e entrambi i documenti restano registrati. L’azione non è reversibile.",
+          "stornoAction": "Annulla documento",
+          "stornoDismiss": "Indietro"
         },
         "related": {
           "correctionOf": "Nota di credito relativa alla fattura {number}.",
@@ -12257,7 +12489,8 @@
         "viesUnavailable": "VIES non risponde al momento — puoi comunque emettere la fattura.",
         "savedButton": "Salvato",
         "savedDraft": "Bozza salvata",
-        "savedIssued": "Fattura salvata"
+        "savedIssued": "Fattura salvata",
+        "copyLinkTitle": "Copia il link della fattura"
       },
       "recurringForm": {
         "title": "Nuova fattura ricorrente",
@@ -12732,7 +12965,6 @@
         "subtitle": "Fatture generate automaticamente secondo la pianificazione",
         "upsellText": "Imposta un modello una volta sola e Fakturo lo genera e lo invia al tuo cliente secondo la pianificazione — tutto questo fa parte del piano Pro.",
         "newTemplate": "Nuovo modello",
-        "confirmDelete": "Vuoi davvero eliminare questo modello ricorrente?",
         "loadFailed": "Impossibile caricare i modelli",
         "empty": "Nessuna fattura ricorrente",
         "emptyText": "Crea un modello: Fakturo emetterà e invierà automaticamente la fattura basandosi su di esso.",
@@ -12741,11 +12973,12 @@
         "paused": "In pausa",
         "pause": "Pausa",
         "activate": "Attiva",
-        "delete": "Elimina"
+        "delete": "Elimina",
+        "deleteTitle": "Eliminare questo modello ricorrente?",
+        "deleteText": "Da questo modello non verranno più create nuove fatture. L’azione non è reversibile."
       },
       "senderProfiles": {
         "uploadFailed": "Caricamento non riuscito.",
-        "confirmDelete": "Vuoi davvero eliminare questo profilo?",
         "newProfile": "Nuovo profilo",
         "default": "Predefinito",
         "logo": "Logo",
@@ -12761,7 +12994,9 @@
         "saved": "Salvato",
         "delete": "Elimina",
         "add": "Aggiungi profilo mittente",
-        "morePro": "I profili mittente multipli fanno parte del piano Pro."
+        "morePro": "I profili mittente multipli fanno parte del piano Pro.",
+        "deleteTitle": "Eliminare questo profilo?",
+        "deleteText": "L’azione non è reversibile."
       },
       "itemTemplates": {
         "empty": "Nessun modello predefinito. Salva i tuoi dati preferiti per compilare le fatture più velocemente.",
@@ -12935,7 +13170,8 @@
         "accountantLinkRenew": "Creane uno nuovo",
         "accountantLinkRevoke": "Revoca link",
         "accountantLinkCopy": "Copia",
-        "accountantLinkCopied": "Copiato"
+        "accountantLinkCopied": "Copiato",
+        "accountantLinkCopyTitle": "Copia il link per il commercialista"
       },
       "support": {
         "types": {
@@ -13120,7 +13356,6 @@
         "pdfCollapse": "Comprimi"
       },
       "expenses": {
-        "confirmRegenerate": "Il tuo vecchio indirizzo smetterà di funzionare. Vuoi generarne uno nuovo?",
         "saveFailed": "Non è stato possibile salvare la spesa.",
         "uploadFailed": "Non è stato possibile caricare la ricevuta.",
         "parseFailed": "Non siamo riusciti a riconoscerlo: inseriscilo manualmente, per favore.",
@@ -13165,7 +13400,9 @@
         "fromEmailTitle": "Dall’e-mail: controlla i dettagli e conferma",
         "fromEmail": "Dall’e-mail · conferma",
         "showReceipt": "Visualizza la ricevuta",
-        "delete": "Elimina spesa"
+        "delete": "Elimina spesa",
+        "regenerateTitle": "Generare un nuovo indirizzo?",
+        "regenerateText": "Il tuo vecchio indirizzo smetterà di funzionare e le ricevute inviate lì non arriveranno. L’azione non è reversibile."
       },
       "generator": {
         "metaTitle": "Generatore di fatture gratuito, senza registrazione – Fakturo",
@@ -13248,6 +13485,39 @@
           "pdf": "Scarica PDF",
           "close": "Chiudi"
         }
+      },
+      "proMonthOffer": {
+        "title": "Il primo mese è offerto da noi",
+        "text": "Prova Fakturo Pro un mese gratis. Poi sono {price} al mese e puoi disdire quando vuoi.",
+        "cta": "Voglio un mese gratis",
+        "dismiss": "Chiudi l’avviso",
+        "announcement": "C’è un’offerta per il primo mese di Fakturo Pro incluso.",
+        "dialogKicker": "Un mese offerto",
+        "dialogTitle": "Il tuo primo mese con Fakturo Pro",
+        "dialogAvailable": "Scegli uno dei codici disponibili. Copialo e inseriscilo al pagamento quando attivi il Pro mensile.",
+        "dialogExhausted": "I cinque codici monouso sono già stati utilizzati.",
+        "dialogUnavailable": "Non è stato possibile verificare la disponibilità dei codici. Riprova.",
+        "priceFirst": "primo mese",
+        "priceThen": "poi {price} / mese",
+        "closeDialog": "Chiudi l’offerta",
+        "codesLabel": "Codici promozionali disponibili",
+        "copyCode": "Copia il codice {code}",
+        "codeLabel": "Codice promozionale {code}",
+        "copied": "Copiato",
+        "copying": "Copia in corso",
+        "copy": "Copia",
+        "noticeDefault": "Ogni codice si può usare una sola volta. Copiarlo non lo prenota.",
+        "noticeGone": "Questo codice non è più disponibile. Scegline un altro.",
+        "noticeChanged": "La disponibilità è cambiata. Scegli un codice dall’elenco attuale.",
+        "noticeCopied": "Il codice è stato copiato. Incollalo nel campo del codice promozionale al pagamento.",
+        "noticeManual": "Abbiamo selezionato il codice. Copialo tu e incollalo al pagamento.",
+        "checkout": "Continua verso il Pro mensile",
+        "terms": "L’offerta vale per l’attivazione di un nuovo abbonamento Pro mensile. Dopo il primo mese si rinnova a {price} al mese finché non lo disdici. Puoi disattivarlo quando vuoi in Impostazioni. La validità del codice è verificata dal gestore dei pagamenti.",
+        "exhaustedBody": "Puoi continuare a usare Fakturo gratis o scegliere un piano che fa per te.",
+        "unavailableBody": "Non ti abbiamo riservato nessun codice. Quando potremo verificare la disponibilità, vedrai qui l’offerta attuale.",
+        "browsePlans": "Vedi i piani",
+        "retry": "Verifica di nuovo la disponibilità",
+        "retrying": "Verifica della disponibilità"
       }
     },
     "pl": {
@@ -13293,7 +13563,12 @@
         "nextYear": "W przyszłym roku",
         "account": "Konto",
         "preparingPayment": "Przygotowujemy Twoją płatność…",
-        "redirectingStripe": "Za chwilę zostaniesz przekierowany do serwisu Stripe"
+        "redirectingStripe": "Za chwilę zostaniesz przekierowany do serwisu Stripe",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Kopiuj",
+          "copyManually": "Automatyczne kopiowanie tu nie działa. Link jest zaznaczony, skopiuj go ręcznie (Ctrl+C lub przytrzymaj palcem)."
+        }
       },
       "country": {
         "switcherLabel": "Kraj i język",
@@ -14295,7 +14570,6 @@
         "json": "JSON",
         "clientLink": "Link do klienta",
         "linkCopied": "Link skopiowany",
-        "copyLinkPrompt": "Skopiuj link do faktury:",
         "email": "E-mail",
         "convert": "Przekształć w fakturę",
         "saveDraft": "Zapisz wersję roboczą",
@@ -14402,8 +14676,11 @@
           "markUnpaid": "Oznacz jako nieopłaconą",
           "correction": "Faktura korygująca",
           "storno": "Stornuj",
-          "stornoConfirm": "Stornować dokument? Powstanie faktura korygująca na całą kwotę, a oba dokumenty zostaną w ewidencji. Tej operacji nie można cofnąć.",
-          "ddpp": "Dokument wpłaty"
+          "ddpp": "Dokument wpłaty",
+          "stornoTitle": "Stornować dokument?",
+          "stornoText": "Powstanie faktura korygująca na całą kwotę, a oba dokumenty zostaną w ewidencji. Tej operacji nie można cofnąć.",
+          "stornoAction": "Stornuj dokument",
+          "stornoDismiss": "Anuluj"
         },
         "related": {
           "correctionOf": "Faktura korygująca do faktury nr {number}.",
@@ -14421,7 +14698,8 @@
         "viesUnavailable": "VIES teraz nie odpowiada — fakturę możesz wystawić mimo to.",
         "savedButton": "Zapisano",
         "savedDraft": "Szkic zapisany",
-        "savedIssued": "Faktura zapisana"
+        "savedIssued": "Faktura zapisana",
+        "copyLinkTitle": "Skopiuj link do faktury"
       },
       "recurringForm": {
         "title": "Nowa faktura cykliczna",
@@ -14896,7 +15174,6 @@
         "subtitle": "Faktury generowane automatycznie zgodnie z harmonogramem",
         "upsellText": "Wystarczy raz skonfigurować szablon, a aplikacja „Fakturo” sama wygeneruje i wyśle fakturę do klienta zgodnie z harmonogramem – to część planu Pro.",
         "newTemplate": "Nowy szablon",
-        "confirmDelete": "Naprawdę chcesz usunąć ten szablon cykliczny?",
         "loadFailed": "Nie udało się załadować szablonów",
         "empty": "Brak faktur cyklicznych",
         "emptyText": "Utwórz szablon — Fakturo automatycznie wygeneruje i wyśle fakturę na jego podstawie.",
@@ -14905,11 +15182,12 @@
         "paused": "Wstrzymane",
         "pause": "Pauza",
         "activate": "Aktywuj",
-        "delete": "Usuń"
+        "delete": "Usuń",
+        "deleteTitle": "Usunąć ten szablon cykliczny?",
+        "deleteText": "Z tego szablonu nie będą już powstawać nowe faktury. Tej operacji nie można cofnąć."
       },
       "senderProfiles": {
         "uploadFailed": "Przesyłanie nie powiodło się.",
-        "confirmDelete": "Naprawdę chcesz usunąć ten profil?",
         "newProfile": "Nowy profil",
         "default": "Domyślne",
         "logo": "Logo",
@@ -14925,7 +15203,9 @@
         "saved": "Zapisano",
         "delete": "Usuń",
         "add": "Dodaj profil nadawcy",
-        "morePro": "W planie Pro dostępne są różne profile nadawców."
+        "morePro": "W planie Pro dostępne są różne profile nadawców.",
+        "deleteTitle": "Usunąć ten profil?",
+        "deleteText": "Tej operacji nie można cofnąć."
       },
       "itemTemplates": {
         "empty": "Bez szablonów. Zapisz swoje ulubione pozycje, żeby szybciej wypełniać faktury.",
@@ -15099,7 +15379,8 @@
         "accountantLinkRenew": "Utwórz nowy",
         "accountantLinkRevoke": "Unieważnij link",
         "accountantLinkCopy": "Kopiuj",
-        "accountantLinkCopied": "Skopiowano"
+        "accountantLinkCopied": "Skopiowano",
+        "accountantLinkCopyTitle": "Skopiuj link dla księgowej"
       },
       "support": {
         "types": {
@@ -15284,7 +15565,6 @@
         "pdfCollapse": "Zwiń"
       },
       "expenses": {
-        "confirmRegenerate": "Twój stary adres przestanie działać. Chcesz wygenerować nowy?",
         "saveFailed": "Nie udało się zapisać wydatku.",
         "uploadFailed": "Nie udało się załadować paragonu.",
         "parseFailed": "Nie udało nam się tego rozpoznać – proszę wpisać to ręcznie.",
@@ -15329,7 +15609,9 @@
         "fromEmailTitle": "Z e-maila — sprawdź szczegóły i potwierdź",
         "fromEmail": "Z e-maila · potwierdź",
         "showReceipt": "Zobacz potwierdzenie",
-        "delete": "Usuń wydatek"
+        "delete": "Usuń wydatek",
+        "regenerateTitle": "Wygenerować nowy adres?",
+        "regenerateText": "Twój stary adres przestanie działać, a wysłane na niego paragony nie dotrą. Tej operacji nie można cofnąć."
       },
       "generator": {
         "metaTitle": "Darmowy generator faktur, bez rejestracji – Fakturo",
@@ -15412,6 +15694,39 @@
           "pdf": "Pobierz PDF",
           "close": "Zamknij"
         }
+      },
+      "proMonthOffer": {
+        "title": "Pierwszy miesiąc bierzemy na siebie",
+        "text": "Wypróbuj Fakturo Pro przez miesiąc za darmo. Potem to {price} miesięcznie i możesz zrezygnować w każdej chwili.",
+        "cta": "Chcę darmowy miesiąc",
+        "dismiss": "Zamknij ogłoszenie",
+        "announcement": "Mamy ofertę pierwszego miesiąca Fakturo Pro za darmo.",
+        "dialogKicker": "Miesiąc na nasz koszt",
+        "dialogTitle": "Twój pierwszy miesiąc z Fakturo Pro",
+        "dialogAvailable": "Wybierz jeden z dostępnych kodów. Skopiuj go i wpisz przy płatności, gdy włączasz miesięczne Pro.",
+        "dialogExhausted": "Wszystkie pięć kodów jednorazowych zostało już wykorzystanych.",
+        "dialogUnavailable": "Nie udało się teraz sprawdzić dostępności kodów. Spróbuj ponownie.",
+        "priceFirst": "pierwszy miesiąc",
+        "priceThen": "potem {price} / miesiąc",
+        "closeDialog": "Zamknij ofertę",
+        "codesLabel": "Dostępne kody promocyjne",
+        "copyCode": "Kopiuj kod {code}",
+        "codeLabel": "Kod promocyjny {code}",
+        "copied": "Skopiowano",
+        "copying": "Kopiowanie",
+        "copy": "Kopiuj",
+        "noticeDefault": "Każdy kod można użyć raz. Skopiowanie go nie rezerwuje go.",
+        "noticeGone": "Ten kod nie jest już dostępny. Wybierz inny.",
+        "noticeChanged": "Dostępność się zmieniła. Wybierz kod z aktualnej listy.",
+        "noticeCopied": "Kod jest skopiowany. Wklej go w pole kodu promocyjnego przy płatności.",
+        "noticeManual": "Zaznaczyliśmy kod. Skopiuj go samodzielnie i wklej przy płatności.",
+        "checkout": "Przejdź do miesięcznego Pro",
+        "terms": "Oferta dotyczy aktywacji nowej miesięcznej subskrypcji Pro. Po pierwszym miesiącu odnawia się za {price} miesięcznie, dopóki jej nie anulujesz. Możesz ją wyłączyć w każdej chwili w Ustawieniach. Ważność kodu sprawdza bramka płatności.",
+        "exhaustedBody": "Możesz dalej korzystać z Fakturo za darmo albo wybrać plan, który Ci pasuje.",
+        "unavailableBody": "Nie zarezerwowaliśmy Ci kodu. Gdy uda się sprawdzić dostępność, zobaczysz tu aktualną ofertę.",
+        "browsePlans": "Zobacz plany",
+        "retry": "Sprawdź dostępność ponownie",
+        "retrying": "Sprawdzamy dostępność"
       }
     },
     "nl": {
@@ -15457,7 +15772,12 @@
         "nextYear": "Volgend jaar",
         "account": "Account",
         "preparingPayment": "Je betaling wordt verwerkt…",
-        "redirectingStripe": "Je wordt zo meteen doorgestuurd naar Stripe"
+        "redirectingStripe": "Je wordt zo meteen doorgestuurd naar Stripe",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Kopiëren",
+          "copyManually": "Automatisch kopiëren werkt hier niet. De link is geselecteerd, kopieer hem handmatig (Ctrl+C of lang indrukken)."
+        }
       },
       "country": {
         "switcherLabel": "Land en taal",
@@ -16459,7 +16779,6 @@
         "json": "JSON",
         "clientLink": "Link naar de klant",
         "linkCopied": "Link gekopieerd",
-        "copyLinkPrompt": "Kopieer de factuurlink:",
         "email": "E-mail",
         "convert": "Omzetten naar factuur",
         "saveDraft": "Concept opslaan",
@@ -16566,8 +16885,11 @@
           "markUnpaid": "Markeren als onbetaald",
           "correction": "Creditnota",
           "storno": "Annuleren",
-          "stornoConfirm": "Document annuleren? Er wordt een creditnota voor het volledige bedrag uitgereikt en beide documenten blijven geregistreerd. Dit kan niet ongedaan worden.",
-          "ddpp": "Betalingsbewijs"
+          "ddpp": "Betalingsbewijs",
+          "stornoTitle": "Document annuleren?",
+          "stornoText": "Er wordt een creditnota voor het volledige bedrag uitgereikt en beide documenten blijven geregistreerd. Dit kan niet ongedaan worden.",
+          "stornoAction": "Document annuleren",
+          "stornoDismiss": "Terug"
         },
         "related": {
           "correctionOf": "Creditnota bij factuur {number}.",
@@ -16585,7 +16907,8 @@
         "viesUnavailable": "VIES reageert nu niet — je kunt de factuur toch versturen.",
         "savedButton": "Opgeslagen",
         "savedDraft": "Concept opgeslagen",
-        "savedIssued": "Factuur opgeslagen"
+        "savedIssued": "Factuur opgeslagen",
+        "copyLinkTitle": "Kopieer de factuurlink"
       },
       "recurringForm": {
         "title": "Nieuwe terugkerende factuur",
@@ -17060,7 +17383,6 @@
         "subtitle": "Facturen worden automatisch volgens schema gegenereerd",
         "upsellText": "Stel één keer een sjabloon in en Fakturo maakt de factuur aan en stuurt deze volgens schema naar je klant — onderdeel van het Pro-abonnement.",
         "newTemplate": "Nieuw sjabloon",
-        "confirmDelete": "Wil je dit terugkerende sjabloon echt verwijderen?",
         "loadFailed": "De sjablonen konden niet worden geladen",
         "empty": "Geen terugkerende facturen",
         "emptyText": "Maak een sjabloon aan — Fakturo maakt en verstuurt de factuur dan automatisch op basis daarvan.",
@@ -17069,11 +17391,12 @@
         "paused": "Gepauzeerd",
         "pause": "Pauze",
         "activate": "Activeren",
-        "delete": "Verwijderen"
+        "delete": "Verwijderen",
+        "deleteTitle": "Dit terugkerende sjabloon verwijderen?",
+        "deleteText": "Er worden geen nieuwe facturen meer van dit sjabloon gemaakt. Dit kan niet ongedaan worden."
       },
       "senderProfiles": {
         "uploadFailed": "Uploaden is mislukt.",
-        "confirmDelete": "Wil je dit profiel echt verwijderen?",
         "newProfile": "Nieuw profiel",
         "default": "Standaard",
         "logo": "Logo",
@@ -17089,7 +17412,9 @@
         "saved": "Opgeslagen",
         "delete": "Verwijderen",
         "add": "Afzenderprofiel toevoegen",
-        "morePro": "Meerdere afzenderprofielen zitten in het Pro-abonnement."
+        "morePro": "Meerdere afzenderprofielen zitten in het Pro-abonnement.",
+        "deleteTitle": "Dit profiel verwijderen?",
+        "deleteText": "Dit kan niet ongedaan worden."
       },
       "itemTemplates": {
         "empty": "Geen sjablonen. Sla je favoriete items op om facturen sneller in te vullen.",
@@ -17263,7 +17588,8 @@
         "accountantLinkRenew": "Nieuwe maken",
         "accountantLinkRevoke": "Link intrekken",
         "accountantLinkCopy": "Kopiëren",
-        "accountantLinkCopied": "Gekopieerd"
+        "accountantLinkCopied": "Gekopieerd",
+        "accountantLinkCopyTitle": "Kopieer de link voor je boekhouder"
       },
       "support": {
         "types": {
@@ -17448,7 +17774,6 @@
         "pdfCollapse": "Inklappen"
       },
       "expenses": {
-        "confirmRegenerate": "Je oude adres werkt straks niet meer. Wil je een nieuw adres aanmaken?",
         "saveFailed": "De uitgave kon niet worden opgeslagen.",
         "uploadFailed": "Het bonnetje kon niet worden geüpload.",
         "parseFailed": "We konden het niet herkennen — vul het alsjeblieft handmatig in.",
@@ -17493,7 +17818,9 @@
         "fromEmailTitle": "Uit e-mail — bekijk de details en bevestig",
         "fromEmail": "Uit e-mail · bevestigen",
         "showReceipt": "Bekijk het ontvangstbewijs",
-        "delete": "Uitgave verwijderen"
+        "delete": "Uitgave verwijderen",
+        "regenerateTitle": "Een nieuw adres aanmaken?",
+        "regenerateText": "Je oude adres werkt dan niet meer en bonnen die ernaar worden gestuurd komen niet aan. Dit kan niet ongedaan worden."
       },
       "generator": {
         "metaTitle": "Gratis factuurgenerator, geen aanmelding nodig – Fakturo",
@@ -17576,6 +17903,39 @@
           "pdf": "PDF downloaden",
           "close": "Sluiten"
         }
+      },
+      "proMonthOffer": {
+        "title": "De eerste maand is voor onze rekening",
+        "text": "Probeer Fakturo Pro een maand gratis. Daarna is het {price} per maand en je kunt op elk moment opzeggen.",
+        "cta": "Ik wil een gratis maand",
+        "dismiss": "Melding sluiten",
+        "announcement": "Er is een aanbieding voor de eerste maand Fakturo Pro gratis.",
+        "dialogKicker": "Een maand van ons",
+        "dialogTitle": "Je eerste maand met Fakturo Pro",
+        "dialogAvailable": "Kies een van de beschikbare codes. Kopieer hem en vul hem in bij het afrekenen als je maandelijkse Pro start.",
+        "dialogExhausted": "Alle vijf eenmalige codes zijn al gebruikt.",
+        "dialogUnavailable": "We konden nu niet controleren of er nog codes beschikbaar zijn. Probeer het opnieuw.",
+        "priceFirst": "eerste maand",
+        "priceThen": "daarna {price} / maand",
+        "closeDialog": "Aanbieding sluiten",
+        "codesLabel": "Beschikbare kortingscodes",
+        "copyCode": "Code {code} kopiëren",
+        "codeLabel": "Kortingscode {code}",
+        "copied": "Gekopieerd",
+        "copying": "Bezig met kopiëren",
+        "copy": "Kopiëren",
+        "noticeDefault": "Elke code kan één keer worden gebruikt. Kopiëren reserveert hem niet.",
+        "noticeGone": "Deze code is niet meer beschikbaar. Kies een andere.",
+        "noticeChanged": "De beschikbaarheid is gewijzigd. Kies een code uit de huidige lijst.",
+        "noticeCopied": "De code is gekopieerd. Plak hem in het veld voor de kortingscode bij het afrekenen.",
+        "noticeManual": "We hebben de code geselecteerd. Kopieer hem zelf en plak hem bij het afrekenen.",
+        "checkout": "Door naar maandelijkse Pro",
+        "terms": "De aanbieding geldt voor het starten van een nieuw maandelijks Pro-abonnement. Na de eerste maand wordt het verlengd voor {price} per maand tot je het opzegt. Je kunt het altijd uitzetten in Instellingen. De betaaldienst controleert of de code nog geldig is.",
+        "exhaustedBody": "Je kunt Fakturo blijven gebruiken zonder te betalen, of een plan kiezen dat bij je past.",
+        "unavailableBody": "We hebben geen code voor je gereserveerd. Zodra we de beschikbaarheid kunnen controleren, zie je hier de huidige aanbieding.",
+        "browsePlans": "Bekijk de tarieven",
+        "retry": "Beschikbaarheid opnieuw controleren",
+        "retrying": "Beschikbaarheid controleren"
       }
     },
     "pt": {
@@ -17621,7 +17981,12 @@
         "nextYear": "No próximo ano",
         "account": "Conta",
         "preparingPayment": "A preparar o teu pagamento…",
-        "redirectingStripe": "Vais ser redirecionado para o Stripe daqui a pouco"
+        "redirectingStripe": "Vais ser redirecionado para o Stripe daqui a pouco",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Copiar",
+          "copyManually": "A cópia automática não funciona aqui. O link está selecionado, copia-o manualmente (Ctrl+C ou toque longo)."
+        }
       },
       "country": {
         "switcherLabel": "País e idioma",
@@ -18623,7 +18988,6 @@
         "json": "JSON",
         "clientLink": "Link do cliente",
         "linkCopied": "Link copiado",
-        "copyLinkPrompt": "Copia o link da fatura:",
         "email": "E-mail",
         "convert": "Converter em fatura",
         "saveDraft": "Guardar rascunho",
@@ -18730,8 +19094,11 @@
           "markUnpaid": "Marcar como não paga",
           "correction": "Nota de crédito",
           "storno": "Anular",
-          "stornoConfirm": "Anular o documento? É emitida uma nota de crédito pelo valor total e ambos os documentos ficam registados. Esta ação não pode ser revertida.",
-          "ddpp": "Recibo de pagamento"
+          "ddpp": "Recibo de pagamento",
+          "stornoTitle": "Anular o documento?",
+          "stornoText": "É emitida uma nota de crédito pelo valor total e ambos os documentos ficam registados. Esta ação não pode ser revertida.",
+          "stornoAction": "Anular documento",
+          "stornoDismiss": "Voltar"
         },
         "related": {
           "correctionOf": "Nota de crédito da fatura {number}.",
@@ -18749,7 +19116,8 @@
         "viesUnavailable": "O VIES está indisponível agora — podes emitir a fatura na mesma.",
         "savedButton": "Guardado",
         "savedDraft": "Rascunho guardado",
-        "savedIssued": "Fatura guardada"
+        "savedIssued": "Fatura guardada",
+        "copyLinkTitle": "Copia o link da fatura"
       },
       "recurringForm": {
         "title": "Nova fatura recorrente",
@@ -19224,7 +19592,6 @@
         "subtitle": "Faturas geradas automaticamente na data prevista",
         "upsellText": "Configure um modelo uma vez e o «Fakturo» emite-o e envia-o ao teu cliente na data marcada — faz parte do plano Pro.",
         "newTemplate": "Novo modelo",
-        "confirmDelete": "Queres mesmo eliminar este modelo recorrente?",
         "loadFailed": "Não foi possível carregar os modelos",
         "empty": "Sem faturas recorrentes",
         "emptyText": "Cria um modelo — o Fakturo vai emitir e enviar a fatura a partir dele automaticamente.",
@@ -19233,11 +19600,12 @@
         "paused": "Em pausa",
         "pause": "Pausa",
         "activate": "Ativar",
-        "delete": "Apagar"
+        "delete": "Apagar",
+        "deleteTitle": "Eliminar este modelo recorrente?",
+        "deleteText": "Deixam de ser criadas faturas novas a partir deste modelo. Esta ação não pode ser revertida."
       },
       "senderProfiles": {
         "uploadFailed": "Falha no upload.",
-        "confirmDelete": "Queres mesmo apagar este perfil?",
         "newProfile": "Novo perfil",
         "default": "Padrão",
         "logo": "Logótipo",
@@ -19253,7 +19621,9 @@
         "saved": "Guardado",
         "delete": "Apagar",
         "add": "Adicionar perfil do remetente",
-        "morePro": "Os perfis de remetente múltiplos fazem parte do plano Pro."
+        "morePro": "Os perfis de remetente múltiplos fazem parte do plano Pro.",
+        "deleteTitle": "Apagar este perfil?",
+        "deleteText": "Esta ação não pode ser revertida."
       },
       "itemTemplates": {
         "empty": "Sem modelos. Guarda os teus itens favoritos para preencheres as faturas mais depressa.",
@@ -19427,7 +19797,8 @@
         "accountantLinkRenew": "Criar um novo",
         "accountantLinkRevoke": "Revogar link",
         "accountantLinkCopy": "Copiar",
-        "accountantLinkCopied": "Copiado"
+        "accountantLinkCopied": "Copiado",
+        "accountantLinkCopyTitle": "Copia o link para o contabilista"
       },
       "support": {
         "types": {
@@ -19612,7 +19983,6 @@
         "pdfCollapse": "Recolher"
       },
       "expenses": {
-        "confirmRegenerate": "O teu endereço antigo vai deixar de funcionar. Queres gerar um novo?",
         "saveFailed": "Não foi possível guardar a despesa.",
         "uploadFailed": "Não foi possível carregar o recibo.",
         "parseFailed": "Não conseguimos reconhecer isto — por favor, preenche manualmente.",
@@ -19657,7 +20027,9 @@
         "fromEmailTitle": "Por e-mail — verifica os detalhes e confirma",
         "fromEmail": "Por e-mail · confirmar",
         "showReceipt": "Ver recibo",
-        "delete": "Apagar despesa"
+        "delete": "Apagar despesa",
+        "regenerateTitle": "Gerar um endereço novo?",
+        "regenerateText": "O teu endereço antigo deixa de funcionar e os recibos enviados para ele não chegam. Esta ação não pode ser revertida."
       },
       "generator": {
         "metaTitle": "Gerador de faturas gratuito, sem necessidade de registo – Fakturo",
@@ -19740,6 +20112,39 @@
           "pdf": "Descarregar PDF",
           "close": "Fechar"
         }
+      },
+      "proMonthOffer": {
+        "title": "O primeiro mês fica por nossa conta",
+        "text": "Experimenta o Fakturo Pro um mês grátis. Depois são {price} por mês e podes cancelar quando quiseres.",
+        "cta": "Quero um mês grátis",
+        "dismiss": "Fechar o aviso",
+        "announcement": "Há uma oferta do primeiro mês de Fakturo Pro grátis.",
+        "dialogKicker": "Um mês por nossa conta",
+        "dialogTitle": "O teu primeiro mês com o Fakturo Pro",
+        "dialogAvailable": "Escolhe um dos códigos disponíveis. Copia-o e introduz-o no pagamento ao ativares o Pro mensal.",
+        "dialogExhausted": "Os cinco códigos de utilização única já foram usados.",
+        "dialogUnavailable": "Não foi possível verificar se ainda há códigos disponíveis. Tenta novamente.",
+        "priceFirst": "primeiro mês",
+        "priceThen": "depois {price} / mês",
+        "closeDialog": "Fechar a oferta",
+        "codesLabel": "Códigos promocionais disponíveis",
+        "copyCode": "Copiar o código {code}",
+        "codeLabel": "Código promocional {code}",
+        "copied": "Copiado",
+        "copying": "A copiar",
+        "copy": "Copiar",
+        "noticeDefault": "Cada código só pode ser usado uma vez. Copiá-lo não o reserva.",
+        "noticeGone": "Este código já não está disponível. Escolhe outro.",
+        "noticeChanged": "A disponibilidade mudou. Escolhe um código da lista atual.",
+        "noticeCopied": "O código está copiado. Cola-o no campo de código promocional no pagamento.",
+        "noticeManual": "Selecionámos o código. Copia-o tu e cola-o no pagamento.",
+        "checkout": "Continuar para o Pro mensal",
+        "terms": "A oferta aplica-se à ativação de uma nova subscrição Pro mensal. Após o primeiro mês, renova-se por {price} por mês até a cancelares. Podes desativá-la quando quiseres nas Definições. A validade do código é verificada pelo prestador de pagamentos.",
+        "exhaustedBody": "Podes continuar a usar o Fakturo grátis ou escolher um plano que te sirva.",
+        "unavailableBody": "Não reservámos nenhum código para ti. Quando for possível verificar a disponibilidade, verás aqui a oferta atual.",
+        "browsePlans": "Ver os planos",
+        "retry": "Verificar novamente a disponibilidade",
+        "retrying": "A verificar a disponibilidade"
       }
     },
     "sk": {
@@ -19785,7 +20190,12 @@
         "nextYear": "Budúci rok",
         "account": "Účet",
         "preparingPayment": "Pripravujeme vašu platbu…",
-        "redirectingStripe": "O chvíľu budete presmerovaní na Stripe"
+        "redirectingStripe": "O chvíľu budete presmerovaní na Stripe",
+        "dialog": {
+          "ok": "OK",
+          "copy": "Kopírovať",
+          "copyManually": "Automatické kopírovanie tu nefunguje. Odkaz je označený, skopírujte ho ručne (Ctrl+C alebo podržaním prsta)."
+        }
       },
       "country": {
         "switcherLabel": "Krajina a jazyk",
@@ -20787,7 +21197,6 @@
         "json": "JSON",
         "clientLink": "Odkaz na klienta",
         "linkCopied": "Odkaz skopírovaný",
-        "copyLinkPrompt": "Skopírujte odkaz na faktúru:",
         "email": "E-mail",
         "convert": "Previesť na faktúru",
         "saveDraft": "Uložiť koncept",
@@ -20894,8 +21303,11 @@
           "markUnpaid": "Vrátiť na nezaplatenú",
           "correction": "Opravný doklad",
           "storno": "Stornovať",
-          "stornoConfirm": "Stornovať doklad? Vznikne stornovací doklad na celú sumu a oba doklady zostanú v evidencii. Akciu nejde vrátiť.",
-          "ddpp": "Doklad k prijatej platbe"
+          "ddpp": "Doklad k prijatej platbe",
+          "stornoTitle": "Stornovať doklad?",
+          "stornoText": "Vznikne stornovací doklad na celú sumu a oba doklady zostanú v evidencii. Akciu nejde vrátiť.",
+          "stornoAction": "Stornovať doklad",
+          "stornoDismiss": "Zrušiť"
         },
         "related": {
           "correctionOf": "Opravný doklad k faktúre č. {number}.",
@@ -20913,7 +21325,8 @@
         "viesUnavailable": "VIES teraz neodpovedá — faktúru môžeš vystaviť aj tak.",
         "savedButton": "Uložené",
         "savedDraft": "Koncept uložený",
-        "savedIssued": "Faktúra uložená"
+        "savedIssued": "Faktúra uložená",
+        "copyLinkTitle": "Skopírujte odkaz na faktúru"
       },
       "recurringForm": {
         "title": "Nová opakovaná faktúra",
@@ -21388,7 +21801,6 @@
         "subtitle": "Faktúry generované automaticky podľa harmonogramu",
         "upsellText": "Stačí raz nastaviť šablónu a aplikácia „Fakturo“ ju podľa plánu vystaví a odošle vášmu klientovi – súčasť balíka „Pro“.",
         "newTemplate": "Nová šablóna",
-        "confirmDelete": "Naozaj chcete túto opakovanú šablónu odstrániť?",
         "loadFailed": "Šablóny sa nepodarilo načítať",
         "empty": "Žiadne opakované faktúry",
         "emptyText": "Vytvorte šablónu — aplikácia „Fakturo“ na jej základe automaticky vystaví a odošle faktúru.",
@@ -21397,11 +21809,12 @@
         "paused": "Pozastavené",
         "pause": "Pozastaviť",
         "activate": "Aktivovať",
-        "delete": "Odstrániť"
+        "delete": "Odstrániť",
+        "deleteTitle": "Odstrániť túto opakovanú šablónu?",
+        "deleteText": "Podľa šablóny už nebudú vznikať nové faktúry. Odstránenie nejde vrátiť."
       },
       "senderProfiles": {
         "uploadFailed": "Nahratie sa nepodarilo.",
-        "confirmDelete": "Naozaj chcete tento profil odstrániť?",
         "newProfile": "Nový profil",
         "default": "Predvolené",
         "logo": "Logo",
@@ -21417,7 +21830,9 @@
         "saved": "Uložené",
         "delete": "Odstrániť",
         "add": "Pridať profil odosielateľa",
-        "morePro": "Súčasťou plánu „Pro“ je možnosť vytvoriť viacero profilov odosielateľov."
+        "morePro": "Súčasťou plánu „Pro“ je možnosť vytvoriť viacero profilov odosielateľov.",
+        "deleteTitle": "Odstrániť tento profil?",
+        "deleteText": "Odstránenie nejde vrátiť."
       },
       "itemTemplates": {
         "empty": "Žiadne šablóny. Uložte si obľúbené položky, aby ste faktúry vyplňovali rýchlejšie.",
@@ -21591,7 +22006,8 @@
         "accountantLinkRenew": "Vytvoriť nový",
         "accountantLinkRevoke": "Zrušiť odkaz",
         "accountantLinkCopy": "Kopírovať",
-        "accountantLinkCopied": "Skopírované"
+        "accountantLinkCopied": "Skopírované",
+        "accountantLinkCopyTitle": "Skopírujte odkaz pre účtovníka"
       },
       "support": {
         "types": {
@@ -21776,7 +22192,6 @@
         "pdfCollapse": "Zbaliť"
       },
       "expenses": {
-        "confirmRegenerate": "Vaša stará adresa prestane fungovať. Chcete vygenerovať novú?",
         "saveFailed": "Výdavok sa nepodarilo uložiť.",
         "uploadFailed": "Účtenku sa nepodarilo nahrať.",
         "parseFailed": "Toto sme nedokázali rozpoznať – prosím, vyplňte to ručne.",
@@ -21821,7 +22236,9 @@
         "fromEmailTitle": "Z e-mailu — skontrolujte podrobnosti a potvrďte",
         "fromEmail": "Z e-mailu · potvrdiť",
         "showReceipt": "Zobraziť potvrdenie",
-        "delete": "Odstrániť výdavok"
+        "delete": "Odstrániť výdavok",
+        "regenerateTitle": "Vygenerovať novú adresu?",
+        "regenerateText": "Stará adresa prestane fungovať a bločky poslané na ňu už neprídu. Akciu nejde vrátiť."
       },
       "generator": {
         "metaTitle": "Bezplatný generátor faktúr, bez registrácie – Fakturo",
@@ -21904,6 +22321,39 @@
           "pdf": "Stiahnuť PDF",
           "close": "Zavrieť"
         }
+      },
+      "proMonthOffer": {
+        "title": "Prvý mesiac je na nás",
+        "text": "Vyskúšaj Fakturo Pro celý mesiac zadarmo. Potom {price} mesačne, zrušíš kedykoľvek.",
+        "cta": "Chcem mesiac zadarmo",
+        "dismiss": "Zavrieť oznámenie",
+        "announcement": "Máme pre teba ponuku prvého mesiaca Fakturo Pro zadarmo.",
+        "dialogKicker": "Mesiac na nás",
+        "dialogTitle": "Tvoj prvý mesiac s Fakturo Pro",
+        "dialogAvailable": "Vyber si jeden z dostupných kódov. Skopíruj ho a zadaj v platobnej bráne pri aktivácii mesačného Pro.",
+        "dialogExhausted": "Všetkých päť jednorazových kódov už bolo uplatnených.",
+        "dialogUnavailable": "Dostupnosť kódov sa teraz nepodarilo overiť. Skús to prosím znova.",
+        "priceFirst": "prvý mesiac",
+        "priceThen": "potom {price} / mesiac",
+        "closeDialog": "Zavrieť ponuku",
+        "codesLabel": "Dostupné promo kódy",
+        "copyCode": "Skopírovať kód {code}",
+        "codeLabel": "Promo kód {code}",
+        "copied": "Skopírované",
+        "copying": "Kopírujeme",
+        "copy": "Skopírovať",
+        "noticeDefault": "Každý kód možno uplatniť raz. Skopírovanie kód nerezervuje.",
+        "noticeGone": "Tento kód už nie je dostupný. Vyber si iný.",
+        "noticeChanged": "Dostupnosť sa medzitým zmenila. Vyber si kód z aktuálneho zoznamu.",
+        "noticeCopied": "Kód je skopírovaný. Vlož ho do poľa pre promo kód v platobnej bráne.",
+        "noticeManual": "Kód sme označili. Skopíruj ho ručne a vlož ho v platobnej bráne.",
+        "checkout": "Pokračovať k mesačnému Pro",
+        "terms": "Ponuka platí pre aktiváciu nového mesačného predplatného Pro. Po prvom mesiaci sa predplatné obnoví za {price} mesačne, kým ho nezrušíš. Vypnúť ho môžeš kedykoľvek v Nastaveniach. Platnosť kódu overí platobná brána.",
+        "exhaustedBody": "Fakturo môžeš ďalej používať zadarmo alebo si vybrať plán, ktorý ti vyhovuje.",
+        "unavailableBody": "Žiadny kód sme ti nezarezervovali. Po overení tu uvidíš aktuálnu ponuku.",
+        "browsePlans": "Prezrieť tarify",
+        "retry": "Overiť dostupnosť znova",
+        "retrying": "Overujeme dostupnosť"
       }
     }
   },

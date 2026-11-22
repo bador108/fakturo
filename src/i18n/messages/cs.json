@@ -41,7 +41,12 @@
     "nextYear": "Další rok",
     "account": "Účet",
     "preparingPayment": "Připravujeme platbu…",
-    "redirectingStripe": "Za chvíli tě přesměrujeme do Stripe"
+    "redirectingStripe": "Za chvíli tě přesměrujeme do Stripe",
+    "dialog": {
+      "ok": "OK",
+      "copy": "Kopírovat",
+      "copyManually": "Automatické kopírování tady nefunguje. Odkaz je označený, zkopíruj ho ručně (Ctrl+C nebo podržením prstu)."
+    }
   },
   "country": {
     "switcherLabel": "Země a jazyk",
@@ -1466,7 +1471,6 @@
     "json": "JSON",
     "clientLink": "Odkaz pro klienta",
     "linkCopied": "Odkaz zkopírován",
-    "copyLinkPrompt": "Zkopíruj odkaz na fakturu:",
     "email": "E-mail",
     "convert": "Převést na fakturu",
     "saveDraft": "Uložit koncept",
@@ -1573,8 +1577,11 @@
       "markUnpaid": "Vrátit na nezaplacenou",
       "correction": "Opravný doklad",
       "storno": "Stornovat",
-      "stornoConfirm": "Stornovat doklad? Vznikne stornovací doklad na celou částku a oba doklady zůstanou v evidenci. Akci nejde vrátit.",
-      "ddpp": "Doklad k přijaté platbě"
+      "ddpp": "Doklad k přijaté platbě",
+      "stornoTitle": "Stornovat doklad?",
+      "stornoText": "Vznikne stornovací doklad na celou částku a oba doklady zůstanou v evidenci. Akci nejde vrátit.",
+      "stornoAction": "Stornovat doklad",
+      "stornoDismiss": "Zrušit"
     },
     "related": {
       "correctionOf": "Opravný doklad k faktuře č. {number}.",
@@ -1592,7 +1599,8 @@
     "viesUnavailable": "VIES teď neodpovídá — fakturu můžeš vystavit i tak.",
     "savedButton": "Uloženo",
     "savedDraft": "Koncept uložen",
-    "savedIssued": "Faktura uložena"
+    "savedIssued": "Faktura uložena",
+    "copyLinkTitle": "Zkopíruj odkaz na fakturu"
   },
   "recurringForm": {
     "title": "Nová opakující se faktura",
@@ -2067,7 +2075,6 @@
     "subtitle": "Automaticky generované faktury podle plánu",
     "upsellText": "Nastav šablonu jednou a Fakturo ji samo podle plánu vystaví a odešle klientovi — součást Pro plánu.",
     "newTemplate": "Nová šablona",
-    "confirmDelete": "Opravdu smazat tuhle šablonu opakované faktury?",
     "loadFailed": "Šablony se nepodařilo načíst",
     "empty": "Žádné opakující se faktury",
     "emptyText": "Vytvoř šablonu a Fakturo podle ní samo vystaví a odešle fakturu.",
@@ -2076,11 +2083,12 @@
     "paused": "Pozastaveno",
     "pause": "Pozastavit",
     "activate": "Aktivovat",
-    "delete": "Smazat"
+    "delete": "Smazat",
+    "deleteTitle": "Smazat šablonu opakované faktury?",
+    "deleteText": "Podle šablony už nebudou vznikat nové faktury. Smazání nejde vrátit."
   },
   "senderProfiles": {
     "uploadFailed": "Nahrání se nezdařilo.",
-    "confirmDelete": "Opravdu smazat tento profil?",
     "newProfile": "Nový profil",
     "default": "Výchozí",
     "logo": "Logo",
@@ -2096,7 +2104,9 @@
     "saved": "Uloženo",
     "delete": "Smazat",
     "add": "Přidat profil dodavatele",
-    "morePro": "Víc profilů dodavatele je součástí Pro plánu."
+    "morePro": "Víc profilů dodavatele je součástí Pro plánu.",
+    "deleteTitle": "Smazat tento profil?",
+    "deleteText": "Smazání nejde vrátit."
   },
   "itemTemplates": {
     "empty": "Žádné šablony. Přidej si oblíbené položky, ať fakturu vyplníš rychleji.",
@@ -2270,7 +2280,8 @@
     "accountantLinkRenew": "Vytvořit nový",
     "accountantLinkRevoke": "Zrušit odkaz",
     "accountantLinkCopy": "Kopírovat",
-    "accountantLinkCopied": "Zkopírováno"
+    "accountantLinkCopied": "Zkopírováno",
+    "accountantLinkCopyTitle": "Zkopíruj odkaz pro účetní"
   },
   "support": {
     "types": {
@@ -2477,7 +2488,6 @@
     "pdfCollapse": "Sbalit"
   },
   "expenses": {
-    "confirmRegenerate": "Stará adresa přestane fungovat. Vygenerovat novou?",
     "saveFailed": "Výdaj se nepodařilo uložit.",
     "uploadFailed": "Nahrání účtenky se nezdařilo.",
     "parseFailed": "Text se nepodařilo rozpoznat, doplň údaje ručně.",
@@ -2522,7 +2532,9 @@
     "fromEmailTitle": "Z e-mailu — zkontroluj údaje a potvrď",
     "fromEmail": "Z e-mailu · potvrdit",
     "showReceipt": "Zobrazit účtenku",
-    "delete": "Smazat výdaj"
+    "delete": "Smazat výdaj",
+    "regenerateTitle": "Vygenerovat novou adresu?",
+    "regenerateText": "Stará adresa přestane fungovat a účtenky poslané na ni už nedorazí. Akci nejde vrátit."
   },
   "accountantPage": {
     "metaTitle": "Podklady pro účetní – Fakturo",
