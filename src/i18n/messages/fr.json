@@ -341,7 +341,6 @@
     ],
     "accountantTitle": "Vous avez un comptable ?",
     "accountantText": "Envoyez un lien à votre comptable : il télécharge tout lui-même — UBL, Xero, QuickBooks, CSV et PDF. Sans rien ressaisir.",
-    "trustA": "Fakturo est exploité par Jiří Zahrádka, République tchèque.",
     "trustB": "Téléchargez factures et clients en CSV, et chaque facture en PDF. Nous utilisons des sauvegardes quotidiennes chiffrées et avons vérifié leur restauration.",
     "trustEu": "Base de données à Londres (UK)",
     "trustEncrypted": "Chiffrées en transit et au repos",

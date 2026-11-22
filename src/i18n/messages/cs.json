@@ -450,7 +450,6 @@
     ],
     "accountantTitle": "Máš účetní?",
     "accountantText": "Pošli účetní odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA nebo Helios, UBL, CSV i PDF. Bez ručního přepisování.",
-    "trustA": "Fakturo provozuje Jiří Zahrádka, Česká republika.",
     "trustB": "Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu.",
     "trustEu": "Databáze v Londýně (UK)",
     "trustEncrypted": "Šifrovaný přenos i uložení",

@@ -478,7 +478,6 @@
     ],
     "accountantTitle": "Masz księgowego?",
     "accountantText": "Wyślij księgowej link, a sama pobierze wszystko — UBL, Xero, QuickBooks, CSV i PDF. Bez przepisywania.",
-    "trustA": "Operatorem Fakturo jest Jiří Zahrádka, Czechy.",
     "trustB": "Pobieraj faktury i klientów w CSV, a każdą fakturę w PDF. Stosujemy szyfrowane codzienne kopie zapasowe i zweryfikowaliśmy ich odtworzenie.",
     "trustEu": "Baza danych w Londynie (UK)",
     "trustEncrypted": "Dane są szyfrowane zarówno podczas przesyłania, jak i przechowywania",
