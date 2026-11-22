@@ -2281,7 +2281,12 @@
     "accountantLinkRevoke": "Zrušit odkaz",
     "accountantLinkCopy": "Kopírovat",
     "accountantLinkCopied": "Zkopírováno",
-    "accountantLinkCopyTitle": "Zkopíruj odkaz pro účetní"
+    "accountantLinkCopyTitle": "Zkopíruj odkaz pro účetní",
+    "accountantLinkRevokeTitle": "Zrušit odkaz pro účetní?",
+    "accountantLinkRevokeText": "Účetní se přes současný odkaz už k podkladům nedostane. Akci nejde vrátit, nový odkaz ale můžeš kdykoli vytvořit.",
+    "accountantLinkKeep": "Ponechat odkaz",
+    "accountantLinkRenewTitle": "Vytvořit nový odkaz pro účetní?",
+    "accountantLinkRenewText": "Současný odkaz přestane fungovat a účetní bude potřebovat ten nový. Akci nejde vrátit."
   },
   "support": {
     "types": {

@@ -4,17 +4,21 @@ import { useState } from 'react'
 import { Link2 } from 'lucide-react'
 import { useConfirmDialog } from '@/components/ui/confirm-dialog'
 
-type Labels = { title: string; text: string; create: string; renew: string; revoke: string; copy: string; copied: string; copyTitle: string }
+type Labels = { title: string; text: string; create: string; renew: string; revoke: string; copy: string; copied: string; copyTitle: string
+  revokeTitle: string; revokeText: string; keep: string; renewTitle: string; renewText: string }
 
 /** Sdílený odkaz pro účetní: vytvořit, zkopírovat, vyměnit za nový nebo zrušit. */
 export function AccountantLink({ initialToken, baseUrl, labels }: { initialToken: string | null; baseUrl: string; labels: Labels }) {
   const [token, setToken] = useState(initialToken)
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
-  const { askText } = useConfirmDialog()
+  const { askText, confirmAction } = useConfirmDialog()
   const url = token ? `${baseUrl}/ucetni/${token}` : ''
 
   async function call(method: 'POST' | 'DELETE') {
+    // Zrušení i výměna odkazu jsou nevratné: starý odkaz přestane fungovat. První vytvoření se nepotvrzuje.
+    if (token && method === 'DELETE' && !await confirmAction({ title: labels.revokeTitle, description: labels.revokeText, confirmLabel: labels.revoke, cancelLabel: labels.keep, tone: 'danger' })) return
+    if (token && method === 'POST' && !await confirmAction({ title: labels.renewTitle, description: labels.renewText, confirmLabel: labels.renew, tone: 'danger' })) return
     setBusy(true)
     try {
       const res = await fetch('/api/accountant-link', { method })

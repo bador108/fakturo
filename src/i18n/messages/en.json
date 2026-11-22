@@ -2210,7 +2210,12 @@
     "accountantLinkRevoke": "Revoke link",
     "accountantLinkCopy": "Copy",
     "accountantLinkCopied": "Copied",
-    "accountantLinkCopyTitle": "Copy the accountant link"
+    "accountantLinkCopyTitle": "Copy the accountant link",
+    "accountantLinkRevokeTitle": "Revoke the accountant link?",
+    "accountantLinkRevokeText": "Your accountant will no longer be able to open your documents with the current link. This can’t be undone, but you can create a new link at any time.",
+    "accountantLinkKeep": "Keep link",
+    "accountantLinkRenewTitle": "Create a new accountant link?",
+    "accountantLinkRenewText": "The current link will stop working and your accountant will need the new one. This can’t be undone."
   },
   "support": {
     "types": {

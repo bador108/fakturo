@@ -42,8 +42,10 @@ test('Irreversible actions ask through the danger dialog', () => {
     'src/components/ExpensesPageClient.tsx': /confirmAction\(\{ title: t\('regenerateTitle'\)[^}]*tone: 'danger' \}\)/,
     'src/components/invoice/InvoiceForm.tsx': /askText\(\{ title: t\('copyLinkTitle'\), defaultValue: url, copy: true \}\)/,
     'src/components/AccountantLink.tsx': /askText\(\{ title: labels\.copyTitle, defaultValue: url, copy: true \}\)/,
+    'src/components/AccountantLink.tsx#revoke': /token && method === 'DELETE' && !await confirmAction\(\{ title: labels\.revokeTitle[^}]*tone: 'danger' \}\)/,
+    'src/components/AccountantLink.tsx#renew': /token && method === 'POST' && !await confirmAction\(\{ title: labels\.renewTitle[^}]*tone: 'danger' \}\)/,
   }
-  for (const [file, pattern] of Object.entries(sites)) assert.match(fs.readFileSync(file, 'utf8'), pattern, file)
+  for (const [file, pattern] of Object.entries(sites)) assert.match(fs.readFileSync(file.split('#')[0], 'utf8'), pattern, file)
   const dialog = fs.readFileSync('src/components/ui/confirm-dialog.tsx', 'utf8')
   assert.match(dialog, /aria-modal="true"/)
   assert.match(dialog, /aria-labelledby=\{titleId\}/)
@@ -53,7 +55,7 @@ test('Irreversible actions ask through the danger dialog', () => {
 })
 
 test('Dialog texts exist in every language', () => {
-  const keys = ['common.dialog.ok', 'common.dialog.copy', 'common.dialog.copyManually', 'invoiceForm.lock.stornoTitle', 'invoiceForm.lock.stornoText', 'invoiceForm.lock.stornoAction', 'invoiceForm.lock.stornoDismiss', 'invoiceForm.copyLinkTitle', 'recurringList.deleteTitle', 'recurringList.deleteText', 'senderProfiles.deleteTitle', 'senderProfiles.deleteText', 'expenses.regenerateTitle', 'expenses.regenerateText', 'settingsPage.accountantLinkCopyTitle']
+  const keys = ['common.dialog.ok', 'common.dialog.copy', 'common.dialog.copyManually', 'invoiceForm.lock.stornoTitle', 'invoiceForm.lock.stornoText', 'invoiceForm.lock.stornoAction', 'invoiceForm.lock.stornoDismiss', 'invoiceForm.copyLinkTitle', 'recurringList.deleteTitle', 'recurringList.deleteText', 'senderProfiles.deleteTitle', 'senderProfiles.deleteText', 'expenses.regenerateTitle', 'expenses.regenerateText', 'settingsPage.accountantLinkCopyTitle', 'settingsPage.accountantLinkRevokeTitle', 'settingsPage.accountantLinkRevokeText', 'settingsPage.accountantLinkKeep', 'settingsPage.accountantLinkRenewTitle', 'settingsPage.accountantLinkRenewText']
   for (const file of fs.readdirSync('src/i18n/messages').filter(f => f.endsWith('.json'))) {
     const messages = JSON.parse(fs.readFileSync(path.join('src/i18n/messages', file), 'utf8'))
     for (const key of keys) {

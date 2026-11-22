@@ -2167,7 +2167,12 @@
     "accountantLinkRevoke": "Révoquer le lien",
     "accountantLinkCopy": "Copier",
     "accountantLinkCopied": "Copié",
-    "accountantLinkCopyTitle": "Copiez le lien pour le comptable"
+    "accountantLinkCopyTitle": "Copiez le lien pour le comptable",
+    "accountantLinkRevokeTitle": "Révoquer le lien pour le comptable ?",
+    "accountantLinkRevokeText": "Votre comptable ne pourra plus accéder aux documents avec le lien actuel. Action irréversible, mais vous pouvez créer un nouveau lien à tout moment.",
+    "accountantLinkKeep": "Garder le lien",
+    "accountantLinkRenewTitle": "Créer un nouveau lien pour le comptable ?",
+    "accountantLinkRenewText": "Le lien actuel cessera de fonctionner et votre comptable aura besoin du nouveau. Action irréversible."
   },
   "support": {
     "types": {

@@ -2167,7 +2167,12 @@
     "accountantLinkRevoke": "Link intrekken",
     "accountantLinkCopy": "Kopiëren",
     "accountantLinkCopied": "Gekopieerd",
-    "accountantLinkCopyTitle": "Kopieer de link voor je boekhouder"
+    "accountantLinkCopyTitle": "Kopieer de link voor je boekhouder",
+    "accountantLinkRevokeTitle": "Link voor je boekhouder intrekken?",
+    "accountantLinkRevokeText": "Je boekhouder kan de documenten niet meer openen via de huidige link. Dit kan niet ongedaan worden, maar je kunt altijd een nieuwe link maken.",
+    "accountantLinkKeep": "Link behouden",
+    "accountantLinkRenewTitle": "Nieuwe link voor je boekhouder maken?",
+    "accountantLinkRenewText": "De huidige link werkt dan niet meer en je boekhouder heeft de nieuwe nodig. Dit kan niet ongedaan worden."
   },
   "support": {
     "types": {

@@ -2167,7 +2167,12 @@
     "accountantLinkRevoke": "Link widerrufen",
     "accountantLinkCopy": "Kopieren",
     "accountantLinkCopied": "Kopiert",
-    "accountantLinkCopyTitle": "Link für die Buchhaltung kopieren"
+    "accountantLinkCopyTitle": "Link für die Buchhaltung kopieren",
+    "accountantLinkRevokeTitle": "Link für die Buchhaltung widerrufen?",
+    "accountantLinkRevokeText": "Deine Buchhaltung kann die Unterlagen über den aktuellen Link nicht mehr öffnen. Das lässt sich nicht rückgängig machen, du kannst aber jederzeit einen neuen Link erstellen.",
+    "accountantLinkKeep": "Link behalten",
+    "accountantLinkRenewTitle": "Neuen Link für die Buchhaltung erstellen?",
+    "accountantLinkRenewText": "Der aktuelle Link funktioniert dann nicht mehr, deine Buchhaltung braucht den neuen. Das lässt sich nicht rückgängig machen."
   },
   "support": {
     "types": {
