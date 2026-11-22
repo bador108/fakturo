@@ -10,16 +10,16 @@ import { CountrySwitcher } from '@/components/i18n/CountrySwitcher'
 import { NAV_ITEMS, resolveNav, type NavItemId } from '@/lib/site-nav'
 import { cn } from '@/lib/utils'
 
-// Stejné tokeny jako zbytek marketingu (viz page.tsx / PublicFooter) — appka
-// vlastní bg-brand/ink/paper v tailwind.config je pro dashboard (skoro černá),
-// sem nepatří.
+// Varianta B: plovoucí pilulka, po posunu se zúží a ztmavne, CTA je zelené na bílém.
 const C = {
-  surface: 'rgba(255,252,246,0.86)',
-  chip: '#fffcf6',
+  cream: 'rgba(255,252,246,0.9)',
   ink: '#0c0c0e',
   muted: '#6b7280',
   primary: '#15803d',
-  border: 'rgba(220,215,200,0.7)',
+  line: 'rgba(220,215,200,0.85)',
+  dark: 'rgba(12,12,14,0.92)',
+  darkLine: 'rgba(255,255,255,0.08)',
+  lightText: 'rgba(255,255,255,0.72)',
 }
 
 type MenuId = 'features' | 'audience' | 'resources'
@@ -30,13 +30,14 @@ const MENU_LABEL: Record<MenuId, 'features' | 'menuAudience' | 'menuResources'> 
 
 // Rozbalovací menu na počítači: otevře se najetím i kliknutím, ovládá se šipkami, Esc ho zavře
 // a vrátí fokus na tlačítko. Odkazy uvnitř jsou obyčejné <a>, takže fungují i bez JavaScriptu v indexu.
-function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent }: {
+function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent, invert }: {
   id: MenuId
   items: NavItemId[]
   open: boolean
   onOpen: () => void
   onClose: () => void
   isCurrent: (href: string) => boolean
+  invert: boolean
 }) {
   const t = useTranslations('nav')
   const panelId = useId()
@@ -70,6 +71,8 @@ function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent }: {
     }
   }
 
+  const triggerColor = open || hasCurrent ? (invert ? '#fff' : C.ink) : (invert ? C.lightText : C.muted)
+
   return (
     <div
       ref={wrapRef}
@@ -85,8 +88,11 @@ function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent }: {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => (open ? onClose() : onOpen())}
-        className="fk-nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-black/[0.04]"
-        style={{ color: open || hasCurrent ? C.ink : C.muted, background: open ? C.chip : undefined }}
+        className={cn(
+          'fk-nav-trigger inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150',
+          invert ? 'hover:bg-white/[0.12]' : 'hover:bg-black/[0.04]',
+        )}
+        style={{ color: triggerColor, background: open ? (invert ? 'rgba(255,255,255,0.12)' : 'rgba(255,252,246,1)') : undefined }}
       >
         {t(MENU_LABEL[id])}
         <ChevronDown size={14} aria-hidden="true" className="transition-transform duration-200" style={{ transform: open ? 'rotate(180deg)' : 'none' }} />
@@ -98,7 +104,7 @@ function DesktopMenu({ id, items, open, onOpen, onClose, isCurrent }: {
         >
           <ul
             className="m-0 list-none rounded-2xl border bg-white p-2"
-            style={{ borderColor: C.border, boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45), 0 2px 8px rgba(20,23,17,0.06)' }}
+            style={{ borderColor: C.line, boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45), 0 2px 8px rgba(20,23,17,0.06)' }}
           >
             {items.map(item => (
               <li key={item}>
@@ -137,7 +143,7 @@ export function SiteNav() {
   const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -163,36 +169,80 @@ export function SiteNav() {
   }, [mobileOpen, openMenu])
 
   const isCurrent = useCallback((href: string) => pathname === href, [pathname])
-  const shadow = scrolled ? '0 8px 30px -14px rgba(20,23,17,0.5)' : '0 8px 30px -18px rgba(20,23,17,0.45)'
+  const compact = scrolled
+  const invert = compact
 
   const plainLink = (id: NavItemId) => (
     <Link
       key={id}
       href={NAV_ITEMS[id].href}
       aria-current={isCurrent(NAV_ITEMS[id].href) ? 'page' : undefined}
-      className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150 hover:bg-black/[0.04]"
-      style={{ color: isCurrent(NAV_ITEMS[id].href) ? C.ink : C.muted }}
+      className={cn(
+        'whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-150',
+        invert ? 'hover:bg-white/[0.12]' : 'hover:bg-black/[0.04]',
+      )}
+      style={{ color: isCurrent(NAV_ITEMS[id].href) ? (invert ? '#fff' : C.ink) : (invert ? C.lightText : C.muted) }}
     >
       {t(id === 'pricing' ? 'pricing' : `items.${id}.title`)}
     </Link>
   )
 
-  const ctaClass = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 sm:px-4'
-  const ctaStyle = { background: C.primary, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }
+  const ctaClass = cn(
+    'inline-flex items-center justify-center whitespace-nowrap rounded-full font-semibold transition-[padding,font-size,background,color,transform] duration-200 ease-out',
+    compact ? 'px-3 py-[7px] text-[13px]' : 'px-3.5 py-2 text-sm',
+    !compact && 'hover:-translate-y-0.5',
+  )
+  const ctaStyle = compact
+    ? { background: '#fff', color: C.primary }
+    : { background: C.primary, color: '#fff', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)' }
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 px-3 transition-[padding-top] duration-200" style={{ paddingTop: scrolled ? 8 : 12 }}>
+    <header
+      ref={headerRef}
+      data-nav="b"
+      data-scrolled={compact || undefined}
+      data-mobile-open={mobileOpen || undefined}
+      className="sticky top-0 z-40"
+      style={{
+        padding: compact ? '6px 12px 8px' : '14px 16px 16px',
+        transition: 'padding 220ms ease',
+      }}
+    >
       <nav
         aria-label={t('mainLabel')}
-        className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border backdrop-blur-md transition-shadow duration-200"
-        style={{ background: C.surface, borderColor: C.border, boxShadow: shadow, padding: '6px 6px 6px 16px' }}
+        className="mx-auto flex items-center justify-between gap-2 rounded-full border backdrop-blur-[18px]"
+        style={{
+          // Po posunu je lišta užší než v čistém náhledu (tam stačily 3 odkazy).
+          // Tady musí zůstat i rozbalovací menu, přepínač jazyka a CTA, proto 860 / 1080.
+          maxWidth: compact ? 860 : 1080,
+          background: compact ? C.dark : C.cream,
+          color: compact ? '#fff' : C.ink,
+          borderColor: compact ? C.darkLine : C.line,
+          boxShadow: compact ? '0 10px 30px -16px rgba(12,12,14,0.8)' : '0 10px 36px -20px rgba(20,23,17,0.45)',
+          padding: compact ? '5px 6px 5px 14px' : '7px 8px 7px 18px',
+          transition: 'max-width 220ms ease, background 220ms ease, padding 220ms ease, box-shadow 220ms ease, border-color 220ms ease',
+        }}
       >
         <Link href="/" className="flex shrink-0 items-center" style={{ textDecoration: 'none' }} aria-label={tc('homeAria')}>
-          <Image src="/logo.png" alt="Fakturo" width={130} height={26} className="hidden h-6 w-auto min-[420px]:block" />
-          <Image src="/icon.png" alt="Fakturo" width={28} height={28} className="h-7 w-7 min-[420px]:hidden" />
+          <Image
+            src="/logo.png"
+            alt="Fakturo"
+            width={130}
+            height={26}
+            className="hidden w-auto min-[420px]:block"
+            style={{ height: compact ? 20 : 26, width: 'auto', filter: invert ? 'brightness(0) invert(1)' : 'none', transition: 'height 220ms ease' }}
+          />
+          <Image
+            src="/icon.png"
+            alt="Fakturo"
+            width={28}
+            height={28}
+            className="min-[420px]:hidden"
+            style={{ height: compact ? 22 : 28, width: compact ? 22 : 28, filter: invert ? 'brightness(0) invert(1)' : 'none' }}
+          />
         </Link>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <div className="hidden items-center gap-0.5 min-[960px]:flex">
           {entries.map(entry => entry.kind === 'link'
             ? plainLink(entry.id)
             : (
@@ -204,19 +254,24 @@ export function SiteNav() {
                 onOpen={() => setOpenMenu(entry.id)}
                 onClose={() => setOpenMenu(cur => (cur === entry.id ? null : cur))}
                 isCurrent={isCurrent}
+                invert={invert}
               />
             ))}
         </div>
 
         <div className="flex items-center gap-1.5">
           {/* Jazyk a země vždy nahoře — na mobilu jen vlajka */}
-          <CountrySwitcher className="sm:hidden" compact />
-          <CountrySwitcher className="hidden sm:block" />
+          <CountrySwitcher className={cn('fk-nav-switcher sm:hidden', invert && 'fk-nav-switcher-invert')} compact />
+          <CountrySwitcher className={cn('fk-nav-switcher hidden sm:block', invert && 'fk-nav-switcher-invert')} />
           {isSignedIn ? (
             <Link href="/dashboard" className={ctaClass} style={ctaStyle}>{t('dashboard')}</Link>
           ) : (
             <>
-              <Link href="/sign-in" className="hidden whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-150 hover:text-black sm:inline-block" style={{ color: C.muted }}>
+              <Link
+                href="/sign-in"
+                className="hidden whitespace-nowrap px-2 py-2 text-[13px] font-medium transition-colors duration-150 min-[960px]:inline-block"
+                style={{ color: invert ? C.lightText : C.muted }}
+              >
                 {t('signIn')}
               </Link>
               <Link href="/sign-up" className={ctaClass} style={ctaStyle}>{t('signUp')}</Link>
@@ -229,8 +284,11 @@ export function SiteNav() {
             aria-controls={mobileId}
             aria-label={mobileOpen ? t('closeMenu') : t('openMenu')}
             onClick={() => setMobileOpen(o => !o)}
-            className="flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-150 hover:bg-black/[0.05] lg:hidden"
-            style={{ color: C.ink }}
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full transition-colors duration-150 min-[960px]:hidden"
+            style={{
+              color: invert ? '#fff' : C.ink,
+              background: invert ? 'rgba(255,255,255,0.08)' : 'transparent',
+            }}
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
@@ -240,17 +298,21 @@ export function SiteNav() {
       {mobileOpen && (
         <div
           id={mobileId}
-          className="fk-nav-panel mx-auto mt-2 max-h-[calc(100dvh-84px)] max-w-6xl overflow-y-auto overscroll-contain rounded-3xl border bg-white p-2 lg:hidden"
-          style={{ borderColor: C.border, boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45)' }}
+          className="fk-nav-panel nav-b-mobile mx-auto mt-2 max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain rounded-3xl border bg-white p-2 min-[960px]:hidden"
+          style={{
+            maxWidth: compact ? 860 : 1080,
+            borderColor: C.line,
+            boxShadow: '0 24px 60px -24px rgba(20,23,17,0.45)',
+          }}
         >
           <ul className="m-0 list-none p-0">
             {entries.map(entry => (
-              <li key={entry.id} className="border-b last:border-b-0" style={{ borderColor: '#f0eee7' }}>
+              <li key={entry.id}>
                 {entry.kind === 'link' ? (
                   <Link
                     href={NAV_ITEMS[entry.id].href}
                     aria-current={isCurrent(NAV_ITEMS[entry.id].href) ? 'page' : undefined}
-                    className="block rounded-xl px-3 py-3.5 text-base font-semibold"
+                    className="block rounded-xl px-4 py-3.5 text-base font-semibold"
                     style={{ color: C.ink }}
                   >
                     {t(entry.id === 'pricing' ? 'pricing' : `items.${entry.id}.title`)}
@@ -262,7 +324,7 @@ export function SiteNav() {
                       aria-expanded={mobileSection === entry.id}
                       aria-controls={`${mobileId}-${entry.id}`}
                       onClick={() => setMobileSection(cur => (cur === entry.id ? null : entry.id))}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3.5 text-left text-base font-semibold"
+                      className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-base font-semibold"
                       style={{ color: C.ink }}
                     >
                       {t(MENU_LABEL[entry.id])}
@@ -275,7 +337,7 @@ export function SiteNav() {
                             <Link
                               href={NAV_ITEMS[item].href}
                               aria-current={isCurrent(NAV_ITEMS[item].href) ? 'page' : undefined}
-                              className="block rounded-xl px-3 py-2.5 active:bg-[#f4f2ec]"
+                              className="block rounded-xl px-4 py-2.5 active:bg-[#f4f2ec]"
                             >
                               <span className="block text-[15px] font-medium" style={{ color: C.ink }}>{t(`items.${item}.title`)}</span>
                               <span className="block text-[13px] leading-snug" style={{ color: C.muted }}>{t(`items.${item}.desc`)}</span>
@@ -289,18 +351,35 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-2 p-2 pt-3">
+          <div className="flex flex-col gap-2 p-2 pt-2">
             {isSignedIn ? (
-              <Link href="/dashboard" className={cn(ctaClass, 'justify-center py-3')} style={ctaStyle}>{t('dashboard')}</Link>
+              <Link href="/dashboard" className={cn(ctaClass, 'justify-center py-3 text-sm')} style={{ background: C.primary, color: '#fff' }}>{t('dashboard')}</Link>
             ) : (
               <>
-                <Link href="/sign-up" className={cn(ctaClass, 'justify-center py-3')} style={ctaStyle}>{t('signUp')}</Link>
-                <Link href="/sign-in" className="block rounded-full border py-3 text-center text-sm font-semibold" style={{ borderColor: C.border, color: C.ink }}>{t('signIn')}</Link>
+                <Link href="/sign-up" className={cn(ctaClass, 'justify-center py-3 text-sm')} style={{ background: C.primary, color: '#fff' }}>{t('signUp')}</Link>
+                <Link href="/sign-in" className="block rounded-full border py-3 text-center text-sm font-semibold" style={{ borderColor: C.line, color: C.ink }}>{t('signIn')}</Link>
               </>
             )}
           </div>
         </div>
       )}
+
+      <style>{`
+        [data-nav="b"][data-scrolled] .fk-nav-switcher button {
+          color: ${C.lightText};
+        }
+        [data-nav="b"][data-scrolled] .fk-nav-switcher button:hover {
+          background: rgba(255,255,255,0.12);
+        }
+        [data-nav="b"][data-scrolled] .fk-nav-switcher button svg {
+          color: ${C.lightText};
+        }
+        [data-nav="b"] a:focus-visible,
+        [data-nav="b"] button:focus-visible {
+          outline: 2px solid ${C.primary};
+          outline-offset: 2px;
+        }
+      `}</style>
     </header>
   )
 }

@@ -99,3 +99,15 @@ test('Faktík docks at the edge on the generator and the generator header leaves
   const generator = fs.readFileSync('src/components/generator/InvoiceGenerator.tsx', 'utf8')
   assert.ok(/pr-12 sm:px-4/.test(generator), 'hlavička generátoru nechává vpravo místo pro Faktíka')
 })
+
+test('Navbar B: floating pill darkens and narrows on scroll, CTA inverts, no emoji icon', () => {
+  const source = fs.readFileSync('src/components/layout/SiteNav.tsx', 'utf8')
+  assert.ok(source.includes('data-nav="b"'))
+  assert.ok(source.includes('data-scrolled={compact || undefined}'))
+  assert.ok(source.includes("window.scrollY > 24"))
+  assert.ok(source.includes("background: '#fff'") && source.includes('color: C.primary'), 'scrolled CTA is green on white')
+  assert.ok(source.includes('<Menu') && source.includes('<X '), 'hamburger uses an icon, not a character')
+  assert.doesNotMatch(source, /[☰✕❌]/)
+  assert.ok(source.includes('aria-expanded={mobileOpen}'))
+  assert.ok(source.includes("prefers-reduced-motion") || fs.readFileSync('src/app/globals.css', 'utf8').includes('prefers-reduced-motion'))
+})
