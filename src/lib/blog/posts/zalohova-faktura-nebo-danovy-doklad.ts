@@ -13,7 +13,7 @@ export const zalohovaFaktura: Post = {
   category: 'Základy fakturace',
   published: '2026-09-21',
   updated: '2026-11-24',
-  related: ['proforma-faktura', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
+  related: ['cenova-nabidka-vzor', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
   sources: [VAT_ADVANCES],
   blocks: [
     {
@@ -23,7 +23,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co je zálohová faktura' },
     {
       t: 'p',
-      text: 'Zálohová faktura, které se říká také [proforma](/blog/proforma-faktura), je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
+      text: 'Zálohová faktura, které se říká také [proforma](#proforma-v-mezinarodnim-obchode), je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
     },
     {
       t: 'figure',
@@ -59,6 +59,11 @@ export const zalohovaFaktura: Post = {
         ['DPH', 'Sama o sobě nezakládá povinnost přiznat daň', 'Stejně jako zálohová faktura', 'Daň se přiznává z přijaté částky, pokud je budoucí plnění dostatečně určité (§ 20a)'],
         ['Lhůta 15 dnů', 'Neuplatní se jen proto, že jde o výzvu k platbě', 'Neuplatní se jen proto, že jde o výzvu k platbě', 'U běžného tuzemského plnění zpravidla do 15 dnů od vzniku povinnosti přiznat daň, podle § 28'],
       ],
+    },
+    { t: 'h2', text: 'Proforma v mezinárodním obchodě' },
+    {
+      t: 'p',
+      text: 'Při vývozu zboží mimo EU se proforma faktura používá jako předběžný doklad. Odběratel podle ní vyřizuje dovozní povolení nebo akreditiv a celníci z ní vidí hodnotu zásilky, třeba u vzorků zdarma. Platba podle ní proběhnout nemusí.',
     },
     { t: 'h2', text: 'Co je daňový doklad' },
     {

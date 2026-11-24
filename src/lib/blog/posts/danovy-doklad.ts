@@ -22,7 +22,7 @@ export const danovyDoklad: Post = {
       items: [
         '**Faktura plátce DPH** – je daňovým dokladem, proto na ní bývá nadpis „Faktura – daňový doklad“',
         '**Faktura neplátce DPH** – daňovým dokladem pro účely DPH není, je to doklad pro daň z příjmů, viz [faktura pro neplátce DPH](/blog/faktura-neplatce-dph)',
-        '**Zálohová faktura** – není daňový doklad, je to jen výzva k platbě, viz [proforma faktura](/blog/proforma-faktura)',
+        '**Zálohová faktura** – není daňový doklad, je to jen výzva k platbě, viz [zálohová faktura a proforma](/blog/zalohova-faktura-nebo-danovy-doklad)',
       ],
     },
     { t: 'h2', text: 'Kdo daňový doklad vystavuje' },

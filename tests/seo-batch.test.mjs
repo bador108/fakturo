@@ -230,7 +230,7 @@ test('llms.txt skips noindex articles and /cenik prints the annual prices in sta
 test('Page titles in search results stay within 60 characters', () => {
   const lengths = []
   // Slučované články (301 na jiný) se ve výsledcích nezobrazují, jejich titulek nehraje roli.
-  const retired = ['co-je-faktura.ts', 'faktura-excel-word.ts', 'faktura-online-zdarma-srovnani-2026.ts']
+  const retired = ['co-je-faktura.ts', 'faktura-excel-word.ts', 'faktura-online-zdarma-srovnani-2026.ts', 'proforma-faktura.ts']
   for (const file of fs.readdirSync('src/lib/blog/posts').filter(f => !retired.includes(f))) {
     const match = fs.readFileSync(path.join('src/lib/blog/posts', file), 'utf8').match(/seoTitle: '([^']*)'/)
     if (match) lengths.push([file, match[1]])

@@ -46,7 +46,6 @@ export const posts: Post[] = [
   nalezitostiFaktury,
   fakturaNeplatceDph,
   cislovaniFaktur,
-  proformaFaktura,
   zalohovaFaktura,
   elektronickaFaktura,
   fakturaVMobilu,
@@ -72,7 +71,7 @@ export const posts: Post[] = [
   vydajeOsvc,
 ]
 
-export const redirectedPosts: Post[] = [fakturaZdarmaSrovnani, fakturaExcelWord, coJeFaktura]
+export const redirectedPosts: Post[] = [fakturaZdarmaSrovnani, fakturaExcelWord, coJeFaktura, proformaFaktura]
 export const redirectedBlogSlugs: readonly string[] = REDIRECTED_BLOG_SLUGS
 
 export function getPost(slug: string): Post | undefined {

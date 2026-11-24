@@ -10,7 +10,7 @@ export const cenovaNabidka: Post = {
     'Cenová nabídka s jasnou cenou a rozsahem je podle občanského zákoníku návrhem na uzavření smlouvy. Když ji klient v době platnosti přijme, smlouva vznikne a cena tě váže. Pokud má zůstat nezávazná, napiš to do ní výslovně a vždy uveď platnost, obvykle 14 až 30 dní.',
   category: 'Zakázky a klienti',
   published: '2026-10-13',
-  related: ['proforma-faktura', 'jak-vystavit-fakturu', 'splatnost-faktury'],
+  related: ['zalohova-faktura-nebo-danovy-doklad', 'jak-vystavit-fakturu', 'splatnost-faktury'],
   blocks: [
     {
       t: 'p',
@@ -62,7 +62,7 @@ export const cenovaNabidka: Post = {
       t: 'ol',
       items: [
         'Nech si přijetí potvrdit písemně, stačí e-mail.',
-        'Pošli [zálohovou fakturu](/blog/proforma-faktura), pokud jste se na záloze domluvili.',
+        'Pošli [zálohovou fakturu](/blog/zalohova-faktura-nebo-danovy-doklad), pokud jste se na záloze domluvili.',
         'Po dodání vystav fakturu se stejnými položkami a cenou. Jak na to, popisuje [návod k vystavení faktury](/blog/jak-vystavit-fakturu).',
       ],
     },
