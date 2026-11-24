@@ -1186,6 +1186,8 @@
     "pdfFailed": "The PDF couldn’t be generated",
     "emailMissing": "Email is missing",
     "sendFailed": "The invoice couldn’t be sent",
+    "emailInvalid": "Enter one valid email address.",
+    "sendLimit": "You have reached the limit for sending invoices. Please try again later or contact us.",
     "recurringMailFailedTitle": "An invoice couldn’t be sent by email",
     "recurringMailFailed": "Recurring invoice no. {number} ({client}) was issued, but sending it by email failed. Please send it manually.",
     "userCreateFailed": "Your account couldn’t be created.",
@@ -1224,7 +1226,7 @@
     "importFailed": "The import couldn’t be saved",
     "templatesPro": "Item templates are part of the Pro plan.",
     "logoPro": "An invoice logo is part of the Start and Pro plans.",
-    "logoFormats": "Supported formats: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Supported formats: PNG, JPG, WEBP",
     "logoTooLarge": "A logo can be at most 2 MB",
     "logoUploadFailed": "The logo couldn’t be uploaded",
     "recurringPro": "Recurring invoices are part of the Pro plan.",
@@ -2567,6 +2569,8 @@
     "unavailableBody": "We haven't reserved a code for you. Once we can check availability, the current offer will appear here.",
     "browsePlans": "See plans",
     "retry": "Check availability again",
-    "retrying": "Checking availability"
+    "retrying": "Checking availability",
+    "signInForCodes": "Codes left: {count}. Codes are shown only to a signed-in account. Sign up or sign in and they will appear here.",
+    "signInForCodesCta": "Sign in to see the codes"
   }
 }

@@ -13,7 +13,7 @@ import styles from './ProMonthOffer.module.css'
 
 const offerFont = localFont({ src: '../../app/fonts/GeistVF.woff', display: 'swap', weight: '100 900' })
 
-const UNAVAILABLE: Offer = { status: 'unavailable', codes: [], total: 5, monthlyAmount: 0, currency: 'CZK' }
+const UNAVAILABLE: Offer = { status: 'unavailable', codes: [], remaining: 0, total: 5, monthlyAmount: 0, currency: 'CZK' }
 const CODE = /^FAKTURO-[A-Z0-9]{6}$/
 const DISMISS_KEY = 'fakturo:pro-month-offer-dismissed:v1'
 
@@ -22,11 +22,14 @@ function readOffer(value: unknown): Offer {
   const offer = value as Partial<Offer>
   if (!['available', 'exhausted', 'unavailable'].includes(offer.status ?? '') || offer.currency !== 'CZK' ||
     offer.total !== 5 || !Array.isArray(offer.codes) || offer.codes.length > offer.total ||
+    !Number.isSafeInteger(offer.remaining) || Number(offer.remaining) < 0 || Number(offer.remaining) > offer.total ||
+    (offer.codes.length > 0 && offer.codes.length !== offer.remaining) ||
     !offer.codes.every(code => typeof code === 'string' && CODE.test(code)) ||
     new Set(offer.codes).size !== offer.codes.length || typeof offer.monthlyAmount !== 'number' ||
     !Number.isFinite(offer.monthlyAmount) || offer.monthlyAmount < 0) return UNAVAILABLE
-  if (offer.status === 'available' && (!offer.codes.length || offer.monthlyAmount <= 0)) return UNAVAILABLE
-  if (offer.status !== 'available' && offer.codes.length) return UNAVAILABLE
+  // Anonymous visitors get the remaining count without codes; codes need a signed-in account.
+  if (offer.status === 'available' && (!offer.remaining || offer.monthlyAmount <= 0)) return UNAVAILABLE
+  if (offer.status !== 'available' && (offer.codes.length || offer.remaining)) return UNAVAILABLE
   return offer as Offer
 }
 
@@ -65,6 +68,9 @@ export function ProMonthOffer() {
   const available = offer?.status === 'available'
   const exhausted = offer?.status === 'exhausted'
   const checkout = signedIn ? PRO_MONTH_CHECKOUT : authReturnHref('/sign-up', PRO_MONTH_CHECKOUT)
+  // After signing up or in, the visitor comes back to the homepage, where the codes appear.
+  const signInForCodes = authReturnHref('/sign-up', '/')
+  const showCodes = Boolean(offer?.codes.length)
   const monthlyPrice = offer?.monthlyAmount
     ? formatMoney(locale, offer.monthlyAmount, offer.currency)
     : ''
@@ -277,6 +283,7 @@ export function ProMonthOffer() {
 
           {available ? <>
             <div className={styles.priceLine}><strong>{zeroPrice}</strong><span>{t('priceFirst')}</span><span className={styles.priceDivider} aria-hidden="true" /><span>{t('priceThen', { price: monthlyPrice })}</span></div>
+            {showCodes ? <>
             <div className={styles.codeList} aria-label={t('codesLabel')}>
               {offer.codes.map((code, index) => <div key={code} className={`${styles.codeRow} ${copied === code ? styles.codeCopied : ''}`}>
                 <span className={styles.codeIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -296,6 +303,10 @@ export function ProMonthOffer() {
             </div>
             <div className={styles.notice} role="status" aria-live="polite">{notice || t('noticeDefault')}</div>
             <Link href={checkout} prefetch={false} className={styles.checkoutButton}>{t('checkout')} <ArrowRight size={17} aria-hidden="true" /></Link>
+            </> : <>
+            <div className={styles.notice} role="status" aria-live="polite">{t('signInForCodes', { count: offer.remaining })}</div>
+            <Link href={signInForCodes} prefetch={false} className={styles.checkoutButton}>{t('signInForCodesCta')} <ArrowRight size={17} aria-hidden="true" /></Link>
+            </>}
             <p className={styles.terms}>{t('terms', { price: monthlyPrice })}</p>
           </> : <div className={styles.unavailableState}>
             <p>{exhausted ? t('exhaustedBody') : t('unavailableBody')}</p>

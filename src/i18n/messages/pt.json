@@ -1143,6 +1143,8 @@
     "pdfFailed": "Não foi possível gerar o PDF",
     "emailMissing": "Falta o e-mail",
     "sendFailed": "Não foi possível enviar a fatura",
+    "emailInvalid": "Indica um único endereço de e-mail válido.",
+    "sendLimit": "Atingiste o limite de envio de faturas. Tenta novamente mais tarde ou escreve-nos.",
     "recurringMailFailedTitle": "Não foi possível enviar uma fatura por e-mail",
     "recurringMailFailed": "A fatura recorrente n.º {number} ({client}) foi emitida, mas não foi possível enviá-la por e-mail. Por favor, envia-a manualmente.",
     "userCreateFailed": "Não foi possível criar a tua conta.",
@@ -1181,7 +1183,7 @@
     "importFailed": "Não foi possível guardar a importação",
     "templatesPro": "Os modelos de itens fazem parte do plano Pro.",
     "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
-    "logoFormats": "Formatos suportados: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Formatos suportados: PNG, JPG, WEBP",
     "logoTooLarge": "Um logótipo pode ter, no máximo, 2 MB",
     "logoUploadFailed": "Não foi possível carregar o logótipo",
     "recurringPro": "As faturas recorrentes fazem parte do plano Pro.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Não reservámos nenhum código para ti. Quando for possível verificar a disponibilidade, verás aqui a oferta atual.",
     "browsePlans": "Ver os planos",
     "retry": "Verificar novamente a disponibilidade",
-    "retrying": "A verificar a disponibilidade"
+    "retrying": "A verificar a disponibilidade",
+    "signInForCodes": "Códigos restantes: {count}. Os códigos só aparecem para uma conta com sessão iniciada. Regista-te ou inicia sessão e eles aparecem aqui.",
+    "signInForCodesCta": "Inicia sessão para ver os códigos"
   }
 }

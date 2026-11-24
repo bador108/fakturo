@@ -37,8 +37,8 @@ const promotions = () => pure.PRO_MONTH_CODES.map((code, index) => ({ id: `promo
   promotion: { type: 'coupon', coupon: coupon() }, restrictions: { first_time_transaction: false, minimum_amount: null, minimum_amount_currency: null }, metadata: { private: 'not-public' } }))
 const evaluate = (promos = promotions(), selectedPrice = price()) => clone(pure.evaluateProMonthOffer(selectedPrice, promos, now))
 
-test('Only the five verified one-use campaign codes are public, with the regular monthly price in CZK', () => {
-  assert.deepEqual(evaluate(), { status: 'available', codes: clone(pure.PRO_MONTH_CODES), total: 5, monthlyAmount: 249, currency: 'CZK' })
+test('Only the five verified one-use campaign codes are evaluated as available, with the regular monthly price in CZK', () => {
+  assert.deepEqual(evaluate(), { status: 'available', codes: clone(pure.PRO_MONTH_CODES), remaining: 5, total: 5, monthlyAmount: 249, currency: 'CZK' })
   assert.equal(pure.PRO_MONTH_CHECKOUT, '/checkout?plan=pro&billing=monthly')
   assert.doesNotMatch(JSON.stringify(evaluate()), /promo_|coupon_|prod_|price_|metadata|not-public/)
   assert.equal(evaluate([...promotions(), { ...promotions()[0], code: 'NOT-A-CAMPAIGN-CODE' }]).status, 'unavailable')
@@ -246,26 +246,54 @@ test('A stalled provider is bounded by the overall deadline and cannot keep the 
   assert.equal(f.errors.length, 1)
 })
 
-test('The public GET returns only campaign facts with short caching and ignores arbitrary lookup input', async () => {
+function routeFixture(userId) {
   const expected = evaluate()
   let calls = 0
   const route = load('src/app/api/promotions/pro-month/route.ts', {
+    '@clerk/nextjs/server': { auth: async () => ({ userId }) },
     'next/server': { NextResponse: { json: (body, init) => Response.json(body, init) } },
     '@/lib/promotions/pro-month-server': { getProMonthOffer: async (...args) => { calls++; assert.equal(args.length, 0); return expected } },
+    '@/lib/promotions/pro-month': pure,
   })
-  const response = await route.GET(new Request('https://fakturo.test/api/promotions/pro-month?code=private-other-campaign'))
+  return { route, expected, calls: () => calls }
+}
+
+test('Anonymous visitors get campaign status and the remaining count, never the codes', async () => {
+  const f = routeFixture(null)
+  const response = await f.route.GET(new Request('https://fakturo.test/api/promotions/pro-month?code=private-other-campaign'))
   assert.equal(response.status, 200)
-  assert.deepEqual(await response.json(), expected)
-  assert.equal(response.headers.get('cache-control'), 'public, max-age=0, s-maxage=15, must-revalidate')
-  assert.equal(calls, 1)
-  assert.equal(route.POST, undefined)
+  const body = await response.json()
+  assert.deepEqual(body, { ...f.expected, codes: [] })
+  assert.equal(body.remaining, 5)
+  assert.doesNotMatch(JSON.stringify(body), /FAKTURO-[A-Z0-9]{6}/)
+  for (const code of pure.PRO_MONTH_CODES) assert.ok(!JSON.stringify(body).includes(code))
+  assert.equal(f.calls(), 1)
+  assert.equal(f.route.POST, undefined)
 })
 
-test('Only the exact GET status endpoint bypasses Clerk; other methods and paths keep the API boundary', () => {
+test('A signed-in account gets the codes, and per-user responses are never cached publicly', async () => {
+  const signedIn = routeFixture('user_member')
+  const response = await signedIn.route.GET(new Request('https://fakturo.test/api/promotions/pro-month'))
+  assert.deepEqual(await response.json(), signedIn.expected)
+  for (const r of [response, await routeFixture(null).route.GET(new Request('https://fakturo.test/api/promotions/pro-month'))]) {
+    assert.equal(r.headers.get('cache-control'), 'private, no-store')
+    assert.match(r.headers.get('vary') ?? '', /Cookie/)
+  }
+})
+
+test('visibleProMonthOffer strips codes for visitors and keeps unavailable offers empty', () => {
+  const offer = evaluate()
+  assert.deepEqual(clone(pure.visibleProMonthOffer(offer, false)), { ...offer, codes: [] })
+  assert.deepEqual(clone(pure.visibleProMonthOffer(offer, true)), offer)
+  assert.deepEqual(clone(pure.visibleProMonthOffer(pure.unavailableProMonthOffer(), true).codes), [])
+  assert.equal(pure.unavailableProMonthOffer().remaining, 0)
+})
+
+test('The promo status route no longer bypasses Clerk, so the route can see who is signed in', () => {
   let clerkCalls = 0
   const { default: middleware } = load('src/middleware.ts', {
-    '@clerk/nextjs/server': { clerkMiddleware: () => () => { clerkCalls++; throw new Error('Clerk boundary') }, createRouteMatcher: () => () => false },
-    'next/server': { NextResponse: { next: () => 'public-read' } },
+    '@clerk/nextjs/server': { clerkMiddleware: () => () => { clerkCalls++; return 'clerk' }, createRouteMatcher: () => () => false },
+    'next/server': { NextResponse: { next: () => 'bypass' } },
     'next-intl/middleware': { __esModule: true, default: () => () => 'localized' },
     '@/i18n/routing': { routing: {} },
     '@/lib/countries': { LOCALES: ['cs', 'en'], DEFAULT_LOCALE: 'cs' },
@@ -273,12 +301,24 @@ test('Only the exact GET status endpoint bypasses Clerk; other methods and paths
     '@/lib/seo/consolidations': { consolidationDestination: () => null },
     '@/lib/auth/return-to': { safeAuthReturnTo: () => '/dashboard' },
   })
-  const request = (pathname, method = 'GET') => ({ nextUrl: { pathname }, method })
-  assert.equal(middleware(request('/api/promotions/pro-month'), {}), 'public-read')
-  assert.equal(clerkCalls, 0)
-  for (const method of ['POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS']) assert.throws(() => middleware(request('/api/promotions/pro-month', method), {}), /Clerk boundary/)
-  for (const pathname of ['/api/promotions/pro-month/private', '/api/promotions/other', '/api/invoices']) assert.throws(() => middleware(request(pathname), {}), /Clerk boundary/)
-  assert.equal(clerkCalls, 8)
+  const request = (pathname, method = 'GET') => ({ nextUrl: { pathname }, method, cookies: { get: () => undefined }, headers: { get: () => null } })
+  for (const method of ['GET', 'POST']) assert.equal(middleware(request('/api/promotions/pro-month', method), {}), 'clerk')
+  assert.equal(clerkCalls, 2)
+  const source = fs.readFileSync('src/middleware.ts', 'utf8')
+  assert.doesNotMatch(source, /pathname === '\/api\/promotions\/pro-month'/)
+  // Public (not protected) so anonymous visitors still get the status; the route decides what they see.
+  assert.match(source, /'\/api\/promotions\/pro-month',/)
+})
+
+test('The homepage card asks visitors to sign in before showing codes and returns them to the homepage', () => {
+  const tsx = fs.readFileSync('src/components/home/ProMonthOffer.tsx', 'utf8')
+  assert.match(tsx, /authReturnHref\('\/sign-up', '\/'\)/)
+  assert.match(tsx, /t\('signInForCodes'/)
+  assert.match(tsx, /showCodes \?/)
+  const returnTo = load('src/lib/auth/return-to.ts')
+  assert.equal(returnTo.safeAuthReturnTo('/'), '/')
+  for (const value of ['//', '//attacker.test', '/\\attacker.test', '/?x=1', '/#a']) assert.equal(returnTo.safeAuthReturnTo(value), '/dashboard', value)
+  assert.equal(returnTo.authReturnHref('/sign-up', '/'), '/sign-up?returnTo=%2F')
 })
 
 test('the campaign card stays in the page under the hero and is not a fixed overlay', () => {

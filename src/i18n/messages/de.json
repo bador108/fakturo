@@ -1143,6 +1143,8 @@
     "pdfFailed": "Das PDF konnte nicht erstellt werden",
     "emailMissing": "E-Mail-Adresse fehlt",
     "sendFailed": "Die Rechnung konnte nicht gesendet werden",
+    "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+    "sendLimit": "Du hast das Limit für versendete Rechnungen erreicht. Bitte versuche es später erneut oder schreib uns.",
     "recurringMailFailedTitle": "Eine Rechnung konnte nicht per E-Mail gesendet werden",
     "recurringMailFailed": "Die wiederkehrende Rechnung Nr. {number} ({client}) wurde erstellt, aber der Versand per E-Mail ist fehlgeschlagen. Bitte sende sie manuell.",
     "userCreateFailed": "Dein Konto konnte nicht erstellt werden.",
@@ -1181,7 +1183,7 @@
     "importFailed": "Der Import konnte nicht gespeichert werden",
     "templatesPro": "Positionsvorlagen gehören zum Pro-Tarif.",
     "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
-    "logoFormats": "Unterstützte Formate: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Unterstützte Formate: PNG, JPG, WEBP",
     "logoTooLarge": "Ein Logo darf höchstens 2 MB groß sein",
     "logoUploadFailed": "Das Logo konnte nicht hochgeladen werden",
     "recurringPro": "Wiederkehrende Rechnungen gehören zum Pro-Tarif.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Wir haben keinen Code für dich reserviert. Sobald die Verfügbarkeit geprüft ist, siehst du hier das aktuelle Angebot.",
     "browsePlans": "Tarife ansehen",
     "retry": "Verfügbarkeit erneut prüfen",
-    "retrying": "Verfügbarkeit wird geprüft"
+    "retrying": "Verfügbarkeit wird geprüft",
+    "signInForCodes": "Verbleibende Codes: {count}. Die Codes sehen nur angemeldete Konten. Registriere dich oder melde dich an, dann erscheinen sie hier.",
+    "signInForCodesCta": "Anmelden und Codes anzeigen"
   }
 }

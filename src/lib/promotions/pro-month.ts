@@ -2,7 +2,10 @@ import type Stripe from 'stripe'
 
 export type ProMonthOffer = {
   status: 'available' | 'exhausted' | 'unavailable'
+  /** Real codes only for a signed-in account; anonymous visitors always get an empty list. */
   codes: string[]
+  /** Number of codes that can still be redeemed, safe to show publicly. */
+  remaining: number
   total: number
   /** Regular monthly price in CZK, not Stripe's minor currency units. */
   monthlyAmount: number
@@ -19,7 +22,15 @@ export const PRO_MONTH_CODES = [
 ] as const
 
 export function unavailableProMonthOffer(): ProMonthOffer {
-  return { status: 'unavailable', codes: [], total: PRO_MONTH_CODES.length, monthlyAmount: 0, currency: 'CZK' }
+  return { status: 'unavailable', codes: [], remaining: 0, total: PRO_MONTH_CODES.length, monthlyAmount: 0, currency: 'CZK' }
+}
+
+/**
+ * What one request may see. Anonymous visitors learn only whether the campaign runs and how
+ * many codes remain; the codes themselves require a signed-in account.
+ */
+export function visibleProMonthOffer(offer: ProMonthOffer, signedIn: boolean): ProMonthOffer {
+  return { ...offer, codes: signedIn ? [...offer.codes] : [] }
 }
 
 const isCount = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0
@@ -85,6 +96,7 @@ export function evaluateProMonthOffer(
   return {
     status: codes.length ? 'available' : exhausted === PRO_MONTH_CODES.length ? 'exhausted' : 'unavailable',
     codes,
+    remaining: codes.length,
     total: PRO_MONTH_CODES.length,
     monthlyAmount: codes.length || exhausted === PRO_MONTH_CODES.length ? price.unit_amount / 100 : 0,
     currency: 'CZK',

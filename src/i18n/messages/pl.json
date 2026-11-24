@@ -1143,6 +1143,8 @@
     "pdfFailed": "Nie udało się wygenerować pliku PDF",
     "emailMissing": "Brakuje adresu e-mail",
     "sendFailed": "Nie udało się wysłać faktury",
+    "emailInvalid": "Podaj jeden prawidłowy adres e-mail.",
+    "sendLimit": "Osiągnięto limit wysyłania faktur. Spróbuj ponownie później lub napisz do nas.",
     "recurringMailFailedTitle": "Nie udało się wysłać faktury e-mailem",
     "recurringMailFailed": "Wystawiono fakturę cykliczną nr {number} ({client}), ale wysłanie jej e-mailem nie powiodło się. Wyślij ją ręcznie.",
     "userCreateFailed": "Nie udało się utworzyć twojego konta.",
@@ -1181,7 +1183,7 @@
     "importFailed": "Nie udało się zapisać importu",
     "templatesPro": "Szablony pozycji są dostępne w ramach planu Pro.",
     "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
-    "logoFormats": "Obsługiwane formaty: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Obsługiwane formaty: PNG, JPG, WEBP",
     "logoTooLarge": "Logo może mieć maksymalnie 2 MB",
     "logoUploadFailed": "Nie udało się załadować logo",
     "recurringPro": "Faktury cykliczne są dostępne w ramach planu Pro.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Nie zarezerwowaliśmy Ci kodu. Gdy uda się sprawdzić dostępność, zobaczysz tu aktualną ofertę.",
     "browsePlans": "Zobacz plany",
     "retry": "Sprawdź dostępność ponownie",
-    "retrying": "Sprawdzamy dostępność"
+    "retrying": "Sprawdzamy dostępność",
+    "signInForCodes": "Pozostałe kody: {count}. Kody widzi tylko zalogowane konto. Zarejestruj się lub zaloguj, a pojawią się tutaj.",
+    "signInForCodesCta": "Zaloguj się, aby zobaczyć kody"
   }
 }
