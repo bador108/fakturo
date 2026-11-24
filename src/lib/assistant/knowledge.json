@@ -1059,6 +1059,8 @@
         "pdfFailed": "Nepodařilo se vygenerovat PDF",
         "emailMissing": "Chybí e-mail",
         "sendFailed": "Nepodařilo se odeslat fakturu",
+        "emailInvalid": "Zadej jednu platnou e-mailovou adresu.",
+        "sendLimit": "Dosáhl jsi limitu odeslaných faktur. Zkus to prosím později, nebo nám napiš.",
         "recurringMailFailedTitle": "Fakturu se nepodařilo odeslat e-mailem",
         "recurringMailFailed": "Pravidelná faktura č. {number} ({client}) byla vystavena, ale automatické odeslání e-mailem selhalo. Odešli ji prosím ručně.",
         "userCreateFailed": "Nepodařilo se vytvořit uživatele.",
@@ -1097,7 +1099,7 @@
         "importFailed": "Import se nepodařilo uložit",
         "templatesPro": "Šablony položek jsou součástí Pro plánu.",
         "logoPro": "Logo na faktuře je součástí plánů Start a Pro.",
-        "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Podporované formáty: PNG, JPG, WEBP",
         "logoTooLarge": "Logo může mít max. 2 MB",
         "logoUploadFailed": "Nahrání loga se nezdařilo",
         "recurringPro": "Opakující se faktury jsou součástí Pro plánu.",
@@ -2440,7 +2442,9 @@
         "unavailableBody": "Žádný kód jsme ti nezarezervovali. Po ověření tady uvidíš aktuální nabídku.",
         "browsePlans": "Prohlédnout tarify",
         "retry": "Ověřit dostupnost znovu",
-        "retrying": "Ověřujeme dostupnost"
+        "retrying": "Ověřujeme dostupnost",
+        "signInForCodes": "Volné kódy: {count}. Kódy uvidí jen přihlášený účet. Zaregistruj se nebo se přihlas a kódy se ti tady ukážou.",
+        "signInForCodesCta": "Přihlásit se a zobrazit kódy"
       }
     },
     "en": {
@@ -3322,6 +3326,8 @@
         "pdfFailed": "The PDF couldn’t be generated",
         "emailMissing": "Email is missing",
         "sendFailed": "The invoice couldn’t be sent",
+        "emailInvalid": "Enter one valid email address.",
+        "sendLimit": "You have reached the limit for sending invoices. Please try again later or contact us.",
         "recurringMailFailedTitle": "An invoice couldn’t be sent by email",
         "recurringMailFailed": "Recurring invoice no. {number} ({client}) was issued, but sending it by email failed. Please send it manually.",
         "userCreateFailed": "Your account couldn’t be created.",
@@ -3360,7 +3366,7 @@
         "importFailed": "The import couldn’t be saved",
         "templatesPro": "Item templates are part of the Pro plan.",
         "logoPro": "An invoice logo is part of the Start and Pro plans.",
-        "logoFormats": "Supported formats: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Supported formats: PNG, JPG, WEBP",
         "logoTooLarge": "A logo can be at most 2 MB",
         "logoUploadFailed": "The logo couldn’t be uploaded",
         "recurringPro": "Recurring invoices are part of the Pro plan.",
@@ -4703,7 +4709,9 @@
         "unavailableBody": "We haven't reserved a code for you. Once we can check availability, the current offer will appear here.",
         "browsePlans": "See plans",
         "retry": "Check availability again",
-        "retrying": "Checking availability"
+        "retrying": "Checking availability",
+        "signInForCodes": "Codes left: {count}. Codes are shown only to a signed-in account. Sign up or sign in and they will appear here.",
+        "signInForCodesCta": "Sign in to see the codes"
       }
     },
     "de": {
@@ -5542,6 +5550,8 @@
         "pdfFailed": "Das PDF konnte nicht erstellt werden",
         "emailMissing": "E-Mail-Adresse fehlt",
         "sendFailed": "Die Rechnung konnte nicht gesendet werden",
+        "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+        "sendLimit": "Du hast das Limit für versendete Rechnungen erreicht. Bitte versuche es später erneut oder schreib uns.",
         "recurringMailFailedTitle": "Eine Rechnung konnte nicht per E-Mail gesendet werden",
         "recurringMailFailed": "Die wiederkehrende Rechnung Nr. {number} ({client}) wurde erstellt, aber der Versand per E-Mail ist fehlgeschlagen. Bitte sende sie manuell.",
         "userCreateFailed": "Dein Konto konnte nicht erstellt werden.",
@@ -5580,7 +5590,7 @@
         "importFailed": "Der Import konnte nicht gespeichert werden",
         "templatesPro": "Positionsvorlagen gehören zum Pro-Tarif.",
         "logoPro": "Ein Rechnungslogo gehört zu den Tarifen Start und Pro.",
-        "logoFormats": "Unterstützte Formate: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Unterstützte Formate: PNG, JPG, WEBP",
         "logoTooLarge": "Ein Logo darf höchstens 2 MB groß sein",
         "logoUploadFailed": "Das Logo konnte nicht hochgeladen werden",
         "recurringPro": "Wiederkehrende Rechnungen gehören zum Pro-Tarif.",
@@ -6923,7 +6933,9 @@
         "unavailableBody": "Wir haben keinen Code für dich reserviert. Sobald die Verfügbarkeit geprüft ist, siehst du hier das aktuelle Angebot.",
         "browsePlans": "Tarife ansehen",
         "retry": "Verfügbarkeit erneut prüfen",
-        "retrying": "Verfügbarkeit wird geprüft"
+        "retrying": "Verfügbarkeit wird geprüft",
+        "signInForCodes": "Verbleibende Codes: {count}. Die Codes sehen nur angemeldete Konten. Registriere dich oder melde dich an, dann erscheinen sie hier.",
+        "signInForCodesCta": "Anmelden und Codes anzeigen"
       }
     },
     "fr": {
@@ -7762,6 +7774,8 @@
         "pdfFailed": "Le PDF n’a pas pu être généré",
         "emailMissing": "L’adresse e-mail est manquante",
         "sendFailed": "La facture n’a pas pu être envoyée",
+        "emailInvalid": "Saisis une seule adresse e-mail valide.",
+        "sendLimit": "Tu as atteint la limite d'envoi de factures. Réessaie plus tard ou écris-nous.",
         "recurringMailFailedTitle": "Une facture n’a pas pu être envoyée par e-mail",
         "recurringMailFailed": "La facture récurrente n° {number} ({client}) a été émise, mais son envoi par e-mail a échoué. Veuillez l’envoyer manuellement.",
         "userCreateFailed": "Votre compte n’a pas pu être créé.",
@@ -7800,7 +7814,7 @@
         "importFailed": "L’import n’a pas pu être enregistré",
         "templatesPro": "Les modèles de lignes font partie de la formule Pro.",
         "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
-        "logoFormats": "Formats pris en charge : PNG, JPG, SVG, WEBP",
+        "logoFormats": "Formats pris en charge : PNG, JPG, WEBP",
         "logoTooLarge": "Un logo peut peser 2 Mo au maximum",
         "logoUploadFailed": "Le logo n’a pas pu être importé",
         "recurringPro": "Les factures récurrentes font partie de la formule Pro.",
@@ -9143,7 +9157,9 @@
         "unavailableBody": "Aucun code n’a été réservé pour toi. Une fois la disponibilité vérifiée, l’offre actuelle s’affichera ici.",
         "browsePlans": "Voir les formules",
         "retry": "Vérifier à nouveau la disponibilité",
-        "retrying": "Vérification de la disponibilité"
+        "retrying": "Vérification de la disponibilité",
+        "signInForCodes": "Codes restants : {count}. Les codes ne s'affichent que pour un compte connecté. Inscris-toi ou connecte-toi pour les voir ici.",
+        "signInForCodesCta": "Se connecter pour voir les codes"
       }
     },
     "es": {
@@ -9982,6 +9998,8 @@
         "pdfFailed": "No se ha podido generar el PDF",
         "emailMissing": "Falta el correo electrónico",
         "sendFailed": "No se ha podido enviar la factura",
+        "emailInvalid": "Introduce una única dirección de correo válida.",
+        "sendLimit": "Has alcanzado el límite de envío de facturas. Vuelve a intentarlo más tarde o escríbenos.",
         "recurringMailFailedTitle": "No se ha podido enviar una factura por correo electrónico",
         "recurringMailFailed": "Se ha emitido la factura periódica n.º {number} ({client}), pero no se ha podido enviar por correo electrónico. Envíala manualmente, por favor.",
         "userCreateFailed": "No se ha podido crear tu cuenta.",
@@ -10020,7 +10038,7 @@
         "importFailed": "No se ha podido guardar la importación",
         "templatesPro": "Las plantillas de artículos forman parte del plan Pro.",
         "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
-        "logoFormats": "Formatos compatibles: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Formatos compatibles: PNG, JPG, WEBP",
         "logoTooLarge": "El logotipo no puede superar los 2 MB.",
         "logoUploadFailed": "No se ha podido subir el logotipo",
         "recurringPro": "Las facturas periódicas forman parte del plan Pro.",
@@ -11363,7 +11381,9 @@
         "unavailableBody": "No te hemos reservado ningún código. Cuando podamos comprobar la disponibilidad, verás aquí la oferta actual.",
         "browsePlans": "Ver tarifas",
         "retry": "Comprobar de nuevo la disponibilidad",
-        "retrying": "Comprobando la disponibilidad"
+        "retrying": "Comprobando la disponibilidad",
+        "signInForCodes": "Códigos disponibles: {count}. Los códigos solo se muestran a una cuenta con sesión iniciada. Regístrate o inicia sesión y aparecerán aquí.",
+        "signInForCodesCta": "Inicia sesión para ver los códigos"
       }
     },
     "it": {
@@ -12202,6 +12222,8 @@
         "pdfFailed": "Non è stato possibile generare il PDF",
         "emailMissing": "Manca l’indirizzo e-mail",
         "sendFailed": "Non è stato possibile inviare la fattura",
+        "emailInvalid": "Inserisci un solo indirizzo email valido.",
+        "sendLimit": "Hai raggiunto il limite di invio delle fatture. Riprova più tardi o scrivici.",
         "recurringMailFailedTitle": "Non è stato possibile inviare la fattura via e-mail",
         "recurringMailFailed": "È stata emessa la fattura ricorrente n. {number} ({client}), ma l’invio via e-mail non è andato a buon fine. Invia la fattura manualmente.",
         "userCreateFailed": "Non è stato possibile creare il tuo account.",
@@ -12240,7 +12262,7 @@
         "importFailed": "Non è stato possibile salvare l’importazione",
         "templatesPro": "I modelli di articoli fanno parte del piano Pro.",
         "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
-        "logoFormats": "Formati supportati: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Formati supportati: PNG, JPG, WEBP",
         "logoTooLarge": "Il logo non deve superare i 2 MB",
         "logoUploadFailed": "Non è stato possibile caricare il logo",
         "recurringPro": "Le fatture ricorrenti fanno parte del piano Pro.",
@@ -13583,7 +13605,9 @@
         "unavailableBody": "Non ti abbiamo riservato nessun codice. Quando potremo verificare la disponibilità, vedrai qui l’offerta attuale.",
         "browsePlans": "Vedi i piani",
         "retry": "Verifica di nuovo la disponibilità",
-        "retrying": "Verifica della disponibilità"
+        "retrying": "Verifica della disponibilità",
+        "signInForCodes": "Codici rimasti: {count}. I codici sono visibili solo a un account connesso. Registrati o accedi e compariranno qui.",
+        "signInForCodesCta": "Accedi per vedere i codici"
       }
     },
     "pl": {
@@ -14422,6 +14446,8 @@
         "pdfFailed": "Nie udało się wygenerować pliku PDF",
         "emailMissing": "Brakuje adresu e-mail",
         "sendFailed": "Nie udało się wysłać faktury",
+        "emailInvalid": "Podaj jeden prawidłowy adres e-mail.",
+        "sendLimit": "Osiągnięto limit wysyłania faktur. Spróbuj ponownie później lub napisz do nas.",
         "recurringMailFailedTitle": "Nie udało się wysłać faktury e-mailem",
         "recurringMailFailed": "Wystawiono fakturę cykliczną nr {number} ({client}), ale wysłanie jej e-mailem nie powiodło się. Wyślij ją ręcznie.",
         "userCreateFailed": "Nie udało się utworzyć twojego konta.",
@@ -14460,7 +14486,7 @@
         "importFailed": "Nie udało się zapisać importu",
         "templatesPro": "Szablony pozycji są dostępne w ramach planu Pro.",
         "logoPro": "Logo na fakturze jest częścią planów Start i Pro.",
-        "logoFormats": "Obsługiwane formaty: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Obsługiwane formaty: PNG, JPG, WEBP",
         "logoTooLarge": "Logo może mieć maksymalnie 2 MB",
         "logoUploadFailed": "Nie udało się załadować logo",
         "recurringPro": "Faktury cykliczne są dostępne w ramach planu Pro.",
@@ -15803,7 +15829,9 @@
         "unavailableBody": "Nie zarezerwowaliśmy Ci kodu. Gdy uda się sprawdzić dostępność, zobaczysz tu aktualną ofertę.",
         "browsePlans": "Zobacz plany",
         "retry": "Sprawdź dostępność ponownie",
-        "retrying": "Sprawdzamy dostępność"
+        "retrying": "Sprawdzamy dostępność",
+        "signInForCodes": "Pozostałe kody: {count}. Kody widzi tylko zalogowane konto. Zarejestruj się lub zaloguj, a pojawią się tutaj.",
+        "signInForCodesCta": "Zaloguj się, aby zobaczyć kody"
       }
     },
     "nl": {
@@ -16642,6 +16670,8 @@
         "pdfFailed": "De PDF kon niet worden gegenereerd",
         "emailMissing": "E-mail ontbreekt",
         "sendFailed": "De factuur kon niet worden verzonden",
+        "emailInvalid": "Vul één geldig e-mailadres in.",
+        "sendLimit": "Je hebt de limiet voor het versturen van facturen bereikt. Probeer het later opnieuw of neem contact met ons op.",
         "recurringMailFailedTitle": "Een factuur kon niet via e-mail worden verstuurd",
         "recurringMailFailed": "Er is een terugkerend factuurnummer {number} ({client}) aangemaakt, maar het versturen via e-mail is mislukt. Stuur het alsjeblieft handmatig.",
         "userCreateFailed": "Je account kon niet worden aangemaakt.",
@@ -16680,7 +16710,7 @@
         "importFailed": "De import kon niet worden opgeslagen",
         "templatesPro": "Itemsjablonen zitten in het ’Pro’-abonnement.",
         "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
-        "logoFormats": "Ondersteunde formaten: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Ondersteunde formaten: PNG, JPG, WEBP",
         "logoTooLarge": "Een logo mag maximaal 2 MB groot zijn",
         "logoUploadFailed": "Het logo kon niet worden geüpload",
         "recurringPro": "Terugkerende facturen zitten in het Pro-abonnement.",
@@ -18023,7 +18053,9 @@
         "unavailableBody": "We hebben geen code voor je gereserveerd. Zodra we de beschikbaarheid kunnen controleren, zie je hier de huidige aanbieding.",
         "browsePlans": "Bekijk de tarieven",
         "retry": "Beschikbaarheid opnieuw controleren",
-        "retrying": "Beschikbaarheid controleren"
+        "retrying": "Beschikbaarheid controleren",
+        "signInForCodes": "Resterende codes: {count}. De codes zijn alleen zichtbaar voor een ingelogd account. Registreer of log in en ze verschijnen hier.",
+        "signInForCodesCta": "Log in om de codes te zien"
       }
     },
     "pt": {
@@ -18862,6 +18894,8 @@
         "pdfFailed": "Não foi possível gerar o PDF",
         "emailMissing": "Falta o e-mail",
         "sendFailed": "Não foi possível enviar a fatura",
+        "emailInvalid": "Indica um único endereço de e-mail válido.",
+        "sendLimit": "Atingiste o limite de envio de faturas. Tenta novamente mais tarde ou escreve-nos.",
         "recurringMailFailedTitle": "Não foi possível enviar uma fatura por e-mail",
         "recurringMailFailed": "A fatura recorrente n.º {number} ({client}) foi emitida, mas não foi possível enviá-la por e-mail. Por favor, envia-a manualmente.",
         "userCreateFailed": "Não foi possível criar a tua conta.",
@@ -18900,7 +18934,7 @@
         "importFailed": "Não foi possível guardar a importação",
         "templatesPro": "Os modelos de itens fazem parte do plano Pro.",
         "logoPro": "Um logótipo de fatura faz parte dos planos Start e Pro.",
-        "logoFormats": "Formatos suportados: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Formatos suportados: PNG, JPG, WEBP",
         "logoTooLarge": "Um logótipo pode ter, no máximo, 2 MB",
         "logoUploadFailed": "Não foi possível carregar o logótipo",
         "recurringPro": "As faturas recorrentes fazem parte do plano Pro.",
@@ -20243,7 +20277,9 @@
         "unavailableBody": "Não reservámos nenhum código para ti. Quando for possível verificar a disponibilidade, verás aqui a oferta atual.",
         "browsePlans": "Ver os planos",
         "retry": "Verificar novamente a disponibilidade",
-        "retrying": "A verificar a disponibilidade"
+        "retrying": "A verificar a disponibilidade",
+        "signInForCodes": "Códigos restantes: {count}. Os códigos só aparecem para uma conta com sessão iniciada. Regista-te ou inicia sessão e eles aparecem aqui.",
+        "signInForCodesCta": "Inicia sessão para ver os códigos"
       }
     },
     "sk": {
@@ -21082,6 +21118,8 @@
         "pdfFailed": "PDF sa nepodarilo vygenerovať",
         "emailMissing": "Chýba e-mailová adresa",
         "sendFailed": "Faktúru nebolo možné odoslať",
+        "emailInvalid": "Zadaj jednu platnú e-mailovú adresu.",
+        "sendLimit": "Dosiahol si limit odoslaných faktúr. Skús to prosím neskôr alebo nám napíš.",
         "recurringMailFailedTitle": "Faktúru nebolo možné odoslať e-mailom",
         "recurringMailFailed": "Bola vystavená opakovaná faktúra č. {number} ({client}), ale jej odoslanie e-mailom sa nepodarilo. Prosím, odošlite ju ručne.",
         "userCreateFailed": "Váš účet sa nepodarilo vytvoriť.",
@@ -21120,7 +21158,7 @@
         "importFailed": "Import sa nepodarilo uložiť",
         "templatesPro": "Šablóny položiek sú súčasťou plánu „Pro“.",
         "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
-        "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
+        "logoFormats": "Podporované formáty: PNG, JPG, WEBP",
         "logoTooLarge": "Veľkosť loga nesmie presiahnuť 2 MB",
         "logoUploadFailed": "Logo sa nepodarilo nahrať",
         "recurringPro": "Opakované faktúry sú súčasťou plánu „Pro“.",
@@ -22463,7 +22501,9 @@
         "unavailableBody": "Žiadny kód sme ti nezarezervovali. Po overení tu uvidíš aktuálnu ponuku.",
         "browsePlans": "Prezrieť tarify",
         "retry": "Overiť dostupnosť znova",
-        "retrying": "Overujeme dostupnosť"
+        "retrying": "Overujeme dostupnosť",
+        "signInForCodes": "Voľné kódy: {count}. Kódy uvidí len prihlásený účet. Zaregistruj sa alebo sa prihlás a kódy sa ti tu zobrazia.",
+        "signInForCodesCta": "Prihlásiť sa a zobraziť kódy"
       }
     }
   },

@@ -1143,6 +1143,8 @@
     "pdfFailed": "Non è stato possibile generare il PDF",
     "emailMissing": "Manca l’indirizzo e-mail",
     "sendFailed": "Non è stato possibile inviare la fattura",
+    "emailInvalid": "Inserisci un solo indirizzo email valido.",
+    "sendLimit": "Hai raggiunto il limite di invio delle fatture. Riprova più tardi o scrivici.",
     "recurringMailFailedTitle": "Non è stato possibile inviare la fattura via e-mail",
     "recurringMailFailed": "È stata emessa la fattura ricorrente n. {number} ({client}), ma l’invio via e-mail non è andato a buon fine. Invia la fattura manualmente.",
     "userCreateFailed": "Non è stato possibile creare il tuo account.",
@@ -1181,7 +1183,7 @@
     "importFailed": "Non è stato possibile salvare l’importazione",
     "templatesPro": "I modelli di articoli fanno parte del piano Pro.",
     "logoPro": "Il logo sulla fattura è incluso nei piani Start e Pro.",
-    "logoFormats": "Formati supportati: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Formati supportati: PNG, JPG, WEBP",
     "logoTooLarge": "Il logo non deve superare i 2 MB",
     "logoUploadFailed": "Non è stato possibile caricare il logo",
     "recurringPro": "Le fatture ricorrenti fanno parte del piano Pro.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Non ti abbiamo riservato nessun codice. Quando potremo verificare la disponibilità, vedrai qui l’offerta attuale.",
     "browsePlans": "Vedi i piani",
     "retry": "Verifica di nuovo la disponibilità",
-    "retrying": "Verifica della disponibilità"
+    "retrying": "Verifica della disponibilità",
+    "signInForCodes": "Codici rimasti: {count}. I codici sono visibili solo a un account connesso. Registrati o accedi e compariranno qui.",
+    "signInForCodesCta": "Accedi per vedere i codici"
   }
 }

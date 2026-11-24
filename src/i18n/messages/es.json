@@ -1143,6 +1143,8 @@
     "pdfFailed": "No se ha podido generar el PDF",
     "emailMissing": "Falta el correo electrónico",
     "sendFailed": "No se ha podido enviar la factura",
+    "emailInvalid": "Introduce una única dirección de correo válida.",
+    "sendLimit": "Has alcanzado el límite de envío de facturas. Vuelve a intentarlo más tarde o escríbenos.",
     "recurringMailFailedTitle": "No se ha podido enviar una factura por correo electrónico",
     "recurringMailFailed": "Se ha emitido la factura periódica n.º {number} ({client}), pero no se ha podido enviar por correo electrónico. Envíala manualmente, por favor.",
     "userCreateFailed": "No se ha podido crear tu cuenta.",
@@ -1181,7 +1183,7 @@
     "importFailed": "No se ha podido guardar la importación",
     "templatesPro": "Las plantillas de artículos forman parte del plan Pro.",
     "logoPro": "El logotipo de la factura forma parte de los planes Start y Pro.",
-    "logoFormats": "Formatos compatibles: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Formatos compatibles: PNG, JPG, WEBP",
     "logoTooLarge": "El logotipo no puede superar los 2 MB.",
     "logoUploadFailed": "No se ha podido subir el logotipo",
     "recurringPro": "Las facturas periódicas forman parte del plan Pro.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "No te hemos reservado ningún código. Cuando podamos comprobar la disponibilidad, verás aquí la oferta actual.",
     "browsePlans": "Ver tarifas",
     "retry": "Comprobar de nuevo la disponibilidad",
-    "retrying": "Comprobando la disponibilidad"
+    "retrying": "Comprobando la disponibilidad",
+    "signInForCodes": "Códigos disponibles: {count}. Los códigos solo se muestran a una cuenta con sesión iniciada. Regístrate o inicia sesión y aparecerán aquí.",
+    "signInForCodesCta": "Inicia sesión para ver los códigos"
   }
 }

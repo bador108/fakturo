@@ -173,7 +173,7 @@ function ProfileForm({
                   <input
                     ref={logoInputRef}
                     type="file"
-                    accept="image/png,image/jpeg,image/svg+xml,image/webp"
+                    accept="image/png,image/jpeg,image/webp"
                     className="hidden"
                     onChange={e => { const f = e.target.files?.[0]; if (f) uploadLogo(f) }}
                   />

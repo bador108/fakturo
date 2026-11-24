@@ -1143,6 +1143,8 @@
     "pdfFailed": "De PDF kon niet worden gegenereerd",
     "emailMissing": "E-mail ontbreekt",
     "sendFailed": "De factuur kon niet worden verzonden",
+    "emailInvalid": "Vul één geldig e-mailadres in.",
+    "sendLimit": "Je hebt de limiet voor het versturen van facturen bereikt. Probeer het later opnieuw of neem contact met ons op.",
     "recurringMailFailedTitle": "Een factuur kon niet via e-mail worden verstuurd",
     "recurringMailFailed": "Er is een terugkerend factuurnummer {number} ({client}) aangemaakt, maar het versturen via e-mail is mislukt. Stuur het alsjeblieft handmatig.",
     "userCreateFailed": "Je account kon niet worden aangemaakt.",
@@ -1181,7 +1183,7 @@
     "importFailed": "De import kon niet worden opgeslagen",
     "templatesPro": "Itemsjablonen zitten in het ’Pro’-abonnement.",
     "logoPro": "Een factuurlogo zit in de Start- en Pro-pakketten.",
-    "logoFormats": "Ondersteunde formaten: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Ondersteunde formaten: PNG, JPG, WEBP",
     "logoTooLarge": "Een logo mag maximaal 2 MB groot zijn",
     "logoUploadFailed": "Het logo kon niet worden geüpload",
     "recurringPro": "Terugkerende facturen zitten in het Pro-abonnement.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "We hebben geen code voor je gereserveerd. Zodra we de beschikbaarheid kunnen controleren, zie je hier de huidige aanbieding.",
     "browsePlans": "Bekijk de tarieven",
     "retry": "Beschikbaarheid opnieuw controleren",
-    "retrying": "Beschikbaarheid controleren"
+    "retrying": "Beschikbaarheid controleren",
+    "signInForCodes": "Resterende codes: {count}. De codes zijn alleen zichtbaar voor een ingelogd account. Registreer of log in en ze verschijnen hier.",
+    "signInForCodesCta": "Log in om de codes te zien"
   }
 }

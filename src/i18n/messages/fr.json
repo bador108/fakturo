@@ -1143,6 +1143,8 @@
     "pdfFailed": "Le PDF n’a pas pu être généré",
     "emailMissing": "L’adresse e-mail est manquante",
     "sendFailed": "La facture n’a pas pu être envoyée",
+    "emailInvalid": "Saisis une seule adresse e-mail valide.",
+    "sendLimit": "Tu as atteint la limite d'envoi de factures. Réessaie plus tard ou écris-nous.",
     "recurringMailFailedTitle": "Une facture n’a pas pu être envoyée par e-mail",
     "recurringMailFailed": "La facture récurrente n° {number} ({client}) a été émise, mais son envoi par e-mail a échoué. Veuillez l’envoyer manuellement.",
     "userCreateFailed": "Votre compte n’a pas pu être créé.",
@@ -1181,7 +1183,7 @@
     "importFailed": "L’import n’a pas pu être enregistré",
     "templatesPro": "Les modèles de lignes font partie de la formule Pro.",
     "logoPro": "Un logo sur les factures fait partie des formules Start et Pro.",
-    "logoFormats": "Formats pris en charge : PNG, JPG, SVG, WEBP",
+    "logoFormats": "Formats pris en charge : PNG, JPG, WEBP",
     "logoTooLarge": "Un logo peut peser 2 Mo au maximum",
     "logoUploadFailed": "Le logo n’a pas pu être importé",
     "recurringPro": "Les factures récurrentes font partie de la formule Pro.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Aucun code n’a été réservé pour toi. Une fois la disponibilité vérifiée, l’offre actuelle s’affichera ici.",
     "browsePlans": "Voir les formules",
     "retry": "Vérifier à nouveau la disponibilité",
-    "retrying": "Vérification de la disponibilité"
+    "retrying": "Vérification de la disponibilité",
+    "signInForCodes": "Codes restants : {count}. Les codes ne s'affichent que pour un compte connecté. Inscris-toi ou connecte-toi pour les voir ici.",
+    "signInForCodesCta": "Se connecter pour voir les codes"
   }
 }

@@ -29,6 +29,10 @@ const logos = compile('src/lib/logoSources.ts')
 const accountInput = compile('src/lib/accountInput.ts', { '@/lib/countries': countries, '@/lib/logoSources': logos })
 const pricing = compile('src/lib/pricing.ts')
 const json = (body, init) => Response.json(body, init)
+const PNG_BYTES = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13])
+const JPEG_BYTES = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 16])
+const WEBP_BYTES = Uint8Array.from([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50])
+const SVG_BYTES = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')
 
 test('pricing FEATURES: logo starts at Start, templates/recurring stay Pro', () => {
   const logo = pricing.FEATURES.find(f => f.key === 'logo')
@@ -64,12 +68,13 @@ function uploadFixture(plan) {
     '@/lib/stripe': { getEffectivePlan: v => v },
     '@/lib/plan': { isPaid: p => p === 'start' || p === 'pro', isPro: p => p === 'pro' },
     '@/lib/apiLocale': { apiT: async () => key => key },
+    '@/lib/logoSources': logos,
   })
   return { api, uploads }
 }
 
 test('logo upload: Free denied, Start and Pro allowed', async () => {
-  const file = new File([Uint8Array.from([1, 2, 3])], 'logo.png', { type: 'image/png' })
+  const file = new File([PNG_BYTES], 'logo.png', { type: 'image/png' })
   const fd = () => { const f = new FormData(); f.append('file', file); return f }
 
   for (const plan of ['free']) {
@@ -142,4 +147,60 @@ test('PDF helper still accepts historical logo URLs regardless of plan', () => {
   assert.equal(logos.isInvoiceLogoUrl(logoUrl), true)
   assert.equal(logos.isPdfResourceAllowed(logoUrl, 'image'), true)
   assert.equal(logos.isInvoiceLogoUrl(otherLogo), true)
+})
+
+async function upload(plan, file) {
+  const { api, uploads } = uploadFixture(plan)
+  const fd = new FormData(); fd.append('file', file)
+  const res = await api.POST(new Request('https://fakturo.online/api/logo/upload', { method: 'POST', body: fd }))
+  return { res, uploads, body: await res.json() }
+}
+
+test('logo upload accepts PNG, JPEG and WebP by their real bytes and stores the detected type', async () => {
+  for (const [bytes, declared, ext, type] of [
+    [PNG_BYTES, 'image/png', 'png', 'image/png'],
+    [JPEG_BYTES, 'image/jpeg', 'jpg', 'image/jpeg'],
+    [WEBP_BYTES, 'image/webp', 'webp', 'image/webp'],
+    // A wrong or empty browser MIME does not matter; the content decides.
+    [PNG_BYTES, '', 'png', 'image/png'],
+  ]) {
+    const { res, uploads } = await upload('start', new File([bytes], 'logo', { type: declared }))
+    assert.equal(res.status, 200, type)
+    assert.match(uploads[0].path, new RegExp(`^user_owner/\\d+\\.${ext}$`))
+    assert.equal(uploads[0].opts.contentType, type)
+  }
+})
+
+test('logo upload rejects SVG, SVG disguised as PNG, and other non-images without storing anything', async () => {
+  for (const file of [
+    new File([SVG_BYTES], 'logo.svg', { type: 'image/svg+xml' }),
+    new File([SVG_BYTES], 'logo.png', { type: 'image/png' }),
+    new File([new TextEncoder().encode('<html><script>x</script>')], 'logo.png', { type: 'image/png' }),
+    new File([Uint8Array.from([1, 2, 3])], 'logo.jpg', { type: 'image/jpeg' }),
+  ]) {
+    const { res, uploads, body } = await upload('pro', file)
+    assert.equal(res.status, 400, file.name)
+    assert.equal(body.error, 'logoFormats')
+    assert.equal(uploads.length, 0)
+  }
+})
+
+test('logo upload enforces the 2 MB limit', async () => {
+  const big = new Uint8Array(2 * 1024 * 1024 + 1); big.set(PNG_BYTES)
+  const { res, uploads, body } = await upload('pro', new File([big], 'big.png', { type: 'image/png' }))
+  assert.equal(res.status, 413)
+  assert.equal(body.error, 'logoTooLarge')
+  assert.equal(uploads.length, 0)
+  const exact = new Uint8Array(2 * 1024 * 1024); exact.set(PNG_BYTES)
+  assert.equal((await upload('pro', new File([exact], 'ok.png', { type: 'image/png' }))).res.status, 200)
+})
+
+test('logo picker and messages no longer offer SVG; existing SVG logo URLs still render', () => {
+  assert.doesNotMatch(fs.readFileSync('src/components/SenderProfilesManager.tsx', 'utf8'), /image\/svg\+xml/)
+  assert.doesNotMatch(fs.readFileSync('src/app/api/logo/upload/route.ts', 'utf8'), /svg\+xml/)
+  for (const locale of ['cs', 'en', 'de', 'fr', 'es', 'it', 'pl', 'nl', 'pt', 'sk']) {
+    assert.doesNotMatch(JSON.parse(fs.readFileSync(`src/i18n/messages/${locale}.json`, 'utf8')).api.logoFormats, /SVG/, locale)
+  }
+  assert.equal(logos.detectLogoImageType(SVG_BYTES), null)
+  assert.equal(logos.isInvoiceLogoUrl(`${storageOrigin}/storage/v1/object/public/logos/user_owner/1.svg`, storageOrigin), true)
 })

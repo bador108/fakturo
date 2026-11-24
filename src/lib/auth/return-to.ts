@@ -12,6 +12,8 @@ export function invoiceTransferTarget(id: string): string {
 
 export function safeAuthReturnTo(value: unknown): string {
   if (typeof value !== 'string' || value.length > 180 || /[\\\r\n\t#]/.test(value)) return '/dashboard'
+  // The homepage, exactly. Used by the promo card so a new account returns to see its codes.
+  if (value === '/') return '/'
   const checkout = /^\/(?:cs\/|en\/|de\/|fr\/|es\/|it\/|pl\/|nl\/|pt\/|sk\/)?checkout\?([^?]+)$/.exec(value)
   if (checkout) {
     const query = new URLSearchParams(checkout[1])

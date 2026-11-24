@@ -1143,6 +1143,8 @@
     "pdfFailed": "PDF sa nepodarilo vygenerovať",
     "emailMissing": "Chýba e-mailová adresa",
     "sendFailed": "Faktúru nebolo možné odoslať",
+    "emailInvalid": "Zadaj jednu platnú e-mailovú adresu.",
+    "sendLimit": "Dosiahol si limit odoslaných faktúr. Skús to prosím neskôr alebo nám napíš.",
     "recurringMailFailedTitle": "Faktúru nebolo možné odoslať e-mailom",
     "recurringMailFailed": "Bola vystavená opakovaná faktúra č. {number} ({client}), ale jej odoslanie e-mailom sa nepodarilo. Prosím, odošlite ju ručne.",
     "userCreateFailed": "Váš účet sa nepodarilo vytvoriť.",
@@ -1181,7 +1183,7 @@
     "importFailed": "Import sa nepodarilo uložiť",
     "templatesPro": "Šablóny položiek sú súčasťou plánu „Pro“.",
     "logoPro": "Logo na faktúre je súčasťou balíkov Start a Pro.",
-    "logoFormats": "Podporované formáty: PNG, JPG, SVG, WEBP",
+    "logoFormats": "Podporované formáty: PNG, JPG, WEBP",
     "logoTooLarge": "Veľkosť loga nesmie presiahnuť 2 MB",
     "logoUploadFailed": "Logo sa nepodarilo nahrať",
     "recurringPro": "Opakované faktúry sú súčasťou plánu „Pro“.",
@@ -2524,6 +2526,8 @@
     "unavailableBody": "Žiadny kód sme ti nezarezervovali. Po overení tu uvidíš aktuálnu ponuku.",
     "browsePlans": "Prezrieť tarify",
     "retry": "Overiť dostupnosť znova",
-    "retrying": "Overujeme dostupnosť"
+    "retrying": "Overujeme dostupnosť",
+    "signInForCodes": "Voľné kódy: {count}. Kódy uvidí len prihlásený účet. Zaregistruj sa alebo sa prihlás a kódy sa ti tu zobrazia.",
+    "signInForCodesCta": "Prihlásiť sa a zobraziť kódy"
   }
 }
