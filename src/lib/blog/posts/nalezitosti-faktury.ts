@@ -6,12 +6,12 @@ export const nalezitostiFaktury: Post = {
   title: 'Náležitosti faktury 2026: plátce i neplátce DPH',
   seoTitle: 'Náležitosti faktury 2026: co musí obsahovat – Fakturo',
   description:
-    'Co musí obsahovat faktura od neplátce a od plátce DPH. Přehled povinných údajů, vzory obou faktur ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
+    'Co musí obsahovat faktura od neplátce i plátce DPH. Přehled povinných údajů, vzory ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   answer:
     'Náležitosti faktury v Česku: faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. Neplátce DPH se u obchodní listiny řídí hlavně § 435 občanského zákoníku (jméno, adresa, IČO a údaj o zápisu). Plátce DPH musí navíc splnit § 29 zákona o DPH (mimo jiné DIČ, základ daně, sazba, výše daně a DUZP); splatnost, účet a variabilní symbol zákon obecně neukládá.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-16',
+  updated: '2026-11-24',
   related: ['faktura-neplatce-dph', 'jak-vystavit-fakturu', 'vzor-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
@@ -22,10 +22,15 @@ export const nalezitostiFaktury: Post = {
       t: 'p',
       text: '**Faktura** je doklad, kterým dodavatel vyúčtuje odběrateli dodané zboží nebo službu a vyzve ho k zaplacení. Pro odběratele je to podklad k platbě a do účetnictví. Když fakturu vystaví plátce DPH, je zároveň **daňovým dokladem**, podle kterého si odběratel může odečíst DPH. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Chyby v daňovém dokladu mohou zkomplikovat prokazování nároku na odpočet DPH.',
     },
-    { t: 'h2', text: 'Kdo fakturu vystavuje' },
+    // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.2). Sloučeno se starým H2 „Kdo fakturu vystavuje“.
+    { t: 'h2', text: 'Co je faktura a kdo ji vystavuje jako OSVČ' },
     {
       t: 'p',
-      text: 'Fakturu vystavuje ten, kdo v rámci podnikání prodává zboží nebo služby, nejčastěji OSVČ nebo firma. Fakturovat můžeš jako plátce i neplátce DPH, liší se jen to, co na faktuře musí být. Odběratelem bývá jiný podnikatel, ale fakturu můžeš vystavit i soukromé osobě, viz [faktura pro fyzickou osobu](/blog/faktura-fyzicke-osobe).',
+      text: 'Faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. V Česku ji běžně vystavuje OSVČ i firma, jako plátce i jako neplátce DPH. Samotný zákon slovo „faktura“ jako jediný typ dokladu nedefinuje: u obchodní listiny podnikatele řeší identifikaci § 435 občanského zákoníku ([zákon č. 89/2012 Sb.](https://www.e-sbirka.cz/sb/2012/89)), u daňového dokladu plátce DPH platí § 29 zákona o DPH ([zákon č. 235/2004 Sb.](https://www.e-sbirka.cz/sb/2004/235)). Když fakturu vystaví plátce, je zároveň daňovým dokladem.',
+    },
+    {
+      t: 'p',
+      text: 'OSVČ na ni uvádí jméno nebo firmu, adresu, IČO a údaj o zápisu v rejstříku nebo evidenci. Plátce DPH přidá zejména DIČ, datum uskutečnění plnění nebo přijetí úplaty, základ, sazbu a výši daně. Splatnost, číslo účtu a variabilní symbol zákon obecně jako povinné náležitosti neukládá, pro platbu ale chybět nemají. Jak fakturu krok za krokem vyplnit, popisuje návod [jak vystavit fakturu](/blog/jak-vystavit-fakturu). [Vzor faktury ke stažení](/blog/vzor-faktury) je v samostatném článku. Fakturu můžeš vystavit i soukromé osobě, viz [faktura pro fyzickou osobu](/blog/faktura-fyzicke-osobe).',
     },
     { t: 'h2', text: 'Druhy faktur' },
     {
@@ -34,8 +39,9 @@ export const nalezitostiFaktury: Post = {
         '**Běžná faktura** – vystavuje se po dodání. U plátce DPH je to [daňový doklad](/blog/danovy-doklad)',
         '**Zálohová faktura** neboli [proforma](/blog/proforma-faktura) – výzva k zaplacení předem, daňovým dokladem není',
         '**Daňový doklad k přijaté platbě** – plátce DPH ho vystaví po přijetí zálohy, viz [zálohová faktura](/blog/zalohova-faktura-nebo-danovy-doklad)',
-        '**Opravný daňový doklad a dobropis** – oprava nebo snížení částky na vystavené faktuře, viz [opravný doklad a dobropis](/blog/opravny-danovy-doklad-dobropis)',
+        '**Opravný daňový doklad a dobropis** – oprava, snížení částky nebo storno vystavené faktury, viz [opravný daňový doklad, dobropis a storno](/blog/opravny-danovy-doklad-dobropis)',
         '**Zjednodušený daňový doklad** – účtenka do 10 000 Kč včetně DPH bez údajů o odběrateli',
+        '**Dílčí faktura** – běžná faktura na část zakázky, ne zvláštní typ dokladu. Čísla musí zůstat jedinečná, viz [číslování faktur](/blog/cislovani-faktur)',
         '**Faktura bez DPH** – od neplátce, při přenesené daňové povinnosti nebo do zahraničí, viz [faktura bez DPH](/blog/faktura-bez-dph)',
       ],
     },
@@ -119,6 +125,21 @@ export const nalezitostiFaktury: Post = {
       t: 'p',
       text: 'V Česku jsou od roku 2024 dvě sazby DPH: základní **21 %** a snížená **12 %**. Faktura s více položkami může mít obě, DPH se pak rozepisuje zvlášť pro každou sazbu. Částky si rychle ověříš v [kalkulačce DPH](/kalkulacka-dph). U běžného tuzemského plnění se daňový doklad vystavuje zpravidla **do 15 dnů** od vzniku povinnosti přiznat daň nebo plnění. Přesné podmínky a odlišné lhůty pro přeshraniční plnění stanoví § 28 zákona o DPH.',
     },
+    // AI návrh – vyplněný příklad, stejná čísla jako ve vzoru plátce (BRIEF-SEO-DEV.md bod 1.2). Nutná lidská kontrola.
+    {
+      t: 'p',
+      text: 'Vyplněný příklad daňového dokladu plátce (údaje jsou smyšlené, stejné jako ve [vzoru faktury](/blog/vzor-faktury)): Jana Nováková vystavila 1. 10. 2026 studiu Pixel s.r.o. doklad č. 2026/043. Základ DPH 24 850 Kč, DPH 21 % je 5 218,50 Kč, k úhradě 30 068,50 Kč. DUZP je stejný jako datum vystavení. Podrobný rozpis položek je v článku se vzory.',
+    },
+    // Místa pro skutečné screenshoty (nevkládat maketu ani AI obrázek, dokud majitel nepotvrdí nebo nevyfotí):
+    // 1. Kontrolní nástroj InvoiceChecker na této stránce s vyplněnou ukázkou plátce — nový snímek, v repu zatím není.
+    // 2. Přihlášený účet, Nová faktura: povinná pole plátce — public/landing/app/editor-desktop.webp nebo public/screenshots/new-invoice.png, jen pokud jsou aktuální.
+    // 3. Náhled PDF daňového dokladu — stejný vzor jako /blog/vzory/faktura-platce-dph.webp (už je o odstavec výš).
+    // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.2).
+    { t: 'h2', text: 'Náležitosti elektronické faktury' },
+    {
+      t: 'p',
+      text: 'Faktura může být jen v elektronické podobě, pokud s tím odběratel souhlasí. PDF je elektronická faktura v tom smyslu, že jde o doklad v elektronické podobě; povinné údaje jsou stejné jako u papírového dokladu. Strukturovaný formát typu ISDOC je něco jiného: hodí se, když doklad bere účetní software. Rozdíl a kdy e-fakturu vyžaduje stát popisuje článek [elektronická faktura a ISDOC](/blog/elektronicka-faktura-isdoc).',
+    },
     { t: 'h2', text: 'Zjednodušený daňový doklad' },
     {
       t: 'p',
@@ -150,7 +171,7 @@ export const nalezitostiFaktury: Post = {
       items: [
         { q: 'Jaké náležitosti musí mít faktura neplátce DPH?', a: 'Záleží na druhu dokladu. Podnikatel uvádí své identifikační údaje a zápis v rejstříku nebo evidenci podle § 435 občanského zákoníku. U účetního dokladu se přidají náležitosti § 11 zákona o účetnictví. Splatnost, účet a variabilní symbol jsou praktické údaje pro platbu, nikoli obecně povinné náležitosti každé faktury. Neplátce u běžného tuzemského plnění nevyčísluje DPH.' },
         { q: 'Musí být na faktuře razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. Účetní doklad ale může potřebovat podpisový záznam podle § 11 zákona o účetnictví; nemusí být vytištěný přímo na zákaznickém PDF.' },
-        { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano. Elektronická faktura je rovnocenná papírové, pokud s ní odběratel souhlasí. Většina firem to tak dnes chce.' },
+        { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano, pokud s tím odběratel souhlasí. Povinné údaje jsou stejné jako u papírového dokladu. Rozdíl mezi PDF a strukturovaným formátem popisuje článek [elektronická faktura a ISDOC](/blog/elektronicka-faktura-isdoc).' },
         { q: 'Jak číslovat faktury?', a: 'Číslo musí být jedinečné a řada by měla jít průběžně za sebou. Běžné je spojení roku a pořadí, například 2026001, 2026002 a tak dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).' },
         { q: 'Do kdy musí plátce vystavit daňový doklad?', a: 'U běžného tuzemského plnění zpravidla do 15 dnů od vzniku povinnosti přiznat daň nebo plnění. U záloh a přeshraničních plnění záleží na podmínkách § 28 zákona o DPH.' },
       ],

@@ -11,8 +11,8 @@ export const vzorFaktury: Post = {
     'Vzor faktury vybereš podle toho, zda jsi plátce DPH, neplátce, nebo žádáš o zálohu. Soubory ve Wordu a Excelu slouží k úpravě, v PDF je vyplněná ukázka. U zahraničí, reverse charge nebo osvobozeného plnění samotný název staženého souboru nestačí, postup se liší.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-16',
-  related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'faktura-excel-word', 'nalezitosti-faktury'],
+  updated: '2026-11-24',
+  related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'nalezitosti-faktury', 'cislovani-faktur', 'opravny-danovy-doklad-dobropis'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, body 1 a 9): vlož schválený text do existujících bloků.
@@ -76,7 +76,16 @@ export const vzorFaktury: Post = {
       caption: 'Vzor faktury neplátce DPH.',
       pdf: '/blog/vzory/vzor-faktura-neplatce-dph.pdf',
     },
-    { t: 'h2', text: 'Vzor faktury pro plátce DPH' }, // sem rozšíření vzoru pro plátce DPH (ANALYZA.md bod 9)
+    // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.1).
+    {
+      t: 'p',
+      text: 'Ve vzoru neplátce má tentýž dodavatel a odběratel fakturu č. 2026/042 bez vyčísleného DPH. Položky jsou stejné, k úhradě je 24 850 Kč, variabilní symbol 2026042. Na dokladu je věta, že dodavatel není plátcem DPH. IČO dodavatele a údaj o zápisu v evidenci řeší § 435 občanského zákoníku ([e-sbírka, zákon č. 89/2012 Sb.](https://www.e-sbirka.cz/sb/2012/89)).',
+    },
+    {
+      t: 'p',
+      text: 'Na ukázkovém PDF je vyplněné i pole DUZP (1. 10. 2026). Zákon o DPH ho u běžného tuzemského neplátce jako povinný údaj nevyžaduje; ve vzoru je datum uvedené pro úplnost ukázky, ne jako zákonná povinnost neplátce.',
+    },
+    { t: 'h2', text: 'Vzor faktury pro plátce DPH' },
     {
       t: 'p',
       text: 'Faktura plátce je zároveň daňový doklad. Navíc obsahuje DIČ, datum uskutečnění zdanitelného plnění (DUZP) a rozpis základu daně a DPH podle sazeb.',
@@ -90,10 +99,27 @@ export const vzorFaktury: Post = {
       caption: 'Vzor faktury plátce DPH (daňový doklad).',
       pdf: '/blog/vzory/vzor-faktura-platce-dph.pdf',
     },
+    // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.1).
+    {
+      t: 'p',
+      text: 'Níže je vyplněný příklad z našeho vzoru v PDF. Údaje jsou smyšlené, nejde o skutečnou zakázku.',
+    },
+    {
+      t: 'p',
+      text: 'Jana Nováková (OSVČ, plátce DPH) vystavila 1. 10. 2026 studiu Pixel s.r.o. daňový doklad č. 2026/043. Dodavatel: Korunní 12, 120 00 Praha 2, IČO 27182818, DIČ CZ8501011234. Odběratel: Vinohradská 48, 130 00 Praha 3, IČO 31415926, DIČ CZ31415926. DUZP je stejný jako datum vystavení, splatnost 15. 10. 2026. Položky: redesign webu — návrh a kódování, 1 ks za 18 000 Kč bez DPH; konzultace, 5 hodin po 1 370 Kč bez DPH. Základ DPH 24 850 Kč, DPH 21 % je 5 218,50 Kč, k úhradě 30 068,50 Kč. Variabilní symbol 2026043, platba převodem, na dokladu je QR platba.',
+    },
+    {
+      t: 'p',
+      text: 'Stejná čísla jsou ve staženém PDF a ve šabloně v Excelu. Před odesláním vlastního dokladu všechna ukázková pole přepiš. Povinné údaje daňového dokladu stanoví § 29 zákona č. 235/2004 Sb., o DPH ([e-sbírka, zákon č. 235/2004 Sb.](https://www.e-sbirka.cz/sb/2004/235)). Podrobný výčet je v článku [náležitosti faktury](/blog/nalezitosti-faktury).',
+    },
+    {
+      t: 'p',
+      text: 'Když potřebuješ fakturu opravit nebo stornovat celou, nevystavuj ji znovu se stejným číslem. Postup je v článku [opravný daňový doklad a storno](/blog/opravny-danovy-doklad-dobropis). Pravidla pro číselnou řadu jsou v článku [číslování faktur](/blog/cislovani-faktur).',
+    },
     { t: 'h2', text: 'Vzor zálohové faktury' },
     {
       t: 'p',
-      text: 'Zálohová faktura je výzva k platbě předem a daňovým dokladem není. Plátce DPH proto po přijetí zálohy vystavuje ještě daňový doklad k přijaté platbě. Rozdíl vysvětluje článek [zálohová faktura a daňový doklad](/blog/zalohova-faktura-nebo-danovy-doklad).',
+      text: 'Zálohová faktura je výzva k platbě předem a daňovým dokladem není. Plátce DPH proto po přijetí zálohy vystavuje ještě daňový doklad k přijaté platbě. [Vzor zálohové faktury ke stažení](/blog/zalohova-faktura-nebo-danovy-doklad) a rozdíl oproti daňovému dokladu je v samostatném článku.',
     },
     {
       t: 'figure',
@@ -104,6 +130,16 @@ export const vzorFaktury: Post = {
       caption: 'Vzor zálohové faktury.',
       pdf: '/blog/vzory/vzor-zalohova-faktura.pdf',
     },
+    { t: 'h2', text: 'Vzor v appce, nejen ke stažení' },
+    {
+      t: 'p',
+      text: 'Když nechceš stahovat šablonu, [vystav fakturu online zdarma](/faktura-online-zdarma) ve [formuláři faktura online](/faktura-online-zdarma). Vyplníš dodavatele, odběratele a položky a stáhneš PDF; s vyplněným IBANem i s QR platbou.',
+    },
+    // Místa pro skutečné screenshoty z appky (nevkládat maketu ani AI obrázek, dokud majitel nepotvrdí aktuálnost):
+    // 1. Veřejný formulář /faktura-online-zdarma s ukázkovými údaji plátce — public/blog/ui/generator-formular.png
+    // 2. Přihlášený účet, Nová faktura, načtení z ARES — public/blog/ui/nova-faktura-ares.png
+    // 3. Položky a rekapitulace DPH (21 %) — public/blog/ui/nova-faktura-polozky.png
+    // 4. Náhled PDF s QR platbou — public/blog/ui/faktura-pdf-qr.png
     { t: 'h2', text: 'Jak vzor faktury vyplnit' },
     {
       t: 'ol',
@@ -138,11 +174,11 @@ export const vzorFaktury: Post = {
     },
     {
       t: 'p',
-      text: 'Klientovi posílej vždy PDF, ne soubor .xlsx nebo .docx. Podrobný postup pro šablony, včetně častých chyb, je také v článku [faktura v Excelu a Wordu](/blog/vzor-faktury).',
+      text: 'Klientovi posílej vždy PDF, ne soubor .xlsx nebo .docx. Postup pro šablony a časté chyby je v sekci [PDF, Word nebo Excel](#pdf-word-nebo-excel-jaky-format-vybrat).',
     },
     {
       t: 'p',
-      text: 'Před odesláním nahraď všechny vzorové údaje vlastními a zkontroluj odběratele, číslo faktury, součet i účet. Číslo musí odpovídat tvé řadě, ne ukázce ve staženém souboru. Postup úpravy a uložení do PDF popisuje článek [faktura v Excelu a Wordu](/blog/vzor-faktury). V generátoru číslo také zkontroluj podle své řady; v přihlášeném účtu se přiděluje automaticky.',
+      text: 'Před odesláním nahraď všechny vzorové údaje vlastními a zkontroluj odběratele, číslo faktury, součet i účet. Číslo musí odpovídat tvé řadě, ne ukázce ve staženém souboru. [Jak šablonu vyplnit a uložit do PDF](#jak-sablonu-vyplnit-a-ulozit-do-pdf) je popsáno výše. V generátoru číslo také zkontroluj podle své řady; v přihlášeném účtu se přiděluje automaticky.',
     },
     {
       t: 'faq',
@@ -158,7 +194,7 @@ export const vzorFaktury: Post = {
     {
       t: 'tip',
       title: 'Faktury bez šablon',
-      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne spárování plateb podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů.',
+      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne spárování plateb podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů. Srovnání s jinými nástroji, včetně [alternativy k Fakturoidu](/blog/fakturacni-program-pro-osvc), je v článku o fakturačním programu.',
     },
   ],
 }

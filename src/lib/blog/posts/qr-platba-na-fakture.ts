@@ -45,7 +45,7 @@ export const qrPlatba: Post = {
     { t: 'h2', text: 'Proč záleží na variabilním symbolu' },
     {
       t: 'p',
-      text: 'Bez něj se platba u tebe objeví jen jako částka od neznámého odesílatele. Když má každá faktura svůj symbol, poznáš z výpisu hned, kdo zaplatil co. Nejjednodušší je použít jako symbol číslo faktury, víc v článku [variabilní symbol](/blog/variabilni-symbol). Souvisí to i s upomínkami. Pokud platby správně přiřadíš, nemusíš zbytečně upomínat ty, kdo už zaplatili, jak popisuje článek [Jak napsat upomínku za nezaplacenou fakturu](/blog/upominka-nezaplacena-faktura).',
+      text: 'Bez něj se platba u tebe objeví jen jako částka od neznámého odesílatele. Když má každá faktura svůj symbol, poznáš z výpisu hned, kdo zaplatil co. Nejjednodušší je použít jako symbol číslo faktury, víc v článku [variabilní symbol](/blog/variabilni-symbol). Souvisí to i s upomínkami. Pokud platby správně přiřadíš, nemusíš zbytečně upomínat ty, kdo už zaplatili, jak popisuje článek [vzor upomínky nezaplacené faktury](/blog/upominka-nezaplacena-faktura).',
     },
     {
       t: 'tip',

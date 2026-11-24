@@ -19,7 +19,7 @@ const cz = /[áčďéěíňóřšťúůýž]/i
 
 test('cs metadata a H1 dle SEO mapy; sloučené landingy už neexistují', () => {
   assert.deepEqual(Object.keys(L), ['faktura-online-zdarma'])
-  assert.equal(L['faktura-online-zdarma'].cs.heading, 'Faktura online zdarma s QR platbou')
+  assert.equal(L['faktura-online-zdarma'].cs.heading, 'Faktura online zdarma bez registrace')
 })
 
 test('free landing: formulář přímo na stránce, přesné Free limity, QR jen s IBAN', () => {

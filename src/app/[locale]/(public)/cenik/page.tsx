@@ -80,7 +80,8 @@ function CenikContent({ locale }: { locale: Locale }) {
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
           <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
-            Potřebuješ jen jednu fakturu? <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Generátor faktur zdarma</Link> funguje bez registrace.
+            Potřebuješ jen jednu fakturu? <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Faktura online zdarma bez registrace</Link> funguje v generátoru bez účtu.
+            {' '}Srovnání tarifu zdarma s Fakturoidem je v článku <Link href="/blog/fakturacni-program-pro-osvc" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Fakturoid zdarma</Link>.
             {' '}Pro pravidelné používání si vyber účet výše. Co umí navíc, najdeš v <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>přehledu funkcí</Link>.
           </p>
         </div>

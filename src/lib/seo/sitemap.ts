@@ -18,8 +18,8 @@ const PRODUCT_SCHEMA_MODIFIED = { cs: '2026-11-05', en: '2026-11-05' } as const
 const HOME_PRICING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
 // 2026-11-24: úprava českého title/description ceníku (GSC brandový SERP). Anglická verze beze změny.
 const PRICING_PAGE_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
-// 2026-11-17: jediný blok častých otázek a jediný H1 na stránce s generátorem.
-const LANDING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
+// 2026-11-24: české title, H1 a úvod landingu (GSC). Anglická verze beze změny.
+const LANDING_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
