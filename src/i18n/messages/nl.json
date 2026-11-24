@@ -1692,7 +1692,13 @@
       "pendingNote": "<b>{amount}</b> wacht nog op betaling. Dat telt pas als inkomsten als het geld binnen is. De dag van ontvangst telt, dus wat pas volgend jaar binnenkomt, hoort bij volgend jaar.",
       "advancesTitle": "Voorschotten tijdens het jaar en definitieve premies",
       "advancesNote": "Met de minimale voorschotten betaal je per jaar {total}: sociaal {social} ({h1} per maand tot juni, {h2} vanaf juli) en zorg {health} (12 × {healthMonthly}). De definitieve premies voor het jaar zijn {final}, omdat het lagere sociale minimum in het jaaroverzicht voor het hele jaar geldt en de zorgpremie maar één keer per jaar wordt afgerond. Het verschil van {diff} is een teveel betaald bedrag dat na indiening van de overzichten op verzoek wordt terugbetaald of verrekend met volgende voorschotten. De {refund} over januari tot juni kun je bij de ČSSZ al terugvragen, uiterlijk op 31-12-{year}.",
-      "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd."
+      "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd.",
+      "minimumExplain": "De winst is {profit}. De inkomstenbelasting is {tax} dankzij de belastingkorting van {credit}. Bij een hoofdactiviteit betaal je toch de minimale premies, ook bij een lage winst: {social} sociale premie en {health} zorgverzekering, samen {insurance} per jaar.",
+      "minimumExplainTie": "Met werkelijke kosten is de winst {actualProfit}, met de kostenforfait {flatProfit}. In beide gevallen is de inkomstenbelasting {tax} dankzij de belastingkorting van {credit}. Bij een hoofdactiviteit betaal je toch de minimale premies, ook bij een lage winst: {social} sociale premie en {health} zorgverzekering, samen {insurance} per jaar.",
+      "minimumExplainTaxed": "Over een winst van {profit} is de inkomstenbelasting {tax}. De sociale of zorgpremie staat op het wettelijke minimum, samen {insurance} per jaar, omdat de grondslag uit deze winst onder het minimum voor een hoofdactiviteit ligt.",
+      "minimumExplainStarting": "Voor een startende zelfstandige is het sociale minimum lager; het minimum voor de zorgverzekering blijft gelijk.",
+      "minimumSecondaryHint": "Bij een nevenactiviteit (dienstverband, studie, ouderschapsverlof) geldt dit minimum niet.",
+      "minimumSecondaryAction": "Kies een andere situatie"
     }
   },
   "dashboard": {

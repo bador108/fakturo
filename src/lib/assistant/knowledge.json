@@ -1608,7 +1608,13 @@
           "pendingNote": "Na zaplacení čeká <b>{amount}</b>. Do příjmů se nepočítá, dokud peníze nepřijdou. Rozhoduje den přijetí platby, takže co přijde až v příštím roce, patří do příštího roku.",
           "advancesTitle": "Zálohy během roku a konečné pojistné",
           "advancesNote": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (do června {h1}, od července {h2} měsíčně) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože nižší sociální minimum se v přehledu počítá za celý rok a zdravotní se zaokrouhluje jen jednou za rok. Rozdíl {diff} je přeplatek, který se po podání přehledů vrací na žádost nebo započte na další zálohy. O vrácení {refund} za leden až červen můžeš ČSSZ požádat už do 31. 12. {year}.",
-          "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí."
+          "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí.",
+          "minimumExplain": "Zisk je {profit}. Daň z příjmů je {tax} díky slevě na poplatníka {credit}. OSVČ na hlavní činnost ale platí minimální pojištění i při nízkém zisku: sociální {social} a zdravotní {health}, dohromady {insurance} za rok.",
+          "minimumExplainTie": "Se skutečnými výdaji je zisk {actualProfit}, s paušálem {flatProfit}. Daň z příjmů je v obou případech {tax} díky slevě na poplatníka {credit}. OSVČ na hlavní činnost ale platí minimální pojištění i při nízkém zisku: sociální {social} a zdravotní {health}, dohromady {insurance} za rok.",
+          "minimumExplainTaxed": "Ze zisku {profit} je daň z příjmů {tax}. Sociální nebo zdravotní pojištění je na zákonném minimu, dohromady {insurance} za rok, protože vyměřovací základ z tohoto zisku je nižší než minimum pro hlavní činnost.",
+          "minimumExplainStarting": "U začínající OSVČ je minimální sociální pojištění snížené, zdravotní minimum zůstává.",
+          "minimumSecondaryHint": "Při vedlejší činnosti (zaměstnání, studium, rodičovská) se toto minimum neplatí.",
+          "minimumSecondaryAction": "Vybrat jinou situaci"
         }
       },
       "dashboard": {
@@ -3875,7 +3881,13 @@
           "pendingNote": "<b>{amount}</b> is awaiting payment. It isn’t counted as income until the money arrives. What counts is the day the payment comes in, so anything paid next year belongs to next year.",
           "advancesTitle": "Advances during the year vs. final insurance",
           "advancesNote": "On minimum advances you pay {total} a year: social {social} ({h1} a month until June, {h2} from July) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because the lower social minimum is applied to the whole year in the annual statement and health insurance is rounded only once a year. The difference of {diff} is an overpayment that is refunded on request or credited to future advances after you file the statements. You can already ask ČSSZ to refund the {refund} for January to June, by 31 Dec {year}.",
-          "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year."
+          "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year.",
+          "minimumExplain": "Profit is {profit}. Income tax is {tax} thanks to the taxpayer credit of {credit}. A sole trader in a main activity still pays the minimum insurance even when profit is low: {social} social and {health} health, {insurance} in total for the year.",
+          "minimumExplainTie": "With actual expenses the profit is {actualProfit}, with the flat-rate expenses it is {flatProfit}. In both cases income tax is {tax} thanks to the taxpayer credit of {credit}. A sole trader in a main activity still pays the minimum insurance even when profit is low: {social} social and {health} health, {insurance} in total for the year.",
+          "minimumExplainTaxed": "Income tax on a profit of {profit} is {tax}. Social or health insurance is at the statutory minimum, {insurance} for the year, because the assessment base from this profit is below the minimum for a main activity.",
+          "minimumExplainStarting": "New sole traders have a reduced social insurance minimum; the health insurance minimum stays the same.",
+          "minimumSecondaryHint": "In a secondary activity (employment, studies, parental leave) this minimum does not apply.",
+          "minimumSecondaryAction": "Choose a different situation"
         }
       },
       "dashboard": {
@@ -6099,7 +6111,13 @@
           "pendingNote": "<b>{amount}</b> warten noch auf Zahlung. Sie zählen erst als Einnahme, wenn das Geld eingeht. Entscheidend ist der Tag des Zahlungseingangs, was erst nächstes Jahr kommt, gehört ins nächste Jahr.",
           "advancesTitle": "Vorauszahlungen im Jahr und endgültige Beiträge",
           "advancesNote": "Mit den Mindestvorauszahlungen zahlst du im Jahr {total}: Sozialversicherung {social} (bis Juni {h1}, ab Juli {h2} im Monat) und Krankenversicherung {health} (12 × {healthMonthly}). Die endgültigen Beiträge für das Jahr betragen {final}, weil das niedrigere Sozialminimum in der Jahresübersicht für das ganze Jahr gilt und die Krankenversicherung nur einmal im Jahr gerundet wird. Die Differenz von {diff} ist eine Überzahlung, die nach Abgabe der Übersichten auf Antrag erstattet oder mit künftigen Vorauszahlungen verrechnet wird. Die {refund} für Januar bis Juni kannst du bei der ČSSZ schon bis zum 31. 12. {year} zurückfordern.",
-          "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an."
+          "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an.",
+          "minimumExplain": "Der Gewinn beträgt {profit}. Die Einkommensteuer ist {tax} dank der Steuerermäßigung für Steuerpflichtige von {credit}. Bei einer Haupttätigkeit zahlst du die Mindestbeiträge auch bei niedrigem Gewinn: {social} Sozialversicherung und {health} Krankenversicherung, zusammen {insurance} im Jahr.",
+          "minimumExplainTie": "Mit tatsächlichen Ausgaben beträgt der Gewinn {actualProfit}, mit der Pauschale {flatProfit}. In beiden Fällen ist die Einkommensteuer {tax} dank der Steuerermäßigung für Steuerpflichtige von {credit}. Bei einer Haupttätigkeit zahlst du die Mindestbeiträge auch bei niedrigem Gewinn: {social} Sozialversicherung und {health} Krankenversicherung, zusammen {insurance} im Jahr.",
+          "minimumExplainTaxed": "Auf den Gewinn von {profit} entfällt Einkommensteuer von {tax}. Die Sozial- oder Krankenversicherung liegt beim gesetzlichen Minimum, zusammen {insurance} im Jahr, weil die Bemessungsgrundlage aus diesem Gewinn unter dem Minimum für die Haupttätigkeit liegt.",
+          "minimumExplainStarting": "Für neu Selbstständige ist das Sozialversicherungsminimum niedriger, das Minimum der Krankenversicherung bleibt gleich.",
+          "minimumSecondaryHint": "Bei einer Nebentätigkeit (Anstellung, Studium, Elternzeit) gilt dieses Minimum nicht.",
+          "minimumSecondaryAction": "Andere Situation wählen"
         }
       },
       "dashboard": {
@@ -8323,7 +8341,13 @@
           "pendingNote": "<b>{amount}</b> sont en attente de paiement. Ils ne comptent comme revenu qu’à l’encaissement. C’est le jour du paiement qui compte : ce qui arrive l’an prochain appartient à l’an prochain.",
           "advancesTitle": "Acomptes pendant l’année et cotisations définitives",
           "advancesNote": "Avec les acomptes minimaux, vous payez {total} par an : social {social} ({h1} par mois jusqu’en juin, {h2} à partir de juillet) et santé {health} (12 × {healthMonthly}). Les cotisations définitives de l’année s’élèvent à {final}, car le minimum social réduit s’applique à toute l’année dans la déclaration annuelle et l’assurance santé n’est arrondie qu’une fois par an. La différence de {diff} est un trop-perçu, remboursé sur demande ou imputé sur les acomptes suivants après le dépôt des déclarations. Vous pouvez déjà demander à la ČSSZ le remboursement des {refund} de janvier à juin, jusqu’au 31/12/{year}.",
-          "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année."
+          "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année.",
+          "minimumExplain": "Le bénéfice est de {profit}. L'impôt sur le revenu est de {tax} grâce à l'abattement de {credit}. En activité principale, un travailleur indépendant paie toutefois les cotisations minimales même si le bénéfice est faible : {social} de cotisations sociales et {health} d'assurance maladie, soit {insurance} pour l'année.",
+          "minimumExplainTie": "Avec les dépenses réelles, le bénéfice est de {actualProfit}, avec le forfait il est de {flatProfit}. Dans les deux cas, l'impôt sur le revenu est de {tax} grâce à l'abattement de {credit}. En activité principale, un travailleur indépendant paie toutefois les cotisations minimales même si le bénéfice est faible : {social} de cotisations sociales et {health} d'assurance maladie, soit {insurance} pour l'année.",
+          "minimumExplainTaxed": "L'impôt sur un bénéfice de {profit} est de {tax}. Les cotisations sociales ou d'assurance maladie sont au minimum légal, soit {insurance} pour l'année, car l'assiette calculée sur ce bénéfice est inférieure au minimum prévu pour l'activité principale.",
+          "minimumExplainStarting": "Pour un nouvel indépendant, le minimum des cotisations sociales est réduit ; le minimum de l'assurance maladie reste le même.",
+          "minimumSecondaryHint": "En activité secondaire (emploi, études, congé parental), ce minimum ne s'applique pas.",
+          "minimumSecondaryAction": "Choisir une autre situation"
         }
       },
       "dashboard": {
@@ -10547,7 +10571,13 @@
           "pendingNote": "Hay <b>{amount}</b> pendientes de cobro. No cuentan como ingreso hasta que llegue el dinero. Cuenta el día del cobro: lo que llegue el año que viene pertenece al año que viene.",
           "advancesTitle": "Anticipos durante el año y cotización final",
           "advancesNote": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} ({h1} al mes hasta junio, {h2} desde julio) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque el mínimo social más bajo se aplica a todo el año en la declaración anual y el seguro médico se redondea solo una vez al año. La diferencia de {diff} es un pago en exceso que se devuelve a petición o se descuenta de los siguientes anticipos tras presentar las declaraciones. Puedes pedir ya a la ČSSZ la devolución de los {refund} de enero a junio, hasta el 31/12/{year}.",
-          "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social."
+          "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social.",
+          "minimumExplain": "El beneficio es {profit}. El impuesto sobre la renta es {tax} gracias a la deducción del contribuyente de {credit}. En una actividad principal, el autónomo paga el seguro mínimo aunque el beneficio sea bajo: {social} de seguro social y {health} de seguro de salud, {insurance} en total al año.",
+          "minimumExplainTie": "Con gastos reales el beneficio es {actualProfit}, con el porcentaje fijo es {flatProfit}. En ambos casos el impuesto sobre la renta es {tax} gracias a la deducción del contribuyente de {credit}. En una actividad principal, el autónomo paga el seguro mínimo aunque el beneficio sea bajo: {social} de seguro social y {health} de seguro de salud, {insurance} en total al año.",
+          "minimumExplainTaxed": "El impuesto sobre un beneficio de {profit} es {tax}. El seguro social o de salud está en el mínimo legal, {insurance} al año, porque la base de cotización de este beneficio queda por debajo del mínimo de la actividad principal.",
+          "minimumExplainStarting": "En un autónomo que empieza, el mínimo del seguro social es más bajo; el mínimo del seguro de salud no cambia.",
+          "minimumSecondaryHint": "En una actividad secundaria (empleo, estudios, permiso parental) este mínimo no se aplica.",
+          "minimumSecondaryAction": "Elegir otra situación"
         }
       },
       "dashboard": {
@@ -12771,7 +12801,13 @@
           "pendingNote": "<b>{amount}</b> sono in attesa di pagamento. Non contano come reddito finché il denaro non arriva. Conta il giorno dell’incasso: ciò che arriva l’anno prossimo appartiene all’anno prossimo.",
           "advancesTitle": "Acconti durante l’anno e contributi definitivi",
           "advancesNote": "Con gli acconti minimi paghi {total} all’anno: sociali {social} ({h1} al mese fino a giugno, {h2} da luglio) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché il minimo sociale più basso si applica a tutto l’anno nel riepilogo annuale e i contributi sanitari si arrotondano una sola volta l’anno. La differenza di {diff} è un’eccedenza, rimborsata su richiesta o compensata con gli acconti successivi dopo la presentazione dei riepiloghi. Puoi già chiedere alla ČSSZ il rimborso dei {refund} da gennaio a giugno, entro il 31/12/{year}.",
-          "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali."
+          "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali.",
+          "minimumExplain": "L'utile è {profit}. L'imposta sul reddito è {tax} grazie alla detrazione per il contribuente di {credit}. Nell'attività principale, il lavoratore autonomo paga comunque i contributi minimi anche se l'utile è basso: {social} di previdenza e {health} di assicurazione sanitaria, {insurance} in totale all'anno.",
+          "minimumExplainTie": "Con le spese effettive l'utile è {actualProfit}, con il forfait è {flatProfit}. In entrambi i casi l'imposta sul reddito è {tax} grazie alla detrazione per il contribuente di {credit}. Nell'attività principale, il lavoratore autonomo paga comunque i contributi minimi anche se l'utile è basso: {social} di previdenza e {health} di assicurazione sanitaria, {insurance} in totale all'anno.",
+          "minimumExplainTaxed": "L'imposta su un utile di {profit} è {tax}. I contributi previdenziali o sanitari sono al minimo di legge, {insurance} all'anno, perché la base imponibile di questo utile è inferiore al minimo per l'attività principale.",
+          "minimumExplainStarting": "Per chi inizia l'attività, il minimo previdenziale è ridotto; il minimo sanitario resta uguale.",
+          "minimumSecondaryHint": "Nell'attività secondaria (lavoro dipendente, studio, congedo parentale) questo minimo non si applica.",
+          "minimumSecondaryAction": "Scegli un'altra situazione"
         }
       },
       "dashboard": {
@@ -14995,7 +15031,13 @@
           "pendingNote": "Na zapłatę czeka <b>{amount}</b>. Nie liczy się do przychodów, dopóki pieniądze nie wpłyną. Liczy się dzień wpływu płatności, więc to, co wpłynie w przyszłym roku, należy do przyszłego roku.",
           "advancesTitle": "Zaliczki w ciągu roku a składki ostateczne",
           "advancesNote": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (do czerwca {h1}, od lipca {h2} miesięcznie) i zdrowotne {health} (12 × {healthMonthly}). Ostateczne składki za rok wynoszą {final}, bo niższe minimum społeczne liczy się w rocznym zestawieniu za cały rok, a zdrowotne zaokrągla się tylko raz w roku. Różnica {diff} to nadpłata, która po złożeniu zestawień jest zwracana na wniosek lub zaliczana na kolejne zaliczki. O zwrot {refund} za styczeń–czerwiec możesz poprosić ČSSZ już do 31.12.{year}.",
-          "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego."
+          "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego.",
+          "minimumExplain": "Zysk wynosi {profit}. Podatek dochodowy to {tax} dzięki uldze podatkowej {credit}. Przy działalności głównej płaci się jednak minimalne składki nawet przy niskim zysku: {social} na ubezpieczenie społeczne i {health} na zdrowotne, razem {insurance} rocznie.",
+          "minimumExplainTie": "Przy rzeczywistych kosztach zysk wynosi {actualProfit}, przy ryczałcie {flatProfit}. W obu przypadkach podatek dochodowy to {tax} dzięki uldze podatkowej {credit}. Przy działalności głównej płaci się jednak minimalne składki nawet przy niskim zysku: {social} na ubezpieczenie społeczne i {health} na zdrowotne, razem {insurance} rocznie.",
+          "minimumExplainTaxed": "Od zysku {profit} podatek dochodowy wynosi {tax}. Składka społeczna lub zdrowotna jest na ustawowym minimum, razem {insurance} rocznie, bo podstawa wymiaru z tego zysku jest niższa niż minimum dla działalności głównej.",
+          "minimumExplainStarting": "U rozpoczynającego działalność minimum składki społecznej jest obniżone, minimum zdrowotne zostaje bez zmian.",
+          "minimumSecondaryHint": "Przy działalności dodatkowej (umowa o pracę, studia, urlop rodzicielski) to minimum nie obowiązuje.",
+          "minimumSecondaryAction": "Wybierz inną sytuację"
         }
       },
       "dashboard": {
@@ -17219,7 +17261,13 @@
           "pendingNote": "<b>{amount}</b> wacht nog op betaling. Dat telt pas als inkomsten als het geld binnen is. De dag van ontvangst telt, dus wat pas volgend jaar binnenkomt, hoort bij volgend jaar.",
           "advancesTitle": "Voorschotten tijdens het jaar en definitieve premies",
           "advancesNote": "Met de minimale voorschotten betaal je per jaar {total}: sociaal {social} ({h1} per maand tot juni, {h2} vanaf juli) en zorg {health} (12 × {healthMonthly}). De definitieve premies voor het jaar zijn {final}, omdat het lagere sociale minimum in het jaaroverzicht voor het hele jaar geldt en de zorgpremie maar één keer per jaar wordt afgerond. Het verschil van {diff} is een teveel betaald bedrag dat na indiening van de overzichten op verzoek wordt terugbetaald of verrekend met volgende voorschotten. De {refund} over januari tot juni kun je bij de ČSSZ al terugvragen, uiterlijk op 31-12-{year}.",
-          "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd."
+          "socialExempt": "De winst uit de nevenactiviteit ligt onder de drempel van {amount}, dus dit jaar is geen sociale verzekering verschuldigd.",
+          "minimumExplain": "De winst is {profit}. De inkomstenbelasting is {tax} dankzij de belastingkorting van {credit}. Bij een hoofdactiviteit betaal je toch de minimale premies, ook bij een lage winst: {social} sociale premie en {health} zorgverzekering, samen {insurance} per jaar.",
+          "minimumExplainTie": "Met werkelijke kosten is de winst {actualProfit}, met de kostenforfait {flatProfit}. In beide gevallen is de inkomstenbelasting {tax} dankzij de belastingkorting van {credit}. Bij een hoofdactiviteit betaal je toch de minimale premies, ook bij een lage winst: {social} sociale premie en {health} zorgverzekering, samen {insurance} per jaar.",
+          "minimumExplainTaxed": "Over een winst van {profit} is de inkomstenbelasting {tax}. De sociale of zorgpremie staat op het wettelijke minimum, samen {insurance} per jaar, omdat de grondslag uit deze winst onder het minimum voor een hoofdactiviteit ligt.",
+          "minimumExplainStarting": "Voor een startende zelfstandige is het sociale minimum lager; het minimum voor de zorgverzekering blijft gelijk.",
+          "minimumSecondaryHint": "Bij een nevenactiviteit (dienstverband, studie, ouderschapsverlof) geldt dit minimum niet.",
+          "minimumSecondaryAction": "Kies een andere situatie"
         }
       },
       "dashboard": {
@@ -19443,7 +19491,13 @@
           "pendingNote": "Há <b>{amount}</b> à espera de pagamento. Só contam como rendimento quando o dinheiro chegar. Conta o dia do recebimento: o que chegar no próximo ano pertence ao próximo ano.",
           "advancesTitle": "Adiantamentos durante o ano e contribuições finais",
           "advancesNote": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} ({h1} por mês até junho, {h2} desde julho) e saúde {health} (12 × {healthMonthly}). As contribuições finais do ano são {final}, porque o mínimo social mais baixo se aplica a todo o ano na declaração anual e a saúde só é arredondada uma vez por ano. A diferença de {diff} é um pagamento em excesso, reembolsado a pedido ou abatido nos adiantamentos seguintes depois de entregares as declarações. Já podes pedir à ČSSZ o reembolso dos {refund} de janeiro a junho, até 31/12/{year}.",
-          "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar."
+          "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar.",
+          "minimumExplain": "O lucro é {profit}. O imposto sobre o rendimento é {tax} graças à dedução do contribuinte de {credit}. Na atividade principal, o trabalhador independente paga mesmo assim o seguro mínimo, mesmo com lucro baixo: {social} de segurança social e {health} de seguro de saúde, {insurance} no total por ano.",
+          "minimumExplainTie": "Com despesas reais o lucro é {actualProfit}, com o regime simplificado é {flatProfit}. Em ambos os casos o imposto sobre o rendimento é {tax} graças à dedução do contribuinte de {credit}. Na atividade principal, o trabalhador independente paga mesmo assim o seguro mínimo, mesmo com lucro baixo: {social} de segurança social e {health} de seguro de saúde, {insurance} no total por ano.",
+          "minimumExplainTaxed": "O imposto sobre um lucro de {profit} é {tax}. A segurança social ou o seguro de saúde está no mínimo legal, {insurance} por ano, porque a base de incidência deste lucro fica abaixo do mínimo da atividade principal.",
+          "minimumExplainStarting": "Num trabalhador independente que está a começar, o mínimo da segurança social é reduzido; o mínimo do seguro de saúde mantém-se.",
+          "minimumSecondaryHint": "Numa atividade secundária (emprego, estudos, licença parental) este mínimo não se aplica.",
+          "minimumSecondaryAction": "Escolher outra situação"
         }
       },
       "dashboard": {
@@ -21667,7 +21721,13 @@
           "pendingNote": "Na zaplatenie čaká <b>{amount}</b>. Do príjmov sa nepočíta, kým peniaze neprídu. Rozhoduje deň prijatia platby, takže čo príde až budúci rok, patrí do budúceho roka.",
           "advancesTitle": "Preddavky počas roka a konečné poistné",
           "advancesNote": "Na minimálnych preddavkoch zaplatíte za rok {total}: sociálne {social} (do júna {h1}, od júla {h2} mesačne) a zdravotné {health} (12 × {healthMonthly}). Konečné poistné za rok je {final}, pretože nižšie sociálne minimum sa v prehľade počíta za celý rok a zdravotné sa zaokrúhľuje len raz za rok. Rozdiel {diff} je preplatok, ktorý sa po podaní prehľadov vracia na žiadosť alebo započíta na ďalšie preddavky. O vrátenie {refund} za január až jún môžete ČSSZ požiadať už do 31. 12. {year}.",
-          "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí."
+          "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí.",
+          "minimumExplain": "Zisk je {profit}. Daň z príjmov je {tax} vďaka úľave na daňovníka {credit}. SZČO na hlavnú činnosť však platí minimálne poistenie aj pri nízkom zisku: sociálne {social} a zdravotné {health}, spolu {insurance} za rok.",
+          "minimumExplainTie": "So skutočnými výdavkami je zisk {actualProfit}, s paušálom {flatProfit}. Daň z príjmov je v oboch prípadoch {tax} vďaka úľave na daňovníka {credit}. SZČO na hlavnú činnosť však platí minimálne poistenie aj pri nízkom zisku: sociálne {social} a zdravotné {health}, spolu {insurance} za rok.",
+          "minimumExplainTaxed": "Zo zisku {profit} je daň z príjmov {tax}. Sociálne alebo zdravotné poistenie je na zákonnom minime, spolu {insurance} za rok, pretože vymeriavací základ z tohto zisku je nižší ako minimum pre hlavnú činnosť.",
+          "minimumExplainStarting": "U začínajúcej SZČO je minimálne sociálne poistenie znížené, zdravotné minimum ostáva.",
+          "minimumSecondaryHint": "Pri vedľajšej činnosti (zamestnanie, štúdium, rodičovská) sa toto minimum neplatí.",
+          "minimumSecondaryAction": "Vybrať inú situáciu"
         }
       },
       "dashboard": {

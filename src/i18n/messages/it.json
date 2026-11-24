@@ -1692,7 +1692,13 @@
       "pendingNote": "<b>{amount}</b> sono in attesa di pagamento. Non contano come reddito finché il denaro non arriva. Conta il giorno dell’incasso: ciò che arriva l’anno prossimo appartiene all’anno prossimo.",
       "advancesTitle": "Acconti durante l’anno e contributi definitivi",
       "advancesNote": "Con gli acconti minimi paghi {total} all’anno: sociali {social} ({h1} al mese fino a giugno, {h2} da luglio) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché il minimo sociale più basso si applica a tutto l’anno nel riepilogo annuale e i contributi sanitari si arrotondano una sola volta l’anno. La differenza di {diff} è un’eccedenza, rimborsata su richiesta o compensata con gli acconti successivi dopo la presentazione dei riepiloghi. Puoi già chiedere alla ČSSZ il rimborso dei {refund} da gennaio a giugno, entro il 31/12/{year}.",
-      "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali."
+      "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali.",
+      "minimumExplain": "L'utile è {profit}. L'imposta sul reddito è {tax} grazie alla detrazione per il contribuente di {credit}. Nell'attività principale, il lavoratore autonomo paga comunque i contributi minimi anche se l'utile è basso: {social} di previdenza e {health} di assicurazione sanitaria, {insurance} in totale all'anno.",
+      "minimumExplainTie": "Con le spese effettive l'utile è {actualProfit}, con il forfait è {flatProfit}. In entrambi i casi l'imposta sul reddito è {tax} grazie alla detrazione per il contribuente di {credit}. Nell'attività principale, il lavoratore autonomo paga comunque i contributi minimi anche se l'utile è basso: {social} di previdenza e {health} di assicurazione sanitaria, {insurance} in totale all'anno.",
+      "minimumExplainTaxed": "L'imposta su un utile di {profit} è {tax}. I contributi previdenziali o sanitari sono al minimo di legge, {insurance} all'anno, perché la base imponibile di questo utile è inferiore al minimo per l'attività principale.",
+      "minimumExplainStarting": "Per chi inizia l'attività, il minimo previdenziale è ridotto; il minimo sanitario resta uguale.",
+      "minimumSecondaryHint": "Nell'attività secondaria (lavoro dipendente, studio, congedo parentale) questo minimo non si applica.",
+      "minimumSecondaryAction": "Scegli un'altra situazione"
     }
   },
   "dashboard": {

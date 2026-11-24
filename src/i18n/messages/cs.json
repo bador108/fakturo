@@ -1806,7 +1806,13 @@
       "pendingNote": "Na zaplacení čeká <b>{amount}</b>. Do příjmů se nepočítá, dokud peníze nepřijdou. Rozhoduje den přijetí platby, takže co přijde až v příštím roce, patří do příštího roku.",
       "advancesTitle": "Zálohy během roku a konečné pojistné",
       "advancesNote": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (do června {h1}, od července {h2} měsíčně) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože nižší sociální minimum se v přehledu počítá za celý rok a zdravotní se zaokrouhluje jen jednou za rok. Rozdíl {diff} je přeplatek, který se po podání přehledů vrací na žádost nebo započte na další zálohy. O vrácení {refund} za leden až červen můžeš ČSSZ požádat už do 31. 12. {year}.",
-      "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí."
+      "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí.",
+      "minimumExplain": "Zisk je {profit}. Daň z příjmů je {tax} díky slevě na poplatníka {credit}. OSVČ na hlavní činnost ale platí minimální pojištění i při nízkém zisku: sociální {social} a zdravotní {health}, dohromady {insurance} za rok.",
+      "minimumExplainTie": "Se skutečnými výdaji je zisk {actualProfit}, s paušálem {flatProfit}. Daň z příjmů je v obou případech {tax} díky slevě na poplatníka {credit}. OSVČ na hlavní činnost ale platí minimální pojištění i při nízkém zisku: sociální {social} a zdravotní {health}, dohromady {insurance} za rok.",
+      "minimumExplainTaxed": "Ze zisku {profit} je daň z příjmů {tax}. Sociální nebo zdravotní pojištění je na zákonném minimu, dohromady {insurance} za rok, protože vyměřovací základ z tohoto zisku je nižší než minimum pro hlavní činnost.",
+      "minimumExplainStarting": "U začínající OSVČ je minimální sociální pojištění snížené, zdravotní minimum zůstává.",
+      "minimumSecondaryHint": "Při vedlejší činnosti (zaměstnání, studium, rodičovská) se toto minimum neplatí.",
+      "minimumSecondaryAction": "Vybrat jinou situaci"
     }
   },
   "dashboard": {

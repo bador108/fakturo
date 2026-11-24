@@ -1692,7 +1692,13 @@
       "pendingNote": "Na zaplatenie čaká <b>{amount}</b>. Do príjmov sa nepočíta, kým peniaze neprídu. Rozhoduje deň prijatia platby, takže čo príde až budúci rok, patrí do budúceho roka.",
       "advancesTitle": "Preddavky počas roka a konečné poistné",
       "advancesNote": "Na minimálnych preddavkoch zaplatíte za rok {total}: sociálne {social} (do júna {h1}, od júla {h2} mesačne) a zdravotné {health} (12 × {healthMonthly}). Konečné poistné za rok je {final}, pretože nižšie sociálne minimum sa v prehľade počíta za celý rok a zdravotné sa zaokrúhľuje len raz za rok. Rozdiel {diff} je preplatok, ktorý sa po podaní prehľadov vracia na žiadosť alebo započíta na ďalšie preddavky. O vrátenie {refund} za január až jún môžete ČSSZ požiadať už do 31. 12. {year}.",
-      "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí."
+      "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí.",
+      "minimumExplain": "Zisk je {profit}. Daň z príjmov je {tax} vďaka úľave na daňovníka {credit}. SZČO na hlavnú činnosť však platí minimálne poistenie aj pri nízkom zisku: sociálne {social} a zdravotné {health}, spolu {insurance} za rok.",
+      "minimumExplainTie": "So skutočnými výdavkami je zisk {actualProfit}, s paušálom {flatProfit}. Daň z príjmov je v oboch prípadoch {tax} vďaka úľave na daňovníka {credit}. SZČO na hlavnú činnosť však platí minimálne poistenie aj pri nízkom zisku: sociálne {social} a zdravotné {health}, spolu {insurance} za rok.",
+      "minimumExplainTaxed": "Zo zisku {profit} je daň z príjmov {tax}. Sociálne alebo zdravotné poistenie je na zákonnom minime, spolu {insurance} za rok, pretože vymeriavací základ z tohto zisku je nižší ako minimum pre hlavnú činnosť.",
+      "minimumExplainStarting": "U začínajúcej SZČO je minimálne sociálne poistenie znížené, zdravotné minimum ostáva.",
+      "minimumSecondaryHint": "Pri vedľajšej činnosti (zamestnanie, štúdium, rodičovská) sa toto minimum neplatí.",
+      "minimumSecondaryAction": "Vybrať inú situáciu"
     }
   },
   "dashboard": {

@@ -106,6 +106,14 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
   const advances = minimumAdvances(rules)
   const showAdvances = situation === 'main' && monthCount === 12 && result.best.key !== 'flatTax' && bestBreakdown.socialAtMin && bestBreakdown.healthAtMin
   const finalMinimum = bestBreakdown.social + bestBreakdown.health
+  const showMinimumExplain = result.best.key !== 'flatTax' && (bestBreakdown.socialAtMin || bestBreakdown.healthAtMin)
+  const focusSituation = () => {
+    const el = document.getElementById('tax-situation')
+    if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    el.focus()
+  }
   const modeButton = (active: boolean) =>
     `rounded-md border px-2.5 py-1 transition ${active ? 'border-slate-800 bg-slate-900 text-white' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`
 
@@ -150,6 +158,47 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
             {result.inc > 0 && !partialYear && <> · {t('cz.share', { share })}</>}
             {result.inc > 0 && <> · {t.rich('cz.setAside', { amount: fmt(monthly), b: chunks => <strong className="text-slate-800">{chunks}</strong> })}</>}
           </p>
+          {showMinimumExplain && (
+            <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-xs text-slate-600 leading-relaxed">
+              <p>
+                {result.tieAtMinimum && result.actual.profit !== result.flatExp.profit
+                  ? t('cz.minimumExplainTie', {
+                    actualProfit: fmt(result.actual.profit),
+                    flatProfit: fmt(result.flatExp.profit),
+                    tax: fmt(bestBreakdown.incomeTax),
+                    credit: fmt(rules.taxpayerCredit),
+                    social: fmt(bestBreakdown.social),
+                    health: fmt(bestBreakdown.health),
+                    insurance: fmt(finalMinimum),
+                  })
+                  : bestBreakdown.incomeTax === 0
+                    ? t('cz.minimumExplain', {
+                      profit: fmt(bestBreakdown.profit),
+                      tax: fmt(bestBreakdown.incomeTax),
+                      credit: fmt(rules.taxpayerCredit),
+                      social: fmt(bestBreakdown.social),
+                      health: fmt(bestBreakdown.health),
+                      insurance: fmt(finalMinimum),
+                    })
+                    : t('cz.minimumExplainTaxed', {
+                      profit: fmt(bestBreakdown.profit),
+                      tax: fmt(bestBreakdown.incomeTax),
+                      insurance: fmt(finalMinimum),
+                    })}
+                {situation === 'starting' ? <> {t('cz.minimumExplainStarting')}</> : null}
+              </p>
+              <p className="mt-2">
+                {t('cz.minimumSecondaryHint')}{' '}
+                <button
+                  type="button"
+                  onClick={focusSituation}
+                  className="font-medium text-slate-800 underline underline-offset-2 hover:text-slate-950"
+                >
+                  {t('cz.minimumSecondaryAction')}
+                </button>
+              </p>
+            </div>
+          )}
           {result.tie && result.tieAtMinimum && (
             <p className="mt-3 text-xs text-slate-500 leading-relaxed">{t('cz.tieMinimum')}</p>
           )}

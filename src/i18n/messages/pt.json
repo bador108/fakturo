@@ -1692,7 +1692,13 @@
       "pendingNote": "Há <b>{amount}</b> à espera de pagamento. Só contam como rendimento quando o dinheiro chegar. Conta o dia do recebimento: o que chegar no próximo ano pertence ao próximo ano.",
       "advancesTitle": "Adiantamentos durante o ano e contribuições finais",
       "advancesNote": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} ({h1} por mês até junho, {h2} desde julho) e saúde {health} (12 × {healthMonthly}). As contribuições finais do ano são {final}, porque o mínimo social mais baixo se aplica a todo o ano na declaração anual e a saúde só é arredondada uma vez por ano. A diferença de {diff} é um pagamento em excesso, reembolsado a pedido ou abatido nos adiantamentos seguintes depois de entregares as declarações. Já podes pedir à ČSSZ o reembolso dos {refund} de janeiro a junho, até 31/12/{year}.",
-      "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar."
+      "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar.",
+      "minimumExplain": "O lucro é {profit}. O imposto sobre o rendimento é {tax} graças à dedução do contribuinte de {credit}. Na atividade principal, o trabalhador independente paga mesmo assim o seguro mínimo, mesmo com lucro baixo: {social} de segurança social e {health} de seguro de saúde, {insurance} no total por ano.",
+      "minimumExplainTie": "Com despesas reais o lucro é {actualProfit}, com o regime simplificado é {flatProfit}. Em ambos os casos o imposto sobre o rendimento é {tax} graças à dedução do contribuinte de {credit}. Na atividade principal, o trabalhador independente paga mesmo assim o seguro mínimo, mesmo com lucro baixo: {social} de segurança social e {health} de seguro de saúde, {insurance} no total por ano.",
+      "minimumExplainTaxed": "O imposto sobre um lucro de {profit} é {tax}. A segurança social ou o seguro de saúde está no mínimo legal, {insurance} por ano, porque a base de incidência deste lucro fica abaixo do mínimo da atividade principal.",
+      "minimumExplainStarting": "Num trabalhador independente que está a começar, o mínimo da segurança social é reduzido; o mínimo do seguro de saúde mantém-se.",
+      "minimumSecondaryHint": "Numa atividade secundária (emprego, estudos, licença parental) este mínimo não se aplica.",
+      "minimumSecondaryAction": "Escolher outra situação"
     }
   },
   "dashboard": {

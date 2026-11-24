@@ -1692,7 +1692,13 @@
       "pendingNote": "Hay <b>{amount}</b> pendientes de cobro. No cuentan como ingreso hasta que llegue el dinero. Cuenta el día del cobro: lo que llegue el año que viene pertenece al año que viene.",
       "advancesTitle": "Anticipos durante el año y cotización final",
       "advancesNote": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} ({h1} al mes hasta junio, {h2} desde julio) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque el mínimo social más bajo se aplica a todo el año en la declaración anual y el seguro médico se redondea solo una vez al año. La diferencia de {diff} es un pago en exceso que se devuelve a petición o se descuenta de los siguientes anticipos tras presentar las declaraciones. Puedes pedir ya a la ČSSZ la devolución de los {refund} de enero a junio, hasta el 31/12/{year}.",
-      "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social."
+      "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social.",
+      "minimumExplain": "El beneficio es {profit}. El impuesto sobre la renta es {tax} gracias a la deducción del contribuyente de {credit}. En una actividad principal, el autónomo paga el seguro mínimo aunque el beneficio sea bajo: {social} de seguro social y {health} de seguro de salud, {insurance} en total al año.",
+      "minimumExplainTie": "Con gastos reales el beneficio es {actualProfit}, con el porcentaje fijo es {flatProfit}. En ambos casos el impuesto sobre la renta es {tax} gracias a la deducción del contribuyente de {credit}. En una actividad principal, el autónomo paga el seguro mínimo aunque el beneficio sea bajo: {social} de seguro social y {health} de seguro de salud, {insurance} en total al año.",
+      "minimumExplainTaxed": "El impuesto sobre un beneficio de {profit} es {tax}. El seguro social o de salud está en el mínimo legal, {insurance} al año, porque la base de cotización de este beneficio queda por debajo del mínimo de la actividad principal.",
+      "minimumExplainStarting": "En un autónomo que empieza, el mínimo del seguro social es más bajo; el mínimo del seguro de salud no cambia.",
+      "minimumSecondaryHint": "En una actividad secundaria (empleo, estudios, permiso parental) este mínimo no se aplica.",
+      "minimumSecondaryAction": "Elegir otra situación"
     }
   },
   "dashboard": {

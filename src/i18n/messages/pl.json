@@ -1692,7 +1692,13 @@
       "pendingNote": "Na zapłatę czeka <b>{amount}</b>. Nie liczy się do przychodów, dopóki pieniądze nie wpłyną. Liczy się dzień wpływu płatności, więc to, co wpłynie w przyszłym roku, należy do przyszłego roku.",
       "advancesTitle": "Zaliczki w ciągu roku a składki ostateczne",
       "advancesNote": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (do czerwca {h1}, od lipca {h2} miesięcznie) i zdrowotne {health} (12 × {healthMonthly}). Ostateczne składki za rok wynoszą {final}, bo niższe minimum społeczne liczy się w rocznym zestawieniu za cały rok, a zdrowotne zaokrągla się tylko raz w roku. Różnica {diff} to nadpłata, która po złożeniu zestawień jest zwracana na wniosek lub zaliczana na kolejne zaliczki. O zwrot {refund} za styczeń–czerwiec możesz poprosić ČSSZ już do 31.12.{year}.",
-      "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego."
+      "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego.",
+      "minimumExplain": "Zysk wynosi {profit}. Podatek dochodowy to {tax} dzięki uldze podatkowej {credit}. Przy działalności głównej płaci się jednak minimalne składki nawet przy niskim zysku: {social} na ubezpieczenie społeczne i {health} na zdrowotne, razem {insurance} rocznie.",
+      "minimumExplainTie": "Przy rzeczywistych kosztach zysk wynosi {actualProfit}, przy ryczałcie {flatProfit}. W obu przypadkach podatek dochodowy to {tax} dzięki uldze podatkowej {credit}. Przy działalności głównej płaci się jednak minimalne składki nawet przy niskim zysku: {social} na ubezpieczenie społeczne i {health} na zdrowotne, razem {insurance} rocznie.",
+      "minimumExplainTaxed": "Od zysku {profit} podatek dochodowy wynosi {tax}. Składka społeczna lub zdrowotna jest na ustawowym minimum, razem {insurance} rocznie, bo podstawa wymiaru z tego zysku jest niższa niż minimum dla działalności głównej.",
+      "minimumExplainStarting": "U rozpoczynającego działalność minimum składki społecznej jest obniżone, minimum zdrowotne zostaje bez zmian.",
+      "minimumSecondaryHint": "Przy działalności dodatkowej (umowa o pracę, studia, urlop rodzicielski) to minimum nie obowiązuje.",
+      "minimumSecondaryAction": "Wybierz inną sytuację"
     }
   },
   "dashboard": {
