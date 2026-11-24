@@ -4,15 +4,16 @@ import { VAT_ADVANCES } from '../sources'
 export const zalohovaFaktura: Post = {
   slug: 'zalohova-faktura-nebo-danovy-doklad',
   title: 'Zálohová faktura: vzor a rozdíl oproti daňovému dokladu',
-  seoTitle: 'Zálohová faktura: vzor PDF a vystavení zdarma – Fakturo',
+  // Návrh title/description, varianta A (BRIEF-SEO-DEV.md bod 2.2). Varianta B je v náhledu pro majitele.
+  seoTitle: 'Zálohová faktura vzor PDF ke stažení zdarma',
   description:
-    'Stáhni vzor zálohové faktury v PDF nebo ji vytvoř online zdarma bez registrace. Přehled rozdílu oproti daňovému dokladu a kroků po přijetí zálohy.',
+    'Stáhni vzor zálohové faktury v PDF, Wordu nebo Excelu. Po přijetí zálohy vystavíš daňový doklad k přijaté platbě. Online zdarma.',
   answer:
     'Zálohová faktura je výzva k platbě předem, nikoli daňový doklad, a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Daňovým dokladem je až doklad k přijaté platbě u plátce DPH, nebo konečná faktura. Říká se jí také proforma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-16',
-  related: ['proforma-faktura', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
+  updated: '2026-11-24',
+  related: ['cenova-nabidka-vzor', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
   sources: [VAT_ADVANCES],
   blocks: [
     {
@@ -22,7 +23,7 @@ export const zalohovaFaktura: Post = {
     { t: 'h2', text: 'Co je zálohová faktura' },
     {
       t: 'p',
-      text: 'Zálohová faktura, které se říká také [proforma](/blog/proforma-faktura), je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
+      text: 'Zálohová faktura, které se říká také [proforma](#proforma-v-mezinarodnim-obchode), je výzva k zaplacení zálohy před dodáním. **Není to daňový doklad** a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Klient podle ní zaplatí, ty práci teprve uděláš. Proto na ní nebývá datum uskutečnění zdanitelného plnění.',
     },
     {
       t: 'figure',
@@ -58,6 +59,11 @@ export const zalohovaFaktura: Post = {
         ['DPH', 'Sama o sobě nezakládá povinnost přiznat daň', 'Stejně jako zálohová faktura', 'Daň se přiznává z přijaté částky, pokud je budoucí plnění dostatečně určité (§ 20a)'],
         ['Lhůta 15 dnů', 'Neuplatní se jen proto, že jde o výzvu k platbě', 'Neuplatní se jen proto, že jde o výzvu k platbě', 'U běžného tuzemského plnění zpravidla do 15 dnů od vzniku povinnosti přiznat daň, podle § 28'],
       ],
+    },
+    { t: 'h2', text: 'Proforma v mezinárodním obchodě' },
+    {
+      t: 'p',
+      text: 'Při vývozu zboží mimo EU se proforma faktura používá jako předběžný doklad. Odběratel podle ní vyřizuje dovozní povolení nebo akreditiv a celníci z ní vidí hodnotu zásilky, třeba u vzorků zdarma. Platba podle ní proběhnout nemusí.',
     },
     { t: 'h2', text: 'Co je daňový doklad' },
     {

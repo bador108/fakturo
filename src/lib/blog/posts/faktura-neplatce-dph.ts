@@ -30,7 +30,7 @@ export const fakturaNeplatceDph: Post = {
     },
     {
       t: 'p',
-      text: 'Pokud řešíš zahraničního zákazníka, reverse charge nebo osvobozené plnění, zvol postup podle přehledu [faktur bez DPH](/blog/faktura-bez-dph). Další typy dokladů a formáty souborů najdeš mezi [vzory faktur ke stažení](/blog/vzor-faktury).',
+      text: 'Pokud řešíš zahraničního zákazníka, reverse charge nebo osvobozené plnění, zvol postup podle přehledu [faktur bez DPH](/blog/faktura-bez-dph). [Vzor faktury pro neplátce DPH](/blog/vzor-faktury) ke stažení je v článku se vzory. Co na doklad patří, shrnuje přehled [náležitostí faktury](/blog/nalezitosti-faktury).',
     },
     {
       t: 'figure',

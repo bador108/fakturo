@@ -81,7 +81,7 @@ export const splatnostFaktury: Post = {
         'Fakturu pošli hned po dodání, ne na konci měsíce.',
         'Přidej na fakturu QR kód, ať klient platí na dvě kliknutí.',
         'U větších zakázek chtěj zálohu, viz [zálohová faktura](/blog/zalohova-faktura-nebo-danovy-doklad).',
-        'Pár dní po splatnosti pošli slušnou [upomínku](/blog/upominka-nezaplacena-faktura).',
+        'Pár dní po splatnosti pošli slušnou upomínku podle [vzoru upomínky nezaplacené faktury](/blog/upominka-nezaplacena-faktura).',
       ],
     },
     {

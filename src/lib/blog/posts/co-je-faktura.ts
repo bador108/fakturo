@@ -40,7 +40,7 @@ export const coJeFaktura: Post = {
       t: 'ul',
       items: [
         '**Běžná faktura** – vystavuje se po dodání. U plátce DPH je to [daňový doklad](/blog/danovy-doklad)',
-        '**Zálohová faktura** neboli [proforma](/blog/proforma-faktura) – výzva k zaplacení předem, daňovým dokladem není',
+        '**Zálohová faktura** neboli [proforma](/blog/zalohova-faktura-nebo-danovy-doklad#proforma-v-mezinarodnim-obchode) – výzva k zaplacení předem, daňovým dokladem není',
         '**Daňový doklad k přijaté platbě** – plátce DPH ho vystaví po přijetí zálohy, viz [zálohová faktura](/blog/zalohova-faktura-nebo-danovy-doklad)',
         '**Opravný daňový doklad a dobropis** – oprava nebo snížení částky na vystavené faktuře, viz [opravný doklad a dobropis](/blog/opravny-danovy-doklad-dobropis)',
         '**Zjednodušený daňový doklad** – účtenka do 10 000 Kč včetně DPH bez údajů o odběrateli',

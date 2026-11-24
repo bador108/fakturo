@@ -16,15 +16,17 @@ const LEGAL_MODIFIED = { cs: '2026-10-21', en: '2026-10-21' } as const
 const PRODUCT_SCHEMA_MODIFIED = { cs: '2026-11-05', en: '2026-11-05' } as const
 // 2026-11-17: nové texty o párování plateb, roční ceny ve statickém HTML ceníku (cs/en), úprava úvodu.
 const HOME_PRICING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
-// 2026-11-17: jediný blok častých otázek a jediný H1 na stránce s generátorem.
-const LANDING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
+// 2026-11-24: úprava českého title/description ceníku (GSC brandový SERP). Anglická verze beze změny.
+const PRICING_PAGE_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
+// 2026-11-24: české title, H1 a úvod landingu (GSC). Anglická verze beze změny.
+const LANDING_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
   ...LANDING_SLUGS.map(slug => ({ path: `/${slug}`, locales: LANDING_LOCALES, lastModified: LANDING_MODIFIED })),
   { path: '/', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED },
   { path: '/funkce', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
-  { path: '/cenik', locales: LOCALES, lastModified: HOME_PRICING_MODIFIED },
+  { path: '/cenik', locales: LOCALES, lastModified: PRICING_PAGE_MODIFIED },
   { path: '/pravidelne-fakturace', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },
   { path: '/o-nas', locales: LOCALES, lastModified: { cs: '2026-11-16', en: '2026-11-05' } },
   { path: '/kontakt', locales: LOCALES, lastModified: PRODUCT_SCHEMA_MODIFIED },

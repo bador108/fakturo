@@ -12,6 +12,7 @@ export const PATH_CONSOLIDATIONS: Record<string, { dest: string; kind: Consolida
   '/blog/faktura-online-zdarma-srovnani-2026': { dest: '/blog/fakturacni-program-pro-osvc', kind: 'czech' },
   '/blog/faktura-excel-word': { dest: '/blog/vzor-faktury', kind: 'czech' },
   '/blog/co-je-faktura': { dest: '/blog/nalezitosti-faktury', kind: 'czech' },
+  '/blog/proforma-faktura': { dest: '/blog/zalohova-faktura-nebo-danovy-doklad', kind: 'czech' },
   '/vystavit-fakturu-online': { dest: '/blog/jak-vystavit-fakturu', kind: 'czech' },
   '/faktury-online': { dest: '/', kind: 'home' },
   '/online-fakturace': { dest: '/', kind: 'home' },
@@ -24,6 +25,7 @@ export const REDIRECTED_BLOG_SLUGS = [
   'faktura-online-zdarma-srovnani-2026',
   'faktura-excel-word',
   'co-je-faktura',
+  'proforma-faktura',
 ] as const
 
 const LOCALE_SET = new Set<string>(ALL_LOCALES)

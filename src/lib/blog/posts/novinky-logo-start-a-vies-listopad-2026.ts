@@ -12,7 +12,7 @@ export const novinkyLogoStartVies: Post = {
   category: 'Šablony a nástroje',
   published: '2026-11-06',
   noindex: true,
-  related: ['faktura-do-zahranici', 'faktura-online-zdarma-srovnani-2026', 'qr-platba-na-fakture'],
+  related: ['faktura-do-zahranici', 'fakturacni-program-pro-osvc', 'qr-platba-na-fakture'],
   sources: [{ ...VIES_CHECK, checked: '2026-11-06' }],
   blocks: [
     {

@@ -10,7 +10,7 @@ export const danovyDoklad: Post = {
     'Daňový doklad je doklad podle zákona o DPH, na jehož základě plátce přizná daň a odběratel si ji může odečíst. Faktura plátce DPH je daňovým dokladem, faktura neplátce nikoli. Neplátce daňové doklady nevystavuje.',
   category: 'DPH',
   published: '2026-10-13',
-  related: ['nalezitosti-faktury', 'co-je-faktura', 'zalohova-faktura-nebo-danovy-doklad'],
+  related: ['nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni', 'zalohova-faktura-nebo-danovy-doklad'],
   blocks: [
     {
       t: 'p',
@@ -22,7 +22,7 @@ export const danovyDoklad: Post = {
       items: [
         '**Faktura plátce DPH** – je daňovým dokladem, proto na ní bývá nadpis „Faktura – daňový doklad“',
         '**Faktura neplátce DPH** – daňovým dokladem pro účely DPH není, je to doklad pro daň z příjmů, viz [faktura pro neplátce DPH](/blog/faktura-neplatce-dph)',
-        '**Zálohová faktura** – není daňový doklad, je to jen výzva k platbě, viz [proforma faktura](/blog/proforma-faktura)',
+        '**Zálohová faktura** – není daňový doklad, je to jen výzva k platbě, viz [zálohová faktura a proforma](/blog/zalohova-faktura-nebo-danovy-doklad)',
       ],
     },
     { t: 'h2', text: 'Kdo daňový doklad vystavuje' },

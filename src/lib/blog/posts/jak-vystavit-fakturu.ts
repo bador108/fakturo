@@ -34,7 +34,7 @@ export const jakVystavitFakturu: Post = {
     {
       t: 'ol',
       items: [
-        'Otevři [generátor faktur](/faktura-online-zdarma), nebo si stáhni [vzor faktury](/blog/vzor-faktury) v PDF, [Wordu nebo Excelu](/blog/vzor-faktury).',
+        'Otevři [generátor faktur zdarma](/faktura-online-zdarma), nebo si stáhni [vzor faktury v PDF, Wordu a Excelu](/blog/vzor-faktury).',
         'Vyplň své údaje: jméno, adresu a IČO. Plátce DPH doplní DIČ.',
         'Zadej IČO odběratele a klikni na vyhledání v ARES. Načtený název a adresu zkontroluj.',
         'Dej faktuře číslo z vlastní číselné řady a vyplň datum vystavení a splatnosti.',
@@ -122,13 +122,13 @@ export const jakVystavitFakturu: Post = {
         { q: 'Musí být faktura podepsaná?', a: 'Zákon o DPH podpis na daňovém dokladu nevyžaduje a razítko obecně povinné není. Účetní doklad může vyžadovat podpisový záznam podle § 11 zákona o účetnictví, který nemusí být vytištěný na zákaznickém PDF.' },
         { q: 'Můžu fakturu vystavit v eurech?', a: 'Ano. Plátce DPH ale musí uvést DPH i v korunách, přepočtenou kurzem ČNB. Fakturo to na faktuře doplní samo. Víc v článku [faktura v eurech](/blog/faktura-v-eurech).' },
         { q: 'Co když na faktuře udělám chybu?', a: 'Záleží na chybě a stavu dokladu. Koncept opravíš před vystavením. U vystaveného dokladu zachovej dohledatelnost změn; ne každá oprava vyžaduje dobropis. Změnu ceny, plnění nebo DPH posuď podle konkrétní situace, viz [opravný daňový doklad](/blog/opravny-danovy-doklad-dobropis).' },
-        { q: 'Co musí faktura obsahovat?', a: 'Kompletní seznam povinných údajů najdeš v článku [náležitosti faktury](/blog/nalezitosti-faktury).' },
+        { q: 'Co musí faktura obsahovat?', a: 'Kompletní seznam toho, [co musí faktura obsahovat](/blog/nalezitosti-faktury), najdeš v článku o náležitostech.' },
       ],
     },
     {
       t: 'tip',
       title: 'Další faktury rychleji',
-      text: 'Ve Fakturu si uložíš klienty i položky a každou další fakturu vystavíš za pár vteřin. Čísla přiděluje Fakturo samo a hlídá i splatnost. Začni [zdarma](/sign-up).',
+      text: 'Ve Fakturu si uložíš klienty i položky a každou další fakturu vystavíš za pár vteřin. Čísla přiděluje Fakturo samo a hlídá i splatnost. Začni [zdarma](/sign-up). Jestli vybíráš nástroj, pomůže článek [fakturační program pro OSVČ](/blog/fakturacni-program-pro-osvc).',
     },
   ],
 }

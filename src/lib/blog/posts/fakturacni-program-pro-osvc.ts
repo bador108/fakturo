@@ -14,14 +14,15 @@ import {
 export const fakturacniProgram: Post = {
   slug: 'fakturacni-program-pro-osvc',
   title: 'Fakturační program pro OSVČ 2026: srovnání a jak vybrat',
-  seoTitle: 'Fakturační program pro OSVČ 2026: srovnání cen – Fakturo',
+  // seoTitle je návrh ke kontrole (BRIEF-SEO-DEV.md bod 3). Alternativa: „Fakturační program pro OSVČ: Fakturoid i Fakturo“.
+  seoTitle: 'Fakturoid zdarma vs Fakturo: srovnání 2026',
   description:
-    'Srovnání fakturačních programů pro OSVČ podle veřejných ceníků z 16. 11. 2026: limit verze zdarma, cena nejlevnějšího placeného tarifu, ARES, QR, ISDOC, párování plateb a mobil.',
+    'Fakturoid zdarma a další programy pro OSVČ. Limit tarifu zdarma, QR, párování a mobil. Ceník Fakturoidu ověřen 24. 11. 2026. Alternativa k Fakturoidu.',
   answer:
     'Fakturační program hlídá čísla faktur, DPH, splatnost i platby, což u vzoru ve Wordu nebo Excelu s přibývajícími klienty přidává práci a riziko chyb. Článek srovnává osm českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026. Srovnání vydává Fakturo, provozovatel jedné z porovnávaných služeb; funkce konkurence nebyly testovány v přihlášených účtech.',
   category: 'Šablony a nástroje',
   published: '2026-10-13',
-  updated: '2026-11-16',
+  updated: '2026-11-24',
   related: ['jak-vystavit-fakturu', 'elektronicka-faktura-isdoc', 'vzor-faktury', 'pausalni-dan-2026'],
   sources: [
     FAKTURO_PRICING,
@@ -34,9 +35,12 @@ export const fakturacniProgram: Post = {
     FAKTURYON_PRICING,
   ],
   blocks: [
+    // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, bod 8): vlož schválený text do existujících bloků.
+    // Cílová stránka po sloučení srovnání — v titulku a úvodu má zůstat Fakturoid, iDoklad a verze zdarma,
+    // ať se neztratí pozice z přesměrovaného /blog/faktura-online-zdarma-srovnani-2026. Žádná nová URL.
     {
       t: 'p',
-      text: 'Fakturu jde vystavit i ve [Wordu nebo Excelu](/blog/vzor-faktury), ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program hlídá čísla faktur, DPH, splatnost i platby. Níže je srovnání osmi českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026 a checklist, podle čeho vybírat.',
+      text: 'Fakturu jde vystavit i podle [vzoru faktury](/blog/vzor-faktury) ve Wordu nebo Excelu, ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program hlídá čísla faktur, DPH, splatnost i platby. Níže je srovnání osmi českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026 a checklist, podle čeho vybírat. Kdo hledá [Fakturoid zdarma](#fakturoid-zdarma-a-fakturo-zdarma) nebo [alternativu k Fakturoidu](#fakturoid-zdarma-a-fakturo-zdarma), najde porovnání trvalých tarifů zdarma hned pod vysvětlením tabulky. Ceník Fakturoidu jsme znovu otevřeli 24. 11. 2026.',
     },
     {
       t: 'p',
@@ -51,6 +55,21 @@ export const fakturacniProgram: Post = {
         'U řady konkurentů je výchozí zobrazení **cena bez DPH** a často při roční platbě. Fakturo plátcem DPH není, naše ceny jsou konečné.',
         'Sloupce ARES, QR, ISDOC, párování a mobil bereme jen z toho, co ceník nebo oficiální stránka 16. 11. 2026 výslovně uvádí. Pokud údaj chybí, je ve sloupci „v ceníku neuvedeno“.',
       ],
+    },
+    // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 3).
+    // Fakta o Fakturoidu ověřena 24. 11. 2026 na https://www.fakturoid.cz/cenik (title: Ceník tarifů | Fakturoid).
+    { t: 'h2', text: 'Fakturoid zdarma a Fakturo zdarma' },
+    {
+      t: 'p',
+      text: 'Lidé, kteří hledají „Fakturoid zdarma“, často chtějí vědět, jestli existuje trvalý tarif zdarma a čím je omezený. Podle [ceníku Fakturoidu](https://www.fakturoid.cz/cenik) otevřeného 24. 11. 2026 je tarif Zdarma za 0 Kč, s neomezeným vystavováním faktur až pro 5 odběratelů. Ceník u tohoto tarifu uvádí fakturu s QR kódem a mobilní aplikaci pro iOS a Android. Automatické párování plateb je až v tarifu Na každý den, ne ve Zdarma. Vedle trvalého tarifu Zdarma ceník nabízí také časově omezené vyzkoušení placených funkcí (na stránce je 30 dní / měsíc zdarma) — to s trvalým tarifem Zdarma nesměšuj.',
+    },
+    {
+      t: 'p',
+      text: 'Fakturo má taky trvalý tarif zdarma: 0 Kč, neomezené faktury až pro 5 klientů, bez karty. Ve Zdarma je načtení údajů z ARES, QR platba a párování úhrad z nahraného bankovního výpisu; nejde o automatické stahování pohybů z banky. Mobilní použití je přes prohlížeč (PWA), nativní aplikaci Fakturo v ceníku neuvádí. Aktuální ceny placených plánů Fakturo jsou na [ceníku](/cenik).',
+    },
+    {
+      t: 'p',
+      text: 'Oba tarify zdarma tedy omezují počet klientů / odběratelů, ne počet faktur. Liší se hlavně v tom, jak řeší platby (automatické párování u Fakturoidu až v placeném tarifu Na každý den) a jaký mají mobilní klient. Ceny i limity se mění, před rozhodnutím otevři aktuální ceník Fakturoidu i Fakturo. Toto srovnání vydává Fakturo, provozovatel jedné z porovnávaných služeb; funkce Fakturoidu jsme v přihlášeném účtu netestovali.',
     },
     { t: 'h2', text: 'Srovnání nástrojů' },
     {

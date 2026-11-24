@@ -128,8 +128,8 @@ export const FAKTURO_PRICING: ArticleSource = {
 export const FAKTUROID_PRICING: ArticleSource = {
   title: 'Fakturoid: oficiální ceník',
   url: 'https://www.fakturoid.cz/cenik',
-  detail: 'Tarif Zdarma: do 5 odběratelů. Na lehko při měsíční platbě 164 Kč bez DPH / 199 Kč s DPH, při roční platbě 151 Kč bez DPH / 182 Kč s DPH. Automatické párování plateb je u tarifu Na každý den. QR faktura a mobilní aplikace v tarifu Zdarma byly uvedeny při porovnání 22. 10. 2026; 16. 11. 2026 jsme znovu otevřeli ceník kvůli cenám.',
-  checked: '2026-11-16',
+  detail: 'Ceník otevřený 24. 11. 2026: tarif Zdarma 0 Kč, neomezené faktury až pro 5 odběratelů. U Zdarma ceník uvádí profi fakturu s QR kódem, mobilní aplikaci pro iOS i Android a 1 500 API požadavků měsíčně. Automatické párování plateb je u tarifu Na každý den. U tarifu Na lehko jsou v HTML částky 151, 182, 164, 199, 82 a 99 Kč; výklad měsíčně 164 Kč bez DPH / 199 Kč s DPH a při roční platbě 151 / 182 se s tím shoduje. Částky 82 a 99 Kč jsou na stejné stránce vedle nabídky 50 % slevy pro IČO mladší 12 měsíců — přepínač jsme znovu neklikli, jako běžnou cenu je v textu neuvádíme. Časově omezené vyzkoušení (30 dní / měsíc zdarma) není totéž co trvalý tarif Zdarma.',
+  checked: '2026-11-24',
 }
 
 export const IDOKLAD_PRICING: ArticleSource = {
