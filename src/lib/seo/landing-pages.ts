@@ -15,6 +15,9 @@ type Content = {
 
 export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
   'faktura-online-zdarma': {
+    // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, bod 3): schválené úpravy title, heading, intro a cs.blocks.
+    // Landing má převzít komerční dotazy po sloučení /generator a /faktura-online. Anglickou verzi neměnit
+    // bez zvlášť dodaného textu. Žádný nový tenký článek ani nová URL.
     cs: {
       title: 'Faktura online zdarma s QR platbou | Fakturo',
       description: 'Faktura online zdarma bez registrace. Stáhni PDF s QR platbou, nebo si založ Free účet pro neomezeně faktur až pro 5 klientů. Bez platební karty.',

@@ -15,6 +15,9 @@ export const vzorFaktury: Post = {
   related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'faktura-excel-word', 'nalezitosti-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
+    // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, body 1 a 9): vlož schválený text do existujících bloků.
+    // Posílit šablony PDF/Word/Excel v perexu (první odstavec + description). Typový vzor „faktura plátce DPH“
+    // už má sekci, soubory i obrázek níže — nerozdělovat na novou URL, jen doplnit schválený text/soubor.
     {
       t: 'p',
       text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
@@ -73,7 +76,7 @@ export const vzorFaktury: Post = {
       caption: 'Vzor faktury neplátce DPH.',
       pdf: '/blog/vzory/vzor-faktura-neplatce-dph.pdf',
     },
-    { t: 'h2', text: 'Vzor faktury pro plátce DPH' },
+    { t: 'h2', text: 'Vzor faktury pro plátce DPH' }, // sem rozšíření vzoru pro plátce DPH (ANALYZA.md bod 9)
     {
       t: 'p',
       text: 'Faktura plátce je zároveň daňový doklad. Navíc obsahuje DIČ, datum uskutečnění zdanitelného plnění (DUZP) a rozpis základu daně a DPH podle sazeb.',

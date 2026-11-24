@@ -15,6 +15,9 @@ export const nalezitostiFaktury: Post = {
   related: ['faktura-neplatce-dph', 'jak-vystavit-fakturu', 'vzor-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
+    // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, bod 2): vlož schválený text do existujících bloků.
+    // Stránka má převzít význam po 301 z /blog/co-je-faktura (dotazy jako „faktura“ / „faktura osvč“).
+    // Žádná nová URL.
     {
       t: 'p',
       text: '**Faktura** je doklad, kterým dodavatel vyúčtuje odběrateli dodané zboží nebo službu a vyzve ho k zaplacení. Pro odběratele je to podklad k platbě a do účetnictví. Když fakturu vystaví plátce DPH, je zároveň **daňovým dokladem**, podle kterého si odběratel může odečíst DPH. Když na ní chybí povinný údaj, klient ji může vrátit a platba se zdrží. Chyby v daňovém dokladu mohou zkomplikovat prokazování nároku na odpočet DPH.',

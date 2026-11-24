@@ -34,6 +34,9 @@ export const fakturacniProgram: Post = {
     FAKTURYON_PRICING,
   ],
   blocks: [
+    // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, bod 8): vlož schválený text do existujících bloků.
+    // Cílová stránka po sloučení srovnání — v titulku a úvodu má zůstat Fakturoid, iDoklad a verze zdarma,
+    // ať se neztratí pozice z přesměrovaného /blog/faktura-online-zdarma-srovnani-2026. Žádná nová URL.
     {
       t: 'p',
       text: 'Fakturu jde vystavit i ve [Wordu nebo Excelu](/blog/vzor-faktury), ale s každým dalším klientem roste riziko chyb a času stráveného přepisováním. Fakturační program hlídá čísla faktur, DPH, splatnost i platby. Níže je srovnání osmi českých nástrojů podle veřejných ceníků otevřených 16. listopadu 2026 a checklist, podle čeho vybírat.',

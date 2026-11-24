@@ -4,14 +4,15 @@ import { VAT_ADVANCES } from '../sources'
 export const zalohovaFaktura: Post = {
   slug: 'zalohova-faktura-nebo-danovy-doklad',
   title: 'Zálohová faktura: vzor a rozdíl oproti daňovému dokladu',
-  seoTitle: 'Zálohová faktura: vzor PDF a vystavení zdarma – Fakturo',
+  // Návrh title/description ke kontrole (GSC 24. 11. 2026, ANALYZA.md bod 5).
+  seoTitle: 'Zálohová faktura vzor: PDF ke stažení zdarma – Fakturo',
   description:
-    'Stáhni vzor zálohové faktury v PDF nebo ji vytvoř online zdarma bez registrace. Přehled rozdílu oproti daňovému dokladu a kroků po přijetí zálohy.',
+    'Stáhni vzor zálohové faktury v PDF, nebo ho vystav online zdarma. Zálohová faktura není daňový doklad k přijaté platbě; ten vystavíš až po úhradě zálohy.',
   answer:
     'Zálohová faktura je výzva k platbě předem, nikoli daňový doklad, a sama o sobě nezakládá povinnost přiznat DPH ani příjem. Daňovým dokladem je až doklad k přijaté platbě u plátce DPH, nebo konečná faktura. Říká se jí také proforma.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-16',
+  updated: '2026-11-24',
   related: ['proforma-faktura', 'nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni'],
   sources: [VAT_ADVANCES],
   blocks: [

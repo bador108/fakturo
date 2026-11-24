@@ -4,14 +4,15 @@ import { LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE } from '
 export const upominkaNezaplacenaFaktura: Post = {
   slug: 'upominka-nezaplacena-faktura',
   title: 'Upomínka nezaplacené faktury: 3 vzory ke zkopírování',
-  seoTitle: 'Upomínka nezaplacené faktury: 3 vzory zdarma – Fakturo',
+  // Návrh title/description ke kontrole (GSC 24. 11. 2026, ANALYZA.md bod 6).
+  seoTitle: 'Upomínka nezaplacené faktury: vzor ke zkopírování – Fakturo',
   description:
-    'Hledáš vzor upomínky? Zkopíruj první nebo druhou upomínku a podklad předžalobní výzvy. Doplň číslo faktury, částku, splatnost a platební údaje.',
+    'Tři vzory upomínky nezaplacené faktury ke zkopírování: první, druhá a podklad předžalobní výzvy. Doplň číslo faktury, částku, splatnost a účet.',
   answer:
     'Upomínka má klientovi připomenout číslo dokladu, částku a termín úhrady. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet, zda platba nepřišla pod jiným variabilním symbolem. Článek obsahuje vzory první i druhé upomínky a podklad předžalobní výzvy ke zkopírování.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-11-16',
+  updated: '2026-11-24',
   related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
