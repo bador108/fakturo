@@ -12,7 +12,7 @@ export const fakturaExcelWord: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Fakturu v Excelu nebo Wordu zná skoro každý, kdo začínal podnikat. Je zdarma a nic se neinstaluje. Tady jsou šablony, které obsahují všechny povinné údaje a v Excelu i samy počítají.',
+      text: 'Fakturu v Excelu nebo Wordu zná skoro každý, kdo začínal podnikat. Je zdarma a nic se neinstaluje. Tady jsou šablony, které obsahují všechny povinné údaje a v Excelu i samy počítají. Stejné soubory najdeš i na stránce [šablon faktur](/sablony-faktur), spolu se zálohovou fakturou a vzorem v PDF.',
     },
     {
       t: 'downloads',

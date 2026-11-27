@@ -173,3 +173,17 @@ export const FAKTURYON_PRICING: ArticleSource = {
   detail: 'Jeden tarif: 70 Kč s DPH měsíčně, při roční platbě 60 Kč s DPH / měsíc (720 Kč za rok). 30 dní zdarma bez platební karty; trvalý bezplatný tarif pro vystavování faktur web neuvádí. Web uvádí ARES, QR platby, export do ISDOC, párování plateb z banky a mobilní aplikaci iOS i Android.',
   checked: '2026-11-16',
 }
+
+export const ARES_REGISTER: ArticleSource = {
+  title: 'Administrativní registr ekonomických subjektů (ARES)',
+  url: 'https://ares.gov.cz/',
+  detail: 'Veřejný registr údajů o ekonomických subjektech. Nástroj čte název, sídlo, DIČ a právní formu podle IČO.',
+  checked: '2026-11-24',
+}
+
+export const QR_PLATBA_STANDARD: ArticleSource = {
+  title: 'Česká bankovní asociace: standard QR Platba (SPAYD)',
+  url: 'https://qr-platba.cz/',
+  detail: 'Formát QR kódu pro tuzemskou platbu: účet v IBAN, částka, měna, variabilní symbol, zpráva a datum splatnosti.',
+  checked: '2026-11-24',
+}

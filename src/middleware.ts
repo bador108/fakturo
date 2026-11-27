@@ -100,7 +100,8 @@ function localize(req: NextRequest): NextResponse {
     url.pathname = barePath
     return NextResponse.redirect(url, 308)
   }
-  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph' || barePath === '/jak-pisu-navody'
+  const czechOnly = ['/kalkulacka-dph', '/jak-pisu-navody', '/generator-qr-platby', '/vyhledavani-ico', '/sablony-faktur']
+  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || czechOnly.includes(barePath)
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.

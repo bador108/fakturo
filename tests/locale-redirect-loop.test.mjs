@@ -69,7 +69,7 @@ async function follow(pathname, cookie, ua = HUMAN) {
 
 const paths = [
   '/', '/cenik', '/generator', '/faktura-online-zdarma', '/faktury-online', '/vystavit-fakturu-online',
-  '/blog', '/blog/vzor-faktury', '/kalkulacka-dph', '/jak-pisu-navody', '/f/token-fixture', '/dashboard', '/invoices/inv-fixture', '/settings',
+  '/blog', '/blog/vzor-faktury', '/kalkulacka-dph', '/jak-pisu-navody', '/generator-qr-platby', '/vyhledavani-ico', '/sablony-faktur', '/f/token-fixture', '/dashboard', '/invoices/inv-fixture', '/settings',
   '/en', '/en/', '/en/cenik', '/en/faktura-online-zdarma', '/en/blog/vzor-faktury', '/en/jak-pisu-navody', '/en/dashboard', '/en/invoices/inv-fixture',
   '/de', '/de/cenik', '/de/faktura-online-zdarma', '/de/blog/vzor-faktury', '/de/dashboard', '/sk/cenik',
 ]
@@ -115,11 +115,14 @@ test('Unprefixed URLs get exactly one redirect to the preferred locale; Czech gu
     ['fakturo_country=DE', '/de/blog/vzor-faktury', [[301, '/blog/vzor-faktury']]],
     ['fakturo_locale=en', '/en/blog/vzor-faktury', [[301, '/blog/vzor-faktury']]],
     ['fakturo_locale=en', '/en/jak-pisu-navody', [[301, '/jak-pisu-navody']]],
+    ['fakturo_locale=en', '/en/generator-qr-platby', [[301, '/generator-qr-platby']]],
+    ['fakturo_locale=en', '/en/vyhledavani-ico', [[301, '/vyhledavani-ico']]],
+    ['fakturo_country=DE', '/de/sablony-faktur', [[301, '/sablony-faktur']]],
     ['fakturo_locale=cs', '/cenik', []],
     ['fakturo_country=CZ', '/', []],
   ]
   for (const cookie of ['fakturo_locale=en', 'fakturo_country=DE', 'fakturo_country=US']) {
-    for (const pathname of ['/blog', '/blog/vzor-faktury', '/kalkulacka-dph', '/jak-pisu-navody', '/f/token-fixture']) expected.push([cookie, pathname, []])
+    for (const pathname of ['/blog', '/blog/vzor-faktury', '/kalkulacka-dph', '/jak-pisu-navody', '/generator-qr-platby', '/vyhledavani-ico', '/sablony-faktur', '/f/token-fixture']) expected.push([cookie, pathname, []])
   }
   for (const [cookie, pathname, hops] of expected) {
     assert.deepEqual((await follow(pathname, cookie)).hops, hops, `${cookie} ${pathname}`)

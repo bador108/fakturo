@@ -1,4 +1,5 @@
 import { getCountry } from '@/lib/countries'
+import { formatSpayd } from '@/lib/spayd'
 
 interface QrInvoice {
   sender_iban?: string | null
@@ -19,7 +20,8 @@ export function buildQrPayload(invoice: QrInvoice): string | null {
   const qr = getCountry(invoice.sender_country ?? 'CZ').paymentQr
 
   if (qr === 'spayd' && (invoice.currency === 'CZK' || invoice.currency === 'EUR')) {
-    return `SPD*1.0*ACC:${iban}*AM:${amount}*CC:${invoice.currency}*X-VS:${invoice.variable_symbol ?? ''}*MSG:Faktura ${invoice.invoice_number}`
+    // Ponecháváme i prázdný X-VS, aby se nezměnil stávající kód na už vystavených PDF.
+    return formatSpayd({ ACC: iban, AM: amount, CC: invoice.currency, 'X-VS': invoice.variable_symbol ?? '', MSG: `Faktura ${invoice.invoice_number}` })
   }
 
   if (qr === 'epc' && invoice.currency === 'EUR' && /^[A-Z]{2}\d{2}[A-Z0-9]{8,30}$/.test(iban)) {

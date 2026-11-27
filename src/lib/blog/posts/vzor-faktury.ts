@@ -20,7 +20,7 @@ export const vzorFaktury: Post = {
     // už má sekci, soubory i obrázek níže — nerozdělovat na novou URL, jen doplnit schválený text/soubor.
     {
       t: 'p',
-      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
+      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma). Všechny tři vzory jsou také na stránce [šablon faktur](/sablony-faktur).',
     },
     {
       t: 'downloads',

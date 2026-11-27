@@ -48,7 +48,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     }))
   })
 
-  // Blog, kalkulačka DPH a redakční zásady jsou jen česky. Do sitemapy nepatří články s noindex.
+  // Blog, české nástroje a redakční zásady jsou jen česky. Do sitemapy nepatří články s noindex.
   const indexedPosts = posts.filter(post => !post.noindex)
   const newest = indexedPosts.map(lastModified).sort().at(-1)
   const articles = [
@@ -61,6 +61,9 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   const tools = [
     { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-10-21' },
     { url: `${BASE_URL}/jak-pisu-navody`, lastModified: '2026-11-16' },
+    { url: `${BASE_URL}/generator-qr-platby`, lastModified: '2026-11-27' },
+    { url: `${BASE_URL}/vyhledavani-ico`, lastModified: '2026-11-27' },
+    { url: `${BASE_URL}/sablony-faktur`, lastModified: '2026-11-27' },
   ]
 
   return [...pages, ...tools, ...articles]

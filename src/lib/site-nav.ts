@@ -8,7 +8,7 @@ export type NavScope = 'all' | 'cs' | 'landing'
 export type NavItemId =
   | 'generator' | 'overview' | 'recurring' | 'matching' | 'accountant' | 'pricing'
   | 'freelancers' | 'nonVat' | 'abroad' | 'individuals'
-  | 'blog' | 'template' | 'requirements' | 'howTo' | 'vatCalc' | 'editorial' | 'about' | 'contact'
+  | 'blog' | 'template' | 'requirements' | 'howTo' | 'vatCalc' | 'qrPay' | 'icoLookup' | 'invoiceTemplates' | 'editorial' | 'about' | 'contact'
 
 export const NAV_ITEMS: Record<NavItemId, { href: string; scope: NavScope }> = {
   generator: { href: '/faktura-online-zdarma', scope: 'landing' },
@@ -26,6 +26,9 @@ export const NAV_ITEMS: Record<NavItemId, { href: string; scope: NavScope }> = {
   requirements: { href: '/blog/nalezitosti-faktury', scope: 'cs' },
   howTo: { href: '/blog/jak-vystavit-fakturu', scope: 'cs' },
   vatCalc: { href: '/kalkulacka-dph', scope: 'cs' },
+  qrPay: { href: '/generator-qr-platby', scope: 'cs' },
+  icoLookup: { href: '/vyhledavani-ico', scope: 'cs' },
+  invoiceTemplates: { href: '/sablony-faktur', scope: 'cs' },
   editorial: { href: '/jak-pisu-navody', scope: 'cs' },
   about: { href: '/o-nas', scope: 'all' },
   contact: { href: '/kontakt', scope: 'all' },
@@ -46,7 +49,7 @@ export const NAV_ENTRIES: NavEntry[] = [
 export const FOOTER_COLUMNS: { id: 'features' | 'audience' | 'resources' | 'company'; items: NavItemId[] }[] = [
   { id: 'features', items: ['generator', 'overview', 'recurring', 'matching', 'accountant', 'pricing'] },
   { id: 'audience', items: ['freelancers', 'nonVat', 'abroad', 'individuals'] },
-  { id: 'resources', items: ['blog', 'template', 'requirements', 'howTo', 'vatCalc', 'editorial'] },
+  { id: 'resources', items: ['blog', 'template', 'requirements', 'howTo', 'vatCalc', 'qrPay', 'icoLookup', 'invoiceTemplates', 'editorial'] },
   { id: 'company', items: ['about', 'contact'] },
 ]
 
