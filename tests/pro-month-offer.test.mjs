@@ -297,7 +297,7 @@ test('The promo status route no longer bypasses Clerk, so the route can see who 
     'next-intl/middleware': { __esModule: true, default: () => () => 'localized' },
     '@/i18n/routing': { routing: {} },
     '@/lib/countries': { LOCALES: ['cs', 'en'], DEFAULT_LOCALE: 'cs' },
-    '@/lib/seo/landing-routes': { LANDING_LOCALES: ['cs', 'en'], LANDING_SLUGS: [] },
+    '@/lib/seo/landing-routes': { LANDING_LOCALES: ['cs', 'en'], LANDING_SLUGS: [], isCsOnlyPath: () => false },
     '@/lib/seo/consolidations': { consolidationDestination: () => null },
     '@/lib/auth/return-to': { safeAuthReturnTo: () => '/dashboard' },
   })

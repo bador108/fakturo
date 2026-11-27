@@ -150,6 +150,7 @@ test('FAQPage schema is emitted only next to a visible FAQ on the same page', ()
     /faqPage\(/.test(source) && (
       /PostBody[\s\S]*faq/.test(source)
       || /\{FAQ\.map\(/.test(source)
+      || /page\.faq\.map\(/.test(source)
       || /faqItems[\s\S]*faqPage|faqPage\(faqItems\)/.test(source)
       || /faq\.length > 0 && <JsonLd data=\{faqPage/.test(source)
     )
@@ -202,17 +203,15 @@ test('Legal pages point hreflang x-default at the Czech version like the rest of
 })
 
 test('Language switcher does not offer landing pages in languages that have none', async () => {
-  const source = ts.transpileModule(fs.readFileSync('src/lib/seo/landing-routes.ts', 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  }).outputText
-  const mod = { exports: {} }
-  new Function('module', 'exports', source)(mod, mod.exports)
-  const { languageSwitchHref } = mod.exports
+  const { languageSwitchHref } = load('src/lib/seo/landing-routes.ts')
   assert.equal(languageSwitchHref('de', '/faktura-online-zdarma', '?x=1#a'), '/')
   assert.equal(languageSwitchHref('sk', '/faktura-online-zdarma/'), '/')
   assert.equal(languageSwitchHref('en', '/faktura-online-zdarma', '?x=1'), '/faktura-online-zdarma?x=1')
   assert.equal(languageSwitchHref('cs', '/faktura-online-zdarma'), '/faktura-online-zdarma')
   assert.equal(languageSwitchHref('de', '/cenik', '#a'), '/cenik#a')
+  assert.equal(languageSwitchHref('en', '/alternativa-k-fakturoidu'), '/')
+  assert.equal(languageSwitchHref('de', '/generator-qr-platby', '?x=1'), '/')
+  assert.equal(languageSwitchHref('cs', '/alternativa-k-fakturoidu'), '/alternativa-k-fakturoidu')
   assert.match(fs.readFileSync('src/components/i18n/useCountry.ts', 'utf8'), /languageSwitchHref\(target, pathname/)
 })
 

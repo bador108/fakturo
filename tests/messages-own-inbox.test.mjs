@@ -32,6 +32,7 @@ function load(file, mocks = {}, globals = {}) {
       if (Object.hasOwn(mocks, name)) return mocks[name]
       if (name === 'react/jsx-runtime') return jsxRuntime
       if (name.startsWith('@/')) return load(`src/${name.slice(2)}.ts`, mocks)
+      if (name.startsWith('.')) return load(`${path.resolve(path.dirname(filename), name)}.ts`, mocks)
       return require(name)
     }, ...globals,
   }, { filename })

@@ -3,6 +3,7 @@ import { LANDING_SLUGS, LANDING_LOCALES } from '@/lib/seo/landing-pages'
 import { posts, lastModified } from '@/lib/blog'
 import { LOCALES, type Locale } from '@/lib/countries'
 import { INDEXABLE_LOCALES } from '@/lib/seo/indexable-locales'
+import { PRECHOD_PATHS, PRECHOD_LASTMOD, TOOL_PATHS, TOOL_LASTMOD } from '@/lib/seo/cs-only-paths'
 import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
@@ -61,6 +62,8 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
   const tools = [
     { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-10-21' },
     { url: `${BASE_URL}/jak-pisu-navody`, lastModified: '2026-11-16' },
+    ...PRECHOD_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: PRECHOD_LASTMOD })),
+    ...TOOL_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: TOOL_LASTMOD })),
   ]
 
   return [...pages, ...tools, ...articles]

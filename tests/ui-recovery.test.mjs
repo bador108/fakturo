@@ -188,6 +188,7 @@ test('Manual import restores an editable retry state after a network error', asy
 })
 
 const countries = compile('src/lib/countries.ts')
+const { isCsOnlyPath } = compile('src/lib/seo/cs-only-paths.ts')
 function countryHook({ chosen = 'CZ', locale = 'en', account = null, fetch = async () => { throw new Error('Must not write an account') }, pathname = '/sign-up', search = '?returnTo=%2Finvoices%2Fnew%3FgeneratorTransfer%3Dfixture', hash = '#details' } = {}) {
   let index = 0, replaced = null, events = 0, refreshes = 0, pathnameRequest = null
   const cookies = []
@@ -200,7 +201,7 @@ function countryHook({ chosen = 'CZ', locale = 'en', account = null, fetch = asy
     useAccountCountry: () => account, document, window: { location: { search, hash, replace: href => { replaced = href } }, dispatchEvent: () => { events++ } },
     fetch, COUNTRY_CHOSEN_EVENT: 'country-chosen',
     languageSwitchHref: handler('src/lib/seo/landing-routes.ts', 'languageSwitchHref', {
-      LANDING_SLUGS: ['faktura-online-zdarma'], LANDING_LOCALES: ['cs', 'en'],
+      LANDING_SLUGS: ['faktura-online-zdarma'], LANDING_LOCALES: ['cs', 'en'], isCsOnlyPath,
     }),
   })
   return { hook: run(), replaced: () => replaced, pathnameRequest: () => pathnameRequest, refreshes: () => refreshes, cookie: () => document.cookie, events: () => events }
@@ -257,7 +258,7 @@ test('Failed account-country save leaves cookie and navigation unchanged', async
 test('Explicit Czech language is not redirected to the business country default', () => {
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const localize = handler('src/middleware.ts', 'localize', {
-    ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
+    ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, isCsOnlyPath, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'],
     NextResponse: { redirect: url => ({ redirected: url.pathname }) },
     intl: () => ({ localized: true, cookies: { set: () => {} } }),
     preserveEncodedClientPath: () => {},
@@ -275,7 +276,7 @@ test('Client names containing percent survive the installed locale middleware wi
   const localeOf = handler('src/middleware.ts', 'localeOf', countries)
   const preserveEncodedClientPath = handler('src/middleware.ts', 'preserveEncodedClientPath', { localeOf })
   const intl = createIntlMiddleware({ locales: countries.LOCALES, defaultLocale: 'cs', localePrefix: 'as-needed', localeDetection: false, localeCookie: false, alternateLinks: false })
-  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, preserveEncodedClientPath, intl, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
+  const localize = handler('src/middleware.ts', 'localize', { ...countries, localeOf, isUnknownBlogPost: () => false, consolidationDestination: () => null, preserveEncodedClientPath, intl, isCsOnlyPath, LANDING_SLUGS: [], LANDING_LOCALES: ['cs', 'en'], NextResponse })
   for (const name of ['fixture 100% customer', '100%2F literal', 'Žluťoučký 25% zákazník', '100% / partner', '100% ? # & + partner']) {
     const segment = encodeURIComponent(name)
     for (const prefix of ['', '/en', '/de', '/cs']) {

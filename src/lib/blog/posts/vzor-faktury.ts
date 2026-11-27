@@ -20,7 +20,7 @@ export const vzorFaktury: Post = {
     // už má sekci, soubory i obrázek níže — nerozdělovat na novou URL, jen doplnit schválený text/soubor.
     {
       t: 'p',
-      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
+      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Všechny šablony na jednom místě jsou na stránce [šablony faktur ke stažení](/sablony-faktur). Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
     },
     {
       t: 'downloads',
@@ -194,7 +194,7 @@ export const vzorFaktury: Post = {
     {
       t: 'tip',
       title: 'Faktury bez šablon',
-      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne spárování plateb podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů. Srovnání s jinými nástroji, včetně [alternativy k Fakturoidu](/blog/fakturacni-program-pro-osvc), je v článku o fakturačním programu.',
+      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne [spárování plateb](/blog/parovani-plateb-z-bankovniho-vypisu) podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů. Srovnání s jinými nástroji, včetně [alternativy k Fakturoidu](/blog/fakturacni-program-pro-osvc), je v článku o fakturačním programu.',
     },
   ],
 }

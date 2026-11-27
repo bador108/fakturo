@@ -12,7 +12,7 @@ export const fakturaBezDph: Post = {
   category: 'DPH',
   published: '2026-10-13',
   updated: '2026-11-16',
-  related: ['faktura-neplatce-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici'],
+  related: ['faktura-neplatce-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici', 'faktura-anglicky'],
   sources: [VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK],
   blocks: [
     {
@@ -32,7 +32,7 @@ export const fakturaBezDph: Post = {
     { t: 'h2', text: 'Služby a zboží do zahraničí' },
     {
       t: 'p',
-      text: 'U služby podle základního B2B pravidla je místo plnění u podnikatelského příjemce, případně jeho přijímající provozovny. Pokud je mimo Česko, českou DPH zpravidla neúčtuješ; v EU ji obvykle přizná zákazník. Některé služby mají vlastní pravidla. U zboží do EU a vývozu musíš splnit podmínky osvobození, nestačí zahraniční adresa zákazníka. Postup a výjimky vysvětluje [faktura do zahraničí](/blog/faktura-do-zahranici).',
+      text: 'U služby podle základního B2B pravidla je místo plnění u podnikatelského příjemce, případně jeho přijímající provozovny. Pokud je mimo Česko, českou DPH zpravidla neúčtuješ; v EU ji obvykle přizná zákazník. Některé služby mají vlastní pravidla. U zboží do EU a vývozu musíš splnit podmínky osvobození, nestačí zahraniční adresa zákazníka. Postup a výjimky vysvětluje [faktura do zahraničí](/blog/faktura-do-zahranici). Pro zahraničního klienta se hodí i [faktura v angličtině](/blog/faktura-anglicky).',
     },
     { t: 'h2', text: 'Plnění osvobozená od DPH' },
     {

@@ -66,7 +66,7 @@ export const fakturaVEurech: Post = {
     {
       t: 'tip',
       title: 'Faktury v EUR a USD ve Fakturu',
-      text: 'V plánu Start vystavíš fakturu v eurech nebo dolarech. Kurz ČNB k DUZP se načte sám a plátci DPH se na faktuře objeví rekapitulace DPH v korunách. Podívej se na [ceník](/cenik).',
+      text: 'V plánu Start vystavíš fakturu v eurech nebo dolarech. Kurz ČNB k DUZP se načte sám a plátci DPH se na faktuře objeví rekapitulace DPH v korunách. [Založ účet zdarma](/sign-up) a podívej se na [ceník](/cenik).',
     },
   ],
 }

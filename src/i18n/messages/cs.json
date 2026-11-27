@@ -134,6 +134,18 @@
         "title": "Kalkulačka DPH",
         "desc": "Cena s DPH i bez"
       },
+      "qrPay": {
+        "title": "Generátor QR platby",
+        "desc": "QR kód ve formátu QR Platba"
+      },
+      "icoLookup": {
+        "title": "Vyhledávání podle IČO",
+        "desc": "Firma z registru ARES"
+      },
+      "invoiceTemplates": {
+        "title": "Šablony faktur",
+        "desc": "Word, Excel a PDF ke stažení"
+      },
       "editorial": {
         "title": "Jak píšeme návody",
         "desc": "Zdroje a ověřování"
@@ -145,6 +157,26 @@
       "contact": {
         "title": "Kontakt",
         "desc": "Podpora a dotazy"
+      },
+      "alternativa": {
+        "title": "Alternativa k Fakturoidu",
+        "desc": "Přechod z Fakturoidu do Fakturo"
+      },
+      "prechodIdoklad": {
+        "title": "Přechod z iDokladu",
+        "desc": "Import faktur a kontaktů"
+      },
+      "prechodMoney": {
+        "title": "Přechod z Money S3",
+        "desc": "Export vystavených faktur do ISDOC"
+      },
+      "exportPohoda": {
+        "title": "Export do Pohody a ISDOC",
+        "desc": "Roční soubor pro účetní"
+      },
+      "qrOnInvoice": {
+        "title": "QR platba na faktuře",
+        "desc": "Kód na PDF při vyplněném IBAN"
       }
     }
   },

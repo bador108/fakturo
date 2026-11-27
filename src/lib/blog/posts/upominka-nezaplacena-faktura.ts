@@ -13,7 +13,7 @@ export const upominkaNezaplacenaFaktura: Post = {
   category: 'Platby a upomínky',
   published: '2026-09-21',
   updated: '2026-11-24',
-  related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace'],
+  related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace', 'parovani-plateb-z-bankovniho-vypisu'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
     {
@@ -99,7 +99,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     {
       t: 'tip',
       title: 'Upomínky za tebe',
-      text: 'V plánu Pro Fakturo posílá upomínky samo, ve výchozím nastavení tři, sedm a čtrnáct dní po splatnosti. Platby z bankovního výpisu se navíc [párují s fakturami](/funkce), takže zaplacené faktury upomínku nedostanou.',
+      text: 'V plánu Pro Fakturo posílá upomínky samo, ve výchozím nastavení tři, sedm a čtrnáct dní po splatnosti. Platby z bankovního výpisu se navíc [párují s fakturami](/blog/parovani-plateb-z-bankovniho-vypisu), takže zaplacené faktury upomínku nedostanou.',
     },
   ],
 }

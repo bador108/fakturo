@@ -79,7 +79,7 @@ export const cenovaNabidka: Post = {
     {
       t: 'tip',
       title: 'Nabídka a faktura v jednom',
-      text: 'V plánu Start vystavíš cenovou nabídku stejně jako fakturu, pošleš ji e-mailem a po schválení ji jedním tlačítkem převedeš na fakturu se stejnými položkami. Podívej se na [ceník](/cenik).',
+      text: 'V plánu Start vystavíš cenovou nabídku stejně jako fakturu, pošleš ji e-mailem a po schválení ji jedním tlačítkem převedeš na fakturu se stejnými položkami. Nabídku si nejdřív můžeš vyzkoušet v [generátoru zdarma](/faktura-online-zdarma). Podívej se na [ceník](/cenik).',
     },
   ],
 }
