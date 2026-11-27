@@ -12,7 +12,7 @@ export const jakVystavitFakturu: Post = {
   category: 'Základy fakturace',
   published: '2026-10-12',
   updated: '2026-11-16',
-  related: ['vzor-faktury', 'nalezitosti-faktury', 'faktura-v-mobilu', 'qr-platba-na-fakture'],
+  related: ['vzor-faktury', 'nalezitosti-faktury', 'faktura-v-mobilu', 'qr-platba-na-fakture', 'faktura-anglicky'],
   howTo: true,
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, TAX_RECORDS, TAX_ASSESSMENT],
   blocks: [
@@ -108,7 +108,7 @@ export const jakVystavitFakturu: Post = {
     { t: 'h2', text: 'Jak fakturu poslat' },
     {
       t: 'p',
-      text: 'Stačí PDF e-mailem, vzor průvodního textu najdeš v článku [jak poslat fakturu e-mailem](/blog/jak-poslat-fakturu-emailem). Když doklady předáváš účetní, hodí se i postup [jak poslat fakturu účetní](/blog/jak-poslat-fakturu-ucetni). Než se zakázka potvrdí, můžeš nejdřív poslat [cenovou nabídku](/blog/cenova-nabidka-vzor). Zákon o DPH nevyžaduje podpis na daňovém dokladu. U účetních dokladů ale může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí jít o podpis na zákaznickém PDF. Razítko obecně povinné není. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
+      text: 'Stačí PDF e-mailem, vzor průvodního textu najdeš v článku [jak poslat fakturu e-mailem](/blog/jak-poslat-fakturu-emailem). Zahraničnímu klientovi můžeš vystavit [fakturu v angličtině](/blog/faktura-anglicky). Když doklady předáváš účetní, hodí se i postup [jak poslat fakturu účetní](/blog/jak-poslat-fakturu-ucetni). Než se zakázka potvrdí, můžeš nejdřív poslat [cenovou nabídku](/blog/cenova-nabidka-vzor). Zákon o DPH nevyžaduje podpis na daňovém dokladu. U účetních dokladů ale může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí jít o podpis na zákaznickém PDF. Razítko obecně povinné není. Platbu zrychlí [QR kód na faktuře](/blog/qr-platba-na-fakture), který klient jen naskenuje v bankovní aplikaci a nic nepřepisuje.',
     },
     { t: 'h2', text: 'Jak dlouho faktury schovávat' },
     {

@@ -85,7 +85,12 @@ test('GA4 accepts the funnel events and keeps only allowlisted labels', () => {
   const window = { location: { pathname: '/faktura-online-zdarma', href: 'https://fakturo.online/faktura-online-zdarma' }, sessionStorage: { getItem: key => cache.get(key) ?? null, setItem: (key, value) => cache.set(key, value) } }
   const globals = { window, document, URL, TextEncoder, Uint8Array, process: { env: {} } }
   vm.runInNewContext(compile('src/components/consent/consent.ts'), { ...globals, module: consent, exports: consent.exports })
-  vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), { module: landing, exports: landing.exports })
+  const csOnly = { exports: {} }
+  vm.runInNewContext(compile('src/lib/seo/cs-only-paths.ts'), { module: csOnly, exports: csOnly.exports })
+  vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), {
+    module: landing, exports: landing.exports,
+    require: name => name === '@/lib/seo/cs-only-paths' || name === './cs-only-paths' ? csOnly.exports : (() => { throw new Error(name) })(),
+  })
   vm.runInNewContext(compile('src/lib/analytics/product-events.ts'), { ...globals, module: analytics, exports: analytics.exports, __FAKTURO_BLOG_SLUGS__: [],
     require: name => name === '@/components/consent/consent' ? consent.exports : name === '@/lib/seo/landing-routes' ? landing.exports : (() => { throw new Error(name) })() })
   const { trackProductEvent } = analytics.exports

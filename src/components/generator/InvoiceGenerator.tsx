@@ -22,6 +22,7 @@ import { authReturnHref, invoiceTransferTarget } from '@/lib/auth/return-to'
 import { clearGeneratorDraft, createInvoiceTransfer, readGeneratorDraft, saveGeneratorDraft } from '@/lib/forms/invoice-transfer'
 import { generatorCopy } from '@/lib/forms/generator-copy'
 import { useGeneratorSession } from '@/lib/forms/use-generator-session'
+import { applyClientQuery } from '@/lib/forms/client-query'
 import { trackProductEvent } from '@/lib/analytics/product-events'
 import { SavePrompt, useSavePrompt } from '@/components/generator/SavePrompt'
 import type { SavePromptAnchor } from '@/lib/forms/save-prompt'
@@ -114,7 +115,7 @@ export default function GeneratorPage() {
     if (params.get('neplatce') === '1') preset.vat_payer = false
     const draft = params.get('faktikDraft') === '1' ? consumePendingDraft(session.scope ?? undefined) : null
     const cached = readGeneratorDraft(session.scope)
-    const next = draft ? applyInvoiceDraft(preset, draft, tf('defaultUnit')) : cached ?? preset
+    const next = applyClientQuery(draft ? applyInvoiceDraft(preset, draft, tf('defaultUnit')) : cached ?? preset, params)
     dirty.current = !!draft || !!cached
     skipSave.current = !!draft || !!cached
     currentForm.current = next

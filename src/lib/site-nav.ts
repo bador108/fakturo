@@ -8,7 +8,9 @@ export type NavScope = 'all' | 'cs' | 'landing'
 export type NavItemId =
   | 'generator' | 'overview' | 'recurring' | 'matching' | 'accountant' | 'pricing'
   | 'freelancers' | 'nonVat' | 'abroad' | 'individuals'
-  | 'blog' | 'template' | 'requirements' | 'howTo' | 'vatCalc' | 'editorial' | 'about' | 'contact'
+  | 'blog' | 'template' | 'requirements' | 'howTo' | 'vatCalc' | 'qrPay' | 'icoLookup' | 'invoiceTemplates'
+  | 'alternativa' | 'prechodIdoklad' | 'prechodMoney' | 'exportPohoda' | 'qrOnInvoice'
+  | 'editorial' | 'about' | 'contact'
 
 export const NAV_ITEMS: Record<NavItemId, { href: string; scope: NavScope }> = {
   generator: { href: '/faktura-online-zdarma', scope: 'landing' },
@@ -26,6 +28,14 @@ export const NAV_ITEMS: Record<NavItemId, { href: string; scope: NavScope }> = {
   requirements: { href: '/blog/nalezitosti-faktury', scope: 'cs' },
   howTo: { href: '/blog/jak-vystavit-fakturu', scope: 'cs' },
   vatCalc: { href: '/kalkulacka-dph', scope: 'cs' },
+  qrPay: { href: '/generator-qr-platby', scope: 'cs' },
+  icoLookup: { href: '/vyhledavani-ico', scope: 'cs' },
+  invoiceTemplates: { href: '/sablony-faktur', scope: 'cs' },
+  alternativa: { href: '/alternativa-k-fakturoidu', scope: 'cs' },
+  prechodIdoklad: { href: '/prechod-z-idokladu', scope: 'cs' },
+  prechodMoney: { href: '/prechod-z-money-s3', scope: 'cs' },
+  exportPohoda: { href: '/export-faktur-do-pohody', scope: 'cs' },
+  qrOnInvoice: { href: '/qr-platba-na-fakture', scope: 'cs' },
   editorial: { href: '/jak-pisu-navody', scope: 'cs' },
   about: { href: '/o-nas', scope: 'all' },
   contact: { href: '/kontakt', scope: 'all' },
@@ -38,15 +48,15 @@ export type NavEntry =
 // Pořadí podle struktury iDokladu: rozbalovací Funkce, rozbalovací Pro koho, samostatný Ceník, rozbalovací Zdroje.
 export const NAV_ENTRIES: NavEntry[] = [
   { kind: 'menu', id: 'features', items: ['generator', 'overview', 'recurring', 'matching', 'accountant'] },
-  { kind: 'menu', id: 'audience', items: ['freelancers', 'nonVat', 'abroad', 'individuals'] },
+  { kind: 'menu', id: 'audience', items: ['freelancers', 'nonVat', 'abroad', 'individuals', 'alternativa'] },
   { kind: 'link', id: 'pricing' },
-  { kind: 'menu', id: 'resources', items: ['blog', 'template', 'requirements', 'vatCalc', 'about', 'contact'] },
+  { kind: 'menu', id: 'resources', items: ['blog', 'template', 'requirements', 'vatCalc', 'qrPay', 'icoLookup', 'invoiceTemplates', 'about', 'contact'] },
 ]
 
 export const FOOTER_COLUMNS: { id: 'features' | 'audience' | 'resources' | 'company'; items: NavItemId[] }[] = [
-  { id: 'features', items: ['generator', 'overview', 'recurring', 'matching', 'accountant', 'pricing'] },
-  { id: 'audience', items: ['freelancers', 'nonVat', 'abroad', 'individuals'] },
-  { id: 'resources', items: ['blog', 'template', 'requirements', 'howTo', 'vatCalc', 'editorial'] },
+  { id: 'features', items: ['generator', 'overview', 'recurring', 'matching', 'accountant', 'exportPohoda', 'qrOnInvoice', 'pricing'] },
+  { id: 'audience', items: ['freelancers', 'nonVat', 'abroad', 'individuals', 'alternativa', 'prechodIdoklad', 'prechodMoney'] },
+  { id: 'resources', items: ['blog', 'template', 'requirements', 'howTo', 'vatCalc', 'qrPay', 'icoLookup', 'invoiceTemplates', 'editorial'] },
   { id: 'company', items: ['about', 'contact'] },
 ]
 

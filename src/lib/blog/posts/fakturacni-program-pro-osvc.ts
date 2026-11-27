@@ -65,11 +65,11 @@ export const fakturacniProgram: Post = {
     },
     {
       t: 'p',
-      text: 'Fakturo má taky trvalý tarif zdarma: 0 Kč, neomezené faktury až pro 5 klientů, bez karty. Ve Zdarma je načtení údajů z ARES, QR platba a párování úhrad z nahraného bankovního výpisu; nejde o automatické stahování pohybů z banky. Mobilní použití je přes prohlížeč (PWA), nativní aplikaci Fakturo v ceníku neuvádí. Aktuální ceny placených plánů Fakturo jsou na [ceníku](/cenik).',
+      text: 'Fakturo má taky trvalý tarif zdarma: 0 Kč, neomezené faktury až pro 5 klientů, bez karty. Ve Zdarma je načtení údajů z ARES, QR platba a [párování úhrad](/blog/parovani-plateb-z-bankovniho-vypisu) z nahraného bankovního výpisu; nejde o automatické stahování pohybů z banky. Mobilní použití je přes prohlížeč (PWA), nativní aplikaci Fakturo v ceníku neuvádí. Aktuální ceny placených plánů Fakturo jsou na [ceníku](/cenik).',
     },
     {
       t: 'p',
-      text: 'Oba tarify zdarma tedy omezují počet klientů / odběratelů, ne počet faktur. Liší se hlavně v tom, jak řeší platby (automatické párování u Fakturoidu až v placeném tarifu Na každý den) a jaký mají mobilní klient. Ceny i limity se mění, před rozhodnutím otevři aktuální ceník Fakturoidu i Fakturo. Toto srovnání vydává Fakturo, provozovatel jedné z porovnávaných služeb; funkce Fakturoidu jsme v přihlášeném účtu netestovali.',
+      text: 'Oba tarify zdarma tedy omezují počet klientů / odběratelů, ne počet faktur. Liší se hlavně v tom, jak řeší platby (automatické párování u Fakturoidu až v placeném tarifu Na každý den) a jaký mají mobilní klient. Ceny i limity se mění, před rozhodnutím otevři aktuální ceník Fakturoidu i Fakturo. Jak faktury z Fakturoidu stáhnout a nahrát do Fakturo, je na stránce [alternativa k Fakturoidu](/alternativa-k-fakturoidu). Toto srovnání vydává Fakturo, provozovatel jedné z porovnávaných služeb; funkce Fakturoidu jsme v přihlášeném účtu netestovali.',
     },
     { t: 'h2', text: 'Srovnání nástrojů' },
     {

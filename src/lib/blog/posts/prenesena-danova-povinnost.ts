@@ -83,7 +83,7 @@ export const prenesenaDanovaPovinnost: Post = {
     {
       t: 'tip',
       title: 'Reverse charge jedním zaškrtnutím',
-      text: 'Ve Fakturu u faktury zaškrtneš přenesenou daňovou povinnost. DPH se nevyčíslí a na faktuře se objeví text „Daň odvede zákazník“. Funguje to i ve [zdarma plánu](/cenik).',
+      text: 'Ve Fakturu u faktury zaškrtneš přenesenou daňovou povinnost. DPH se nevyčíslí a na faktuře se objeví text „Daň odvede zákazník“. Funguje to i ve [zdarma plánu](/cenik). Vyzkoušet to můžeš v [generátoru zdarma](/faktura-online-zdarma).',
     },
   ],
 }

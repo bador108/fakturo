@@ -1,0 +1,11 @@
+import type { Metadata } from 'next'
+import { PrechodRoute, prechodMetadata } from '@/components/seo/CsGuideRoute'
+
+const SLUG = '/export-faktur-do-pohody'
+
+export const metadata: Metadata = prechodMetadata(SLUG)
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  return <PrechodRoute locale={locale} slug={SLUG} />
+}

@@ -3,7 +3,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server
 import createIntlMiddleware from 'next-intl/middleware'
 import { routing } from '@/i18n/routing'
 import { COUNTRIES, COUNTRY_COOKIE, LOCALE_COOKIE, DEFAULT_LOCALE, LOCALES, isCountryCode, isLocale } from '@/lib/countries'
-import { LANDING_LOCALES, LANDING_SLUGS } from '@/lib/seo/landing-routes'
+import { LANDING_LOCALES, LANDING_SLUGS, isCsOnlyPath } from '@/lib/seo/landing-routes'
 import { consolidationDestination } from '@/lib/seo/consolidations'
 import { safeAuthReturnTo } from '@/lib/auth/return-to'
 
@@ -100,7 +100,7 @@ function localize(req: NextRequest): NextResponse {
     url.pathname = barePath
     return NextResponse.redirect(url, 308)
   }
-  const czechGuide = barePath === '/blog' || barePath.startsWith('/blog/') || barePath === '/kalkulacka-dph' || barePath === '/jak-pisu-navody'
+  const czechGuide = isCsOnlyPath(barePath)
   const landing = LANDING_SLUGS.some(slug => barePath === `/${slug}`)
   // Český blog nemá překlady. Nové vstupní stránky existují jen česky a anglicky.
   // Přepnutí země nesmí poslat návštěvníka na neexistující jazykovou verzi.

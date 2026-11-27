@@ -12,7 +12,12 @@ const compile = file => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
 const helper = compile('src/lib/analytics/product-events.ts')
 const consent = compile('src/components/consent/consent.ts')
 const landingModule = { exports: {} }
-vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), { module: landingModule, exports: landingModule.exports })
+const csOnlyModule = { exports: {} }
+vm.runInNewContext(compile('src/lib/seo/cs-only-paths.ts'), { module: csOnlyModule, exports: csOnlyModule.exports })
+vm.runInNewContext(compile('src/lib/seo/landing-routes.ts'), {
+  module: landingModule, exports: landingModule.exports,
+  require: name => name === '@/lib/seo/cs-only-paths' || name === './cs-only-paths' ? csOnlyModule.exports : (() => { throw new Error(name) })(),
+})
 const storage = () => {
   const values = new Map()
   let touches = 0
