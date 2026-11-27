@@ -11,6 +11,7 @@ import { SiteNav } from '@/components/layout/SiteNav'
 import { PublicFooter } from '@/components/layout/PublicFooter'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ProMonthOffer } from '@/components/home/ProMonthOffer'
+import { HomeGuides } from '@/components/home/HomeGuides'
 import { Reveal } from '@/components/Reveal'
 import { IntlScope } from '@/components/i18n/IntlScope'
 import { PUBLIC_NAMESPACES } from '@/i18n/scopes'
@@ -241,6 +242,7 @@ export default async function HomePage({ params: paramsPromise }: { params: Prom
         </div>
       </section>
       <Showcase />
+      {locale === 'cs' && <Reveal><HomeGuides /></Reveal>}
       <Reveal>
         <section id="cenik" style={{ ...cont, padding: `clamp(40px, 7vw, 72px) ${padX}` }}>
           <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 40px' }}>

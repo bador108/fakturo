@@ -70,7 +70,7 @@ export const elektronickaFaktura: Post = {
     {
       t: 'tip',
       title: 'ISDOC a UBL z Fakturu',
-      text: 'V plánu Start exportuješ faktury za celý rok ve formátu ISDOC, UBL (Peppol), pro Pohodu, Xero nebo QuickBooks. Účetní si je navíc může stáhnout sama přes odkaz pro účetní. Podívej se na [funkce](/funkce).',
+      text: 'V plánu Start exportuješ faktury za celý rok ve formátu ISDOC, UBL (Peppol), pro Pohodu, Xero nebo QuickBooks. Účetní si je navíc může stáhnout sama přes odkaz pro účetní. [Založ účet zdarma](/sign-up) a podívej se na [funkce](/funkce).',
     },
   ],
 }

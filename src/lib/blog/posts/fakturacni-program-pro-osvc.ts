@@ -65,7 +65,7 @@ export const fakturacniProgram: Post = {
     },
     {
       t: 'p',
-      text: 'Fakturo má taky trvalý tarif zdarma: 0 Kč, neomezené faktury až pro 5 klientů, bez karty. Ve Zdarma je načtení údajů z ARES, QR platba a párování úhrad z nahraného bankovního výpisu; nejde o automatické stahování pohybů z banky. Mobilní použití je přes prohlížeč (PWA), nativní aplikaci Fakturo v ceníku neuvádí. Aktuální ceny placených plánů Fakturo jsou na [ceníku](/cenik).',
+      text: 'Fakturo má taky trvalý tarif zdarma: 0 Kč, neomezené faktury až pro 5 klientů, bez karty. Ve Zdarma je načtení údajů z ARES, QR platba a [párování úhrad](/blog/parovani-plateb-z-bankovniho-vypisu) z nahraného bankovního výpisu; nejde o automatické stahování pohybů z banky. Mobilní použití je přes prohlížeč (PWA), nativní aplikaci Fakturo v ceníku neuvádí. Aktuální ceny placených plánů Fakturo jsou na [ceníku](/cenik).',
     },
     {
       t: 'p',

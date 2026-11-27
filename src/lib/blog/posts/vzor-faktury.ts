@@ -194,7 +194,7 @@ export const vzorFaktury: Post = {
     {
       t: 'tip',
       title: 'Faktury bez šablon',
-      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne spárování plateb podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů. Srovnání s jinými nástroji, včetně [alternativy k Fakturoidu](/blog/fakturacni-program-pro-osvc), je v článku o fakturačním programu.',
+      text: 'Ve Fakturu vyplníš klienta jednou a další faktury vystavíš na pár kliknutí. Fakturo hlídá splatnost a z nahraného výpisu navrhne [spárování plateb](/blog/parovani-plateb-z-bankovniho-vypisu) podle částky a měny. Automatické upomínky přidává tarif [Pro](/cenik). Začít můžeš [zdarma](/sign-up), s neomezeným počtem faktur pro až 5 klientů. Srovnání s jinými nástroji, včetně [alternativy k Fakturoidu](/blog/fakturacni-program-pro-osvc), je v článku o fakturačním programu.',
     },
   ],
 }
