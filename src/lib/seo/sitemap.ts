@@ -60,7 +60,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     })),
   ]
   const tools = [
-    { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-10-21' },
+    { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-11-29' },
     { url: `${BASE_URL}/jak-pisu-navody`, lastModified: '2026-11-16' },
     ...PRECHOD_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: PRECHOD_LASTMOD })),
     ...TOOL_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: TOOL_LASTMOD })),
