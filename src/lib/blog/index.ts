@@ -36,6 +36,10 @@ import { fakturaAnglicky } from './posts/faktura-anglicky'
 import { poslatFakturuEmailem } from './posts/jak-poslat-fakturu-emailem'
 import { fakturaVMobilu } from './posts/faktura-v-mobilu'
 import { fakturaFyzickeOsobe } from './posts/faktura-fyzicke-osobe'
+import { vymahaniNezaplaceneFaktury } from './posts/vymahani-nezaplacene-faktury'
+import { odvodyOsvc } from './posts/odvody-osvc'
+import { danovaEvidenceOsvc } from './posts/danova-evidence-osvc'
+import { identifikovanaOsobaDph } from './posts/identifikovana-osoba-dph'
 
 // Pořadí = pořadí na blogu (v rámci kategorie). Nahoře průvodci, které lidé hledají nejčastěji.
 export const posts: Post[] = [
@@ -52,6 +56,7 @@ export const posts: Post[] = [
   fakturaVMobilu,
   fakturacniProgram,
   kdyStatPlatcemDph,
+  identifikovanaOsobaDph,
   fakturaMeziPlatcemANeplatcem,
   danovyDoklad,
   fakturaBezDph,
@@ -64,12 +69,15 @@ export const posts: Post[] = [
   variabilniSymbol,
   poslatFakturuEmailem,
   upominkaNezaplacenaFaktura,
+  vymahaniNezaplaceneFaktury,
   qrPlatba,
   cenovaNabidka,
   fakturaFyzickeOsobe,
   fakturaAnglicky,
   pravidelnaFakturace,
   pausalniDan2026,
+  odvodyOsvc,
+  danovaEvidenceOsvc,
   vydajeOsvc,
 ]
 

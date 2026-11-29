@@ -137,7 +137,7 @@ export function LatePaymentCalculator() {
         )}
       </div>
       <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '12px 0 0' }}>
-        Výpočet je orientační. Sazbu i počítání času ověř podle konkrétní pohledávky a zdrojů v článku. Další změna repo sazby už začaté prodlení nemění.
+        Výpočet je orientační. Sazbu i počítání času ověř podle konkrétní pohledávky a zdrojů v článku. Zvýšení repo sazby od 6. 11. 2026 na 4,00 % už začaté prodlení ve 2. pololetí 2026 nemění.
       </p>
     </aside>
   )

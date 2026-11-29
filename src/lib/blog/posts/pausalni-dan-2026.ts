@@ -11,8 +11,8 @@ export const pausalniDan2026: Post = {
     'Paušální daň spojuje daň z příjmů, sociální a zdravotní pojištění do jedné měsíční platby. V roce 2026 je 9 162 Kč v 1. pásmu, 16 745 Kč ve 2. pásmu a 27 139 Kč ve 3. pásmu. V 1. pásmu se od ledna do června platilo 9 984 Kč, rozdíl je přeplatek.',
   category: 'Daně a odvody',
   published: '2026-10-13',
-  updated: '2026-10-22',
-  related: ['kdy-se-stat-platcem-dph', 'vydaje-osvc-a-uctenky', 'fakturacni-program-pro-osvc'],
+  updated: '2026-11-29',
+  related: ['odvody-osvc', 'danova-evidence-osvc', 'vydaje-osvc-a-uctenky', 'kdy-se-stat-platcem-dph'],
   sources: [FLAT_TAX_2026, FLAT_TAX_ENTRY],
   blocks: [
     {
@@ -76,7 +76,7 @@ export const pausalniDan2026: Post = {
     },
     {
       t: 'p',
-      text: 'Paušál končí i ve chvíli, kdy se staneš plátcem DPH. Limit pro registraci popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph).',
+      text: 'Paušál končí i ve chvíli, kdy se staneš plátcem DPH. Limit pro registraci popisuje článek [Kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Kdo v paušálu není, platí sociální a zdravotní pojištění zvlášť, viz [odvody OSVČ v roce 2026](/blog/odvody-osvc). Jak vést [daňovou evidenci](/blog/danova-evidence-osvc), je v samostatném článku.',
     },
     {
       t: 'faq',

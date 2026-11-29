@@ -11,8 +11,8 @@ export const splatnostFaktury: Post = {
     'Splatnost je den, do kterého má klient fakturu zaplatit, obvykle podle smlouvy nebo objednávky. Mezi podnikateli je zákonná splatnost 30 dní od doručení faktury nebo od dodání, pokud jste si nedomluvili jinou. U soukromé osoby bez sjednané splatnosti můžeš zaplacení chtít hned.',
   category: 'Platby a upomínky',
   published: '2026-10-13',
-  updated: '2026-11-16',
-  related: ['upominka-nezaplacena-faktura', 'qr-platba-na-fakture', 'jak-vystavit-fakturu'],
+  updated: '2026-11-29',
+  related: ['upominka-nezaplacena-faktura', 'vymahani-nezaplacene-faktury', 'qr-platba-na-fakture'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, REPO_RATE_HISTORY, LATE_PAYMENT_DECREE],
   blocks: [
     {
@@ -72,6 +72,10 @@ export const splatnostFaktury: Post = {
       t: 'p',
       text: 'Výpočet: dlužná částka × roční sazba × počet dní prodlení / 365. Faktura na **50 000 Kč** splatná 15. září 2026, kterou klient zaplatí o 30 dní později, nese úrok 50 000 × 11,75 % × 30 / 365 = **482,88 Kč**. Mezi podnikateli můžeš navíc chtít paušální náhradu nákladů spojených s vymáháním, **1 200 Kč** za každou pohledávku.',
     },
+    {
+      t: 'p',
+      text: 'Zvýšení 2T repo sazby ČNB od 6. listopadu 2026 na 4,00 % už začaté prodlení ve druhém pololetí 2026 nemění. Pro prodlení, které začne v prvním pololetí 2027, bude rozhodovat repo sazba k 1. lednu 2027. Jak pohledávku vymáhat, když klient po upomínkách neplatí, popisuje článek [vymáhání nezaplacené faktury](/blog/vymahani-nezaplacene-faktury).',
+    },
     { t: 'tool', id: 'late-payment' },
     { t: 'h2', text: 'Jak dostat zaplaceno včas' },
     {
@@ -90,7 +94,7 @@ export const splatnostFaktury: Post = {
         { q: 'Jaká je zákonná splatnost faktury?', a: 'Mezi podnikateli 30 dní od doručení faktury nebo od dodání, pokud jste si nedomluvili jinou. U soukromé osoby bez sjednané splatnosti můžeš zaplacení chtít hned.' },
         { q: 'Může být splatnost faktury 90 dní?', a: 'Mezi podnikateli jen tehdy, když je výslovně sjednaná a není vůči dodavateli hrubě nespravedlivá. Jinak se můžeš dovolat její neplatnosti a platí zákonných 30 dní.' },
         { q: 'Od kdy se počítá splatnost faktury?', a: 'Podle smlouvy nebo objednávky. Není-li u dodání zboží či služby mezi podnikateli sjednána jinak, zákonná třicetidenní lhůta závisí na doručení faktury, dodání a případně sjednaném převzetí či ověření plnění. Samotné datum vystavení není univerzální začátek lhůty.' },
-        { q: 'Kolik je úrok z prodlení v roce 2026?', a: '11,50 % ročně, pokud prodlení začalo v prvním pololetí 2026, a 11,75 % ročně, pokud začalo ve druhém pololetí. Je to repo sazba ČNB k prvnímu dni pololetí plus 8 procentních bodů.' },
+        { q: 'Kolik je úrok z prodlení v roce 2026?', a: '11,50 % ročně, pokud prodlení začalo v prvním pololetí 2026, a 11,75 % ročně, pokud začalo ve druhém pololetí. Je to repo sazba ČNB k prvnímu dni pololetí plus 8 procentních bodů. Zvýšení repo sazby od 6. listopadu 2026 na 4,00 % tuto sazbu pro rok 2026 nemění.' },
         { q: 'Je faktura zaplacená včas, když ji klient odeslal v den splatnosti?', a: 'Ne. Peněžitý dluh je splněný připsáním peněz na účet věřitele. Když peníze dorazí den po splatnosti, je klient v prodlení.' },
         { q: 'Co když splatnost připadne na víkend?', a: 'Rozlišuj poslední den počítané lhůty a pevné datum sjednané ve smlouvě. Nepředpokládej automaticky posun každého data splatnosti; pro včasné připsání odešli platbu s rezervou a ověř konkrétní ujednání.' },
       ],

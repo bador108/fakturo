@@ -11,8 +11,8 @@ export const fakturaDoZahranici: Post = {
     'Postup u faktury do zahraničí závisí na tom, zda je odběratel firma nebo soukromá osoba, zda sídlí v EU a zda jde o službu, nebo zboží. U služby podle základního pravidla § 9 odst. 1 zákona o DPH pro podnikatelského příjemce v EU zpravidla neúčtuješ českou DPH a daň odvede zákazník. Neplatí to pro každou službu; nejprve urči druh plnění a ověř DIČ.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-10-22',
-  related: ['prenesena-danova-povinnost', 'faktura-v-eurech', 'kdy-se-stat-platcem-dph'],
+  updated: '2026-11-29',
+  related: ['identifikovana-osoba-dph', 'prenesena-danova-povinnost', 'faktura-v-eurech', 'kdy-se-stat-platcem-dph'],
   sources: [
     { ...VAT_ACT, detail: '§ 6i a § 97: identifikovaná osoba. § 9 a násl.: místo plnění služeb a výjimky. § 28–29: doklady. § 64 a § 66: dodání zboží do EU a vývoz. § 102: souhrnné hlášení.' },
     CROSS_BORDER_VAT, IDENTIFIED_PERSON_ADVANCES, VAT_IDENTIFICATION_DEADLINE, VIES_CHECK,
@@ -49,7 +49,7 @@ export const fakturaDoZahranici: Post = {
     { t: 'h2', text: 'Služba firmě v EU pro neplátce' },
     {
       t: 'p',
-      text: 'Český neplátce se stává **identifikovanou osobou** při službě s místem plnění v jiném státě EU podle § 9 odst. 1, pokud tam není osvobozena od daně. Povinnost může vzniknout už **přijetím zálohy** na dostatečně určitě známou službu, tedy před jejím dodáním. Přihláška k registraci se podává do **15 dnů** od vzniku tohoto postavení. Za příslušné měsíce se podává souhrnné hlášení.',
+      text: 'Český neplátce se stává **identifikovanou osobou** při službě s místem plnění v jiném státě EU podle § 9 odst. 1, pokud tam není osvobozena od daně. Povinnost může vzniknout už **přijetím zálohy** na dostatečně určitě známou službu, tedy před jejím dodáním. Přihláška k registraci se podává do **15 dnů** od vzniku tohoto postavení. Za příslušné měsíce se podává souhrnné hlášení. Stejné postavení ti vznikne i při přijetí služby ze zahraničí, třeba reklamy od Google Ireland; podrobnosti jsou v článku [identifikovaná osoba k DPH](/blog/identifikovana-osoba-dph).',
     },
     {
       t: 'p',
