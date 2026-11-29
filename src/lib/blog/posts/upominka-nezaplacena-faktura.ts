@@ -12,8 +12,8 @@ export const upominkaNezaplacenaFaktura: Post = {
     'Upomínka má klientovi připomenout číslo dokladu, částku a termín úhrady. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet, zda platba nepřišla pod jiným variabilním symbolem. Článek obsahuje vzory první i druhé upomínky a podklad předžalobní výzvy ke zkopírování.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-11-24',
-  related: ['splatnost-faktury', 'qr-platba-na-fakture', 'pravidelna-fakturace', 'parovani-plateb-z-bankovniho-vypisu'],
+  updated: '2026-11-29',
+  related: ['vymahani-nezaplacene-faktury', 'splatnost-faktury', 'qr-platba-na-fakture', 'parovani-plateb-z-bankovniho-vypisu'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
     {
@@ -69,17 +69,8 @@ export const upominkaNezaplacenaFaktura: Post = {
         { t: 'tool', id: 'late-payment' },
     { t: 'h2', text: 'Když klient dál nereaguje' },
     {
-      t: 'ol',
-      items: [
-        'Pošli druhou upomínku s pevným termínem a upozorněním na úrok z prodlení',
-        'Zavolej. Osobní kontakt často vyřeší to, co e-maily nevyřešily',
-        'Pošli předžalobní výzvu, nejméně 7 dní před podáním žaloby',
-        'Podej návrh na vydání platebního rozkazu u soudu',
-      ],
-    },
-    {
       t: 'p',
-      text: 'Pohledávka se běžně promlčuje za tři roky od splatnosti, takže s vymáháním neotálej příliš dlouho.',
+      text: 'Když nezabere ani druhá upomínka, pošli předžalobní výzvu a zvaž návrh na elektronický platební rozkaz. Promlčení, úrok, soudní poplatky i opravu DPH u nedobytné pohledávky rozebírá článek [vymáhání nezaplacené faktury](/blog/vymahani-nezaplacene-faktury).',
     },
     { t: 'h2', text: 'Jak si upomínky ulehčit' },
     {

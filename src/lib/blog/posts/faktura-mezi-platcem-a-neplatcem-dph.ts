@@ -12,7 +12,8 @@ export const fakturaMeziPlatcemANeplatcem: Post = {
   related: [
     'faktura-neplatce-dph',
     'faktura-bez-dph',
-    'kdy-se-stat-platcem-dph'
+    'kdy-se-stat-platcem-dph',
+    'identifikovana-osoba-dph'
   ],
   blocks: [
     {
@@ -199,7 +200,7 @@ export const fakturaMeziPlatcemANeplatcem: Post = {
     },
     {
       t: 'p',
-      text: 'Obrat v tuzemsku nad **2 000 000 Kč** za kalendářní rok znamená, že se plátcem stáváš od 1. ledna dalšího roku. Přesáhne-li obrat **2 536 500 Kč**, jsi plátcem už od následujícího dne (§ 6 odst. 1 a 2). Od té chvíle fakturuješ s DPH i neplátcům a firmy plátci ti odpočet spočítají. Podrobnosti a lhůty najdeš v článku [kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph).'
+      text: 'Obrat v tuzemsku nad **2 000 000 Kč** za kalendářní rok znamená, že se plátcem stáváš od 1. ledna dalšího roku. Přesáhne-li obrat **2 536 500 Kč**, jsi plátcem už od následujícího dne (§ 6 odst. 1 a 2). Od té chvíle fakturuješ s DPH i neplátcům a firmy plátci ti odpočet spočítají. Podrobnosti a lhůty najdeš v článku [kdy se OSVČ musí stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Jiná věc je přijetí služby ze zahraničí, třeba reklamy od Google Ireland: z toho se neplátce stává [identifikovanou osobou k DPH](/blog/identifikovana-osoba-dph), ne plátcem.'
     },
     {
       t: 'faq',

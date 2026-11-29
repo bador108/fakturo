@@ -10,8 +10,8 @@ export const vydajeOsvc: Post = {
     'Výdaje snižují základ daně z příjmů, ale musí se dát doložit. OSVČ může uplatnit skutečné výdaje podle dokladů, nebo výdajový paušál jako procento z příjmů, nejčastěji 80, 60, 40 nebo 30 % podle druhu činnosti. U paušálu účtenky pro daň nepotřebuješ, u skutečných výdajů ano.',
   category: 'Výdaje',
   published: '2026-09-21',
-  updated: '2026-10-13',
-  related: ['pausalni-dan-2026', 'nalezitosti-faktury', 'kdy-se-stat-platcem-dph'],
+  updated: '2026-11-29',
+  related: ['danova-evidence-osvc', 'odvody-osvc', 'pausalni-dan-2026'],
   blocks: [
     {
       t: 'p',
@@ -20,7 +20,7 @@ export const vydajeOsvc: Post = {
     { t: 'h2', text: 'Skutečné výdaje nebo paušál' },
     {
       t: 'p',
-      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Která varianta se ti víc vyplatí, spočítej na svých číslech, nebo se zeptej účetní. Třetí možností je [paušální daň](/blog/pausalni-dan-2026), kdy neřešíš výdaje ani daňové přiznání.',
+      text: 'OSVČ si může uplatnit skutečné výdaje, které doloží doklady, nebo výdajový paušál. Paušál je procento z příjmů, nejčastěji **80 %, 60 %, 40 % nebo 30 %** podle druhu činnosti. U paušálu žádné účtenky pro daň nepotřebuješ, u skutečných výdajů ano. Kdo uplatňuje skutečné výdaje a nevede účetnictví, vede [daňovou evidenci](/blog/danova-evidence-osvc). Která varianta se ti víc vyplatí, spočítej na svých číslech, nebo se zeptej účetní. Třetí možností je [paušální daň](/blog/pausalni-dan-2026), kdy neřešíš výdaje ani daňové přiznání. Odvody z takto zjištěného zisku rozebírá článek [odvody OSVČ](/blog/odvody-osvc).',
     },
     { t: 'h2', text: 'Co je daňový výdaj' },
     {

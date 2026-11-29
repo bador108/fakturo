@@ -73,8 +73,8 @@ export const LATE_PAYMENT_INTEREST: ArticleSource = {
 export const REPO_RATE_HISTORY: ArticleSource = {
   title: 'Česká národní banka: historie dvoutýdenní repo sazby',
   url: 'https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/',
-  detail: 'Historie sazeb: 3,50 % od 9. května 2025 a 3,75 % od 19. června 2026; podklad pro obě pololetí roku 2026.',
-  checked: '2026-10-22',
+  detail: 'Historie sazeb: 3,50 % od 9. května 2025, 3,75 % od 19. června 2026 a 4,00 % od 6. listopadu 2026. Pro úrok z prodlení ve 2. pololetí 2026 rozhoduje sazba k 1. 7. 2026 (3,75 %). Zvýšení z listopadu 2026 začaté prodlení v roce 2026 nemění.',
+  checked: '2026-11-29',
 }
 
 export const LATE_PAYMENT_DECREE: ArticleSource = {

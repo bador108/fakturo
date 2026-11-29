@@ -12,7 +12,7 @@ export const kdyStatPlatcemDph: Post = {
   category: 'DPH',
   published: '2026-09-21',
   updated: '2026-11-29',
-  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'faktura-mezi-platcem-a-neplatcem-dph', 'pausalni-dan-2026'],
+  related: ['identifikovana-osoba-dph', 'faktura-mezi-platcem-a-neplatcem-dph', 'pausalni-dan-2026', 'odvody-osvc'],
   sources: [VAT_REGISTRATION],
   blocks: [
     {
@@ -52,12 +52,12 @@ export const kdyStatPlatcemDph: Post = {
     },
     {
       t: 'p',
-      text: 'Kompletní seznam povinných údajů najdeš v článku [Náležitosti faktury](/blog/nalezitosti-faktury). Od té chvíle fakturuješ s DPH plátcům i neplátcům. Jak se tyto dvě situace liší, popisuje článek [jak fakturovat plátcům a neplátcům](/blog/faktura-mezi-platcem-a-neplatcem-dph).',
+      text: 'Kompletní seznam povinných údajů najdeš v článku [Náležitosti faktury](/blog/nalezitosti-faktury). Od té chvíle fakturuješ s DPH plátcům i neplátcům. Jak se tyto dvě situace liší, popisuje článek [jak fakturovat plátcům a neplátcům](/blog/faktura-mezi-platcem-a-neplatcem-dph). Vedle DPH řeší OSVČ v běžném režimu i [odvody na sociální a zdravotní pojištění](/blog/odvody-osvc) a případně [daňovou evidenci](/blog/danova-evidence-osvc).',
     },
     { t: 'h2', text: 'Identifikovaná osoba' },
     {
       t: 'p',
-      text: 'Pokud nejsi plátce, ale kupuješ služby nebo zboží z jiné země EU, například reklamu nebo software, můžeš se stát takzvanou identifikovanou osobou. Identifikovanou osobou se stáváš také ve chvíli, kdy poskytneš službu firmě v jiném státě EU, viz [faktura do zahraničí](/blog/faktura-do-zahranici). Není to totéž co plátce, řeší se tím jen DPH u těchto zahraničních obchodů. Podrobnosti ověř u finančního úřadu.',
+      text: 'Pokud nejsi plátce, ale kupuješ služby nebo zboží z jiné země EU, například reklamu nebo software, můžeš se stát takzvanou identifikovanou osobou. Identifikovanou osobou se stáváš také ve chvíli, kdy poskytneš službu firmě v jiném státě EU, viz [faktura do zahraničí](/blog/faktura-do-zahranici). Není to totéž co plátce, řeší se tím jen DPH u těchto zahraničních obchodů. Registraci, přiznání, přepočet cizí měny i vztah k paušální dani rozebírá článek [identifikovaná osoba k DPH](/blog/identifikovana-osoba-dph).',
     },
     {
       t: 'faq',
