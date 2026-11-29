@@ -11,8 +11,8 @@ export const fakturaBezDph: Post = {
     'Plátce DPH může vystavit fakturu bez vyčíslené české daně jen z konkrétního důvodu: přenesená daňová povinnost, místo plnění mimo tuzemsko, nebo plnění osvobozené od daně. Samotný zahraniční zákazník k tomu nestačí. Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-11-16',
-  related: ['faktura-neplatce-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici', 'faktura-anglicky'],
+  updated: '2026-11-29',
+  related: ['faktura-neplatce-dph', 'faktura-mezi-platcem-a-neplatcem-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici', 'faktura-anglicky'],
   sources: [VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK],
   blocks: [
     {
@@ -22,7 +22,7 @@ export const fakturaBezDph: Post = {
     { t: 'h2', text: 'Když nejsi plátce DPH' },
     {
       t: 'p',
-      text: 'Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit. Podrobný vzor a kontrolu údajů najdeš v článku [faktura neplátce DPH](/blog/faktura-neplatce-dph).',
+      text: 'Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit. Podrobný vzor a kontrolu údajů najdeš v článku [faktura neplátce DPH](/blog/faktura-neplatce-dph). Kdo si z ní daň odečte a kdo ne, popisuje článek [co si odečte plátce z faktury neplátce](/blog/faktura-mezi-platcem-a-neplatcem-dph).',
     },
     { t: 'h2', text: 'Přenesená daňová povinnost' },
     {

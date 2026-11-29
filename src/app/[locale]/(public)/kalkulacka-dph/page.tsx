@@ -78,7 +78,7 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
         </div>
         <VatCalculator />
         <p style={{ ...body, fontSize: 16, margin: '20px 0 0' }}>
-          Máš částku spočítanou? <Link href="/faktura-online-zdarma" style={link}>Vystav fakturu zdarma v generátoru</Link>. Přidej položky, sazbu a stáhni PDF bez registrace.
+          Máš částku spočítanou? <Link href="/faktura-online-zdarma" style={link}>Vystav fakturu zdarma v generátoru</Link>. Přidej položky, sazbu a stáhni PDF bez registrace. Když je jedna strana plátce a druhá ne, stejná částka bez DPH může pro odběratele znamenat jiný náklad, viz <Link href="/blog/faktura-mezi-platcem-a-neplatcem-dph" style={link}>faktura mezi plátcem a neplátcem DPH</Link>.
         </p>
       </section>
 

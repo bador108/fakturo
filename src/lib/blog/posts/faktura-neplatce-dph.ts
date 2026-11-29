@@ -11,8 +11,8 @@ export const fakturaNeplatceDph: Post = {
     'Běžná tuzemská faktura českého neplátce DPH neobsahuje vyčíslenou daň. DIČ na ni uvádět nemusí; pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH. Tento postup neplatí pro zahraničí, reverse charge ani osvobozené plnění.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-16',
-  related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury'],
+  updated: '2026-11-29',
+  related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury', 'faktura-mezi-platcem-a-neplatcem-dph'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
     {
@@ -85,6 +85,11 @@ export const fakturaNeplatceDph: Post = {
     {
       t: 'p',
       text: 'Zákon větu „Nejsem plátce DPH“ nevyžaduje, ale odběrateli ušetří dotaz. Stačí krátká poznámka pod částkou, ve vzoru výše je to „Dodavatel není plátcem DPH“.',
+    },
+    { t: 'h2', text: 'Neplátce fakturuje plátci' },
+    {
+      t: 'p',
+      text: 'Fakturu plátci DPH vystavíš stejně jako každou jinou fakturu neplátce: bez vyčíslené daně. Odběratel si z ní DPH neodečte a zaúčtuje celou částku jako náklad. Kdo daň uvádí a kdo si ji může odečíst, popisuje článek [faktura mezi plátcem a neplátcem DPH](/blog/faktura-mezi-platcem-a-neplatcem-dph).',
     },
     { t: 'h2', text: 'Jak ji vystavit online zdarma' },
     {

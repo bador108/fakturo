@@ -31,6 +31,7 @@ import { fakturaExcelWord } from './posts/faktura-excel-word'
 import { variabilniSymbol } from './posts/variabilni-symbol'
 import { danovyDoklad } from './posts/danovy-doklad'
 import { fakturaBezDph } from './posts/faktura-bez-dph'
+import { fakturaMeziPlatcemANeplatcem } from './posts/faktura-mezi-platcem-a-neplatcem-dph'
 import { fakturaAnglicky } from './posts/faktura-anglicky'
 import { poslatFakturuEmailem } from './posts/jak-poslat-fakturu-emailem'
 import { fakturaVMobilu } from './posts/faktura-v-mobilu'
@@ -51,6 +52,7 @@ export const posts: Post[] = [
   fakturaVMobilu,
   fakturacniProgram,
   kdyStatPlatcemDph,
+  fakturaMeziPlatcemANeplatcem,
   danovyDoklad,
   fakturaBezDph,
   fakturaDoZahranici,

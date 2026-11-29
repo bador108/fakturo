@@ -10,7 +10,8 @@ export const danovyDoklad: Post = {
     'Daňový doklad je doklad podle zákona o DPH, na jehož základě plátce přizná daň a odběratel si ji může odečíst. Faktura plátce DPH je daňovým dokladem, faktura neplátce nikoli. Neplátce daňové doklady nevystavuje.',
   category: 'DPH',
   published: '2026-10-13',
-  related: ['nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni', 'zalohova-faktura-nebo-danovy-doklad'],
+  updated: '2026-11-29',
+  related: ['nalezitosti-faktury', 'duzp-datum-zdanitelneho-plneni', 'zalohova-faktura-nebo-danovy-doklad', 'faktura-mezi-platcem-a-neplatcem-dph'],
   blocks: [
     {
       t: 'p',
@@ -28,7 +29,7 @@ export const danovyDoklad: Post = {
     { t: 'h2', text: 'Kdo daňový doklad vystavuje' },
     {
       t: 'p',
-      text: 'Plátce DPH, když dodá zboží nebo službu jinému podnikateli nebo právnické osobě, a také když přijme platbu předem. Neplátce daňové doklady nevystavuje. Kdy se OSVČ plátcem stává, popisuje článek [kdy se stát plátcem DPH](/blog/kdy-se-stat-platcem-dph).',
+      text: 'Plátce DPH, když dodá zboží nebo službu jinému podnikateli nebo právnické osobě, a také když přijme platbu předem. Neplátce daňové doklady nevystavuje. Kdy se OSVČ plátcem stává, popisuje článek [kdy se stát plátcem DPH](/blog/kdy-se-stat-platcem-dph). Když je odběratel neplátce, plátce daňový doklad s DPH vystavuje stejně; rozdíl je jen v tom, že si odběratel daň neodečte, viz [faktura mezi plátcem a neplátcem DPH](/blog/faktura-mezi-platcem-a-neplatcem-dph).',
     },
     { t: 'h2', text: 'Co musí daňový doklad obsahovat' },
     {

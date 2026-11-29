@@ -11,8 +11,8 @@ export const kdyStatPlatcemDph: Post = {
     'Od roku 2025 se obrat pro povinnou registraci k DPH sleduje za kalendářní rok. Když za něj přesáhne 2 000 000 Kč, musíš se stát plátcem DPH. Když v průběhu roku přesáhneš 2 536 500 Kč, stáváš se plátcem hned od následujícího dne.',
   category: 'DPH',
   published: '2026-09-21',
-  updated: '2026-11-16',
-  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'pausalni-dan-2026'],
+  updated: '2026-11-29',
+  related: ['nalezitosti-faktury', 'faktura-neplatce-dph', 'faktura-mezi-platcem-a-neplatcem-dph', 'pausalni-dan-2026'],
   sources: [VAT_REGISTRATION],
   blocks: [
     {
@@ -52,7 +52,7 @@ export const kdyStatPlatcemDph: Post = {
     },
     {
       t: 'p',
-      text: 'Kompletní seznam povinných údajů najdeš v článku [Náležitosti faktury](/blog/nalezitosti-faktury).',
+      text: 'Kompletní seznam povinných údajů najdeš v článku [Náležitosti faktury](/blog/nalezitosti-faktury). Od té chvíle fakturuješ s DPH plátcům i neplátcům. Jak se tyto dvě situace liší, popisuje článek [jak fakturovat plátcům a neplátcům](/blog/faktura-mezi-platcem-a-neplatcem-dph).',
     },
     { t: 'h2', text: 'Identifikovaná osoba' },
     {
