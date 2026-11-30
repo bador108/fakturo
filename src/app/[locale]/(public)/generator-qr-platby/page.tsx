@@ -23,10 +23,10 @@ export const metadata: Metadata = {
 }
 
 const FAQ: [string, string][] = [
-  ['Co je QR platba?', 'QR kód ve formátu QR Platba, který vydala Česká bankovní asociace. Aplikace českých bank z něj předvyplní příkaz: účet, částku, měnu, variabilní symbol a případně zprávu a splatnost.'],
-  ['Stačí české číslo účtu, nebo musím zadat IBAN?', 'Stačí české číslo ve tvaru 123456789/0100, případně s předčíslím. Nástroj ho převede na IBAN a zkontroluje kontrolní součet. IBAN můžeš zadat rovnou.'],
-  ['Umí kód načíst každá banka?', 'Aplikace českých bank formát QR Platba načítají. Zahraniční bankovní aplikace ho většinou neznají; pro eurovou platbu ze zahraničí slouží jiný formát, SEPA QR.'],
-  ['Jak se kód dostane na fakturu?', 'Ve Fakturu ho nemusíš kreslit ani vkládat. Když v generátoru faktur vyplníš IBAN, PDF bude mít QR platbu s částkou a variabilním symbolem samo.'],
+  ['Co je QR platba?', 'QR platba je kód ve formátu, který vydala Česká bankovní asociace. Aplikace českých bank z něj předvyplní příkaz k úhradě: účet v IBAN, částku, měnu, variabilní symbol a případně zprávu a splatnost. Částka povinná není; kód bez částky banka otevře s prázdným polem. Zahraniční bankovní aplikace tenhle formát většinou neznají, pro eurovou platbu ze zahraničí slouží SEPA QR.'],
+  ['Stačí české číslo účtu, nebo musím zadat IBAN?', 'Stačí české číslo účtu ve tvaru 123456789/0100, případně s předčíslím. Nástroj ho převede na IBAN a zkontroluje kontrolní součet. IBAN můžeš zadat rovnou. Když součet nesedí, kód se nesestaví, aby klient neodeslal platbu na špatný účet. Na faktuře ve Fakturu stačí vyplnit IBAN a QR platba se doplní sama.'],
+  ['Jak se kód dostane na fakturu?', 'Ve Fakturu kód nekreslíš ani nevkládáš do PDF. Když v generátoru faktur vyplníš platný IBAN, doklad bude mít QR platbu s částkou k úhradě a variabilním symbolem sám. Tenhle samostatný generátor se hodí, když potřebuješ kód na smlouvu, výzvu k platbě nebo do e-mailu bez faktury. Podrobnosti jsou v článku QR platba na faktuře.'],
+  ['Umí kód načíst každá banka?', 'Aplikace českých bank formát QR Platba načítají. Zahraniční bankovní aplikace ho většinou neznají; pro eurovou platbu ze zahraničí slouží jiný formát, SEPA QR. Kód bez částky banka otevře s prázdným polem a klient částku doplní sám. Na fakturu ve Fakturu se kód doplní po vyplnění IBAN.'],
 ]
 
 export default async function QrPaymentToolPage({ params: paramsPromise }: { params: Promise<{ locale: string }> }) {
@@ -57,7 +57,7 @@ export default async function QrPaymentToolPage({ params: paramsPromise }: { par
       <section style={{ maxWidth: 1000, margin: '0 auto', padding: '88px 16px 0' }}>
         <ToolHero
           title="Generátor QR platby"
-          intro="Zadej číslo účtu nebo IBAN, částku a variabilní symbol. Nástroj sestaví kód ve formátu QR Platba (SPAYD), který načtou aplikace českých bank. Soubor stáhneš jako PNG nebo SVG, bez registrace."
+          intro="Generátor sestaví QR kód ve formátu QR Platba (SPAYD), který vydala Česká bankovní asociace. Zadáš české číslo účtu nebo IBAN, volitelně částku, variabilní symbol, zprávu a splatnost, a kód stáhneš jako PNG nebo SVG, bez registrace. Aplikace českých bank z něj předvyplní příkaz. Na fakturu ve Fakturu kód nemusíš vkládat: po vyplnění IBAN se doplní sám."
         />
         <QrPaymentGenerator />
       </section>

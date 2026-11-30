@@ -62,21 +62,23 @@ function CenikContent({ locale }: { locale: Locale }) {
         <p style={{ ...disp, fontSize: 'clamp(1.5rem, 3vw, 2.4rem)', lineHeight: 1.15, letterSpacing: -1.5, margin: '0 auto 20px', maxWidth: 760, color: C.fg2, fontWeight: 600 }}>
           {t('titleB')}
         </p>
-        <p style={{ fontSize: 18, color: C.muted, margin: '0 auto', maxWidth: 480, lineHeight: 1.6 }}>
-          {t('text')}
+        <p style={{ fontSize: 18, color: C.muted, margin: '0 auto', maxWidth: 720, lineHeight: 1.6 }}>
+          {locale === 'cs'
+            ? `Plán Zdarma je za ${PRICES.free.monthly} Kč: neomezené faktury až pro 5 klientů, PDF, QR platba a párování plateb z výpisu, bez karty. Start stojí ${PRICES.start.monthly} Kč měsíčně, při roční platbě ${PRICES.start.annual} Kč měsíčně, a přidá neomezené klienty a exporty. Pro stojí ${PRICES.pro.monthly} Kč měsíčně, při roční platbě ${PRICES.pro.annual} Kč měsíčně, a přidá upomínky a pravidelné faktury. Zrušíš kdykoliv.`
+            : t('text')}
         </p>
       </section>
 
       <PricingSection />
 
-      {/* Přepínač Měsíčně/Ročně je klientský, roční ceny proto uvádíme i ve statickém HTML. Čísla jsou z pricing.ts. */}
+      {/* Roční ceny v úvodu české stránky už jsou z pricing.ts. Anglický úvod je kratší, proto je tu statický odstavec. */}
+      {locale !== 'cs' && (
       <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
         <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
-          {locale === 'cs'
-            ? `Při roční platbě stojí Start ${PRICES.start.annual} Kč měsíčně (měsíčně ${PRICES.start.monthly} Kč) a Pro ${PRICES.pro.annual} Kč měsíčně (měsíčně ${PRICES.pro.monthly} Kč). Plán Zdarma je za 0 Kč.`
-            : `With annual billing Start costs ${PRICES.start.annual} CZK per month (${PRICES.start.monthly} CZK monthly) and Pro costs ${PRICES.pro.annual} CZK per month (${PRICES.pro.monthly} CZK monthly). The Free plan is 0 CZK.`}
+          {`With annual billing Start costs ${PRICES.start.annual} CZK per month (${PRICES.start.monthly} CZK monthly) and Pro costs ${PRICES.pro.annual} CZK per month (${PRICES.pro.monthly} CZK monthly). The Free plan is 0 CZK.`}
         </p>
       </div>
+      )}
 
       {/* Skutečné snímky z nastavení appky, smyšlená data. Návrh popisků – nutná lidská kontrola. */}
       {locale === 'cs' && (

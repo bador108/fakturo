@@ -23,7 +23,7 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
       description: 'Fakturace zdarma bez registrace. Vystav fakturu online, stáhni PDF s QR platbou, nebo si založ účet zdarma pro až 5 klientů. Bez karty.',
       heading: 'Faktura online zdarma bez registrace',
       // AI návrh intro – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.3).
-      intro: 'Potřebuješ fakturu online zdarma, bez registrace a bez karty? Vyplň formulář na této stránce a stáhni PDF s QR platbou. Jde o fakturaci zdarma pro jednorázový doklad. Až budeš fakturovat opakovaně, hodí se účet zdarma: neomezené faktury až pro 5 klientů. Rozdíl mezi účtem a jednorázovým PDF je níže; srovnání s jinými nástroji, včetně Fakturoidu, je v článku o fakturačním programu pro OSVČ.',
+      intro: 'Fakturu online zdarma vystavíš bez registrace a bez karty: vyplň formulář na této stránce a stáhni PDF s QR platbou. Jde o jednorázový doklad; rozepsané údaje zůstanou v tomto prohlížeči 24 hodin a můžeš je kdykoliv vymazat. Pro opakované zakázky je účet zdarma s neomezeným počtem faktur až pro 5 klientů. Rozdíly tarifů jsou v ceníku.',
       blocks: [
         { t: 'h2', text: 'Faktura zdarma ve třech krocích' },
         { t: 'ol', items: ['**Údaje** — vyplň dodavatele a odběratele. U české firmy můžeš podle IČO načíst název a adresu z ARESu; načtené údaje zkontroluj.', '**Položky** — popiš práci nebo zboží, množství a cenu. Součty se dopočítají.', '**PDF** — zkontroluj doklad a stáhni ho. Když vyplníš platný IBAN, PDF obsahuje i QR platbu.'] },
@@ -40,7 +40,7 @@ export const LANDINGS: Record<LandingSlug, Record<LandingLocale, Content>> = {
         { t: 'h2', text: 'Vyber si podle toho, jak fakturuješ' },
         { t: 'p', text: 'Jedna zakázka? Stačí formulář na této stránce. Víc zakázek každý měsíc? Hodí se uložená historie a přehled úhrad. S výběrem nástroje pomůže [srovnání fakturačních programů](/blog/fakturacni-program-pro-osvc). Kdo hledá tarif [Fakturoid zdarma](/blog/fakturacni-program-pro-osvc) nebo [alternativu k Fakturoidu](/blog/fakturacni-program-pro-osvc), najde porovnání v tomtéž článku.' },
       ],
-      faq: [['Je Free jen zkušební verze?', 'Ne. Free plán není časově omezený. Je omezený počtem různých klientů, ne počtem faktur.'], ['Musím zadat platební kartu?', 'Ne. Formulář ani Free plán platební kartu nevyžadují.']],
+      faq: [['Je Free jen zkušební verze?', 'Ne. Tarif Zdarma není časově omezený a není to zkušební verze. Je omezený počtem různých klientů, ne počtem faktur: vystavíš neomezeně dokladů až pro 5 klientů, včetně PDF, odeslání e-mailem, QR platby a párování plateb z výpisu. Víc než 5 klientů, cizí měny a účetní exporty přidává Start, pravidelné faktury a automatické upomínky Pro.'], ['Musím zadat platební kartu?', 'Ne. Ani formulář na této stránce, ani tarif Zdarma platební kartu nevyžadují. Kartu zadáš, až když si sám objednáš placený plán Start nebo Pro. Jednorázové PDF stáhneš bez účtu. Pokud chceš faktury ukládat, založíš účet zdarma a kartu pořád nepotřebuješ.']],
     },
     en: {
       title: 'Free online invoice without signing up | Fakturo',

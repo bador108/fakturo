@@ -11,7 +11,7 @@ export const fakturaBezDph: Post = {
     'Plátce DPH může vystavit fakturu bez vyčíslené české daně jen z konkrétního důvodu: přenesená daňová povinnost, místo plnění mimo tuzemsko, nebo plnění osvobozené od daně. Samotný zahraniční zákazník k tomu nestačí. Běžná tuzemská faktura neplátce je jiný případ: daň se na ni nevyčísluje a nesmí se na ni objevit.',
   category: 'DPH',
   published: '2026-10-13',
-  updated: '2026-11-29',
+  updated: '2026-11-30',
   related: ['faktura-neplatce-dph', 'faktura-mezi-platcem-a-neplatcem-dph', 'vzor-faktury', 'prenesena-danova-povinnost', 'faktura-do-zahranici', 'faktura-anglicky'],
   sources: [VAT_WITHOUT_TAX, CROSS_BORDER_VAT, VIES_CHECK],
   blocks: [
@@ -68,11 +68,11 @@ export const fakturaBezDph: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Kdy se vystavuje faktura bez DPH?', a: 'Například u běžné tuzemské faktury neplátce, při splnění podmínek reverse charge, u služby s místem plnění mimo Česko nebo u osvobozeného plnění. Samotný zahraniční zákazník fakturaci bez české DPH neurčuje.' },
-        { q: 'Co napsat na fakturu, když nejsem plátce DPH?', a: 'Stačí poznámka „Dodavatel není plátcem DPH“. Zákon ji nevyžaduje, ale odběratel díky ní ví, proč na faktuře DPH není.' },
-        { q: 'Může plátce DPH vystavit fakturu bez DPH?', a: 'Ano, například při splnění podmínek přenesené daňové povinnosti, u služby s místem plnění mimo tuzemsko nebo u osvobozeného plnění. Nejprve ověř použitelný režim a odpovídající údaje na dokladu.' },
-        { q: 'Musí neplátce uvádět „bez DPH“ u ceny?', a: 'Nemusí. Neplátce uvádí jen jednu cenu. Poznámka o tom, že není plátce, ale předejde dotazům.' },
-        { q: 'Jak spočítat cenu bez DPH?', a: 'Cenu s DPH vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Nebo použij [kalkulačku DPH](/kalkulacka-dph).' },
+        { q: 'Kdy se vystavuje faktura bez DPH?', a: 'Faktura bez vyčíslené české DPH se vystavuje v několika různých režimech: u běžné tuzemské faktury neplátce, při splnění podmínek přenesené daňové povinnosti, u služby s místem plnění mimo Česko, nebo u osvobozeného plnění. Každý případ má jiné údaje na dokladu. Samotný zahraniční zákazník fakturaci bez české daně neurčuje.' },
+        { q: 'Co napsat na fakturu, když nejsem plátce DPH?', a: 'Neplátce uvádí jednu cenu a daň nevyčísluje. Stačí poznámka „Dodavatel není plátcem DPH“, i když ji zákon nevyžaduje. Povinné identifikační údaje se řídí § 435 občanského zákoníku. Podrobný vzor je v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph), tenhle článek řeší hlavně situace plátce.' },
+        { q: 'Může plátce DPH vystavit fakturu bez DPH?', a: 'Ano, ale jen když pro to je zákonný důvod. Při přenesené daňové povinnosti dodavatel daň nevyčíslí a uvede, že daň odvede zákazník, typicky s odkazem na § 92a zákona o DPH. U osvobození se na doklad uvádí odkaz na ustanovení zákona. U služby s místem plnění mimo tuzemsko se česká daň také nevyčísluje, nejprve ale ověř místo plnění.' },
+        { q: 'Musí neplátce uvádět „bez DPH“ u ceny?', a: 'Neplátce nemusí u ceny psát „bez DPH“ a uvádí jen jednu částku. Poznámka o tom, že není plátce, ale předejde dotazům. Když potřebuješ z ceny s daní spočítat základ, vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %, případně použij [kalkulačku DPH](/kalkulacka-dph). Tohle počítání patří k plátci, ne k běžné faktuře neplátce.' },
+        { q: 'Jak spočítat cenu bez DPH?', a: 'Cenu s DPH vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Z 12 100 Kč s DPH 21 % vyjde základ 10 000 Kč. Stejný výsledek dá vzorec daň = cena s DPH × sazba / (100 + sazba). Výpočet umí i [kalkulačka DPH](/kalkulacka-dph). Tohle počítání patří k plátci, ne k běžné faktuře neplátce.' },
       ],
     },
     {

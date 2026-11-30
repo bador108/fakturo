@@ -61,11 +61,14 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const howToSteps = content.blocks
     .filter((b): b is { t: 'ol'; items: string[] } => b.t === 'ol')
     .flatMap(b => b.items)
-    .map((item, i) => ({
-      name: cs ? `Krok ${i + 1}` : `Step ${i + 1}`,
-      text: stripMd(item),
-      image: stepImages(i + 1),
-    }))
+    .map((item, i) => {
+      const named = item.match(/^\*\*([^*]+)\*\*/)
+      return {
+        name: named ? named[1] : (cs ? `Krok ${i + 1}` : `Step ${i + 1}`),
+        text: stripMd(item),
+        image: stepImages(i + 1),
+      }
+    })
 
   return (
     <>

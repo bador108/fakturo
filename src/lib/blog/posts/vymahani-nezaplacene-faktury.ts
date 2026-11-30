@@ -12,6 +12,7 @@ export const vymahaniNezaplaceneFaktury: Post = {
     'Promlčecí lhůta u pohledávky z faktury je obecně tři roky a než podáš návrh k soudu, pošli výzvu k zaplacení. U jasné a listinami doložené pohledávky lze podat návrh na elektronický platební rozkaz. Od splatnosti můžeš chtít zákonný úrok z prodlení, mezi podnikateli i paušál 1 200 Kč.',
   category: 'Platby a upomínky',
   published: '2026-11-29',
+  updated: '2026-11-30',
   related: [
     'upominka-nezaplacena-faktura',
     'splatnost-faktury',
@@ -116,23 +117,23 @@ export const vymahaniNezaplaceneFaktury: Post = {
       items: [
         {
           q: 'Za jak dlouho se promlčí faktura?',
-          a: 'Obecně za tři roky od dne, kdy právo mohlo být uplatněno poprvé, u splatné faktury typicky ode dne po splatnosti. Promlčením dluh nezaniká, dlužník ale může vznést námitku.',
+          a: 'Obecně se pohledávka z faktury promlčí za tři roky ode dne, kdy právo mohlo být uplatněno poprvé; u splatné faktury typicky ode dne po splatnosti, podle občanského zákoníku. Promlčením dluh nezaniká, dlužník ale může vznést námitku promlčení a soud ti pak pohledávku nepřizná. Lhůtu proto hlídej dřív, než začneš řešit žalobu.',
         },
         {
           q: 'Musím platit soudní poplatek předem?',
-          a: 'Ano. U elektronického platebního rozkazu nad 20 000 Kč je to 4 % z vymáhané částky, u žaloby nad 20 000 Kč 5 %. Do 20 000 Kč platí pevné částky ze sazebníku.',
+          a: 'Ano, soudní poplatek se platí předem. U elektronického platebního rozkazu nad 20 000 Kč je to 4 % z vymáhané částky, u žaloby nad 20 000 Kč 5 %. U částek do 20 000 Kč platí pevné částky ze sazebníku soudních poplatků. Bez včasné výzvy podle § 142a občanského soudního řádu ti soud nemusí přiznat náhradu nákladů řízení.',
         },
         {
           q: 'Co když dlužník nemá majetek?',
-          a: 'I s vykonatelným rozkazem může exekuce skončit pro nemajetnost. Titul tím nezaniká, ale vymožení není jisté.',
+          a: 'I s vykonatelným platebním rozkazem nebo rozsudkem může exekuce skončit pro nemajetnost. Titul tím nezaniká, ale vymožení peněz není jisté. Než podáš návrh, zvaž výši pohledávky, odhadovaný majetek dlužníka a náklady řízení. Článek popisuje postup, nenahrazuje ale právní radu v konkrétním sporu.',
         },
         {
           q: 'Mohu účtovat úrok i bez smlouvy?',
-          a: 'Ano. Zákonný úrok z prodlení vzniká ze zákona, nemusíš ho mít ve smlouvě. Jinou sazbu lze sjednat, pokud je ujednání platné.',
+          a: 'Ano. Zákonný úrok z prodlení vzniká ze zákona od prvního dne po splatnosti, nemusíš ho mít ve smlouvě. Spočítá se z dvoutýdenní repo sazby ČNB k prvnímu dni pololetí plus osm procentních bodů, podle nařízení vlády č. 351/2013 Sb. Jinou sazbu lze sjednat, pokud je ujednání platné. Mezi podnikateli lze požadovat i paušál nejméně 1 200 Kč.',
         },
         {
           q: 'Kdy poslat výzvu před žalobou?',
-          a: 'Nejméně sedm dní před podáním žaloby, ideálně doporučeně nebo do datové schránky. Bez ní ti soud nemusí přiznat náhradu nákladů řízení.',
+          a: 'Předžalobní výzvu musíš odeslat nejméně 7 dní před podáním žaloby, podle § 142a občanského soudního řádu, jinak ti soud nemusí přiznat náhradu nákladů řízení. Hodí se ji poslat doporučeně nebo do datové schránky a uvést částku, číslo faktury a lhůtu k úhradě. Vzor výzvy je v článku o upomínce nezaplacené faktury.',
         },
       ],
     },

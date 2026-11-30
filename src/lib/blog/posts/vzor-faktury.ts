@@ -11,7 +11,7 @@ export const vzorFaktury: Post = {
     'Vzor faktury vybereš podle toho, zda jsi plátce DPH, neplátce, nebo žádáš o zálohu. Soubory ve Wordu a Excelu slouží k úpravě, v PDF je vyplněná ukázka. U zahraničí, reverse charge nebo osvobozeného plnění samotný název staženého souboru nestačí, postup se liší.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-24',
+  updated: '2026-11-30',
   related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'nalezitosti-faktury', 'cislovani-faktur', 'opravny-danovy-doklad-dobropis'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
@@ -208,12 +208,12 @@ export const vzorFaktury: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Můžu vzory faktur používat zdarma?', a: 'Ano. Stáhni si je, uprav a používej, jak potřebuješ.' },
-        { q: 'Kde stáhnu vzor faktury ve Wordu nebo Excelu?', a: 'Nahoře v tomto článku. Excelová šablona sama sečte položky a u plátce DPH spočítá rekapitulaci DPH podle sazeb.' },
-        { q: 'Musí mít faktura razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. U účetního dokladu může být nutný podpisový záznam podle § 11 zákona o účetnictví, který nemusí být na zákaznickém PDF.' },
-        { q: 'Jaký vzor faktury použít jako OSVČ bez DPH?', a: 'Vzor pro neplátce DPH. Nesmí na něm být vyčíslená DPH, jinak bys ji mohl muset odvést. Víc v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph).' },
-        { q: 'Jak vystavit fakturu podle vzoru online?', a: 'Otevři [generátor faktur](/faktura-online-zdarma), vyplň IČO dodavatele a odběratele, přidej položky a stáhni PDF. Bez registrace a zdarma.' },
-        { q: 'Co všechno musí faktura obsahovat?', a: 'Povinné údaje pro plátce i neplátce shrnuje článek [náležitosti faktury](/blog/nalezitosti-faktury).' },
+        { q: 'Můžu vzory faktur používat zdarma?', a: 'Ano. Vzory ve Wordu, Excelu i vyplněné PDF z tohoto článku si můžeš stáhnout, upravit a používat pro vlastní faktury bez poplatku. Soubor ale nenahrazuje správné údaje: daňový doklad plátce musí splnit § 29 zákona o DPH, podnikatel na obchodní listině uvádí identifikační údaje podle § 435 občanského zákoníku. Pro zahraničí, přenesenou daňovou povinnost nebo osvobozené plnění samotný vzor nestačí.' },
+        { q: 'Kde stáhnu vzor faktury ve Wordu nebo Excelu?', a: 'Šablony ve Wordu a Excelu i vyplněné PDF jsou ke stažení v tomto článku, zvlášť pro plátce DPH, neplátce a zálohovou fakturu. Excelová šablona sečte položky a u plátce spočítá rekapitulaci DPH podle sazeb. Word se hodí, když chceš text volně upravit. Když nechceš soubor vyplňovat ručně, otevři [generátor faktur](/faktura-online-zdarma), zadej údaje a stáhni PDF zdarma bez registrace.' },
+        { q: 'Musí mít faktura razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. U účetního dokladu může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí být vytištěný přímo na zákaznickém PDF. Elektronickou fakturu můžeš poslat jako PDF, pokud s tím odběratel souhlasí. Povinné údaje jsou jinak stejné jako u papírového dokladu.' },
+        { q: 'Jaký vzor faktury použít jako OSVČ bez DPH?', a: 'Použij vzor pro neplátce DPH. Nesmí na něm být vyčíslená daň, jinak bys ji mohl muset odvést. DIČ uvádět nemusíš; pokud ho uvedeš, nesmí z faktury vyplývat, že jsi plátce. Povinné jsou identifikační údaje podnikatele podle § 435 občanského zákoníku. Podrobnosti a další vzor jsou v článku [faktura pro neplátce DPH](/blog/faktura-neplatce-dph).' },
+        { q: 'Jak vystavit fakturu podle vzoru online?', a: 'Otevři [generátor faktur](/faktura-online-zdarma), vyplň dodavatele a odběratele, podle IČO můžeš načíst údaje z ARESu a zkontrolovat je, přidej položky a stáhni PDF. Registrace ani karta k tomu nejsou potřeba. S vyplněným IBANem bude mít doklad i QR platbu. Číslo faktury zkontroluj podle své řady.' },
+        { q: 'Co všechno musí faktura obsahovat?', a: 'Záleží na tom, jestli jsi plátce DPH. Podnikatel uvádí na obchodní listině jméno, adresu, IČO a údaj o zápisu podle § 435 občanského zákoníku. Plátce musí na daňovém dokladu splnit ještě § 29 zákona o DPH, včetně DIČ, základu, sazby, výše daně a DUZP. Splatnost, účet a variabilní symbol zákon obecně neukládá. Podrobný rozpis je v článku [náležitosti faktury](/blog/nalezitosti-faktury).' },
       ],
     },
     {

@@ -1,4 +1,4 @@
-import { posts } from '@/lib/blog'
+import { lastModified, posts } from '@/lib/blog'
 import type { Block } from '@/lib/blog/types'
 import { PRICES, addedIn } from '@/lib/pricing'
 import { OPERATOR_ICO, OPERATOR_NAME } from '@/lib/seo/product'
@@ -22,6 +22,21 @@ const plan = (tier: 'free' | 'start' | 'pro') => {
   return `- **${p.name}** – ${price}: ${addedIn(tier).map((t, i) => (i === 0 ? t : lowerFirst(t))).join(', ')}`
 }
 
+
+const formatCsDate = (iso: string) => {
+  const [year, month, day] = iso.split('-').map(Number)
+  return `${day}. ${month}. ${year}`
+}
+
+// Datum v souhrnu bere nejnovější aktualizaci indexovaného článku, ať se nerozejde s obsahem.
+const llmsUpdatedOn = () => {
+  const latest = indexablePosts.reduce((max, post) => {
+    const value = lastModified(post)
+    return value > max ? value : max
+  }, '2026-11-17')
+  return formatCsDate(latest)
+}
+
 export function llmsSummary(): string {
   return [
     '# Fakturo',
@@ -37,7 +52,7 @@ export function llmsSummary(): string {
     '- Převod dat z Fakturoidu, iDokladu a Money S3 (ISDOC a CSV), nebo převod zdarma na požádání',
     '- Funguje v prohlížeči na počítači i v mobilu; generátor PDF je dostupný také bez registrace',
     '- Databáze v Londýně (Velká Británie, rozhodnutí EU o odpovídající ochraně), šifrovaný přenos, data každého uživatele oddělená',
-    '- Aktualizováno 17. 11. 2026',
+    `- Aktualizováno ${llmsUpdatedOn()}`,
     '',
     '## Ceník',
     '',
