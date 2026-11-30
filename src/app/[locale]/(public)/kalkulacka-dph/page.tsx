@@ -6,6 +6,7 @@ import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { ArticleSources } from '@/components/blog/ArticleSources'
 import { VAT_RATES } from '@/lib/blog/sources'
 import { VatCalculator } from '@/components/tools/VatCalculator'
+import { AppScreenshot } from '@/components/seo/AppScreenshot'
 import { OG_IMAGE } from '@/i18n/seo'
 import { formatKc, vatFromNet } from '@/lib/vat'
 
@@ -93,6 +94,13 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
         <p style={body}>
           DPH se na faktuře uvádí s přesností na haléře a u faktury s více položkami se počítá zvlášť pro každou sazbu. Co všechno musí faktura plátce obsahovat, popisuje článek <Link href="/blog/nalezitosti-faktury" style={link}>náležitosti faktury</Link>.
         </p>
+
+        {/* Skutečný snímek z appky, smyšlená data. Návrh popisku – nutná lidská kontrola. */}
+        <AppScreenshot
+          src="/screenshots/kalkulacka-dph/faktura-dve-sazby-dph.webp" width={1600} height={536}
+          alt="Faktura plátce DPH v účtu Fakturo se dvěma položkami: workshop 10 000 Kč se sazbou 21 % a ubytování lektora 2 500 Kč se sazbou 12 %, v souhrnu základ 12 500 Kč, DPH 12 % 300 Kč, DPH 21 % 2 100 Kč a celkem 14 900 Kč"
+          caption="Faktura se dvěma sazbami v účtu Fakturo. Souhrn rozepíše DPH zvlášť pro 12 % a 21 %."
+        />
 
         <h2 style={h2}>Sazby DPH v roce 2026</h2>
         <ul style={{ ...body, paddingLeft: 22, listStyle: 'disc', display: 'grid', gap: 6 }}>

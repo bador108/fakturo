@@ -28,6 +28,23 @@ export const vymahaniNezaplaceneFaktury: Post = {
       t: 'p',
       text: 'Obecná promlčecí lhůta je tři roky. Než podáš návrh k soudu, pošli výzvu k zaplacení. U jasné a doložené pohledávky lze podat návrh na elektronický platební rozkaz. Od dne po splatnosti smíš chtít zákonný úrok z prodlení. Mezi podnikateli k tomu přistupuje paušální náhrada nákladů, nejméně 1 200 Kč za pohledávku.',
     },
+    // Skutečný snímek z appky Fakturo, smyšlené údaje. Návrh popisku – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/upominky/prehled-po-splatnosti.webp',
+      width: 1600,
+      height: 597,
+      alt: 'Přehled v účtu Fakturo s červeným upozorněním 2 faktury jsou po splatnosti a kartou Čeká na platbu 42 250 Kč',
+      caption: 'Přehled po přihlášení hlásí faktury po splatnosti hned nahoře.',
+    },
+    {
+      t: 'figure',
+      src: '/screenshots/upominky/faktury-po-splatnosti.webp',
+      width: 1600,
+      height: 561,
+      alt: 'Seznam faktur ve Fakturu s filtrem Po splatnosti: dvě faktury, Pekárna Zlatý klas 7 600 Kč se splatností 19. 11. 2026 a Fitness Rovnováha 9 800 Kč se splatností 13. 11. 2026, dohromady 17 400 Kč',
+      caption: 'Seznam faktur po splatnosti s daty splatnosti. Hodí se jako podklad k výzvě před žalobou.',
+    },
     { t: 'h2', text: 'Kdy je dlužník v prodlení a co můžeš účtovat' },
     {
       t: 'p',
