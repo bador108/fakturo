@@ -104,16 +104,15 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
         <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.1rem, 4.6vw, 3.4rem)', lineHeight: 1.05, letterSpacing: -2, margin: '0 0 20px' }}>
           {post.title}
         </h1>
-        <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 20px' }}>{post.description}</p>
+        {post.answer && (
+          <p className="aeo-answer" style={{ fontSize: 19, lineHeight: 1.65, color: C.fg2, margin: '0 0 20px' }}>{post.answer}</p>
+        )}
         <div style={{ fontSize: 14, color: C.muted, paddingBottom: 32, marginBottom: 40, borderBottom: `1px solid ${C.border}` }}>
           Autor: <Link href="/o-nas" rel="author" style={{ color: C.primary }}>{OPERATOR_NAME}</Link> · Publikováno <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
           {post.updated && <> · Aktualizováno <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time></>} · {readingMinutes(post)} min čtení
         </div>
 
         <PostToc blocks={post.blocks} />
-        {post.answer && (
-          <p style={{ fontSize: 17, lineHeight: 1.75, color: C.fg2, margin: '0 0 20px' }}>{post.answer}</p>
-        )}
         <PostBody blocks={post.blocks} />
         {post.sources && <ArticleSources sources={post.sources} />}
         <AuthorBox />

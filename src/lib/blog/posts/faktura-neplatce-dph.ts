@@ -8,10 +8,10 @@ export const fakturaNeplatceDph: Post = {
   description:
     'Faktura neplátce DPH v Česku: vzor PDF, šablona Word a Excel, kontrola údajů a vystavení online zdarma bez registrace.',
   answer:
-    'Běžná tuzemská faktura českého neplátce DPH neobsahuje vyčíslenou daň. DIČ na ni uvádět nemusí; pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH. Tento postup neplatí pro zahraničí, reverse charge ani osvobozené plnění.',
+    'Běžná tuzemská faktura českého neplátce DPH neobsahuje vyčíslenou daň. DIČ na ni uvádět nemusí; pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH, a identifikační údaje podnikatele se řídí § 435 občanského zákoníku. Tento postup neplatí pro zahraničí, přenesenou daňovou povinnost ani osvobozené plnění.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-29',
+  updated: '2026-11-30',
   related: ['vzor-faktury', 'faktura-bez-dph', 'nalezitosti-faktury', 'faktura-mezi-platcem-a-neplatcem-dph'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
   blocks: [
@@ -113,11 +113,12 @@ export const fakturaNeplatceDph: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Musí faktura neplátce obsahovat DIČ?', a: 'Ne. DIČ může mít i neplátce, ale na faktuře ho uvádět nemusí. Pokud ho uvede, nesmí z faktury vyplývat, že je plátcem DPH.' },
-        { q: 'Musí neplátce psát na fakturu, že není plátce DPH?', a: 'Zákon to nevyžaduje, ale je to dobrý zvyk. Odběratel hned ví, proč na faktuře žádná DPH není.' },
-        { q: 'Musí být na faktuře neplátce datum zdanitelného plnění?', a: 'Ne, DUZP patří na daňový doklad plátce DPH. Neplátce ho může uvést jako datum dodání, ale nemusí.' },
-        { q: 'Můžu fakturu neplátce poslat jen e-mailem v PDF?', a: 'Běžnou fakturu můžeš předat e-mailem jako PDF. Razítko obecně povinné není. Pokud jde o účetní doklad, zajisti také náležitosti a případný podpisový záznam podle zákona o účetnictví; nemusí být přímo na zákaznickém PDF.' },
-        { q: 'Jak vystavit fakturu pro neplátce DPH online zdarma?', a: 'V [generátoru faktur](/faktura-online-zdarma?neplatce=1) bez registrace. Vyplníš dodavatele, odběratele a položky a stáhneš hotové PDF.' },
+        { q: 'Co musí obsahovat faktura neplátce DPH?', a: 'Povinné jsou identifikační údaje podnikatele podle § 435 občanského zákoníku, typicky jméno, adresa, IČO a údaj o zápisu. Daň na běžnou tuzemskou fakturu nevyčísluj. DIČ uvádět nemusíš; pokud ho uvedeš, nesmí z dokladu vyplývat, že jsi plátcem DPH. Razítko ani vyčíslenou DPH faktura neplátce povinně mít nemusí.' },
+        { q: 'Musí faktura neplátce obsahovat DIČ?', a: 'Ne. DIČ může mít i neplátce, ale na běžné tuzemské faktuře ho uvádět nemusí. Pokud ho uvede, nesmí z dokladu vyplývat, že je plátcem DPH. Povinné jsou identifikační údaje podle § 435 občanského zákoníku, typicky jméno, adresa, IČO a údaj o zápisu. Daň na takovou fakturu nevyčísluj.' },
+        { q: 'Musí neplátce psát na fakturu, že není plátce DPH?', a: 'Zákon větu „dodavatel není plátcem DPH“ nevyžaduje, ale je to dobrý zvyk. Odběratel hned ví, proč na faktuře daň chybí, a méně se dožaduje rozpisu DPH. Ve Fakturu se tahle poznámka doplní, když v generátoru odškrtneš políčko Plátce DPH. Vyčíslená daň na faktuře neplátce být nesmí.' },
+        { q: 'Musí být na faktuře neplátce datum zdanitelného plnění?', a: 'Ne. Datum uskutečnění zdanitelného plnění patří na daňový doklad plátce DPH podle § 29 zákona o DPH. Neplátce ho může uvést jako datum dodání, ale u běžné tuzemské faktury to povinné není. Hodí se uvést datum vystavení, popis práce a částku k úhradě.' },
+        { q: 'Můžu fakturu neplátce poslat jen e-mailem v PDF?', a: 'Běžnou fakturu můžeš předat e-mailem jako PDF, pokud s tím odběratel souhlasí. Razítko obecně povinné není. Jde-li o účetní doklad, zajisti náležitosti a případný podpisový záznam podle § 11 zákona o účetnictví; nemusí být přímo na zákaznickém PDF. Povinné údaje podnikatele tím nemizí, pořád platí § 435 občanského zákoníku.' },
+        { q: 'Jak vystavit fakturu pro neplátce DPH online zdarma?', a: 'Otevři [generátor faktur](/faktura-online-zdarma?neplatce=1), odškrtni políčko Plátce DPH, vyplň dodavatele, odběratele a položky a stáhni PDF. Registrace ani karta k tomu nejsou potřeba. Na dokladu bude jedna cena bez vyčíslené daně a poznámka, že dodavatel není plátcem DPH. Údaje načtené z ARESu podle IČO vždy zkontroluj.' },
       ],
     },
     {

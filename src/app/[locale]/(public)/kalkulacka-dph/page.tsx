@@ -25,12 +25,12 @@ export const metadata: Metadata = {
 }
 
 const FAQ: [string, string][] = [
-  ['Jak vypočítat cenu s DPH?', 'Cenu bez DPH vynásob číslem 1,21 při sazbě 21 %, nebo číslem 1,12 při sazbě 12 %. Z 10 000 Kč bez DPH vyjde 12 100 Kč s DPH.'],
-  ['Jak vypočítat cenu bez DPH z ceny s DPH?', 'Cenu s DPH vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Z 12 100 Kč s DPH vyjde 10 000 Kč bez DPH.'],
-  ['Jak spočítat DPH z ceny s DPH?', 'DPH = cena s DPH × sazba / (100 + sazba). Při sazbě 21 % je to cena × 21 / 121, z 12 100 Kč tedy 2 100 Kč. Dřívější koeficient 0,1736 se od dubna 2019 nepoužívá.'],
-  ['Jaké jsou sazby DPH v roce 2026?', 'Základní sazba 21 % a snížená sazba 12 %. Dvě snížené sazby 10 % a 15 % se v roce 2024 sloučily do jedné.'],
-  ['Kolik je DPH z 1 000 Kč?', 'Při sazbě 21 % je DPH z 1 000 Kč bez DPH 210 Kč a cena s DPH 1 210 Kč. Při sazbě 12 % je DPH 120 Kč a cena s DPH 1 120 Kč.'],
-  ['Musím počítat DPH, když nejsem plátce?', 'Ne. Neplátce DPH na faktuře neuvádí a nesmí ji vyčíslit. Fakturuje jen jednu cenu bez DPH.'],
+  ['Jak vypočítat cenu s DPH?', 'Cenu bez DPH vynásob číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Z 10 000 Kč bez DPH je při 21 % cena s DPH 12 100 Kč, při 12 % 11 200 Kč. U faktury s více sazbami se daň počítá zvlášť. Vzorec vychází z § 36 a § 37 zákona o DPH.'],
+  ['Jak vypočítat cenu bez DPH z ceny s DPH?', 'Cenu s DPH vyděl číslem 1,21 při sazbě 21 %, nebo 1,12 při sazbě 12 %. Z 12 100 Kč s DPH 21 % vyjde základ 10 000 Kč. Stejný výsledek dá vzorec daň = cena s DPH × sazba / (100 + sazba). Zaokrouhlený koeficient 0,1736 se od dubna 2019 nepoužívá.'],
+  ['Jak spočítat DPH z ceny s DPH?', 'DPH = cena s DPH × sazba / (100 + sazba). Při sazbě 21 % je to cena × 21 / 121, z 12 100 Kč tedy 2 100 Kč. Stejný základ dostaneš, když cenu s DPH vydělíš číslem 1,21. Zaokrouhlený koeficient 0,1736 se od dubna 2019 nepoužívá.'],
+  ['Jaké jsou sazby DPH v roce 2026?', 'V roce 2026 je v Česku základní sazba 21 % a snížená sazba 12 %, podle § 47 zákona o DPH a jeho příloh. Dvě snížené sazby 10 % a 15 % se v roce 2024 sloučily do jedné 12 %. Zařazení konkrétního zboží nebo služby určuje zákon, ne kalkulačka. Neplátce daň nevyčísluje; osvobození ani reverse charge nejsou nulová sazba.'],
+  ['Kolik je DPH z 1 000 Kč?', 'Při sazbě 21 % je DPH z 1 000 Kč bez DPH 210 Kč a cena s DPH 1 210 Kč. Při sazbě 12 % je DPH 120 Kč a cena s DPH 1 120 Kč. Stejný výpočet umí kalkulačka nahoře na této stránce pro jakoukoli částku a sazbu.'],
+  ['Musím počítat DPH, když nejsem plátce?', 'Ne. Běžný tuzemský neplátce DPH na faktuře daň neuvádí a nesmí ji vyčíslit; jinak by ji mohl muset odvést. Fakturuje jednu cenu. Poznámka, že dodavatel není plátcem DPH, zákon nevyžaduje, ale odběrateli to vysvětlí. Jak má taková faktura vypadat, popisuje článek o faktuře pro neplátce DPH.'],
 ]
 
 const EXAMPLES = [1_000, 5_000, 10_000, 20_000, 50_000, 100_000]
@@ -74,7 +74,7 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
             Kalkulačka DPH 2026
           </h1>
           <p style={{ fontSize: 19, lineHeight: 1.6, color: C.muted, margin: '0 0 36px' }}>
-            Výpočet DPH online z ceny bez DPH i z ceny s DPH. Pro sazby 21 % a 12 % platné v roce 2026 i pro jakoukoli jinou sazbu.
+            Kalkulačka spočítá DPH z ceny bez daně i z ceny s daní. V Česku v roce 2026 platí základní sazba 21 % a snížená 12 % podle § 47 zákona o DPH. Cenu s DPH dostaneš vynásobením základu číslem 1,21 nebo 1,12. Daň z ceny s DPH je částka × sazba / (100 + sazba). Neplátce daň na faktuře nevyčísluje.
           </p>
         </div>
         <VatCalculator />

@@ -174,5 +174,5 @@ test('Published posts have a 2–3 sentence answer above the first H2; redirecte
   }
   const page = fs.readFileSync('src/app/[locale]/(public)/blog/[slug]/page.tsx', 'utf8')
   assert.match(page, /post\.answer/)
-  assert.match(page, /<PostToc blocks=\{post\.blocks\} \/>[\s\S]*post\.answer[\s\S]*<PostBody blocks=\{post\.blocks\} \/>/)
+  assert.match(page, /<h1[\s\S]*\{post\.title\}[\s\S]*post\.answer[\s\S]*<PostToc blocks=\{post\.blocks\} \/>[\s\S]*<PostBody blocks=\{post\.blocks\} \/>/)
 })

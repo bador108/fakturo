@@ -8,10 +8,10 @@ export const nalezitostiFaktury: Post = {
   description:
     'Co musí obsahovat faktura od neplátce i plátce DPH. Přehled povinných údajů, vzory ke stažení a nejčastější chyby, kvůli kterým se faktura vrací.',
   answer:
-    'Náležitosti faktury v Česku: faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. Neplátce DPH se u obchodní listiny řídí hlavně § 435 občanského zákoníku (jméno, adresa, IČO a údaj o zápisu). Plátce DPH musí navíc splnit § 29 zákona o DPH (mimo jiné DIČ, základ daně, sazba, výše daně a DUZP); splatnost, účet a variabilní symbol zákon obecně neukládá.',
+    'Faktura je doklad, kterým dodavatel vyúčtuje zboží nebo službu a vyzve k zaplacení. Neplátce DPH se u obchodní listiny řídí hlavně § 435 občanského zákoníku: jméno, adresa, IČO a údaj o zápisu. Plátce DPH musí navíc splnit § 29 zákona o DPH, mimo jiné DIČ, základ daně, sazbu, výši daně a DUZP; splatnost, účet a variabilní symbol zákon obecně neukládá.',
   category: 'Základy fakturace',
   published: '2026-09-21',
-  updated: '2026-11-24',
+  updated: '2026-11-30',
   related: ['faktura-neplatce-dph', 'jak-vystavit-fakturu', 'vzor-faktury'],
   sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE, INVOICE_IDENTIFICATION],
   blocks: [
@@ -196,10 +196,10 @@ export const nalezitostiFaktury: Post = {
       t: 'faq',
       items: [
         { q: 'Jaké náležitosti musí mít faktura neplátce DPH?', a: 'Záleží na druhu dokladu. Podnikatel uvádí své identifikační údaje a zápis v rejstříku nebo evidenci podle § 435 občanského zákoníku. U účetního dokladu se přidají náležitosti § 11 zákona o účetnictví. Splatnost, účet a variabilní symbol jsou praktické údaje pro platbu, nikoli obecně povinné náležitosti každé faktury. Neplátce u běžného tuzemského plnění nevyčísluje DPH.' },
-        { q: 'Musí být na faktuře razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. Účetní doklad ale může potřebovat podpisový záznam podle § 11 zákona o účetnictví; nemusí být vytištěný přímo na zákaznickém PDF.' },
-        { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano, pokud s tím odběratel souhlasí. Povinné údaje jsou stejné jako u papírového dokladu. Rozdíl mezi PDF a strukturovaným formátem popisuje článek [elektronická faktura a ISDOC](/blog/elektronicka-faktura-isdoc).' },
-        { q: 'Jak číslovat faktury?', a: 'Číslo musí být jedinečné a řada by měla jít průběžně za sebou. Běžné je spojení roku a pořadí, například 2026001, 2026002 a tak dál. Víc v článku [číslování faktur](/blog/cislovani-faktur).' },
-        { q: 'Do kdy musí plátce vystavit daňový doklad?', a: 'U běžného tuzemského plnění zpravidla do 15 dnů od vzniku povinnosti přiznat daň nebo plnění. U záloh a přeshraničních plnění záleží na podmínkách § 28 zákona o DPH.' },
+        { q: 'Musí být na faktuře razítko nebo podpis?', a: 'Razítko obecně povinné není a zákon o DPH podpis na daňovém dokladu nevyžaduje. U účetního dokladu může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí být vytištěný přímo na zákaznickém PDF. Elektronickou fakturu můžeš poslat jako PDF, pokud s tím odběratel souhlasí.' },
+        { q: 'Může být faktura jen v elektronické podobě?', a: 'Ano, faktura může být jen elektronická, pokud s tím odběratel souhlasí. Povinné údaje jsou stejné jako u papírového dokladu. Běžné PDF není totéž co strukturovaný formát typu ISDOC, který umí načíst účetní program. Rozdíl popisuje článek [elektronická faktura a ISDOC](/blog/elektronicka-faktura-isdoc). Razítko ani vlastnoruční podpis zákon o DPH na daňovém dokladu nevyžaduje.' },
+        { q: 'Jak číslovat faktury?', a: 'Číslo daňového dokladu musí být jedinečné a řada by měla jít průběžně za sebou, aby byl doklad dohledatelný. Běžné je spojení roku a pořadí, například 2026001, 2026002. Zákon nepředepisuje přesný tvar čísla, jen jeho funkci. Podrobnosti a typické chyby jsou v článku [číslování faktur](/blog/cislovani-faktur).' },
+        { q: 'Do kdy musí plátce vystavit daňový doklad?', a: 'U běžného tuzemského plnění, u kterého zákon ukládá daňový doklad vystavit, je lhůta zpravidla 15 dnů od vzniku povinnosti přiznat daň nebo od uskutečnění plnění, podle § 28 zákona o DPH. U přijaté zálohy a u některých přeshraničních plnění se počátek lhůty liší. Neplátce tuto lhůtu z zákona o DPH u běžné tuzemské faktury nemá.' },
       ],
     },
     {

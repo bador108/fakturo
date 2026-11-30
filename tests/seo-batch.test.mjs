@@ -53,12 +53,13 @@ test('Breadcrumb homepage item has no trailing slash', () => {
 })
 
 
-test('llms.txt uses pricing from code, the 17. 11. 2026 date, and no redirected URLs', () => {
+test('llms.txt uses pricing from code, a generated update date, and no redirected URLs', () => {
   const { PRICES } = load('src/lib/pricing.ts')
   const { OPERATOR_NAME, OPERATOR_ICO } = load('src/lib/seo/product.ts')
   const { PATH_CONSOLIDATIONS } = load('src/lib/seo/consolidations.ts')
   const source = fs.readFileSync('src/lib/seo/llms.ts', 'utf8')
-  assert.match(source, /Aktualizováno 17\. 11\. 2026/)
+  assert.match(source, /Aktualizováno \$\{llmsUpdatedOn\(\)\}/)
+  assert.doesNotMatch(source, /Aktualizováno 17\. 11\. 2026/)
   assert.match(source, /OPERATOR_NAME/)
   assert.match(source, /OPERATOR_ICO/)
   assert.match(source, /addedIn/)

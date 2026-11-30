@@ -12,7 +12,7 @@ export const upominkaNezaplacenaFaktura: Post = {
     'Upomínka má klientovi připomenout číslo dokladu, částku a termín úhrady. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet, zda platba nepřišla pod jiným variabilním symbolem. Článek obsahuje vzory první i druhé upomínky a podklad předžalobní výzvy ke zkopírování.',
   category: 'Platby a upomínky',
   published: '2026-09-21',
-  updated: '2026-11-29',
+  updated: '2026-11-30',
   related: ['vymahani-nezaplacene-faktury', 'splatnost-faktury', 'qr-platba-na-fakture', 'parovani-plateb-z-bankovniho-vypisu'],
   sources: [LATE_PAYMENT_RULES, LATE_PAYMENT_INTEREST, LATE_PAYMENT_DECREE],
   blocks: [
@@ -106,11 +106,12 @@ export const upominkaNezaplacenaFaktura: Post = {
     {
       t: 'faq',
       items: [
-        { q: 'Kdy poslat první upomínku?', a: 'Tři až sedm dní po splatnosti. Předtím zkontroluj účet, jestli platba nepřišla pod jiným variabilním symbolem.' },
-        { q: 'Musí být upomínka písemná?', a: 'Zákon formu nepředepisuje, stačí e-mail. Pro případný spor se ale hodí mít písemný záznam, takže e-mail nebo dopis je lepší než telefon.' },
-        { q: 'Kolik upomínek poslat?', a: 'Obvykle dvě. První slušnou připomínku a druhou s pevným termínem a upozorněním na úrok z prodlení. Když nezabere ani ta, přichází na řadu předžalobní výzva.' },
-        { q: 'Můžu po klientovi chtít úrok z prodlení?', a: 'Ano, od prvního dne po splatnosti. Výše je repo sazba ČNB platná k prvnímu dni pololetí plus osm procentních bodů ročně. Mezi podnikateli navíc paušální náhrada nákladů na vymáhání, nejméně 1 200 Kč.' },
-        { q: 'Co je předžalobní výzva?', a: 'Poslední výzva k zaplacení před podáním žaloby. Podle § 142a občanského soudního řádu ji musíš odeslat nejméně 7 dní před podáním žaloby, jinak ti soud nemusí přiznat náhradu nákladů řízení.' },
+        { q: 'Kdy poslat první upomínku?', a: 'První upomínku je vhodné poslat tři až sedm dní po splatnosti. Než ji odešleš, zkontroluj účet, jestli platba nepřišla pod jiným variabilním symbolem nebo se zpožděním banky. Zákon přesný den první upomínky nepředepisuje; jde o praktický postup. Druhou upomínku pošli s pevným termínem, pokud první nezabrala.' },
+        { q: 'Jak napsat upomínku?', a: 'Do upomínky uveď číslo faktury, částku, původní splatnost a způsob úhrady, ideálně i číslo účtu a variabilní symbol. Zákon formu nepředepisuje, stačí e-mail; pro případný spor je písemný záznam lepší než telefon. První upomínku je vhodné poslat tři až sedm dní po splatnosti, předtím zkontroluj účet. Vzory první i druhé upomínky ke zkopírování jsou v tomto článku.' },
+        { q: 'Musí být upomínka písemná?', a: 'Zákon formu upomínky nepředepisuje, stačí e-mail. Pro případný spor se hodí mít písemný záznam, proto je e-mail nebo dopis lepší než telefon. Do upomínky uveď číslo faktury, částku, původní splatnost a způsob úhrady. Vzory první i druhé upomínky ke zkopírování jsou v tomto článku.' },
+        { q: 'Kolik upomínek poslat?', a: 'Obvykle stačí dvě upomínky: první slušná připomínka a druhá s pevným termínem a upozorněním na úrok z prodlení. Zákon počet upomínek neukládá. Když nezabere ani druhá, přichází na řadu předžalobní výzva podle § 142a občanského soudního řádu, kterou je třeba odeslat nejméně 7 dní před podáním žaloby.' },
+        { q: 'Můžu po klientovi chtít úrok z prodlení?', a: 'Ano, od prvního dne po splatnosti můžeš chtít zákonný úrok z prodlení, i když ho nemáš ve smlouvě. Výše je dvoutýdenní repo sazba ČNB platná k prvnímu dni pololetí, v němž prodlení začalo, plus osm procentních bodů ročně, podle nařízení vlády č. 351/2013 Sb. Mezi podnikateli lze požadovat i paušální náhradu nákladů na vymáhání, nejméně 1 200 Kč.' },
+        { q: 'Co je předžalobní výzva?', a: 'Předžalobní výzva je poslední výzva k zaplacení před podáním žaloby. Podle § 142a občanského soudního řádu ji musíš odeslat nejméně 7 dní před podáním žaloby, jinak ti soud nemusí přiznat náhradu nákladů řízení. Hodí se ji poslat doporučeně nebo do datové schránky a uvést částku, číslo faktury a lhůtu k úhradě. Vzor je v tomto článku.' },
       ],
     },
     {

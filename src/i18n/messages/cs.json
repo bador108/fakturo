@@ -316,7 +316,7 @@
     "heroTitleA": "Online fakturace",
     "heroTitleAccent": "pro OSVČ a malé firmy",
     "heroTitleB": "",
-    "heroText": "Vystav fakturu online v PDF s QR platbou bez registrace. Pro další zakázky si ulož klienty a sleduj úhrady v účtu zdarma až pro 5 klientů.",
+    "heroText": "Fakturo je česká online fakturace. Jednorázovou fakturu vystavíš bez registrace, stáhneš PDF s QR platbou a pošleš ho klientovi. Pro opakované zakázky je účet zdarma: neomezené faktury až pro 5 klientů, odesílání e-mailem a párování plateb z výpisu. Start stojí 99 Kč měsíčně a přidá neomezené klienty a exporty, Pro za 249 Kč automatické upomínky a pravidelné faktury.",
     "heroCta": "Vystavit fakturu bez registrace",
     "toDashboard": "Přejít do dashboardu",
     "heroSecondary": "Vytvořit účet zdarma",
@@ -405,43 +405,43 @@
       },
       {
         "q": "Je faktura vystavená online platná?",
-        "a": "Ano. Faktura v PDF poslaná e-mailem je plnohodnotná, pokud s ní odběratel souhlasí, a souhlas může být i tichý. Razítko ani podpis zákon nevyžaduje."
+        "a": "Ano, faktura v PDF poslaná e-mailem je platný doklad, pokud s tím odběratel souhlasí. Razítko zákon obecně nevyžaduje a zákon o DPH podpis na daňovém dokladu nepředepisuje. U účetního dokladu může být nutný podpisový záznam podle § 11 zákona o účetnictví; nemusí být na zákaznickém PDF. Povinné údaje plátce řeší § 29 zákona o DPH."
       },
       {
         "q": "Můžu vystavit fakturu online bez registrace?",
-        "a": "Ano, v generátoru faktur. Vyplníš údaje a stáhneš PDF s QR platbou. Rozepsané údaje zůstávají v tomto prohlížeči na 24 hodin a můžeš je kdykoliv vymazat. Po přihlášení můžeš fakturu přenést do účtu, zkontrolovat a uložit."
+        "a": "Ano, v generátoru faktur. Vyplníš údaje a stáhneš PDF s QR platbou, bez registrace a bez karty. Rozepsané údaje zůstávají v tomto prohlížeči na 24 hodin a můžeš je kdykoliv vymazat. Po přihlášení můžeš fakturu přenést do účtu, zkontrolovat a uložit."
       },
       {
         "q": "Můžu zrušit kdykoliv?",
-        "a": "Ano. Žádná výpovědní doba. Klikneš v nastavení a hotovo. Data si stáhneš v PDF i CSV."
+        "a": "Ano. Žádná výpovědní doba není. V nastavení vypneš automatické obnovení a předplatné doběhne do konce zaplaceného období. Pak účet přejde na tarif Zdarma a faktury i data ti zůstanou. Export faktur do PDF a CSV je i v tarifu Zdarma, takže si podklady kdykoliv stáhneš."
       },
       {
         "q": "Fakturo je nové — proč bych mu měl věřit?",
-        "a": "Faktury i klienty stáhneš v CSV, každou fakturu v PDF. Používáme šifrované denní zálohy a ověřili jsme jejich obnovu. support@fakturo.online"
+        "a": "Faktury i klienty stáhneš v CSV a každou fakturu v PDF, i v tarifu Zdarma. Přenos dat je šifrovaný, data účtů jsou oddělená a používáme šifrované denní zálohy, jejichž obnovu jsme ověřili. Databáze běží u Supabase v Londýně; jde o umístění databáze, ne všech dodavatelů. Podpora je na support@fakturo.online."
       },
       {
         "q": "Funguje to s českou legislativou?",
-        "a": "Ano. Faktury pro plátce i neplátce DPH, přenesená daňová povinnost a všechny povinné náležitosti. Vše, co OSVČ v Česku potřebuje."
+        "a": "Fakturo počítá s českými pravidly fakturace: daňový doklad plátce DPH podle § 29 zákona o DPH, identifikační údaje podnikatele podle § 435 občanského zákoníku a režimy jako přenesená daňová povinnost. Sazby DPH v roce 2026 jsou 21 % a 12 %. Podrobný rozpis povinných údajů je v článku o náležitostech faktury, tento web ale nenahrazuje daňovou radu."
       },
       {
         "q": "Umí Fakturo počítat DPH?",
-        "a": "Jasně. U každé položky vybereš sazbu (0 %, 12 % nebo 21 %) a Fakturo samo spočítá základ i daň a obojí rozepíše na faktuře. Sazbu ti umí i navrhnout podle toho, co fakturuješ."
+        "a": "Jasně. U každé položky vybereš sazbu 0 %, 12 % nebo 21 % a Fakturo spočítá základ i daň a obojí rozepíše na faktuře. U české faktury plátce DPH umí sazbu i navrhnout podle popisu položky, návrh před odesláním zkontroluj. Neplátce daň nevyčísluje."
       },
       {
         "q": "Jak funguje platba přes QR kód?",
-        "a": "Každá faktura má vygenerovaný QR kód se všemi platebními údaji (formát SPAYD). Klient ho naskenuje bankovní appkou v mobilu a částka i variabilní symbol se vyplní samy — nic nepřepisuje."
+        "a": "Když na faktuře vyplníš platný IBAN, PDF dostane QR kód ve formátu QR Platba s účtem, částkou a variabilním symbolem. Klient ho naskenuje v aplikaci české banky a údaje se předvyplní, nic nepřepisuje. Bez vyplněného IBAN kód na faktuře nevznikne. Samostatný kód mimo fakturu sestavíš v generátoru QR platby."
       },
       {
         "q": "Co když už používám něco jiného?",
-        "a": "Nahraj export z Fakturoidu, iDokladu nebo Money S3 (ISDOC nebo CSV) a Fakturo faktury i klienty převede samo. Kdyby export nešel přečíst, pošli nám ho a převedeme ho za tebe zdarma."
+        "a": "Nahraj export z Fakturoidu, iDokladu nebo Money S3 (ISDOC nebo CSV) a Fakturo faktury i klienty převede samo. Kdyby export nešel přečíst, pošli nám ho a převedeme ho za tebe zdarma. Importované doklady před uložením zkontroluj. Postup je na stránkách o přechodu z Fakturoidu, iDokladu a Money S3."
       },
       {
         "q": "Co když mám účetní?",
-        "a": "Pošleš jí odkaz a podklady si stáhne sama — Pohoda XML, ISDOC pro Money, ABRA a další programy, UBL, CSV i PDF."
+        "a": "Účetní nemusí mít vlastní účet. Pošleš jí odkaz a podklady si stáhne sama, včetně PDF a CSV i v tarifu Zdarma. Od plánu Start jsou k dispozici i exporty pro účetní programy, například Pohoda XML, ISDOC pro Money a ABRA, a také UBL. Rozsah exportů je v ceníku."
       },
       {
         "q": "Funguje to v EU?",
-        "a": "Ano. Faktury v eurech i dolarech, přenesená daňová povinnost pro odběratele z EU a faktury v deseti jazycích."
+        "a": "Ano. V tarifu Start a Pro vystavíš faktury v eurech a dolarech s kurzem ČNB a můžeš použít přenesenou daňovou povinnost pro odběratele z EU. Rozhraní je v deseti jazycích. Samotný zahraniční zákazník ale neurčuje, zda se česká DPH účtuje; záleží na místu plnění a režimu daně. Postup je v článcích o faktuře do zahraničí a o faktuře bez DPH."
       },
       {
         "q": "Jsou moje data v bezpečí?",
@@ -449,11 +449,11 @@
       },
       {
         "q": "Co se stane s mými daty, když appku přestanu používat?",
-        "a": "Nic — jsou pořád tvoje. Export všech faktur do PDF nebo CSV je součástí i plánu zdarma, takže tě appka nikdy nedrží jako rukojmí."
+        "a": "Nic — jsou pořád tvoje. Když předplatné zrušíš, účet přejde na tarif Zdarma a faktury i data ti zůstanou. Export všech faktur do PDF nebo CSV je součástí i tarifu Zdarma, takže si podklady kdykoliv stáhneš a appka tě nedrží jako rukojmí."
       },
       {
         "q": "Napojí se Fakturo na moji banku?",
-        "a": "Ne. Výpis si stáhneš v internetovém bankovnictví a nahraješ ho. Fakturo porovná částky a měnu s tvými fakturami a shody ti nabídne k potvrzení."
+        "a": "Ne, Fakturo se na banku samo nenapojuje a pohyby z účtu nestahuje. Výpis si stáhneš v internetovém bankovnictví ve formátu CSV, ABO, GPC nebo TXT a nahraješ ho. Fakturo porovná částky a měnu s tvými fakturami a shody ti nabídne k potvrzení. Úhradu označíš ty, ne automaticky."
       }
     ],
     "showcaseKicker": "Appka zevnitř",
@@ -1092,33 +1092,37 @@
     "kicker": "Ceník",
     "titleA": "Ceník online fakturace",
     "titleB": "Začni zdarma",
-    "text": "Free pro až 5 klientů zdarma. Start za 99 Kč a Pro za 249 Kč měsíčně. Placené předplatné můžeš kdykoliv zrušit.",
+    "text": "Plán Zdarma je za 0 Kč: neomezené faktury až pro 5 klientů, PDF, QR platba a párování plateb z výpisu, bez karty. Start stojí 99 Kč měsíčně, při roční platbě 79 Kč měsíčně, a přidá neomezené klienty a exporty. Pro stojí 249 Kč měsíčně, při roční platbě 199 Kč měsíčně, a přidá upomínky a pravidelné faktury. Zrušíš kdykoliv.",
     "faqKicker": "FAQ",
     "faqTitle": "Časté otázky",
     "faq": [
       {
+        "q": "Kolik stojí Fakturo?",
+        "a": "Tarif Zdarma stojí 0 Kč. Start stojí 99 Kč měsíčně, při roční platbě 79 Kč měsíčně. Pro stojí 249 Kč měsíčně, při roční platbě 199 Kč měsíčně. Kartu zadáváš až při objednání Startu nebo Pro a platba probíhá kartou přes zabezpečenou bránu Stripe. Slevový kód se zadává v bráně při objednání."
+      },
+      {
         "q": "Můžu kdykoliv zrušit?",
-        "a": "Ano, bez výpovědní doby. V Nastavení vypneš automatické obnovení a předplatné doběhne do konce zaplaceného období. Pak přejdeš na Free a faktury i data ti zůstanou."
+        "a": "Ano, bez výpovědní doby. V nastavení vypneš automatické obnovení a předplatné doběhne do konce zaplaceného období. Potom účet přejde na tarif Zdarma a faktury i data ti zůstanou. Export do PDF a CSV je i ve Zdarma, takže podklady nepřijdeš. Kdykoliv můžeš znovu přejít na Start nebo Pro."
       },
       {
         "q": "Mám slevový kupon. Kde ho uplatním?",
-        "a": "V platební bráně při objednání měsíčního předplatného Start nebo Pro, v poli pro slevový kód."
+        "a": "V platební bráně při objednání měsíčního předplatného Start nebo Pro, v poli pro slevový kód. U roční platby se pole pro kód nezobrazuje: slevový kód jde zadat jen u měsíčního předplatného. Tarif Zdarma je za 0 Kč a slevový kód k němu nepotřebuješ."
       },
       {
         "q": "Přijímáte platební karty?",
-        "a": "Ano. Platíš kartou přes zabezpečenou platební bránu Stripe."
+        "a": "Ano. Kartou platíš až při objednání plánu Start nebo Pro, přes zabezpečenou platební bránu Stripe. Tarif Zdarma i jednorázové PDF z generátoru kartu nevyžadují. Po zrušení předplatného účet přejde na tarif Zdarma a faktury i data ti zůstanou."
       },
       {
         "q": "Můžu kdykoliv změnit plán?",
-        "a": "Ano, plán můžeš kdykoliv změnit v Nastavení."
+        "a": "Ano, plán můžeš kdykoliv změnit v nastavení. Při objednání Startu nebo Pro zadáš kartu a platíš přes Stripe. Když předplatné zrušíš, období doběhne a účet přejde na tarif Zdarma; faktury i data ti zůstanou. Export do PDF a CSV je i ve Zdarma."
       },
       {
         "q": "Co když na Free dojdou faktury?",
-        "a": "Free plán má neomezeně faktur pro až 5 klientů. Když potřebuješ fakturovat víc klientům, přejdeš na Start."
+        "a": "Tarif Zdarma má neomezeně faktur, ale jen až pro 5 různých klientů. Když potřebuješ fakturovat šestému klientovi, přejdeš na Start za 99 Kč měsíčně, při roční platbě 79 Kč měsíčně. Počet faktur ve Zdarma omezený není. Jednu fakturu bez účtu vystavíš taky v generátoru na stránce Faktura online zdarma."
       },
       {
         "q": "Jsou moje faktury v bezpečí?",
-        "a": "Přenos dat je šifrovaný (TLS), data každého uživatele jsou v databázi oddělená a databáze běží v Londýně (Velká Británie), pro kterou platí rozhodnutí EU o odpovídající ochraně osobních údajů."
+        "a": "Přenos dat je šifrovaný (TLS) a data každého uživatele jsou v databázi oddělená. Databáze běží u Supabase v Londýně (Velká Británie); pro toto umístění uvádíme rozhodnutí EU o odpovídající ochraně osobních údajů. Jde o umístění databáze, ne všech dodavatelů služby. Faktury stáhneš v PDF i CSV i v tarifu Zdarma."
       }
     ],
     "ctaTitle": "Začni ještě dnes",

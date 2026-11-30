@@ -3,12 +3,12 @@ import Link from 'next/link'
 // Návod a časté otázky pod generátorem (jen česky) — stránka se samotným formulářem je pro vyhledávače „prázdná“
 // a lidé hledají „faktura online“, „pro neplátce DPH“ nebo „zálohová faktura online“.
 export const GENERATOR_GUIDE_FAQ: [string, string][] = [
-  ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace a bez poplatku. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — ve Free plánu vystavíš neomezeně faktur pro až 5 klientů.'],
+  ['Je generátor faktur opravdu zdarma?', 'Ano. Fakturu vyplníš a stáhneš v PDF bez registrace, bez poplatku a bez karty. Když budeš chtít faktury ukládat, posílat e-mailem a hlídat platby, založ si účet — v tarifu Zdarma vystavíš neomezeně faktur až pro 5 klientů.'],
   ['Ukládáte údaje, které do generátoru vyplním?', 'Rozepsané údaje zůstávají dočasně v tomto prohlížeči na 24 hodin, abys je neztratil při obnovení stránky. Můžeš je kdykoliv vymazat tlačítkem ve formuláři. Pro vytvoření PDF se odešlou ke zpracování; do účtu se faktura uloží až po přihlášení, kontrole a potvrzení uložení.'],
-  ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano, stačí odškrtnout Plátce DPH. Faktura pak bude bez DPH a s poznámkou, že dodavatel není plátcem DPH.'],
+  ['Můžu vystavit fakturu jako neplátce DPH?', 'Ano. V generátoru odškrtni políčko Plátce DPH. Faktura pak nebude mít vyčíslenou daň a doplní se poznámka, že dodavatel není plátcem DPH. Zákon tu větu nevyžaduje, ale odběrateli vysvětlí, proč DPH chybí. Neplátce daň uvádět nesmí: kdo ji na dokladu vyčíslí, může ji muset odvést. Vzor a rozpis údajů je v článku o faktuře pro neplátce DPH.'],
   ['Jaké údaje můžu na faktuře vyplnit?', 'Formulář má pole pro dodavatele, odběratele, číslo dokladu, data, položky a platební údaje. V režimu plátce DPH vyplníš také DIČ a datum uskutečnění zdanitelného plnění. Generátor spočítá rozpis DPH podle zadaných sazeb.'],
   ['Můžu fakturu vyplnit ve Wordu nebo Excelu?', 'Můžeš. Šablony faktury ve Wordu a v Excelu pro plátce i neplátce DPH jsou ke stažení zdarma u článku Vzor faktury. V generátoru je to ale rychlejší: součty a DPH se spočítají samy a faktura dostane QR kód pro platbu.'],
-  ['Jak funguje QR platba na faktuře?', 'Když vyplníš číslo účtu (IBAN), faktura dostane QR kód s účtem, částkou a variabilním symbolem. Klient ho naskenuje v bankovní aplikaci a nic nepřepisuje.'],
+  ['Jak funguje QR platba na faktuře?', 'Když vyplníš platný IBAN, PDF dostane QR kód ve formátu QR Platba s účtem, částkou a variabilním symbolem. Klient ho naskenuje v aplikaci české banky a údaje se předvyplní, nic nepřepisuje. Bez vyplněného IBAN kód na faktuře nevznikne. Samostatný kód mimo fakturu sestavíš v generátoru QR platby.'],
 ]
 
 const h2 = 'text-xl font-semibold text-slate-900 tracking-tight'
