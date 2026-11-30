@@ -55,13 +55,16 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const pagePath = path(`/${slug}`)
   // Stránka s generátorem má jediný FAQ blok: otázky stránky + otázky pod generátorem, bez duplicit.
   const faqItems: [string, string][] = hasForm ? mergeFaq(locale === 'cs' ? GUIDE_FAQ_CS : GUIDE_FAQ_EN, content.faq) : content.faq
-  const stripMdLinks = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+  const stripMd = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1')
+  // Snímky z appky s vyplněným `step` se v HowTo přiřadí ke stejnému kroku.
+  const stepImages = (n: number) => content.blocks.flatMap(b => (b.t === 'figure' && b.step === n ? [b.src] : []))
   const howToSteps = content.blocks
     .filter((b): b is { t: 'ol'; items: string[] } => b.t === 'ol')
     .flatMap(b => b.items)
     .map((item, i) => ({
       name: cs ? `Krok ${i + 1}` : `Step ${i + 1}`,
-      text: stripMdLinks(item),
+      text: stripMd(item),
+      image: stepImages(i + 1),
     }))
 
   return (

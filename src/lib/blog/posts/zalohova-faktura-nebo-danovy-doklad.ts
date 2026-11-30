@@ -75,7 +75,24 @@ export const zalohovaFaktura: Post = {
       t: 'p',
       text: 'U běžného tuzemského zdanitelného plnění může plátci vzniknout povinnost přiznat daň už přijetím zálohy. Podle § 20a zákona o DPH záleží na tom, zda je budoucí plnění dostatečně určité. Je-li splněna povinnost vystavit doklad podle § 28, vystavíš daňový doklad k přijaté platbě zpravidla do **15 dnů**. Přeshraniční a osvobozená plnění mohou mít odlišný režim. Na konečné faktuře pak zohledníš přijatou zálohu a už přiznanou daň.',
     },
-    { t: 'h2', text: 'Co dělat jako neplátce' },
+    // Skutečný snímek z appky Fakturo, smyšlené údaje. Návrh popisku – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/zalohova-faktura/zalohova-zaplacena-v-aplikaci.webp',
+      width: 1600,
+      height: 803,
+      alt: 'Zaplacená zálohová faktura Z20260001 plátce DPH ve Fakturu: typ dokladu Zálohová faktura, prázdné DUZP, souhrn 20 000 Kč základ, DPH 21 % 4 200 Kč, celkem 24 200 Kč a tlačítko Doklad k přijaté platbě',
+      caption: 'Zaplacená zálohová faktura plátce DPH. Tlačítko Doklad k přijaté platbě se objeví, až zálohu označíš jako zaplacenou.',
+    },
+    {
+      t: 'figure',
+      src: '/screenshots/zalohova-faktura/danovy-doklad-k-prijate-platbe.webp',
+      width: 1588,
+      height: 894,
+      alt: 'Daňový doklad k přijaté platbě č. 2026/044 k zálohové faktuře Z20260001: vystaveno 20. 10. 2026, DUZP 16. 10. 2026 jako den připsání zálohy, dodavatel a odběratel s DIČ a položka Záloha 50 % za 20 000 Kč se sazbou 21 %',
+      caption: 'Doklad k přijaté platbě vznikne ze zálohové faktury se stejnými položkami. DUZP uprav na den, kdy záloha přišla.',
+    },
+
     {
       t: 'p',
       text: 'Neplátce to má jednodušší. Po dodání vystaví normální fakturu na celou částku a zaplacenou zálohu na ní odečte. Zálohová faktura tak slouží hlavně jako pokyn k platbě.',

@@ -40,7 +40,7 @@ export function faqPage(items: [string, string][]) {
   }
 }
 
-export function howTo(name: string, description: string, steps: { name: string; text: string }[]) {
+export function howTo(name: string, description: string, steps: { name: string; text: string; image?: string[] }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -51,6 +51,7 @@ export function howTo(name: string, description: string, steps: { name: string; 
       position: i + 1,
       name: step.name,
       text: step.text,
+      ...(step.image?.length ? { image: step.image.map(src => (src.startsWith('http') ? src : `${BASE}${src}`)) } : {}),
     })),
   }
 }

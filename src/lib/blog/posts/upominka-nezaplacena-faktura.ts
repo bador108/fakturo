@@ -25,6 +25,15 @@ export const upominkaNezaplacenaFaktura: Post = {
       t: 'p',
       text: 'Několik dní po splatnosti, ideálně po třech až sedmi. Dřív působíš netrpělivě, později se ti špatně vysvětluje, proč jsi nereagoval hned. Před odesláním ještě zkontroluj účet, jestli platba nepřišla pod jiným variabilním symbolem.',
     },
+    // Skutečný snímek z appky Fakturo, smyšlené údaje. Návrh popisku – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/upominky/faktury-po-splatnosti.webp',
+      width: 1600,
+      height: 561,
+      alt: 'Seznam faktur ve Fakturu s filtrem Po splatnosti: dvě faktury, Pekárna Zlatý klas 7 600 Kč se splatností 19. 11. 2026 a Fitness Rovnováha 9 800 Kč se splatností 13. 11. 2026, dohromady 17 400 Kč',
+      caption: 'Filtr Po splatnosti v seznamu faktur. Než upomínku pošleš, ověř v bance, že platba opravdu nepřišla.',
+    },
     { t: 'h2', text: 'Co má upomínka obsahovat' },
     {
       t: 'ul',
@@ -76,6 +85,23 @@ export const upominkaNezaplacenaFaktura: Post = {
     {
       t: 'p',
       text: 'Pro další zakázku vytvoř [fakturu s QR platbou v generátoru zdarma](/faktura-online-zdarma). S vyplněným IBANem klient dostane platební údaje i v QR kódu a nemusí je přepisovat. Samotný generátor upomínky neposílá; automatické připomínání nabízí přihlášený účet v [plánu Pro](/cenik).',
+    },
+    // Skutečný snímek z appky Fakturo, smyšlené údaje. Návrh popisku – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/upominky/upominky-u-faktury.webp',
+      width: 1400,
+      height: 1232,
+      alt: 'Automatické upomínky u faktury 2026040 se splatností 19. 11.: připomínka před splatností 16. 11. odeslána, 1. upomínka 22. 11. a 2. upomínka 26. 11. odeslány, 3. upomínka 3. 12. naplánována',
+      caption: 'Časová osa upomínek u jedné faktury v plánu Pro. Po zaplacení se další upomínky už neposílají.',
+    },
+    {
+      t: 'figure',
+      src: '/screenshots/cenik/pro-automaticke-upominky.webp',
+      width: 1600,
+      height: 1263,
+      alt: 'Nastavení automatických upomínek: výběr tónu Přátelský, Věcný nebo Formální, náhled textu první upomínky a zaškrtnuté termíny 3 dny před splatností a 3, 7 a 14 dní po splatnosti',
+      caption: 'Nastavení upomínek s náhledem textu. Výchozí termíny jsou 3 dny před splatností a 3, 7 a 14 dní po ní.',
     },
     {
       t: 'faq',

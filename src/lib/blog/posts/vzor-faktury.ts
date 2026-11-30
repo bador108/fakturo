@@ -108,6 +108,19 @@ export const vzorFaktury: Post = {
       t: 'p',
       text: 'Jana Nováková (OSVČ, plátce DPH) vystavila 1. 10. 2026 studiu Pixel s.r.o. daňový doklad č. 2026/043. Dodavatel: Korunní 12, 120 00 Praha 2, IČO 27182818, DIČ CZ8501011234. Odběratel: Vinohradská 48, 130 00 Praha 3, IČO 31415926, DIČ CZ31415926. DUZP je stejný jako datum vystavení, splatnost 15. 10. 2026. Položky: redesign webu — návrh a kódování, 1 ks za 18 000 Kč bez DPH; konzultace, 5 hodin po 1 370 Kč bez DPH. Základ DPH 24 850 Kč, DPH 21 % je 5 218,50 Kč, k úhradě 30 068,50 Kč. Variabilní symbol 2026043, platba převodem, na dokladu je QR platba.',
     },
+    // Skutečný doklad vykreslený kódem PDF z appky, stejné smyšlené údaje jako výše. Návrh textu – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/faktury/faktura-platce-popisky.webp',
+      width: 1588,
+      height: 1602,
+      alt: 'Vyplněná faktura – daňový doklad č. 2026/043 s očíslovanými údaji: dodavatel Jana Nováková s DIČ, odběratel Pixel s.r.o., DUZP 1. 10. 2026, dvě položky se sazbou 21 %, základ 24 850 Kč, DPH 5 218,50 Kč a k úhradě 30 068,50 Kč',
+      caption: 'Stejný doklad 2026/043 vystavený ve Fakturu, s očíslovanými údaji.',
+    },
+    {
+      t: 'p',
+      text: 'Co znamenají čísla 1 až 13 a které údaje jsou povinné jen podle zákona o DPH, vysvětluje tabulka v článku [náležitosti faktury](/blog/nalezitosti-faktury#co-navic-musi-mit-platce-dph).',
+    },
     {
       t: 'p',
       text: 'Stejná čísla jsou ve staženém PDF a ve šabloně v Excelu. Před odesláním vlastního dokladu všechna ukázková pole přepiš. Povinné údaje daňového dokladu stanoví § 29 zákona č. 235/2004 Sb., o DPH ([e-sbírka, zákon č. 235/2004 Sb.](https://www.e-sbirka.cz/sb/2004/235)). Podrobný výčet je v článku [náležitosti faktury](/blog/nalezitosti-faktury).',
@@ -135,11 +148,23 @@ export const vzorFaktury: Post = {
       t: 'p',
       text: 'Když nechceš stahovat šablonu, [vystav fakturu online zdarma](/faktura-online-zdarma) ve [formuláři faktura online](/faktura-online-zdarma). Vyplníš dodavatele, odběratele a položky a stáhneš PDF; s vyplněným IBANem i s QR platbou.',
     },
-    // Místa pro skutečné screenshoty z appky (nevkládat maketu ani AI obrázek, dokud majitel nepotvrdí aktuálnost):
-    // 1. Veřejný formulář /faktura-online-zdarma s ukázkovými údaji plátce — public/blog/ui/generator-formular.png
-    // 2. Přihlášený účet, Nová faktura, načtení z ARES — public/blog/ui/nova-faktura-ares.png
-    // 3. Položky a rekapitulace DPH (21 %) — public/blog/ui/nova-faktura-polozky.png
-    // 4. Náhled PDF s QR platbou — public/blog/ui/faktura-pdf-qr.png
+    // Skutečné snímky z appky, smyšlené údaje. Návrh popisků – nutná lidská kontrola.
+    {
+      t: 'figure',
+      src: '/screenshots/faktura-online-zdarma/krok-1-udaje.webp',
+      width: 1600,
+      height: 1545,
+      alt: 'Formulář faktury online bez registrace: číslo faktury, datum vystavení a splatnosti, dodavatel Jana Nováková s IČO a IBAN, odběratel Kavárna U Lípy s.r.o. doplněný z ARESu',
+      caption: 'Formulář bez registrace. Odběratele doplníš podle IČO z ARESu.',
+    },
+    {
+      t: 'figure',
+      src: '/screenshots/faktury/nova-faktura-platce-dph.webp',
+      width: 1600,
+      height: 509,
+      alt: 'Nová faktura v účtu Fakturo: položky Redesign webu 18 000 Kč a Konzultace 5 hodin po 1 370 Kč se sazbou 21 %, vpravo souhrn se základem 24 850 Kč, DPH 5 218,50 Kč, celkem 30 068,50 Kč a QR platbou',
+      caption: 'Doklad 2026/043 rozepsaný v účtu. Základ, DPH a QR platba se přepočítají při každé změně položky.',
+    },
     { t: 'h2', text: 'Jak vzor faktury vyplnit' },
     {
       t: 'ol',

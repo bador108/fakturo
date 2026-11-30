@@ -8,8 +8,9 @@ export type Block =
   | { t: 'table'; caption: string; headers: string[]; rows: string[][] }
   | { t: 'quote'; text: string }
   | { t: 'tip'; title: string; text: string }
-  // Ukázka dokladu: obrázek z public/, volitelně odkaz na PDF ke stažení
-  | { t: 'figure'; src: string; width: number; height: number; alt: string; caption?: string; pdf?: string }
+  // Ukázka dokladu nebo snímek z appky: obrázek z public/, volitelně odkaz na PDF ke stažení.
+  // step = pořadí kroku v HowTo (JSON-LD), ke kterému obrázek patří; v textu se nezobrazuje.
+  | { t: 'figure'; src: string; width: number; height: number; alt: string; caption?: string; pdf?: string; step?: number }
   // Vzor textu ke zkopírování (upomínka apod.)
   | { t: 'template'; title: string; text: string }
   // Soubory ke stažení (šablony ve Wordu, Excelu, PDF) z public/

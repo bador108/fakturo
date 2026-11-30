@@ -130,10 +130,36 @@ export const nalezitostiFaktury: Post = {
       t: 'p',
       text: 'Vyplněný příklad daňového dokladu plátce (údaje jsou smyšlené, stejné jako ve [vzoru faktury](/blog/vzor-faktury)): Jana Nováková vystavila 1. 10. 2026 studiu Pixel s.r.o. doklad č. 2026/043. Základ DPH 24 850 Kč, DPH 21 % je 5 218,50 Kč, k úhradě 30 068,50 Kč. DUZP je stejný jako datum vystavení. Podrobný rozpis položek je v článku se vzory.',
     },
-    // Místa pro skutečné screenshoty (nevkládat maketu ani AI obrázek, dokud majitel nepotvrdí nebo nevyfotí):
-    // 1. Kontrolní nástroj InvoiceChecker na této stránce s vyplněnou ukázkou plátce — nový snímek, v repu zatím není.
-    // 2. Přihlášený účet, Nová faktura: povinná pole plátce — public/landing/app/editor-desktop.webp nebo public/screenshots/new-invoice.png, jen pokud jsou aktuální.
-    // 3. Náhled PDF daňového dokladu — stejný vzor jako /blog/vzory/faktura-platce-dph.webp (už je o odstavec výš).
+    // Skutečný doklad vykreslený stejným kódem jako PDF v appce, smyšlené údaje (stejné jako ve vzoru). Čísla doplněna do obrázku.
+    // Návrh textu – nutná lidská kontrola řádek po řádku.
+    {
+      t: 'figure',
+      src: '/screenshots/faktury/faktura-platce-popisky.webp',
+      width: 1588,
+      height: 1602,
+      alt: 'Faktura – daňový doklad č. 2026/043 od Jany Novákové pro Pixel s.r.o. s očíslovanými náležitostmi 1 až 13: označení a číslo dokladu, datum vystavení, DUZP, dodavatel s IČO a DIČ, odběratel, položky, sazba 21 %, základ a DPH, částka 30 068,50 Kč, platební údaje a zápis v živnostenském rejstříku',
+      caption: 'Doklad 2026/043 z Fakturo s očíslovanými údaji. Co které číslo znamená, je v tabulce pod obrázkem.',
+    },
+    {
+      t: 'table',
+      caption: 'Údaje na ukázkovém daňovém dokladu a odkud povinnost plyne. Jen některé jsou povinné ze zákona, zbytek usnadňuje platbu.',
+      headers: ['Číslo', 'Údaj na dokladu', 'Proč tam je'],
+      rows: [
+        ['1', 'Označení „Faktura – daňový doklad“', 'Praktické, přesný název zákon nepředepisuje'],
+        ['2', 'Evidenční číslo dokladu 2026/043', '§ 29 zákona o DPH'],
+        ['3', 'Datum vystavení', '§ 29 zákona o DPH'],
+        ['4', 'DUZP', '§ 29 zákona o DPH, pokud se liší od data vystavení'],
+        ['5', 'Dodavatel: jméno, adresa, IČO', '§ 29 zákona o DPH a § 435 občanského zákoníku'],
+        ['6', 'DIČ dodavatele', '§ 29 zákona o DPH'],
+        ['7', 'Odběratel: název, adresa, IČO a DIČ', '§ 29 zákona o DPH (DIČ, pokud ho odběratel má)'],
+        ['8', 'Popis plnění, množství a jednotková cena bez DPH', '§ 29 zákona o DPH'],
+        ['9', 'Sazba DPH u položky', '§ 29 zákona o DPH'],
+        ['10', 'Základ daně a výše DPH', '§ 29 zákona o DPH'],
+        ['11', 'Částka k úhradě 30 068,50 Kč', 'Praktické, klient ví, kolik zaplatit'],
+        ['12', 'Bankovní účet, variabilní symbol, způsob platby a QR platba', 'Praktické, zákon je nevyžaduje'],
+        ['13', 'Zápis v živnostenském rejstříku', '§ 435 občanského zákoníku'],
+      ],
+    },
     // AI návrh – nutná lidská kontrola řádek po řádku (BRIEF-SEO-DEV.md bod 1.2).
     { t: 'h2', text: 'Náležitosti elektronické faktury' },
     {

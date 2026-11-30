@@ -8,6 +8,7 @@ import { PRICES } from '@/lib/pricing'
 import { softwareApplicationJsonLd } from '@/lib/seo/product'
 import { PricingSection } from '@/components/PricingSection'
 import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
+import { AppScreenshot } from '@/components/seo/AppScreenshot'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -76,6 +77,26 @@ function CenikContent({ locale }: { locale: Locale }) {
             : `With annual billing Start costs ${PRICES.start.annual} CZK per month (${PRICES.start.monthly} CZK monthly) and Pro costs ${PRICES.pro.annual} CZK per month (${PRICES.pro.monthly} CZK monthly). The Free plan is 0 CZK.`}
         </p>
       </div>
+
+      {/* Skutečné snímky z nastavení appky, smyšlená data. Návrh popisků – nutná lidská kontrola. */}
+      {locale === 'cs' && (
+        <section style={{ ...cont, maxWidth: 880, padding: '48px 32px 0' }}>
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 12px' }}>Jak tarify vypadají v aplikaci</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 24px' }}>
+            V plánu Zdarma vidíš v nastavení všechny funkce. Ty z vyšších tarifů jsou zamčené a u každé je napsané, ve kterém plánu ji najdeš.
+          </p>
+          <AppScreenshot
+            src="/screenshots/cenik/free-plan-funkce-podle-tarifu.webp" width={1600} height={1263} maxWidth={816}
+            alt="Nastavení účtu v plánu Zdarma: automatické upomínky zamčené pro plán Pro, párování plateb z bankovního výpisu dostupné zdarma a export pro účetní programy zamčený pro plán Start"
+            caption="Plán Zdarma: párování plateb z výpisu funguje, upomínky odemkne Pro a export pro účetní Start."
+          />
+          <AppScreenshot
+            src="/screenshots/cenik/pro-automaticke-upominky.webp" width={1600} height={1263} maxWidth={816}
+            alt="Nastavení automatických upomínek v plánu Pro: tón upomínek, náhled textu první upomínky a výběr termínů před splatností a po ní"
+            caption="Plán Pro: automatické upomínky s volbou tónu a termínů."
+          />
+        </section>
+      )}
 
       {locale === 'cs' && (
         <div style={{ ...cont, maxWidth: 880, padding: '32px 32px 0' }}>
