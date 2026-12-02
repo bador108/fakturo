@@ -123,6 +123,8 @@ function FAQ() {
           Vyzkoušej <Link href="/faktura-online-zdarma" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>generátor faktur bez registrace</Link>,
           {' '}prohlédni si <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkce online fakturace</Link>
           {' '}nebo <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnej tarify Fakturo</Link>.
+          {' '}Vzor dokladu ke stažení je v článku <Link href="/blog/vzor-faktury" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>vzor faktury</Link>,
+          {' '}povinné údaje v článku <Link href="/blog/nalezitosti-faktury" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>náležitosti faktury</Link>.
         </p>
       )}
     </section>
