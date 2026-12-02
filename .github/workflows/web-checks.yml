@@ -26,3 +26,5 @@ jobs:
       - run: npm run test:assistant
       - run: npm run test:regression
       - run: node scripts/build-ci.mjs
+      # Indexovatelnost proti hotovému buildu (next start na localhostu): 200, canonical, hreflang, sitemap, robots.
+      - run: npm run test:seo-build

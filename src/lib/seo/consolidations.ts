@@ -51,7 +51,7 @@ function destinationFor(rule: { dest: string; kind: ConsolidationKind }, locale:
 /** Konečná cesta po jednom skoku, nebo null když relace nemá sloučení. */
 export function consolidationDestination(
   pathname: string,
-  opts: { wantedLocale?: string | null; isCrawler?: boolean } = {},
+  opts: { wantedLocale?: string | null } = {},
 ): string | null {
   const { locale, bare } = splitLocalePath(pathname)
   const rule = PATH_CONSOLIDATIONS[bare]
@@ -59,7 +59,8 @@ export function consolidationDestination(
 
   let dest = destinationFor(rule, locale)
 
-  if (!opts.isCrawler && !locale && opts.wantedLocale && opts.wantedLocale !== 'cs') {
+  // Jazyk jen z cookie zvolené návštěvníkem, nikdy podle User-Agenta (bez cookie stejně pro všechny).
+  if (!locale && opts.wantedLocale && opts.wantedLocale !== 'cs') {
     if (rule.kind === 'home') dest = `/${opts.wantedLocale}`
     else if (rule.kind === 'landing' && LANDING_SET.has(opts.wantedLocale)) dest = `/${opts.wantedLocale}${rule.dest}`
   }

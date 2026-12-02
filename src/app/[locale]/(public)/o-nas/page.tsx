@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import type { Locale } from '@/lib/countries'
 import { JsonLd, aboutPage, breadcrumbs } from '@/components/seo/JsonLd'
-import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo/product'
+import { SITE_URL } from '@/lib/seo/product'
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await paramsPromise
@@ -53,7 +53,7 @@ function Content() {
   const pagePath = localizedPath(locale, '/o-nas')
   return (
     <div style={{ background: C.bg, color: C.fg }}>
-      <JsonLd data={aboutPage(t('title'), t('metaDescription'), `${SITE_URL}${pagePath}`, ORGANIZATION_ID)} />
+      <JsonLd data={aboutPage(t('title'), t('metaDescription'), `${SITE_URL}${pagePath}`)} />
       <JsonLd data={breadcrumbs([{ name: t('kicker'), path: pagePath }])} />
       {/* Hero */}
       <section style={{ ...cont, padding: '96px 32px 80px' }}>

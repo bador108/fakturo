@@ -128,12 +128,41 @@ test('Unprefixed URLs get exactly one redirect to the preferred locale; Czech gu
   }
 })
 
-test('Crawlers ignore preference cookies and keep canonical behaviour', async () => {
-  for (const cookie of [undefined, 'fakturo_locale=en', 'fakturo_country=DE']) {
-    for (const pathname of ['/', '/cenik', '/faktura-online-zdarma', '/en', '/en/cenik', '/blog/vzor-faktury']) {
-      assert.deepEqual((await follow(pathname, cookie, GOOGLEBOT)).hops, [], `${cookie} ${pathname}`)
+test('Without preference cookies every public URL is served as requested, for people and crawlers alike', async () => {
+  for (const ua of [HUMAN, GOOGLEBOT]) {
+    for (const pathname of ['/', '/cenik', '/faktura-online-zdarma', '/en', '/en/cenik', '/blog/vzor-faktury', '/kalkulacka-dph']) {
+      assert.deepEqual((await follow(pathname, undefined, ua)).hops, [], `${ua} ${pathname}`)
     }
-    assert.deepEqual((await follow('/cs', cookie, GOOGLEBOT)).hops, [[308, '/']])
-    assert.deepEqual((await follow('/cs/cenik', cookie, GOOGLEBOT)).hops, [[308, '/cenik']])
+    assert.deepEqual((await follow('/cs', undefined, ua)).hops, [[308, '/']])
+    assert.deepEqual((await follow('/cs/cenik', undefined, ua)).hops, [[308, '/cenik']])
+  }
+})
+
+test('Locale routing never depends on the User-Agent (no cloaking): same request, same response', async () => {
+  for (const cookie of [undefined, 'fakturo_locale=en', 'fakturo_country=DE', 'fakturo_country=US']) {
+    for (const pathname of ['/', '/cenik', '/faktura-online-zdarma', '/generator', '/en', '/en/cenik', '/blog/vzor-faktury', '/cs/cenik']) {
+      const human = await follow(pathname, cookie, HUMAN)
+      const bot = await follow(pathname, cookie, GOOGLEBOT)
+      assert.deepEqual(bot, human, `${cookie} ${pathname}`)
+    }
+  }
+})
+
+test('Accept-Language en-US without cookies never redirects a public canonical URL (US visitor, crawler)', async () => {
+  const { CS_ONLY_PATHS } = load('src/lib/seo/cs-only-paths.ts')
+  const { REDIRECTED_BLOG_SLUGS } = load('src/lib/seo/consolidations.ts')
+  const publicPaths = [
+    '/', '/faktura-online-zdarma', '/funkce', '/cenik', '/pravidelne-fakturace', '/o-nas', '/kontakt', '/gdpr', '/obchodni-podminky',
+    '/en', '/en/faktura-online-zdarma', '/en/funkce', '/en/cenik', '/en/pravidelne-fakturace', '/en/o-nas', '/en/kontakt', '/en/gdpr', '/en/obchodni-podminky',
+    '/blog', ...CS_ONLY_PATHS,
+    ...blogRouteSlugs.filter(slug => !REDIRECTED_BLOG_SLUGS.includes(slug)).map(slug => `/blog/${slug}`),
+  ]
+  for (const ua of [HUMAN, GOOGLEBOT]) {
+    for (const pathname of publicPaths) {
+      const headers = { 'user-agent': ua, 'accept-language': 'en-US,en;q=0.9', 'x-vercel-ip-country': 'US' }
+      const response = await middleware(new NextRequest(`https://fakturo.test${pathname}`, { headers }), {})
+      const status = response?.status ?? 200
+      assert.ok(status < 300 || status >= 400, `${ua} ${pathname} -> ${status} ${response?.headers.get('location')}`)
+    }
   }
 })
