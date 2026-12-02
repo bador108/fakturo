@@ -79,16 +79,14 @@ function preserveEncodedClientPath(req: NextRequest, res: NextResponse, barePath
 
 // Jazyk podle vybrané země + next-intl. Společné pro veřejný web i appku.
 function localize(req: NextRequest): NextResponse {
-  const SEO_CRAWLER_UA = /Googlebot|bingbot|GPTBot|PerplexityBot|ClaudeBot|Google-Extended|SeznamBot/i
   const { pathname } = req.nextUrl
   const pageLocale = localeOf(pathname)
-  const isSeoCrawler = SEO_CRAWLER_UA.test(req.headers.get('user-agent') ?? '')
   const barePath = pageLocale ? pathname.slice(pageLocale.length + 1) || '/' : pathname
   // Preference jazyka čteme před sloučením, ať /faktura-online-zdarma s cookie en skončí jedním skokem na /en/faktura-online-zdarma.
   const country = req.cookies.get(COUNTRY_COOKIE)?.value
   const savedLocale = req.cookies.get(LOCALE_COOKIE)?.value
   const wanted = isLocale(savedLocale) ? savedLocale : isCountryCode(country) ? COUNTRIES[country].locale : null
-  const consolidated = consolidationDestination(pathname, { wantedLocale: wanted, isCrawler: isSeoCrawler })
+  const consolidated = consolidationDestination(pathname, { wantedLocale: wanted })
   if (consolidated) {
     const url = req.nextUrl.clone()
     url.pathname = consolidated
@@ -126,10 +124,12 @@ function localize(req: NextRequest): NextResponse {
   }
   // Explicitně zvolený jazyk má přednost před výchozím jazykem země.
   // Odkazy na faktury (/f/…) necháváme, jak jsou: otevírá je klient dodavatele, ne on sám.
-  // Bots must see the requested public URL, regardless of visitor preference cookies.
-  // People get at most one redirect: only URLs without a locale prefix are prefixed
-  // (an already prefixed /en/… must never become /en/en/…). Czech guides and /f/ stay.
-  if (!isSeoCrawler && wanted && !pageLocale && !czechGuide && !pathname.startsWith('/f/')) {
+  // Přesměrování podle jazyka jen podle cookie, kterou si návštěvník sám nastavil výběrem země.
+  // Nikdy podle User-Agenta, IP ani Accept-Language: kdo (člověk i crawler) přijde bez cookie,
+  // dostane přesně požadovanou URL. Stejný požadavek = stejná odpověď pro každého (žádný cloaking).
+  // Nejvýš jeden skok: prefix dostanou jen URL bez jazyka (/en/… nikdy nesmí být /en/en/…).
+  // České návody a /f/ zůstávají.
+  if (wanted && !pageLocale && !czechGuide && !pathname.startsWith('/f/')) {
     if (wanted !== DEFAULT_LOCALE && (!landing || LANDING_LOCALES.some(locale => locale === wanted))) {
       const url = req.nextUrl.clone()
       url.pathname = `/${wanted}${pathname === '/' ? '' : pathname}`

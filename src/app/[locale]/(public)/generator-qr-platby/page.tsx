@@ -9,6 +9,7 @@ import { QrPaymentGenerator } from '@/components/tools/QrPaymentGenerator'
 import { ToolCta, ToolHero, ToolSiblings } from '@/components/tools/ToolChrome'
 import { TOOL_C, body, h2, link } from '@/components/tools/tool-ui'
 import { OG_IMAGE } from '@/i18n/seo'
+import { organizationRef } from '@/lib/seo/product'
 
 const URL = 'https://fakturo.online/generator-qr-platby'
 const TITLE = 'Generátor QR platby (SPAYD) zdarma – Fakturo'
@@ -45,7 +46,7 @@ export default async function QrPaymentToolPage({ params: paramsPromise }: { par
     isAccessibleForFree: true,
     description: DESCRIPTION,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-    provider: { '@id': 'https://fakturo.online/#organization' },
+    provider: organizationRef(),
   }
 
   return (

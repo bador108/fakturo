@@ -56,14 +56,16 @@ export function howTo(name: string, description: string, steps: { name: string; 
   }
 }
 
-export function aboutPage(name: string, description: string, url: string, organizationId: string) {
+// Stránka „O nás“ popisuje provozovatele, proto nese celou entitu Organization (stejné @id jako homepage).
+// Samotný odkaz { '@id' } by Google na této stránce nedohledal.
+export function aboutPage(name: string, description: string, url: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     name,
     description,
     url: url.startsWith('http') ? url : `${BASE}${url}`,
-    mainEntity: { '@id': organizationId },
+    mainEntity: organizationJsonLd(),
   }
 }
 

@@ -9,6 +9,7 @@ import { InvoiceTemplateDownloads } from '@/components/tools/InvoiceTemplateDown
 import { ToolCta, ToolHero, ToolSiblings } from '@/components/tools/ToolChrome'
 import { TOOL_C, body, h2, link } from '@/components/tools/tool-ui'
 import { OG_IMAGE } from '@/i18n/seo'
+import { organizationRef } from '@/lib/seo/product'
 
 const URL = 'https://fakturo.online/sablony-faktur'
 const TITLE = 'Šablony faktur ke stažení: Word, Excel a PDF – Fakturo'
@@ -45,7 +46,7 @@ export default async function InvoiceTemplatesPage({ params: paramsPromise }: { 
     isAccessibleForFree: true,
     description: DESCRIPTION,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-    provider: { '@id': 'https://fakturo.online/#organization' },
+    provider: organizationRef(),
   }
 
   return (
@@ -77,7 +78,7 @@ export default async function InvoiceTemplatesPage({ params: paramsPromise }: { 
           Když nechceš soubor upravovat v počítači, vystav doklad v{' '}
           <Link href="/faktura-online-zdarma" style={link}>generátoru faktur zdarma</Link>
           . S vyplněným IBAN bude na PDF i QR platba. Rozdíly mezi Wordem a Excelem popisuje článek{' '}
-          <Link href="/blog/faktura-excel-word" style={link}>faktura v Excelu a Wordu</Link>.
+          <Link href="/blog/vzor-faktury" style={link}>faktura v Excelu a Wordu</Link>.
         </p>
 
         <section style={{ margin: '56px 0 8px' }}>

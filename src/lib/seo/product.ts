@@ -30,6 +30,16 @@ export function organizationJsonLd() {
   }
 }
 
+/**
+ * Odkaz na provozovatele, který Google umí přečíst i na stránce bez celé entity Organization.
+ * Samotné { '@id': … } míří na uzel, který je jen na homepage; Google @id mezi stránkami nespojuje,
+ * takže provider/mainEntity zůstával bez typu a jména. Stejné @id drží entity propojené.
+ */
+export function organizationRef() {
+  const { name, url } = organizationJsonLd()
+  return { '@type': 'Organization', '@id': ORGANIZATION_ID, name, url }
+}
+
 export function personJsonLd() {
   return {
     '@type': 'Person',
@@ -78,7 +88,7 @@ export function softwareApplicationJsonLd(opts: {
     ...(opts.screenshot ? { screenshot: opts.screenshot } : {}),
     ...(opts.description ? { description: opts.description } : {}),
     ...(opts.featureList ? { featureList: opts.featureList } : {}),
-    provider: { '@id': ORGANIZATION_ID },
+    provider: organizationRef(),
     offers: planOffers(opts.locale),
   }
 }

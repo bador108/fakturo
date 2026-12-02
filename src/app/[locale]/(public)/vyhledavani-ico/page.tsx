@@ -9,6 +9,7 @@ import { AresLookup } from '@/components/tools/AresLookup'
 import { ToolCta, ToolHero, ToolSiblings } from '@/components/tools/ToolChrome'
 import { TOOL_C, body, h2, link } from '@/components/tools/tool-ui'
 import { OG_IMAGE } from '@/i18n/seo'
+import { organizationRef } from '@/lib/seo/product'
 
 const URL = 'https://fakturo.online/vyhledavani-ico'
 const TITLE = 'Vyhledávání firmy podle IČO (ARES) zdarma – Fakturo'
@@ -45,7 +46,7 @@ export default async function AresLookupPage({ params: paramsPromise }: { params
     isAccessibleForFree: true,
     description: DESCRIPTION,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-    provider: { '@id': 'https://fakturo.online/#organization' },
+    provider: organizationRef(),
   }
 
   return (

@@ -10,7 +10,7 @@ import { GENERATOR_GUIDE_FAQ as GUIDE_FAQ_CS } from '@/components/generator/Gene
 import { GENERATOR_GUIDE_FAQ as GUIDE_FAQ_EN } from '@/components/generator/GeneratorGuideEn'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
 import { LANDINGS, LANDING_LOCALES, type LandingLocale, type LandingSlug } from '@/lib/seo/landing-pages'
-import { ORGANIZATION_ID, SITE_URL, softwareApplicationJsonLd } from '@/lib/seo/product'
+import { SITE_URL, organizationRef, softwareApplicationJsonLd } from '@/lib/seo/product'
 
 function isLandingLocale(locale: string): locale is LandingLocale {
   return LANDING_LOCALES.some(l => l === locale)
@@ -90,7 +90,7 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
           isAccessibleForFree: true,
           description: content.description,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-          provider: { '@id': ORGANIZATION_ID },
+          provider: organizationRef(),
         }} />
       )}
       {howToSteps.length > 0 && (

@@ -7,6 +7,9 @@ import { PRECHOD_PATHS, PRECHOD_LASTMOD, TOOL_PATHS, TOOL_LASTMOD } from '@/lib/
 import { localizedPath } from '@/i18n/seo'
 
 const BASE_URL = 'https://fakturo.online'
+// Nástroje, jejichž obsah se změnil později než ostatní (jinak platí TOOL_LASTMOD).
+// 2026-11-30 (PR #54): delší úvod a FAQ generátoru QR plateb.
+const TOOL_PATH_LASTMOD: Partial<Record<string, string>> = { '/generator-qr-platby': '2026-11-30' }
 // Kořen bez koncového lomítka, stejně jako canonical a hreflang na stránce.
 const abs = (path: string) => `${BASE_URL}${path === '/' ? '' : path}`
 
@@ -16,11 +19,14 @@ type Route = { path: string; locales: readonly Locale[]; lastModified?: Partial<
 const LEGAL_MODIFIED = { cs: '2026-10-21', en: '2026-10-21' } as const
 const PRODUCT_SCHEMA_MODIFIED = { cs: '2026-11-05', en: '2026-11-05' } as const
 // 2026-11-17: nové texty o párování plateb, roční ceny ve statickém HTML ceníku (cs/en), úprava úvodu.
-const HOME_PRICING_MODIFIED = { cs: '2026-11-17', en: '2026-11-17' } as const
+// 2026-11-30 (PR #54): český úvod a FAQ homepage. Anglická verze beze změny.
+const HOME_PRICING_MODIFIED = { cs: '2026-11-30', en: '2026-11-17' } as const
 // 2026-11-24: úprava českého title/description ceníku (GSC brandový SERP). Anglická verze beze změny.
-const PRICING_PAGE_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
+// 2026-11-30 (PR #53, #54): snímky z appky a nový úvod české verze.
+const PRICING_PAGE_MODIFIED = { cs: '2026-11-30', en: '2026-11-17' } as const
 // 2026-11-24: české title, H1 a úvod landingu (GSC). Anglická verze beze změny.
-const LANDING_MODIFIED = { cs: '2026-11-24', en: '2026-11-17' } as const
+// 2026-11-30 (PR #53, #54): snímky postupu, kratší úvod a FAQ české verze.
+const LANDING_MODIFIED = { cs: '2026-11-30', en: '2026-11-17' } as const
 
 // Stránky ve všech jazycích; právní texty mají jen českou a anglickou verzi (ostatní jazyky ukazují na anglickou).
 const ROUTES: Route[] = [
@@ -60,10 +66,11 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     })),
   ]
   const tools = [
-    { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-11-29' },
+    // 2026-11-30 (PR #53, #54): snímek z appky a delší úvod.
+    { url: `${BASE_URL}/kalkulacka-dph`, lastModified: '2026-11-30' },
     { url: `${BASE_URL}/jak-pisu-navody`, lastModified: '2026-11-16' },
     ...PRECHOD_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: PRECHOD_LASTMOD })),
-    ...TOOL_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: TOOL_LASTMOD })),
+    ...TOOL_PATHS.map(path => ({ url: `${BASE_URL}${path}`, lastModified: TOOL_PATH_LASTMOD[path] ?? TOOL_LASTMOD })),
   ]
 
   return [...pages, ...tools, ...articles]

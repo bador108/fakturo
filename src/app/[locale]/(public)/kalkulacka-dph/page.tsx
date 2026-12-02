@@ -9,6 +9,7 @@ import { VatCalculator } from '@/components/tools/VatCalculator'
 import { AppScreenshot } from '@/components/seo/AppScreenshot'
 import { OG_IMAGE } from '@/i18n/seo'
 import { formatKc, vatFromNet } from '@/lib/vat'
+import { organizationRef } from '@/lib/seo/product'
 
 // Kalkulačka počítá s českými sazbami DPH, proto existuje jen česky (jako blog).
 
@@ -58,7 +59,7 @@ export default async function VatCalculatorPage({ params: paramsPromise }: { par
     isAccessibleForFree: true,
     description: DESCRIPTION,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' },
-    provider: { '@id': 'https://fakturo.online/#organization' },
+    provider: organizationRef(),
   }
 
   return (
