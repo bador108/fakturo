@@ -63,6 +63,8 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
   const image = figure && figure.t === 'figure' ? `${BASE}${figure.src}` : `${BASE}/opengraph-image.png`
 
   const howTo = post.howTo ? post.blocks.find(b => b.t === 'ol') : undefined
+  // Nejnovější datum porovnání se zdrojem; zobrazí se jen tam, kde je u zdroje doložené.
+  const sourcesChecked = post.sources?.flatMap(source => (source.checked ? [source.checked] : [])).sort().at(-1)
   const plainText = (text: string) => text.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 
   const articleJsonLd = {
@@ -108,8 +110,9 @@ export default async function BlogPostPage({ params: paramsPromise }: { params: 
           <p className="aeo-answer" style={{ fontSize: 19, lineHeight: 1.65, color: C.fg2, margin: '0 0 20px' }}>{post.answer}</p>
         )}
         <div style={{ fontSize: 14, color: C.muted, paddingBottom: 32, marginBottom: 40, borderBottom: `1px solid ${C.border}` }}>
-          Autor: <Link href="/o-nas" rel="author" style={{ color: C.primary }}>{OPERATOR_NAME}</Link> · Publikováno <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
-          {post.updated && <> · Aktualizováno <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time></>} · {readingMinutes(post)} min čtení
+          Autor: <Link href="/o-nas" rel="author" style={{ color: C.primary }}>{OPERATOR_NAME}</Link> (<Link href="/jak-pisu-navody" style={{ color: C.primary }}>jak texty vznikají</Link>) · Publikováno <time dateTime={post.published}>{formatBlogDate(post.published)}</time>
+          {post.updated && <> · Aktualizováno <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time></>}
+          {sourcesChecked && <> · Zdroje porovnány <time dateTime={sourcesChecked}>{formatBlogDate(sourcesChecked)}</time></>} · {readingMinutes(post)} min čtení
         </div>
 
         <PostToc blocks={post.blocks} />

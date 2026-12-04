@@ -94,7 +94,7 @@ export const fakturaDoZahranici: Post = {
     {
       t: 'tip',
       title: 'Faktury do zahraničí ve Fakturu',
-      text: 'U faktury zaškrtneš přenesenou daňovou povinnost a na dokladu se objeví text „Daň odvede zákazník“. V plánu Start fakturuješ i v eurech a dolarech, kurz ČNB se načte sám a DPH se přepočte na koruny. [Vyzkoušej to zdarma](/sign-up).',
+      text: 'U faktury zaškrtneš přenesenou daňovou povinnost a na dokladu se objeví text „Daň odvede zákazník“. V [plánu Start](/cenik) fakturuješ i v eurech a dolarech, kurz ČNB se načte sám a DPH se přepočte na koruny. [Vyzkoušej to zdarma](/sign-up).',
     },
   ],
 }

@@ -75,7 +75,7 @@ export const variabilniSymbol: Post = {
     {
       t: 'tip',
       title: 'Variabilní symbol se doplní sám',
-      text: 'Fakturo použije číslo faktury jako variabilní symbol a přidá ho do QR platby, takže ho klient nepřepisuje. Platby z nahraného výpisu pak navrhne ke spárování podle částky a měny; úhradu potvrdíš ty. [Vyzkoušej to zdarma](/sign-up).',
+      text: 'Fakturo použije číslo faktury jako variabilní symbol a přidá ho do QR platby, takže ho klient nepřepisuje. Platby z nahraného výpisu pak navrhne ke spárování podle částky a měny; úhradu potvrdíš ty. Fakturu s variabilním symbolem stáhneš bez účtu v [generátoru faktur zdarma](/faktura-online-zdarma), s vyplněným IBAN i s QR platbou. Nebo si [založ účet](/sign-up).',
     },
   ],
 }

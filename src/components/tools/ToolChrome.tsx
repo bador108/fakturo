@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { TOOL_C, TOOL_LINKS, body, h2, link } from '@/components/tools/tool-ui'
 
@@ -55,7 +56,8 @@ export function ToolCta({
   )
 }
 
-export function ToolHero({ kicker, title, intro }: { kicker?: string; title: string; intro: string }) {
+// note = jedna věta pod úvodem, která odliší stránku od příbuzné stránky (s popisným odkazem).
+export function ToolHero({ kicker, title, intro, note }: { kicker?: string; title: string; intro: string; note?: ReactNode }) {
   return (
     <div style={{ maxWidth: 720 }}>
       <div style={{ fontSize: 12, color: TOOL_C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>
@@ -64,7 +66,8 @@ export function ToolHero({ kicker, title, intro }: { kicker?: string; title: str
       <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.3rem, 5vw, 4rem)', lineHeight: 1.04, letterSpacing: -2.5, margin: '0 0 20px' }}>
         {title}
       </h1>
-      <p style={{ fontSize: 19, lineHeight: 1.6, color: TOOL_C.muted, margin: '0 0 36px' }}>{intro}</p>
+      <p style={{ fontSize: 19, lineHeight: 1.6, color: TOOL_C.muted, margin: note ? '0 0 16px' : '0 0 36px' }}>{intro}</p>
+      {note && <p style={{ fontSize: 16, lineHeight: 1.6, color: TOOL_C.muted, margin: '0 0 36px' }}>{note}</p>}
     </div>
   )
 }

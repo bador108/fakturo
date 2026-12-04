@@ -1,4 +1,5 @@
 import type { Post } from '../types'
+import { QR_PLATBA_STANDARD } from '../sources'
 
 export const qrPlatba: Post = {
   slug: 'qr-platba-na-fakture',
@@ -12,10 +13,11 @@ export const qrPlatba: Post = {
   published: '2026-09-21',
   updated: '2026-11-03',
   related: ['upominka-nezaplacena-faktura', 'cislovani-faktur', 'splatnost-faktury'],
+  sources: [QR_PLATBA_STANDARD],
   blocks: [
     {
       t: 'p',
-      text: 'QR kód na faktuře zná každý, kdo někdy platil přes mobilní bankovnictví. Naskenuješ ho, banka předvyplní příkaz a ty jen potvrdíš. Pro toho, kdo fakturuje, je to jeden z nejlevnějších způsobů, jak dostat zaplaceno rychleji.',
+      text: 'Tenhle článek vysvětluje obecně, jak QR platba funguje; co přesně umí Fakturo, popisuje stránka [QR platba na faktuře ve Fakturu](/qr-platba-na-fakture), a samostatný kód bez faktury sestavíš v [generátoru QR platby](/generator-qr-platby). QR kód na faktuře zná každý, kdo někdy platil přes mobilní bankovnictví. Naskenuješ ho, banka předvyplní příkaz a ty jen potvrdíš. Pro toho, kdo fakturuje, je to jeden z nejlevnějších způsobů, jak dostat zaplaceno rychleji.',
     },
     { t: 'h2', text: 'Jak QR platba funguje' },
     {

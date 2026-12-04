@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
 import { PostBody } from '@/components/blog/PostBody'
-import { JsonLd, breadcrumbs, faqPage, howTo } from '@/components/seo/JsonLd'
+import { JsonLd, breadcrumbs, faqPage } from '@/components/seo/JsonLd'
 import { ProductLinks } from '@/components/seo/ProductLinks'
 import { GeneratorOnLanding } from '@/components/generator/GeneratorOnLanding'
 import { GENERATOR_GUIDE_FAQ as GUIDE_FAQ_CS } from '@/components/generator/GeneratorGuideCs'
@@ -55,29 +55,17 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
   const pagePath = path(`/${slug}`)
   // Stránka s generátorem má jediný FAQ blok: otázky stránky + otázky pod generátorem, bez duplicit.
   const faqItems: [string, string][] = hasForm ? mergeFaq(locale === 'cs' ? GUIDE_FAQ_CS : GUIDE_FAQ_EN, content.faq) : content.faq
-  const stripMd = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1')
-  // Snímky z appky s vyplněným `step` se v HowTo přiřadí ke stejnému kroku.
-  const stepImages = (n: number) => content.blocks.flatMap(b => (b.t === 'figure' && b.step === n ? [b.src] : []))
-  const howToSteps = content.blocks
-    .filter((b): b is { t: 'ol'; items: string[] } => b.t === 'ol')
-    .flatMap(b => b.items)
-    .map((item, i) => {
-      const named = item.match(/^\*\*([^*]+)\*\*/)
-      return {
-        name: named ? named[1] : (cs ? `Krok ${i + 1}` : `Step ${i + 1}`),
-        text: stripMd(item),
-        image: stepImages(i + 1),
-      }
-    })
-
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: content.heading, path: pagePath }], path('/'))} />
       {faqItems.length > 0 && <JsonLd data={faqPage(faqItems)} />}
-      <JsonLd data={softwareApplicationJsonLd({
-        locale: locale as 'cs' | 'en',
-        description: content.description,
-      })} />
+      {/* Stránka s generátorem má jedinou entitu aplikace (WebApplication); ostatní vstupní stránky sdílí SoftwareApplication. */}
+      {!hasForm && (
+        <JsonLd data={softwareApplicationJsonLd({
+          locale: locale as 'cs' | 'en',
+          description: content.description,
+        })} />
+      )}
       {hasForm && (
         <JsonLd data={{
           '@context': 'https://schema.org',
@@ -93,10 +81,6 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
           provider: organizationRef(),
         }} />
       )}
-      {howToSteps.length > 0 && (
-        <JsonLd data={howTo(content.heading, content.description, howToSteps)} />
-      )}
-
       <section style={{ maxWidth: 1180, margin: '0 auto', padding: '96px 32px 64px', textAlign: 'center' }}>
         <nav aria-label={cs ? 'Drobečková navigace' : 'Breadcrumbs'} style={{ fontSize: 14, color: C.muted, marginBottom: 28 }}>
           <Link href={path('/')} style={{ color: C.muted }}>Fakturo</Link>
@@ -120,10 +104,16 @@ export function ProductLanding({ slug, locale }: { slug: LandingSlug; locale: st
           </Link>
         </div>
       </section>
-      {hasForm && <GeneratorOnLanding locale={locale} faq={faqItems} />}
+      {hasForm && (
+        <GeneratorOnLanding locale={locale} faq={faqItems}>
+          <div style={{ maxWidth: 760, margin: '0 auto', padding: '32px 24px 16px' }}>
+            <PostBody blocks={content.blocks} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
+          </div>
+        </GeneratorOnLanding>
+      )}
 
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '0 24px 64px' }}>
-        <PostBody blocks={hasForm ? content.blocks : [...content.blocks, { t: 'faq', items: faqItems.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />
+        {!hasForm && <PostBody blocks={[...content.blocks, { t: 'faq', items: faqItems.map(([q, a]) => ({ q, a })) }]} faqTitle={cs ? 'Časté otázky' : 'Frequently asked questions'} />}
         <p style={{ fontSize: 16, lineHeight: 1.75, color: C.muted, marginTop: 32 }}>
           {cs ? 'Prohlédni si ' : 'Explore the '}
           <Link href={path('/funkce')} style={{ color: C.primary }}>{cs ? 'všechny funkce' : 'features'}</Link>

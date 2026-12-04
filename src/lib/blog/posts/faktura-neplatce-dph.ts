@@ -17,7 +17,7 @@ export const fakturaNeplatceDph: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Tento postup je pro běžnou tuzemskou fakturu českého neplátce DPH. Faktura neobsahuje vyčíslenou daň. Vlastní doklad vytvoříš v [generátoru pro neplátce zdarma](/faktura-online-zdarma?neplatce=1), nebo si níže stáhni vzor a vyplň šablonu. Jednorázové PDF bez registrace popisuje stránka [faktura online zdarma](/faktura-online-zdarma), krok za krokem pak [jak vystavit fakturu online](/blog/jak-vystavit-fakturu).',
+      text: 'Tento postup je pro běžnou tuzemskou fakturu českého neplátce DPH; pokud je důvodem faktury bez daně zahraničí, přenesená daňová povinnost nebo osvobozené plnění, přečti si místo něj článek [faktura bez DPH: reverse charge, zahraničí a osvobození](/blog/faktura-bez-dph). Faktura neplátce neobsahuje vyčíslenou daň. Vlastní doklad vytvoříš v [generátoru pro neplátce zdarma](/faktura-online-zdarma?neplatce=1), nebo si níže stáhni vzor a vyplň šablonu. Jednorázové PDF bez registrace popisuje stránka [faktura online zdarma](/faktura-online-zdarma), krok za krokem pak [jak vystavit fakturu online](/blog/jak-vystavit-fakturu).',
     },
     {
       t: 'downloads',

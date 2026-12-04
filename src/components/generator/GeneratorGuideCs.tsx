@@ -21,38 +21,24 @@ export function GeneratorGuideCs({ faq }: { faq: [string, string][] }) {
     <section className="max-w-5xl mx-auto px-4 pb-20 pt-4">
       <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-6 md:p-10 grid gap-10 md:grid-cols-2">
         <div className="space-y-4">
-          <h2 className={h2}>Generátor faktur bez registrace</h2>
-          <p className={p}>
-            V generátoru Fakturo vystavíš běžnou nebo zálohovou fakturu a stáhneš ji v PDF zdarma bez registrace. Kdy stačí jednorázové PDF a kdy se hodí účet, popisuje stránka <Link className={a} href="/faktura-online-zdarma">faktura online zdarma</Link>. Pokud chceš ukládat doklady a používat stejné klienty opakovaně, účet zdarma umožňuje vystavovat neomezeně faktur až pro 5 klientů. Rozdíly mezi tarify najdeš v <Link className={a} href="/cenik">ceníku Fakturo</Link>.
-          </p>
-          <h2 className={`${h2} pt-4`}>Jak vystavit fakturu online</h2>
-          <ol className={`${p} list-decimal pl-5 space-y-2`}>
-            <li>Vyplň údaje dodavatele a odběratele. U české firmy můžeš zadat IČO a načíst název a adresu z ARESu. Načtené údaje zkontroluj.</li>
-            <li>Nech zaškrtnuté Plátce DPH, nebo ho odškrtni, pokud plátcem nejsi.</li>
-            <li>Přidej položky s množstvím a cenou, součty se spočítají samy.</li>
-            <li>Zkontroluj číslo dokladu, splatnost, částku a platební údaje. Pak stáhni PDF a pošli ho klientovi.</li>
-          </ol>
-          <h3 className="text-[15px] font-semibold text-slate-900">Příklad položky na faktuře</h3>
-          <p className={p}>
-            Za tři hodiny úprav webu po 800 Kč zadej popis „Úpravy webu“, množství 3, jednotku hodina a cenu 800 Kč. U neplátce DPH je částka za tuto položku 2 400 Kč. Vyplněný doklad si můžeš prohlédnout ve <Link className={a} href="/blog/vzor-faktury">vzorech faktur</Link>.
-          </p>
-          <h2 className={`${h2} pt-4`}>Faktura pro neplátce DPH</h2>
+          <h2 className={h2}>Další druhy faktur: neplátce, záloha, vzor, zahraničí</h2>
+          <h3 className="text-[15px] font-semibold text-slate-900">Faktura pro neplátce DPH</h3>
           <p className={p}>
             Neplátce na faktuře DPH nevyčísluje. <Link className={a} href="/faktura-online-zdarma?neplatce=1">Otevři generátor rovnou pro neplátce</Link> nebo
             se podívej na <Link className={a} href="/blog/faktura-neplatce-dph">vzor faktury neplátce DPH</Link> s vysvětlením.
           </p>
-          <h2 className={`${h2} pt-4`}>Zálohová faktura online</h2>
+          <h3 className="text-[15px] font-semibold text-slate-900">Zálohová faktura online</h3>
           <p className={p}>
             Zálohovou fakturu vystavíš stejně, jen v poli Typ dokladu zvolíš Zálohová faktura — <Link className={a} href="/faktura-online-zdarma?typ=zalohova">otevřít generátor se zálohovou fakturou</Link>.
             Rozdíl oproti daňovému dokladu vysvětluje článek <Link className={a} href="/blog/zalohova-faktura-nebo-danovy-doklad">zálohová faktura nebo daňový doklad</Link>.
           </p>
-          <h2 className={`${h2} pt-4`}>Vzor faktury ve Wordu a Excelu</h2>
+          <h3 className="text-[15px] font-semibold text-slate-900">Vzor faktury ve Wordu a Excelu</h3>
           <p className={p}>
             Radši vyplňuješ šablonu? <Link className={a} href="/blog/vzor-faktury">Vzory faktur</Link> si stáhneš v PDF, Wordu i Excelu, jak je vyplnit,
             popisuje článek <Link className={a} href="/blog/vzor-faktury">faktura v Excelu a Wordu</Link>. Co je faktura a jaké jsou její druhy,
             najdeš v článku <Link className={a} href="/blog/nalezitosti-faktury">co je faktura</Link>.
           </p>
-          <h2 className={`${h2} pt-4`}>Faktura do zahraničí a v eurech</h2>
+          <h3 className="text-[15px] font-semibold text-slate-900">Faktura do zahraničí a v eurech</h3>
           <p className={p}>
             Měnu faktury přepneš nahoře ve formuláři. Co napsat na fakturu pro firmu z EU a kdy se použije reverse charge, popisuje
             článek <Link className={a} href="/blog/faktura-do-zahranici">faktura do zahraničí</Link>, přepočet DPH kurzem ČNB

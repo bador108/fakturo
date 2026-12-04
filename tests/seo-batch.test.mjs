@@ -181,7 +181,9 @@ test('Generator landing has one H1 and one FAQPage with a single visible FAQ blo
     assert.doesNotMatch(source, /faqPage\(|FAQPage/, `${file} must not emit FAQPage`)
   }
   // The FAQ of the form page is rendered once: by the guide, not again by PostBody.
-  assert.match(landing, /blocks=\{hasForm \? content\.blocks : \[\.\.\.content\.blocks, \{ t: 'faq'/)
+  // Stránka s formulářem vykresluje bloky přes GeneratorOnLanding (bez bloku FAQ), ostatní vstupní stránky přidávají FAQ na konec.
+  assert.match(landing, /\{!hasForm && <PostBody blocks=\{\[\.\.\.content\.blocks, \{ t: 'faq'/)
+  assert.match(landing, /<GeneratorOnLanding[^>]*>[\s\S]*?<PostBody blocks=\{content\.blocks\}/)
   // Merged FAQ has no repeated questions.
   const norm = q => q.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
   const landings = read('src/lib/seo/landing-pages.ts')

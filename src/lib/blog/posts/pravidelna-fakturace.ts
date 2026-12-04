@@ -62,7 +62,7 @@ export const pravidelnaFakturace: Post = {
     {
       t: 'tip',
       title: 'Pravidelné faktury ve Fakturu',
-      text: 'V plánu Pro nastavíš šablonu jednou a Fakturo faktury podle plánu vystaví a pošle klientovi e-mailem. Jednorázovou fakturu si nejdřív můžeš vystavit v [generátoru zdarma](/faktura-online-zdarma). Šablony jsou popsané na stránce [Pravidelná fakturace](/pravidelne-fakturace).',
+      text: 'V [plánu Pro](/cenik) nastavíš šablonu jednou a Fakturo faktury podle plánu vystaví a pošle klientovi e-mailem. Jednorázovou fakturu si nejdřív můžeš vystavit v [generátoru zdarma](/faktura-online-zdarma). Šablony jsou popsané na stránce [Pravidelná fakturace](/pravidelne-fakturace).',
     },
   ],
 }

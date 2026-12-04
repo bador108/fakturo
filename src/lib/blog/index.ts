@@ -129,7 +129,10 @@ export function wordCount(post: Post): number {
       if (b.t === 'tool') return ''
       return b.text
     })
-  return [post.answer ?? '', ...fromBlocks]
+  // Počítá se text, který se u článku opravdu zobrazí: nadpis, odpověď, bloky a seznam zdrojů
+  // (bez drobečkové navigace, obsahu článku a navazujících odkazů).
+  const sources = (post.sources ?? []).map(source => `${source.title} ${source.detail}`)
+  return [post.title, post.answer ?? '', ...fromBlocks, ...sources]
     .map(stripInline)
     .join(' ')
     .split(/\s+/)

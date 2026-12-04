@@ -70,7 +70,7 @@ export const danovaEvidenceOsvc: Post = {
     { t: 'h2', text: 'Ruční tabulka a Fakturo' },
     {
       t: 'p',
-      text: 'Daňovou evidenci můžeš vést v tabulce, v sešitě, nebo v účetním programu. Fakturo za tebe daňovou evidenci nevede. To, co umí, je držet vystavené faktury, hlídat, které jsou zaplacené, a u plánů Start a Pro evidovat výdaje včetně fotky účtenky. Z těch čísel si v [odhadu daní](/dane) spočítáš orientační daň a odvody. Konečný základ daně, inventuru majetku a podání přiznání si stejně musíš sestavit sám, nebo s účetní.',
+      text: 'Daňovou evidenci můžeš vést v tabulce, v sešitě, nebo v účetním programu. Fakturo za tebe daňovou evidenci nevede. To, co umí, je držet vystavené faktury, hlídat, které jsou zaplacené, a u [plánů Start a Pro](/cenik) evidovat výdaje včetně fotky účtenky. Z těch čísel si v [odhadu daní](/dane) spočítáš orientační daň a odvody. Konečný základ daně, inventuru majetku a podání přiznání si stejně musíš sestavit sám, nebo s účetní.',
     },
     {
       t: 'p',

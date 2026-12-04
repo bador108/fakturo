@@ -22,7 +22,7 @@ export const vymahaniNezaplaceneFaktury: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Když klient po upomínkách fakturu pořád nezaplatí, řeší se už vymáhání, ne připomínka. Text navazuje na článek o [upomínce nezaplacené faktury](/blog/upominka-nezaplacena-faktura). Není to právní poradna. U konkrétního sporu se zeptej právníka.',
+      text: 'Když klient po upomínkách fakturu pořád nezaplatí, řeší se už vymáhání, ne připomínka. Tenhle článek začíná tam, kde končí upomínky: popisuje promlčení, úrok z prodlení a cestu k soudu, zatímco vzory textů upomínek najdeš v článku [upomínka nezaplacené faktury](/blog/upominka-nezaplacena-faktura). Není to právní poradna. U konkrétního sporu se zeptej právníka.',
     },
     { t: 'h2', text: 'Když faktura visí po splatnosti' },
     {
@@ -140,7 +140,7 @@ export const vymahaniNezaplaceneFaktury: Post = {
     {
       t: 'tip',
       title: 'Upomínky a úrok ve Fakturu',
-      text: 'Nastav ve Fakturu automatické upomínky a sleduj úrok z prodlení u každé faktury po splatnosti. [Začni zdarma](/sign-up), v plánu Pro se upomínky posílají samy.',
+      text: 'Nastav ve Fakturu automatické upomínky a sleduj úrok z prodlení u každé faktury po splatnosti. [Začni zdarma](/sign-up), v [plánu Pro](/cenik) se upomínky posílají samy.',
     },
   ],
   sources: [

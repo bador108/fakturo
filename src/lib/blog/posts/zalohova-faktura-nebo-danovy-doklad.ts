@@ -129,7 +129,7 @@ export const zalohovaFaktura: Post = {
     {
       t: 'tip',
       title: 'Typ dokladu ve Fakturu',
-      text: 'Ve formuláři vybereš, jestli vystavuješ fakturu, zálohovou fakturu, opravný doklad nebo cenovou nabídku. Funkce jsou přehledně popsané [na stránce Funkce](/funkce).',
+      text: 'Ve formuláři vybereš, jestli vystavuješ fakturu, zálohovou fakturu, opravný doklad nebo cenovou nabídku. Funkce jsou přehledně popsané [na stránce Funkce](/funkce). Zálohovou fakturu vystavíš i bez účtu v [generátoru faktur zdarma](/faktura-online-zdarma?typ=zalohova).',
     },
   ],
 }

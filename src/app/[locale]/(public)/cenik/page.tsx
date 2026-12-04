@@ -39,6 +39,12 @@ const C = {
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 const disp = { letterSpacing: -2, fontWeight: 600 }
 
+// Částka v Kč s nedělitelnou mezerou jako oddělovačem tisíců: 1188 → 1 188 Kč.
+const kc = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0Kč`
+// Datum, ke kterému byly ceny v tabulce porovnány s živým ceníkem. Při změně cen v lib/pricing.ts ho aktualizuj.
+const PRICES_CHECKED = '4. 12. 2026'
+const linkStyle = { color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 } as const
+
 export default async function CenikPage({ params: paramsPromise }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await paramsPromise
   setRequestLocale(locale)
@@ -70,6 +76,64 @@ function CenikContent({ locale }: { locale: Locale }) {
       </section>
 
       <PricingSection />
+
+      {locale === 'cs' && (
+        <section style={{ ...cont, maxWidth: 880, padding: '72px 32px 0' }}>
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 12px' }}>Kolik to ročně stojí</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 20px' }}>
+            Ceník uvádí ceny za měsíc. Tady je totéž přepočítané na rok: jednou bez slevy při měsíčním placení a jednou při roční platbě.
+          </p>
+          <div role="region" aria-label="Roční náklady podle tarifu" tabIndex={0} style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', minWidth: 560, borderCollapse: 'collapse', fontSize: 16, color: C.fg2 }}>
+              <caption className="sr-only">Roční náklady podle tarifu</caption>
+              <thead>
+                <tr>
+                  {['Tarif', 'Měsíční platba', 'Za rok při měsíční platbě', 'Za rok při roční platbě'].map(h => (
+                    <th key={h} scope="col" style={{ padding: '12px 14px', textAlign: 'left', background: C.bgSoft, borderBottom: `1px solid ${C.border}`, fontWeight: 600 }}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {(['free', 'start', 'pro'] as const).map(tier => (
+                  <tr key={tier}>
+                    <th scope="row" style={{ padding: '12px 14px', textAlign: 'left', borderBottom: `1px solid ${C.border}`, fontWeight: 600 }}>{PRICES[tier].name}</th>
+                    <td style={{ padding: '12px 14px', borderBottom: `1px solid ${C.border}` }}>{kc(PRICES[tier].monthly)}</td>
+                    <td style={{ padding: '12px 14px', borderBottom: `1px solid ${C.border}` }}>{kc(PRICES[tier].monthly * 12)}</td>
+                    <td style={{ padding: '12px 14px', borderBottom: `1px solid ${C.border}` }}>
+                      {tier === 'free' ? kc(0) : `${kc(PRICES[tier].annual * 12)} (${PRICES[tier].annual}\u00a0×\u00a012)`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontSize: 15, color: C.muted, lineHeight: 1.7, margin: '14px 0 0' }}>
+            Při roční platbě ušetříš u Startu {kc((PRICES.start.monthly - PRICES.start.annual) * 12)} a u Pro {kc((PRICES.pro.monthly - PRICES.pro.annual) * 12)} ročně. Ceny platné k {PRICES_CHECKED}.
+          </p>
+
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '48px 0 12px' }}>Který tarif se hodí komu</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            <strong style={{ color: C.fg }}>Zdarma</strong> stačí, když fakturuješ nejvýše pěti klientům. Neomezeně faktur, PDF, odeslání e-mailem, QR platba, odkaz na fakturu pro klienta, doplnění firmy z ARESu i párování plateb z výpisu v něm jsou.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            <strong style={{ color: C.fg }}>Start</strong> je pro tebe, když máš víc než pět klientů, fakturuješ v eurech nebo dolarech, píšeš cenové nabídky, evidenci výdajů a cashflow nebo potřebuješ exporty pro účetní. Přidává také logo a vlastní barvu faktury.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+            <strong style={{ color: C.fg }}>Pro</strong> přidává pravidelné faktury, které se vystaví samy, automatické upomínky klientům, šablony položek a víc profilů dodavatele. Hodí se, když chceš opakující se práci ve fakturaci předat aplikaci. Všechny rozdíly funkci po funkci jsou v porovnání výše a v <Link href="/funkce" style={linkStyle}>přehledu funkcí</Link>.
+          </p>
+
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '48px 0 12px' }}>Co je v ceně a jak se předplatné ruší</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            <strong style={{ color: C.fg }}>Zrušení.</strong> Předplatné zrušíš kdykoliv bez výpovědní doby. V nastavení vypneš automatické obnovení, předplatné doběhne do konce zaplaceného období a účet pak přejde na tarif Zdarma. Faktury i data ti zůstanou.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            <strong style={{ color: C.fg }}>Vrácení peněz.</strong> Jako spotřebitel můžeš do 14 dnů od uzavření smlouvy odstoupit bez udání důvodu. Aktivní využití placené funkce v této lhůtě ale právo na odstoupení v příslušném rozsahu ukončí. Přesné znění je v <Link href="/obchodni-podminky" style={linkStyle}>obchodních podmínkách</Link>.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+            <strong style={{ color: C.fg }}>Platba a doklady.</strong> Platíš kartou přes platební bránu Stripe v českých korunách. Kartu, faktury za předplatné a změnu plánu spravuješ v nastavení účtu u správy předplatného.
+          </p>
+        </section>
+      )}
 
       {/* Roční ceny v úvodu české stránky už jsou z pricing.ts. Anglický úvod je kratší, proto je tu statický odstavec. */}
       {locale !== 'cs' && (

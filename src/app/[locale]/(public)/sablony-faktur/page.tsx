@@ -59,6 +59,7 @@ export default async function InvoiceTemplatesPage({ params: paramsPromise }: { 
         <ToolHero
           title="Šablony faktur ke stažení"
           intro="Stáhni vzor faktury pro plátce DPH, neplátce nebo zálohu. PDF je vyplněná ukázka, Word a Excel slouží k úpravě. Před odesláním nahraď vzorové údaje vlastními."
+          note={<>Tady jsou soubory ke stažení na jednom místě; který vzor se hodí k tvé situaci a jak ho vyplnit, vysvětluje článek <Link href="/blog/vzor-faktury" style={link}>vzor faktury: PDF, Word a Excel</Link>.</>}
         />
         <InvoiceTemplateDownloads />
         <p style={{ ...body, fontSize: 16, margin: '20px 0 0' }}>
