@@ -1735,7 +1735,13 @@
       "pendingNote": "<b>{amount}</b> is awaiting payment. It isn’t counted as income until the money arrives. What counts is the day the payment comes in, so anything paid next year belongs to next year.",
       "advancesTitle": "Advances during the year vs. final insurance",
       "advancesNote": "On minimum advances you pay {total} a year: social {social} ({h1} a month until June, {h2} from July) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because the lower social minimum is applied to the whole year in the annual statement and health insurance is rounded only once a year. The difference of {diff} is an overpayment that is refunded on request or credited to future advances after you file the statements. You can already ask ČSSZ to refund the {refund} for January to June, by 31 Dec {year}.",
-      "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year."
+      "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year.",
+      "minimumExplain": "Profit is {profit}. Income tax is {tax} thanks to the taxpayer credit of {credit}. A sole trader in a main activity still pays the minimum insurance even when profit is low: {social} social and {health} health, {insurance} in total for the year.",
+      "minimumExplainTie": "With actual expenses the profit is {actualProfit}, with the flat-rate expenses it is {flatProfit}. In both cases income tax is {tax} thanks to the taxpayer credit of {credit}. A sole trader in a main activity still pays the minimum insurance even when profit is low: {social} social and {health} health, {insurance} in total for the year.",
+      "minimumExplainTaxed": "Income tax on a profit of {profit} is {tax}. Social or health insurance is at the statutory minimum, {insurance} for the year, because the assessment base from this profit is below the minimum for a main activity.",
+      "minimumExplainStarting": "New sole traders have a reduced social insurance minimum; the health insurance minimum stays the same.",
+      "minimumSecondaryHint": "In a secondary activity (employment, studies, parental leave) this minimum does not apply.",
+      "minimumSecondaryAction": "Choose a different situation"
     }
   },
   "dashboard": {

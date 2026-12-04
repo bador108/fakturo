@@ -183,6 +183,33 @@ test('equal totals for actual and flat-rate expenses are reported as a tie at th
   assert.equal(big.best.key, 'flatTax')
 })
 
+test('income 175 000 Kč with 60 % flat expenses on main activity is 99 720 Kč', () => {
+  const b = te.calcBreakdown(175_000, te.flatExpenses(175_000, 60), rules)
+  assert.equal(b.profit, 70_000)
+  assert.equal(b.incomeTax, 0)
+  assert.equal(b.social, 60_056)
+  assert.equal(b.health, 39_664)
+  assert.equal(b.total, 99_720)
+  assert.equal(b.socialAtMin, true)
+  assert.equal(b.healthAtMin, true)
+  const starting = te.calcBreakdown(175_000, te.flatExpenses(175_000, 60), rules, { situation: 'starting' })
+  assert.equal(starting.social, 42_896)
+  assert.equal(starting.health, 39_664)
+  assert.equal(starting.incomeTax, 0)
+  assert.equal(starting.total, 82_560)
+  const secondary = te.calcBreakdown(175_000, te.flatExpenses(175_000, 60), rules, { situation: 'secondary' })
+  assert.equal(secondary.social, 0)
+  assert.equal(secondary.socialExempt, true)
+  assert.equal(secondary.health, 4_725)
+  assert.equal(secondary.incomeTax, 10_500)
+  assert.equal(secondary.total, 15_225)
+  const halfYear = te.calcBreakdown(175_000, te.flatExpenses(175_000, 60), rules, { months: 6 })
+  assert.equal(halfYear.social, 30_028)
+  assert.equal(halfYear.health, 19_832)
+  assert.equal(halfYear.incomeTax, 0)
+  assert.equal(halfYear.total, 49_860)
+})
+
 test('every locale has the situation choices, tie message and payment-date basis', () => {
   for (const [locale, m] of Object.entries(messages)) {
     const cz = m.taxEstimate.cz
@@ -190,11 +217,20 @@ test('every locale has the situation choices, tie message and payment-date basis
       assert.ok(cz.situations[s], `${locale} ${s}`)
       assert.ok(cz.situationHints[s], `${locale} hint ${s}`)
     }
-    for (const key of ['tieLabel', 'tieMinimum', 'partialYearNote', 'pendingNote', 'advancesTitle', 'advancesNote', 'socialExempt', 'months', 'monthsHint', 'situation']) assert.ok(cz[key], `${locale} ${key}`)
+    for (const key of ['tieLabel', 'tieMinimum', 'partialYearNote', 'pendingNote', 'advancesTitle', 'advancesNote', 'socialExempt', 'months', 'monthsHint', 'situation', 'minimumExplain', 'minimumExplainTie', 'minimumExplainTaxed', 'minimumExplainStarting', 'minimumSecondaryHint', 'minimumSecondaryAction']) assert.ok(cz[key], `${locale} ${key}`)
     assert.ok(cz.reasons.employed, `${locale} employed`)
     assert.match(cz.rates, /\{socialMinH1\}/, locale)
     assert.match(cz.basis, /\{year\}/, locale)
   }
   assert.doesNotMatch(messages.cs.taxEstimate.cz.basis, /podle data vystavení faktury a stavu zaplaceno/)
   assert.match(messages.cs.taxEstimate.cz.basis, /den, kdy platba přišla/)
+  const explain = messages.cs.taxEstimate.cz
+  assert.match(explain.minimumExplain, /minimální pojištění/)
+  assert.match(explain.minimumExplain, /slevě na poplatníka/)
+  assert.match(explain.minimumExplain, /\{insurance\}/)
+  assert.match(explain.minimumExplainTie, /paušálem/)
+  assert.match(explain.minimumExplainTie, /\{flatProfit\}/)
+  assert.match(explain.minimumSecondaryHint, /vedlejší činnosti/)
+  assert.match(explain.minimumSecondaryHint, /zaměstnání/)
+  assert.match(explain.minimumSecondaryAction, /situaci/)
 })

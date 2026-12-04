@@ -1692,7 +1692,13 @@
       "pendingNote": "<b>{amount}</b> warten noch auf Zahlung. Sie zählen erst als Einnahme, wenn das Geld eingeht. Entscheidend ist der Tag des Zahlungseingangs, was erst nächstes Jahr kommt, gehört ins nächste Jahr.",
       "advancesTitle": "Vorauszahlungen im Jahr und endgültige Beiträge",
       "advancesNote": "Mit den Mindestvorauszahlungen zahlst du im Jahr {total}: Sozialversicherung {social} (bis Juni {h1}, ab Juli {h2} im Monat) und Krankenversicherung {health} (12 × {healthMonthly}). Die endgültigen Beiträge für das Jahr betragen {final}, weil das niedrigere Sozialminimum in der Jahresübersicht für das ganze Jahr gilt und die Krankenversicherung nur einmal im Jahr gerundet wird. Die Differenz von {diff} ist eine Überzahlung, die nach Abgabe der Übersichten auf Antrag erstattet oder mit künftigen Vorauszahlungen verrechnet wird. Die {refund} für Januar bis Juni kannst du bei der ČSSZ schon bis zum 31. 12. {year} zurückfordern.",
-      "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an."
+      "socialExempt": "Der Gewinn aus der Nebentätigkeit liegt unter der Schwelle von {amount}, für dieses Jahr fällt keine Sozialversicherung an.",
+      "minimumExplain": "Der Gewinn beträgt {profit}. Die Einkommensteuer ist {tax} dank der Steuerermäßigung für Steuerpflichtige von {credit}. Bei einer Haupttätigkeit zahlst du die Mindestbeiträge auch bei niedrigem Gewinn: {social} Sozialversicherung und {health} Krankenversicherung, zusammen {insurance} im Jahr.",
+      "minimumExplainTie": "Mit tatsächlichen Ausgaben beträgt der Gewinn {actualProfit}, mit der Pauschale {flatProfit}. In beiden Fällen ist die Einkommensteuer {tax} dank der Steuerermäßigung für Steuerpflichtige von {credit}. Bei einer Haupttätigkeit zahlst du die Mindestbeiträge auch bei niedrigem Gewinn: {social} Sozialversicherung und {health} Krankenversicherung, zusammen {insurance} im Jahr.",
+      "minimumExplainTaxed": "Auf den Gewinn von {profit} entfällt Einkommensteuer von {tax}. Die Sozial- oder Krankenversicherung liegt beim gesetzlichen Minimum, zusammen {insurance} im Jahr, weil die Bemessungsgrundlage aus diesem Gewinn unter dem Minimum für die Haupttätigkeit liegt.",
+      "minimumExplainStarting": "Für neu Selbstständige ist das Sozialversicherungsminimum niedriger, das Minimum der Krankenversicherung bleibt gleich.",
+      "minimumSecondaryHint": "Bei einer Nebentätigkeit (Anstellung, Studium, Elternzeit) gilt dieses Minimum nicht.",
+      "minimumSecondaryAction": "Andere Situation wählen"
     }
   },
   "dashboard": {

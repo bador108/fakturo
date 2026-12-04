@@ -1692,7 +1692,13 @@
       "pendingNote": "<b>{amount}</b> sont en attente de paiement. Ils ne comptent comme revenu qu’à l’encaissement. C’est le jour du paiement qui compte : ce qui arrive l’an prochain appartient à l’an prochain.",
       "advancesTitle": "Acomptes pendant l’année et cotisations définitives",
       "advancesNote": "Avec les acomptes minimaux, vous payez {total} par an : social {social} ({h1} par mois jusqu’en juin, {h2} à partir de juillet) et santé {health} (12 × {healthMonthly}). Les cotisations définitives de l’année s’élèvent à {final}, car le minimum social réduit s’applique à toute l’année dans la déclaration annuelle et l’assurance santé n’est arrondie qu’une fois par an. La différence de {diff} est un trop-perçu, remboursé sur demande ou imputé sur les acomptes suivants après le dépôt des déclarations. Vous pouvez déjà demander à la ČSSZ le remboursement des {refund} de janvier à juin, jusqu’au 31/12/{year}.",
-      "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année."
+      "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année.",
+      "minimumExplain": "Le bénéfice est de {profit}. L'impôt sur le revenu est de {tax} grâce à l'abattement de {credit}. En activité principale, un travailleur indépendant paie toutefois les cotisations minimales même si le bénéfice est faible : {social} de cotisations sociales et {health} d'assurance maladie, soit {insurance} pour l'année.",
+      "minimumExplainTie": "Avec les dépenses réelles, le bénéfice est de {actualProfit}, avec le forfait il est de {flatProfit}. Dans les deux cas, l'impôt sur le revenu est de {tax} grâce à l'abattement de {credit}. En activité principale, un travailleur indépendant paie toutefois les cotisations minimales même si le bénéfice est faible : {social} de cotisations sociales et {health} d'assurance maladie, soit {insurance} pour l'année.",
+      "minimumExplainTaxed": "L'impôt sur un bénéfice de {profit} est de {tax}. Les cotisations sociales ou d'assurance maladie sont au minimum légal, soit {insurance} pour l'année, car l'assiette calculée sur ce bénéfice est inférieure au minimum prévu pour l'activité principale.",
+      "minimumExplainStarting": "Pour un nouvel indépendant, le minimum des cotisations sociales est réduit ; le minimum de l'assurance maladie reste le même.",
+      "minimumSecondaryHint": "En activité secondaire (emploi, études, congé parental), ce minimum ne s'applique pas.",
+      "minimumSecondaryAction": "Choisir une autre situation"
     }
   },
   "dashboard": {
