@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Zap, Users, Building2, BarChart2, Smartphone, Plug } from 'lucide-react'
 import { ProductLinks } from '@/components/seo/ProductLinks'
+import { AppScreenshot } from '@/components/seo/AppScreenshot'
 import { JsonLd, breadcrumbs } from '@/components/seo/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { alternates, localizedPath, OG_IMAGE } from '@/i18n/seo'
@@ -149,6 +150,37 @@ function FunkceContent({ locale }: { locale: Locale }) {
           ))}
         </div>
       </section>
+
+      {locale === 'cs' && (
+        <section style={{ ...cont, maxWidth: 880, padding: '0 32px 96px' }}>
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 24px' }}>Tři situace, ve kterých se Fakturo hodí</h2>
+
+          <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px', letterSpacing: -0.4 }}>OSVČ s pěti klienty</h3>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 20px' }}>
+            Fakturuješ pěti stálým klientům? Tarif Zdarma ti na to stačí: neomezeně faktur, PDF, odeslání e-mailem a QR platba. Odběratele doplníš podle IČO z ARESu, takže jeho údaje nepřepisuješ. Šestého klienta už zvládne až Start. Rozdíly mezi tarify jsou v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>ceníku</Link>.
+          </p>
+          <AppScreenshot
+            src="/landing/app/editor-desktop.webp" width={1800} height={1250} maxWidth={816}
+            alt="Editor faktury ve Fakturu: údaje odběratele s tlačítkem Doplnit z ARESu, tři položky se sazbou 21 %, souhrn se základem daně a DPH a QR platba"
+            caption="Editor faktury: položky, součet a QR platba. Jména a údaje na snímku jsou smyšlené."
+          />
+
+          <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px', letterSpacing: -0.4 }}>Exporty pro účetní</h3>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 20px' }}>
+            Faktury a klienty stáhneš v CSV v každém plánu, každou fakturu v PDF. Od plánu Start přibývá export do Pohody, ISDOC a UBL a odkaz pro účetní: přes něj si podklady stáhne sama, bez přihlášení, a odkaz můžeš kdykoli zrušit. Které funkce jsou v jakém plánu, najdeš v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>porovnání tarifů v ceníku</Link>.
+          </p>
+          <AppScreenshot
+            src="/landing/app/matching-desktop.webp" width={1800} height={1250} maxWidth={816}
+            alt="Nastavení ve Fakturu: párování plateb z bankovního výpisu a export dat do CSV, Pohody XML, ISDOC a UBL s možností vytvořit odkaz pro účetní"
+            caption="Párování plateb z výpisu a export dat v nastavení. Údaje na snímku jsou smyšlené."
+          />
+
+          <h3 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px', letterSpacing: -0.4 }}>Faktík</h3>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+            Faktík je asistent v chatu. Napíšeš, komu a za co chceš fakturovat, a on z toho připraví návrh faktury. Když něco chybí, doptá se. Návrh zkontroluješ a do účtu se uloží jako koncept až po tvém potvrzení.
+          </p>
+        </section>
+      )}
 
       <ProductLinks locale={locale} />
 

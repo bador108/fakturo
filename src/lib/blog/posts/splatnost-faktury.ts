@@ -102,7 +102,7 @@ export const splatnostFaktury: Post = {
     {
       t: 'tip',
       title: 'Splatnost hlídá Fakturo',
-      text: 'Splatnost nastavíš jedním kliknutím na 7, 14 nebo 30 dní. Fakturo pak hlídá, které faktury jsou po splatnosti, páruje platby z výpisu banky a v plánu Pro samo posílá upomínky. [Začni zdarma](/sign-up).',
+      text: 'Splatnost nastavíš jedním kliknutím na 7, 14 nebo 30 dní. Fakturo pak hlídá, které faktury jsou po splatnosti, páruje platby z výpisu banky a v [plánu Pro](/cenik) samo posílá upomínky. [Začni zdarma](/sign-up).',
     },
   ],
 }

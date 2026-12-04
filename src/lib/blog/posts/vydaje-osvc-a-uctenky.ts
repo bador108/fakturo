@@ -63,7 +63,7 @@ export const vydajeOsvc: Post = {
     {
       t: 'tip',
       title: 'Foto účtenky ve Fakturu',
-      text: 'V evidenci výdajů (plány Start a Pro) přiložíš k výdaji fotku nebo PDF. Text z fotky se přečte přímo v telefonu a předvyplní dodavatele, datum a částku. Fotka se pak uloží k výdaji do soukromého úložiště. Údaje si vždy zkontroluj. [Založ účet](/sign-up) a víc si přečti na stránce [Funkce](/funkce).',
+      text: 'V evidenci výdajů ([plány Start a Pro](/cenik)) přiložíš k výdaji fotku nebo PDF. Text z fotky se přečte přímo v telefonu a předvyplní dodavatele, datum a částku. Fotka se pak uloží k výdaji do soukromého úložiště. Údaje si vždy zkontroluj. [Založ účet](/sign-up) a víc si přečti na stránce [Funkce](/funkce).',
     },
   ],
 }

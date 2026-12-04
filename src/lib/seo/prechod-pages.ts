@@ -377,7 +377,7 @@ export const PRECHOD_PAGES: Record<(typeof PRECHOD_PATHS)[number], GuidePage> = 
       'Jak Fakturo dá na PDF faktury QR platbu ve formátu SPD 1.0. Stačí vyplněný IBAN, je to i v plánu zdarma. Výklad formátu je v článku na blogu.',
     h1: 'QR platba na faktuře ve Fakturu',
     intro:
-      'Když má faktura vyplněný IBAN, Fakturo na PDF samo doplní QR kód platby. Klient ho naskenuje v bankovní aplikaci a potvrdí příkaz, aniž by přepisoval účet, částku a variabilní symbol. Jak formát funguje obecně, včetně toho, na co si dát pozor, je v článku [QR platba na faktuře](/blog/qr-platba-na-fakture). Tady je, co přesně umí Fakturo.',
+      'Tahle stránka popisuje, co přesně umí Fakturo s QR platbou na dokladu; obecný výklad formátu je v článku [QR platba na faktuře](/blog/qr-platba-na-fakture) a samostatný kód bez faktury sestavíš v [generátoru QR platby](/generator-qr-platby). Když má faktura vyplněný IBAN, Fakturo na PDF samo doplní QR kód platby. Klient ho naskenuje v bankovní aplikaci a potvrdí příkaz, aniž by přepisoval účet, částku a variabilní symbol.',
     sections: [
       {
         h2: 'Kdy se kód na doklad dostane',

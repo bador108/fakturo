@@ -17,7 +17,7 @@ export const fakturaBezDph: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Níže je, kdy nejsi plátce DPH, jak funguje přenesená daňová povinnost, jak je to se službami a zbožím do zahraničí a s plněními osvobozenými od DPH. Najdeš tu i to, co na fakturu bez DPH napsat, a nejčastější chyby. Cenovka „bez DPH“ v nabídce na fakturu bez DPH sama nestačí.',
+      text: 'Tenhle článek řeší faktury bez české daně, kde je potřeba zvolit správný důvod; běžnou tuzemskou fakturu neplátce DPH popisuje článek [faktura neplátce DPH](/blog/faktura-neplatce-dph). Níže je, kdy nejsi plátce DPH, jak funguje přenesená daňová povinnost, jak je to se službami a zbožím do zahraničí a s plněními osvobozenými od DPH. Najdeš tu i to, co na fakturu bez DPH napsat, a nejčastější chyby. Cenovka „bez DPH“ v nabídce na fakturu bez DPH sama nestačí.',
     },
     { t: 'h2', text: 'Když nejsi plátce DPH' },
     {

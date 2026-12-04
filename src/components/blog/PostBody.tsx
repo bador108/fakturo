@@ -18,6 +18,14 @@ function Inline({ text }: { text: string }) {
         const bold = part.match(/^\*\*([^*]+)\*\*$/)
         if (bold) return <strong key={i} style={{ fontWeight: 600, color: C.fg }}>{bold[1]}</strong>
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link && /\.(pdf|docx|xlsx)$/i.test(link[2])) {
+          // Soubor ke stažení: obyčejný odkaz, ne klientská navigace Next.js.
+          return (
+            <a key={i} href={link[2]} download style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+              {link[1]}
+            </a>
+          )
+        }
         if (link) {
           return (
             <Link key={i} href={link[2]} style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>

@@ -59,6 +59,7 @@ export default async function QrPaymentToolPage({ params: paramsPromise }: { par
         <ToolHero
           title="Generátor QR platby"
           intro="Generátor sestaví QR kód ve formátu QR Platba (SPAYD), který vydala Česká bankovní asociace. Zadáš české číslo účtu nebo IBAN, volitelně částku, variabilní symbol, zprávu a splatnost, a kód stáhneš jako PNG nebo SVG, bez registrace. Aplikace českých bank z něj předvyplní příkaz. Na fakturu ve Fakturu kód nemusíš vkládat: po vyplnění IBAN se doplní sám."
+          note={<>Tenhle nástroj sestaví samostatný kód bez dokladu; kód na faktuře doplní Fakturo samo, jak popisuje stránka <Link href="/qr-platba-na-fakture" style={link}>QR platba na faktuře ve Fakturu</Link>, a obecný výklad formátu je v článku <Link href="/blog/qr-platba-na-fakture" style={link}>QR platba na faktuře</Link>.</>}
         />
         <QrPaymentGenerator />
       </section>

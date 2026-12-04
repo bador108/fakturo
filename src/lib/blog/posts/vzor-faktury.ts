@@ -1,5 +1,13 @@
-import type { Post } from '../types'
+import type { ArticleSource, Post } from '../types'
 import { VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE } from '../sources'
+
+// Údaje z tohoto článku (náležitosti dokladu, identifikace podnikatele, sazby DPH) porovnané se zněním předpisů 4. 12. 2026.
+const CHECKED = '2026-12-04'
+const SOURCES: ArticleSource[] = [
+  { ...VAT_ACT, detail: '§ 29: náležitosti daňového dokladu. § 47: sazby daně, základní 21 % a snížená 12 %.', checked: CHECKED },
+  { ...ACCOUNTING_ACT, detail: '§ 11: náležitosti účetního dokladu včetně podpisového záznamu osoby odpovědné za účetní případ.', checked: CHECKED },
+  { ...CIVIL_CODE, detail: '§ 435: jméno, sídlo a identifikační údaje podnikatele na obchodních listinách.', checked: CHECKED },
+]
 
 export const vzorFaktury: Post = {
   slug: 'vzor-faktury',
@@ -11,16 +19,16 @@ export const vzorFaktury: Post = {
     'Vzor faktury vybereš podle toho, zda jsi plátce DPH, neplátce, nebo žádáš o zálohu. Soubory ve Wordu a Excelu slouží k úpravě, v PDF je vyplněná ukázka. U zahraničí, reverse charge nebo osvobozeného plnění samotný název staženého souboru nestačí, postup se liší.',
   category: 'Základy fakturace',
   published: '2026-10-12',
-  updated: '2026-11-30',
+  updated: '2026-12-04',
   related: ['faktura-neplatce-dph', 'faktura-bez-dph', 'nalezitosti-faktury', 'cislovani-faktur', 'opravny-danovy-doklad-dobropis'],
-  sources: [VAT_ACT, ACCOUNTING_ACT, CIVIL_CODE],
+  sources: SOURCES,
   blocks: [
     // Rozšíření od Fakturo SEO (GSC 24. 11. 2026, body 1 a 9): vlož schválený text do existujících bloků.
     // Posílit šablony PDF/Word/Excel v perexu (první odstavec + description). Typový vzor „faktura plátce DPH“
     // už má sekci, soubory i obrázek níže — nerozdělovat na novou URL, jen doplnit schválený text/soubor.
     {
       t: 'p',
-      text: 'Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Všechny šablony na jednom místě jsou na stránce [šablony faktur ke stažení](/sablony-faktur). Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
+      text: 'Tenhle článek pomáhá vybrat správný vzor a vyplnit ho; kdo chce jen rychlý přehled souborů ke stažení bez výkladu, najde ho na stránce [šablony faktur ke stažení](/sablony-faktur). Vyber vzor podle toho, zda vystavuješ fakturu jako plátce DPH, neplátce nebo žádáš o zálohu. Word a Excel slouží k úpravě, v PDF najdeš vyplněnou ukázku. Hotové PDF z vlastních údajů můžeš vytvořit rovnou v [generátoru faktur bez registrace](/faktura-online-zdarma). Kdy stačí jednorázové PDF a kdy se hodí účet, shrnuje stránka [faktura online zdarma](/faktura-online-zdarma).',
     },
     {
       t: 'downloads',
@@ -36,6 +44,26 @@ export const vzorFaktury: Post = {
         { href: '/blog/vzory/vzor-zalohova-faktura.xlsx', label: 'Zálohová faktura – šablona v Excelu', format: 'Excel' },
         { href: '/blog/vzory/vzor-zalohova-faktura.docx', label: 'Zálohová faktura – šablona ve Wordu', format: 'Word' },
       ],
+    },
+    {
+      t: 'table',
+      caption: 'Soubory ke stažení. Velikosti jsou skutečné velikosti souborů na webu k 4. 12. 2026.',
+      headers: ['Soubor', 'Formát', 'Pro koho', 'Velikost'],
+      rows: [
+        ['[Faktura neplátce DPH](/blog/vzory/vzor-faktura-neplatce-dph.pdf)', 'PDF, vyplněná ukázka', 'Neplátce DPH, běžná tuzemská faktura', '33,1 kB'],
+        ['[Faktura neplátce DPH](/blog/vzory/vzor-faktury-neplatce-dph.docx)', 'Word', 'Neplátce DPH, který chce upravit text a rozvržení', '37,8 kB'],
+        ['[Faktura neplátce DPH](/blog/vzory/vzor-faktury-neplatce-dph.xlsx)', 'Excel se vzorci', 'Neplátce DPH, který chce mít součet položek spočítaný', '7,7 kB'],
+        ['[Faktura plátce DPH](/blog/vzory/vzor-faktura-platce-dph.pdf)', 'PDF, vyplněná ukázka', 'Plátce DPH, daňový doklad s rozpisem DPH', '35,3 kB'],
+        ['[Faktura plátce DPH](/blog/vzory/vzor-faktury-platce-dph.docx)', 'Word', 'Plátce DPH, který chce upravit text a rozvržení', '37,9 kB'],
+        ['[Faktura plátce DPH](/blog/vzory/vzor-faktury-platce-dph.xlsx)', 'Excel, DPH se spočítá samo', 'Plátce DPH, který chce mít základ a DPH spočítané', '8,1 kB'],
+        ['[Zálohová faktura](/blog/vzory/vzor-zalohova-faktura.pdf)', 'PDF, vyplněná ukázka', 'Kdo žádá o platbu předem, zálohová faktura není daňový doklad', '32,9 kB'],
+        ['[Zálohová faktura](/blog/vzory/vzor-zalohova-faktura.docx)', 'Word', 'Kdo žádá o platbu předem a chce upravit text', '37,7 kB'],
+        ['[Zálohová faktura](/blog/vzory/vzor-zalohova-faktura.xlsx)', 'Excel', 'Kdo žádá o platbu předem a chce mít součet spočítaný', '7,9 kB'],
+      ],
+    },
+    {
+      t: 'p',
+      text: 'Poslední kontrola zákonných údajů: 4. 12. 2026. Porovnali jsme náležitosti daňového dokladu (§ 29 zákona o DPH), identifikaci podnikatele na dokladu (§ 435 občanského zákoníku) a sazby DPH, tedy základní 21 % a sníženou 12 % (§ 47 zákona o DPH). Odkazy na předpisy a datum porovnání jsou dole v části Zdroje.',
     },
     { t: 'h2', text: 'Který vzor pro koho' },
     {

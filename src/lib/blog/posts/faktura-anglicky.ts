@@ -88,7 +88,7 @@ export const fakturaAnglicky: Post = {
     {
       t: 'tip',
       title: 'Faktura v angličtině jedním kliknutím',
-      text: 'Ve Fakturu si u každé faktury vybereš jazyk, angličtinu i dalších osm. Popisky, data i texty o DPH se přeloží samy a v plánu Start fakturuješ i v eurech nebo dolarech. [Vyzkoušej to zdarma](/sign-up).',
+      text: 'Ve Fakturu si u každé faktury vybereš jazyk, angličtinu i dalších osm. Popisky, data i texty o DPH se přeloží samy a v [plánu Start](/cenik) fakturuješ i v eurech nebo dolarech. [Vyzkoušej to zdarma](/sign-up).',
     },
   ],
 }

@@ -18,7 +18,7 @@ export const upominkaNezaplacenaFaktura: Post = {
   blocks: [
     {
       t: 'p',
-      text: 'Upomínka nezaplacené faktury má klientovi připomenout číslo dokladu, částku a termín úhrady. Začni stručně a věcně. Rovnou přejdi na [vzor první upomínky](#vzor-prvni-upominky), [druhou upomínku](#vzor-druhe-upominky) nebo [podklad předžalobní výzvy](#vzor-predzalobni-vyzvy). Texty si zkopíruj zdarma a uprav podle skutečné pohledávky.',
+      text: 'Tenhle článek obsahuje vzory upomínek od první po předžalobní výzvu; když klient neplatí ani po nich, pokračuj článkem [vymáhání nezaplacené faktury krok za krokem](/blog/vymahani-nezaplacene-faktury). Upomínka nezaplacené faktury má klientovi připomenout číslo dokladu, částku a termín úhrady. Začni stručně a věcně. Rovnou přejdi na [vzor první upomínky](#vzor-prvni-upominky), [druhou upomínku](#vzor-druhe-upominky) nebo [podklad předžalobní výzvy](#vzor-predzalobni-vyzvy). Texty si zkopíruj zdarma a uprav podle skutečné pohledávky.',
     },
     { t: 'h2', text: 'Kdy poslat první upomínku' },
     {

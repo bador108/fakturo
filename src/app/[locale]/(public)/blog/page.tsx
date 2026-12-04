@@ -25,6 +25,18 @@ const C = {
 }
 const cont = { maxWidth: 1180, margin: '0 auto', padding: '0 32px' }
 
+// Jedna věta ke každé kategorii: co v ní čtenář najde.
+const CATEGORY_NOTES: Record<string, string> = {
+  'Základy fakturace': 'Jak fakturu vystavit, co na ni patří, jak ji číslovat a odkud stáhnout vzor.',
+  'Šablony a nástroje': 'Faktura z mobilu, srovnání fakturačních programů a novinky ve Fakturu.',
+  'DPH': 'Kdy se stát plátcem, jak fakturovat bez DPH nebo do zahraničí a jak opravit daňový doklad.',
+  'Platby a upomínky': 'Splatnost, variabilní symbol, QR platba, párování plateb a postup od upomínky po vymáhání.',
+  'Zakázky a klienti': 'Cenová nabídka, faktura pro fyzickou osobu bez IČO a faktura v angličtině.',
+  'Automatizace': 'Předání dokladů účetní a pravidelná fakturace.',
+  'Daně a odvody': 'Paušální daň, odvody OSVČ a daňová evidence v roce 2026.',
+  'Výdaje': 'Jak evidovat výdaje a hlídat účtenky.',
+}
+
 // Přímý výběr praktického návodu nebo nástroje před seznamem všech článků.
 const START_HERE = [
   { href: '/blog/vzor-faktury', title: 'Vzory faktur ke stažení', text: 'Faktura plátce i neplátce DPH v PDF, Wordu a Excelu.' },
@@ -42,6 +54,9 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
   if (locale !== 'cs') notFound()
   setRequestLocale(locale)
   const groups = postsByCategory()
+  // Nejnovější změna mezi články, které jsou v indexu; stejné datum jde do dateModified v CollectionPage.
+  const indexable = posts.filter(post => !post.noindex)
+  const newest = indexable.map(lastModified).sort().at(-1) ?? ''
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -50,6 +65,7 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
     description: DESCRIPTION,
     url: URL,
     inLanguage: 'cs',
+    dateModified: newest,
     isPartOf: { '@type': 'WebSite', name: 'Fakturo', url: 'https://fakturo.online' },
     mainEntity: {
       '@type': 'ItemList',
@@ -71,10 +87,32 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
         <div style={{ maxWidth: 680 }}>
           <div style={{ fontSize: 12, color: C.primary, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 20 }}>Blog</div>
           <h1 style={{ fontWeight: 600, fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', lineHeight: 1.02, letterSpacing: -3, margin: '0 0 24px' }}>
-            Fakturace srozumitelně
+            Blog o fakturaci pro OSVČ: vzory, DPH a upomínky
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.65, color: C.muted, margin: 0 }}>
             Průvodci fakturací, DPH a daněmi pro OSVČ a malé firmy. Jak vystavit fakturu, co na ni patří, jak fakturovat do zahraničí a jak dostat zaplaceno včas.
+          </p>
+        </div>
+        <div style={{ maxWidth: 680, marginTop: 28 }}>
+          <p style={{ fontSize: 17, lineHeight: 1.7, color: C.fg2, margin: '0 0 16px' }}>
+            Blog je určený hlavně OSVČ a malým firmám v Česku, které vystavují faktury samy nebo je předávají účetní. Jako autor je u článků uveden provozovatel webu Fakturo. Právní a daňová témata opíráme o znění předpisů a oficiální stránky a u zdrojů uvádíme datum, kdy jsme údaje se zdrojem porovnali. Datum aktualizace měníme jen tehdy, když se v článku změní věcný údaj. Texty jsou obecný přehled, ne daňová ani právní rada, a nenahrazují účetní. Články jsou seřazené podle témat: kdo začíná, projde si tři kroky níže, kdo hledá konkrétní věc, skočí rovnou do kategorie. Jak články vznikají, popisuje stránka <Link href="/jak-pisu-navody" style={{ color: C.primary }}>Jak píšeme návody</Link>.
+          </p>
+          <div style={{ padding: '20px 24px', borderRadius: 14, background: C.soft, border: `1px solid ${C.border}` }}>
+            <h2 style={{ fontSize: 20, fontWeight: 600, letterSpacing: -0.4, margin: '0 0 12px' }}>Začni tady: 3 kroky pro začínající OSVČ</h2>
+            <ol style={{ margin: 0, paddingLeft: 22, display: 'grid', gap: 10, fontSize: 16, lineHeight: 1.65, color: C.fg2 }}>
+              <li>
+                První faktura: projdi si návod <Link href="/blog/jak-vystavit-fakturu" style={{ color: C.primary }}>jak vystavit fakturu jako OSVČ</Link> a stáhni si <Link href="/blog/vzor-faktury" style={{ color: C.primary }}>vzor faktury v PDF, Wordu nebo Excelu</Link>.
+              </li>
+              <li>
+                Náležitosti: zkontroluj, co na dokladu nesmí chybět, v článku <Link href="/blog/nalezitosti-faktury" style={{ color: C.primary }}>náležitosti faktury pro plátce i neplátce DPH</Link>.
+              </li>
+              <li>
+                DPH: zjisti, <Link href="/blog/kdy-se-stat-platcem-dph" style={{ color: C.primary }}>kdy se OSVČ musí stát plátcem DPH</Link>. Dokud jsi neplátce, vystavuj doklady podle článku <Link href="/blog/faktura-neplatce-dph" style={{ color: C.primary }}>faktura neplátce DPH</Link>.
+              </li>
+            </ol>
+          </div>
+          <p style={{ fontSize: 14, color: C.muted, margin: '16px 0 0' }}>
+            Naposledy aktualizováno: <time dateTime={newest}>{formatBlogDate(newest)}</time> · {indexable.length} článků
           </p>
         </div>
         <nav aria-label="Kategorie" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 32 }}>
@@ -113,7 +151,10 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
           id={anchorId(group.category)}
           style={{ ...cont, padding: gi === groups.length - 1 ? '0 32px 112px' : '0 32px 56px', scrollMarginTop: 96 }}
         >
-          <h2 style={{ fontSize: 30, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, margin: '0 0 20px' }}>{group.category}</h2>
+          <h2 style={{ fontSize: 30, fontWeight: 600, letterSpacing: -1, lineHeight: 1.2, margin: CATEGORY_NOTES[group.category] ? '0 0 8px' : '0 0 20px' }}>{group.category}</h2>
+          {CATEGORY_NOTES[group.category] && (
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: C.muted, margin: '0 0 20px', maxWidth: 680 }}>{CATEGORY_NOTES[group.category]}</p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {group.posts.map(post => (
               <Link

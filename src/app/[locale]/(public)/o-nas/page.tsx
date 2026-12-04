@@ -91,6 +91,32 @@ function Content() {
         </div>
       </section>
 
+      {/* Doplněk jen pro češtinu: proč Fakturo vzniklo, jak vznikají návody a co produkt neumí. Bez údajů o provozovateli. */}
+      {locale === 'cs' && (
+        <section style={{ ...cont, maxWidth: 880, padding: '0 32px 96px' }}>
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 12px' }}>Proč Fakturo vzniklo</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 40px' }}>
+            Fakturační nástroje bývají příliš složité, drahé nebo nepřehledné, a to bylo důvodem, proč Fakturo vzniklo. V praxi to znamená, že jednu fakturu stáhneš jako PDF bez účtu, tarif Zdarma nemá časový limit a svoje data si můžeš kdykoli exportovat. Jak to vypadá v aplikaci, ukazuje přehled <Link href="/funkce" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>funkcí</Link>, ceny jsou v <Link href="/cenik" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>ceníku</Link>.
+          </p>
+
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 12px' }}>Jak píšeme návody</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 40px' }}>
+            U článků na blogu je jako autor uveden provozovatel webu. U právních a daňových témat odkazujeme na znění předpisů a oficiální stránky a u zdroje uvádíme datum, kdy jsme údaje porovnali. Datum aktualizace měníme jen tehdy, když se v článku změní věcný údaj. Návody jsou obecný přehled, ne daňová ani právní rada, a kontrolu účetním nebo daňovým poradcem zatím neuvádíme. Celý postup je na stránce <Link href="/jak-pisu-navody" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>Jak píšeme návody</Link>.
+          </p>
+
+          <h2 style={{ ...disp, fontSize: 'clamp(1.6rem, 2.6vw, 2.2rem)', letterSpacing: -1, margin: '0 0 12px' }}>Co Fakturo neumí</h2>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            Fakturo je fakturační služba v prohlížeči, ne účetnictví. Za tebe nevede daňovou evidenci a nezaručuje daňovou správnost dokladů; odpovědnost za údaje na faktuře zůstává na tobě.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: '0 0 12px' }}>
+            Nestahuje pohyby z banky. Platby párujeme z výpisu, který nahraješ, a úhradu potvrzuješ ty. Nativní mobilní aplikaci Fakturo nemá, používá se v prohlížeči.
+          </p>
+          <p style={{ fontSize: 17, color: C.muted, lineHeight: 1.7, margin: 0 }}>
+            V zemích, kde je povinná elektronická fakturace přes státní systém, například v Itálii, Polsku nebo Portugalsku, ji Fakturo zatím neposkytuje. Podrobnosti jsou v <Link href="/obchodni-podminky" style={{ color: C.primary, textDecoration: 'underline', textUnderlineOffset: 3 }}>obchodních podmínkách</Link>.
+          </p>
+        </section>
+      )}
+
       {/* Kdo za tím stojí — provozovatel, data, export, ukončení */}
       <section style={{ ...cont, padding: '0 32px 96px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 48, alignItems: 'start' }}>

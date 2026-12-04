@@ -378,7 +378,7 @@ export default function GeneratorPage() {
 
         <div className="grid md:grid-cols-2 gap-5">
           <section className="p-5 bg-fk-surface rounded-fk-card border border-fk-line shadow-fk-card space-y-4">
-            <h2 className="font-semibold text-fk-ink-2">{t('supplier')}</h2>
+            <h3 className="font-semibold text-fk-ink-2">{t('supplier')}</h3>
             <div className="space-y-1">
               <Field label={senderIds.company} value={form.sender_ico} onChange={e => set('sender_ico', e.target.value)} />
               {sender.registry === 'ares' && aresButton('sender', form.sender_ico)}
@@ -398,7 +398,7 @@ export default function GeneratorPage() {
           </section>
 
           <section className="p-5 bg-fk-surface rounded-fk-card border border-fk-line shadow-fk-card space-y-4">
-            <h2 className="font-semibold text-fk-ink-2">{t('customer')}</h2>
+            <h3 className="font-semibold text-fk-ink-2">{t('customer')}</h3>
             <div className="space-y-1">
               <Field label={clientIds.company} value={form.client_ico} onChange={e => set('client_ico', e.target.value)} />
               {sender.registry === 'ares' && aresButton('client', form.client_ico)}
@@ -414,7 +414,7 @@ export default function GeneratorPage() {
 
         <section className="p-5 bg-fk-surface rounded-fk-card border border-fk-line shadow-fk-card space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold text-fk-ink-2">{tf('items')}</h2>
+            <h3 className="font-semibold text-fk-ink-2">{tf('items')}</h3>
             {hasVat ? (
               <div className="flex flex-wrap items-center gap-3">
                 {/* Většina OSVČ plátci DPH nejsou — bez přepínače by generátor vystavil jen daňový doklad */}
