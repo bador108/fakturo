@@ -37,7 +37,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
       locale: 'cs_CZ',
       siteName: 'Fakturo',
       images: [OG_IMAGE],
-      authors: [BASE],
+      authors: [`${BASE}/o-nas`],
       publishedTime: post.published,
       modifiedTime: lastModified(post),
       section: post.category,
