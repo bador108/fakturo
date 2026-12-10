@@ -329,7 +329,7 @@ export default function GeneratorPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8 space-y-6">
+      <section className="max-w-5xl mx-auto px-4 py-8 space-y-6">
         {session.status === 'unavailable' && <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-fk-body"><p>{copy.sessionFailed}</p><button type="button" onClick={() => { void session.verify().catch(() => {}) }} className="mt-2 text-fk-accent-strong underline">{copy.continue}</button></div>}
         {/* Public page information is visible before session verification; only draft data needs the privacy boundary below. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -513,7 +513,7 @@ export default function GeneratorPage() {
         </div>
         {savePrompt.visible === 'bottom' && <div className="pb-8" style={{ marginTop: '-0.75rem' }}><SavePrompt copy={savePrompt.copy} busy={transferring} onSave={() => continueInAccount('save_prompt')} onClose={savePrompt.dismiss} /></div>}
         </fieldset>
-      </main>
+      </section>
     </div>
   )
 }
