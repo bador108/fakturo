@@ -53,9 +53,13 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
   const { locale } = await paramsPromise
   if (locale !== 'cs') notFound()
   setRequestLocale(locale)
-  const groups = postsByCategory()
-  // Nejnovější změna mezi články, které jsou v indexu; stejné datum jde do dateModified v CollectionPage.
+  // Výpis, kategorie, JSON-LD i počet článků vycházejí ze stejného seznamu: jen články, které jsou v indexu.
+  // Článek s noindex zůstává dostupný přímo na své adrese, ale z blogu na něj neodkazujeme.
   const indexable = posts.filter(post => !post.noindex)
+  const groups = postsByCategory()
+    .map(g => ({ ...g, posts: g.posts.filter(post => !post.noindex) }))
+    .filter(g => g.posts.length > 0)
+  // Nejnovější změna mezi články, které jsou v indexu; stejné datum jde do dateModified v CollectionPage.
   const newest = indexable.map(lastModified).sort().at(-1) ?? ''
 
   const collectionJsonLd = {
@@ -69,7 +73,7 @@ export default async function BlogIndexPage({ params: paramsPromise }: { params:
     isPartOf: { '@type': 'WebSite', name: 'Fakturo', url: 'https://fakturo.online' },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: posts.map((post, i) => ({
+      itemListElement: indexable.map((post, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `${URL}/${post.slug}`,
