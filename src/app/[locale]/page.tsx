@@ -160,8 +160,6 @@ function jsonLd(locale: Locale, t: (key: string) => string, faq: { q: string; a:
     softwareApplicationJsonLd({
       locale,
       applicationSubCategory: t('ldSubCategory'),
-      operatingSystem: 'Web browser',
-      inLanguage: country.formatLocale,
       image: 'https://fakturo.online/opengraph-image.png',
       screenshot: 'https://fakturo.online/screenshots/dashboard.png',
       description: t('ldDescription'),
