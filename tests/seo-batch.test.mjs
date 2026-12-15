@@ -226,7 +226,7 @@ test('llms.txt skips noindex articles and /cenik prints the annual prices in sta
   assert.match(cenik, /PRICES\.start\.annual/)
   assert.match(cenik, /PRICES\.pro\.annual/)
   const sitemap = fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8')
-  assert.match(sitemap, /\/cenik', locales: LOCALES, lastModified: PRICING_PAGE_MODIFIED/)
+  assert.match(sitemap, /path: '\/cenik', cs: '2026-12-04', en: '2026-11-17'/)
 })
 
 test('Page titles in search results stay within 60 characters', () => {

@@ -120,8 +120,8 @@ test('Czech-only paths include transition pages and free tools, and appear in th
     assert.ok(CS_ONLY_PATHS.includes(slug), slug)
   }
   const sitemap = fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8')
-  assert.match(sitemap, /PRECHOD_PATHS/)
-  assert.match(sitemap, /TOOL_PATHS/)
+  assert.match(sitemap, /'\/alternativa-k-fakturoidu'/)
+  assert.match(sitemap, /'\/generator-qr-platby'/)
   const llms = fs.readFileSync('src/lib/seo/llms.ts', 'utf8')
   for (const slug of [...PRECHOD_PATHS, ...TOOL_PATHS]) {
     assert.ok(llms.includes(`${slug}`), slug)
