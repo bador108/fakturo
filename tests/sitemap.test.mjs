@@ -5,38 +5,35 @@ import vm from 'node:vm'
 import ts from 'typescript'
 
 const module = { exports: {} }
-const source = ts.transpileModule(fs.readFileSync('src/lib/seo/sitemap-xml.ts', 'utf8'), {
+const source = ts.transpileModule(fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText
-vm.runInNewContext(source, { module, exports: module.exports, Date })
+vm.runInNewContext(source, { module, exports: module.exports, Date, require: () => ({}) })
 const { sitemapXml } = module.exports
 
-test('Plain XML sitemap preserves dates and language alternatives', () => {
-  const xml = sitemapXml([{
-    url: 'https://fakturo.online/', lastModified: '2026-10-19',
-    alternates: { languages: {
-      cs: 'https://fakturo.online/', en: 'https://fakturo.online/en',
-      'x-default': 'https://fakturo.online/',
-    } },
-  }, { url: 'https://fakturo.online/blog/vzor-faktury', lastModified: new Date('2026-10-25') }])
-  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset '))
-  assert.match(xml, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/)
-  assert.match(xml, /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/)
+test('Sitemap is a plain urlset in the madebyjay style: loc and lastmod only', () => {
+  const xml = sitemapXml([
+    { loc: 'https://fakturo.online', lastmod: '2026-12-02' },
+    { loc: 'https://fakturo.online/blog/vzor-faktury', lastmod: '2026-12-04' },
+  ])
+  assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'))
+  assert.ok(xml.endsWith('</urlset>\n'))
   assert.equal((xml.match(/<url>/g) ?? []).length, 2)
-  assert.match(xml, /<lastmod>2026-10-19<\/lastmod>/)
-  assert.match(xml, /<lastmod>2026-10-25<\/lastmod>/)
-  assert.doesNotMatch(xml, /T00:00:00/)
-  assert.match(xml, /<xhtml:link rel="alternate" hreflang="en" href="https:\/\/fakturo.online\/en" \/>/)
-  assert.match(xml, /hreflang="x-default" href="https:\/\/fakturo.online\/"/)
-  assert.doesNotMatch(xml, /<html|<script|text\/xsl|<priority>|<changefreq>/)
+  assert.ok(xml.includes('  <url>\n    <loc>https://fakturo.online</loc>\n    <lastmod>2026-12-02</lastmod>\n  </url>'))
+  assert.match(xml, /<lastmod>2026-12-04<\/lastmod>/)
+  assert.doesNotMatch(xml, /xhtml|hreflang|<priority>|<changefreq>|<html|<script|xml-stylesheet|T00:00:00/)
 })
 
-test('Sitemap escapes XML text and attributes rather than injecting markup', () => {
-  const xml = sitemapXml([{
-    url: 'https://fakturo.online/?a=1&b=<test>',
-    alternates: { languages: { en: 'https://fakturo.online/en?label="A&B\'"' } },
-  }])
-  assert.match(xml, /<loc>https:\/\/fakturo.online\/\?a=1&amp;b=&lt;test&gt;<\/loc>/)
-  assert.match(xml, /href="https:\/\/fakturo.online\/en\?label=&quot;A&amp;B&apos;&quot;"/)
-  assert.doesNotMatch(xml, /<lastmod>|<priority>|<changefreq>/)
+test('Sitemap escapes XML text rather than injecting markup', () => {
+  const xml = sitemapXml([{ loc: 'https://fakturo.online/?a=1&b=<test>', lastmod: '2026-10-19' }])
+  assert.match(xml, /<loc>https:\/\/fakturo\.online\/\?a=1&amp;b=&lt;test&gt;<\/loc>/)
+})
+
+test('Old sitemap serializer is gone and the route serves the new generator', () => {
+  assert.equal(fs.existsSync('src/lib/seo/sitemap-xml.ts'), false)
+  assert.match(fs.readFileSync('src/app/sitemap.xml/route.ts', 'utf8'), /sitemapXml\(\)/)
+  const sitemap = fs.readFileSync('src/lib/seo/sitemap.ts', 'utf8')
+  // Články s noindex se do sitemapy nedostanou, data nejsou datum buildu.
+  assert.match(sitemap, /posts\.filter\(post => !post\.noindex\)/)
+  assert.doesNotMatch(sitemap, /new Date\(\)/)
 })
