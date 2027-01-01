@@ -1658,6 +1658,7 @@
       "notEligible": "non applicable",
       "flatTaxNote": "L’impôt forfaitaire remplace l’impôt sur le revenu et les deux assurances par un seul paiement mensuel ({amount}). Vous vous y inscrivez auprès du centre des impôts.",
       "rates": "Taux {year} : impôt sur le revenu 15 % jusqu’à une base de {threshold} et 23 % au-delà, crédit du contribuable {credit}. Cotisations sociales 29,2 % de 55 % du bénéfice ; acompte minimal pour une activité principale {socialMinH1} jusqu’en juin et {socialMin} à partir de juillet, le minimum annuel étant calculé sur le montant le plus bas pour toute l’année. Assurance santé 13,5 % de 50 % du bénéfice, acompte minimal {healthMin} par mois.",
+      "ratesUniform": "Taux {year} : impôt sur le revenu 15 % jusqu’à une base de {threshold} et 23 % au-delà, crédit du contribuable {credit}. Cotisations sociales 29,2 % de 55 % du bénéfice, acompte minimal pour une activité principale {socialMin} par mois. Assurance santé 13,5 % de 50 % du bénéfice, acompte minimal {healthMin} par mois.",
       "basis": "Les revenus sont les factures payées émises en {year}. Pour l’impôt et les cotisations, c’est pourtant le jour de réception du paiement qui compte, et nous n’enregistrons pas encore la date de paiement. Une facture émise en décembre et payée en janvier peut donc être comptée dans la mauvaise année. Les factures impayées ne sont pas comptées.",
       "flatOptions": {
         "30": "30 % (revenus locatifs)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "<b>{amount}</b> sont en attente de paiement. Ils ne comptent comme revenu qu’à l’encaissement. C’est le jour du paiement qui compte : ce qui arrive l’an prochain appartient à l’an prochain.",
       "advancesTitle": "Acomptes pendant l’année et cotisations définitives",
       "advancesNote": "Avec les acomptes minimaux, vous payez {total} par an : social {social} ({h1} par mois jusqu’en juin, {h2} à partir de juillet) et santé {health} (12 × {healthMonthly}). Les cotisations définitives de l’année s’élèvent à {final}, car le minimum social réduit s’applique à toute l’année dans la déclaration annuelle et l’assurance santé n’est arrondie qu’une fois par an. La différence de {diff} est un trop-perçu, remboursé sur demande ou imputé sur les acomptes suivants après le dépôt des déclarations. Vous pouvez déjà demander à la ČSSZ le remboursement des {refund} de janvier à juin, jusqu’au 31/12/{year}.",
+      "advancesNoteUniform": "Avec les acomptes minimaux, vous payez {total} par an : social {social} (12 × {h2}) et santé {health} (12 × {healthMonthly}). Les cotisations définitives de l’année s’élèvent à {final}, car elles ne sont arrondies qu’une fois par an. La différence de {diff} est régularisée après le dépôt des déclarations.",
       "socialExempt": "Le bénéfice de l’activité secondaire est inférieur au seuil de {amount} : aucune cotisation sociale n’est due pour cette année."
     }
   },

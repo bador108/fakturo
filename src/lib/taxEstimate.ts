@@ -1,4 +1,11 @@
-// Orientační odhad daně z příjmů a odvodů OSVČ, bez dalších slev. Čísla platí pro rok 2026.
+// Orientační odhad daně z příjmů a odvodů OSVČ, bez dalších slev. Pravidla pro roky 2026 a 2027.
+// 2027 (ověřeno 1. 1. 2027):
+// - ČSSZ: https://www.cssz.gov.cz/zmena-vyse-minimalnich-zaloh-osvc-v-roce-2024
+// - VZP: https://www.vzp.cz/platci/informace/osvc/zalohy-na-pojistne/minimalni-vyse-zaloh
+// - Průměrná mzda 51 663 Kč podle nařízení vlády č. 177/2026 Sb.
+// - Paušální daň: tisková zpráva Finanční správy ze 3. 12. 2026
+//   https://www.svaz-ucetnich.cz/aktuality/tiskova-zprava-financni-spravy-pausalni-dan-2027-nove-zalohy-a-moznost-vyuzit-rezim-eet-off
+// 2026:
 // Zdroje (ověřeno 22. 11. 2026):
 // - ČSSZ: https://www.cssz.gov.cz/zmena-vyse-minimalnich-zaloh-osvc-v-roce-2024 (tabulka pro rok 2026)
 //   a https://www.cssz.gov.cz/-/informace-pro-osvc-o-zmene-pojistneho-na-duchodove-pojisteni-od-1-7-2026:
@@ -44,6 +51,7 @@ export interface TaxRules {
 }
 
 const AVERAGE_WAGE_2026 = 48_967
+const AVERAGE_WAGE_2027 = 51_663
 
 export const RULES: Record<number, TaxRules> = {
   2026: {
@@ -74,9 +82,34 @@ export const RULES: Record<number, TaxRules> = {
     flatTaxMonthly: [9_162, 16_745, 27_139],
     flatTaxLimits: [1_000_000, 1_500_000, 2_000_000],
   },
+  2027: {
+    year: 2027,
+    averageWage: AVERAGE_WAGE_2027,
+    incomeTaxRate: 0.15,
+    higherTaxRate: 0.23,
+    higherTaxThreshold: 36 * AVERAGE_WAGE_2027,
+    taxpayerCredit: 30_840,
+    social: {
+      rate: 0.292,
+      baseShare: 0.55,
+      maxBase: 48 * AVERAGE_WAGE_2027,
+      minBaseMonthly: 18_083,
+      minMonthly: 5_281,
+      minAdvances: [{ months: 12, amount: 5_281 }],
+      startingMinBaseMonthly: 12_916,
+      startingMinMonthly: 3_772,
+      secondaryMinBaseMonthly: 5_683,
+      secondaryMinMonthly: 1_660,
+      decisiveAmount: 123_991,
+    },
+    health: { rate: 0.135, baseShare: 0.5, minMonthly: 3_488, minBaseMonthly: AVERAGE_WAGE_2027 / 2 },
+    // Základní paušální daň bez dobrovolné přirážky za režim EET OFF.
+    flatTaxMonthly: [9_661, 16_745, 27_139],
+    flatTaxLimits: [1_000_000, 1_500_000, 2_000_000],
+  },
 }
 
-export const LATEST_RULES_YEAR = 2026
+export const LATEST_RULES_YEAR = 2027
 
 export function rulesFor(year: number): { rules: TaxRules; exact: boolean } {
   const exact = year in RULES

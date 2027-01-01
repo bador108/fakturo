@@ -1658,6 +1658,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "El impuesto único sustituye al impuesto sobre la renta y a ambos seguros por un único pago mensual ({amount}). Te das de alta para ello en la Agencia Tributaria.",
       "rates": "Tipos {year}: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima, deducción por contribuyente {credit}. Seguridad social 29,2 % del 55 % del beneficio; anticipo mínimo en actividad principal {socialMinH1} hasta junio y {socialMin} desde julio, y el mínimo anual se calcula con el importe más bajo para todo el año. Seguro médico 13,5 % del 50 % del beneficio, anticipo mínimo {healthMin} al mes.",
+      "ratesUniform": "Tipos {year}: impuesto sobre la renta del 15 % hasta una base de {threshold} y del 23 % por encima, deducción por contribuyente {credit}. Seguridad social 29,2 % del 55 % del beneficio; anticipo mínimo en actividad principal {socialMin} al mes. Seguro médico 13,5 % del 50 % del beneficio, anticipo mínimo {healthMin} al mes.",
       "basis": "Los ingresos son facturas cobradas con fecha de emisión en {year}. Para el impuesto y las cotizaciones, sin embargo, cuenta el día en que llegó el pago, y todavía no guardamos la fecha de cobro. Una factura emitida en diciembre y cobrada en enero puede acabar en el año equivocado. Las facturas sin cobrar no se cuentan.",
       "flatOptions": {
         "30": "30 % (ingresos por alquiler)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "Hay <b>{amount}</b> pendientes de cobro. No cuentan como ingreso hasta que llegue el dinero. Cuenta el día del cobro: lo que llegue el año que viene pertenece al año que viene.",
       "advancesTitle": "Anticipos durante el año y cotización final",
       "advancesNote": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} ({h1} al mes hasta junio, {h2} desde julio) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque el mínimo social más bajo se aplica a todo el año en la declaración anual y el seguro médico se redondea solo una vez al año. La diferencia de {diff} es un pago en exceso que se devuelve a petición o se descuenta de los siguientes anticipos tras presentar las declaraciones. Puedes pedir ya a la ČSSZ la devolución de los {refund} de enero a junio, hasta el 31/12/{year}.",
+      "advancesNoteUniform": "Con los anticipos mínimos pagas {total} al año: seguridad social {social} (12 × {h2}) y seguro médico {health} (12 × {healthMonthly}). La cotización final del año es {final}, porque se redondea solo una vez al año. La diferencia de {diff} se regulariza tras presentar las declaraciones.",
       "socialExempt": "El beneficio de la actividad secundaria está por debajo del umbral de {amount}, así que este año no se paga seguridad social."
     }
   },

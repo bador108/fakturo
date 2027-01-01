@@ -198,3 +198,27 @@ test('every locale has the situation choices, tie message and payment-date basis
   assert.doesNotMatch(messages.cs.taxEstimate.cz.basis, /podle data vystavení faktury a stavu zaplaceno/)
   assert.match(messages.cs.taxEstimate.cz.basis, /den, kdy platba přišla/)
 })
+
+test('2027 rules use current minimum insurance and flat tax, preserving 2026', () => {
+  const current = te.rulesFor(2027)
+  assert.equal(current.exact, true)
+  const r = current.rules
+  assert.equal(r.year, 2027)
+  assert.equal(te.rulesFor(2026).rules.year, 2026)
+  const zero = te.calcBreakdown(0, 0, r)
+  assert.equal(zero.social, Math.ceil(12 * 18_083 * 0.292))
+  assert.equal(zero.health, 41_848) // ceil(12 * 25 831,5 * 0,135)
+  const adv = te.minimumAdvances(r)
+  assert.equal(adv.social, 12 * 5_281)
+  assert.equal(adv.health, 12 * 3_488)
+  assert.equal(adv.socialRefundH1, 0)
+  assert.equal(te.calcFlatTax(300_000, false, 60, r).yearly, 12 * 9_661)
+  assert.equal(te.calcBreakdown(123_990, 0, r, { situation: 'secondary' }).socialExempt, true)
+  assert.equal(te.calcBreakdown(123_991, 0, r, { situation: 'secondary' }).socialExempt, false)
+  assert.equal(r.higherTaxThreshold, 36 * 51_663)
+  for (const [locale, m] of Object.entries(messages)) {
+    assert.ok(m.taxEstimate.cz.ratesUniform.includes('{socialMin}'), locale)
+    assert.ok(m.taxEstimate.cz.advancesNoteUniform.includes('{total}'), locale)
+    assert.ok(!m.taxEstimate.cz.ratesUniform.includes('{socialMinH1}'), locale)
+  }
+})

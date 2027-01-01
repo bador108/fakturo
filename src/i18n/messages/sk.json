@@ -1658,6 +1658,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "Paušálna daň nahrádza daň z príjmu a obe poistné platby jednou mesačnou platbou ({amount}). Zaregistrovať sa na ňu môžete na daňovom úrade.",
       "rates": "Sadzby {year}: daň z príjmov 15 % do {threshold} základu a 23 % nad ním, zľava na poplatníka {credit}. Sociálne poistenie 29,2 % z 55 % zisku, minimálny preddavok pri hlavnej činnosti {socialMinH1} do júna a {socialMin} od júla; ročné minimum sa počíta z nižšej sumy za celý rok. Zdravotné 13,5 % z 50 % zisku, minimálny preddavok {healthMin} mesačne.",
+      "ratesUniform": "Sadzby {year}: daň z príjmov 15 % do {threshold} základu a 23 % nad ním, zľava na poplatníka {credit}. Sociálne poistenie 29,2 % z 55 % zisku, minimálny preddavok pri hlavnej činnosti {socialMin} mesačne. Zdravotné 13,5 % z 50 % zisku, minimálny preddavok {healthMin} mesačne.",
       "basis": "Príjmy sú zaplatené faktúry s dátumom vystavenia v roku {year}. Pre daň aj poistné však rozhoduje deň, keď platba prišla, a dátum zaplatenia zatiaľ neukladáme. Faktúra vystavená v decembri a zaplatená v januári sa preto môže započítať do iného roka. Nezaplatené faktúry sa nepočítajú.",
       "flatOptions": {
         "30": "30 % (príjmy z prenájmu)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "Na zaplatenie čaká <b>{amount}</b>. Do príjmov sa nepočíta, kým peniaze neprídu. Rozhoduje deň prijatia platby, takže čo príde až budúci rok, patrí do budúceho roka.",
       "advancesTitle": "Preddavky počas roka a konečné poistné",
       "advancesNote": "Na minimálnych preddavkoch zaplatíte za rok {total}: sociálne {social} (do júna {h1}, od júla {h2} mesačne) a zdravotné {health} (12 × {healthMonthly}). Konečné poistné za rok je {final}, pretože nižšie sociálne minimum sa v prehľade počíta za celý rok a zdravotné sa zaokrúhľuje len raz za rok. Rozdiel {diff} je preplatok, ktorý sa po podaní prehľadov vracia na žiadosť alebo započíta na ďalšie preddavky. O vrátenie {refund} za január až jún môžete ČSSZ požiadať už do 31. 12. {year}.",
+      "advancesNoteUniform": "Na minimálnych preddavkoch zaplatíte za rok {total}: sociálne {social} (12 × {h2}) a zdravotné {health} (12 × {healthMonthly}). Konečné poistné za rok je {final}, pretože sa zaokrúhľuje iba raz za rok. Rozdiel {diff} sa vyrovná po podaní prehľadov.",
       "socialExempt": "Zisk z vedľajšej činnosti je pod rozhodnou sumou {amount}, sociálne poistenie sa za tento rok neplatí."
     }
   },

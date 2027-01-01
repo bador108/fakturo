@@ -166,7 +166,7 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
           <div className="mt-4 rounded-2xl border border-slate-100 bg-white p-5 text-xs text-slate-500 leading-relaxed shadow-sm">
             <p className="font-medium text-slate-700">{t('cz.advancesTitle')}</p>
             <p className="mt-1">
-              {t('cz.advancesNote', {
+              {t(rules.social.minAdvances.length > 1 ? 'cz.advancesNote' : 'cz.advancesNoteUniform', {
                 social: fmt(advances.social), health: fmt(advances.health), total: fmt(advances.total),
                 final: fmt(finalMinimum), diff: fmt(advances.total - finalMinimum), refund: fmt(advances.socialRefundH1),
                 h1: fmt(rules.social.minAdvances[0].amount), h2: fmt(rules.social.minMonthly), healthMonthly: fmt(rules.health.minMonthly), year,
@@ -295,7 +295,7 @@ export function TaxEstimateClient({ isPaidPlan, year, yearFraction, data }: Prop
         </div>
 
         <div className="text-xs text-slate-400 leading-relaxed space-y-1 pb-6">
-          <p>{t('cz.rates', { year: rules.year, threshold: fmt(rules.higherTaxThreshold), credit: fmt(rules.taxpayerCredit), socialMinH1: fmt(rules.social.minAdvances[0].amount), socialMin: fmt(rules.social.minMonthly), healthMin: fmt(rules.health.minMonthly) })}</p>
+          <p>{t(rules.social.minAdvances.length > 1 ? 'cz.rates' : 'cz.ratesUniform', { year: rules.year, threshold: fmt(rules.higherTaxThreshold), credit: fmt(rules.taxpayerCredit), socialMinH1: fmt(rules.social.minAdvances[0].amount), socialMin: fmt(rules.social.minMonthly), healthMin: fmt(rules.health.minMonthly) })}</p>
           <p>{t('cz.basis', { year })}</p>
         </div>
         </div>

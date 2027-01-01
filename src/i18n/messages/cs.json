@@ -1808,6 +1808,7 @@
       "notEligible": "nelze",
       "flatTaxNote": "Paušální daň nahrazuje daň z příjmů i obě pojištění jednou měsíční platbou ({amount}). Vstup do režimu se oznamuje finančnímu úřadu.",
       "rates": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku, minimální záloha při hlavní činnosti {socialMinH1} do června a {socialMin} od července; roční minimum se počítá z nižší částky za celý rok. Zdravotní 13,5 % z 50 % zisku, minimální záloha {healthMin} měsíčně.",
+      "ratesUniform": "Sazby {year}: daň z příjmů 15 % do {threshold} základu a 23 % nad ním, sleva na poplatníka {credit}. Sociální pojištění 29,2 % z 55 % zisku, minimální záloha při hlavní činnosti {socialMin} měsíčně. Zdravotní 13,5 % z 50 % zisku, minimální záloha {healthMin} měsíčně.",
       "basis": "Příjmy jsou zaplacené faktury s datem vystavení v roce {year}. Pro daň i pojistné ale rozhoduje den, kdy platba přišla, a datum zaplacení zatím neukládáme. Faktura vystavená v prosinci a zaplacená v lednu se proto může započítat do jiného roku. Nezaplacené faktury se nepočítají.",
       "flatOptions": {
         "30": "30 % (příjmy z nájmu)",
@@ -1842,6 +1843,7 @@
       "pendingNote": "Na zaplacení čeká <b>{amount}</b>. Do příjmů se nepočítá, dokud peníze nepřijdou. Rozhoduje den přijetí platby, takže co přijde až v příštím roce, patří do příštího roku.",
       "advancesTitle": "Zálohy během roku a konečné pojistné",
       "advancesNote": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (do června {h1}, od července {h2} měsíčně) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože nižší sociální minimum se v přehledu počítá za celý rok a zdravotní se zaokrouhluje jen jednou za rok. Rozdíl {diff} je přeplatek, který se po podání přehledů vrací na žádost nebo započte na další zálohy. O vrácení {refund} za leden až červen můžeš ČSSZ požádat už do 31. 12. {year}.",
+      "advancesNoteUniform": "Na minimálních zálohách zaplatíš za rok {total}: sociální {social} (12 × {h2}) a zdravotní {health} (12 × {healthMonthly}). Konečné pojistné za rok je {final}, protože se zaokrouhluje jen jednou za rok. Rozdíl {diff} se vypořádá po podání přehledů.",
       "socialExempt": "Zisk z vedlejší činnosti je pod rozhodnou částkou {amount}, sociální pojištění se za tento rok neplatí."
     }
   },
