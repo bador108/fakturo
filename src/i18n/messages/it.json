@@ -1658,6 +1658,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "L’imposta forfettaria sostituisce l’imposta sul reddito e entrambe le assicurazioni con un unico pagamento mensile ({amount}). Per aderirvi, devi registrarti presso l’ufficio delle imposte.",
       "rates": "Aliquote {year}: imposta sul reddito 15 % fino a una base di {threshold} e 23 % oltre, credito d’imposta {credit}. Contributi sociali 29,2 % del 55 % dell’utile; acconto minimo per l’attività principale {socialMinH1} fino a giugno e {socialMin} da luglio, e il minimo annuale si calcola sull’importo più basso per tutto l’anno. Contributi sanitari 13,5 % del 50 % dell’utile, acconto minimo {healthMin} al mese.",
+      "ratesUniform": "Aliquote {year}: imposta sul reddito 15 % fino a una base di {threshold} e 23 % oltre, credito d’imposta {credit}. Contributi sociali 29,2 % del 55 % dell’utile; acconto minimo per l’attività principale {socialMin} al mese. Contributi sanitari 13,5 % del 50 % dell’utile, acconto minimo {healthMin} al mese.",
       "basis": "Il reddito sono le fatture pagate con data di emissione nel {year}. Per imposte e contributi, però, conta il giorno in cui è arrivato il pagamento, e la data di pagamento non la salviamo ancora. Una fattura emessa a dicembre e pagata a gennaio può quindi finire nell’anno sbagliato. Le fatture non pagate non vengono conteggiate.",
       "flatOptions": {
         "30": "30% (reddito da locazione)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "<b>{amount}</b> sono in attesa di pagamento. Non contano come reddito finché il denaro non arriva. Conta il giorno dell’incasso: ciò che arriva l’anno prossimo appartiene all’anno prossimo.",
       "advancesTitle": "Acconti durante l’anno e contributi definitivi",
       "advancesNote": "Con gli acconti minimi paghi {total} all’anno: sociali {social} ({h1} al mese fino a giugno, {h2} da luglio) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché il minimo sociale più basso si applica a tutto l’anno nel riepilogo annuale e i contributi sanitari si arrotondano una sola volta l’anno. La differenza di {diff} è un’eccedenza, rimborsata su richiesta o compensata con gli acconti successivi dopo la presentazione dei riepiloghi. Puoi già chiedere alla ČSSZ il rimborso dei {refund} da gennaio a giugno, entro il 31/12/{year}.",
+      "advancesNoteUniform": "Con gli acconti minimi paghi {total} all’anno: sociali {social} (12 × {h2}) e sanitari {health} (12 × {healthMonthly}). I contributi definitivi dell’anno sono {final}, perché vengono arrotondati una sola volta all’anno. La differenza di {diff} viene conguagliata dopo la presentazione dei riepiloghi.",
       "socialExempt": "L’utile dell’attività secondaria è sotto la soglia di {amount}, quindi quest’anno non si pagano contributi sociali."
     }
   },

@@ -9,11 +9,17 @@ export const LATE_PAYMENT_RATES_2026 = {
 
 export const COLLECTION_COST_PAUSHAL = 1200
 
-export type HalfYear = keyof typeof LATE_PAYMENT_RATES_2026
+// Přidání období 2027. Název původní konstanty zůstává kvůli kompatibilitě.
+export const LATE_PAYMENT_RATES = {
+  ...LATE_PAYMENT_RATES_2026,
+  h1_2027: { repo: 4, interest: 12, label: '1. pololetí 2027' },
+} as const
+
+export type HalfYear = keyof typeof LATE_PAYMENT_RATES
 
 export function interestForPeriod(amount: number, days: number, half: HalfYear): number {
   if (!Number.isFinite(amount) || !Number.isFinite(days) || amount < 0 || days < 0) return NaN
-  const rate = LATE_PAYMENT_RATES_2026[half].interest / 100
+  const rate = LATE_PAYMENT_RATES[half].interest / 100
   return Math.round(((amount * rate * days) / 365) * 100) / 100
 }
 

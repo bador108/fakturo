@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 import {
   COLLECTION_COST_PAUSHAL,
-  LATE_PAYMENT_RATES_2026,
+  LATE_PAYMENT_RATES,
   type HalfYear,
   interestForPeriod,
   paymentTimelineSentence,
@@ -39,14 +39,14 @@ export function LatePaymentCalculator() {
   const delay = Number(String(days).replace(',', '.'))
   const valid = Number.isFinite(value) && value >= 0 && Number.isFinite(delay) && delay >= 0 && delay <= 4000
   const interest = valid ? interestForPeriod(value, delay, half) : NaN
-  const rate = LATE_PAYMENT_RATES_2026[half]
+  const rate = LATE_PAYMENT_RATES[half]
   const paidOn = formatDatePlus(due, valid ? delay : 0)
 
   return (
     <aside style={{ margin: '8px 0 32px', padding: '20px 22px', borderRadius: 14, border: `1px solid ${C.border}`, background: C.soft }}>
       <div style={{ fontSize: 16, fontWeight: 600, color: C.fg, marginBottom: 6 }}>Kalkulačka úroku z prodlení a splatnosti</div>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: C.muted, margin: '0 0 16px' }}>
-        Spočítá zákonný úrok z prodlení pro rok 2026 podle vzorce z článku: dlužná částka × roční sazba × počet dní / 365.
+        Spočítá zákonný úrok z prodlení pro rok 2026 a 1. pololetí 2027 podle vzorce z článku: dlužná částka × roční sazba × počet dní / 365.
         Sazba je repo sazba ČNB k prvnímu dni pololetí, v němž prodlení začalo, plus 8 procentních bodů.
       </p>
       <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
@@ -88,7 +88,7 @@ export function LatePaymentCalculator() {
       <fieldset style={{ border: 0, margin: '16px 0 0', padding: 0 }}>
         <legend style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Prodlení začalo</legend>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {(['h1', 'h2'] as const).map(value => (
+          {(['h1', 'h2', 'h1_2027'] as const).map(value => (
             <button
               key={value}
               type="button"
@@ -105,7 +105,7 @@ export function LatePaymentCalculator() {
                 cursor: 'pointer',
               }}
             >
-              {LATE_PAYMENT_RATES_2026[value].label} ({String(LATE_PAYMENT_RATES_2026[value].interest).replace('.', ',')} %)
+              {LATE_PAYMENT_RATES[value].label} ({String(LATE_PAYMENT_RATES[value].interest).replace('.', ',')} %)
             </button>
           ))}
         </div>
@@ -137,7 +137,7 @@ export function LatePaymentCalculator() {
         )}
       </div>
       <p style={{ fontSize: 13, lineHeight: 1.6, color: C.muted, margin: '12px 0 0' }}>
-        Výpočet je orientační. Sazbu i počítání času ověř podle konkrétní pohledávky a zdrojů v článku. Zvýšení repo sazby od 6. 11. 2026 na 4,00 % už začaté prodlení ve 2. pololetí 2026 nemění.
+        Výpočet je orientační. Sazbu i počítání času ověř podle konkrétní pohledávky a zdrojů v článku. Zvýšení repo sazby od 6. 11. 2026 na 4,00 % už začaté prodlení ve 2. pololetí 2026 nemění. Pro prodlení, které začne v 1. pololetí 2027, je zákonný úrok 12 % ročně (repo 4 % + 8 p. b.).
       </p>
     </aside>
   )

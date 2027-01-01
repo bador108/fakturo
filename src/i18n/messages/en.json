@@ -1701,6 +1701,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "The flat tax replaces income tax and both insurances with one monthly payment ({amount}). You register for it with the tax office.",
       "rates": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit; the minimum advance for a main activity is {socialMinH1} until June and {socialMin} from July, and the yearly minimum uses the lower amount for the whole year. Health insurance is 13.5% of 50% of profit, minimum advance {healthMin} a month.",
+      "ratesUniform": "Rates for {year}: income tax 15% up to a base of {threshold} and 23% above it, taxpayer credit {credit}. Social insurance is 29.2% of 55% of profit; the minimum advance for a main activity is {socialMin} a month. Health insurance is 13.5% of 50% of profit, minimum advance {healthMin} a month.",
       "basis": "Income means paid invoices issued in {year}. For tax and insurance, though, what counts is the day the payment arrived, and we don’t store the payment date yet. An invoice issued in December and paid in January can therefore land in the wrong year. Unpaid invoices aren’t counted.",
       "flatOptions": {
         "30": "30% (rental income)",
@@ -1735,6 +1736,7 @@
       "pendingNote": "<b>{amount}</b> is awaiting payment. It isn’t counted as income until the money arrives. What counts is the day the payment comes in, so anything paid next year belongs to next year.",
       "advancesTitle": "Advances during the year vs. final insurance",
       "advancesNote": "On minimum advances you pay {total} a year: social {social} ({h1} a month until June, {h2} from July) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because the lower social minimum is applied to the whole year in the annual statement and health insurance is rounded only once a year. The difference of {diff} is an overpayment that is refunded on request or credited to future advances after you file the statements. You can already ask ČSSZ to refund the {refund} for January to June, by 31 Dec {year}.",
+      "advancesNoteUniform": "On minimum advances you pay {total} a year: social {social} (12 × {h2}) and health {health} (12 × {healthMonthly}). The final insurance for the year is {final}, because it is rounded only once a year. The difference of {diff} is settled after you file the annual statements.",
       "socialExempt": "Profit from the side activity is below the threshold of {amount}, so no social insurance is due for this year."
     }
   },

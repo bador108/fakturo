@@ -1658,6 +1658,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "Podatek liniowy zastępuje podatek dochodowy i oba rodzaje ubezpieczeń jedną miesięczną opłatą ({amount}). Rejestrujesz się w tym systemie w urzędzie skarbowym.",
       "rates": "Stawki {year}: podatek dochodowy 15 % do podstawy {threshold} i 23 % powyżej, ulga dla podatnika {credit}. Ubezpieczenie społeczne 29,2 % z 55 % zysku; minimalna zaliczka przy działalności głównej {socialMinH1} do czerwca i {socialMin} od lipca, a minimum roczne liczy się z niższej kwoty za cały rok. Zdrowotne 13,5 % z 50 % zysku, minimalna zaliczka {healthMin} miesięcznie.",
+      "ratesUniform": "Stawki {year}: podatek dochodowy 15 % do podstawy {threshold} i 23 % powyżej, ulga dla podatnika {credit}. Ubezpieczenie społeczne 29,2 % z 55 % zysku; minimalna zaliczka przy działalności głównej {socialMin} miesięcznie. Zdrowotne 13,5 % z 50 % zysku, minimalna zaliczka {healthMin} miesięcznie.",
       "basis": "Przychody to opłacone faktury z datą wystawienia w {year}. Dla podatku i składek liczy się jednak dzień wpływu płatności, a daty zapłaty jeszcze nie zapisujemy. Faktura wystawiona w grudniu i opłacona w styczniu może więc trafić do niewłaściwego roku. Nieopłacone faktury nie są liczone.",
       "flatOptions": {
         "30": "30% (dochód z wynajmu)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "Na zapłatę czeka <b>{amount}</b>. Nie liczy się do przychodów, dopóki pieniądze nie wpłyną. Liczy się dzień wpływu płatności, więc to, co wpłynie w przyszłym roku, należy do przyszłego roku.",
       "advancesTitle": "Zaliczki w ciągu roku a składki ostateczne",
       "advancesNote": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (do czerwca {h1}, od lipca {h2} miesięcznie) i zdrowotne {health} (12 × {healthMonthly}). Ostateczne składki za rok wynoszą {final}, bo niższe minimum społeczne liczy się w rocznym zestawieniu za cały rok, a zdrowotne zaokrągla się tylko raz w roku. Różnica {diff} to nadpłata, która po złożeniu zestawień jest zwracana na wniosek lub zaliczana na kolejne zaliczki. O zwrot {refund} za styczeń–czerwiec możesz poprosić ČSSZ już do 31.12.{year}.",
+      "advancesNoteUniform": "Na minimalnych zaliczkach zapłacisz w roku {total}: społeczne {social} (12 × {h2}) i zdrowotne {health} (12 × {healthMonthly}). Końcowe składki za rok wynoszą {final}, bo zaokrągla się je tylko raz w roku. Różnica {diff} zostanie rozliczona po złożeniu rozliczeń rocznych.",
       "socialExempt": "Zysk z działalności dodatkowej jest poniżej progu {amount}, więc za ten rok nie płaci się ubezpieczenia społecznego."
     }
   },

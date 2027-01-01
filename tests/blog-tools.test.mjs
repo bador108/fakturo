@@ -75,3 +75,9 @@ test('Every image used in blog articles exists in public/', () => {
   }
   assert.deepEqual(missing, [])
 })
+
+test('Late-payment interest for the first half of 2027 is 12 %', () => {
+  assert.equal(late.LATE_PAYMENT_RATES.h1_2027.interest, 12)
+  assert.equal(late.interestForPeriod(50_000, 30, 'h1_2027'), 493.15)
+  assert.equal(late.interestForPeriod(50_000, 30, 'h2'), 482.88)
+})

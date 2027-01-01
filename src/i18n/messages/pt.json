@@ -1658,6 +1658,7 @@
       "notEligible": "n/a",
       "flatTaxNote": "O imposto único substitui o imposto sobre o rendimento e os dois seguros por um único pagamento mensal ({amount}). Inscreves-te junto da administração fiscal.",
       "rates": "Taxas {year}: imposto sobre o rendimento de 15 % até uma base de {threshold} e 23 % acima, crédito do contribuinte {credit}. Segurança social 29,2 % de 55 % do lucro; adiantamento mínimo na atividade principal {socialMinH1} até junho e {socialMin} desde julho, e o mínimo anual é calculado com o valor mais baixo para todo o ano. Saúde 13,5 % de 50 % do lucro, adiantamento mínimo {healthMin} por mês.",
+      "ratesUniform": "Taxas {year}: imposto sobre o rendimento de 15 % até uma base de {threshold} e 23 % acima, crédito do contribuinte {credit}. Segurança social 29,2 % de 55 % do lucro; adiantamento mínimo na atividade principal {socialMin} por mês. Saúde 13,5 % de 50 % do lucro, adiantamento mínimo {healthMin} por mês.",
       "basis": "Os rendimentos são faturas pagas com data de emissão em {year}. Para o imposto e as contribuições, porém, conta o dia em que o pagamento chegou, e ainda não guardamos a data de pagamento. Uma fatura emitida em dezembro e paga em janeiro pode por isso cair no ano errado. Faturas por pagar não são contadas.",
       "flatOptions": {
         "30": "30% (rendimentos de arrendamento)",
@@ -1692,6 +1693,7 @@
       "pendingNote": "Há <b>{amount}</b> à espera de pagamento. Só contam como rendimento quando o dinheiro chegar. Conta o dia do recebimento: o que chegar no próximo ano pertence ao próximo ano.",
       "advancesTitle": "Adiantamentos durante o ano e contribuições finais",
       "advancesNote": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} ({h1} por mês até junho, {h2} desde julho) e saúde {health} (12 × {healthMonthly}). As contribuições finais do ano são {final}, porque o mínimo social mais baixo se aplica a todo o ano na declaração anual e a saúde só é arredondada uma vez por ano. A diferença de {diff} é um pagamento em excesso, reembolsado a pedido ou abatido nos adiantamentos seguintes depois de entregares as declarações. Já podes pedir à ČSSZ o reembolso dos {refund} de janeiro a junho, até 31/12/{year}.",
+      "advancesNoteUniform": "Com os adiantamentos mínimos pagas {total} por ano: segurança social {social} (12 × {h2}) e saúde {health} (12 × {healthMonthly}). As contribuições definitivas do ano são {final}, porque são arredondadas apenas uma vez por ano. A diferença de {diff} é regularizada após a entrega dos relatórios anuais.",
       "socialExempt": "O lucro da atividade secundária está abaixo do limiar de {amount}, por isso este ano não há segurança social a pagar."
     }
   },
